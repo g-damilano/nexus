@@ -144,3 +144,16 @@ class ProxyController(BaseController):
             transaction_id=transaction.get("transaction_id", "-"),
         )
         return raw_response
+
+    def set_dry_run(self, value: bool) -> None:
+        super().set_dry_run(value)
+        for wrapper in self.wrapper_registry.values():
+            if hasattr(wrapper, "set_dry_run"):
+                wrapper.set_dry_run(value)
+        self.proxy_executor.set_dry_run(value)
+        self.transaction_executor.set_dry_run(value)
+        self.connection_executor.set_dry_run(value)
+        self.transaction_tracer.set_dry_run(value)
+        self.transaction_controller.set_dry_run(value)
+        for controller in self._connection_controllers.values():
+            controller.set_dry_run(value)

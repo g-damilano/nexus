@@ -33,6 +33,12 @@ class BaseWrapper:
             self._validate_result(result)
         return self._build_raw_response(result)
 
+    def set_dry_run(self, value: bool) -> None:
+        """Toggle dry-run behaviour for wrappers and child classes."""
+
+        self.dry_run = value
+        self.logger.set_dry_run(value)
+
     def _build_transaction(self, raw_request: Dict[str, Any], *, port: Optional[int]) -> Dict[str, Any]:
         raise NotImplementedError
 

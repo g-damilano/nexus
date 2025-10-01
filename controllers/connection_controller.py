@@ -88,7 +88,7 @@ class ConnectionController(BaseController):
         last_error: Optional[Dict[str, Any]] = None
 
         while attempt < transaction_retries:
-            endpoint = self._select_endpoint(endpoint_attempts, per_vpn_retry)
+            endpoint = self.select_endpoint(endpoint_attempts, per_vpn_retry)
             if not endpoint:
                 break
             endpoint_attempts.setdefault(endpoint.endpoint_id, 0)
@@ -141,6 +141,9 @@ class ConnectionController(BaseController):
         if last_error:
             raise RuntimeError(last_error["message"])
         raise RuntimeError("No endpoints available for transaction")
+
+    def select_endpoint(self, endpoint_attempts: Dict[str, int], per_vpn_retry: int) -> Optional[EndpointInfo]:
+        return self._select_endpoint(endpoint_attempts, per_vpn_retry)
 
     def _select_endpoint(self, endpoint_attempts: Dict[str, int], per_vpn_retry: int) -> Optional[EndpointInfo]:
         candidates = self.vpn_registry.get_endpoints(self.region)
@@ -246,3 +249,8 @@ class ConnectionController(BaseController):
             error=message,
         )
         return error_obj
+
+    def set_dry_run(self, value: bool) -> None:
+        super().set_dry_run(value)
+        self.connection_executor.set_dry_run(value)
+        self.connection_tracer.set_dry_run(value)

@@ -152819,3 +152819,117 @@
 2025-10-01T17:44:25.513 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
 2025-10-01T17:44:25.540 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
 2025-10-01T17:44:25.545 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:18:40.277 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T18:18:40.282 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:18:40.292 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T18:18:40.298 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:19:29.996 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T18:19:30.002 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:19:30.010 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T18:19:30.017 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:21:28.513 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | ProxyListener stopped
+2025-10-01T18:21:28.526 | WARNING  | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | Proxy queue dropped request
+2025-10-01T18:24:16.117 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:16.127 | WARNING  | TransactionController    | tx=tx-retry                             | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:24:16.131 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:16.139 | WARNING  | TransactionController    | tx=tx-fail                              | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:24:16.144 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:16.186 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:24:16.200 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:16.234 | WARNING  | ConnectionController:region | tx=tx-1                                 | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:24:16.244 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:16.265 | WARNING  | ConnectionController:region | tx=tx-fail                              | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:24:16.272 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:42.466 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T18:24:42.470 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:24:42.476 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T18:24:42.491 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:24:42.570 | WARNING  | ConnectionController:region | tx=tx-1                                 | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:24:42.578 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:42.592 | WARNING  | ConnectionController:region | tx=tx-fail                              | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:24:42.596 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:42.693 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:42.696 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:43.632 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | ProxyListener stopped
+2025-10-01T18:24:43.642 | WARNING  | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | Proxy queue dropped request
+2025-10-01T18:24:43.657 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:43.666 | WARNING  | TransactionController    | tx=tx-retry                             | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:24:43.670 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:43.677 | WARNING  | TransactionController    | tx=tx-fail                              | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:24:43.680 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:24:43.711 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:24:43.730 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:25:15.408 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:25:15.412 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:20.296 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:20.300 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:37.169 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T18:26:37.174 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:26:37.183 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T18:26:37.189 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:26:37.256 | WARNING  | ConnectionController:region | tx=tx-1                                 | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:26:37.264 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:37.280 | WARNING  | ConnectionController:region | tx=tx-fail                              | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:26:37.282 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:37.371 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:37.373 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:38.027 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | ProxyListener stopped
+2025-10-01T18:26:38.034 | WARNING  | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | Proxy queue dropped request
+2025-10-01T18:26:38.045 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:38.058 | WARNING  | TransactionController    | tx=tx-retry                             | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:26:38.063 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:38.073 | WARNING  | TransactionController    | tx=tx-fail                              | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:26:38.076 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:38.096 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:26:38.100 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:53.199 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T18:26:53.206 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:26:53.218 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T18:26:53.228 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T18:26:53.313 | WARNING  | ConnectionController:region | tx=tx-1                                 | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:26:53.324 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:53.369 | WARNING  | ConnectionController:region | tx=tx-fail                              | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T18:26:53.381 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:53.539 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:53.545 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:54.319 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | ProxyListener stopped
+2025-10-01T18:26:54.329 | WARNING  | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | Proxy queue dropped request
+2025-10-01T18:26:54.344 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:54.357 | WARNING  | TransactionController    | tx=tx-retry                             | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:26:54.363 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:54.375 | WARNING  | TransactionController    | tx=tx-fail                              | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:26:54.381 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T18:26:54.403 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T18:26:54.406 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:01:50.577 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:01:50.585 | WARNING  | TransactionController    | tx=tx-retry                             | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T21:01:50.590 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:01:50.600 | WARNING  | TransactionController    | tx=tx-fail                              | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T21:01:50.606 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:01:50.625 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T21:01:50.629 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:01:50.649 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T21:01:50.655 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T21:01:50.663 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T21:01:50.676 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T21:01:50.767 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:01:50.771 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:58.471 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T21:17:58.476 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T21:17:58.486 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T21:17:58.498 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T21:17:58.558 | WARNING  | ConnectionController:region | tx=tx-1                                 | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T21:17:58.563 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:58.581 | WARNING  | ConnectionController:region | tx=tx-fail                              | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T21:17:58.585 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:58.700 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:58.705 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:59.414 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | ProxyListener stopped
+2025-10-01T21:17:59.432 | WARNING  | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | Proxy queue dropped request
+2025-10-01T21:17:59.443 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:59.464 | WARNING  | TransactionController    | tx=tx-retry                             | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T21:17:59.469 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:59.483 | WARNING  | TransactionController    | tx=tx-fail                              | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T21:17:59.487 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T21:17:59.512 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T21:17:59.518 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete

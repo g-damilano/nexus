@@ -1,0 +1,192 @@
+# Nexus V5-integrated
+
+Nexus is an asynchronous, modular transaction routing layer that accepts raw proxy traffic, wraps it into a canonical transaction envelope, executes it against VPN-backed endpoints, and records detailed telemetry for adaptive routing. The system is designed to run entirely in dry-run mode by default, making it safe to develop and exercise the full control-flow without touching the network.
+
+This document walks through the overall architecture, highlights the responsibilities of each module, and explains how to operate and extend the platform.
+
+---
+
+## Table of Contents
+
+1. [System Overview](#system-overview)
+2. [Architecture by Module](#architecture-by-module)
+    - [Proxy Layer](#proxy-layer)
+    - [Wrappers](#wrappers)
+    - [Controllers](#controllers)
+    - [Executors](#executors)
+    - [Tracers](#tracers)
+    - [Utilities](#utilities)
+    - [Database](#database)
+3. [Asynchronous Flow](#asynchronous-flow)
+4. [Dry-Run Behaviour](#dry-run-behaviour)
+5. [Logging, Metrics, and Feedback Loops](#logging-metrics-and-feedback-loops)
+6. [Testing Strategy](#testing-strategy)
+7. [Running the Test Suite](#running-the-test-suite)
+8. [Extensibility Notes](#extensibility-notes)
+
+---
+
+## System Overview
+
+At a high level Nexus:
+
+- Listens for HTTP/SOCKS traffic through the **ProxyListener**.
+- Wraps inbound payloads into a standard transaction document using protocol-specific **Wrappers**.
+- Coordinates queueing, retries, timeout enforcement, and endpoint selection in **Controllers**.
+- Executes connections against VPN endpoints via **Executors**, respecting dry-run and credential policies.
+- Records structured attempts, connection events, and aggregated metrics through **Tracers** backed by the **Database** layer.
+- Uses adaptive scoring in the **VPNRegistry** so future connection decisions incorporate historical performance data.
+
+Every module honours the naming ontology and dry-run toggles defined in the JSON specification, and all queues/cancellation policies are explicitly encoded through shared helper types.
+
+---
+
+## Architecture by Module
+
+### Proxy Layer
+
+| Component | Path | Purpose |
+|-----------|------|---------|
+| `ProxyListener` | `proxy/proxy_listener.py` | Accepts inbound aiohttp requests, performs backpressure control via `AsyncQueue`, and forwards raw payloads to the controller. Handles structured error responses when queues are saturated. |
+| `ProxyController` | `proxy/proxy_controller.py` | Chooses the appropriate wrapper, injects canonical metadata (UUIDs, timestamps, retry settings), invokes the transaction pipeline, and unwraps responses into raw HTTP bytes. Propagates dry-run state to downstream components. |
+| `ProxyExecutor` | `proxy/proxy_executor.py` | Bridges proxy-level transactions to the `TransactionController`; provides a dry-run shortcut that simulates success without hitting the rest of the stack. |
+
+### Wrappers
+
+- **BaseWrapper** (`wrappers/base_wrapper.py`): Defines the canonical transaction schema, injects defaults, and performs result validation.
+- **HTTPWrapper** (`wrappers/http_wrapper.py`): Implements HTTP-specific wrap/unwrap logic, preserving HTTP invariants such as the `Host` header and content length.
+
+Wrappers expose `set_dry_run` so they can toggle validation or simulated behaviours consistently.
+
+### Controllers
+
+| Component | Responsibilities |
+|-----------|------------------|
+| `TransactionController` | Orchestrates per-transaction state machine, enforces retry/idempotency rules, records attempts via the tracer, and exposes aggregated metrics through `transaction_metrics()`. |
+| `ConnectionController` | Maintains per-region queues, selects VPN endpoints based on registry scoring, coordinates retries/swaps, and records outcomes through the connection tracer. |
+
+Both controllers inherit from `BaseController` for queue management, retry helpers, and lifecycle controls (`status`, `shutdown`, `restart`).
+
+### Executors
+
+- **TransactionExecutor** (`executors/transaction_executor.py`): Converts transaction requirements into connection queue submissions, handling retry/back-off with configurable policies.
+- **ConnectionExecutor** (`executors/connection_executor.py`): Manages the VPN lifecycle (connect/disconnect/inject credentials). In dry-run mode it synthesises latency and success responses; otherwise it would invoke an OpenVPN client using credentials provided at runtime.
+
+Executors inherit shared behaviour from `BaseExecutor`, including queue processing, retry wrappers, and timeout handling.
+
+### Tracers
+
+- **TransactionTracer** (`tracers/transaction_tracer.py`): Buffers attempt and result records, writes to the database (unless dry-run without an injected handler), and aggregates metrics such as success rate and average latency.
+- **ConnectionTracer** (`tracers/connection_tracer.py`): Records connection events, maintains metrics for Prometheus/Graphana, diagnoses drops, and feeds data back into the VPN registry scoring system.
+
+Both tracers extend `BaseTracer`, which provides async queueing, worker lifecycle management, and structured error helpers.
+
+### Utilities
+
+| Utility | Path | Highlights |
+|---------|------|-----------|
+| `VPNRegistry` | `utilities/vpn_registry.py` | Discovers regions/endpoints, tracks adaptive scores with exponential smoothing, and provides ordered endpoint selection respecting freshness bonuses. |
+| `VPNPopulator` | `utilities/vpn_populator.py` | Synchronises `.ovpn` files from external manifests with dry-run support, SHA-256 hashing, and concurrency limits. |
+| `CredentialsStore` | `utilities/credentials_store.py` | Thread-safe in-memory credential cache with dry-run flag for future secure store integration. |
+| `Logger` facade | `utilities/logger.py` | Centralised Loguru-based logger with consistent field names for downstream metrics pipelines.
+
+### Database
+
+- **DBHandler** (`database/db_handler.py`): SQLite-backed persistence layer supporting shared in-memory DSNs for dry-run usage. Provides asynchronous wrappers for `write`, `batch_write`, `read`, and schema migration metadata.
+- **DBMapper** (`database/db_handler.py`): Maps tracer payloads into concrete row structures (`transaction_attempt`, `connection_event`, `transaction_result`).
+- **DBInfo**: Lightweight structure storing DB path and schema version.
+
+---
+
+## Asynchronous Flow
+
+The pipeline strictly follows the JSON spec ordering:
+
+1. `ProxyListener.on_request_received`
+2. `ProxyController.wrap_transaction`
+3. `TransactionController.receive_wrapped_transaction`
+4. `TransactionController.dispatch_to_executor`
+5. `TransactionExecutor.execute_transaction`
+6. `ConnectionController.queue_transaction`
+7. `ConnectionExecutor.perform_connection`
+8. `ConnectionController.report_result`
+9. `ConnectionTracer.record_connection_status`
+10. `TransactionController.receive_execution_result`
+11. `TransactionTracer.record_transaction_result`
+12. `ProxyController.unwrap_result`
+13. `ProxyListener.send_response`
+
+Queues (`AsyncQueue`) enforce module-specific `max_size`, `concurrency`, and `backpressure` policies (block, drop, or retry), ensuring backpressure is consistently applied across the stack.
+
+---
+
+## Dry-Run Behaviour
+
+Dry-run switches are available on every major module. When `dry_run=True` (default):
+
+- Network operations are stubbed (e.g., `ConnectionExecutor.perform_connection` returns synthetic success).
+- Database writes are skipped unless an external handler is injected.
+- Log messages remain structured but note the dry-run flag for observability.
+
+The dry-run status cascades from the proxy layer down the dependency graph so the entire pipeline can be toggled with a single setting.
+
+---
+
+## Logging, Metrics, and Feedback Loops
+
+- **Structured Logging**: `utilities/logger.get_logger` binds module, transaction ID, endpoint, and dry-run flags. Log files rotate automatically (`nexus_debug.log`, `nexus_info.log`).
+- **Tracers & DB**: Transaction/connection tracers buffer payloads and persist them via `DBHandler`. In dry-run mode without an external handler they still maintain in-memory aggregates.
+- **Feedback Loops**:
+  - `ConnectionTracer.aggregate_connection_metrics` feeds into `VPNRegistry.update_scoring_metrics`.
+  - `TransactionTracer.aggregate_transaction_metrics` is exposed through `TransactionController.transaction_metrics()` for higher-level decision making.
+- **Prometheus Hooks**: `ConnectionTracer` can forward metrics to a Prometheus-compatible collector if provided.
+
+---
+
+## Testing Strategy
+
+The project ships with a comprehensive pytest suite covering:
+
+- **Unit tests**: Wrappers, proxy components, controllers, executors, tracers, and utilities.
+- **Async behaviour**: Queue backpressure, cancellation, concurrency stress.
+- **Integration**: Full proxy → controller → executor → tracer → database flow, including dry-run and endpoint swap scenarios.
+- **Failure simulation**: Latency spikes, connection drops, HTTP 5xx cascades, credential failure paths.
+
+All tests pass under Python 3.13 with the provided fixture configuration (`pytest-asyncio` in strict mode).
+
+---
+
+## Running the Test Suite
+
+From the project root:
+
+```bash
+pip install -r requirements.txt  # if dependencies are required
+pytest
+```
+
+To exercise a subset (for example integration tests only):
+
+```bash
+pytest tests/test_integration.py
+```
+
+Logs are emitted to the console and written to rotating files in the repository root; review them for additional telemetry during test runs.
+
+---
+
+## Extensibility Notes
+
+- **New Protocols**: Implement a subclass of `BaseWrapper` and register it with the `ProxyController` wrapper registry. Ensure the subclass honours validation and dry-run semantics.
+- **Additional VPN Providers**: Extend `VPNPopulator` by adding provider-specific fetchers that return manifest hashes. The registry will automatically ingest new `.ovpn` files after sync.
+- **Alternative Persistence**: Inject a custom `DBHandler` into tracers for non-SQLite backends. The mapper interface keeps payloads uniform.
+- **Observability Pipelines**: Supply a Prometheus collector to `ConnectionTracer` or bind additional sinks through the metric callback hook.
+
+The project avoids absolute paths (relative to `transaction_system/regions`) and adheres to consistent camelCase naming so new modules can integrate without violating the ontology.
+
+---
+
+## Summary
+
+Nexus encapsulates a fully asynchronous transaction pipeline with deterministic queuing, adaptive retries, and telemetry-first design. The dry-run default makes it safe to iterate rapidly, while the structured tracer/database layers ensure future production deployments can capture the high-fidelity metrics required for intelligent routing and diagnostics.
+

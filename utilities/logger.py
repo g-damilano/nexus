@@ -115,6 +115,12 @@ class Logger:
         child._base = self._base.bind(**context)
         return child
 
+    def set_dry_run(self, value: bool) -> None:
+        """Toggle dry-run mode for downstream log records."""
+
+        self.dry_run = value
+        self._base = self._base.bind(dry_run=value)
+
     def _log(self, level: str, message: str, **fields: Any) -> None:
         context = {
             "module": self.module,

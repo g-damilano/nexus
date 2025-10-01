@@ -1,7 +1,7 @@
 """ProxyExecutor routes transactions towards the transaction executor layer."""
 from __future__ import annotations
 
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 
 from nexus.executors.base_executor import BaseExecutor
 from nexus.controllers.transaction_controller import TransactionController
@@ -47,3 +47,8 @@ class ProxyExecutor(BaseExecutor):
 
     async def execute(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         return await self.execute_transaction(transaction)
+
+    def set_dry_run(self, value: bool) -> None:
+        super().set_dry_run(value)
+        if self.transaction_controller:
+            self.transaction_controller.set_dry_run(value)

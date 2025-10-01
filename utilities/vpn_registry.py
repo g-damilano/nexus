@@ -1,25 +1,79 @@
-"""VPNRegistry implementation with adaptive scoring as per specification."""
+"""Adaptive VPN registry with scoring tuned to the Nexus specification."""
 from __future__ import annotations
 
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Deque, Dict, List, Optional
+from typing import Deque, Dict, Iterable, List, Optional
 
-from nexus.config import REGIONS_DIR, PROXY_PORTS
-from nexus.logger import get_logger
+from nexus.config import PROXY_PORTS, REGIONS_DIR
+from .logger import get_logger
 
 
-@dataclass
+@dataclass(slots=True)
+class MetricSample:
+    """Single observation captured for an endpoint."""
+
+    timestamp: datetime
+    success_rate: float
+    latency_ms: float
+    connection_drops: float
+
+
+@dataclass(slots=True)
 class EndpointMetrics:
-    success_rate: float = 0.0
-    latency_ms: float = 0.0
-    connection_drops: float = 0.0
-    samples: int = 0
-    history: Deque[Dict[str, float]] = field(default_factory=lambda: deque(maxlen=100))
+    """Track short and long term performance characteristics."""
+
+    recent_samples: Deque[MetricSample] = field(default_factory=lambda: deque(maxlen=256))
+    long_term_success: float = 0.5
+    long_term_latency_ms: float = 500.0
+    long_term_drops: float = 0.1
+    last_updated: Optional[datetime] = None
+
+    def add_sample(self, sample: MetricSample, window: timedelta, alpha: float) -> None:
+        """Register a sample and update exponentially-smoothed aggregates."""
+
+        self.recent_samples.append(sample)
+        self.last_updated = sample.timestamp
+        self._prune(window)
+        # Exponential smoothing towards recent behaviour keeps system adaptive.
+        self.long_term_success = self._smooth(self.long_term_success, sample.success_rate, alpha)
+        self.long_term_latency_ms = self._smooth(self.long_term_latency_ms, sample.latency_ms, alpha)
+        self.long_term_drops = self._smooth(self.long_term_drops, sample.connection_drops, alpha)
+
+    def _prune(self, window: timedelta) -> None:
+        cutoff = datetime.now(timezone.utc) - window
+        while self.recent_samples and self.recent_samples[0].timestamp < cutoff:
+            self.recent_samples.popleft()
+
+    @staticmethod
+    def _smooth(current: float, incoming: float, alpha: float) -> float:
+        return (alpha * incoming) + ((1 - alpha) * current)
+
+    def recent_metrics(self) -> Dict[str, float]:
+        """Return averaged metrics over the recent window."""
+
+        if not self.recent_samples:
+            return {
+                "success_rate": self.long_term_success,
+                "latency_ms": self.long_term_latency_ms,
+                "connection_drops": self.long_term_drops,
+            }
+
+        samples = list(self.recent_samples)
+        count = len(samples)
+        success = sum(sample.success_rate for sample in samples) / count
+        latency = sum(sample.latency_ms for sample in samples) / count
+        drops = sum(sample.connection_drops for sample in samples) / count
+        return {
+            "success_rate": success,
+            "latency_ms": latency,
+            "connection_drops": drops,
+        }
 
 
-@dataclass
+@dataclass(slots=True)
 class EndpointInfo:
     endpoint_id: str
     region: str
@@ -31,7 +85,16 @@ class EndpointInfo:
 
 
 class VPNRegistry:
-    """Maintain endpoints and adaptive scoring for selection decisions."""
+    """Maintain canonical endpoint inventory and adaptive scoring."""
+
+    scoring_config = {
+        "recent_performance_window_days": 14,
+        "weights": {"success_rate": 0.6, "latency": 0.3, "drops": 0.1},
+        "latency_normalizer_ms": 1000.0,
+        "max_freshness_bonus": 0.1,
+        "freshness_half_life_seconds": 3600.0,
+        "smoothing_alpha": 0.3,
+    }
 
     def __init__(
         self,
@@ -82,8 +145,11 @@ class VPNRegistry:
     def list_regions(self) -> List[str]:
         return sorted(self._endpoints.keys())
 
-    def get_endpoints(self, region: str) -> List[EndpointInfo]:
-        return list(self._endpoints.get(region, ()))
+    def get_endpoints(self, region: str, *, ordered: bool = True) -> List[EndpointInfo]:
+        endpoints = list(self._endpoints.get(region, ()))
+        if ordered:
+            endpoints.sort(key=lambda endpoint: endpoint.current_score, reverse=True)
+        return endpoints
 
     def resolve_region_for_port(self, port: int) -> Optional[str]:
         return self.port_region_map.get(port)
@@ -93,54 +159,74 @@ class VPNRegistry:
         if not info:
             self.logger.warning("Unknown endpoint for metrics", endpoint=endpoint_id)
             return
-        data = info.metrics
-        data.history.append(metrics)
-        samples = len(data.history)
-        success_rate = metrics.get("success_rate")
-        latency = metrics.get("latency_ms")
-        drops = metrics.get("connection_drops")
-        if success_rate is not None:
-            data.success_rate = self._smooth(data.success_rate, success_rate, samples)
-        if latency is not None:
-            data.latency_ms = self._smooth(data.latency_ms, latency, samples)
-        if drops is not None:
-            data.connection_drops = self._smooth(data.connection_drops, drops, samples)
-        data.samples = samples
-        info.current_score = self._calculate_score(info)
+
+        now = datetime.now(timezone.utc)
+        weights = self.scoring_config["weights"]
+        window = timedelta(days=self.scoring_config["recent_performance_window_days"])
+        alpha = float(self.scoring_config["smoothing_alpha"])
+
+        sample = MetricSample(
+            timestamp=now,
+            success_rate=float(metrics.get("success_rate", info.metrics.long_term_success)),
+            latency_ms=float(metrics.get("latency_ms", info.metrics.long_term_latency_ms)),
+            connection_drops=float(metrics.get("connection_drops", info.metrics.long_term_drops)),
+        )
+        info.metrics.add_sample(sample, window, alpha)
+
+        recent = info.metrics.recent_metrics()
+        normalized_success = self._clamp(recent["success_rate"], 0.0, 1.0)
+        latency_norm = self._clamp(
+            recent["latency_ms"] / self.scoring_config["latency_normalizer_ms"],
+            0.0,
+            1.0,
+        )
+        drop_norm = self._clamp(recent["connection_drops"], 0.0, 1.0)
+
+        score = (
+            (weights["success_rate"] * normalized_success)
+            - (weights["latency"] * latency_norm)
+            - (weights["drops"] * drop_norm)
+            + self._freshness_bonus(info.last_used)
+        )
+        info.current_score = round(self._clamp(score, 0.0, 1.0), 4)
 
     def select_endpoint(self, region: str) -> Optional[EndpointInfo]:
-        endpoints = self._endpoints.get(region)
+        endpoints = self.get_endpoints(region, ordered=True)
         if not endpoints:
             self.logger.warning("No endpoints available", region=region)
             return None
-        # Sort by current score descending, fallback to alphabetical
-        ranked = sorted(
-            endpoints,
-            key=lambda e: (e.current_score, -len(e.metrics.history)),
-            reverse=True,
-        )
-        chosen = ranked[0]
+        chosen = endpoints[0]
+        chosen.last_used = datetime.now(timezone.utc).timestamp()
         self.logger.debug(
             "Selected endpoint",
             region=region,
             endpoint=chosen.endpoint_id,
-            score=round(chosen.current_score, 3),
+            score=chosen.current_score,
         )
         return chosen
 
     # ------------------------------------------------------------------
-    # Internal scoring helpers
-    def _smooth(self, current: float, incoming: float, samples: int) -> float:
-        if samples <= 1:
-            return incoming
-        alpha = 2 / (1 + samples)
-        return (incoming * alpha) + (current * (1 - alpha))
+    # Helper utilities
+    @staticmethod
+    def _clamp(value: float, lower: float, upper: float) -> float:
+        return max(lower, min(upper, value))
 
-    def _calculate_score(self, endpoint: EndpointInfo) -> float:
-        metrics = endpoint.metrics
-        success_component = metrics.success_rate or 0.5
-        latency_penalty = (metrics.latency_ms / 1000.0) if metrics.latency_ms else 0.1
-        drop_penalty = metrics.connection_drops * 0.1
-        freshness_bonus = 0.05 if metrics.history else 0.0
-        score = max(0.0, success_component - latency_penalty - drop_penalty + freshness_bonus)
-        return round(score, 4)
+    def _freshness_bonus(self, last_used: Optional[float]) -> float:
+        if not last_used:
+            return self.scoring_config["max_freshness_bonus"]
+        idle_seconds = max(0.0, datetime.now(timezone.utc).timestamp() - last_used)
+        half_life = self.scoring_config["freshness_half_life_seconds"]
+        bonus = self.scoring_config["max_freshness_bonus"] * (1 - 0.5 ** (idle_seconds / half_life))
+        return bonus
+
+    def refresh_from_disk(self) -> None:
+        """Re-scan the regions directory (primarily used by tests)."""
+
+        self._endpoints.clear()
+        self._endpoint_index.clear()
+        self._load_endpoints()
+
+    def ordered_endpoints(self, region: str) -> Iterable[EndpointInfo]:
+        """Return endpoints ordered by current score for observability hooks."""
+
+        return self.get_endpoints(region, ordered=True)

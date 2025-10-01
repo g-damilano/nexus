@@ -15,9 +15,13 @@ class Credentials:
 class CredentialsStore:
     """Simple in-memory credential store with an extensible interface."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, dry_run: bool = True) -> None:
         self._store: Dict[str, Credentials] = {}
         self._lock = RLock()
+        self.dry_run = dry_run
+
+    def set_dry_run(self, value: bool) -> None:
+        self.dry_run = value
 
     def set_credentials(self, vpn_endpoint: str, username: str, password: str) -> None:
         with self._lock:
