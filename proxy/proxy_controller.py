@@ -157,3 +157,9 @@ class ProxyController(BaseController):
         self.transaction_controller.set_dry_run(value)
         for controller in self._connection_controllers.values():
             controller.set_dry_run(value)
+
+    @property
+    def connection_controllers(self) -> Dict[str, ConnectionController]:
+        """Expose the cached connection controllers keyed by region."""
+
+        return dict(self._connection_controllers)

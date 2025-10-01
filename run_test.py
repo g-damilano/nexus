@@ -7,15 +7,13 @@ import sys
 repo_root = Path(__file__).resolve().parent
 if str(repo_root) not in sys.path:
     sys.path.insert(0, str(repo_root))
-from nexus import Infrastructure
-from nexus.config import LISTENER_HOST, PROXY_PORTS
-from nexus.log_compat import log
+from nexus import NexusRuntime
+from nexus.config import LISTENER_HOST
 
-async def start_infra():
-    infra = Infrastructure()
-    task = asyncio.create_task(infra.start())
-    await asyncio.sleep(0.3)
-    return infra, task
+async def start_runtime():
+    runtime = NexusRuntime(dry_run=False)
+    await runtime.start()
+    return runtime
 
 async def send_raw_http(host, port):
     reader, writer = await asyncio.open_connection(host, port)
@@ -28,15 +26,11 @@ async def send_raw_http(host, port):
     return data.decode('utf-8', errors='ignore')
 
 async def main_test():
-    infra, task = await start_infra()
+    runtime = await start_runtime()
     resp = await send_raw_http(LISTENER_HOST, 8081)
     print("---- Response received (truncated) ----")
     print(resp[:500])
-    await infra.stop()
-    try:
-        await task
-    except asyncio.CancelledError:
-        pass
+    await runtime.stop()
 
 if __name__ == '__main__':
     asyncio.run(main_test())

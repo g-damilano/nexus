@@ -78,13 +78,26 @@ manifest = {"us/example.ovpn": "<sha256>"}
 await populator.sync_with_github(manifest, dry_run=True)  # plan only
 ```
 
-### 4. Start the Proxy Listener (Dry-Run)
+### 4. Start the Orchestrated Runtime (Dry-Run)
 
-```bash
-python -m nexus.proxy.proxy_listener
+The `NexusRuntime` class wires every module together and spins up a listener for
+each configured port:
+
+```python
+import asyncio
+from nexus.runtime import NexusRuntime
+
+async def main():
+    runtime = NexusRuntime(dry_run=True)
+    await runtime.start()
+    # keep running until cancelled
+    try:
+        await runtime.run_forever()
+    except KeyboardInterrupt:
+        await runtime.stop()
+
+asyncio.run(main())
 ```
-
-By default the listener binds to `127.0.0.1:8080` (configured per port in `config.py:PROXY_PORTS`).
 
 ### 5. Issue a Test Request
 
@@ -134,14 +147,10 @@ Use these logs to trace transaction IDs end-to-end.
 
 ### 9. Shut Down Cleanly
 
-Invoke controller shutdown hooks to flush queues and stop background workers:
-
-```python
-await proxy_listener.stop_gracefully()
-await transaction_controller.shutdown()
-```
-
-This ensures tracer queues are drained and the SQLite handler closes cleanly.
+When using `NexusRuntime`, call `await runtime.stop()` to close listeners,
+drain controller queues, and stop tracer workers. If you instantiated modules
+manually, invoke each controller's `shutdown()` method and `ProxyListener.stop()`
+to ensure orderly teardown.
 
 ---
 
