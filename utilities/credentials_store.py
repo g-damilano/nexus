@@ -1,0 +1,38 @@
+"""In-memory credentials store complying with the Nexus specification."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from threading import RLock
+from typing import Dict, Optional, Tuple
+
+
+@dataclass(frozen=True)
+class Credentials:
+    username: str
+    password: str
+
+
+class CredentialsStore:
+    """Simple in-memory credential store with an extensible interface."""
+
+    def __init__(self) -> None:
+        self._store: Dict[str, Credentials] = {}
+        self._lock = RLock()
+
+    def set_credentials(self, vpn_endpoint: str, username: str, password: str) -> None:
+        with self._lock:
+            self._store[vpn_endpoint] = Credentials(username=username, password=password)
+
+    def get_credentials(self, vpn_endpoint: str) -> Optional[Tuple[str, str]]:
+        with self._lock:
+            creds = self._store.get(vpn_endpoint)
+            if not creds:
+                return None
+            return creds.username, creds.password
+
+    def list_credentials(self) -> Dict[str, Credentials]:
+        with self._lock:
+            return dict(self._store)
+
+
+default_credentials_store = CredentialsStore()

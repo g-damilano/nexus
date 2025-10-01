@@ -1,35 +1,71 @@
-# executors/transaction_executor.py
-import asyncio
-from urllib.parse import urlparse
-from ..log_compat import log
+"""TransactionExecutor bridging proxy transactions to connection handling."""
+from __future__ import annotations
 
-class TransactionExecutor:
-    def __init__(self, connection):
-        # connection is a dict with 'id' and 'region'
-        self.connection = connection
+from typing import Any, Callable, Dict, Optional
 
-    async def execute(self, transaction_schema):
-        # For the prototype, perform a naive HTTP request to the target using asyncio open_connection.
-        payload = transaction_schema.get('payload', {})
-        target = transaction_schema.get('target')
-        log.debug(f'Executor connecting to target={target} via connection={self.connection}')\n        parsed = urlparse(target)
-        host = parsed.hostname or parsed.path
-        port = parsed.port or (80 if parsed.scheme in ('http','') else 443)
-        path = parsed.path or '/'
-        try:
-            reader, writer = await asyncio.open_connection(host, port)
-            req = f"{payload.get('method','GET')} {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n"
-            writer.write(req.encode())
-            await writer.drain()
-            data = await reader.read(65536)
-            writer.close()
-            await writer.wait_closed()
-            text = data.decode('utf-8', errors='ignore')
-            # naive split into headers/body
-            parts = text.split('\r\n\r\n',1)
-            headers = parts[0] if parts else ''
-            body = parts[1] if len(parts)>1 else ''
-            return {'status_code':200, 'headers': {'X-Executed-By': self.connection['id']}, 'body': body}
-        except Exception as e:
-            log.exception("Executor failed")
-            return {'status_code':502, 'headers':{}, 'body': str(e)}
+from nexus.executors.base_executor import BaseExecutor
+from nexus.logger import get_logger
+from nexus.utils.async_tools import QueuePolicy
+from nexus.utils.policies import RetryPolicy
+
+ConnectionControllerFactory = Callable[[Dict[str, Any]], Any]
+
+
+class TransactionExecutor(BaseExecutor):
+    queue_policy = QueuePolicy(max_size=50, concurrency=10, backpressure="retry")
+
+    def __init__(
+        self,
+        *,
+        connection_controller_factory: Optional[ConnectionControllerFactory] = None,
+        retry_policy: Optional[RetryPolicy] = None,
+        dry_run: bool = True,
+    ) -> None:
+        super().__init__(
+            name=self.__class__.__name__,
+            queue_policy=self.queue_policy,
+            retry_policy=retry_policy,
+            dry_run=dry_run,
+        )
+        self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
+        self._connection_controller_factory = connection_controller_factory
+
+    def set_connection_controller_factory(
+        self, factory: ConnectionControllerFactory
+    ) -> None:
+        self._connection_controller_factory = factory
+
+    async def execute_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
+        transaction_id = transaction.get("transaction_id", "-")
+
+        metadata = transaction.get("wrap_metadata", {})
+        if self.dry_run or not self._connection_controller_factory:
+            self.logger.debug(
+                "Dry-run transaction execution",
+                transaction_id=transaction_id,
+            )
+            return {
+                "transaction_id": transaction_id,
+                "status": "dry_run",
+                "headers": {"x-nexus-transaction": transaction_id},
+                "body": transaction.get("request", {}).get("body", b""),
+                "endpoint": None,
+            }
+
+        controller = self._connection_controller_factory(transaction)
+
+        async def _execute() -> Dict[str, Any]:
+            return await controller.queue_transaction(transaction)
+        connection_retries = int(metadata.get("connection_retries", metadata.get("per_vpn_retry", 2)))
+        retry_delay = float(metadata.get("retry_delay", 0.0) or 0.0)
+        retry_policy = RetryPolicy(attempts=max(1, connection_retries), delay_seconds=retry_delay)
+
+        return await self.attempt_with_retry(
+            _execute,
+            transaction_id=transaction_id,
+            endpoint=transaction.get("proxy_port_route"),
+            retry_policy=retry_policy,
+        )
+
+    async def execute(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
+        return await self.execute_transaction(transaction)

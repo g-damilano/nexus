@@ -1,0 +1,116 @@
+import asyncio
+from pathlib import Path
+from typing import Any, Dict, List
+
+import pytest
+
+from nexus.controllers.connection_controller import ConnectionController
+from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.tracers.connection_tracer import ConnectionTracer
+from nexus.utilities.vpn_registry import EndpointInfo
+
+
+class StubRegistry:
+    def __init__(self, endpoints: List[EndpointInfo]) -> None:
+        self._endpoints = endpoints
+        self.metrics_updates: List[Dict[str, Any]] = []
+
+    def get_endpoints(self, region: str) -> List[EndpointInfo]:  # pragma: no cover - simple stub
+        return self._endpoints
+
+    def select_endpoint(self, region: str) -> EndpointInfo:  # pragma: no cover - compatibility
+        return self._endpoints[0]
+
+    def update_scoring_metrics(self, endpoint_id: str, metrics: Dict[str, float]) -> None:
+        self.metrics_updates.append({"endpoint": endpoint_id, "metrics": metrics})
+
+    def resolve_region_for_port(self, port: int) -> str:  # pragma: no cover
+        return "region"
+
+
+class ScriptedConnectionExecutor(ConnectionExecutor):
+    def __init__(self, outcomes: List[Any]):
+        super().__init__(dry_run=False)
+        self._outcomes = asyncio.Queue()
+        for outcome in outcomes:
+            self._outcomes.put_nowait(outcome)
+
+    async def perform_connection(self, transaction, endpoint):
+        outcome = await self._outcomes.get()
+        if isinstance(outcome, Exception):
+            raise outcome
+        return {
+            "transaction_id": transaction.get("transaction_id"),
+            "endpoint": endpoint.endpoint_id,
+            "status": outcome.get("status", "success"),
+            "status_code": outcome.get("status_code", 200),
+            "latency_ms": outcome.get("latency_ms", 25.0),
+        }
+
+
+@pytest.mark.asyncio
+async def test_connection_controller_rotates_endpoints_on_failure():
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first"),
+        EndpointInfo(endpoint_id="region:second", region="region", ovpn_path=Path("second.ovpn"), hostname="second"),
+    ]
+    registry = StubRegistry(endpoints)
+    executor = ScriptedConnectionExecutor([
+        RuntimeError("crash"),
+        {"status": "success", "latency_ms": 12.0},
+    ])
+    tracer_records: List[Dict[str, Any]] = []
+
+    async def sink(record):
+        tracer_records.append(record)
+
+    tracer = ConnectionTracer(dry_run=True, metric_sink=lambda record: tracer_records.append(record))
+    controller = ConnectionController(
+        region="region",
+        vpn_registry=registry,
+        connection_executor=executor,
+        connection_tracer=tracer,
+        dry_run=False,
+    )
+
+    transaction = {
+        "transaction_id": "tx-1",
+        "wrap_metadata": {"transaction_retries": 3, "per_vpn_retry": 1, "retry_delay": 0},
+    }
+
+    result = await controller.queue_transaction(transaction)
+    assert result["endpoint"] == "region:second"
+    assert any(not record["success"] for record in tracer_records)
+    assert any(record["success"] for record in tracer_records)
+    assert registry.metrics_updates
+
+    await controller.shutdown()
+    await tracer.stop()
+
+
+@pytest.mark.asyncio
+async def test_connection_controller_raises_when_all_endpoints_fail():
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first"),
+    ]
+    registry = StubRegistry(endpoints)
+    executor = ScriptedConnectionExecutor([RuntimeError("down"), RuntimeError("still down")])
+    tracer = ConnectionTracer(dry_run=True)
+    controller = ConnectionController(
+        region="region",
+        vpn_registry=registry,
+        connection_executor=executor,
+        connection_tracer=tracer,
+        dry_run=False,
+    )
+
+    transaction = {
+        "transaction_id": "tx-fail",
+        "wrap_metadata": {"transaction_retries": 2, "per_vpn_retry": 1, "retry_delay": 0},
+    }
+
+    with pytest.raises(RuntimeError):
+        await controller.queue_transaction(transaction)
+
+    await controller.shutdown()
+    await tracer.stop()

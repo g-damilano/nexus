@@ -1,10 +1,9 @@
-# nexus/utils/logger.py
-from loguru import logger
+"""Compatibility facade exposing the structured Logger implementation."""
+from __future__ import annotations
 
-# Basic loguru configuration
-logger.add("nexus_debug.log", rotation="10 MB", retention="7 days", level="DEBUG", enqueue=True)
-logger.add("nexus_info.log", rotation="50 MB", retention="30 days", level="INFO", enqueue=True)
-logger.add(lambda msg: print(msg, end=""), level="DEBUG")  # console output
+from .utilities.logger import Logger, default_logger, get_logger
 
-logger.debug("Logger initialized")
+logger: Logger = default_logger
 log = logger
+
+__all__ = ["Logger", "logger", "log", "get_logger"]

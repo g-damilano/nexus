@@ -1,20 +1,49 @@
-# nexus/proxy/proxy_executor.py
-import asyncio
-from nexus.logger import logger
+"""ProxyExecutor routes transactions towards the transaction executor layer."""
+from __future__ import annotations
 
-class ProxyExecutor:
-    """
-    Executes a transaction over the VPN network.
-    Currently a placeholder for future VPN integration.
-    """
+from typing import Dict, Optional
 
-    async def execute(self, transaction: dict) -> dict:
-        logger.debug(f"Executing transaction {transaction.get('id')}")
-        # Simulate network delay
-        await asyncio.sleep(0.01)
-        # Placeholder execution result
-        return {
-            "transaction_id": transaction.get("id"),
-            "status": "success",
-            "payload": transaction.get("payload", b"")
-        }
+from nexus.executors.base_executor import BaseExecutor
+from nexus.controllers.transaction_controller import TransactionController
+from nexus.logger import get_logger
+from nexus.utils.async_tools import QueuePolicy
+
+
+class ProxyExecutor(BaseExecutor):
+    queue_policy = QueuePolicy(max_size=50, concurrency=10, backpressure="retry")
+
+    def __init__(
+        self,
+        *,
+        transaction_controller: Optional[TransactionController] = None,
+        dry_run: bool = True,
+    ) -> None:
+        super().__init__(
+            name=self.__class__.__name__,
+            queue_policy=self.queue_policy,
+            dry_run=dry_run,
+        )
+        self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
+        self.transaction_controller = transaction_controller
+
+    async def execute_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
+        transaction_id = transaction.get("transaction_id", "-")
+        if self.dry_run:
+            # Simulate immediate success preserving schema
+            self.logger.debug(
+                "Dry-run proxy execution",
+                transaction_id=transaction_id,
+            )
+            return {
+                "transaction_id": transaction_id,
+                "status": "dry_run",
+                "headers": {"x-nexus-dry-run": "true"},
+                "body": transaction.get("request", {}).get("body", b""),
+            }
+
+        if not self.transaction_controller:
+            raise RuntimeError("TransactionController not configured for ProxyExecutor")
+        return await self.transaction_controller.receive_wrapped_transaction(transaction)
+
+    async def execute(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
+        return await self.execute_transaction(transaction)

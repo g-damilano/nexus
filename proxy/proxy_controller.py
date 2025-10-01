@@ -1,38 +1,146 @@
-# nexus/proxy/proxy_controller.py
-import asyncio
-from nexus.wrappers.base_wrapper import BaseWrapper
+"""ProxyController implementation matching the Nexus specification."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Any, Callable, Dict, Optional
+
+from nexus.controllers.base_controller import BaseController
+from nexus.controllers.connection_controller import ConnectionController
+from nexus.controllers.transaction_controller import TransactionController
+from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.executors.transaction_executor import TransactionExecutor
+from nexus.logger import get_logger
 from nexus.proxy.proxy_executor import ProxyExecutor
+from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
-from nexus.logger import logger
+from nexus.utilities.vpn_registry import VPNRegistry
+from nexus.utils.async_tools import QueuePolicy
+from nexus.wrappers.base_wrapper import BaseWrapper
+from nexus.wrappers.http_wrapper import HTTPWrapper
 
-class ProxyController:
-    def __init__(self):
-        self.wrapper = BaseWrapper()
-        self.executor = ProxyExecutor()
-        self.tracer = TransactionTracer()
 
-    async def wrap_transaction(self, raw_req: dict) -> dict:
-        """
-        Convert raw HTTP request to internal transaction schema.
-        """
-        transaction = self.wrapper.wrap(raw_req)
-        logger.debug(f"Transaction wrapped: {transaction.get('id')}")
+class ProxyController(BaseController):
+    queue_policy = QueuePolicy(max_size=100, concurrency=5, backpressure="block")
+
+    def __init__(
+        self,
+        *,
+        wrapper_registry: Optional[Dict[str, BaseWrapper]] = None,
+        proxy_executor: Optional[ProxyExecutor] = None,
+        transaction_tracer: Optional[TransactionTracer] = None,
+        vpn_registry: Optional[VPNRegistry] = None,
+        connection_executor: Optional[ConnectionExecutor] = None,
+        connection_tracer_factory: Optional[Callable[[str], ConnectionTracer]] = None,
+        dry_run: bool = True,
+    ) -> None:
+        super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
+        self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
+        self.wrapper_registry = wrapper_registry or {"http": HTTPWrapper(dry_run=dry_run)}
+        self.vpn_registry = vpn_registry or VPNRegistry(dry_run=dry_run)
+        self.connection_executor = connection_executor or ConnectionExecutor(dry_run=dry_run)
+        self.transaction_tracer = transaction_tracer or TransactionTracer(dry_run=dry_run)
+        self._connection_tracer_factory = connection_tracer_factory
+        self._connection_controllers: Dict[str, ConnectionController] = {}
+        self.transaction_executor = TransactionExecutor(dry_run=dry_run)
+        self.transaction_executor.set_connection_controller_factory(self._connection_controller_for_transaction)
+        self.transaction_controller = TransactionController(
+            transaction_executor=self.transaction_executor,
+            transaction_tracer=self.transaction_tracer,
+            dry_run=dry_run,
+        )
+        self.proxy_executor = proxy_executor or ProxyExecutor(
+            transaction_controller=self.transaction_controller,
+            dry_run=dry_run,
+        )
+
+    def _select_wrapper(self, raw_request: Dict[str, Any]) -> BaseWrapper:
+        protocol = raw_request.get("protocol", "http").lower()
+        wrapper = self.wrapper_registry.get(protocol)
+        if not wrapper:
+            raise ValueError(f"No wrapper registered for protocol '{protocol}'")
+        return wrapper
+
+    async def wrap_transaction(
+        self,
+        raw_request: Dict[str, Any],
+        *,
+        port: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        wrapper = self._select_wrapper(raw_request)
+        transaction = wrapper.wrap(raw_request, port=port)
+        transaction.setdefault("request_id", transaction["transaction_id"])
+        metadata = transaction.setdefault("wrap_metadata", {})
+        metadata.setdefault("idempotency", True)
+        metadata.setdefault("max_retries", 3)
+        metadata.setdefault("transaction_retries", metadata.get("max_retries", 3))
+        metadata.setdefault("per_vpn_retry", 2)
+        transaction.setdefault("protocol", raw_request.get("protocol", "http"))
+        if port is not None:
+            region = self.vpn_registry.resolve_region_for_port(port)
+            if region:
+                transaction.setdefault("region", region)
+        request_method = transaction.get("request", {}).get("method", "GET").upper()
+        if request_method in {"POST", "PATCH"}:
+            metadata.setdefault("idempotency", False)
+        transaction.setdefault("history", []).append(
+            {
+                "stage": "proxy.wrap",
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "port": port,
+            }
+        )
+        self.logger.debug(
+            "Wrapped transaction",
+            transaction_id=transaction["transaction_id"],
+            endpoint="-",
+            port=port,
+        )
         return transaction
 
-    async def execute_transaction(self, transaction: dict) -> dict:
-        """
-        Executes transaction via executor and records via tracer.
-        """
-        result = await self.executor.execute(transaction)
-        self.tracer.record(transaction, result)
-        logger.debug(f"Transaction executed: {transaction.get('id')} with result: {result.get('status')}")
+    def _connection_controller_for_transaction(self, transaction: Dict[str, Any]) -> ConnectionController:
+        region = transaction.get("region")
+        if region is None:
+            port = transaction.get("proxy_port_route")
+            region = self.vpn_registry.resolve_region_for_port(port) if port else None
+        if region is None:
+            region = "default"
+        controller = self._connection_controllers.get(region)
+        if controller is None:
+            tracer = self._connection_tracer_factory(region) if self._connection_tracer_factory else None
+            controller = ConnectionController(
+                region=region,
+                vpn_registry=self.vpn_registry,
+                connection_executor=self.connection_executor,
+                connection_tracer=tracer,
+                dry_run=self.dry_run,
+            )
+            self._connection_controllers[region] = controller
+        return controller
+
+    async def execute_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
+        transaction_id = transaction.get("transaction_id", "-")
+        result = await self.proxy_executor.execute_transaction(transaction)
+        transaction.setdefault("history", []).append(
+            {
+                "stage": "proxy.execute",
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "result_status": result.get("status"),
+            }
+        )
         return result
 
-    async def unwrap_transaction(self, transaction: dict) -> bytes:
-        """
-        Convert internal transaction result back to raw HTTP response.
-        """
-        result = await self.execute_transaction(transaction)
-        raw_resp = self.wrapper.unwrap(result)
-        logger.debug(f"Transaction unwrapped for response: {transaction.get('id')}")
-        return raw_resp
+    async def unwrap_result(
+        self,
+        result: Dict[str, Any],
+        *,
+        transaction: Optional[Dict[str, Any]] = None,
+    ) -> bytes:
+        transaction = transaction or {}
+        protocol = transaction.get("protocol", "http")
+        wrapper = self.wrapper_registry.get(protocol, self.wrapper_registry["http"])
+        raw_response = wrapper.unwrap(result)
+        self.logger.debug(
+            "Unwrapped transaction result",
+            transaction_id=transaction.get("transaction_id", "-"),
+        )
+        return raw_response
