@@ -9,7 +9,8 @@ This document walks through the overall architecture, highlights the responsibil
 ## Table of Contents
 
 1. [System Overview](#system-overview)
-2. [Architecture by Module](#architecture-by-module)
+2. [How to Use Nexus](#how-to-use-nexus)
+3. [Architecture by Module](#architecture-by-module)
     - [Proxy Layer](#proxy-layer)
     - [Wrappers](#wrappers)
     - [Controllers](#controllers)
@@ -17,12 +18,12 @@ This document walks through the overall architecture, highlights the responsibil
     - [Tracers](#tracers)
     - [Utilities](#utilities)
     - [Database](#database)
-3. [Asynchronous Flow](#asynchronous-flow)
-4. [Dry-Run Behaviour](#dry-run-behaviour)
-5. [Logging, Metrics, and Feedback Loops](#logging-metrics-and-feedback-loops)
-6. [Testing Strategy](#testing-strategy)
-7. [Running the Test Suite](#running-the-test-suite)
-8. [Extensibility Notes](#extensibility-notes)
+4. [Asynchronous Flow](#asynchronous-flow)
+5. [Dry-Run Behaviour](#dry-run-behaviour)
+6. [Logging, Metrics, and Feedback Loops](#logging-metrics-and-feedback-loops)
+7. [Testing Strategy](#testing-strategy)
+8. [Running the Test Suite](#running-the-test-suite)
+9. [Extensibility Notes](#extensibility-notes)
 
 ---
 
@@ -38,6 +39,109 @@ At a high level Nexus:
 - Uses adaptive scoring in the **VPNRegistry** so future connection decisions incorporate historical performance data.
 
 Every module honours the naming ontology and dry-run toggles defined in the JSON specification, and all queues/cancellation policies are explicitly encoded through shared helper types.
+
+---
+
+## How to Use Nexus
+
+### 1. Prerequisites
+
+- Python 3.11+ (the project is tested on Python 3.13)
+- `pip` or `uv` for dependency management
+- Optional: `openvpn` binary if you plan to disable dry-run and connect to real VPN endpoints
+
+### 2. Install Dependencies
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. Prepare the Environment
+
+The configuration file `config.py` contains sensible defaults (e.g., `LISTENER_HOST`, `PROXY_PORTS`, `REGIONS_DIR`). Override them via environment variables if needed:
+
+```bash
+export NEXUS_LOG_LEVEL=DEBUG
+export NEXUS_DRY_RUN=true   # keep true for safe development
+```
+
+To populate VPN endpoint files, run the populator with a manifest (dry-run by default):
+
+```python
+from pathlib import Path
+from nexus.utilities import VPNPopulator
+
+populator = VPNPopulator(regions_dir=Path("regions"), dry_run=True)
+manifest = {"us/example.ovpn": "<sha256>"}
+await populator.sync_with_github(manifest, dry_run=True)  # plan only
+```
+
+### 4. Start the Proxy Listener (Dry-Run)
+
+```bash
+python -m nexus.proxy.proxy_listener
+```
+
+By default the listener binds to `127.0.0.1:8080` (configured per port in `config.py:PROXY_PORTS`).
+
+### 5. Issue a Test Request
+
+With the listener running in dry-run mode, you can exercise the full pipeline without real VPN connections:
+
+```bash
+curl -i http://127.0.0.1:8081/healthcheck
+```
+
+You should receive a 200 response with the original payload echoed from the dry-run executor.
+
+### 6. Inspect Metrics and History
+
+The controllers expose aggregated metrics for monitoring or debugging:
+
+```python
+import asyncio
+from nexus.controllers.transaction_controller import TransactionController
+
+async def show_metrics():
+    controller = TransactionController()
+    await controller.start()
+    metrics = await controller.transaction_metrics()
+    print(metrics)
+
+asyncio.run(show_metrics())
+```
+
+Similarly, connection-level aggregates are available through the `ConnectionTracer` instance attached to `ConnectionController`.
+
+### 7. Toggle Dry-Run (Advanced)
+
+To execute real VPN connections:
+
+1. Populate credentials via `CredentialsStore.set_credentials(endpoint_id, username, password)`.
+2. Ensure `.ovpn` files exist under `regions/<region>/<ip>.ovpn`.
+3. Set `dry_run=False` when instantiating controllers/executors or by calling `set_dry_run(False)` on the top-level `ProxyController` or `ProxyListener`.
+
+> **Warning:** Real connections spawn subprocesses and expect OpenVPN binaries to be available. Exercise caution and test in controlled environments.
+
+### 8. Collect Logs
+
+- Console: structured, colourised output through Loguru.
+- Files: `nexus_info.log` and `nexus_debug.log` rotate automatically (configurable via env vars).
+
+Use these logs to trace transaction IDs end-to-end.
+
+### 9. Shut Down Cleanly
+
+Invoke controller shutdown hooks to flush queues and stop background workers:
+
+```python
+await proxy_listener.stop_gracefully()
+await transaction_controller.shutdown()
+```
+
+This ensures tracer queues are drained and the SQLite handler closes cleanly.
 
 ---
 
@@ -189,4 +293,3 @@ The project avoids absolute paths (relative to `transaction_system/regions`) and
 ## Summary
 
 Nexus encapsulates a fully asynchronous transaction pipeline with deterministic queuing, adaptive retries, and telemetry-first design. The dry-run default makes it safe to iterate rapidly, while the structured tracer/database layers ensure future production deployments can capture the high-fidelity metrics required for intelligent routing and diagnostics.
-
