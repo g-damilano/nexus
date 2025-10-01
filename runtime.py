@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+from pathlib import Path
 from typing import Dict, Iterable, Optional
 
 from nexus.config import LISTENER_HOST, PROXY_PORTS
@@ -17,6 +18,9 @@ from nexus.utilities.logger import Logger
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.database.db_handler import DBHandler, DBMapper
 from nexus.wrappers.http_wrapper import HTTPWrapper
+from nexus.observability.prometheus import PrometheusCollector
+from nexus.observability.metrics_server import MetricsServer
+from nexus.runtime_config import RuntimeConfig
 
 
 class NexusRuntime:
@@ -39,6 +43,10 @@ class NexusRuntime:
         db_handler: Optional[DBHandler] = None,
         credentials_store: Optional[CredentialsStore] = None,
         logger: Optional[Logger] = None,
+        enable_metrics_server: bool = False,
+        metrics_server_host: str = "127.0.0.1",
+        metrics_server_port: int = 8001,
+        prometheus_collector: Optional[PrometheusCollector] = None,
     ) -> None:
         self.host = host
         self.port_map = dict(port_map or PROXY_PORTS)
@@ -55,11 +63,20 @@ class NexusRuntime:
             dry_run=dry_run,
             db_handler=self.db_handler,
             db_mapper=self.db_mapper,
+            prometheus_collector=self.prometheus_collector,
         )
         self.connection_executor = ConnectionExecutor(
             credentials_store=self.credentials_store,
             dry_run=dry_run,
         )
+
+        self.prometheus_collector = prometheus_collector or (
+            PrometheusCollector() if enable_metrics_server else None
+        )
+        self.enable_metrics_server = enable_metrics_server
+        self.metrics_server_host = metrics_server_host
+        self.metrics_server_port = metrics_server_port
+        self._metrics_server: Optional[MetricsServer] = None
 
         self._connection_tracers: Dict[str, ConnectionTracer] = {}
         self._controllers: Dict[int, ProxyController] = {}
@@ -95,7 +112,21 @@ class NexusRuntime:
         await asyncio.gather(*(listener.start() for listener in self._listeners.values()))
         self._metrics_task = asyncio.create_task(self._metrics_loop(), name="nexus-metrics-loop")
         self._started = True
-        self.logger.info("Nexus runtime started", host=self.host, ports=list(self.port_map.keys()), dry_run=self.dry_run)
+        if self.enable_metrics_server and self.prometheus_collector:
+            self._metrics_server = MetricsServer(
+                self.prometheus_collector,
+                host=self.metrics_server_host,
+                port=self.metrics_server_port,
+            )
+            port = await self._metrics_server.start_http_server()
+            self.logger.info("Metrics server listening", host=self.metrics_server_host, port=port)
+
+        self.logger.info(
+            "Nexus runtime started",
+            host=self.host,
+            ports=list(self.port_map.keys()),
+            dry_run=self.dry_run,
+        )
 
     async def run_forever(self) -> None:
         await self.start()
@@ -109,6 +140,10 @@ class NexusRuntime:
             self._metrics_task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
                 await self._metrics_task
+
+        if self._metrics_server:
+            await self._metrics_server.stop()
+            self._metrics_server = None
 
         await asyncio.gather(*(listener.stop() for listener in self._listeners.values()), return_exceptions=True)
 
@@ -133,6 +168,7 @@ class NexusRuntime:
                 dry_run=self.dry_run,
                 db_handler=self.db_handler,
                 db_mapper=self.db_mapper,
+                prometheus_collector=self.prometheus_collector,
             )
             self._connection_tracers[region] = tracer
         return tracer
@@ -170,3 +206,18 @@ class NexusRuntime:
     @property
     def listeners(self) -> Iterable[ProxyListener]:
         return self._listeners.values()
+
+    # ------------------------------------------------------------------
+    # Construction helpers
+    @classmethod
+    def from_config(cls, path: str | Path) -> "NexusRuntime":
+        cfg = RuntimeConfig.load(path)
+        return cls(
+            host=cfg.host,
+            port_map=cfg.port_map,
+            dry_run=cfg.dry_run,
+            metrics_interval=cfg.metrics_interval,
+            enable_metrics_server=cfg.metrics_server.enabled,
+            metrics_server_host=cfg.metrics_server.host,
+            metrics_server_port=cfg.metrics_server.port,
+        )

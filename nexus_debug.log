@@ -49099,3 +49099,46 @@
 2025-10-01T22:07:37.986 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=-                | dry_run=True  | Loaded VPN endpoints
 2025-10-01T22:07:37.993 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=-                | dry_run=True  | Loaded VPN endpoints
 2025-10-01T22:07:37.995 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=test-region:1-2-3-4 | dry_run=True  | Selected endpoint
+2025-10-01T22:19:59.936 | WARNING  | TransactionController    | tx=tx-001                               | endpoint=-                | dry_run=True  | Transaction attempt failed
+2025-10-01T22:19:59.939 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T22:19:59.949 | WARNING  | ConnectionController:region | tx=tx-connection                        | endpoint=region:one       | dry_run=True  | Connection failure
+2025-10-01T22:19:59.955 | DEBUG    | ConnectionController:region | tx=tx-connection                        | endpoint=region:two       | dry_run=True  | Connection success
+2025-10-01T22:19:59.958 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=True  | Controller shutdown complete
+2025-10-01T22:19:59.975 | DEBUG    | TransactionTracer        | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker started
+2025-10-01T22:19:59.993 | DEBUG    | TransactionTracer        | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker stopped
+2025-10-01T22:20:00.028 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker started
+2025-10-01T22:20:00.047 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker stopped
+2025-10-01T22:20:00.095 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker started
+2025-10-01T22:20:00.100 | WARNING  | ConnectionController:region | tx=tx-1                                 | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T22:20:00.105 | DEBUG    | ConnectionController:region | tx=tx-1                                 | endpoint=region:second    | dry_run=False | Connection success
+2025-10-01T22:20:00.108 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:00.111 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker stopped
+2025-10-01T22:20:00.118 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker started
+2025-10-01T22:20:00.120 | WARNING  | ConnectionController:region | tx=tx-fail                              | endpoint=region:first     | dry_run=False | Connection failure
+2025-10-01T22:20:00.123 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:00.125 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=True  | Tracer worker stopped
+2025-10-01T22:20:00.144 | DEBUG    | ConnectionExecutor       | tx=tx                                   | endpoint=region:example   | dry_run=True  | Dry-run perform_connection
+2025-10-01T22:20:00.195 | DEBUG    | ProxyController          | tx=cf7f3ca2-38b0-4b32-a9cd-fb279bd1e73a | endpoint=-                | dry_run=False | Wrapped transaction
+2025-10-01T22:20:00.197 | DEBUG    | TransactionTracer        | tx=-                                    | endpoint=-                | dry_run=False | Tracer worker started
+2025-10-01T22:20:00.201 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=False | Tracer worker started
+2025-10-01T22:20:00.204 | DEBUG    | ConnectionController:region | tx=cf7f3ca2-38b0-4b32-a9cd-fb279bd1e73a | endpoint=region:test-endpoint | dry_run=False | Connection success
+2025-10-01T22:20:00.208 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:00.215 | INFO     | ConnectionController:region | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:00.220 | DEBUG    | TransactionTracer        | tx=-                                    | endpoint=-                | dry_run=False | Tracer worker stopped
+2025-10-01T22:20:00.226 | DEBUG    | ConnectionTracer         | tx=-                                    | endpoint=-                | dry_run=False | Tracer worker stopped
+2025-10-01T22:20:00.247 | DEBUG    | ProxyController          | tx=b873f022-1374-42ee-be73-ab158cd1dd64 | endpoint=-                | dry_run=True  | Wrapped transaction
+2025-10-01T22:20:01.283 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=-                | dry_run=False | Loaded VPN endpoints
+2025-10-01T22:20:01.295 | DEBUG    | ProxyExecutor            | tx=abc                                  | endpoint=-                | dry_run=True  | Dry-run proxy execution
+2025-10-01T22:20:01.308 | DEBUG    | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | Processing inbound request
+2025-10-01T22:20:01.311 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | ProxyListener stopped
+2025-10-01T22:20:01.320 | WARNING  | ProxyListener            | tx=-                                    | endpoint=-                | dry_run=True  | Proxy queue dropped request
+2025-10-01T22:20:01.328 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:01.338 | WARNING  | TransactionController    | tx=tx-retry                             | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T22:20:01.347 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:01.363 | WARNING  | TransactionController    | tx=tx-fail                              | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T22:20:01.367 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:01.387 | WARNING  | TransactionController    | tx=tx-timeout                           | endpoint=-                | dry_run=False | Transaction attempt failed
+2025-10-01T22:20:01.391 | INFO     | TransactionController    | tx=-                                    | endpoint=-                | dry_run=False | Controller shutdown complete
+2025-10-01T22:20:01.401 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=-                | dry_run=True  | Loaded VPN endpoints
+2025-10-01T22:20:01.411 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=-                | dry_run=True  | Loaded VPN endpoints
+2025-10-01T22:20:01.413 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=test-region:1-2-3-4 | dry_run=True  | Selected endpoint

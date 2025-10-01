@@ -9,6 +9,7 @@ from nexus.database.db_handler import DBHandler, DBMapper
 from nexus.logger import get_logger
 from nexus.tracers.base_tracer import BaseTracer
 from nexus.utils.async_tools import QueuePolicy
+from nexus.observability.prometheus import PrometheusCollector
 
 
 class TransactionTracer(BaseTracer):
@@ -20,6 +21,7 @@ class TransactionTracer(BaseTracer):
         dry_run: bool = True,
         db_mapper: Optional[DBMapper] = None,
         db_handler: Optional[DBHandler] = None,
+        prometheus_collector: Optional[PrometheusCollector] = None,
     ) -> None:
         super().__init__(name=self.__class__.__name__, queue_policy=self.queue_policy, dry_run=dry_run)
         self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
@@ -29,6 +31,7 @@ class TransactionTracer(BaseTracer):
         self._metrics = defaultdict(int)
         self._latency_total: float = 0.0
         self._recent_results: Deque[Dict[str, Any]] = deque(maxlen=256)
+        self._prometheus = prometheus_collector
 
     async def record_transaction_attempt(self, attempt: Dict[str, Any]) -> bool:
         attempt.setdefault("timestamp", datetime.now(timezone.utc).isoformat())
@@ -80,6 +83,10 @@ class TransactionTracer(BaseTracer):
         else:
             self._metrics["errors"] += 1
         self._recent_results.append(result)
+        if self._prometheus:
+            latency = result.get("latency_ms", 0.0)
+            success = status == "success"
+            self._prometheus.observe_transaction(latency_ms=float(latency or 0.0), success=success)
         await self._persist_result(result)
 
     async def _persist_attempt(self, attempt: Dict[str, Any]) -> None:

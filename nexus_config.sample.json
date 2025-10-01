@@ -1,0 +1,14 @@
+{
+  "host": "0.0.0.0",
+  "dry_run": true,
+  "metrics_interval": 30.0,
+  "port_map": {
+    "8081": "us",
+    "8082": "uk"
+  },
+  "metrics_server": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 9000
+  }
+}

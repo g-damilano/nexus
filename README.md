@@ -81,7 +81,7 @@ await populator.sync_with_github(manifest, dry_run=True)  # plan only
 ### 4. Start the Orchestrated Runtime (Dry-Run)
 
 The `NexusRuntime` class wires every module together and spins up a listener for
-each configured port:
+each configured port. A minimal bootstrap script looks like:
 
 ```python
 import asyncio
@@ -99,7 +99,34 @@ async def main():
 asyncio.run(main())
 ```
 
-### 5. Issue a Test Request
+### 5. Load Settings from a Configuration File
+
+For long-running deployments create a JSON configuration (see
+`nexus_config.sample.json`) and load it via `NexusRuntime.from_config`:
+
+```python
+import asyncio
+from nexus.runtime import NexusRuntime
+
+async def main():
+    runtime = NexusRuntime.from_config("/etc/nexus/config.json")
+    await runtime.run_forever()
+
+asyncio.run(main())
+```
+
+Configuration keys:
+
+- `host`: bind address for all proxy listeners.
+- `dry_run`: default dry-run flag.
+- `metrics_interval`: seconds between telemetry snapshots.
+- `port_map`: mapping of exposed proxy ports to logical regions.
+- `metrics_server`: `{ "enabled": bool, "host": str, "port": int }` for
+  Prometheus scraping. When enabled, install and configure Prometheus (for
+  scraping) and Grafana (for dashboards) so the exported metrics can be
+  consumed.
+
+### 6. Issue a Test Request
 
 With the listener running in dry-run mode, you can exercise the full pipeline without real VPN connections:
 
@@ -109,7 +136,7 @@ curl -i http://127.0.0.1:8081/healthcheck
 
 You should receive a 200 response with the original payload echoed from the dry-run executor.
 
-### 6. Inspect Metrics and History
+### 7. Inspect Metrics and History
 
 The controllers expose aggregated metrics for monitoring or debugging:
 
@@ -128,7 +155,7 @@ asyncio.run(show_metrics())
 
 Similarly, connection-level aggregates are available through the `ConnectionTracer` instance attached to `ConnectionController`.
 
-### 7. Toggle Dry-Run (Advanced)
+### 8. Toggle Dry-Run (Advanced)
 
 To execute real VPN connections:
 
@@ -138,14 +165,17 @@ To execute real VPN connections:
 
 > **Warning:** Real connections spawn subprocesses and expect OpenVPN binaries to be available. Exercise caution and test in controlled environments.
 
-### 8. Collect Logs
+### 9. Collect Logs & Metrics
 
 - Console: structured, colourised output through Loguru.
 - Files: `nexus_info.log` and `nexus_debug.log` rotate automatically (configurable via env vars).
+- Metrics: when the metrics server is enabled, Prometheus can scrape
+  `http://<metrics-host>:<metrics-port>/` and Grafana can visualise those time
+  series (`nexus_connection_*`, `nexus_transaction_*`).
 
 Use these logs to trace transaction IDs end-to-end.
 
-### 9. Shut Down Cleanly
+### 10. Shut Down Cleanly
 
 When using `NexusRuntime`, call `await runtime.stop()` to close listeners,
 drain controller queues, and stop tracer workers. If you instantiated modules
@@ -233,6 +263,46 @@ Queues (`AsyncQueue`) enforce module-specific `max_size`, `concurrency`, and `ba
 
 ---
 
+## Request Flow Diagram
+
+```mermaid
+flowchart LR
+    A[Client Request] -->|HTTP/SOCKS| B(ProxyListener)
+    B --> C{Queue Policy}
+    C -->|accepted| D[ProxyController.wrap_transaction]
+    D --> E[TransactionController.receive_wrapped_transaction]
+    E --> F{Retry & Timeout}
+    F -->|dispatch| G[TransactionExecutor.execute_transaction]
+    G --> H[ConnectionController.queue_transaction]
+    H --> I[ConnectionExecutor.perform_connection]
+    I --> J[ConnectionController.report_result]
+    J --> K[ConnectionTracer.record_connection_status]
+    J --> L[TransactionController.receive_execution_result]
+    L --> M[TransactionTracer.record_transaction_result]
+    L --> N[ProxyController.unwrap_result]
+    N --> O[ProxyListener.send_response]
+
+    K --> P[VPNRegistry.update_scoring_metrics]
+    M --> Q[TransactionController.transaction_metrics]
+
+    subgraph Observability
+        K -.-> R[Prometheus Collector]
+        M -.-> R
+        R -.-> S[Metrics Server / Prometheus]
+    end
+
+    subgraph Feedback
+        P -.-> H
+        Q -.-> F
+    end
+```
+
+The diagram captures the primary control-flow, the observability branch feeding
+Prometheus/Grafana, and the feedback loops that adjust endpoint selection and
+retry policies based on accumulated telemetry.
+
+---
+
 ## Dry-Run Behaviour
 
 Dry-run switches are available on every major module. When `dry_run=True` (default):
@@ -296,6 +366,45 @@ Logs are emitted to the console and written to rotating files in the repository 
 - **Observability Pipelines**: Supply a Prometheus collector to `ConnectionTracer` or bind additional sinks through the metric callback hook.
 
 The project avoids absolute paths (relative to `transaction_system/regions`) and adheres to consistent camelCase naming so new modules can integrate without violating the ontology.
+
+---
+
+## Running as a Daemon
+
+To operate Nexus as a background service on a dedicated host:
+
+1. Copy `nexus_config.sample.json` to `/etc/nexus/config.json` (or another
+   writable location) and adjust the port map, dry-run flag, and metrics server.
+2. Create a virtual environment and install dependencies as described above.
+3. Author a service script that loads the configuration via
+   `NexusRuntime.from_config`. A simple `systemd` unit might look like:
+
+   ```ini
+   [Unit]
+   Description=Nexus Transaction Router
+   After=network.target
+
+   [Service]
+   WorkingDirectory=/opt/nexus
+   ExecStart=/opt/nexus/.venv/bin/python -m nexus.runtime_service /etc/nexus/config.json
+   Restart=on-failure
+   User=nexus
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+   where `nexus/runtime_service.py` is a tiny wrapper that reads the config and
+   calls `run_forever()`.
+4. Enable the metrics server (`"metrics_server": {"enabled": true, ...}`) and
+   point Prometheus at `http://<server>:<port>/`. Grafana dashboards can then
+   visualise the exported `nexus_*` metrics.
+5. Update credentials or port mappings by editing the configuration file and
+   restarting the service. The runtime rehydrates all dependencies on startup so
+   the service autonomously maintains its state across restarts.
+
+With these steps the runtime behaves like a daemon, brokering requests from
+client machines and continuously exposing observability endpoints.
 
 ---
 
