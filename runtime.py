@@ -58,6 +58,10 @@ class NexusRuntime:
         self.db_mapper = DBMapper()
         self.credentials_store = credentials_store or CredentialsStore(dry_run=dry_run)
 
+        self.prometheus_collector = prometheus_collector or (
+            PrometheusCollector() if enable_metrics_server else None
+        )
+
         self.vpn_registry = VPNRegistry(dry_run=dry_run)
         self.transaction_tracer = TransactionTracer(
             dry_run=dry_run,
@@ -68,10 +72,6 @@ class NexusRuntime:
         self.connection_executor = ConnectionExecutor(
             credentials_store=self.credentials_store,
             dry_run=dry_run,
-        )
-
-        self.prometheus_collector = prometheus_collector or (
-            PrometheusCollector() if enable_metrics_server else None
         )
         self.enable_metrics_server = enable_metrics_server
         self.metrics_server_host = metrics_server_host
