@@ -120,7 +120,11 @@ Configuration keys:
 - `host`: bind address for all proxy listeners.
 - `dry_run`: default dry-run flag.
 - `metrics_interval`: seconds between telemetry snapshots.
-- `port_map`: mapping of exposed proxy ports to logical regions.
+- `port_map`: mapping of exposed proxy ports to logical regions. The value on
+  the right-hand side must exactly match a directory name under `regions/`
+  (including spaces and casing) so the registry can locate the associated
+  `.ovpn` profiles. Run `ls regions` to discover the available names before
+  wiring a new port.
 - `metrics_server`: `{ "enabled": bool, "host": str, "port": int }` for
   Prometheus scraping. When enabled, install and configure Prometheus (for
   scraping) and Grafana (for dashboards) so the exported metrics can be
