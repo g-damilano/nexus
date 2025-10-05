@@ -1,0 +1,12 @@
+# Ignore Python bytecode cache directories everywhere
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+build/
+dist/
+.DS_Store
