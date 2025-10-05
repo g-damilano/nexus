@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, Optional, Tuple
 
 from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
 
@@ -37,6 +38,7 @@ class RuntimeConfig:
         default_factory=lambda: {int(k): [int(v) for v in values] for k, values in PROXY_PORT_REDISTRIBUTION.items()}
     )
     metrics_server: MetricsServerConfig = field(default_factory=MetricsServerConfig)
+    credentials: Dict[str, Tuple[str, str]] = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Path | str) -> "RuntimeConfig":
@@ -74,6 +76,71 @@ class RuntimeConfig:
             port=int(metrics_data.get("port", 8001)),
         )
 
+        credentials_section = data.get("credentials") or {}
+        credential_entries = credentials_section.get("entries") or []
+        credentials: Dict[str, Tuple[str, str]] = {}
+        if credential_entries:
+            decrypt_key: Optional[str] = None
+            requires_decryption = any(
+                "username_encrypted" in entry or "password_encrypted" in entry
+                for entry in credential_entries
+            )
+            if requires_decryption:
+                decrypt_key = credentials_section.get("fernet_key")
+                if decrypt_key is None:
+                    key_path_value = credentials_section.get("fernet_key_file")
+                    if key_path_value:
+                        key_path = Path(str(key_path_value))
+                        try:
+                            decrypt_key = key_path.read_text(encoding="utf-8").strip()
+                        except OSError as exc:  # pragma: no cover - configuration error path
+                            raise ValueError(
+                                f"Unable to read Fernet key from '{key_path}'."
+                            ) from exc
+                if decrypt_key is None:
+                    env_name = credentials_section.get("fernet_key_env", "NEXUS_CREDENTIAL_KEY")
+                    decrypt_key = os.getenv(env_name)
+                    if decrypt_key is None:
+                        raise ValueError(
+                            "Encrypted credentials provided but Fernet key was not found. "
+                            "Set 'fernet_key' or expose the environment variable configured via "
+                            "'fernet_key_env'."
+                        )
+
+            for entry in credential_entries:
+                endpoint = entry.get("endpoint") or entry.get("vpn_endpoint") or entry.get("id")
+                if not endpoint:
+                    raise ValueError("Each credential entry must define an 'endpoint' identifier")
+
+                username = entry.get("username")
+                password = entry.get("password")
+
+                encrypted_username = entry.get("username_encrypted")
+                encrypted_password = entry.get("password_encrypted")
+
+                if encrypted_username:
+                    if decrypt_key is None:
+                        raise ValueError("Encrypted username provided without configuring a Fernet key")
+                    try:
+                        username = decrypt_secret(str(encrypted_username), decrypt_key)
+                    except SecretDecryptionError as exc:
+                        raise ValueError("Failed to decrypt username for endpoint '%s'" % endpoint) from exc
+
+                if encrypted_password:
+                    if decrypt_key is None:
+                        raise ValueError("Encrypted password provided without configuring a Fernet key")
+                    try:
+                        password = decrypt_secret(str(encrypted_password), decrypt_key)
+                    except SecretDecryptionError as exc:
+                        raise ValueError("Failed to decrypt password for endpoint '%s'" % endpoint) from exc
+
+                if username is None or password is None:
+                    raise ValueError(
+                        "Credential entry for endpoint '%s' must define a username and password" % endpoint
+                    )
+
+                credentials[str(endpoint)] = (str(username), str(password))
+
         return cls(
             host=str(data.get("host", LISTENER_HOST)),
             dry_run=bool(data.get("dry_run", True)),
@@ -84,6 +151,7 @@ class RuntimeConfig:
                 for k, values in PROXY_PORT_REDISTRIBUTION.items()
             },
             metrics_server=metrics_config,
+            credentials=credentials,
         )
 
     def to_dict(self) -> dict:
