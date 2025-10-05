@@ -1,14 +1,16 @@
 """ProxyController implementation matching the Nexus specification."""
 from __future__ import annotations
 
+import random
 from datetime import datetime, timezone
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Dict, Iterable, Optional, Sequence
 
 from nexus.controllers.base_controller import BaseController
 from nexus.controllers.connection_controller import ConnectionController
 from nexus.controllers.transaction_controller import TransactionController
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.executors.transaction_executor import TransactionExecutor
+from nexus.config import PROXY_PORT_REDISTRIBUTION
 from nexus.logger import get_logger
 from nexus.proxy.proxy_executor import ProxyExecutor
 from nexus.tracers.connection_tracer import ConnectionTracer
@@ -31,6 +33,8 @@ class ProxyController(BaseController):
         vpn_registry: Optional[VPNRegistry] = None,
         connection_executor: Optional[ConnectionExecutor] = None,
         connection_tracer_factory: Optional[Callable[[str], ConnectionTracer]] = None,
+        port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
+        redistribution_selector: Optional[Callable[[Sequence[int]], int]] = None,
         dry_run: bool = True,
     ) -> None:
         super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
@@ -41,6 +45,14 @@ class ProxyController(BaseController):
         self.transaction_tracer = transaction_tracer or TransactionTracer(dry_run=dry_run)
         self._connection_tracer_factory = connection_tracer_factory
         self._connection_controllers: Dict[str, ConnectionController] = {}
+        self._port_redistribution: Dict[int, Sequence[int]] = {
+            int(ingress): tuple(int(port) for port in targets)
+            for ingress, targets in (port_redistribution or PROXY_PORT_REDISTRIBUTION).items()
+            if targets
+        }
+        self._redistribution_selector = redistribution_selector or (
+            lambda options: random.choice(list(options))
+        )
         self.transaction_executor = TransactionExecutor(dry_run=dry_run)
         self.transaction_executor.set_connection_controller_factory(self._connection_controller_for_transaction)
         self.transaction_controller = TransactionController(
@@ -67,7 +79,8 @@ class ProxyController(BaseController):
         port: Optional[int] = None,
     ) -> Dict[str, Any]:
         wrapper = self._select_wrapper(raw_request)
-        transaction = wrapper.wrap(raw_request, port=port)
+        routed_port = self._resolve_route_port(port)
+        transaction = wrapper.wrap(raw_request, port=routed_port)
         transaction.setdefault("request_id", transaction["transaction_id"])
         metadata = transaction.setdefault("wrap_metadata", {})
         metadata.setdefault("idempotency", True)
@@ -75,8 +88,13 @@ class ProxyController(BaseController):
         metadata.setdefault("transaction_retries", metadata.get("max_retries", 3))
         metadata.setdefault("per_vpn_retry", 2)
         transaction.setdefault("protocol", raw_request.get("protocol", "http"))
-        if port is not None:
-            region = self.vpn_registry.resolve_region_for_port(port)
+        ingress_port = port
+        effective_port = transaction.get("proxy_port_route", routed_port)
+        if ingress_port is not None:
+            transaction.setdefault("ingress_port", ingress_port)
+        region_port = effective_port if effective_port is not None else ingress_port
+        if region_port is not None:
+            region = self.vpn_registry.resolve_region_for_port(region_port)
             if region:
                 transaction.setdefault("region", region)
         request_method = transaction.get("request", {}).get("method", "GET").upper()
@@ -86,14 +104,16 @@ class ProxyController(BaseController):
             {
                 "stage": "proxy.wrap",
                 "timestamp": datetime.now(timezone.utc).isoformat(),
-                "port": port,
+                "ingress_port": ingress_port,
+                "proxy_port_route": effective_port,
             }
         )
         self.logger.debug(
             "Wrapped transaction",
             transaction_id=transaction["transaction_id"],
             endpoint="-",
-            port=port,
+            ingress_port=ingress_port,
+            proxy_port=effective_port,
         )
         return transaction
 
@@ -116,6 +136,39 @@ class ProxyController(BaseController):
             )
             self._connection_controllers[region] = controller
         return controller
+
+    def _resolve_route_port(self, ingress_port: Optional[int]) -> Optional[int]:
+        if ingress_port is None:
+            return None
+        targets = self._port_redistribution.get(ingress_port)
+        if not targets:
+            return ingress_port
+        valid_targets = [
+            port for port in targets if self.vpn_registry.resolve_region_for_port(port) is not None
+        ]
+        if not valid_targets:
+            self.logger.warning(
+                "Redistribution target list has no valid proxy ports",
+                ingress_port=ingress_port,
+            )
+            return ingress_port
+        try:
+            chosen = self._redistribution_selector(valid_targets)
+        except Exception as exc:  # pragma: no cover - defensive guard
+            self.logger.exception(
+                "Failed to select redistribution target",
+                ingress_port=ingress_port,
+                error=str(exc),
+            )
+            return ingress_port
+        if chosen not in valid_targets:
+            self.logger.warning(
+                "Selector returned invalid redistribution target",
+                ingress_port=ingress_port,
+                chosen=chosen,
+            )
+            return ingress_port
+        return int(chosen)
 
     async def execute_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         transaction_id = transaction.get("transaction_id", "-")

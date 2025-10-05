@@ -20,6 +20,12 @@ PROXY_MAX_PORT = 8100    # max port
 LOG_LEVEL = "DEBUG"
 
 PROXY_PORTS = {8081: 'us', 8082: 'uk'}  # port -> region mapping
+
+# Optional mapping of ingress ports to a pool of egress proxy ports. When a
+# request is received on the ingress port the controller will randomly select
+# one of the target ports to forward the transaction to, enabling a single
+# public endpoint to fan out across multiple VPN regions.
+PROXY_PORT_REDISTRIBUTION = {}
 LISTENER_HOST = '127.0.0.1'
 DEFAULT_TIMEOUT = 10
 import os

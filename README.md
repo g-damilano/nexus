@@ -10,7 +10,8 @@ This document walks through the overall architecture, highlights the responsibil
 
 1. [System Overview](#system-overview)
 2. [How to Use Nexus](#how-to-use-nexus)
-3. [Architecture by Module](#architecture-by-module)
+3. [Nexus CLI](#nexus-cli)
+4. [Architecture by Module](#architecture-by-module)
     - [Proxy Layer](#proxy-layer)
     - [Wrappers](#wrappers)
     - [Controllers](#controllers)
@@ -18,12 +19,12 @@ This document walks through the overall architecture, highlights the responsibil
     - [Tracers](#tracers)
     - [Utilities](#utilities)
     - [Database](#database)
-4. [Asynchronous Flow](#asynchronous-flow)
-5. [Dry-Run Behaviour](#dry-run-behaviour)
-6. [Logging, Metrics, and Feedback Loops](#logging-metrics-and-feedback-loops)
-7. [Testing Strategy](#testing-strategy)
-8. [Running the Test Suite](#running-the-test-suite)
-9. [Extensibility Notes](#extensibility-notes)
+5. [Asynchronous Flow](#asynchronous-flow)
+6. [Dry-Run Behaviour](#dry-run-behaviour)
+7. [Logging, Metrics, and Feedback Loops](#logging-metrics-and-feedback-loops)
+8. [Testing Strategy](#testing-strategy)
+9. [Running the Test Suite](#running-the-test-suite)
+10. [Extensibility Notes](#extensibility-notes)
 
 ---
 
@@ -121,6 +122,10 @@ Configuration keys:
 - `dry_run`: default dry-run flag.
 - `metrics_interval`: seconds between telemetry snapshots.
 - `port_map`: mapping of exposed proxy ports to logical regions.
+- `port_redistribution`: optional mapping of ingress ports to a list of proxy
+  ports that should receive redistributed traffic. When set, any request that
+  lands on the ingress port is reassigned to one of the target ports at random,
+  allowing a single public endpoint to fan out across multiple VPN backends.
 - `metrics_server`: `{ "enabled": bool, "host": str, "port": int }` for
   Prometheus scraping. When enabled, install and configure Prometheus (for
   scraping) and Grafana (for dashboards) so the exported metrics can be
@@ -181,6 +186,35 @@ When using `NexusRuntime`, call `await runtime.stop()` to close listeners,
 drain controller queues, and stop tracer workers. If you instantiated modules
 manually, invoke each controller's `shutdown()` method and `ProxyListener.stop()`
 to ensure orderly teardown.
+
+---
+
+## Nexus CLI
+
+To simplify day-to-day operations, Nexus provides a single command-line
+interface that walks you through configuring, bootstrapping, and supervising the
+runtime. Invoke it via the module entry point (from the project root run
+`PYTHONPATH=. python -m nexus.cli`) or directly execute the script:
+
+```bash
+python cli.py --help
+```
+
+Key subcommands:
+
+- `setup`: create a default `nexus_config.json` and ensure supporting
+  directories (e.g., logs) exist. Use `--force` to overwrite an existing file.
+- `configure`: launch an interactive wizard (or honour CLI flags when run with
+  `--non-interactive`) to customise ports, redistribution, metrics, and dry-run
+  preferences.
+- `run`: start the runtime once using the specified configuration file.
+- `autorun`: continuously supervise the runtime and restart it after unexpected
+  exits. Flags such as `--restart-delay` and `--max-restarts` control the
+  supervisor's behaviour.
+
+All commands honour `--config` to select an alternative configuration path,
+making it easy to manage multiple environments. Replace `python cli.py` with
+`PYTHONPATH=. python -m nexus.cli` if you prefer module-style invocation.
 
 ---
 

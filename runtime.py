@@ -6,7 +6,7 @@ import contextlib
 from pathlib import Path
 from typing import Dict, Iterable, Optional
 
-from nexus.config import LISTENER_HOST, PROXY_PORTS
+from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
 from nexus.logger import get_logger
 from nexus.proxy.proxy_controller import ProxyController
 from nexus.proxy.proxy_listener import ProxyListener
@@ -38,6 +38,7 @@ class NexusRuntime:
         *,
         host: str = LISTENER_HOST,
         port_map: Optional[Dict[int, str]] = None,
+        port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
         dry_run: bool = True,
         metrics_interval: float = 30.0,
         db_handler: Optional[DBHandler] = None,
@@ -50,6 +51,11 @@ class NexusRuntime:
     ) -> None:
         self.host = host
         self.port_map = dict(port_map or PROXY_PORTS)
+        self.port_redistribution = {
+            int(ingress): tuple(int(port) for port in targets)
+            for ingress, targets in (port_redistribution or PROXY_PORT_REDISTRIBUTION).items()
+            if targets
+        }
         self.dry_run = dry_run
         self.metrics_interval = metrics_interval
         self.logger = logger or get_logger("NexusRuntime", dry_run=dry_run)
@@ -98,6 +104,7 @@ class NexusRuntime:
                 connection_executor=self.connection_executor,
                 transaction_tracer=self.transaction_tracer,
                 connection_tracer_factory=self._connection_tracer_for_region,
+                port_redistribution=self.port_redistribution,
                 dry_run=self.dry_run,
             )
             listener = ProxyListener(
@@ -215,6 +222,7 @@ class NexusRuntime:
         return cls(
             host=cfg.host,
             port_map=cfg.port_map,
+            port_redistribution=cfg.port_redistribution,
             dry_run=cfg.dry_run,
             metrics_interval=cfg.metrics_interval,
             enable_metrics_server=cfg.metrics_server.enabled,
