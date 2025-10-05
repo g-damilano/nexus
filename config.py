@@ -19,7 +19,11 @@ PROXY_MAX_PORT = 8100    # max port
 # Logging
 LOG_LEVEL = "DEBUG"
 
-PROXY_PORTS = {8081: 'us', 8082: 'uk'}  # port -> region mapping
+PROXY_PORTS = {
+    PROXY_PORT_START: "US East",
+    PROXY_PORT_START + 1: "UK London",
+    PROXY_PORT_START + 2: "Italy",
+}  # port -> region mapping
 
 # Optional mapping of ingress ports to a pool of egress proxy ports. When a
 # request is received on the ingress port the controller will randomly select
