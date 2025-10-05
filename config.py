@@ -19,12 +19,13 @@ PROXY_MAX_PORT = 8100    # max port
 # Logging
 LOG_LEVEL = "DEBUG"
 
-# Port -> region mapping.
-#
-# The region string **must** match the name of a directory under ``regions``
-# so the registry can discover the available ``.ovpn`` profiles. Use the exact
-# casing and spacing from the folder names (for example ``"US East"``).
-PROXY_PORTS = {8081: "US East", 8082: "UK London"}
+PROXY_PORTS = {8081: 'us', 8082: 'uk'}  # port -> region mapping
+
+# Optional mapping of ingress ports to a pool of egress proxy ports. When a
+# request is received on the ingress port the controller will randomly select
+# one of the target ports to forward the transaction to, enabling a single
+# public endpoint to fan out across multiple VPN regions.
+PROXY_PORT_REDISTRIBUTION = {}
 LISTENER_HOST = '127.0.0.1'
 DEFAULT_TIMEOUT = 10
 import os

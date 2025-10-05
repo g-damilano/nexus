@@ -6,6 +6,9 @@
     "8081": "US East",
     "8082": "UK London"
   },
+  "port_redistribution": {
+    "8090": [8081, 8082]
+  },
   "metrics_server": {
     "enabled": true,
     "host": "0.0.0.0",

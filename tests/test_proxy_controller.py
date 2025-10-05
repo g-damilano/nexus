@@ -45,6 +45,10 @@ async def test_wrap_transaction_injects_defaults(monkeypatch):
     assert tx["region"] == "test-region"
     assert tx["wrap_metadata"]["max_retries"] == 3
     assert tx["history"]
+    assert tx["ingress_port"] == 8081
+    history_entry = tx["history"][-1]
+    assert history_entry["ingress_port"] == 8081
+    assert history_entry["proxy_port_route"] == 8081
 
 
 @pytest.mark.asyncio
@@ -68,3 +72,47 @@ async def test_execute_transaction_records_history():
     assert out == result
     assert any(entry["stage"] == "proxy.execute" for entry in tx["history"])
     assert stub_executor.calls == 1
+
+
+@pytest.mark.asyncio
+async def test_wrap_transaction_redistributes_port():
+    class MappingRegistry:
+        def __init__(self, mapping):
+            self.mapping = mapping
+
+        def resolve_region_for_port(self, port: int) -> str:
+            return self.mapping.get(port)
+
+    selected: list[tuple[int, ...]] = []
+
+    def selector(options):
+        chosen = tuple(options)
+        selected.append(chosen)
+        return max(options)
+
+    registry = MappingRegistry({8081: "us", 8082: "uk"})
+    controller = ProxyController(
+        wrapper_registry={"http": HTTPWrapper()},
+        vpn_registry=registry,
+        port_redistribution={9000: [8081, 8082]},
+        redistribution_selector=selector,
+        dry_run=True,
+    )
+
+    raw = {
+        "method": "GET",
+        "path": "/hello",
+        "headers": {"Host": "example"},
+        "body": b"",
+        "protocol": "http",
+    }
+
+    tx = await controller.wrap_transaction(raw, port=9000)
+
+    assert tx["proxy_port_route"] == 8082
+    assert tx["ingress_port"] == 9000
+    assert tx["region"] == "uk"
+    history_entry = tx["history"][-1]
+    assert history_entry["proxy_port_route"] == 8082
+    assert history_entry["ingress_port"] == 9000
+    assert selected == [(8081, 8082)]
