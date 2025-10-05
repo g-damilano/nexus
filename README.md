@@ -99,6 +99,13 @@ async def main():
 asyncio.run(main())
 ```
 
+> **Note:** Run the service via the package entry points (e.g.
+> `python -m nexus.runtime_service /path/to/config.json` or by importing
+> `NexusRuntime` from an installed package). Invoking `python runtime.py`
+> directly from the source tree places the package directory on `sys.path`, so
+> the absolute imports (`from nexus...`) cannot be resolved and Python raises
+> `ModuleNotFoundError`.
+
 ### 5. Load Settings from a Configuration File
 
 For long-running deployments create a JSON configuration (see
@@ -115,16 +122,95 @@ async def main():
 asyncio.run(main())
 ```
 
+`NexusRuntime.from_config` seeds the in-memory `CredentialsStore` using any
+credentials declared in the JSON file, so the service can accept requests as
+soon as it starts.
+
 Configuration keys:
 
 - `host`: bind address for all proxy listeners.
 - `dry_run`: default dry-run flag.
 - `metrics_interval`: seconds between telemetry snapshots.
-- `port_map`: mapping of exposed proxy ports to logical regions.
+- `port_map`: mapping of exposed proxy ports to logical regions. The value on
+  the right-hand side must exactly match a directory name under `regions/`
+  (including spaces and casing) so the registry can locate the associated
+  `.ovpn` profiles. Run `ls regions` to discover the available names before
+  wiring a new port.
 - `metrics_server`: `{ "enabled": bool, "host": str, "port": int }` for
   Prometheus scraping. When enabled, install and configure Prometheus (for
   scraping) and Grafana (for dashboards) so the exported metrics can be
   consumed.
+- `credentials`: declares VPN credentials that should be preloaded into the
+  runtime. Each entry must include an `endpoint` identifier (matching whatever
+  your `ConnectionExecutor` expects) and either clear-text `username`/`password`
+  pairs or encrypted tokens (see below). When using encrypted values, set
+  `fernet_key_env` to the name of an environment variable that exposes the
+  decryption key at boot. The sample configuration demonstrates the expected
+  structure.
+
+#### Secure credential loading
+
+In production you typically want Nexus to start without manual intervention
+while also avoiding clear-text credentials in configuration files. The runtime
+supports encrypted credentials backed by the `cryptography` package:
+
+1. Generate a Fernet key and store it securely (for example in a secrets
+   manager or environment variable):
+
+   ```bash
+   # ensure the nexus package is on PYTHONPATH (e.g. install it or run this from the repository parent)
+   python -m nexus.utilities.secret_tools generate-key
+   export NEXUS_CREDENTIAL_KEY="<paste-generated-key>"
+   ```
+
+2. Encrypt each username/password pair using the same helper:
+
+   ```bash
+   python -m nexus.utilities.secret_tools encrypt "$NEXUS_CREDENTIAL_KEY" my-username
+   python -m nexus.utilities.secret_tools encrypt "$NEXUS_CREDENTIAL_KEY" my-password
+   ```
+
+3. Paste the resulting tokens into `nexus_config.sample.json` (or your custom
+   config) under `credentials.entries`. At startup the runtime will decrypt the
+   secrets using the key referenced by `fernet_key_env` and preload the
+   `CredentialsStore`, enabling autonomous operation without additional API
+   calls.
+
+Clear-text credentials are still accepted for local testing—simply provide
+`username` and `password` fields and omit encryption-specific settings.
+
+##### Configuration helper CLI
+
+Instead of editing JSON by hand, you can generate and maintain runtime
+configuration files using the bundled helper:
+
+```bash
+# create a new configuration with custom ports and metrics settings
+python -m nexus.utilities.config_tools init nexus_config.json \
+  --host 0.0.0.0 \
+  --no-dry-run \
+  --metrics-enabled \
+  --metrics-host 0.0.0.0 \
+  --metrics-port 9000 \
+  --port 8081="US East" \
+  --port 8082="UK London"
+
+# add encrypted credentials; the key is read from the environment
+export NEXUS_CREDENTIAL_KEY="$(python -m nexus.utilities.secret_tools generate-key)"
+python -m nexus.utilities.config_tools add-credential nexus_config.json \
+  "US East" \
+  --encrypt \
+  --fernet-key-env NEXUS_CREDENTIAL_KEY
+
+# update or remove mappings and credentials later as needed
+python -m nexus.utilities.config_tools set-port nexus_config.json 9090 "US Denver"
+python -m nexus.utilities.config_tools remove-credential nexus_config.json "US East"
+```
+
+When `--encrypt` is supplied the CLI will prompt for the username and password
+unless they are provided via `--username`/`--password` or from files. The
+utility respects stored Fernet keys, environment variable names, and supports
+replacing existing entries with `--replace`.
 
 ### 6. Issue a Test Request
 
