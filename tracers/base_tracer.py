@@ -53,11 +53,11 @@ class BaseTracer:
     async def stop(self) -> None:
         if not self._worker:
             return
+        await self._queue.join()
         self._worker.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await self._worker
         self._worker = None
-        await self._queue.join()
         self.logger.debug("Tracer worker stopped")
 
     async def record(self, payload: Dict[str, Any]) -> bool:

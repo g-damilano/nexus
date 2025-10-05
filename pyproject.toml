@@ -1,0 +1,51 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-router"
+version = "0.1.0"
+description = "Asynchronous VPN transaction routing plane"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Nexus Developers" },
+]
+license = { text = "Proprietary" }
+keywords = ["vpn", "proxy", "asyncio", "routing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "loguru",
+    "aiohttp",
+    "httptools",
+    "cryptography",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[project.scripts]
+nexus-runtime = "nexus.runtime_service:main"
+nexus-config = "nexus.utilities.config_tools:main"
+nexus-secrets = "nexus.utilities.secret_tools:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nexus", "nexus.*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+addopts = "-q"
