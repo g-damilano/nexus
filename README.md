@@ -56,6 +56,15 @@ Every module honours the naming ontology and dry-run toggles defined in the JSON
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# install the package so entry points like `nexus-runtime` are available
+pip install -e .
+```
+
+The project ships a `pyproject.toml`, so extras can be installed in a single
+command:
+
+```bash
+pip install -e .[test]
 ```
 
 ### 3. Prepare the Environment
@@ -155,26 +164,38 @@ while also avoiding clear-text credentials in configuration files. The runtime
 supports encrypted credentials backed by the `cryptography` package:
 
 1. Generate a Fernet key and store it securely (for example in a secrets
-   manager or environment variable):
+   manager, environment variable, or permission-restricted file). Once the
+   package is installed you can use the bundled CLI:
 
    ```bash
-   # ensure the nexus package is on PYTHONPATH (e.g. install it or run this from the repository parent)
-   python -m nexus.utilities.secret_tools generate-key
-   export NEXUS_CREDENTIAL_KEY="<paste-generated-key>"
+   export NEXUS_CREDENTIAL_KEY="$(nexus-secrets generate-key)"
    ```
+
+   For long-lived services it is common to persist the key to disk and let the
+   process manager expose it as an environment variable during boot:
+
+   ```bash
+   sudo install -m 600 /dev/null /etc/nexus/fernet.key
+   sudo nexus-secrets generate-key | sudo tee /etc/nexus/fernet.key > /dev/null
+   # systemd example: EnvironmentFile=/etc/nexus/nexus.env with NEXUS_CREDENTIAL_KEY=$(</etc/nexus/fernet.key)
+   ```
+
+   Alternatively, reference the key file directly from the runtime configuration
+   by setting `credentials.fernet_key_file` (see below) so Nexus can reload the
+   secret after a reboot without placing the clear value in the JSON.
 
 2. Encrypt each username/password pair using the same helper:
 
    ```bash
-   python -m nexus.utilities.secret_tools encrypt "$NEXUS_CREDENTIAL_KEY" my-username
-   python -m nexus.utilities.secret_tools encrypt "$NEXUS_CREDENTIAL_KEY" my-password
+   nexus-secrets encrypt "$NEXUS_CREDENTIAL_KEY" my-username
+   nexus-secrets encrypt "$NEXUS_CREDENTIAL_KEY" my-password
    ```
 
 3. Paste the resulting tokens into `nexus_config.sample.json` (or your custom
    config) under `credentials.entries`. At startup the runtime will decrypt the
-   secrets using the key referenced by `fernet_key_env` and preload the
-   `CredentialsStore`, enabling autonomous operation without additional API
-   calls.
+   secrets using the key referenced by `fernet_key_env` **or** loaded from the
+   optional `fernet_key_file` path and preload the `CredentialsStore`, enabling
+   autonomous operation without additional API calls.
 
 Clear-text credentials are still accepted for local testing—simply provide
 `username` and `password` fields and omit encryption-specific settings.
@@ -182,11 +203,11 @@ Clear-text credentials are still accepted for local testing—simply provide
 ##### Configuration helper CLI
 
 Instead of editing JSON by hand, you can generate and maintain runtime
-configuration files using the bundled helper:
+configuration files using the bundled helper (`nexus-config`):
 
 ```bash
 # create a new configuration with custom ports and metrics settings
-python -m nexus.utilities.config_tools init nexus_config.json \
+nexus-config init nexus_config.json \
   --host 0.0.0.0 \
   --no-dry-run \
   --metrics-enabled \
@@ -196,16 +217,28 @@ python -m nexus.utilities.config_tools init nexus_config.json \
   --port 8082="UK London"
 
 # add encrypted credentials; the key is read from the environment
-export NEXUS_CREDENTIAL_KEY="$(python -m nexus.utilities.secret_tools generate-key)"
-python -m nexus.utilities.config_tools add-credential nexus_config.json \
+export NEXUS_CREDENTIAL_KEY="$(nexus-secrets generate-key)"
+nexus-config add-credential nexus_config.json \
   "US East" \
   --encrypt \
   --fernet-key-env NEXUS_CREDENTIAL_KEY
 
+# store a Fernet key reference so restarts can read it from disk
+sudo nexus-secrets generate-key | sudo tee /etc/nexus/fernet.key > /dev/null
+nexus-config add-credential nexus_config.json \
+  "UK London" \
+  --encrypt \
+  --fernet-key-file /etc/nexus/fernet.key \
+  --remember-key-file
+
 # update or remove mappings and credentials later as needed
-python -m nexus.utilities.config_tools set-port nexus_config.json 9090 "US Denver"
-python -m nexus.utilities.config_tools remove-credential nexus_config.json "US East"
+nexus-config set-port nexus_config.json 9090 "US Denver"
+nexus-config remove-credential nexus_config.json "US East"
 ```
+
+If you prefer not to install the package globally you can continue using
+`python -m nexus.utilities.secret_tools` and
+`python -m nexus.utilities.config_tools` to access the same functionality.
 
 When `--encrypt` is supplied the CLI will prompt for the username and password
 unless they are provided via `--username`/`--password` or from files. The

@@ -59,6 +59,16 @@ class RuntimeConfig:
             if requires_decryption:
                 decrypt_key = credentials_section.get("fernet_key")
                 if decrypt_key is None:
+                    key_path_value = credentials_section.get("fernet_key_file")
+                    if key_path_value:
+                        key_path = Path(str(key_path_value))
+                        try:
+                            decrypt_key = key_path.read_text(encoding="utf-8").strip()
+                        except OSError as exc:  # pragma: no cover - configuration error path
+                            raise ValueError(
+                                f"Unable to read Fernet key from '{key_path}'."
+                            ) from exc
+                if decrypt_key is None:
                     env_name = credentials_section.get("fernet_key_env", "NEXUS_CREDENTIAL_KEY")
                     decrypt_key = os.getenv(env_name)
                     if decrypt_key is None:

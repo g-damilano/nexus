@@ -82,6 +82,9 @@ def _resolve_fernet_key(
         key = args.fernet_key
     elif "fernet_key" in credentials_section:
         key = credentials_section.get("fernet_key")
+    elif credentials_section.get("fernet_key_file"):
+        key_path = credentials_section.get("fernet_key_file")
+        key = _load_secret_from_file(str(key_path))
 
     env_name: Optional[str] = None
     if getattr(args, "fernet_key_env", None):
@@ -101,6 +104,10 @@ def _resolve_fernet_key(
 
     if env_name and credentials_section.get("fernet_key_env") != env_name:
         credentials_section["fernet_key_env"] = env_name
+
+    if getattr(args, "remember_key_file", False) and getattr(args, "fernet_key_file", None):
+        credentials_section["fernet_key_file"] = args.fernet_key_file
+        credentials_section.pop("fernet_key", None)
 
     return key
 
@@ -135,6 +142,11 @@ def _write_init(args: argparse.Namespace) -> int:
 
     if args.fernet_key:
         config.setdefault("credentials", {})["fernet_key"] = args.fernet_key
+
+    if args.fernet_key_file:
+        credentials_section = config.setdefault("credentials", {})
+        credentials_section["fernet_key_file"] = args.fernet_key_file
+        credentials_section.pop("fernet_key", None)
 
     _save_config(path, config)
     print(f"Configuration written to {path}")
@@ -176,6 +188,9 @@ def _write_add_credential(args: argparse.Namespace) -> int:
         raise ValueError(
             f"Credential entry for endpoint '{endpoint}' already exists. Use --replace to overwrite it."
         )
+
+    if getattr(args, "remember_key_file", False) and not getattr(args, "fernet_key_file", None):
+        raise ValueError("--remember-key-file requires --fernet-key-file to be provided")
 
     username = _resolve_secret(args.username, args.username_file, "Username: ")
     password = _resolve_secret(args.password, args.password_file, "Password: ")
@@ -258,6 +273,11 @@ def _build_parser() -> argparse.ArgumentParser:
         dest="fernet_key_env",
         help="Environment variable exposing the Fernet key",
     )
+    init_parser.add_argument(
+        "--fernet-key-file",
+        dest="fernet_key_file",
+        help="Path to a file containing the Fernet key (stored as a reference)",
+    )
     init_parser.add_argument("--force", action="store_true", help="Overwrite an existing configuration file")
     init_parser.set_defaults(func=_write_init)
 
@@ -290,6 +310,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--store-key",
         action="store_true",
         help="Persist the Fernet key alongside the credentials (not recommended for production)",
+    )
+    add_credential_parser.add_argument(
+        "--remember-key-file",
+        action="store_true",
+        help="Store the provided --fernet-key-file path in the configuration for reuse",
     )
     add_credential_parser.add_argument(
         "--replace",

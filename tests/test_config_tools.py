@@ -15,6 +15,8 @@ def _load_config(path: Path) -> dict:
 
 def test_init_writes_configuration(tmp_path):
     target = tmp_path / "nexus_config.json"
+    key_file = tmp_path / "fernet.key"
+    key_file.write_text("placeholder", encoding="utf-8")
     result = config_tools.main(
         [
             "init",
@@ -33,6 +35,8 @@ def test_init_writes_configuration(tmp_path):
             "9001=US Seattle",
             "--fernet-key-env",
             "MY_KEY",
+            "--fernet-key-file",
+            str(key_file),
         ]
     )
 
@@ -44,6 +48,7 @@ def test_init_writes_configuration(tmp_path):
     assert config["metrics_server"] == {"enabled": True, "host": "0.0.0.0", "port": 9100}
     assert config["port_map"] == {"9000": "US Denver", "9001": "US Seattle"}
     assert config["credentials"]["fernet_key_env"] == "MY_KEY"
+    assert config["credentials"]["fernet_key_file"] == str(key_file)
 
 
 def test_add_encrypted_credentials(tmp_path, monkeypatch):
@@ -77,6 +82,41 @@ def test_add_encrypted_credentials(tmp_path, monkeypatch):
     assert decrypt_secret(entry["username_encrypted"], key) == "user"
     assert decrypt_secret(entry["password_encrypted"], key) == "pass"
     assert config["credentials"]["fernet_key_env"] == "NEXUS_KEY"
+
+
+def test_add_encrypted_credentials_with_key_file(tmp_path):
+    target = tmp_path / "config.json"
+    config_tools.main(["init", str(target)])
+
+    key = generate_key()
+    key_file = tmp_path / "stored.key"
+    key_file.write_text(key, encoding="utf-8")
+
+    result = config_tools.main(
+        [
+            "add-credential",
+            str(target),
+            "us-east",
+            "--username",
+            "user",
+            "--password",
+            "pass",
+            "--encrypt",
+            "--fernet-key-file",
+            str(key_file),
+            "--remember-key-file",
+        ]
+    )
+
+    assert result == 0
+    config = _load_config(target)
+    entries = config["credentials"]["entries"]
+    entry = entries[0]
+    assert "username_encrypted" in entry and "password_encrypted" in entry
+    assert decrypt_secret(entry["username_encrypted"], key) == "user"
+    assert decrypt_secret(entry["password_encrypted"], key) == "pass"
+    assert config["credentials"].get("fernet_key") is None
+    assert config["credentials"]["fernet_key_file"] == str(key_file)
 
 
 def test_set_and_remove_port(tmp_path):

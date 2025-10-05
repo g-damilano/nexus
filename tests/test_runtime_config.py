@@ -65,6 +65,35 @@ def test_runtime_config_decrypts_credentials(tmp_path: Path, monkeypatch: pytest
     assert cfg.credentials == {"US East": ("secret-user", "secret-pass")}
 
 
+def test_runtime_config_decrypts_credentials_from_file(tmp_path: Path) -> None:
+    key = generate_key()
+    key_file = tmp_path / "fernet.key"
+    key_file.write_text(key, encoding="utf-8")
+
+    username_token = encrypt_secret("file-user", key)
+    password_token = encrypt_secret("file-pass", key)
+
+    path = _write_config(
+        tmp_path,
+        {
+            "port_map": {"8081": "US East"},
+            "credentials": {
+                "fernet_key_file": str(key_file),
+                "entries": [
+                    {
+                        "endpoint": "US East",
+                        "username_encrypted": username_token,
+                        "password_encrypted": password_token,
+                    }
+                ],
+            },
+        },
+    )
+
+    cfg = RuntimeConfig.load(path)
+    assert cfg.credentials == {"US East": ("file-user", "file-pass")}
+
+
 def test_runtime_from_config_preloads_credentials(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     key = generate_key()
     monkeypatch.setenv("NEXUS_TEST_KEY", key)
