@@ -12,6 +12,7 @@ from typing import Iterable, Dict, List, Optional
 if __package__ in {None, ""}:
     sys.path.append(str(Path(__file__).resolve().parent.parent))
 
+from nexus.config import PROXY_PORT_START, PROXY_MAX_PORT
 from nexus.runtime import NexusRuntime
 from nexus.runtime_config import RuntimeConfig
 
@@ -83,6 +84,16 @@ def _prompt(message: str, default: str) -> str:
     return response or default
 
 
+def _next_available_port(ports: Iterable[int]) -> Optional[int]:
+    used_ports = {int(port) for port in ports}
+    port = PROXY_PORT_START
+    while port in used_ports and port <= PROXY_MAX_PORT:
+        port += 1
+    if port > PROXY_MAX_PORT:
+        return None
+    return port
+
+
 def _prompt_bool(message: str, default: bool) -> bool:
     suffix = "Y/n" if default else "y/N"
     prompt = f"{message} ({suffix}): "
@@ -100,7 +111,7 @@ def _prompt_bool(message: str, default: bool) -> bool:
 def _interactive_edit_port_map(port_map: Dict[int, str]) -> Dict[int, str]:
     ports = dict(port_map)
     while True:
-        print("\nCurrent proxy listeners:")
+        print("\nCurrent proxy listeners (press Enter to accept suggested values):")
         if not ports:
             print("  <none configured>")
         else:
@@ -110,7 +121,15 @@ def _interactive_edit_port_map(port_map: Dict[int, str]) -> Dict[int, str]:
         if choice in {"d", "done", ""}:
             break
         if choice in {"a", "add"}:
-            port_str = input("  Port number: ").strip()
+            suggestion = _next_available_port(ports)
+            if suggestion is not None:
+                port_str = _prompt("  Port number", str(suggestion))
+            else:
+                print(
+                    f"  All ports in {PROXY_PORT_START}-{PROXY_MAX_PORT} are currently assigned. "
+                    "Enter a custom port."
+                )
+                port_str = input("  Port number: ").strip()
             region = input("  Region tag: ").strip()
             if not port_str or not region:
                 print("  Port and region are required to add a mapping.")
@@ -120,6 +139,11 @@ def _interactive_edit_port_map(port_map: Dict[int, str]) -> Dict[int, str]:
             except ValueError:
                 print("  Invalid port number. Please enter an integer.")
                 continue
+            if not (PROXY_PORT_START <= port <= PROXY_MAX_PORT):
+                print(
+                    f"  Warning: {port} is outside the recommended range "
+                    f"{PROXY_PORT_START}-{PROXY_MAX_PORT}."
+                )
             ports[port] = region
             continue
         if choice in {"r", "remove"}:
@@ -138,7 +162,9 @@ def _interactive_edit_port_map(port_map: Dict[int, str]) -> Dict[int, str]:
 def _interactive_edit_redistribution(redistribution: Dict[int, List[int]]) -> Dict[int, List[int]]:
     result = {ingress: list(targets) for ingress, targets in redistribution.items()}
     while True:
-        print("\nCurrent ingress redistribution:")
+        print(
+            "\nCurrent ingress redistribution (press Enter to accept the displayed defaults):"
+        )
         if not result:
             print("  <none configured>")
         else:

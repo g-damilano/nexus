@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Dict, Optional, Tuple
 
 from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
+from nexus.utilities.secrets import SecretDecryptionError, decrypt_secret
 
 
 @dataclass(slots=True)
