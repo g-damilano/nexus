@@ -505,6 +505,33 @@ pytest tests/test_integration.py
 
 Logs are emitted to the console and written to rotating files in the repository root; review them for additional telemetry during test runs.
 
+### Nexus Testkit CLI
+
+The repository ships with a dedicated diagnostics CLI exposed as `nexus-testkit` once the
+package is installed (editable installs work as well). It provides a curated toolbox for
+installation verification, test execution, and quick integration smoke tests:
+
+```bash
+# Confirm Python version and all runtime/test dependencies are importable
+nexus-testkit check
+
+# Run the full pytest suite with additional flags
+nexus-testkit pytest -- -k "proxy and not slow"
+
+# List the collected tests without executing them
+nexus-testkit collect
+
+# Boot a temporary runtime (dry-run by default) for manual testing
+nexus-testkit integration --duration 30
+
+# Run a live HTTP probe against a chosen port
+nexus-testkit integration --live --http-probe --port 8085
+```
+
+Add `--requirement <module>` to the `check` command to verify optional modules. The
+integration probe keeps the runtime alive for the requested duration, letting you interact
+with the listener manually before it shuts down and cleans up resources.
+
 ---
 
 ## Extensibility Notes
