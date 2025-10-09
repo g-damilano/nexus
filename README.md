@@ -505,6 +505,52 @@ pytest tests/test_integration.py
 
 Logs are emitted to the console and written to rotating files in the repository root; review them for additional telemetry during test runs.
 
+### Diagnostics CLI
+
+Install the project in editable mode to expose the bundled diagnostics entry point:
+
+```bash
+pip install -e .[test]
+nexus-diagnostics diagnostics --include-optional
+```
+
+The tool provides four core commands:
+
+- `diagnostics`: Inspect Python/runtime metadata and verify that required dependencies are importable.
+- `test`: Invoke the pytest suite (pass additional flags after `--`).
+- `smoke`: Start the Nexus runtime in dry-run mode to confirm it can boot and shut down cleanly.
+- `container`: Build a Debian-based Docker image and execute the test workflow inside the container.
+
+All commands support a `--json` flag for machine-readable output.
+
+### Containerised feedback loop
+
+For a reproducible environment that avoids managing local dependencies, launch the diagnostics container:
+
+```bash
+nexus-diagnostics container
+```
+
+The command performs the following steps:
+
+1. Builds the Docker image declared in `docker/Dockerfile.debian` (Debian bookworm + Python 3.11 virtualenv).
+2. Mounts your working copy into `/workspace` inside the container.
+3. Installs Nexus in editable mode with the `[test]` extra and runs `pytest` with any forwarded flags.
+
+Forward additional pytest flags after `--`:
+
+```bash
+nexus-diagnostics container -- -k smoke
+```
+
+To open an interactive shell in the prepared environment, override the command executed in the container:
+
+```bash
+nexus-diagnostics container --command bash
+```
+
+The Docker image uses a persistent virtual environment at `/opt/nexus-venv`, so subsequent runs reuse installed wheels while still executing tests against your live source tree.
+
 ---
 
 ## Extensibility Notes
