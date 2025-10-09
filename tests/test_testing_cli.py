@@ -1,118 +1,108 @@
-"""Tests for the testing CLI utilities."""
-from __future__ import annotations
+import json
+import sys
 
-import argparse
+import pytest
 
-import nexus.testing_cli as testing_cli
-
-
-class DummyCompletedProcess:
-    def __init__(self, returncode: int = 0) -> None:
-        self.returncode = returncode
-
-
-def test_perform_installation_checks_reports_python_and_modules(monkeypatch):
-    def fake_find_spec(name: str):
-        return object()
-
-    monkeypatch.setattr(testing_cli.importlib.util, "find_spec", fake_find_spec)
-
-    results = testing_cli.perform_installation_checks(["math"])
-    names = {result.name for result in results}
-    assert "python-version" in names
-    math_result = next(result for result in results if result.name == "math")
-    assert math_result.ok is True
+from nexus.testing_cli import (
+    format_smoke_result,
+    format_snapshot,
+    gather_environment_snapshot,
+    main,
+    perform_runtime_smoke_test,
+    run_pytest_suite,
+    verify_dependencies,
+)
 
 
-def test_perform_installation_checks_flags_missing_modules(monkeypatch):
-    def fake_find_spec(name: str):
-        if name == "missing":
-            return None
-        return object()
-
-    monkeypatch.setattr(testing_cli.importlib.util, "find_spec", fake_find_spec)
-
-    results = testing_cli.perform_installation_checks(["missing"])
-    missing = next(result for result in results if result.name == "missing")
-    assert missing.ok is False
+def test_gather_environment_snapshot_contains_expected_keys():
+    snapshot = gather_environment_snapshot(include_optional=False)
+    assert "environment" in snapshot
+    assert "dependencies" in snapshot
+    env = snapshot["environment"]
+    assert env["python_executable"] == sys.executable
+    assert snapshot["configuration"]["proxy_port_count"] >= 0
 
 
-def test_pytest_command_invokes_subprocess(monkeypatch):
-    captured = {}
-
-    def fake_run(command, check):
-        captured["command"] = command
-        captured["check"] = check
-        return DummyCompletedProcess(0)
-
-    monkeypatch.setattr(testing_cli.subprocess, "run", fake_run)
-
-    args = argparse.Namespace(path="tests", pytest_args=["-k", "proxy"])
-    code = testing_cli.pytest_command(args)
-    assert code == 0
-    assert captured["command"][:4] == [testing_cli.sys.executable, "-m", "pytest", "tests"]
-    assert captured["check"] is False
+def test_verify_dependencies_handles_missing_module():
+    results = verify_dependencies(["math", "module_that_does_not_exist"])
+    assert results["math"]["available"] is True
+    assert results["module_that_does_not_exist"]["available"] is False
 
 
-def test_collect_command_invokes_pytest_collect(monkeypatch):
-    captured = {}
+def test_run_pytest_suite_uses_custom_runner():
+    captured_args = {}
 
-    def fake_run(command, check):
-        captured["command"] = command
-        return DummyCompletedProcess(0)
+    def runner(args):
+        captured_args["args"] = list(args)
+        return 5
 
-    monkeypatch.setattr(testing_cli.subprocess, "run", fake_run)
-
-    args = argparse.Namespace(path=None, pytest_args=["-k", "fast"])
-    code = testing_cli.collect_command(args)
-    assert code == 0
-    assert captured["command"][2:4] == ["pytest", "--collect-only"]
-    assert captured["command"][4] == "-q"
+    exit_code = run_pytest_suite(["-k", "nothing"], runner=runner)
+    assert exit_code == 5
+    assert captured_args["args"] == ["-k", "nothing"]
 
 
-def test_integration_command_uses_runtime(monkeypatch):
-    calls: list[str] = []
-
-    class DummyRuntime:
-        def __init__(self, **kwargs):
-            calls.append("init")
-            self.kwargs = kwargs
-
-        async def start(self):
-            calls.append("start")
-
-        async def stop(self):
-            calls.append("stop")
-
-    monkeypatch.setattr(testing_cli, "NexusRuntime", DummyRuntime)
-
-    args = argparse.Namespace(
-        host="127.0.0.1",
-        port=9000,
-        live=False,
-        duration=0.0,
-        http_probe=False,
-        http_path="/",
-        timeout=5.0,
-    )
-
-    code = testing_cli.integration_command(args)
-    assert code == 0
-    assert calls == ["init", "start", "stop"]
+@pytest.mark.asyncio
+async def test_perform_runtime_smoke_test_runs_in_dry_run_mode():
+    result = await perform_runtime_smoke_test(dry_run=True, wait=0.0)
+    assert result["started"] is True
+    assert result["ok"] is True
+    assert result["configured_ports"]
 
 
-def test_check_command_returns_failure(monkeypatch, capsys):
-    fake_results = [
-        testing_cli.CheckResult("python-version", True, "ok"),
-        testing_cli.CheckResult("missing", False, "not found"),
-    ]
+def test_format_functions_produce_text():
+    snapshot = gather_environment_snapshot(include_optional=False)
+    formatted = format_snapshot(snapshot)
+    assert "Environment" in formatted
 
-    monkeypatch.setattr(testing_cli, "perform_installation_checks", lambda requirements: fake_results)
+    smoke_result = {
+        "dry_run": True,
+        "host": "127.0.0.1",
+        "configured_ports": [8000],
+        "duration": 0.1,
+        "metrics_task": True,
+        "ok": True,
+        "started": True,
+    }
+    rendered = format_smoke_result(smoke_result)
+    assert "Runtime smoke test" in rendered
 
-    args = argparse.Namespace(requirements=[])
-    code = testing_cli.check_command(args)
-    captured = capsys.readouterr()
 
-    assert code == 1
-    assert "missing" in captured.out
-    assert "Some checks failed" in captured.err
+def test_cli_main_diagnostics_json(capsys):
+    exit_code = main(["diagnostics", "--json", "--ignore-missing"])
+    assert exit_code == 0
+    output = capsys.readouterr().out.strip()
+    parsed = json.loads(output)
+    assert "environment" in parsed
+
+
+def test_cli_main_smoke_json(capsys):
+    exit_code = main(["smoke", "--json"])
+    assert exit_code == 0
+    output = capsys.readouterr().out.strip()
+    parsed = json.loads(output)
+    assert parsed["ok"] is True
+
+
+def test_cli_container_invokes_docker(monkeypatch):
+    calls = []
+
+    class Result:
+        def __init__(self, returncode: int = 0) -> None:
+            self.returncode = returncode
+
+    monkeypatch.setattr("nexus.testing_cli.shutil.which", lambda name: "/usr/bin/docker")
+
+    def fake_run(cmd, check=False):
+        calls.append(cmd)
+        return Result()
+
+    monkeypatch.setattr("nexus.testing_cli.subprocess.run", fake_run)
+
+    exit_code = main(["container", "--no-tty", "--", "-k", "unit"])
+
+    assert exit_code == 0
+    assert len(calls) == 2
+    build_cmd, run_cmd = calls
+    assert build_cmd[:3] == ["docker", "build", "-t"]
+    assert run_cmd[0:3] == ["docker", "run", "--rm"]
+    assert "pytest" in " ".join(run_cmd)
