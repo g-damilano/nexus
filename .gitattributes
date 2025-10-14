@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Shell scripts must retain Unix line endings so Docker entrypoints execute
+*.sh text eol=lf
