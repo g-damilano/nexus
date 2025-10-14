@@ -1,0 +1,218 @@
+"""ProxyController implementation matching the Nexus specification."""
+from __future__ import annotations
+
+import random
+from datetime import datetime, timezone
+from typing import Any, Callable, Dict, Iterable, Optional, Sequence
+
+from nexus.controllers.base_controller import BaseController
+from nexus.controllers.connection_controller import ConnectionController
+from nexus.controllers.transaction_controller import TransactionController
+from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.executors.transaction_executor import TransactionExecutor
+from nexus.config import PROXY_PORT_REDISTRIBUTION
+from nexus.logger import get_logger
+from nexus.proxy.proxy_executor import ProxyExecutor
+from nexus.tracers.connection_tracer import ConnectionTracer
+from nexus.tracers.transaction_tracer import TransactionTracer
+from nexus.utilities.vpn_registry import VPNRegistry
+from nexus.utils.async_tools import QueuePolicy
+from nexus.wrappers.base_wrapper import BaseWrapper
+from nexus.wrappers.http_wrapper import HTTPWrapper
+
+
+class ProxyController(BaseController):
+    queue_policy = QueuePolicy(max_size=100, concurrency=5, backpressure="block")
+
+    def __init__(
+        self,
+        *,
+        wrapper_registry: Optional[Dict[str, BaseWrapper]] = None,
+        proxy_executor: Optional[ProxyExecutor] = None,
+        transaction_tracer: Optional[TransactionTracer] = None,
+        vpn_registry: Optional[VPNRegistry] = None,
+        connection_executor: Optional[ConnectionExecutor] = None,
+        connection_tracer_factory: Optional[Callable[[str], ConnectionTracer]] = None,
+        port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
+        redistribution_selector: Optional[Callable[[Sequence[int]], int]] = None,
+        dry_run: bool = True,
+    ) -> None:
+        super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
+        self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
+        self.wrapper_registry = wrapper_registry or {"http": HTTPWrapper(dry_run=dry_run)}
+        self.vpn_registry = vpn_registry or VPNRegistry(dry_run=dry_run)
+        self.connection_executor = connection_executor or ConnectionExecutor(dry_run=dry_run)
+        self.transaction_tracer = transaction_tracer or TransactionTracer(dry_run=dry_run)
+        self._connection_tracer_factory = connection_tracer_factory
+        self._connection_controllers: Dict[str, ConnectionController] = {}
+        self._port_redistribution: Dict[int, Sequence[int]] = {
+            int(ingress): tuple(int(port) for port in targets)
+            for ingress, targets in (port_redistribution or PROXY_PORT_REDISTRIBUTION).items()
+            if targets
+        }
+        self._redistribution_selector = redistribution_selector or (
+            lambda options: random.choice(list(options))
+        )
+        self.transaction_executor = TransactionExecutor(dry_run=dry_run)
+        self.transaction_executor.set_connection_controller_factory(self._connection_controller_for_transaction)
+        self.transaction_controller = TransactionController(
+            transaction_executor=self.transaction_executor,
+            transaction_tracer=self.transaction_tracer,
+            dry_run=dry_run,
+        )
+        self.proxy_executor = proxy_executor or ProxyExecutor(
+            transaction_controller=self.transaction_controller,
+            dry_run=dry_run,
+        )
+
+    def _select_wrapper(self, raw_request: Dict[str, Any]) -> BaseWrapper:
+        protocol = raw_request.get("protocol", "http").lower()
+        wrapper = self.wrapper_registry.get(protocol)
+        if not wrapper:
+            raise ValueError(f"No wrapper registered for protocol '{protocol}'")
+        return wrapper
+
+    async def wrap_transaction(
+        self,
+        raw_request: Dict[str, Any],
+        *,
+        port: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        wrapper = self._select_wrapper(raw_request)
+        routed_port = self._resolve_route_port(port)
+        transaction = wrapper.wrap(raw_request, port=routed_port)
+        transaction.setdefault("request_id", transaction["transaction_id"])
+        metadata = transaction.setdefault("wrap_metadata", {})
+        metadata.setdefault("idempotency", True)
+        metadata.setdefault("max_retries", 3)
+        metadata.setdefault("transaction_retries", metadata.get("max_retries", 3))
+        metadata.setdefault("per_vpn_retry", 2)
+        transaction.setdefault("protocol", raw_request.get("protocol", "http"))
+        ingress_port = port
+        effective_port = transaction.get("proxy_port_route", routed_port)
+        if ingress_port is not None:
+            transaction.setdefault("ingress_port", ingress_port)
+        region_port = effective_port if effective_port is not None else ingress_port
+        if region_port is not None:
+            region = self.vpn_registry.resolve_region_for_port(region_port)
+            if region:
+                transaction.setdefault("region", region)
+        request_method = transaction.get("request", {}).get("method", "GET").upper()
+        if request_method in {"POST", "PATCH"}:
+            metadata.setdefault("idempotency", False)
+        transaction.setdefault("history", []).append(
+            {
+                "stage": "proxy.wrap",
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "ingress_port": ingress_port,
+                "proxy_port_route": effective_port,
+            }
+        )
+        self.logger.debug(
+            "Wrapped transaction",
+            transaction_id=transaction["transaction_id"],
+            endpoint="-",
+            ingress_port=ingress_port,
+            proxy_port=effective_port,
+        )
+        return transaction
+
+    def _connection_controller_for_transaction(self, transaction: Dict[str, Any]) -> ConnectionController:
+        region = transaction.get("region")
+        if region is None:
+            port = transaction.get("proxy_port_route")
+            region = self.vpn_registry.resolve_region_for_port(port) if port else None
+        if region is None:
+            region = "default"
+        controller = self._connection_controllers.get(region)
+        if controller is None:
+            tracer = self._connection_tracer_factory(region) if self._connection_tracer_factory else None
+            controller = ConnectionController(
+                region=region,
+                vpn_registry=self.vpn_registry,
+                connection_executor=self.connection_executor,
+                connection_tracer=tracer,
+                dry_run=self.dry_run,
+            )
+            self._connection_controllers[region] = controller
+        return controller
+
+    def _resolve_route_port(self, ingress_port: Optional[int]) -> Optional[int]:
+        if ingress_port is None:
+            return None
+        targets = self._port_redistribution.get(ingress_port)
+        if not targets:
+            return ingress_port
+        valid_targets = [
+            port for port in targets if self.vpn_registry.resolve_region_for_port(port) is not None
+        ]
+        if not valid_targets:
+            self.logger.warning(
+                "Redistribution target list has no valid proxy ports",
+                ingress_port=ingress_port,
+            )
+            return ingress_port
+        try:
+            chosen = self._redistribution_selector(valid_targets)
+        except Exception as exc:  # pragma: no cover - defensive guard
+            self.logger.exception(
+                "Failed to select redistribution target",
+                ingress_port=ingress_port,
+                error=str(exc),
+            )
+            return ingress_port
+        if chosen not in valid_targets:
+            self.logger.warning(
+                "Selector returned invalid redistribution target",
+                ingress_port=ingress_port,
+                chosen=chosen,
+            )
+            return ingress_port
+        return int(chosen)
+
+    async def execute_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
+        transaction_id = transaction.get("transaction_id", "-")
+        result = await self.proxy_executor.execute_transaction(transaction)
+        transaction.setdefault("history", []).append(
+            {
+                "stage": "proxy.execute",
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "result_status": result.get("status"),
+            }
+        )
+        return result
+
+    async def unwrap_result(
+        self,
+        result: Dict[str, Any],
+        *,
+        transaction: Optional[Dict[str, Any]] = None,
+    ) -> bytes:
+        transaction = transaction or {}
+        protocol = transaction.get("protocol", "http")
+        wrapper = self.wrapper_registry.get(protocol, self.wrapper_registry["http"])
+        raw_response = wrapper.unwrap(result)
+        self.logger.debug(
+            "Unwrapped transaction result",
+            transaction_id=transaction.get("transaction_id", "-"),
+        )
+        return raw_response
+
+    def set_dry_run(self, value: bool) -> None:
+        super().set_dry_run(value)
+        for wrapper in self.wrapper_registry.values():
+            if hasattr(wrapper, "set_dry_run"):
+                wrapper.set_dry_run(value)
+        self.proxy_executor.set_dry_run(value)
+        self.transaction_executor.set_dry_run(value)
+        self.connection_executor.set_dry_run(value)
+        self.transaction_tracer.set_dry_run(value)
+        self.transaction_controller.set_dry_run(value)
+        for controller in self._connection_controllers.values():
+            controller.set_dry_run(value)
+
+    @property
+    def connection_controllers(self) -> Dict[str, ConnectionController]:
+        """Expose the cached connection controllers keyed by region."""
+
+        return dict(self._connection_controllers)
