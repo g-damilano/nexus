@@ -1,6 +1,9 @@
 FROM debian:bookworm-slim
 
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -19,8 +22,15 @@ RUN pip install --upgrade pip setuptools wheel
 
 WORKDIR /workspace
 
-COPY entrypoint.sh /usr/local/bin/nexus-container-entrypoint
-RUN chmod +x /usr/local/bin/nexus-container-entrypoint
+# Copy the entire repository so editable installs include all modules and test
+# assets. Build contexts should omit heavy artefacts via `.dockerignore`.
+COPY . /workspace
+
+RUN pip install --no-cache-dir -e '.[test]'
+
+RUN install -d /usr/local/bin \
+    && cp docker/entrypoint.sh /usr/local/bin/nexus-container-entrypoint \
+    && chmod +x /usr/local/bin/nexus-container-entrypoint
 
 ENTRYPOINT ["/usr/local/bin/nexus-container-entrypoint"]
-CMD ["bash"]
+CMD ["pytest", "-q"]
