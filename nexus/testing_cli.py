@@ -11,7 +11,7 @@ import subprocess
 import sys
 import textwrap
 import time
-from importlib import metadata
+from importlib import metadata, resources
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence
 
@@ -72,7 +72,12 @@ def gather_environment_snapshot(*, include_optional: bool = True) -> Dict[str, A
     project_root = ROOT_DIR.resolve()
     tests_dir = project_root / "tests"
     regions_dir = project_root / "regions"
-    config_sample = project_root / "nexus_config.sample.json"
+    try:
+        sample_resource = resources.files(__package__).joinpath("nexus_config.sample.json")
+        with resources.as_file(sample_resource) as sample_path:
+            config_sample = sample_path.resolve()
+    except FileNotFoundError:
+        config_sample = project_root / "nexus_config.sample.json"
 
     snapshot: Dict[str, Any] = {
         "environment": {

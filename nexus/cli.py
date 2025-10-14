@@ -6,6 +6,7 @@ import asyncio
 import sys
 import textwrap
 import time
+from importlib import resources
 from pathlib import Path
 from typing import Iterable, Dict, List, Optional
 
@@ -323,9 +324,13 @@ def setup_command(args: argparse.Namespace) -> int:
     config.save(config_path)
     print(f"Created default configuration at {config_path}.")
 
-    sample_path = Path("nexus_config.sample.json")
-    if sample_path.exists():
-        print("You can reference nexus_config.sample.json for advanced options.")
+    try:
+        sample = resources.files(__package__).joinpath("nexus_config.sample.json")
+        with resources.as_file(sample) as sample_path:
+            if sample_path.exists():
+                print(f"You can reference {sample_path.name} for advanced options.")
+    except FileNotFoundError:
+        pass
 
     logs_dir = Path("logs")
     logs_dir.mkdir(exist_ok=True)
