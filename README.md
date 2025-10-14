@@ -562,6 +562,20 @@ docker build -f docker/Dockerfile.debian -t nexus-tests .
 docker run --rm -t nexus-tests
 ```
 
+On Windows hosts Docker Desktop occasionally switches to the Windows container
+engine, which leaves the Linux engine unreachable and produces errors such as
+`open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file
+specified`. Use the bundled PowerShell helper to switch back to the Linux
+engine and execute the build in one step:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docker/run-tests.ps1
+```
+
+Pass `-SkipRun` to build the image without starting the container, or forward a
+custom `DockerCli.exe` path via `-DockerCliPath` when Docker Desktop is not
+installed in the default location.
+
 To reuse your local checkout without rebuilding the image for every change, mount the project directory and request an interactive shell:
 
 ```bash
@@ -571,6 +585,8 @@ pytest -q
 
 > **Windows note:** The Docker build sanitises the container entrypoint by stripping any Windows-style carriage returns. You can
 > therefore clone the repository with default Git settings on Windows and still run the Linux container without manual edits.
+> Use `docker/run-tests.ps1` when Docker Desktop reports connectivity errors to
+> the Linux engine.
 
 The build context honours `.dockerignore`, keeping images lean while still capturing all Python modules and test fixtures required for editable installs.
 

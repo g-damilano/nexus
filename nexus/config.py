@@ -1,11 +1,18 @@
 # nexus/config.py
 from pathlib import Path
 
-# Root directory of the nexus project
-ROOT_DIR = Path(__file__).parent
+# Package directory for runtime assets
+PACKAGE_DIR = Path(__file__).resolve().parent
+
+# Root directory of the nexus project (repository checkout)
+_candidate_root = PACKAGE_DIR.parent
+if (_candidate_root / "pyproject.toml").exists():
+    ROOT_DIR = _candidate_root
+else:
+    ROOT_DIR = PACKAGE_DIR
 
 # Regions directory containing VPN .ovpn files
-REGIONS_DIR = ROOT_DIR / "regions"
+REGIONS_DIR = PACKAGE_DIR / "regions"
 
 # Default VPN credentials (can be overridden at runtime)
 VPN_USERNAME = "your_vpn_username"
