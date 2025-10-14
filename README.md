@@ -65,7 +65,7 @@ The project ships a `pyproject.toml`, so extras can be installed in a single
 command:
 
 ```bash
-pip install -e .[test]
+pip install -e '.[test]'
 ```
 
 ### 3. Prepare the Environment
@@ -510,7 +510,7 @@ Logs are emitted to the console and written to rotating files in the repository 
 Install the project in editable mode to expose the bundled diagnostics entry point:
 
 ```bash
-pip install -e .[test]
+pip install -e '.[test]'
 nexus-diagnostics diagnostics --include-optional
 ```
 
@@ -550,6 +550,26 @@ nexus-diagnostics container --command bash
 ```
 
 The Docker image uses a persistent virtual environment at `/opt/nexus-venv`, so subsequent runs reuse installed wheels while still executing tests against your live source tree.
+
+#### Manual Docker workflow
+
+If you prefer to interact with Docker directly, the repository ships the required artefacts in `docker/`:
+
+```bash
+# From the repository root
+docker build -f docker/Dockerfile.debian -t nexus-tests .
+# Runs `pytest -q` by default inside the prepared virtual environment
+docker run --rm -t nexus-tests
+```
+
+To reuse your local checkout without rebuilding the image for every change, mount the project directory and request an interactive shell:
+
+```bash
+docker run --rm -it -v "$(pwd)":/workspace nexus-tests bash
+pytest -q
+```
+
+The build context honours `.dockerignore`, keeping images lean while still capturing all Python modules and test fixtures required for editable installs.
 
 ---
 
