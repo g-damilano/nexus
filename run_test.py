@@ -3,13 +3,11 @@
 import asyncio
 from pathlib import Path
 import sys
-# Ensure the parent directory of this script is on sys.path so 'nexus' package can be imported when running directly.
+# Ensure the repository root is importable so 'nexus' resolves when running directly.
 repo_root = Path(__file__).resolve().parent
-src_dir = repo_root / "src"
-for candidate in (src_dir, repo_root):
-    path = str(candidate)
-    if candidate.exists() and path not in sys.path:
-        sys.path.insert(0, path)
+path = str(repo_root)
+if path not in sys.path:
+    sys.path.insert(0, path)
 from nexus import NexusRuntime
 from nexus.config import LISTENER_HOST
 

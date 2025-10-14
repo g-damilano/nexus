@@ -1,0 +1,29 @@
+{
+  "host": "0.0.0.0",
+  "dry_run": true,
+  "metrics_interval": 30.0,
+  "port_map": {
+    "8000": "US East",
+    "8001": "UK London",
+    "8002": "Italy"
+  },
+  "port_redistribution": {
+    "8005": [8000, 8001, 8002]
+  },
+  "metrics_server": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 9000
+  },
+  "credentials": {
+    "fernet_key_env": "NEXUS_CREDENTIAL_KEY",
+    "fernet_key_file": "/etc/nexus/fernet.key",
+    "entries": [
+      {
+        "endpoint": "US East",
+        "username_encrypted": "paste-generated-token",
+        "password_encrypted": "paste-generated-token"
+      }
+    ]
+  }
+}
