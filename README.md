@@ -65,7 +65,7 @@ The project ships a `pyproject.toml`, so extras can be installed in a single
 command:
 
 ```bash
-pip install -e .[test]
+pip install -e '.[test]'
 ```
 
 ### 3. Prepare the Environment
@@ -510,7 +510,7 @@ Logs are emitted to the console and written to rotating files in the repository 
 Install the project in editable mode to expose the bundled diagnostics entry point:
 
 ```bash
-pip install -e .[test]
+pip install -e '.[test]'
 nexus-diagnostics diagnostics --include-optional
 ```
 
