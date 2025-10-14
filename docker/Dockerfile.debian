@@ -22,11 +22,17 @@ RUN pip install --upgrade pip setuptools wheel
 
 WORKDIR /workspace
 
+# Install Python requirements first so Docker can cache the dependency layer.
+# This reads from `requirements.txt`, which mirrors the runtime and test
+# dependencies developers expect locally.
+COPY requirements.txt pyproject.toml /workspace/
+RUN pip install --no-cache-dir -r requirements.txt
+
 # Copy the entire repository so editable installs include all modules and test
 # assets. Build contexts should omit heavy artefacts via `.dockerignore`.
 COPY . /workspace
 
-RUN pip install --no-cache-dir -e '.[test]'
+RUN pip install --no-cache-dir -e .
 
 RUN install -d /usr/local/bin \
     && cp docker/entrypoint.sh /usr/local/bin/nexus-container-entrypoint \
