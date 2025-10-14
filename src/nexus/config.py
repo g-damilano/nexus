@@ -2,7 +2,12 @@
 from pathlib import Path
 
 # Root directory of the nexus project
-ROOT_DIR = Path(__file__).parent
+_PACKAGE_ROOT = Path(__file__).resolve().parent
+ROOT_DIR = _PACKAGE_ROOT
+for candidate in _PACKAGE_ROOT.parents:
+    if (candidate / "tests").exists() or (candidate / "docker").exists():
+        ROOT_DIR = candidate
+        break
 
 # Regions directory containing VPN .ovpn files
 REGIONS_DIR = ROOT_DIR / "regions"

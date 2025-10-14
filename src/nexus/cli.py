@@ -323,9 +323,16 @@ def setup_command(args: argparse.Namespace) -> int:
     config.save(config_path)
     print(f"Created default configuration at {config_path}.")
 
-    sample_path = Path("nexus_config.sample.json")
-    if sample_path.exists():
-        print("You can reference nexus_config.sample.json for advanced options.")
+    try:
+        from importlib.resources import files
+
+        sample_resource = files("nexus").joinpath("nexus_config.sample.json")
+        if sample_resource.is_file():
+            print("You can reference nexus_config.sample.json for advanced options.")
+    except (ModuleNotFoundError, FileNotFoundError):
+        # Editable installs during development already have access to the
+        # sample file on disk, so we can ignore importlib failures here.
+        pass
 
     logs_dir = Path("logs")
     logs_dir.mkdir(exist_ok=True)
