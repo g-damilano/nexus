@@ -569,6 +569,9 @@ docker run --rm -it -v "$(pwd)":/workspace nexus-tests bash
 pytest -q
 ```
 
+> **Windows note:** The Docker build sanitises the container entrypoint by stripping any Windows-style carriage returns. You can
+> therefore clone the repository with default Git settings on Windows and still run the Linux container without manual edits.
+
 The build context honours `.dockerignore`, keeping images lean while still capturing all Python modules and test fixtures required for editable installs.
 
 ---

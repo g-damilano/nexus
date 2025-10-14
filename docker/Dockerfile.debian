@@ -39,7 +39,7 @@ COPY . /workspace
 RUN pip install --no-cache-dir -e '.[test]'
 
 RUN install -d /usr/local/bin \
-    && cp docker/entrypoint.sh /usr/local/bin/nexus-container-entrypoint \
+    && tr -d '\r' < docker/entrypoint.sh > /usr/local/bin/nexus-container-entrypoint \
     && chmod +x /usr/local/bin/nexus-container-entrypoint
 
 ENTRYPOINT ["/usr/local/bin/nexus-container-entrypoint"]
