@@ -17,10 +17,10 @@ __all__ = ["NexusRuntime", "Infrastructure"]
 
 def __getattr__(name: str) -> Any:
     if name in {"NexusRuntime", "Infrastructure"}:
-        runtime_module = import_module("nexus.runtime")
+        runtime_module = import_module(".runtime", package=__name__)
         runtime = runtime_module.NexusRuntime
         return runtime
-    raise AttributeError(f"module 'nexus' has no attribute {name!r}")
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 if TYPE_CHECKING:  # pragma: no cover - mypy/pyright only
