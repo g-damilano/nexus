@@ -14,6 +14,9 @@ from nexus.utils.async_tools import AsyncQueue, BackpressureRetry, QueuePolicy
 from nexus.utils.structured_error import build_structured_error
 
 
+HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
+
+
 @dataclass(frozen=True)
 class RetryDefaults:
     transaction_retries: int = 3
@@ -135,6 +138,8 @@ class ProxyListener:
             task.add_done_callback(self._workers.discard)
 
     async def _handle_http(self, request: web.Request) -> web.Response:
+        if request.path in HEALTHCHECK_PATHS and request.method in {"GET", "HEAD"}:
+            return self._healthcheck_response(request)
         raw_request = {
             "method": request.method,
             "path": str(request.rel_url),
@@ -196,6 +201,38 @@ class ProxyListener:
                 headers[key.strip()] = value.strip()
             return web.Response(status=status, headers=headers, body=body)
         return web.Response(body=payload)
+
+    def _healthcheck_response(self, request: web.Request) -> web.Response:
+        controller_status: Dict[str, Any] = {}
+        if self.controller is not None:
+            try:
+                controller_status = self.controller.status()
+            except Exception:  # pragma: no cover - defensive guard
+                controller_status = {"healthy": False, "error": "status_unavailable"}
+
+        listener_status = {
+            "port": self.port,
+            "dry_run": self._dry_run,
+            "queue_depth": self._queue.qsize(),
+            "queue_max": self.queue_policy.max_size,
+            "worker_concurrency": self.queue_policy.concurrency,
+            "active_workers": len(self._workers),
+        }
+
+        healthy = bool(controller_status.get("healthy", True))
+        payload = {
+            "status": "ok" if healthy else "degraded",
+            "listener": listener_status,
+            "controller": controller_status,
+        }
+
+        status_code = 200 if healthy else 503
+        response = web.json_response(payload, status=status_code)
+        if request.method == "HEAD":
+            head_response = web.Response(status=status_code)
+            head_response.headers.update(response.headers)
+            return head_response
+        return response
 
     def _error_response(self, error) -> bytes:
         message = getattr(error, 'message', str(error))

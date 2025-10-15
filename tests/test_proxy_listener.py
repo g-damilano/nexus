@@ -1,15 +1,24 @@
 import asyncio
+import json
+from types import SimpleNamespace
 
 import pytest
 
 from nexus.proxy.proxy_listener import ProxyListener
-from nexus.utils.async_tools import AsyncQueue, QueuePolicy
+from nexus.utils.async_tools import QueuePolicy
 
 
 class StubProxyController:
     def __init__(self):
         self.wrap_calls = []
         self.execute_calls = []
+        self._status = {
+            "name": "StubProxyController",
+            "healthy": True,
+            "details": {},
+            "queue_depth": 0,
+            "dry_run": True,
+        }
 
     async def wrap_transaction(self, raw_request, *, port=None):  # pragma: no cover - test stub
         self.wrap_calls.append((raw_request, port))
@@ -34,6 +43,9 @@ class StubProxyController:
 
     def set_dry_run(self, value):  # pragma: no cover - interface requirement
         pass
+
+    def status(self):  # pragma: no cover - interface requirement
+        return dict(self._status)
 
 
 @pytest.mark.asyncio
@@ -83,3 +95,27 @@ async def test_proxy_listener_queue_drop_returns_error():
     assert b"503" in response  # service unavailable response
 
     dummy_future.set_result(None)
+
+
+@pytest.mark.asyncio
+async def test_proxy_listener_healthcheck_get_returns_status():
+    controller = StubProxyController()
+    listener = ProxyListener(controller=controller, dry_run=False)
+
+    request = SimpleNamespace(path="/healthcheck", method="GET")
+    response = await listener._handle_http(request)
+
+    assert response.status == 200
+    data = json.loads(response.text)
+    assert data["status"] == "ok"
+    assert data["listener"]["port"] == listener.port
+
+
+def test_proxy_listener_healthcheck_head_is_empty():
+    controller = StubProxyController()
+    listener = ProxyListener(controller=controller, dry_run=False)
+
+    response = listener._healthcheck_response(SimpleNamespace(method="HEAD"))
+
+    assert response.status == 200
+    assert response.body in (b"", None)
