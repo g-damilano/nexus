@@ -18,6 +18,9 @@ from nexus.utils.structured_error import StructuredError, build_structured_error
 HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
 
 
+HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
+
+
 @dataclass(frozen=True)
 class RetryDefaults:
     transaction_retries: int = 3
