@@ -68,7 +68,10 @@ class NexusRuntime:
             PrometheusCollector() if enable_metrics_server else None
         )
 
-        self.vpn_registry = VPNRegistry(dry_run=dry_run)
+        self.vpn_registry = VPNRegistry(
+            port_region_map=self.port_map,
+            dry_run=dry_run,
+        )
         self.transaction_tracer = TransactionTracer(
             dry_run=dry_run,
             db_handler=self.db_handler,
