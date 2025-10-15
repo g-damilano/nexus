@@ -1,0 +1,5 @@
+[console_scripts]
+nexus-config = nexus.utilities.config_tools:main
+nexus-diagnostics = nexus.testing_cli:main
+nexus-runtime = nexus.runtime_service:main
+nexus-secrets = nexus.utilities.secret_tools:main

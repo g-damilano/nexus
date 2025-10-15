@@ -1,0 +1,790 @@
+Metadata-Version: 2.4
+Name: nexus-router
+Version: 0.1.0
+Summary: Asynchronous VPN transaction routing plane
+Author: Nexus Developers
+License: Proprietary
+Keywords: vpn,proxy,asyncio,routing
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: License :: Other/Proprietary License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: loguru
+Requires-Dist: aiohttp
+Requires-Dist: httptools
+Requires-Dist: cryptography
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"
+Requires-Dist: pytest-asyncio; extra == "test"
+
+# Nexus V5-integrated
+
+Nexus is an asynchronous, modular transaction routing layer that accepts raw proxy traffic, wraps it into a canonical transaction envelope, executes it against VPN-backed endpoints, and records detailed telemetry for adaptive routing. The system is designed to run entirely in dry-run mode by default, making it safe to develop and exercise the full control-flow without touching the network.
+
+This document walks through the overall architecture, highlights the responsibilities of each module, and explains how to operate and extend the platform.
+
+---
+
+## Table of Contents
+
+1. [System Overview](#system-overview)
+2. [How to Use Nexus](#how-to-use-nexus)
+3. [Nexus CLI](#nexus-cli)
+4. [Architecture by Module](#architecture-by-module)
+    - [Proxy Layer](#proxy-layer)
+    - [Wrappers](#wrappers)
+    - [Controllers](#controllers)
+    - [Executors](#executors)
+    - [Tracers](#tracers)
+    - [Utilities](#utilities)
+    - [Database](#database)
+5. [Asynchronous Flow](#asynchronous-flow)
+6. [Dry-Run Behaviour](#dry-run-behaviour)
+7. [Logging, Metrics, and Feedback Loops](#logging-metrics-and-feedback-loops)
+8. [Testing Strategy](#testing-strategy)
+9. [Running the Test Suite](#running-the-test-suite)
+10. [Extensibility Notes](#extensibility-notes)
+11. [Containerised Deployment with Real VPNs](#containerised-deployment-with-real-vpns)
+
+---
+
+## System Overview
+
+At a high level Nexus:
+
+- Listens for HTTP/SOCKS traffic through the **ProxyListener**.
+- Wraps inbound payloads into a standard transaction document using protocol-specific **Wrappers**.
+- Coordinates queueing, retries, timeout enforcement, and endpoint selection in **Controllers**.
+- Executes connections against VPN endpoints via **Executors**, respecting dry-run and credential policies.
+- Records structured attempts, connection events, and aggregated metrics through **Tracers** backed by the **Database** layer.
+- Uses adaptive scoring in the **VPNRegistry** so future connection decisions incorporate historical performance data.
+
+Every module honours the naming ontology and dry-run toggles defined in the JSON specification, and all queues/cancellation policies are explicitly encoded through shared helper types.
+
+---
+
+## How to Use Nexus
+
+### 1. Prerequisites
+
+- Python 3.11+ (the project is tested on Python 3.13)
+- `pip` or `uv` for dependency management
+- Optional: `openvpn` binary if you plan to disable dry-run and connect to real VPN endpoints
+
+### 2. Install Dependencies
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# install the package so entry points like `nexus-runtime` are available
+pip install -e .
+```
+
+The project ships a `pyproject.toml`, so extras can be installed in a single
+command:
+
+```bash
+pip install -e '.[test]'
+```
+
+### 3. Prepare the Environment
+
+The configuration file `config.py` contains sensible defaults (e.g., `LISTENER_HOST`, `PROXY_PORTS`, `REGIONS_DIR`). Override them via environment variables if needed:
+
+```bash
+export NEXUS_LOG_LEVEL=DEBUG
+export NEXUS_DRY_RUN=true   # keep true for safe development
+```
+
+To populate VPN endpoint files, run the populator with a manifest (dry-run by default):
+
+```python
+from pathlib import Path
+from nexus.utilities import VPNPopulator
+
+populator = VPNPopulator(regions_dir=Path("regions"), dry_run=True)
+manifest = {"us/example.ovpn": "<sha256>"}
+await populator.sync_with_github(manifest, dry_run=True)  # plan only
+```
+
+### 4. Start the Orchestrated Runtime (Dry-Run)
+
+The `NexusRuntime` class wires every module together and spins up a listener for
+each configured port. A minimal bootstrap script looks like:
+
+```python
+import asyncio
+from nexus.runtime import NexusRuntime
+
+async def main():
+    runtime = NexusRuntime(dry_run=True)
+    await runtime.start()
+    # keep running until cancelled
+    try:
+        await runtime.run_forever()
+    except KeyboardInterrupt:
+        await runtime.stop()
+
+asyncio.run(main())
+```
+
+> **Note:** Run the service via the package entry points (e.g.
+> `python -m nexus.runtime_service /path/to/config.json` or by importing
+> `NexusRuntime` from an installed package). Invoking `python runtime.py`
+> directly from the source tree places the package directory on `sys.path`, so
+> the absolute imports (`from nexus...`) cannot be resolved and Python raises
+> `ModuleNotFoundError`.
+
+### 5. Load Settings from a Configuration File
+
+For long-running deployments create a JSON configuration (see
+`nexus_config.sample.json`) and load it via `NexusRuntime.from_config`:
+
+```python
+import asyncio
+from nexus.runtime import NexusRuntime
+
+async def main():
+    runtime = NexusRuntime.from_config("/etc/nexus/config.json")
+    await runtime.run_forever()
+
+asyncio.run(main())
+```
+
+`NexusRuntime.from_config` seeds the in-memory `CredentialsStore` using any
+credentials declared in the JSON file, so the service can accept requests as
+soon as it starts.
+
+Configuration keys:
+
+- `host`: bind address for all proxy listeners.
+- `dry_run`: default dry-run flag.
+- `metrics_interval`: seconds between telemetry snapshots.
+- `port_map`: mapping of exposed proxy ports to logical regions.
+- `port_redistribution`: optional mapping of ingress ports to a list of proxy
+  ports that should receive redistributed traffic. When set, any request that
+  lands on the ingress port is reassigned to one of the target ports at random,
+  allowing a single public endpoint to fan out across multiple VPN backends.
+- `metrics_server`: `{ "enabled": bool, "host": str, "port": int }` for
+  Prometheus scraping. When enabled, install and configure Prometheus (for
+  scraping) and Grafana (for dashboards) so the exported metrics can be
+  consumed.
+- `credentials`: declares VPN credentials that should be preloaded into the
+  runtime. Each entry must include an `endpoint` identifier (matching whatever
+  your `ConnectionExecutor` expects) and either clear-text `username`/`password`
+  pairs or encrypted tokens (see below). When using encrypted values, set
+  `fernet_key_env` to the name of an environment variable that exposes the
+  decryption key at boot. The sample configuration demonstrates the expected
+  structure.
+
+#### Secure credential loading
+
+In production you typically want Nexus to start without manual intervention
+while also avoiding clear-text credentials in configuration files. The runtime
+supports encrypted credentials backed by the `cryptography` package:
+
+1. Generate a Fernet key and store it securely (for example in a secrets
+   manager, environment variable, or permission-restricted file). Once the
+   package is installed you can use the bundled CLI:
+
+   ```bash
+   export NEXUS_CREDENTIAL_KEY="$(nexus-secrets generate-key)"
+   ```
+
+   For long-lived services it is common to persist the key to disk and let the
+   process manager expose it as an environment variable during boot:
+
+   ```bash
+   sudo install -m 600 /dev/null /etc/nexus/fernet.key
+   sudo nexus-secrets generate-key | sudo tee /etc/nexus/fernet.key > /dev/null
+   # systemd example: EnvironmentFile=/etc/nexus/nexus.env with NEXUS_CREDENTIAL_KEY=$(</etc/nexus/fernet.key)
+   ```
+
+   Alternatively, reference the key file directly from the runtime configuration
+   by setting `credentials.fernet_key_file` (see below) so Nexus can reload the
+   secret after a reboot without placing the clear value in the JSON.
+
+2. Encrypt each username/password pair using the same helper:
+
+   ```bash
+   nexus-secrets encrypt "$NEXUS_CREDENTIAL_KEY" my-username
+   nexus-secrets encrypt "$NEXUS_CREDENTIAL_KEY" my-password
+   ```
+
+3. Paste the resulting tokens into `nexus_config.sample.json` (or your custom
+   config) under `credentials.entries`. At startup the runtime will decrypt the
+   secrets using the key referenced by `fernet_key_env` **or** loaded from the
+   optional `fernet_key_file` path and preload the `CredentialsStore`, enabling
+   autonomous operation without additional API calls.
+
+Clear-text credentials are still accepted for local testing—simply provide
+`username` and `password` fields and omit encryption-specific settings.
+
+##### Configuration helper CLI
+
+Instead of editing JSON by hand, you can generate and maintain runtime
+configuration files using the bundled helper (`nexus-config`):
+
+```bash
+# create a new configuration with custom ports and metrics settings
+nexus-config init nexus_config.json \
+  --host 0.0.0.0 \
+  --no-dry-run \
+  --metrics-enabled \
+  --metrics-host 0.0.0.0 \
+  --metrics-port 9000 \
+  --port 8081="US East" \
+  --port 8082="UK London"
+
+# add encrypted credentials; the key is read from the environment
+export NEXUS_CREDENTIAL_KEY="$(nexus-secrets generate-key)"
+nexus-config add-credential nexus_config.json \
+  "US East" \
+  --encrypt \
+  --fernet-key-env NEXUS_CREDENTIAL_KEY
+
+# store a Fernet key reference so restarts can read it from disk
+sudo nexus-secrets generate-key | sudo tee /etc/nexus/fernet.key > /dev/null
+nexus-config add-credential nexus_config.json \
+  "UK London" \
+  --encrypt \
+  --fernet-key-file /etc/nexus/fernet.key \
+  --remember-key-file
+
+# update or remove mappings and credentials later as needed
+nexus-config set-port nexus_config.json 9090 "US Denver"
+nexus-config remove-credential nexus_config.json "US East"
+```
+
+If you prefer not to install the package globally you can continue using
+`python -m nexus.utilities.secret_tools` and
+`python -m nexus.utilities.config_tools` to access the same functionality.
+
+When `--encrypt` is supplied the CLI will prompt for the username and password
+unless they are provided via `--username`/`--password` or from files. The
+utility respects stored Fernet keys, environment variable names, and supports
+replacing existing entries with `--replace`.
+
+### 6. Issue a Test Request
+
+With the listener running in dry-run mode, you can exercise the full pipeline without real VPN connections:
+
+```bash
+curl -i http://127.0.0.1:8081/healthcheck
+```
+
+You should receive a 200 response with the original payload echoed from the dry-run executor.
+
+### 7. Inspect Metrics and History
+
+The controllers expose aggregated metrics for monitoring or debugging:
+
+```python
+import asyncio
+from nexus.controllers.transaction_controller import TransactionController
+
+async def show_metrics():
+    controller = TransactionController()
+    await controller.start()
+    metrics = await controller.transaction_metrics()
+    print(metrics)
+
+asyncio.run(show_metrics())
+```
+
+Similarly, connection-level aggregates are available through the `ConnectionTracer` instance attached to `ConnectionController`.
+
+### 8. Toggle Dry-Run (Advanced)
+
+To execute real VPN connections:
+
+1. Populate credentials via `CredentialsStore.set_credentials(endpoint_id, username, password)`.
+2. Ensure `.ovpn` files exist under `regions/<region>/<ip>.ovpn`.
+3. Set `dry_run=False` when instantiating controllers/executors or by calling `set_dry_run(False)` on the top-level `ProxyController` or `ProxyListener`.
+
+> **Warning:** Real connections spawn subprocesses and expect OpenVPN binaries to be available. Exercise caution and test in controlled environments.
+
+### 9. Collect Logs & Metrics
+
+- Console: structured, colourised output through Loguru.
+- Files: `nexus_info.log` and `nexus_debug.log` rotate automatically (configurable via env vars).
+- Metrics: when the metrics server is enabled, Prometheus can scrape
+  `http://<metrics-host>:<metrics-port>/` and Grafana can visualise those time
+  series (`nexus_connection_*`, `nexus_transaction_*`).
+
+Use these logs to trace transaction IDs end-to-end.
+
+### 10. Shut Down Cleanly
+
+When using `NexusRuntime`, call `await runtime.stop()` to close listeners,
+drain controller queues, and stop tracer workers. If you instantiated modules
+manually, invoke each controller's `shutdown()` method and `ProxyListener.stop()`
+to ensure orderly teardown.
+
+### 11. Containerised Deployment with Real VPNs
+
+The Debian-based integration image doubles as a lightweight deployment target
+that can connect to real VPN endpoints. The container now ships with OpenVPN
+and the Linux networking utilities required for establishing tunnels, so you
+can mount production configuration files and `.ovpn` bundles to exercise the
+system end-to-end.
+
+1. **Build the image (once):**
+
+   ```bash
+   docker build -f docker/Dockerfile.debian -t nexus-tests .
+   ```
+
+   Ensure Docker Desktop is running with the Linux engine enabled (on Windows
+   you can switch engines from the Docker Desktop UI or via `& "C:\\Program
+   Files\\Docker\\Docker\\DockerCli.exe" -SwitchLinuxEngine`).
+
+2. **Prepare a runtime configuration:**
+
+   Copy the provided template and replace the placeholder credentials with
+   encrypted values or plain strings as required. Set `dry_run` to `false` to
+   enable real VPN dial-outs.
+
+   ```bash
+   cp docker/nexus_runtime.vpn.json nexus_config.json
+   # edit nexus_config.json to point at your regions, ports, and credentials
+   ```
+
+   If you rely on encrypted credentials, expose the Fernet key via
+   `NEXUS_CREDENTIAL_KEY` or set `credentials.fernet_key_file` inside the JSON.
+
+3. **Mount VPN region files:**
+
+   Place your `.ovpn` bundles in a directory (for example `~/nexus-regions`).
+   The runtime reads from `NEXUS_REGIONS_DIR`, so mount the directory into the
+   container and export the environment variable accordingly.
+
+4. **Launch the runtime container:**
+
+   ```bash
+   docker run --rm -it \
+     --cap-add=NET_ADMIN \
+     --device /dev/net/tun \
+     -v "$PWD/nexus_config.json:/etc/nexus/config.json:ro" \
+     -v "$HOME/nexus-regions:/data/regions:ro" \
+     -e NEXUS_CONFIG=/etc/nexus/config.json \
+     -e NEXUS_REGIONS_DIR=/data/regions \
+     -e NEXUS_LOG_DIR=/var/log/nexus \
+     -e NEXUS_CREDENTIAL_KEY="$NEXUS_CREDENTIAL_KEY" \
+     -p 8080:8080 \
+     -p 9102:9102 \
+     nexus-tests \
+     nexus-run-runtime
+   ```
+
+   ```batch
+   docker run --rm -it ^
+  --cap-add=NET_ADMIN ^
+  --device /dev/net/tun ^
+  -v "%cd%\nexus_config.json:/etc/nexus/config.json:ro" ^
+  -v "%USERPROFILE%\nexus-regions:/data/regions:ro" ^
+  -e NEXUS_CONFIG=/etc/nexus/config.json ^
+  -e NEXUS_REGIONS_DIR=/data/regions ^
+  -e NEXUS_LOG_DIR=/var/log/nexus ^
+  -e NEXUS_CREDENTIAL_KEY="%NEXUS_CREDENTIAL_KEY%" ^
+  -p 8080:8080 ^
+  -p 9102:9102 ^
+  nexus-tests nexus-run-runtime
+   ```
+
+
+   The helper script `nexus-run-runtime` (installed into `/usr/local/bin`) boots
+   the runtime using the mounted configuration, creates a writable log
+   directory, and ensures the regions path is exported to the application. The
+   `--cap-add` and `--device` flags grant the permissions OpenVPN requires to
+   manage the `tun` interface.
+
+5. **Verify connectivity:**
+
+   ```bash
+   curl -i http://127.0.0.1:8080/healthcheck
+   ```
+
+   Incoming proxy traffic is forwarded through the mounted VPN profiles. Watch
+   `docker logs` (or the `/var/log/nexus` volume) for connection lifecycle
+   events. Prometheus metrics remain available on port `9102` when enabled in
+   the configuration.
+
+When you're finished testing, stop the container with `Ctrl+C`. Because all
+state lives in the mounted volumes (configuration, regions, and logs), you can
+iterate quickly without rebuilding the image.
+
+---
+
+## Nexus CLI
+
+To simplify day-to-day operations, Nexus provides a single command-line
+interface that walks you through configuring, bootstrapping, and supervising the
+runtime. Invoke it via the module entry point (from the project root run
+`PYTHONPATH=. python -m nexus.cli`) or directly execute the script:
+
+```bash
+python cli.py --help
+```
+
+Key subcommands:
+
+- `setup`: create a default `nexus_config.json` and ensure supporting
+  directories (e.g., logs) exist. Use `--force` to overwrite an existing file.
+- `configure`: launch an interactive wizard (or honour CLI flags when run with
+  `--non-interactive`) to customise ports, redistribution, metrics, and dry-run
+  preferences.
+- `run`: start the runtime once using the specified configuration file.
+- `autorun`: continuously supervise the runtime and restart it after unexpected
+  exits. Flags such as `--restart-delay` and `--max-restarts` control the
+  supervisor's behaviour.
+
+All commands honour `--config` to select an alternative configuration path,
+making it easy to manage multiple environments. Replace `python cli.py` with
+`PYTHONPATH=. python -m nexus.cli` if you prefer module-style invocation.
+
+---
+
+## Architecture by Module
+
+### Proxy Layer
+
+| Component | Path | Purpose |
+|-----------|------|---------|
+| `ProxyListener` | `proxy/proxy_listener.py` | Accepts inbound aiohttp requests, performs backpressure control via `AsyncQueue`, and forwards raw payloads to the controller. Handles structured error responses when queues are saturated. |
+| `ProxyController` | `proxy/proxy_controller.py` | Chooses the appropriate wrapper, injects canonical metadata (UUIDs, timestamps, retry settings), invokes the transaction pipeline, and unwraps responses into raw HTTP bytes. Propagates dry-run state to downstream components. |
+| `ProxyExecutor` | `proxy/proxy_executor.py` | Bridges proxy-level transactions to the `TransactionController`; provides a dry-run shortcut that simulates success without hitting the rest of the stack. |
+
+### Wrappers
+
+- **BaseWrapper** (`wrappers/base_wrapper.py`): Defines the canonical transaction schema, injects defaults, and performs result validation.
+- **HTTPWrapper** (`wrappers/http_wrapper.py`): Implements HTTP-specific wrap/unwrap logic, preserving HTTP invariants such as the `Host` header and content length.
+
+Wrappers expose `set_dry_run` so they can toggle validation or simulated behaviours consistently.
+
+### Controllers
+
+| Component | Responsibilities |
+|-----------|------------------|
+| `TransactionController` | Orchestrates per-transaction state machine, enforces retry/idempotency rules, records attempts via the tracer, and exposes aggregated metrics through `transaction_metrics()`. |
+| `ConnectionController` | Maintains per-region queues, selects VPN endpoints based on registry scoring, coordinates retries/swaps, and records outcomes through the connection tracer. |
+
+Both controllers inherit from `BaseController` for queue management, retry helpers, and lifecycle controls (`status`, `shutdown`, `restart`).
+
+### Executors
+
+- **TransactionExecutor** (`executors/transaction_executor.py`): Converts transaction requirements into connection queue submissions, handling retry/back-off with configurable policies.
+- **ConnectionExecutor** (`executors/connection_executor.py`): Manages the VPN lifecycle (connect/disconnect/inject credentials). In dry-run mode it synthesises latency and success responses; otherwise it would invoke an OpenVPN client using credentials provided at runtime.
+
+Executors inherit shared behaviour from `BaseExecutor`, including queue processing, retry wrappers, and timeout handling.
+
+### Tracers
+
+- **TransactionTracer** (`tracers/transaction_tracer.py`): Buffers attempt and result records, writes to the database (unless dry-run without an injected handler), and aggregates metrics such as success rate and average latency.
+- **ConnectionTracer** (`tracers/connection_tracer.py`): Records connection events, maintains metrics for Prometheus/Graphana, diagnoses drops, and feeds data back into the VPN registry scoring system.
+
+Both tracers extend `BaseTracer`, which provides async queueing, worker lifecycle management, and structured error helpers.
+
+### Utilities
+
+| Utility | Path | Highlights |
+|---------|------|-----------|
+| `VPNRegistry` | `utilities/vpn_registry.py` | Discovers regions/endpoints, tracks adaptive scores with exponential smoothing, and provides ordered endpoint selection respecting freshness bonuses. |
+| `VPNPopulator` | `utilities/vpn_populator.py` | Synchronises `.ovpn` files from external manifests with dry-run support, SHA-256 hashing, and concurrency limits. |
+| `CredentialsStore` | `utilities/credentials_store.py` | Thread-safe in-memory credential cache with dry-run flag for future secure store integration. |
+| `Logger` facade | `utilities/logger.py` | Centralised Loguru-based logger with consistent field names for downstream metrics pipelines.
+
+### Database
+
+- **DBHandler** (`database/db_handler.py`): SQLite-backed persistence layer supporting shared in-memory DSNs for dry-run usage. Provides asynchronous wrappers for `write`, `batch_write`, `read`, and schema migration metadata.
+- **DBMapper** (`database/db_handler.py`): Maps tracer payloads into concrete row structures (`transaction_attempt`, `connection_event`, `transaction_result`).
+- **DBInfo**: Lightweight structure storing DB path and schema version.
+
+---
+
+## Asynchronous Flow
+
+The pipeline strictly follows the JSON spec ordering:
+
+1. `ProxyListener.on_request_received`
+2. `ProxyController.wrap_transaction`
+3. `TransactionController.receive_wrapped_transaction`
+4. `TransactionController.dispatch_to_executor`
+5. `TransactionExecutor.execute_transaction`
+6. `ConnectionController.queue_transaction`
+7. `ConnectionExecutor.perform_connection`
+8. `ConnectionController.report_result`
+9. `ConnectionTracer.record_connection_status`
+10. `TransactionController.receive_execution_result`
+11. `TransactionTracer.record_transaction_result`
+12. `ProxyController.unwrap_result`
+13. `ProxyListener.send_response`
+
+Queues (`AsyncQueue`) enforce module-specific `max_size`, `concurrency`, and `backpressure` policies (block, drop, or retry), ensuring backpressure is consistently applied across the stack.
+
+---
+
+## Request Flow Diagram
+
+```mermaid
+flowchart LR
+    A[Client Request] -->|HTTP/SOCKS| B(ProxyListener)
+    B --> C{Queue Policy}
+    C -->|accepted| D[ProxyController.wrap_transaction]
+    D --> E[TransactionController.receive_wrapped_transaction]
+    E --> F{Retry & Timeout}
+    F -->|dispatch| G[TransactionExecutor.execute_transaction]
+    G --> H[ConnectionController.queue_transaction]
+    H --> I[ConnectionExecutor.perform_connection]
+    I --> J[ConnectionController.report_result]
+    J --> K[ConnectionTracer.record_connection_status]
+    J --> L[TransactionController.receive_execution_result]
+    L --> M[TransactionTracer.record_transaction_result]
+    L --> N[ProxyController.unwrap_result]
+    N --> O[ProxyListener.send_response]
+
+    K --> P[VPNRegistry.update_scoring_metrics]
+    M --> Q[TransactionController.transaction_metrics]
+
+    subgraph Observability
+        K -.-> R[Prometheus Collector]
+        M -.-> R
+        R -.-> S[Metrics Server / Prometheus]
+    end
+
+    subgraph Feedback
+        P -.-> H
+        Q -.-> F
+    end
+```
+
+The diagram captures the primary control-flow, the observability branch feeding
+Prometheus/Grafana, and the feedback loops that adjust endpoint selection and
+retry policies based on accumulated telemetry.
+
+---
+
+## Dry-Run Behaviour
+
+Dry-run switches are available on every major module. When `dry_run=True` (default):
+
+- Network operations are stubbed (e.g., `ConnectionExecutor.perform_connection` returns synthetic success).
+- Database writes are skipped unless an external handler is injected.
+- Log messages remain structured but note the dry-run flag for observability.
+
+The dry-run status cascades from the proxy layer down the dependency graph so the entire pipeline can be toggled with a single setting.
+
+---
+
+## Logging, Metrics, and Feedback Loops
+
+- **Structured Logging**: `utilities/logger.get_logger` binds module, transaction ID, endpoint, and dry-run flags. Log files rotate automatically (`nexus_debug.log`, `nexus_info.log`).
+- **Tracers & DB**: Transaction/connection tracers buffer payloads and persist them via `DBHandler`. In dry-run mode without an external handler they still maintain in-memory aggregates.
+- **Feedback Loops**:
+  - `ConnectionTracer.aggregate_connection_metrics` feeds into `VPNRegistry.update_scoring_metrics`.
+  - `TransactionTracer.aggregate_transaction_metrics` is exposed through `TransactionController.transaction_metrics()` for higher-level decision making.
+- **Prometheus Hooks**: `ConnectionTracer` can forward metrics to a Prometheus-compatible collector if provided.
+
+---
+
+## Testing Strategy
+
+The project ships with a comprehensive pytest suite covering:
+
+- **Unit tests**: Wrappers, proxy components, controllers, executors, tracers, and utilities.
+- **Async behaviour**: Queue backpressure, cancellation, concurrency stress.
+- **Integration**: Full proxy → controller → executor → tracer → database flow, including dry-run and endpoint swap scenarios.
+- **Failure simulation**: Latency spikes, connection drops, HTTP 5xx cascades, credential failure paths.
+
+All tests pass under Python 3.13 with the provided fixture configuration (`pytest-asyncio` in strict mode).
+
+---
+
+## Running the Test Suite
+
+From the project root:
+
+```bash
+pip install -r requirements.txt  # if dependencies are required
+pytest
+```
+
+To exercise a subset (for example integration tests only):
+
+```bash
+pytest tests/test_integration.py
+```
+
+Logs are emitted to the console and written to rotating files in the repository root; review them for additional telemetry during test runs.
+
+### Diagnostics CLI
+
+Install the project in editable mode to expose the bundled diagnostics entry point:
+
+```bash
+pip install -e '.[test]'
+nexus-diagnostics diagnostics --include-optional
+```
+
+The tool provides four core commands:
+
+- `diagnostics`: Inspect Python/runtime metadata and verify that required dependencies are importable.
+- `test`: Invoke the pytest suite (pass additional flags after `--`).
+- `smoke`: Start the Nexus runtime in dry-run mode to confirm it can boot and shut down cleanly.
+- `container`: Build a Debian-based Docker image and execute the test workflow inside the container.
+
+All commands support a `--json` flag for machine-readable output.
+
+### Containerised feedback loop
+
+For a reproducible environment that avoids managing local dependencies, launch the diagnostics container:
+
+```bash
+nexus-diagnostics container
+```
+
+The command performs the following steps:
+
+1. Builds the Docker image declared in `docker/Dockerfile.debian` (Debian bookworm + Python 3.11 virtualenv).
+2. Mounts your working copy into `/workspace` inside the container.
+3. Installs Nexus in editable mode with the `[test]` extra and runs `pytest` with any forwarded flags.
+
+Forward additional pytest flags after `--`:
+
+```bash
+nexus-diagnostics container -- -k smoke
+```
+
+To open an interactive shell in the prepared environment, override the command executed in the container:
+
+```bash
+nexus-diagnostics container --command bash
+```
+
+The Docker image uses a persistent virtual environment at `/opt/nexus-venv`, so subsequent runs reuse installed wheels while still executing tests against your live source tree.
+
+#### Manual Docker workflow
+
+If you prefer to interact with Docker directly, the repository ships the required artefacts in `docker/`:
+
+```bash
+# From the repository root
+docker build -f docker/Dockerfile.debian -t nexus-tests .
+# Runs `pytest -q` by default inside the prepared virtual environment
+docker run --rm -t nexus-tests
+```
+
+On Windows hosts Docker Desktop occasionally switches to the Windows container
+engine, which leaves the Linux engine unreachable and produces errors such as
+`open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file
+specified`. The message indicates the Linux engine's named pipe is missing,
+which happens when Docker Desktop is running the Windows engine or has not yet
+started its backend service. Use the bundled PowerShell helper to switch back
+to the Linux engine and execute the build in one step:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docker/run-tests.ps1
+```
+
+Pass `-SkipRun` to build the image without starting the container, or forward a
+custom `DockerCli.exe` path via `-DockerCliPath` when Docker Desktop is not
+installed in the default location.
+
+To reuse your local checkout without rebuilding the image for every change, mount the project directory and request an interactive shell:
+
+```bash
+docker run --rm -it -v "$(pwd)":/workspace nexus-tests bash
+pytest -q
+```
+
+> **Windows note:** The Docker build sanitises the container entrypoint by stripping any Windows-style carriage returns. You can
+> therefore clone the repository with default Git settings on Windows and still run the Linux container without manual edits.
+> Use `docker/run-tests.ps1` when Docker Desktop reports connectivity errors to
+> the Linux engine.
+
+The build context honours `.dockerignore`, keeping images lean while still capturing all Python modules and test fixtures required for editable installs.
+
+#### Running the runtime inside Docker
+
+The same image can launch the Nexus runtime so you can route traffic through a
+container without installing dependencies locally. A dry-run configuration
+tailored for containers lives at `docker/nexus_runtime.docker.json` and exposes
+an HTTP proxy listener on port `8080` plus Prometheus metrics on `9102`.
+
+Build the image as usual, then override the container command to start the
+runtime and publish the ports you want to reach from the host:
+
+```bash
+docker build -f docker/Dockerfile.debian -t nexus-tests .
+docker run --rm -it \
+  -p 8080:8080 \
+  -p 9102:9102 \
+  nexus-tests \
+  nexus-runtime docker/nexus_runtime.docker.json
+```
+
+The runtime stays in dry-run mode, so you can forward requests to the container
+and observe how Nexus processes them without touching external VPN endpoints.
+Pass your own configuration file (mounted via `-v`) to exercise different port
+maps, disable dry-run, or enable additional features.
+
+---
+
+## Extensibility Notes
+
+- **New Protocols**: Implement a subclass of `BaseWrapper` and register it with the `ProxyController` wrapper registry. Ensure the subclass honours validation and dry-run semantics.
+- **Additional VPN Providers**: Extend `VPNPopulator` by adding provider-specific fetchers that return manifest hashes. The registry will automatically ingest new `.ovpn` files after sync.
+- **Alternative Persistence**: Inject a custom `DBHandler` into tracers for non-SQLite backends. The mapper interface keeps payloads uniform.
+- **Observability Pipelines**: Supply a Prometheus collector to `ConnectionTracer` or bind additional sinks through the metric callback hook.
+
+The project avoids absolute paths (relative to `transaction_system/regions`) and adheres to consistent camelCase naming so new modules can integrate without violating the ontology.
+
+---
+
+## Running as a Daemon
+
+To operate Nexus as a background service on a dedicated host:
+
+1. Copy `nexus_config.sample.json` to `/etc/nexus/config.json` (or another
+   writable location) and adjust the port map, dry-run flag, and metrics server.
+2. Create a virtual environment and install dependencies as described above.
+3. Author a service script that loads the configuration via
+   `NexusRuntime.from_config`. A simple `systemd` unit might look like:
+
+   ```ini
+   [Unit]
+   Description=Nexus Transaction Router
+   After=network.target
+
+   [Service]
+   WorkingDirectory=/opt/nexus
+   ExecStart=/opt/nexus/.venv/bin/python -m nexus.runtime_service /etc/nexus/config.json
+   Restart=on-failure
+   User=nexus
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+   where `nexus/runtime_service.py` is a tiny wrapper that reads the config and
+   calls `run_forever()`.
+4. Enable the metrics server (`"metrics_server": {"enabled": true, ...}`) and
+   point Prometheus at `http://<server>:<port>/`. Grafana dashboards can then
+   visualise the exported `nexus_*` metrics.
+5. Update credentials or port mappings by editing the configuration file and
+   restarting the service. The runtime rehydrates all dependencies on startup so
+   the service autonomously maintains its state across restarts.
+
+With these steps the runtime behaves like a daemon, brokering requests from
+client machines and continuously exposing observability endpoints.
+
+---
+
+## Summary
+
+Nexus encapsulates a fully asynchronous transaction pipeline with deterministic queuing, adaptive retries, and telemetry-first design. The dry-run default makes it safe to iterate rapidly, while the structured tracer/database layers ensure future production deployments can capture the high-fidelity metrics required for intelligent routing and diagnostics.
