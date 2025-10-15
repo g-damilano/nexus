@@ -1,0 +1,32 @@
+{
+  "host": "0.0.0.0",
+  "dry_run": false,
+  "metrics_interval": 15,
+  "port_map": {
+    "8080": "US-East",
+    "8081": "EU-London"
+  },
+  "metrics_server": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 9102
+  },
+  "credentials": {
+    "fernet_key_env": "NEXUS_CREDENTIAL_KEY",
+    "entries": [
+      {
+        "endpoint": "us-east-primary",
+        "username_encrypted": "<encrypted-username-token>",
+        "password_encrypted": "<encrypted-password-token>"
+      },
+      {
+        "endpoint": "eu-london-backup",
+        "username_encrypted": "<encrypted-username-token>",
+        "password_encrypted": "<encrypted-password-token>"
+      }
+    ]
+  },
+  "port_redistribution": {
+    "8443": [8080, 8081]
+  }
+}
