@@ -17,6 +17,10 @@ RUN apt-get update \
         libffi-dev \
         libssl-dev \
         pkg-config \
+        openvpn \
+        iproute2 \
+        iptables \
+        iputils-ping \
     && rm -rf /var/lib/apt/lists/*
 
 RUN python3 -m venv /opt/nexus-venv
@@ -46,7 +50,8 @@ RUN python -c "import nexus"
 
 RUN install -d /usr/local/bin \
     && tr -d '\r' < docker/entrypoint.sh > /usr/local/bin/nexus-container-entrypoint \
-    && chmod +x /usr/local/bin/nexus-container-entrypoint
+    && chmod +x /usr/local/bin/nexus-container-entrypoint \
+    && install -m 755 docker/run-runtime.sh /usr/local/bin/nexus-run-runtime
 
 ENTRYPOINT ["/usr/local/bin/nexus-container-entrypoint"]
 CMD ["pytest", "-q"]

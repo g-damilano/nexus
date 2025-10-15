@@ -25,6 +25,7 @@ This document walks through the overall architecture, highlights the responsibil
 8. [Testing Strategy](#testing-strategy)
 9. [Running the Test Suite](#running-the-test-suite)
 10. [Extensibility Notes](#extensibility-notes)
+11. [Containerised Deployment with Real VPNs](#containerised-deployment-with-real-vpns)
 
 ---
 
@@ -301,6 +302,83 @@ When using `NexusRuntime`, call `await runtime.stop()` to close listeners,
 drain controller queues, and stop tracer workers. If you instantiated modules
 manually, invoke each controller's `shutdown()` method and `ProxyListener.stop()`
 to ensure orderly teardown.
+
+### 11. Containerised Deployment with Real VPNs
+
+The Debian-based integration image doubles as a lightweight deployment target
+that can connect to real VPN endpoints. The container now ships with OpenVPN
+and the Linux networking utilities required for establishing tunnels, so you
+can mount production configuration files and `.ovpn` bundles to exercise the
+system end-to-end.
+
+1. **Build the image (once):**
+
+   ```bash
+   docker build -f docker/Dockerfile.debian -t nexus-tests .
+   ```
+
+   Ensure Docker Desktop is running with the Linux engine enabled (on Windows
+   you can switch engines from the Docker Desktop UI or via `& "C:\\Program
+   Files\\Docker\\Docker\\DockerCli.exe" -SwitchLinuxEngine`).
+
+2. **Prepare a runtime configuration:**
+
+   Copy the provided template and replace the placeholder credentials with
+   encrypted values or plain strings as required. Set `dry_run` to `false` to
+   enable real VPN dial-outs.
+
+   ```bash
+   cp docker/nexus_runtime.vpn.json nexus_config.json
+   # edit nexus_config.json to point at your regions, ports, and credentials
+   ```
+
+   If you rely on encrypted credentials, expose the Fernet key via
+   `NEXUS_CREDENTIAL_KEY` or set `credentials.fernet_key_file` inside the JSON.
+
+3. **Mount VPN region files:**
+
+   Place your `.ovpn` bundles in a directory (for example `~/nexus-regions`).
+   The runtime reads from `NEXUS_REGIONS_DIR`, so mount the directory into the
+   container and export the environment variable accordingly.
+
+4. **Launch the runtime container:**
+
+   ```bash
+   docker run --rm -it \
+     --cap-add=NET_ADMIN \
+     --device /dev/net/tun \
+     -v "$PWD/nexus_config.json:/etc/nexus/config.json:ro" \
+     -v "$HOME/nexus-regions:/data/regions:ro" \
+     -e NEXUS_CONFIG=/etc/nexus/config.json \
+     -e NEXUS_REGIONS_DIR=/data/regions \
+     -e NEXUS_LOG_DIR=/var/log/nexus \
+     -e NEXUS_CREDENTIAL_KEY="$NEXUS_CREDENTIAL_KEY" \
+     -p 8080:8080 \
+     -p 9102:9102 \
+     nexus-tests \
+     nexus-run-runtime
+   ```
+
+   The helper script `nexus-run-runtime` (installed into `/usr/local/bin`) boots
+   the runtime using the mounted configuration, creates a writable log
+   directory, and ensures the regions path is exported to the application. The
+   `--cap-add` and `--device` flags grant the permissions OpenVPN requires to
+   manage the `tun` interface.
+
+5. **Verify connectivity:**
+
+   ```bash
+   curl -i http://127.0.0.1:8080/healthcheck
+   ```
+
+   Incoming proxy traffic is forwarded through the mounted VPN profiles. Watch
+   `docker logs` (or the `/var/log/nexus` volume) for connection lifecycle
+   events. Prometheus metrics remain available on port `9102` when enabled in
+   the configuration.
+
+When you're finished testing, stop the container with `Ctrl+C`. Because all
+state lives in the mounted volumes (configuration, regions, and logs), you can
+iterate quickly without rebuilding the image.
 
 ---
 
