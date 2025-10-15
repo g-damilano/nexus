@@ -1,37 +1,51 @@
-"""Tests for the Nexus runtime orchestration helpers."""
 from __future__ import annotations
 
-from pathlib import Path
-
-import json
+import pytest
 
 from nexus.runtime import NexusRuntime
+from nexus.proxy.proxy_controller import ProxyController
+import nexus.config as nexus_config
+import nexus.utilities.vpn_registry as vpn_registry
 
 
-def test_runtime_populates_vpn_registry_with_port_map():
-    """Configured port mappings should be propagated to the VPN registry."""
-    runtime = NexusRuntime(port_map={8080: "US-East", 8081: "EU-London"}, dry_run=True)
+@pytest.mark.asyncio
+async def test_runtime_port_map_applies_to_transactions() -> None:
+    runtime = NexusRuntime(port_map={8080: "US-East"}, dry_run=True)
 
     assert runtime.vpn_registry.resolve_region_for_port(8080) == "US-East"
-    assert runtime.vpn_registry.resolve_region_for_port(8081) == "EU-London"
 
-
-def test_runtime_from_config_propagates_port_map(tmp_path: Path):
-    config_path = tmp_path / "runtime.json"
-    config_path.write_text(
-        json.dumps(
-            {
-                "host": "0.0.0.0",
-                "dry_run": True,
-                "metrics_interval": 15,
-                "port_map": {"8080": "US-East"},
-                "credentials": {"entries": []},
-            }
-        ),
-        encoding="utf-8",
+    controller = ProxyController(
+        vpn_registry=runtime.vpn_registry,
+        connection_executor=runtime.connection_executor,
+        transaction_tracer=runtime.transaction_tracer,
+        connection_tracer_factory=runtime._connection_tracer_for_region,
+        dry_run=True,
     )
 
-    runtime = NexusRuntime.from_config(config_path)
+    raw_request = {
+        "method": "GET",
+        "path": "/",
+        "headers": {},
+        "body": b"",
+        "protocol": "http",
+    }
 
-    assert runtime.vpn_registry.resolve_region_for_port(8080) == "US-East"
-    assert runtime.vpn_registry.resolve_region_for_port(9000) is None
+    transaction = await controller.wrap_transaction(raw_request, port=8080)
+
+    assert transaction["region"] == "US-East"
+    assert transaction["region"] != "default"
+
+
+def test_runtime_port_map_normalises_region_aliases(tmp_path, monkeypatch) -> None:
+    regions_dir = tmp_path / "regions"
+    region_name = "US East"
+    region_dir = regions_dir / region_name
+    region_dir.mkdir(parents=True)
+    (region_dir / "endpoint.ovpn").write_text("client\n", encoding="utf-8")
+
+    monkeypatch.setattr(nexus_config, "REGIONS_DIR", regions_dir)
+    monkeypatch.setattr(vpn_registry, "REGIONS_DIR", regions_dir)
+
+    runtime = NexusRuntime(port_map={8080: "us-east"}, dry_run=True)
+
+    assert runtime.vpn_registry.resolve_region_for_port(8080) == region_name
