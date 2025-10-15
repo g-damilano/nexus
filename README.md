@@ -562,6 +562,22 @@ docker build -f docker/Dockerfile.debian -t nexus-tests .
 docker run --rm -t nexus-tests
 ```
 
+On Windows hosts Docker Desktop occasionally switches to the Windows container
+engine, which leaves the Linux engine unreachable and produces errors such as
+`open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file
+specified`. The message indicates the Linux engine's named pipe is missing,
+which happens when Docker Desktop is running the Windows engine or has not yet
+started its backend service. Use the bundled PowerShell helper to switch back
+to the Linux engine and execute the build in one step:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docker/run-tests.ps1
+```
+
+Pass `-SkipRun` to build the image without starting the container, or forward a
+custom `DockerCli.exe` path via `-DockerCliPath` when Docker Desktop is not
+installed in the default location.
+
 To reuse your local checkout without rebuilding the image for every change, mount the project directory and request an interactive shell:
 
 ```bash
@@ -571,8 +587,34 @@ pytest -q
 
 > **Windows note:** The Docker build sanitises the container entrypoint by stripping any Windows-style carriage returns. You can
 > therefore clone the repository with default Git settings on Windows and still run the Linux container without manual edits.
+> Use `docker/run-tests.ps1` when Docker Desktop reports connectivity errors to
+> the Linux engine.
 
 The build context honours `.dockerignore`, keeping images lean while still capturing all Python modules and test fixtures required for editable installs.
+
+#### Running the runtime inside Docker
+
+The same image can launch the Nexus runtime so you can route traffic through a
+container without installing dependencies locally. A dry-run configuration
+tailored for containers lives at `docker/nexus_runtime.docker.json` and exposes
+an HTTP proxy listener on port `8080` plus Prometheus metrics on `9102`.
+
+Build the image as usual, then override the container command to start the
+runtime and publish the ports you want to reach from the host:
+
+```bash
+docker build -f docker/Dockerfile.debian -t nexus-tests .
+docker run --rm -it \
+  -p 8080:8080 \
+  -p 9102:9102 \
+  nexus-tests \
+  nexus-runtime docker/nexus_runtime.docker.json
+```
+
+The runtime stays in dry-run mode, so you can forward requests to the container
+and observe how Nexus processes them without touching external VPN endpoints.
+Pass your own configuration file (mounted via `-v`) to exercise different port
+maps, disable dry-run, or enable additional features.
 
 ---
 

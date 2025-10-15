@@ -36,7 +36,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 # assets. Build contexts should omit heavy artefacts via `.dockerignore`.
 COPY . /workspace
 
-RUN pip install --no-cache-dir -e '.[test]'
+RUN pip install --no-cache-dir '.[test]'
+
+# Sanity check that the package can be imported using the interpreter that will
+# execute the test suite inside the container.  This guards against
+# misconfigured editable installs silently omitting the project module from the
+# environment.
+RUN python -c "import nexus"
 
 RUN install -d /usr/local/bin \
     && tr -d '\r' < docker/entrypoint.sh > /usr/local/bin/nexus-container-entrypoint \
