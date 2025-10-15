@@ -16,7 +16,7 @@ __all__ = ["StructuredError", "build_structured_error"]
 
 
 @dataclass(slots=True)
-class StructuredError:
+class StructuredError(Exception):
     """Container for structured error information.
 
     The schema mirrors the JSON specification. Optional fields default to
@@ -32,6 +32,12 @@ class StructuredError:
     timestamp: datetime
     origin_module: str
     extra: Dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        Exception.__init__(self, self.message)
+
+    def __str__(self) -> str:  # pragma: no cover - simple helper
+        return self.message
 
     def to_dict(self) -> Dict[str, Any]:
         """Return the error as a serialisable dictionary."""
