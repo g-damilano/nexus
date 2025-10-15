@@ -47,6 +47,7 @@ class TransactionExecutor(BaseExecutor):
             return {
                 "transaction_id": transaction_id,
                 "status": "dry_run",
+                "status_code": 200,
                 "headers": {"x-nexus-transaction": transaction_id},
                 "body": transaction.get("request", {}).get("body", b""),
                 "endpoint": None,

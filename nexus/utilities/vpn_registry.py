@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+import re
 from pathlib import Path
 from typing import Deque, Dict, Iterable, List, Optional
 
@@ -105,11 +106,16 @@ class VPNRegistry:
     ) -> None:
         self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
         self.regions_dir = Path(regions_dir or REGIONS_DIR)
-        self.port_region_map = {int(port): region for port, region in (port_region_map or PROXY_PORTS).items()}
+        self.port_region_map = {
+            int(port): str(region)
+            for port, region in (port_region_map or PROXY_PORTS).items()
+        }
         self.dry_run = dry_run
         self._endpoints: Dict[str, List[EndpointInfo]] = defaultdict(list)
         self._endpoint_index: Dict[str, EndpointInfo] = {}
+        self._region_aliases: Dict[str, str] = {}
         self._load_endpoints()
+        self._normalise_port_region_map()
 
     # ------------------------------------------------------------------
     # Discovery helpers
@@ -134,6 +140,7 @@ class VPNRegistry:
                 self._endpoint_index[endpoint_id] = info
             if endpoints:
                 self._endpoints[region] = endpoints
+                self._register_region_alias(region)
         self.logger.debug(
             "Loaded VPN endpoints",
             regions=len(self._endpoints),
@@ -153,6 +160,47 @@ class VPNRegistry:
 
     def resolve_region_for_port(self, port: int) -> Optional[str]:
         return self.port_region_map.get(port)
+
+    # ------------------------------------------------------------------
+    # Normalisation helpers
+    @staticmethod
+    def _canonicalise_region_name(region: str) -> str:
+        cleaned = re.sub(r"[^a-z0-9]+", "-", region.strip().lower())
+        return cleaned.strip("-")
+
+    def _register_region_alias(self, region: str) -> None:
+        canonical = self._canonicalise_region_name(region)
+        if canonical:
+            self._region_aliases.setdefault(canonical, region)
+
+    def _normalise_port_region_map(self) -> None:
+        if not self._region_aliases:
+            return
+
+        normalised: Dict[int, str] = {}
+        for port, region in self.port_region_map.items():
+            canonical = self._canonicalise_region_name(region)
+            resolved = self._region_aliases.get(canonical)
+            if resolved is None:
+                resolved = next(
+                    (
+                        candidate
+                        for candidate in self._region_aliases.values()
+                        if candidate.lower() == region.lower()
+                    ),
+                    None,
+                )
+            if resolved is None:
+                normalised[port] = region
+                self.logger.warning(
+                    "Region defined for port has no matching endpoints",
+                    port=port,
+                    region=region,
+                )
+                continue
+            normalised[port] = resolved
+
+        self.port_region_map = normalised
 
     def update_scoring_metrics(self, endpoint_id: str, metrics: Dict[str, float]) -> None:
         info = self._endpoint_index.get(endpoint_id)
