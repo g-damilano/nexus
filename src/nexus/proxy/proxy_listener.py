@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 from dataclasses import dataclass
+from http import HTTPStatus
 from typing import Any, Dict, Optional
 
 from aiohttp import web
@@ -11,7 +12,22 @@ from aiohttp import web
 from nexus.logger import get_logger
 from nexus.proxy.proxy_controller import ProxyController
 from nexus.utils.async_tools import AsyncQueue, BackpressureRetry, QueuePolicy
-from nexus.utils.structured_error import build_structured_error
+from nexus.utils.structured_error import StructuredError, build_structured_error
+
+
+RAW_HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
+
+
+def _normalize_path(path: str) -> str:
+    if not path:
+        return "/"
+    lowered = path.lower()
+    if lowered != "/" and lowered.endswith("/"):
+        lowered = lowered.rstrip("/")
+    return lowered or "/"
+
+
+HEALTHCHECK_PATHS = {_normalize_path(path) for path in RAW_HEALTHCHECK_PATHS}
 
 
 @dataclass(frozen=True)
@@ -135,6 +151,8 @@ class ProxyListener:
             task.add_done_callback(self._workers.discard)
 
     async def _handle_http(self, request: web.Request) -> web.Response:
+        if self._is_healthcheck(request):
+            return self._healthcheck_response(request)
         raw_request = {
             "method": request.method,
             "path": str(request.rel_url),
@@ -143,8 +161,24 @@ class ProxyListener:
             "port": self.port,
             "protocol": "http",
         }
-        response_bytes = await self.on_request_received(raw_request)
+        try:
+            response_bytes = await self.on_request_received(raw_request)
+        except Exception as exc:  # pragma: no cover - unexpected failure path
+            error = self._build_error_from_exception(exc, None)
+            self.logger.error(
+                "Unhandled listener exception",
+                path=request.path,
+                method=request.method,
+                error=error.to_dict(),
+                exception=str(exc),
+            )
+            response_bytes = self._error_response(error)
         return await self.send_response(response_bytes)
+
+    def _is_healthcheck(self, request: web.Request) -> bool:
+        if request.method not in {"GET", "HEAD"}:
+            return False
+        return _normalize_path(request.path) in HEALTHCHECK_PATHS
 
     async def on_request_received(self, raw_request: Dict[str, Any]) -> bytes:
         loop = asyncio.get_running_loop()
@@ -176,10 +210,29 @@ class ProxyListener:
         return await future
 
     async def _process(self, raw_request: Dict[str, Any]) -> bytes:
-        self.logger.debug("Processing inbound request", method=raw_request.get('method'), path=raw_request.get('path'), port=raw_request.get('port'))
-        transaction = await self.controller.wrap_transaction(raw_request, port=raw_request.get("port"))
-        result = await self.controller.execute_transaction(transaction)
-        return await self.controller.unwrap_result(result, transaction=transaction)
+        self.logger.debug(
+            "Processing inbound request",
+            method=raw_request.get('method'),
+            path=raw_request.get('path'),
+            port=raw_request.get('port'),
+        )
+        transaction: Optional[Dict[str, Any]] = None
+        try:
+            transaction = await self.controller.wrap_transaction(
+                raw_request, port=raw_request.get("port")
+            )
+            result = await self.controller.execute_transaction(transaction)
+            return await self.controller.unwrap_result(
+                result, transaction=transaction
+            )
+        except Exception as exc:
+            error = self._build_error_from_exception(exc, transaction)
+            self.logger.error(
+                "Failed to process inbound request",
+                error=error.to_dict(),
+                exception=str(exc),
+            )
+            return self._error_response(error)
 
     async def send_response(self, payload: bytes) -> web.Response:
         if payload.startswith(b"HTTP/"):
@@ -197,14 +250,74 @@ class ProxyListener:
             return web.Response(status=status, headers=headers, body=body)
         return web.Response(body=payload)
 
+    def _healthcheck_response(self, request: web.Request) -> web.Response:
+        controller_status: Dict[str, Any] = {}
+        if self.controller is not None:
+            try:
+                controller_status = self.controller.status()
+            except Exception:  # pragma: no cover - defensive guard
+                controller_status = {"healthy": False, "error": "status_unavailable"}
+
+        listener_status = {
+            "port": self.port,
+            "dry_run": self._dry_run,
+            "queue_depth": self._queue.qsize(),
+            "queue_max": self.queue_policy.max_size,
+            "worker_concurrency": self.queue_policy.concurrency,
+            "active_workers": len(self._workers),
+        }
+
+        healthy = bool(controller_status.get("healthy", True))
+        payload = {
+            "status": "ok" if healthy else "degraded",
+            "listener": listener_status,
+            "controller": controller_status,
+        }
+
+        status_code = 200 if healthy else 503
+        response = web.json_response(payload, status=status_code)
+        if request.method == "HEAD":
+            head_response = web.Response(status=status_code)
+            head_response.headers.update(response.headers)
+            return head_response
+        return response
+
     def _error_response(self, error) -> bytes:
-        message = getattr(error, 'message', str(error))
+        message = getattr(error, 'message', str(error)) or error.__class__.__name__
+        status_code = getattr(error, 'status_code', None) or 503
         body = message.encode('utf-8')
         headers = {'Content-Type': 'text/plain', 'Content-Length': str(len(body))}
-        lines = ['HTTP/1.1 503 Service Unavailable']
+        try:
+            reason = HTTPStatus(status_code).phrase
+        except ValueError:
+            reason = "Error"
+        lines = [f'HTTP/1.1 {status_code} {reason}']
         lines.extend(f"{k}: {v}" for k, v in headers.items())
         lines.append('')
         response = '\r\n'.join(lines).encode('utf-8') + b'\r\n' + body
         return response
+
+    def _build_error_from_exception(
+        self, exc: Exception, transaction: Optional[Dict[str, Any]]
+    ) -> StructuredError:
+        if isinstance(exc, StructuredError):
+            return exc
+        status_code = getattr(exc, 'status_code', None) or 503
+        message = getattr(exc, 'message', str(exc)) or exc.__class__.__name__
+        extra = getattr(exc, 'extra', None)
+        transaction_id = None
+        endpoint = None
+        if transaction:
+            transaction_id = transaction.get('transaction_id')
+            endpoint = transaction.get('vpn_endpoint')
+        return build_structured_error(
+            endpoint=endpoint,
+            status_code=status_code,
+            message=message,
+            retry_count=0,
+            transaction_id=transaction_id,
+            origin_module=self.__class__.__name__,
+            extra=extra if isinstance(extra, dict) else None,
+        )
     async def stop_gracefully(self) -> None:
         await self.stop()
