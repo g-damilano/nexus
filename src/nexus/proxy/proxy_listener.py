@@ -1,0 +1,210 @@
+"""Async proxy listener handling inbound client requests."""
+from __future__ import annotations
+
+import asyncio
+import contextlib
+from dataclasses import dataclass
+from typing import Any, Dict, Optional
+
+from aiohttp import web
+
+from nexus.logger import get_logger
+from nexus.proxy.proxy_controller import ProxyController
+from nexus.utils.async_tools import AsyncQueue, BackpressureRetry, QueuePolicy
+from nexus.utils.structured_error import build_structured_error
+
+
+@dataclass(frozen=True)
+class RetryDefaults:
+    transaction_retries: int = 3
+    connection_retries: int = 2
+
+
+class ProxyListener:
+    queue_policy = QueuePolicy(max_size=100, concurrency=5, backpressure="block")
+
+    retry_policy_defaults = RetryDefaults()
+
+    http_status_handling = {
+        "1xx": {"retry": False},
+        "2xx": {"retry": False},
+        "3xx": {"retry": "optional", "follow_redirect": True},
+        "4xx": {"retry": False},
+        "5xx": {"retry": True, "max_transaction_retries": 3, "adaptive_delay": True},
+        "connection_error": {
+            "retry": True,
+            "transaction_retries": 3,
+            "connection_retries": 2,
+        },
+        "timeout": {"retry": True, "adaptive_delay": True},
+    }
+
+    idempotency = {
+        "non_idempotent_methods": ["POST", "PATCH"],
+        "retry_configurable": True,
+    }
+
+    structured_error_template = {
+        "endpoint": "<VPN IP>",
+        "status_code": "<HTTP or internal error code>",
+        "message": "<human readable description>",
+        "retry_count": "<number of retries performed>",
+        "transaction_id": "<uuid>",
+        "timestamp": "<ISO8601 UTC>",
+        "controller": "ProxyListener",
+    }
+
+    def __init__(
+        self,
+        *,
+        host: str = "127.0.0.1",
+        port: int = 8080,
+        controller: Optional[ProxyController] = None,
+        dry_run: bool = True,
+        queue_policy: Optional[QueuePolicy] = None,
+    ) -> None:
+        self.host = host
+        self.port = port
+        self.controller = controller or ProxyController(dry_run=dry_run)
+        self._dry_run = dry_run
+        self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
+        self.queue_policy = queue_policy or self.__class__.queue_policy
+        self._queue = AsyncQueue(self.queue_policy, name=f"listener-{port}")
+        self._workers: set[asyncio.Task[Any]] = set()
+        self._app: Optional[web.Application] = None
+        self._runner: Optional[web.AppRunner] = None
+        self._site: Optional[web.TCPSite] = None
+
+    @property
+    def dry_run(self) -> bool:
+        return self._dry_run
+
+    def set_dry_run(self, value: bool) -> None:
+        self._dry_run = value
+        self.controller.set_dry_run(value)
+        for task in self._workers:
+            task.set_name(f"listener-{self.port}-dry" if value else f"listener-{self.port}")
+
+    async def start(self) -> None:
+        if not self._dry_run:
+            await self._start_http_server()
+        await self._ensure_workers()
+        self.logger.info("ProxyListener started", port=self.port, dry_run=self._dry_run)
+
+    async def stop(self) -> None:
+        for task in list(self._workers):
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
+        self._workers.clear()
+        if self._runner:
+            await self._runner.cleanup()
+            self._runner = None
+            self._app = None
+            self._site = None
+        self.logger.info("ProxyListener stopped", port=self.port)
+
+    async def _start_http_server(self) -> None:
+        self._app = web.Application()
+        self._app.router.add_route("*", "/{tail:.*}", self._handle_http)
+        self._runner = web.AppRunner(self._app)
+        await self._runner.setup()
+        self._site = web.TCPSite(self._runner, self.host, self.port)
+        await self._site.start()
+
+    async def _ensure_workers(self) -> None:
+        if self._workers:
+            return
+
+        async def worker_loop() -> None:
+            while True:
+                async with self._queue.worker() as item:
+                    raw_request, future = item
+                    try:
+                        response_bytes = await self._process(raw_request)
+                    except Exception as exc:  # pragma: no cover - error path
+                        if not future.done():
+                            future.set_exception(exc)
+                    else:
+                        if not future.done():
+                            future.set_result(response_bytes)
+
+        for _ in range(self.queue_policy.concurrency):
+            task = asyncio.create_task(worker_loop(), name=f"listener-worker-{self.port}")
+            self._workers.add(task)
+            task.add_done_callback(self._workers.discard)
+
+    async def _handle_http(self, request: web.Request) -> web.Response:
+        raw_request = {
+            "method": request.method,
+            "path": str(request.rel_url),
+            "headers": dict(request.headers),
+            "body": await request.read(),
+            "port": self.port,
+            "protocol": "http",
+        }
+        response_bytes = await self.on_request_received(raw_request)
+        return await self.send_response(response_bytes)
+
+    async def on_request_received(self, raw_request: Dict[str, Any]) -> bytes:
+        loop = asyncio.get_running_loop()
+        future: asyncio.Future[bytes] = loop.create_future()
+        try:
+            accepted = await self._queue.put((raw_request, future))
+        except BackpressureRetry:
+            error = build_structured_error(
+                endpoint=None,
+                status_code=503,
+                message="Proxy queue saturated",
+                retry_count=0,
+                transaction_id=None,
+                origin_module=self.__class__.__name__,
+            )
+            self.logger.warning("Proxy queue saturated", port=self.port)
+            return self._error_response(error)
+        if not accepted:
+            error = build_structured_error(
+                endpoint=None,
+                status_code=503,
+                message="Proxy queue drop",
+                retry_count=0,
+                transaction_id=None,
+                origin_module=self.__class__.__name__,
+            )
+            self.logger.warning("Proxy queue dropped request", port=self.port)
+            return self._error_response(error)
+        return await future
+
+    async def _process(self, raw_request: Dict[str, Any]) -> bytes:
+        self.logger.debug("Processing inbound request", method=raw_request.get('method'), path=raw_request.get('path'), port=raw_request.get('port'))
+        transaction = await self.controller.wrap_transaction(raw_request, port=raw_request.get("port"))
+        result = await self.controller.execute_transaction(transaction)
+        return await self.controller.unwrap_result(result, transaction=transaction)
+
+    async def send_response(self, payload: bytes) -> web.Response:
+        if payload.startswith(b"HTTP/"):
+            header_blob, _, body = payload.partition(b"\r\n\r\n")
+            header_lines = header_blob.decode('utf-8', errors='ignore').split('\r\n')
+            status_line = header_lines[0] if header_lines else 'HTTP/1.1 200 OK'
+            parts = status_line.split()
+            status = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 200
+            headers: Dict[str, str] = {}
+            for line in header_lines[1:]:
+                if not line or ':' not in line:
+                    continue
+                key, value = line.split(':', 1)
+                headers[key.strip()] = value.strip()
+            return web.Response(status=status, headers=headers, body=body)
+        return web.Response(body=payload)
+
+    def _error_response(self, error) -> bytes:
+        message = getattr(error, 'message', str(error))
+        body = message.encode('utf-8')
+        headers = {'Content-Type': 'text/plain', 'Content-Length': str(len(body))}
+        lines = ['HTTP/1.1 503 Service Unavailable']
+        lines.extend(f"{k}: {v}" for k, v in headers.items())
+        lines.append('')
+        response = '\r\n'.join(lines).encode('utf-8') + b'\r\n' + body
+        return response
+    async def stop_gracefully(self) -> None:
+        await self.stop()

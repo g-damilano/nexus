@@ -43,8 +43,11 @@ nexus-config = "nexus.utilities.config_tools:main"
 nexus-secrets = "nexus.utilities.secret_tools:main"
 nexus-diagnostics = "nexus.testing_cli:main"
 
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["nexus", "nexus.*"]
 
 [tool.setuptools.package-data]
