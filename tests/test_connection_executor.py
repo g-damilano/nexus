@@ -15,6 +15,7 @@ async def test_connection_executor_dry_run_returns_structure():
     assert result["status"] == "success"
     assert result["endpoint"] == endpoint.endpoint_id
     assert "latency_ms" in result
+    assert "headers" in result
 
 
 @pytest.mark.asyncio
@@ -38,3 +39,4 @@ async def test_connection_executor_non_dry_run_uses_credentials():
     result = await executor.perform_connection({"transaction_id": "tx", "request": {}}, endpoint)
     assert result["status"] == "success"
     assert result["endpoint"] == endpoint.endpoint_id
+    assert result["headers"] == {}

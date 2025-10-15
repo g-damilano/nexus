@@ -27,3 +27,17 @@ def test_wrap_injects_metadata_and_unwrap_bytes():
 
     assert response_bytes.startswith(b"HTTP/1.1 200 OK")
     assert response_bytes.endswith(b"OK")
+
+
+def test_unwrap_uses_status_code_and_handles_non_numeric_status():
+    wrapper = HTTPWrapper()
+    response_bytes = wrapper.unwrap(
+        {
+            "status": "success",
+            "status_code": 201,
+            "headers": {},
+            "body": b"",
+        }
+    )
+
+    assert response_bytes.startswith(b"HTTP/1.1 201 Created")

@@ -51,10 +51,13 @@ class ConnectionExecutor(BaseExecutor):
                 "endpoint": endpoint.endpoint_id,
                 "latency_ms": latency,
                 "body": transaction.get("request", {}).get("body", b""),
+                "headers": {},
             }
 
         async def _run() -> Dict[str, Any]:
-            return await self._execute_connection(transaction, endpoint)
+            result = await self._execute_connection(transaction, endpoint)
+            result.setdefault("headers", {})
+            return result
 
         return await self.attempt_with_retry(
             _run,
@@ -87,6 +90,7 @@ class ConnectionExecutor(BaseExecutor):
             "endpoint": endpoint.endpoint_id,
             "latency_ms": latency_ms,
             "body": transaction.get("request", {}).get("body", b""),
+            "headers": {},
         }
 
     async def execute(self, payload: Dict[str, Any]) -> Dict[str, Any]:  # pragma: no cover

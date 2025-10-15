@@ -37,7 +37,11 @@ class HTTPWrapper(BaseWrapper):
         return transaction
 
     def unwrap_http(self, result: Dict[str, Any]) -> bytes:
-        status = int(result.get("status", 200))
+        status_value = result.get("status_code", result.get("status", 200))
+        try:
+            status = int(status_value)
+        except (TypeError, ValueError):
+            status = 200
         headers = {k: v for k, v in result.get("headers", {}).items()}
         body = result.get("body", b"")
         if isinstance(body, str):
