@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 from dataclasses import dataclass
+from http import HTTPStatus
 from typing import Any, Dict, Optional
 
 from aiohttp import web
@@ -11,7 +12,10 @@ from aiohttp import web
 from nexus.logger import get_logger
 from nexus.proxy.proxy_controller import ProxyController
 from nexus.utils.async_tools import AsyncQueue, BackpressureRetry, QueuePolicy
-from nexus.utils.structured_error import build_structured_error
+from nexus.utils.structured_error import StructuredError, build_structured_error
+
+
+HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
 
 
 HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
@@ -181,10 +185,29 @@ class ProxyListener:
         return await future
 
     async def _process(self, raw_request: Dict[str, Any]) -> bytes:
-        self.logger.debug("Processing inbound request", method=raw_request.get('method'), path=raw_request.get('path'), port=raw_request.get('port'))
-        transaction = await self.controller.wrap_transaction(raw_request, port=raw_request.get("port"))
-        result = await self.controller.execute_transaction(transaction)
-        return await self.controller.unwrap_result(result, transaction=transaction)
+        self.logger.debug(
+            "Processing inbound request",
+            method=raw_request.get('method'),
+            path=raw_request.get('path'),
+            port=raw_request.get('port'),
+        )
+        transaction: Optional[Dict[str, Any]] = None
+        try:
+            transaction = await self.controller.wrap_transaction(
+                raw_request, port=raw_request.get("port")
+            )
+            result = await self.controller.execute_transaction(transaction)
+            return await self.controller.unwrap_result(
+                result, transaction=transaction
+            )
+        except Exception as exc:
+            error = self._build_error_from_exception(exc, transaction)
+            self.logger.error(
+                "Failed to process inbound request",
+                error=error.to_dict(),
+                exception=str(exc),
+            )
+            return self._error_response(error)
 
     async def send_response(self, payload: bytes) -> web.Response:
         if payload.startswith(b"HTTP/"):
@@ -235,13 +258,41 @@ class ProxyListener:
         return response
 
     def _error_response(self, error) -> bytes:
-        message = getattr(error, 'message', str(error))
+        message = getattr(error, 'message', str(error)) or error.__class__.__name__
+        status_code = getattr(error, 'status_code', None) or 503
         body = message.encode('utf-8')
         headers = {'Content-Type': 'text/plain', 'Content-Length': str(len(body))}
-        lines = ['HTTP/1.1 503 Service Unavailable']
+        try:
+            reason = HTTPStatus(status_code).phrase
+        except ValueError:
+            reason = "Error"
+        lines = [f'HTTP/1.1 {status_code} {reason}']
         lines.extend(f"{k}: {v}" for k, v in headers.items())
         lines.append('')
         response = '\r\n'.join(lines).encode('utf-8') + b'\r\n' + body
         return response
+
+    def _build_error_from_exception(
+        self, exc: Exception, transaction: Optional[Dict[str, Any]]
+    ) -> StructuredError:
+        if isinstance(exc, StructuredError):
+            return exc
+        status_code = getattr(exc, 'status_code', None) or 503
+        message = getattr(exc, 'message', str(exc)) or exc.__class__.__name__
+        extra = getattr(exc, 'extra', None)
+        transaction_id = None
+        endpoint = None
+        if transaction:
+            transaction_id = transaction.get('transaction_id')
+            endpoint = transaction.get('vpn_endpoint')
+        return build_structured_error(
+            endpoint=endpoint,
+            status_code=status_code,
+            message=message,
+            retry_count=0,
+            transaction_id=transaction_id,
+            origin_module=self.__class__.__name__,
+            extra=extra if isinstance(extra, dict) else None,
+        )
     async def stop_gracefully(self) -> None:
         await self.stop()

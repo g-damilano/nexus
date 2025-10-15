@@ -48,6 +48,11 @@ class StubProxyController:
         return dict(self._status)
 
 
+class FailingProxyController(StubProxyController):
+    async def execute_transaction(self, transaction):  # pragma: no cover - test stub
+        raise RuntimeError("No endpoints available for transaction")
+
+
 @pytest.mark.asyncio
 async def test_proxy_listener_processes_request():
     controller = StubProxyController()
@@ -95,6 +100,29 @@ async def test_proxy_listener_queue_drop_returns_error():
     assert b"503" in response  # service unavailable response
 
     dummy_future.set_result(None)
+
+
+@pytest.mark.asyncio
+async def test_proxy_listener_returns_structured_error_on_failure():
+    controller = FailingProxyController()
+    listener = ProxyListener(controller=controller, dry_run=True)
+    await listener._ensure_workers()
+
+    raw_request = {
+        "method": "GET",
+        "path": "/hello",
+        "headers": {"Host": "example"},
+        "body": b"",
+        "port": listener.port,
+        "protocol": "http",
+    }
+
+    response = await listener.on_request_received(raw_request)
+
+    assert response.startswith(b"HTTP/1.1 503")
+    assert b"No endpoints available" in response
+
+    await listener.stop()
 
 
 @pytest.mark.asyncio
