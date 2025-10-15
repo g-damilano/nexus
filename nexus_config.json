@@ -1,0 +1,33 @@
+{
+  "host": "0.0.0.0",
+  "dry_run": false,
+  "metrics_interval": 15,
+  "port_map": {
+    "8080": "US East",
+    "8081": "EU London"
+  },
+  "metrics_server": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 9102
+  },
+  "credentials": {
+    "fernet_key_env": "tOPB9040nDOaHEfCGdlwIIB51uQkJdb51sJis0d3Q9k=",
+    "fernet_key": "tOPB9040nDOaHEfCGdlwIIB51uQkJdb51sJis0d3Q9k=",
+   "entries": [
+      {
+        "endpoint": "US East",
+        "username_encrypted": "gAAAAABo7-vPQE9DM7hjc2FTw82smr0lwd6mXLp2w7BvLJJ0JHlkgIEsN0ayTgVsgFZhKrcInt933m1dlNPWjXGdGQ8OBmkIMw==",
+        "password_encrypted": "gAAAAABo7-vfbWBO4axdE92jKFgoannWyEMD2oel5mxlgbgXxkvS6IgYpTdMWwbMuQit40uv7bGB6LPGDGkE3rxUaT6G7N2k9Q=="
+      },
+      {
+        "endpoint": "EU London",
+        "username_encrypted": "gAAAAABo7-vPQE9DM7hjc2FTw82smr0lwd6mXLp2w7BvLJJ0JHlkgIEsN0ayTgVsgFZhKrcInt933m1dlNPWjXGdGQ8OBmkIMw==",
+        "password_encrypted": "gAAAAABo7-vfbWBO4axdE92jKFgoannWyEMD2oel5mxlgbgXxkvS6IgYpTdMWwbMuQit40uv7bGB6LPGDGkE3rxUaT6G7N2k9Q=="
+      }
+    ]
+  },
+  "port_redistribution": {
+    "8443": [8080, 8081]
+  }
+}

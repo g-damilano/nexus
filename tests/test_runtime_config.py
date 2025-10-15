@@ -16,6 +16,12 @@ def _write_config(tmp_path: Path, payload: dict) -> Path:
     return path
 
 
+def test_runtime_uses_port_map_for_vpn_registry() -> None:
+    runtime = NexusRuntime(port_map={8080: "US-East"}, dry_run=True)
+
+    assert runtime.vpn_registry.resolve_region_for_port(8080) == "US-East"
+
+
 def test_runtime_config_loads_plain_credentials(tmp_path: Path) -> None:
     path = _write_config(
         tmp_path,

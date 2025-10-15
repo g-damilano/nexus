@@ -40,6 +40,9 @@ class ScriptedConnectionExecutor(ConnectionExecutor):
         outcome = await self._outcomes.get()
         if isinstance(outcome, Exception):
             raise outcome
+        sleep_for = outcome.get("sleep", 0.0) if isinstance(outcome, dict) else 0.0
+        if sleep_for:
+            await asyncio.sleep(sleep_for)
         return {
             "transaction_id": transaction.get("transaction_id"),
             "endpoint": endpoint.endpoint_id,
@@ -114,6 +117,60 @@ async def test_connection_controller_raises_when_all_endpoints_fail():
         await controller.queue_transaction(transaction)
 
     assert "region" in exc.value.extra
+
+    await controller.shutdown()
+    await tracer.stop()
+
+
+@pytest.mark.asyncio
+async def test_connection_controller_rejects_high_latency_success():
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first"),
+        EndpointInfo(endpoint_id="region:second", region="region", ovpn_path=Path("second.ovpn"), hostname="second"),
+    ]
+    registry = StubRegistry(endpoints)
+    executor = ScriptedConnectionExecutor(
+        [
+            {"status": "success", "latency_ms": 25.0, "sleep": 0.02},
+            {"status": "success", "latency_ms": 5.0, "sleep": 0.0},
+        ]
+    )
+    tracer_records: List[Dict[str, Any]] = []
+
+    tracer = ConnectionTracer(dry_run=True, metric_sink=lambda record: tracer_records.append(record))
+    controller = ConnectionController(
+        region="region",
+        vpn_registry=registry,
+        connection_executor=executor,
+        connection_tracer=tracer,
+        dry_run=False,
+    )
+
+    transaction = {
+        "transaction_id": "tx-latency",
+        "wrap_metadata": {
+            "transaction_retries": 3,
+            "per_vpn_retry": 1,
+            "retry_delay": 0,
+            "max_latency_ms": 10.0,
+        },
+    }
+
+    result = await controller.queue_transaction(transaction)
+
+    assert result["endpoint"] == "region:second"
+    assert any(not record["success"] for record in tracer_records)
+    assert any(
+        (not record["success"]) and record.get("endpoint") == "region:first"
+        for record in tracer_records
+    )
+
+    first_metrics = next(
+        (entry["metrics"] for entry in registry.metrics_updates if entry["endpoint"] == "region:first"),
+        None,
+    )
+    assert first_metrics is not None
+    assert first_metrics["success_rate"] == 0.0
 
     await controller.shutdown()
     await tracer.stop()
