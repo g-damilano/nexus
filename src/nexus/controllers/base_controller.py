@@ -133,6 +133,22 @@ class BaseController:
                 return await func()
             except asyncio.CancelledError:
                 raise
+            except StructuredError as exc:
+                attempt += 1
+                if on_error:
+                    on_error(exc)
+                self.logger.error(
+                    "Controller attempt failed",
+                    transaction_id=transaction_id or "-",
+                    endpoint=endpoint or "-",
+                    attempt=attempt,
+                    error=exc.message,
+                )
+                if attempt >= policy.attempts:
+                    raise
+                if delay:
+                    await asyncio.sleep(delay)
+                    delay = min(delay * policy.backoff_factor, policy.max_delay)
             except Exception as exc:  # broad for structured error propagation
                 attempt += 1
                 error_obj = build_structured_error(

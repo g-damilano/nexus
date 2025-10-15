@@ -8,6 +8,7 @@ from nexus.controllers.connection_controller import ConnectionController
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.utilities.vpn_registry import EndpointInfo
+from nexus.utils.structured_error import StructuredError
 
 
 class StubRegistry:
@@ -109,8 +110,10 @@ async def test_connection_controller_raises_when_all_endpoints_fail():
         "wrap_metadata": {"transaction_retries": 2, "per_vpn_retry": 1, "retry_delay": 0},
     }
 
-    with pytest.raises(RuntimeError):
+    with pytest.raises(StructuredError) as exc:
         await controller.queue_transaction(transaction)
+
+    assert "region" in exc.value.extra
 
     await controller.shutdown()
     await tracer.stop()

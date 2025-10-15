@@ -1,5 +1,6 @@
 import asyncio
 from datetime import datetime
+from types import SimpleNamespace
 from typing import Any, Dict
 
 import pytest
@@ -21,6 +22,14 @@ class StubProxyExecutor:
 class StubRegistry:
     def resolve_region_for_port(self, port: int) -> str:
         return "test-region"
+
+    def __init__(self):
+        self.port_region_map = {8080: "test-region"}
+
+    def get_endpoints(self, region: str, *, ordered: bool = True):
+        return [
+            SimpleNamespace(endpoint_id="test-region:one", region=region, current_score=1.0)
+        ]
 
 
 @pytest.mark.asyncio
@@ -116,3 +125,20 @@ async def test_wrap_transaction_redistributes_port():
     assert history_entry["proxy_port_route"] == 8082
     assert history_entry["ingress_port"] == 9000
     assert selected == [(8081, 8082)]
+
+
+def test_proxy_controller_status_flags_missing_endpoints():
+    class EmptyRegistry(StubRegistry):
+        def __init__(self):
+            super().__init__()
+            self.port_region_map = {8080: "missing"}
+
+        def get_endpoints(self, region: str, *, ordered: bool = True):
+            return []
+
+    controller = ProxyController(vpn_registry=EmptyRegistry(), dry_run=True)
+
+    status = controller.status()
+
+    assert not status["healthy"]
+    assert status["details"]["regions_without_endpoints"]
