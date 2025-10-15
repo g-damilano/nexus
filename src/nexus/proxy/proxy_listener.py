@@ -15,10 +15,19 @@ from nexus.utils.async_tools import AsyncQueue, BackpressureRetry, QueuePolicy
 from nexus.utils.structured_error import StructuredError, build_structured_error
 
 
-HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
+RAW_HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
 
 
-HEALTHCHECK_PATHS = {"/healthcheck", "/healthz", "/status"}
+def _normalize_path(path: str) -> str:
+    if not path:
+        return "/"
+    lowered = path.lower()
+    if lowered != "/" and lowered.endswith("/"):
+        lowered = lowered.rstrip("/")
+    return lowered or "/"
+
+
+HEALTHCHECK_PATHS = {_normalize_path(path) for path in RAW_HEALTHCHECK_PATHS}
 
 
 @dataclass(frozen=True)
@@ -142,7 +151,7 @@ class ProxyListener:
             task.add_done_callback(self._workers.discard)
 
     async def _handle_http(self, request: web.Request) -> web.Response:
-        if request.path in HEALTHCHECK_PATHS and request.method in {"GET", "HEAD"}:
+        if self._is_healthcheck(request):
             return self._healthcheck_response(request)
         raw_request = {
             "method": request.method,
@@ -152,8 +161,24 @@ class ProxyListener:
             "port": self.port,
             "protocol": "http",
         }
-        response_bytes = await self.on_request_received(raw_request)
+        try:
+            response_bytes = await self.on_request_received(raw_request)
+        except Exception as exc:  # pragma: no cover - unexpected failure path
+            error = self._build_error_from_exception(exc, None)
+            self.logger.error(
+                "Unhandled listener exception",
+                path=request.path,
+                method=request.method,
+                error=error.to_dict(),
+                exception=str(exc),
+            )
+            response_bytes = self._error_response(error)
         return await self.send_response(response_bytes)
+
+    def _is_healthcheck(self, request: web.Request) -> bool:
+        if request.method not in {"GET", "HEAD"}:
+            return False
+        return _normalize_path(request.path) in HEALTHCHECK_PATHS
 
     async def on_request_received(self, raw_request: Dict[str, Any]) -> bytes:
         loop = asyncio.get_running_loop()

@@ -2,6 +2,26 @@ import asyncio
 import json
 from types import SimpleNamespace
 
+
+class DummyURL:
+    def __init__(self, value: str):
+        self._value = value
+
+    def __str__(self) -> str:  # pragma: no cover - simple data holder
+        return self._value
+
+
+class DummyRequest:
+    def __init__(self, path: str = "/", method: str = "GET", body: bytes = b"", headers=None):
+        self.path = path
+        self.method = method
+        self._body = body
+        self.headers = headers or {}
+        self.rel_url = DummyURL(path)
+
+    async def read(self):  # pragma: no cover - simple helper
+        return self._body
+
 import pytest
 
 from nexus.proxy.proxy_listener import ProxyListener
@@ -147,3 +167,31 @@ def test_proxy_listener_healthcheck_head_is_empty():
 
     assert response.status == 200
     assert response.body in (b"", None)
+
+
+@pytest.mark.asyncio
+async def test_proxy_listener_healthcheck_path_is_normalised():
+    controller = StubProxyController()
+    listener = ProxyListener(controller=controller, dry_run=False)
+
+    request = SimpleNamespace(path="/HealthCheck/", method="GET")
+    response = await listener._handle_http(request)
+
+    assert response.status == 200
+
+
+@pytest.mark.asyncio
+async def test_proxy_listener_handles_unexpected_listener_errors():
+    controller = StubProxyController()
+    listener = ProxyListener(controller=controller, dry_run=False)
+
+    async def failing_request(_raw_request):  # pragma: no cover - behaviour test
+        raise RuntimeError("boom")
+
+    listener.on_request_received = failing_request
+
+    request = DummyRequest(path="/", method="GET")
+    response = await listener._handle_http(request)
+
+    assert response.status == 503
+    assert response.text == "boom"
