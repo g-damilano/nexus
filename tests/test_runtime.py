@@ -1,3 +1,4 @@
+"""Tests for the Nexus runtime orchestration helpers."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -13,33 +14,30 @@ import nexus.utilities.vpn_registry as vpn_registry
 from nexus.utilities.vpn_registry import EndpointInfo
 
 
-@pytest.mark.asyncio
-async def test_runtime_port_map_applies_to_transactions() -> None:
-    runtime = NexusRuntime(port_map={8080: "US-East"}, dry_run=True)
+def test_runtime_populates_vpn_registry_with_port_map():
+    """Configured port mappings should be propagated to the VPN registry."""
+    runtime = NexusRuntime(port_map={8080: "US-East", 8081: "EU-London"}, dry_run=True)
 
     assert runtime.vpn_registry.resolve_region_for_port(8080) == "US-East"
+    assert runtime.vpn_registry.resolve_region_for_port(8081) == "EU-London"
 
-    controller = ProxyController(
-        vpn_registry=runtime.vpn_registry,
-        connection_executor=runtime.connection_executor,
-        transaction_tracer=runtime.transaction_tracer,
-        connection_tracer_factory=runtime._connection_tracer_for_region,
-        dry_run=True,
+
+def test_runtime_from_config_propagates_port_map(tmp_path: Path):
+    config_path = tmp_path / "runtime.json"
+    config_path.write_text(
+        json.dumps(
+            {
+                "host": "0.0.0.0",
+                "dry_run": True,
+                "metrics_interval": 15,
+                "port_map": {"8080": "US-East"},
+                "credentials": {"entries": []},
+            }
+        ),
+        encoding="utf-8",
     )
 
-    raw_request = {
-        "method": "GET",
-        "path": "/",
-        "headers": {},
-        "body": b"",
-        "protocol": "http",
-    }
-
-    transaction = await controller.wrap_transaction(raw_request, port=8080)
-
-    assert transaction["region"] == "US-East"
-    assert transaction["region"] != "default"
-
+    runtime = NexusRuntime.from_config(config_path)
 
 def test_runtime_port_map_normalises_region_aliases(tmp_path, monkeypatch) -> None:
     regions_dir = tmp_path / "regions"

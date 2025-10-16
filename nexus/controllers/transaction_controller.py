@@ -93,6 +93,28 @@ class TransactionController(BaseController):
             start_wall = datetime.now(timezone.utc)
             try:
                 result = await self.dispatch_to_executor(transaction, timeout)
+            except StructuredError as structured:
+                latency_ms = round((time.perf_counter() - start_perf) * 1000, 3)
+                last_error = structured
+                await self.trace_and_persist(
+                    transaction,
+                    transaction_id,
+                    attempt_id,
+                    start_wall,
+                    latency_ms,
+                    status="failure",
+                    endpoint=transaction.get("vpn_endpoint"),
+                    error_obj=structured.to_dict(),
+                )
+                self.logger.warning(
+                    "Transaction attempt failed",
+                    transaction_id=transaction_id,
+                    attempt=attempt,
+                    error=structured.message,
+                )
+                if not await self.apply_retry_logic(attempt, max_attempts, retry_delay, per_vpn_retry):
+                    break
+                continue
             except Exception as exc:
                 latency_ms = round((time.perf_counter() - start_perf) * 1000, 3)
                 error_message = "transaction timeout" if isinstance(exc, asyncio.TimeoutError) else str(exc)
@@ -141,7 +163,7 @@ class TransactionController(BaseController):
                 "error": last_error.to_dict(),
             },
         )
-        raise RuntimeError(last_error.message)
+        raise last_error
 
     async def dispatch_to_executor(self, transaction: Dict[str, Any], timeout: Optional[float]) -> Dict[str, Any]:
         """Forward the transaction to the executor with optional timeout handling."""

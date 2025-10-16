@@ -10,6 +10,9 @@ import aiohttp
 from aiohttp import BasicAuth, ClientError, ClientTimeout
 from yarl import URL
 
+import aiohttp
+from aiohttp import BasicAuth, ClientError, ClientTimeout
+
 from nexus.executors.base_executor import BaseExecutor
 from nexus.logger import get_logger
 from nexus.utilities.credentials_store import CredentialsStore, default_credentials_store
