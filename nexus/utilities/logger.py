@@ -36,7 +36,7 @@ except ModuleNotFoundError:
 
     _logger = _FallbackLoguru()
 
-DEFAULT_LOG_LEVEL = os.getenv("NEXUS_LOG_LEVEL", "INFO").upper()
+DEFAULT_LOG_LEVEL = os.getenv("NEXUS_LOG_LEVEL", "TRACE").upper()
 DEFAULT_LOG_DIR = Path(os.getenv("NEXUS_LOG_DIR", Path.cwd()))
 DEFAULT_LOG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -128,9 +128,18 @@ class Logger:
             "transaction_id": fields.pop("transaction_id", "-"),
             "endpoint": fields.pop("endpoint", "-"),
         }
+        exception_obj = fields.pop("exception", None)
         if fields:
             context.update(fields)
-        self._base.bind(**context).log(level.upper(), message)
+        logger = self._base.bind(**context)
+        if exception_obj is not None:
+            if hasattr(logger, "opt"):
+                logger = logger.opt(
+                    exception=exception_obj if isinstance(exception_obj, BaseException) else True
+                )
+            else:
+                logger = logger.bind(exception=repr(exception_obj))
+        logger.log(level.upper(), message)
 
     def debug(self, message: str, **fields: Any) -> None:
         self._log("DEBUG", message, **fields)

@@ -105,6 +105,19 @@ class TestCredentialsStore(unittest.TestCase):
         listed = store.list_credentials()
         self.assertIn("endpoint-1", listed)
 
+    def test_credentials_prefix_match(self) -> None:
+        store = CredentialsStore(dry_run=True)
+        store.set_credentials("UK London", "user", "pass")
+
+        # Request with extended identifier should fall back to the prefix entry
+        creds = store.get_credentials("UK London:138-199-28-248")
+        self.assertEqual(creds, ("user", "pass"))
+
+        # Exact matches still take precedence when both entries exist
+        store.set_credentials("UK London:138-199-28-248", "specific-user", "specific-pass")
+        specific = store.get_credentials("UK London:138-199-28-248")
+        self.assertEqual(specific, ("specific-user", "specific-pass"))
+
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
