@@ -17,6 +17,7 @@ from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 
 class ConnectionController(BaseController):
     queue_policy = QueuePolicy(max_size=200, concurrency=8, backpressure="drop")
+    latency_viability_threshold_ms = 400.0
 
     def __init__(
         self,
@@ -122,6 +123,29 @@ class ConnectionController(BaseController):
                 continue
 
             latency_ms = round((time.perf_counter() - start_perf) * 1000, 3)
+            threshold = float(
+                metadata.get("max_latency_ms", self.latency_viability_threshold_ms)
+            )
+            if (
+                result.get("status") == "success"
+                and threshold > 0
+                and latency_ms > threshold
+            ):
+                message = (
+                    "latency {latency:.3f}ms exceeds viability threshold {threshold:.1f}ms"
+                    .format(latency=latency_ms, threshold=threshold)
+                )
+                last_error = await self._record_failure(
+                    transaction_id,
+                    endpoint,
+                    message,
+                    latency_ms,
+                    attempt,
+                    status_code=result.get("status_code"),
+                )
+                await asyncio.sleep(metadata.get("retry_delay", 0.2))
+                continue
+
             if self.verify_connection_status(result, endpoint):
                 await self._record_success(transaction_id, endpoint, latency_ms, result)
                 result.setdefault("transaction_id", transaction_id)
@@ -164,6 +188,8 @@ class ConnectionController(BaseController):
         return result.get("status") == "success" and result.get("endpoint", endpoint.endpoint_id) == endpoint.endpoint_id
 
     async def restart_or_swap_endpoint(self, endpoint: EndpointInfo) -> None:
+        if not self.connection_executor.dry_run:
+            await self.connection_executor.disconnect(endpoint)
         self.vpn_registry.update_scoring_metrics(
             endpoint.endpoint_id,
             {"success_rate": 0.0, "latency_ms": 0.0, "connection_drops": 1.0},

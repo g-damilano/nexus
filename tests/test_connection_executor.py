@@ -1,16 +1,70 @@
+from __future__ import annotations
+
 import asyncio
+import types
+from pathlib import Path
 
 import pytest
 
-from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.executors.connection_executor import ConnectionExecutor, _VPNConnection
 from nexus.utilities.credentials_store import CredentialsStore
 from nexus.utilities.vpn_registry import EndpointInfo
 
 
+def _create_endpoint(tmp_path: Path, hostname: str = "vpn-endpoint") -> EndpointInfo:
+    ovpn_path = tmp_path / "endpoint.ovpn"
+    ovpn_path.write_text("client\n", encoding="utf-8")
+    return EndpointInfo(
+        endpoint_id="region:endpoint",
+        region="region",
+        ovpn_path=ovpn_path,
+        hostname=hostname,
+    )
+
+
+def _stub_connection(tmp_path: Path, *, ready: asyncio.Future[None] | None = None) -> _VPNConnection:
+    loop = asyncio.get_running_loop()
+    ready_future = ready or loop.create_future()
+    if not ready_future.done():
+        ready_future.set_result(None)
+
+    class _Process:
+        def __init__(self) -> None:
+            self.returncode: int | None = None
+            self._wait_future: asyncio.Future[int] = loop.create_future()
+
+        async def wait(self) -> int:
+            return await self._wait_future
+
+        def terminate(self) -> None:
+            if not self._wait_future.done():
+                self.returncode = 0
+                self._wait_future.set_result(0)
+
+        def kill(self) -> None:
+            if not self._wait_future.done():
+                self.returncode = -9
+                self._wait_future.set_result(-9)
+
+    work_dir = tmp_path / "vpn-work"
+    work_dir.mkdir(exist_ok=True)
+    auth_file = work_dir / "auth.txt"
+    auth_file.write_text("user\npass\n", encoding="utf-8")
+
+    return _VPNConnection(
+        process=_Process(),
+        ready=ready_future,
+        readers=tuple(),
+        monitor=None,
+        work_dir=work_dir,
+        auth_file=auth_file,
+    )
+
+
 @pytest.mark.asyncio
-async def test_connection_executor_dry_run_returns_structure():
+async def test_connection_executor_dry_run_returns_structure(tmp_path: Path) -> None:
     executor = ConnectionExecutor(dry_run=True)
-    endpoint = EndpointInfo(endpoint_id="region:example", region="region", ovpn_path=None, hostname="example")
+    endpoint = _create_endpoint(tmp_path, "example")
     result = await executor.perform_connection({"transaction_id": "tx"}, endpoint)
     assert result["status"] == "success"
     assert result["endpoint"] == endpoint.endpoint_id
@@ -19,24 +73,136 @@ async def test_connection_executor_dry_run_returns_structure():
 
 
 @pytest.mark.asyncio
-async def test_connection_executor_non_dry_run_uses_credentials():
+async def test_connection_executor_non_dry_run_uses_credentials(tmp_path: Path) -> None:
     store = CredentialsStore()
     executor = ConnectionExecutor(credentials_store=store, dry_run=False)
-    endpoint = EndpointInfo(endpoint_id="region:example", region="region", ovpn_path=None, hostname="example")
+    endpoint = _create_endpoint(tmp_path, "example")
     await executor.inject_credentials(endpoint, "user", "pass")
 
-    async def fake_execute(transaction, endpoint):
+    async def fake_execute(_transaction, _endpoint):
         return {
-            "transaction_id": transaction.get("transaction_id"),
+            "transaction_id": _transaction.get("transaction_id"),
             "status": "success",
             "status_code": 200,
-            "endpoint": endpoint.endpoint_id,
+            "endpoint": _endpoint.endpoint_id,
             "latency_ms": 5.0,
         }
 
     executor._execute_connection = fake_execute  # type: ignore
 
+    async def noop(self, _endpoint):
+        return None
+
+    executor._ensure_connection = types.MethodType(noop, executor)  # type: ignore
+
     result = await executor.perform_connection({"transaction_id": "tx", "request": {}}, endpoint)
     assert result["status"] == "success"
     assert result["endpoint"] == endpoint.endpoint_id
     assert result["headers"] == {}
+
+
+def test_build_target_url_prefers_absolute_path(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "vpn-host")
+    url, host = executor._build_target_url(
+        "https://service.internal/path?query=1",
+        headers={"Host": "vpn-host"},
+        metadata={},
+        endpoint=endpoint,
+    )
+    assert url == "https://service.internal/path?query=1"
+    assert host == "service.internal"
+
+
+def test_build_target_url_uses_host_header_for_relative_path(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "vpn-host")
+    url, host = executor._build_target_url(
+        "/api/v1/items",
+        headers={"Host": "api.service.local:8080"},
+        metadata={},
+        endpoint=endpoint,
+    )
+    assert url == "http://api.service.local:8080/api/v1/items"
+    assert host == "api.service.local:8080"
+
+
+def test_build_target_url_falls_back_to_endpoint_hostname(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "origin.internal")
+    url, host = executor._build_target_url(
+        "status",
+        headers={},
+        metadata={"upstream_scheme": "https"},
+        endpoint=endpoint,
+    )
+    assert url == "https://origin.internal/status"
+    assert host == "origin.internal"
+
+
+@pytest.mark.asyncio
+async def test_connect_waits_for_ready_event(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    store = CredentialsStore()
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False)
+    endpoint = _create_endpoint(tmp_path)
+    store.set_credentials(endpoint.endpoint_id, "user", "pass")
+
+    connection = _stub_connection(tmp_path)
+
+    async def fake_spawn(self, endpoint_arg, credentials):
+        assert endpoint_arg == endpoint
+        assert credentials == ("user", "pass")
+        return connection
+
+    monkeypatch.setattr(executor, "_spawn_openvpn", types.MethodType(fake_spawn, executor))
+
+    await executor.connect(endpoint)
+    assert endpoint.endpoint_id in executor._connections
+    assert executor._connections[endpoint.endpoint_id].ready.done()
+
+
+@pytest.mark.asyncio
+async def test_connect_propagates_startup_errors(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    store = CredentialsStore()
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False)
+    endpoint = _create_endpoint(tmp_path)
+    store.set_credentials(endpoint.endpoint_id, "user", "pass")
+
+    loop = asyncio.get_running_loop()
+    ready = loop.create_future()
+    ready.set_exception(RuntimeError("auth failure"))
+    connection = _stub_connection(tmp_path, ready=ready)
+
+    async def fake_spawn(self, endpoint_arg, _credentials):
+        assert endpoint_arg == endpoint
+        return connection
+
+    monkeypatch.setattr(executor, "_spawn_openvpn", types.MethodType(fake_spawn, executor))
+
+    with pytest.raises(RuntimeError, match="auth failure"):
+        await executor.connect(endpoint)
+
+    assert endpoint.endpoint_id not in executor._connections
+    assert not connection.work_dir.exists()
+
+
+@pytest.mark.asyncio
+async def test_disconnect_terminates_process(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    store = CredentialsStore()
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False)
+    endpoint = _create_endpoint(tmp_path)
+    store.set_credentials(endpoint.endpoint_id, "user", "pass")
+
+    connection = _stub_connection(tmp_path)
+
+    async def fake_spawn(self, endpoint_arg, _credentials):
+        assert endpoint_arg == endpoint
+        return connection
+
+    monkeypatch.setattr(executor, "_spawn_openvpn", types.MethodType(fake_spawn, executor))
+
+    await executor.connect(endpoint)
+    await executor.disconnect(endpoint)
+
+    assert endpoint.endpoint_id not in executor._connections
+    assert not connection.work_dir.exists()

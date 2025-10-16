@@ -2,15 +2,37 @@
 from __future__ import annotations
 
 import asyncio
+from asyncio import subprocess as aio_subprocess
+import contextlib
+import os
 import random
+import tempfile
 import time
-from typing import Any, Dict, Optional
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, Iterable, Optional, Tuple
+
+import aiohttp
+from aiohttp import BasicAuth, ClientError, ClientTimeout
+from yarl import URL
 
 from nexus.executors.base_executor import BaseExecutor
 from nexus.logger import get_logger
 from nexus.utilities.credentials_store import CredentialsStore, default_credentials_store
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.async_tools import QueuePolicy
+
+
+@dataclass(slots=True)
+class _VPNConnection:
+    """Track state for an OpenVPN subprocess bound to an endpoint."""
+
+    process: aio_subprocess.Process
+    ready: asyncio.Future[None]
+    readers: Tuple[asyncio.Task[None], ...]
+    monitor: Optional[asyncio.Task[None]]
+    work_dir: Path
+    auth_file: Path
 
 
 class ConnectionExecutor(BaseExecutor):
@@ -29,6 +51,16 @@ class ConnectionExecutor(BaseExecutor):
         )
         self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
         self.credentials_store = credentials_store or default_credentials_store
+        self._connections: Dict[str, _VPNConnection] = {}
+        self._connection_locks: Dict[str, asyncio.Lock] = {}
+        self._connection_start_timeout = 45.0
+
+    def _lock_for(self, endpoint_id: str) -> asyncio.Lock:
+        lock = self._connection_locks.get(endpoint_id)
+        if lock is None:
+            lock = asyncio.Lock()
+            self._connection_locks[endpoint_id] = lock
+        return lock
 
     async def perform_connection(
         self,
@@ -55,6 +87,7 @@ class ConnectionExecutor(BaseExecutor):
             }
 
         async def _run() -> Dict[str, Any]:
+            await self._ensure_connection(endpoint)
             result = await self._execute_connection(transaction, endpoint)
             result.setdefault("headers", {})
             return result
@@ -65,33 +98,185 @@ class ConnectionExecutor(BaseExecutor):
             endpoint=endpoint.endpoint_id,
         )
 
+    async def _ensure_connection(self, endpoint: EndpointInfo) -> None:
+        if self.dry_run:
+            return
+        await self.connect(endpoint)
+
     async def _execute_connection(self, transaction: Dict[str, Any], endpoint: EndpointInfo) -> Dict[str, Any]:
         transaction_id = transaction.get("transaction_id", "-")
+        request = transaction.get("request", {})
+        method = str(request.get("method", "GET")).upper()
+        path = str(request.get("path", "/"))
+        headers: Dict[str, str] = {
+            str(key): str(value)
+            for key, value in request.get("headers", {}).items()
+        }
+        body = request.get("body", b"")
+        if isinstance(body, str):
+            body_bytes = body.encode("utf-8")
+        elif isinstance(body, (bytes, bytearray)):
+            body_bytes = bytes(body)
+        else:
+            body_bytes = str(body).encode("utf-8")
+
+        metadata = transaction.get("wrap_metadata", {})
+        follow_redirect = bool(metadata.get("follow_redirect", True))
+
         creds = self.credentials_store.get_credentials(endpoint.endpoint_id)
         if not creds:
-            self.logger.warning(
-                "Credentials missing for endpoint",
+            self.logger.debug(
+                "No credentials cached for endpoint",
                 endpoint=endpoint.endpoint_id,
             )
-        start = time.perf_counter()
-        # Placeholder for real OpenVPN invocation
-        await asyncio.sleep(0.1)
-        latency_ms = round((time.perf_counter() - start) * 1000, 3)
-        self.logger.debug(
-            "Simulated connection complete",
-            transaction_id=transaction_id,
-            endpoint=endpoint.endpoint_id,
-            latency_ms=latency_ms,
+
+        url, outbound_host = self._build_target_url(path, headers, metadata, endpoint)
+
+        timeout_total_ms = metadata.get("timeout_ms")
+        timeout_connect_ms = metadata.get("connection_timeout_ms")
+        timeout = ClientTimeout(
+            total=(timeout_total_ms / 1000.0) if timeout_total_ms else None,
+            connect=(timeout_connect_ms / 1000.0) if timeout_connect_ms else None,
         )
-        return {
-            "transaction_id": transaction_id,
-            "status": "success",
-            "status_code": 200,
-            "endpoint": endpoint.endpoint_id,
-            "latency_ms": latency_ms,
-            "body": transaction.get("request", {}).get("body", b""),
-            "headers": {},
+
+        verify_ssl = metadata.get("verify_ssl")
+        ssl: Optional[bool]
+        if verify_ssl is None:
+            ssl = None
+        else:
+            ssl = bool(verify_ssl)
+
+        auth = BasicAuth(*creds) if creds else None
+
+        request_headers = {
+            key: value
+            for key, value in headers.items()
+            if key.lower() != "host"
         }
+        if outbound_host:
+            request_headers["Host"] = outbound_host
+
+        start = time.perf_counter()
+        try:
+            async with aiohttp.ClientSession(timeout=timeout) as session:
+                async with session.request(
+                    method,
+                    url,
+                    data=body_bytes if body_bytes else None,
+                    headers=request_headers,
+                    allow_redirects=follow_redirect,
+                    auth=auth,
+                    ssl=ssl,
+                ) as response:
+                    response_body = await response.read()
+                    latency_ms = round((time.perf_counter() - start) * 1000, 3)
+                    response_headers = dict(response.headers)
+                    self.logger.debug(
+                        "Connection executed",
+                        transaction_id=transaction_id,
+                        endpoint=endpoint.endpoint_id,
+                        status=response.status,
+                        latency_ms=latency_ms,
+                    )
+                    return {
+                        "transaction_id": transaction_id,
+                        "status": "success",
+                        "status_code": response.status,
+                        "endpoint": endpoint.endpoint_id,
+                        "latency_ms": latency_ms,
+                        "body": response_body,
+                        "headers": response_headers,
+                    }
+        except (asyncio.TimeoutError, ClientError) as exc:
+            latency_ms = round((time.perf_counter() - start) * 1000, 3)
+            self.logger.warning(
+                "Connection attempt failed",
+                transaction_id=transaction_id,
+                endpoint=endpoint.endpoint_id,
+                error=str(exc),
+                latency_ms=latency_ms,
+            )
+            raise RuntimeError(f"connection failure: {exc}") from exc
+
+    def _build_target_url(
+        self,
+        path: str,
+        headers: Dict[str, str],
+        metadata: Dict[str, Any],
+        endpoint: EndpointInfo,
+    ) -> Tuple[str, str]:
+        """Resolve the upstream URL and host header for the outbound request."""
+
+        raw_path = path or "/"
+        host_header = headers.get("Host") or headers.get("host")
+
+        def _normalise_authority(candidate: str) -> Optional[str]:
+            candidate = candidate.strip()
+            if not candidate:
+                return None
+            try:
+                parsed = URL(candidate)
+            except ValueError:
+                try:
+                    parsed = URL(f"http://{candidate}")
+                except ValueError:
+                    return candidate
+            authority = parsed.raw_authority
+            if authority:
+                return authority
+            if parsed.host:
+                if parsed.port:
+                    return f"{parsed.host}:{parsed.port}"
+                return parsed.host
+            return candidate
+
+        if raw_path.startswith("http://") or raw_path.startswith("https://"):
+            url_obj = URL(raw_path)
+            if not url_obj.host:
+                raise RuntimeError("Unable to parse upstream host from absolute URL")
+            outbound_host = url_obj.raw_authority or url_obj.host
+            return str(url_obj), outbound_host
+
+        authority_sources = (
+            host_header,
+            metadata.get("upstream_host"),
+            endpoint.hostname,
+        )
+        authority = next(
+            (value for value in authority_sources if value),
+            None,
+        )
+        if not authority:
+            raise RuntimeError("Unable to resolve upstream host for transaction")
+
+        normalised_authority = _normalise_authority(str(authority))
+        if not normalised_authority:
+            raise RuntimeError("Unable to resolve upstream host for transaction")
+
+        scheme = metadata.get("upstream_scheme")
+        if scheme:
+            scheme = str(scheme)
+        else:
+            upstream_port = metadata.get("upstream_port")
+            parsed_authority = None
+            try:
+                parsed_authority = URL(f"http://{normalised_authority}")
+            except ValueError:
+                parsed_authority = None
+            if upstream_port:
+                try:
+                    if int(upstream_port) == 443:
+                        scheme = "https"
+                except (TypeError, ValueError):
+                    scheme = None
+            if not scheme and parsed_authority and parsed_authority.port == 443:
+                scheme = "https"
+            scheme = scheme or "http"
+
+        normalised_path = raw_path if raw_path.startswith("/") else f"/{raw_path}"
+        url_obj = URL(f"{scheme}://{normalised_authority}{normalised_path}")
+        outbound_host = url_obj.raw_authority or normalised_authority
+        return str(url_obj), outbound_host
 
     async def execute(self, payload: Dict[str, Any]) -> Dict[str, Any]:  # pragma: no cover
         return await self.perform_connection(payload["transaction"], payload["endpoint"])
@@ -99,11 +284,212 @@ class ConnectionExecutor(BaseExecutor):
     async def inject_credentials(self, endpoint: EndpointInfo, username: str, password: str) -> None:
         self.credentials_store.set_credentials(endpoint.endpoint_id, username, password)
 
-    async def connect(self, endpoint: EndpointInfo) -> None:  # pragma: no cover - placeholder
-        self.logger.debug("Connect called", endpoint=endpoint.endpoint_id)
+    async def connect(self, endpoint: EndpointInfo) -> None:
+        if self.dry_run:
+            self.logger.debug("Dry-run connect skipped", endpoint=endpoint.endpoint_id)
+            return
 
-    async def disconnect(self, endpoint: EndpointInfo) -> None:  # pragma: no cover - placeholder
-        self.logger.debug("Disconnect called", endpoint=endpoint.endpoint_id)
+        lock = self._lock_for(endpoint.endpoint_id)
+        async with lock:
+            existing = self._connections.get(endpoint.endpoint_id)
+            if existing and existing.process.returncode is None:
+                try:
+                    await asyncio.wait_for(asyncio.shield(existing.ready), timeout=self._connection_start_timeout)
+                except asyncio.TimeoutError:
+                    self.logger.warning(
+                        "Existing VPN connection did not finish initialising in time",
+                        endpoint=endpoint.endpoint_id,
+                    )
+                return
+
+            if existing:
+                self._connections.pop(endpoint.endpoint_id, None)
+                await self._cleanup_connection(endpoint.endpoint_id, existing)
+
+            credentials = self.credentials_store.get_credentials(endpoint.endpoint_id)
+            if not credentials:
+                raise RuntimeError(f"No credentials configured for endpoint '{endpoint.endpoint_id}'")
+
+            if not endpoint.ovpn_path.exists():
+                raise RuntimeError(
+                    f"OVPN configuration missing for endpoint '{endpoint.endpoint_id}': {endpoint.ovpn_path}"
+                )
+
+            self.logger.info(
+                "Starting VPN connection",
+                endpoint=endpoint.endpoint_id,
+                config=str(endpoint.ovpn_path),
+            )
+
+            connection = await self._spawn_openvpn(endpoint, credentials)
+            self._connections[endpoint.endpoint_id] = connection
+
+            try:
+                await asyncio.wait_for(asyncio.shield(connection.ready), timeout=self._connection_start_timeout)
+            except Exception:
+                await self._terminate_connection(endpoint.endpoint_id, connection)
+                self._connections.pop(endpoint.endpoint_id, None)
+                raise
+
+            if connection.ready.done() and not connection.ready.cancelled():
+                exc = connection.ready.exception()
+                if exc:
+                    await self._terminate_connection(endpoint.endpoint_id, connection)
+                    self._connections.pop(endpoint.endpoint_id, None)
+                    raise exc
+
+            self.logger.info("VPN connection established", endpoint=endpoint.endpoint_id)
+
+    async def disconnect(self, endpoint: EndpointInfo) -> None:
+        lock = self._lock_for(endpoint.endpoint_id)
+        async with lock:
+            existing = self._connections.pop(endpoint.endpoint_id, None)
+            if not existing:
+                return
+            await self._terminate_connection(endpoint.endpoint_id, existing)
+            self.logger.info("VPN connection terminated", endpoint=endpoint.endpoint_id)
+
+    async def shutdown(self) -> None:
+        endpoints = list(self._connections.keys())
+        for endpoint_id in endpoints:
+            endpoint_info = EndpointInfo(
+                endpoint_id=endpoint_id,
+                region="",
+                ovpn_path=Path("."),
+                hostname="",
+            )
+            # Reuse disconnect logic with existing handle.
+            await self.disconnect(endpoint_info)
+
+    async def _spawn_openvpn(
+        self,
+        endpoint: EndpointInfo,
+        credentials: Tuple[str, str],
+    ) -> _VPNConnection:
+        loop = asyncio.get_running_loop()
+        username, password = credentials
+        work_dir = Path(tempfile.mkdtemp(prefix="nexus-vpn-"))
+        auth_file = work_dir / "auth.txt"
+        auth_file.write_text(f"{username}\n{password}\n", encoding="utf-8")
+
+        process = await aio_subprocess.create_subprocess_exec(
+            "openvpn",
+            "--config",
+            str(endpoint.ovpn_path),
+            "--auth-user-pass",
+            str(auth_file),
+            stdout=aio_subprocess.PIPE,
+            stderr=aio_subprocess.PIPE,
+        )
+
+        ready: asyncio.Future[None] = loop.create_future()
+
+        readers: list[asyncio.Task[None]] = []
+        for stream_name, stream in ("stdout", process.stdout), ("stderr", process.stderr):
+            if stream is None:
+                continue
+            readers.append(
+                asyncio.create_task(
+                    self._consume_vpn_stream(stream, endpoint, ready, stream_name),
+                    name=f"openvpn-{endpoint.endpoint_id}-{stream_name}",
+                )
+            )
+
+        monitor = asyncio.create_task(
+            self._monitor_vpn_process(process, endpoint, ready),
+            name=f"openvpn-{endpoint.endpoint_id}-monitor",
+        )
+
+        return _VPNConnection(
+            process=process,
+            ready=ready,
+            readers=tuple(readers),
+            monitor=monitor,
+            work_dir=work_dir,
+            auth_file=auth_file,
+        )
+
+    async def _consume_vpn_stream(
+        self,
+        stream: asyncio.StreamReader,
+        endpoint: EndpointInfo,
+        ready: asyncio.Future[None],
+        stream_name: str,
+    ) -> None:
+        try:
+            while True:
+                line = await stream.readline()
+                if not line:
+                    break
+                text = line.decode("utf-8", "replace").strip()
+                if text:
+                    self.logger.debug(
+                        "OpenVPN output",
+                        endpoint=endpoint.endpoint_id,
+                        stream=stream_name,
+                        line=text,
+                    )
+                upper = text.upper()
+                if "AUTH_FAILED" in upper:
+                    raise RuntimeError("OpenVPN authentication failed")
+                if "AUTH" in upper and "FAILED" in upper:
+                    raise RuntimeError(text or "OpenVPN authentication failure")
+                if "INITIALIZATION SEQUENCE COMPLETED" in upper:
+                    if not ready.done():
+                        ready.set_result(None)
+        except Exception as exc:
+            if not ready.done():
+                ready.set_exception(exc)
+
+    async def _monitor_vpn_process(
+        self,
+        process: aio_subprocess.Process,
+        endpoint: EndpointInfo,
+        ready: asyncio.Future[None],
+    ) -> None:
+        returncode = await process.wait()
+        if returncode != 0 and not ready.done():
+            ready.set_exception(RuntimeError(f"OpenVPN exited with code {returncode}"))
+            self.logger.error(
+                "OpenVPN process exited unexpectedly",
+                endpoint=endpoint.endpoint_id,
+                returncode=returncode,
+            )
+        elif not ready.done():
+            ready.set_result(None)
+
+    async def _terminate_connection(self, endpoint_id: str, connection: _VPNConnection) -> None:
+        process = connection.process
+        if process.returncode is None:
+            process.terminate()
+            try:
+                await asyncio.wait_for(process.wait(), timeout=10.0)
+            except asyncio.TimeoutError:
+                process.kill()
+                await process.wait()
+
+        tasks: Iterable[Optional[asyncio.Task[None]]] = [*connection.readers, connection.monitor]
+        for task in tasks:
+            if task:
+                task.cancel()
+        for task in tasks:
+            if task:
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
+
+        await self._cleanup_connection(endpoint_id, connection)
+
+    async def _cleanup_connection(self, endpoint_id: str, connection: _VPNConnection) -> None:
+        with contextlib.suppress(OSError):
+            if connection.auth_file.exists():
+                os.remove(connection.auth_file)
+        with contextlib.suppress(OSError):
+            if connection.work_dir.exists():
+                for child in connection.work_dir.iterdir():
+                    if child.exists():
+                        os.remove(child)
+                connection.work_dir.rmdir()
+        self.logger.debug("Cleaned VPN workspace", endpoint=endpoint_id)
 
     async def status_check(self) -> Dict[str, Any]:
         status = await super().status_check()
