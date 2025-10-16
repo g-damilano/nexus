@@ -382,6 +382,51 @@ iterate quickly without rebuilding the image.
 
 ---
 
+### OpenVPN configuration tester script
+
+The repository also includes a standalone helper for validating raw OpenVPN
+profiles before wiring them into Nexus. The script lives at
+`scripts/ovpn_tester.py` and exercises every `.ovpn` file in a folder using the
+local `openvpn` binary:
+
+```bash
+python scripts/ovpn_tester.py /path/to/ovpn-directory \
+  --timeout 60 \
+  --log-dir ./ovpn-logs
+```
+
+Key behaviour:
+
+- Files are tested sequentially with a configurable timeout (default 45
+  seconds). Processes are terminated automatically if they exceed the timeout.
+- Log output is tailed and summarised in the console. Each failure prints the
+  last few log lines in-line so authentication or TLS issues are easy to spot.
+  Provide `--log-dir` to persist full OpenVPN logs for later inspection;
+  otherwise temporary log files are discarded after each run. The console
+  summary still shows the final 20 lines of the OpenVPN log for additional
+  context.
+- When OpenVPN emits a known signature (for example `asn1 encoding routines::`
+  `utctime is too short` from outdated CRLs on Windows/OpenSSL 3.x) the tester
+  automatically generates a temporary copy of the profile with the embedded CRL
+  re-encoded via the Python `cryptography` library so the retry can proceed with
+  OpenSSL 3.x-compatible timestamps. The console output still includes
+  remediation guidance in case the automatic fix cannot be applied. If
+  `cryptography` is not installed the script prints a warning and leaves the
+  profile untouched so you can re-run the manual OpenSSL steps instead.
+- Supply `--openvpn-path` if the binary is not discoverable on `PATH`.
+- On Windows environments point `--openvpn-path` to the actual
+  `openvpn.exe` (for example `"C:\\Program Files\\OpenVPN\\bin\\openvpn.exe"`).
+- Profiles that require `auth-user-pass` credentials can be exercised by
+  passing `--auth-user` and `--auth-pass`. The script writes the credentials to
+  a temporary file with restricted permissions for the duration of each test
+  and removes it immediately afterwards.
+
+The tester requires the same privileges as a normal OpenVPN invocation (e.g. it
+may need to run as `root` on Linux) and will terminate with a non-zero exit code
+if any profile fails to connect.
+
+---
+
 ## Nexus CLI
 
 To simplify day-to-day operations, Nexus provides a single command-line
