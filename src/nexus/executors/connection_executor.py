@@ -51,7 +51,7 @@ class ConnectionExecutor(BaseExecutor):
                 transaction_id=transaction_id,
                 endpoint=endpoint.endpoint_id,
             )
-            return {
+            result = {
                 "transaction_id": transaction_id,
                 "status": "success",
                 "status_code": 200,
@@ -60,17 +60,21 @@ class ConnectionExecutor(BaseExecutor):
                 "body": transaction.get("request", {}).get("body", b""),
                 "headers": {},
             }
+            self._log_connection_result(transaction_id, endpoint.endpoint_id, result)
+            return result
 
         async def _run() -> Dict[str, Any]:
             result = await self._execute_connection(transaction, endpoint)
             result.setdefault("headers", {})
             return result
 
-        return await self.attempt_with_retry(
+        result = await self.attempt_with_retry(
             _run,
             transaction_id=transaction_id,
             endpoint=endpoint.endpoint_id,
         )
+        self._log_connection_result(transaction_id, endpoint.endpoint_id, result)
+        return result
 
     async def _execute_connection(self, transaction: Dict[str, Any], endpoint: EndpointInfo) -> Dict[str, Any]:
         transaction_id = transaction.get("transaction_id", "-")
@@ -166,6 +170,23 @@ class ConnectionExecutor(BaseExecutor):
                 latency_ms=latency_ms,
             )
             raise RuntimeError(f"connection failure: {exc}") from exc
+
+    def _log_connection_result(
+        self,
+        transaction_id: str,
+        endpoint_id: str,
+        result: Dict[str, Any],
+    ) -> None:
+        """Emit a structured log for VPN connection outcomes."""
+
+        self.logger.info(
+            "VPN connection result",
+            transaction_id=transaction_id,
+            endpoint=endpoint_id,
+            status=result.get("status"),
+            status_code=result.get("status_code"),
+            latency_ms=result.get("latency_ms"),
+        )
 
     def _build_target_url(
         self,
