@@ -9,7 +9,7 @@ from typing import Any, Awaitable, Callable, Dict, Optional
 from nexus.logger import Logger, get_logger
 from nexus.utils.async_tools import AsyncQueue, BackpressureRetry, QueuePolicy
 from nexus.utils.policies import RetryPolicy
-from nexus.utils.structured_error import build_structured_error
+from nexus.utils.structured_error import StructuredError, build_structured_error
 
 WorkFunction = Callable[[Any], Awaitable[Any]]
 
@@ -168,6 +168,20 @@ class BaseExecutor:
                 return result
             except asyncio.CancelledError:
                 raise
+            except StructuredError as exc:
+                attempt += 1
+                self.logger.error(
+                    "Executor attempt failed",
+                    transaction_id=transaction_id or "-",
+                    endpoint=endpoint or "-",
+                    attempt=attempt,
+                    error=exc.message,
+                )
+                if attempt >= policy.attempts:
+                    raise
+                if delay:
+                    await asyncio.sleep(delay)
+                    delay = min(delay * policy.backoff_factor, policy.max_delay)
             except Exception as exc:
                 attempt += 1
                 error_obj = build_structured_error(

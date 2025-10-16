@@ -317,6 +317,24 @@ system end-to-end.
    docker build -f docker/Dockerfile.debian -t nexus-tests .
    ```
 
+   Additional Dockerfiles are available for specialised environments:
+
+   - **Debian Bullseye parity:** mirrors the standard image but pins to
+     `debian:bullseye-slim` for workloads that require the older base system.
+
+     ```bash
+     docker build -f docker/Dockerfile.debian-bullseye -t nexus-tests-bullseye .
+     ```
+
+   - **OpenVPN with OpenSSL 1.1.1:** keeps the Bookworm base image while
+     pulling `libssl1.1` and the Bullseye OpenVPN packages so tunnels run
+     against the legacy crypto stack when strict certificate handling under
+     OpenSSL 3.x is an issue.
+
+     ```bash
+     docker build -f docker/Dockerfile.debian-openssl111 -t nexus-tests-openssl111 .
+     ```
+
    Ensure Docker Desktop is running with the Linux engine enabled (on Windows
    you can switch engines from the Docker Desktop UI or via `& "C:\\Program
    Files\\Docker\\Docker\\DockerCli.exe" -SwitchLinuxEngine`).
@@ -379,6 +397,53 @@ system end-to-end.
 When you're finished testing, stop the container with `Ctrl+C`. Because all
 state lives in the mounted volumes (configuration, regions, and logs), you can
 iterate quickly without rebuilding the image.
+
+---
+
+### OpenVPN configuration tester script
+
+The repository also includes a standalone helper for validating raw OpenVPN
+profiles before wiring them into Nexus. The script lives at
+`scripts/ovpn_tester.py` and exercises every `.ovpn` file in a folder using the
+local `openvpn` binary:
+
+```bash
+python scripts/ovpn_tester.py /path/to/ovpn-directory \
+  --timeout 60 \
+  --log-dir ./ovpn-logs
+```
+
+Key behaviour:
+
+- Files are tested sequentially with a configurable timeout (default 45
+  seconds). Processes are terminated automatically if they exceed the timeout.
+- Log output is tailed and summarised in the console. Each failure prints the
+  last few log lines in-line so authentication or TLS issues are easy to spot.
+  Provide `--log-dir` to persist full OpenVPN logs for later inspection;
+  otherwise temporary log files are discarded after each run. The console
+  summary still shows the final 20 lines of the OpenVPN log for additional
+  context.
+- When OpenVPN emits a known signature (for example `asn1 encoding routines::`
+  `utctime is too short`, `CRL not loaded`, or similar ASN.1 errors) the tester
+  automatically generates a temporary copy of the profile with its CRL
+  normalised. Inline `<crl-verify>` blocks and file-based directives are both
+  re-encoded using the Python `cryptography` library when available, with a
+  fallback to the system `openssl` CLI for legacy encodings. Line endings are
+  normalised, the retry points at the sanitised CRL, and the console output
+  reports the remediation attempt without dumping the full PEM. If neither
+  parser accepts the CRL the script surfaces guidance so you can regenerate it
+  manually.
+- Supply `--openvpn-path` if the binary is not discoverable on `PATH`.
+- On Windows environments point `--openvpn-path` to the actual
+  `openvpn.exe` (for example `"C:\\Program Files\\OpenVPN\\bin\\openvpn.exe"`).
+- Profiles that require `auth-user-pass` credentials can be exercised by
+  passing `--auth-user` and `--auth-pass`. The script writes the credentials to
+  a temporary file with restricted permissions for the duration of each test
+  and removes it immediately afterwards.
+
+The tester requires the same privileges as a normal OpenVPN invocation (e.g. it
+may need to run as `root` on Linux) and will terminate with a non-zero exit code
+if any profile fails to connect.
 
 ---
 

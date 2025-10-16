@@ -76,7 +76,7 @@ class ConnectionExecutor(BaseExecutor):
                 transaction_id=transaction_id,
                 endpoint=endpoint.endpoint_id,
             )
-            return {
+            result = {
                 "transaction_id": transaction_id,
                 "status": "success",
                 "status_code": 200,
@@ -85,6 +85,8 @@ class ConnectionExecutor(BaseExecutor):
                 "body": transaction.get("request", {}).get("body", b""),
                 "headers": {},
             }
+            self._log_connection_result(transaction_id, endpoint.endpoint_id, result)
+            return result
 
         async def _run() -> Dict[str, Any]:
             await self._ensure_connection(endpoint)
@@ -92,11 +94,13 @@ class ConnectionExecutor(BaseExecutor):
             result.setdefault("headers", {})
             return result
 
-        return await self.attempt_with_retry(
+        result = await self.attempt_with_retry(
             _run,
             transaction_id=transaction_id,
             endpoint=endpoint.endpoint_id,
         )
+        self._log_connection_result(transaction_id, endpoint.endpoint_id, result)
+        return result
 
     async def _ensure_connection(self, endpoint: EndpointInfo) -> None:
         if self.dry_run:

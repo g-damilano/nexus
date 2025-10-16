@@ -73,6 +73,18 @@ class FailingProxyController(StubProxyController):
         raise RuntimeError("No endpoints available for transaction")
 
 
+class UnhealthyProxyController(StubProxyController):
+    def __init__(self):
+        super().__init__()
+        self._status = {
+            "name": "StubProxyController",
+            "healthy": False,
+            "details": {"issues": ["regions_without_endpoints"]},
+            "queue_depth": 0,
+            "dry_run": True,
+        }
+
+
 @pytest.mark.asyncio
 async def test_proxy_listener_processes_request():
     controller = StubProxyController()
@@ -178,6 +190,20 @@ async def test_proxy_listener_healthcheck_path_is_normalised():
     response = await listener._handle_http(request)
 
     assert response.status == 200
+
+
+@pytest.mark.asyncio
+async def test_proxy_listener_healthcheck_reports_degraded_status():
+    controller = UnhealthyProxyController()
+    listener = ProxyListener(controller=controller, dry_run=False)
+
+    request = SimpleNamespace(path="/healthcheck", method="GET")
+    response = await listener._handle_http(request)
+
+    assert response.status == 503
+    data = json.loads(response.text)
+    assert data["status"] == "degraded"
+    assert "issues" in data["controller"].get("details", {})
 
 
 @pytest.mark.asyncio

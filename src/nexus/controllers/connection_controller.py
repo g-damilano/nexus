@@ -11,7 +11,7 @@ from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.logger import get_logger
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.utils.async_tools import QueuePolicy
-from nexus.utils.structured_error import build_structured_error
+from nexus.utils.structured_error import StructuredError, build_structured_error
 from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 
 
@@ -86,11 +86,31 @@ class ConnectionController(BaseController):
         transaction_id = transaction.get("transaction_id", "-")
         attempt = 0
         endpoint_attempts: Dict[str, int] = {}
-        last_error: Optional[Dict[str, Any]] = None
+        last_error: Optional[StructuredError] = None
 
         while attempt < transaction_retries:
             endpoint = self.select_endpoint(endpoint_attempts, per_vpn_retry)
             if not endpoint:
+                available = self.vpn_registry.get_endpoints(self.region)
+                if available:
+                    message = "Endpoint retry budget exhausted"
+                else:
+                    message = f"No endpoints configured for region '{self.region}'"
+                last_error = build_structured_error(
+                    endpoint=None,
+                    status_code=503,
+                    message=message,
+                    retry_count=attempt,
+                    transaction_id=transaction_id,
+                    origin_module=self.__class__.__name__,
+                    extra={"region": self.region},
+                )
+                self.logger.error(
+                    "No endpoint available",
+                    transaction_id=transaction_id,
+                    region=self.region,
+                    reason=message,
+                )
                 break
             endpoint_attempts.setdefault(endpoint.endpoint_id, 0)
             if endpoint_attempts[endpoint.endpoint_id] >= per_vpn_retry:
@@ -163,8 +183,16 @@ class ConnectionController(BaseController):
             )
 
         if last_error:
-            raise RuntimeError(last_error["message"])
-        raise RuntimeError("No endpoints available for transaction")
+            raise last_error
+        raise build_structured_error(
+            endpoint=None,
+            status_code=503,
+            message="No endpoints available for transaction",
+            retry_count=attempt,
+            transaction_id=transaction_id,
+            origin_module=self.__class__.__name__,
+            extra={"region": self.region},
+        )
 
     def select_endpoint(self, endpoint_attempts: Dict[str, int], per_vpn_retry: int) -> Optional[EndpointInfo]:
         return self._select_endpoint(endpoint_attempts, per_vpn_retry)
@@ -238,7 +266,7 @@ class ConnectionController(BaseController):
         attempt: int,
         *,
         status_code: Optional[int] = None,
-    ) -> Dict[str, Any]:
+    ) -> StructuredError:
         error_obj = build_structured_error(
             endpoint=endpoint.endpoint_id,
             status_code=status_code,
@@ -246,7 +274,7 @@ class ConnectionController(BaseController):
             retry_count=attempt,
             transaction_id=transaction_id,
             origin_module=self.__class__.__name__,
-        ).to_dict()
+        )
         await self.connection_tracer.record_connection_status(
             {
                 "status": "failure",

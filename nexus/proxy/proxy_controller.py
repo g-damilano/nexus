@@ -65,6 +65,35 @@ class ProxyController(BaseController):
             dry_run=dry_run,
         )
 
+    def status(self) -> Dict[str, Any]:
+        base_status = super().status()
+        details = base_status.setdefault("details", {})
+        port_map_details: Dict[str, Dict[str, Any]] = {}
+        regions_without_endpoints = []
+        for port, region in sorted(self.vpn_registry.port_region_map.items()):
+            endpoints = self.vpn_registry.get_endpoints(region, ordered=False)
+            port_info = {
+                "region": region,
+                "endpoint_count": len(endpoints),
+            }
+            port_map_details[str(port)] = port_info
+            if not endpoints:
+                regions_without_endpoints.append({"port": int(port), "region": region})
+
+        details["port_map"] = port_map_details
+        if regions_without_endpoints:
+            details["regions_without_endpoints"] = regions_without_endpoints
+            details.setdefault("issues", []).append("regions_without_endpoints")
+            base_status["healthy"] = False
+
+        child_status = {}
+        for region, controller in self._connection_controllers.items():
+            child_status[region] = controller.status()
+        if child_status:
+            details["connection_controllers"] = child_status
+
+        return base_status
+
     def _select_wrapper(self, raw_request: Dict[str, Any]) -> BaseWrapper:
         protocol = raw_request.get("protocol", "http").lower()
         wrapper = self.wrapper_registry.get(protocol)
