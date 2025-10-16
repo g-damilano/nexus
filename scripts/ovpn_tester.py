@@ -92,8 +92,13 @@ def launch_openvpn(
     timeout: int,
     log_dir: Optional[Path],
     auth: Optional[Tuple[str, str]],
-) -> TestResult:
-    """Launch openvpn with the provided configuration and collect diagnostics."""
+) -> Tuple[TestResult, List[str]]:
+    """Launch openvpn with the provided configuration and collect diagnostics.
+
+    Returns a :class:`TestResult` alongside the complete log lines captured for the
+    execution so callers can perform additional pattern analysis (for example,
+    CRL remediation heuristics).
+    """
 
     log_dir_path: Optional[Path]
     if log_dir is not None:
@@ -246,7 +251,7 @@ def launch_openvpn(
             credential_file.unlink(missing_ok=True)
 
     # Grab additional context from the log file.
-    log_excerpt = _tail_file(log_file, 20)
+    log_excerpt, full_log = _read_log(log_file, 20)
 
     if status == "error":
         details = _augment_error_details(details, log_excerpt)
@@ -254,16 +259,24 @@ def launch_openvpn(
     if log_dir_path is None and log_file.exists():
         log_file.unlink(missing_ok=True)
 
-    return TestResult(config=config, status=status, details=details, log_excerpt=log_excerpt)
+    return TestResult(
+        config=config,
+        status=status,
+        details=details,
+        log_excerpt=log_excerpt,
+    ), full_log
 
 
-def _tail_file(path: Path, line_count: int) -> List[str]:
+def _read_log(path: Path, line_count: int) -> Tuple[List[str], List[str]]:
     try:
         with path.open("r", encoding="utf-8", errors="ignore") as handle:
             lines = handle.readlines()
     except FileNotFoundError:
-        return []
-    return [line.rstrip() for line in lines[-line_count:]]
+        return [], []
+
+    cleaned = [line.rstrip("\r\n") for line in lines]
+    excerpt = cleaned[-line_count:]
+    return excerpt, cleaned
 
 
 def _augment_error_details(default_details: str, log_excerpt: List[str]) -> str:
@@ -322,13 +335,14 @@ def _detect_known_hint(log_excerpt: List[str]) -> Optional[str]:
     return None
 
 
-def _crl_error_detected(log_excerpt: List[str]) -> bool:
-    """Return True when the log excerpt includes a known CRL parsing failure."""
+def _crl_error_detected(log_lines: Iterable[str]) -> bool:
+    """Return True when the log includes a known CRL parsing failure."""
 
-    if not log_excerpt:
+    lines = list(log_lines)
+    if not lines:
         return False
 
-    upper_lines = [line.upper() for line in log_excerpt]
+    upper_lines = [line.upper() for line in lines]
     return any(keyword in line for keyword in _CRL_ERROR_KEYWORDS for line in upper_lines)
 
 
@@ -456,7 +470,7 @@ def run_tests(
             found_any = True
             print(f"\nTesting {config.name}...")
             try:
-                result = launch_openvpn(config, openvpn_path, timeout, log_dir, auth)
+                result, full_log = launch_openvpn(config, openvpn_path, timeout, log_dir, auth)
             except FileNotFoundError:
                 print("  ERROR: openvpn binary was not found. Please install OpenVPN or provide --openvpn-path.")
                 aborted = True
@@ -471,25 +485,34 @@ def run_tests(
                 break
 
             remediation_used = False
-            if not result.ok and _crl_error_detected(result.log_excerpt):
+            crl_error_detected = False
+            if not result.ok:
+                crl_error_detected = _crl_error_detected(full_log if full_log else result.log_excerpt)
+
+            if not result.ok and crl_error_detected:
                 patched_config = _attempt_crl_normalization(config)
                 if patched_config is not None:
                     cleanup_paths.append(patched_config)
                     remediation_used = True
                     print("  ⚙️  Detected legacy CRL encoding. Normalizing certificate revocation list and retrying...")
                     try:
-                        retry_result = launch_openvpn(patched_config, openvpn_path, timeout, log_dir, auth)
+                        retry_result, retry_full_log = launch_openvpn(
+                            patched_config, openvpn_path, timeout, log_dir, auth
+                        )
                     except Exception as exc:  # pragma: no cover - defensive programming.
                         print(f"  ERROR: remediation retry failed to launch: {exc}")
                         aborted = True
                         break
                     else:
                         result = replace(retry_result, config=config)
+                        full_log = retry_full_log
                         if result.ok:
                             result = replace(
                                 result,
                                 details=f"{result.details} (after CRL normalization)",
                             )
+                else:
+                    print("  ℹ️  Detected legacy CRL encoding but no inline CRL block could be adjusted automatically.")
 
             status_symbol = "✅" if result.ok else "❌"
             print(f"  {status_symbol} {result.details}")
