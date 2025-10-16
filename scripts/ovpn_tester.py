@@ -232,6 +232,9 @@ def launch_openvpn(
     # Grab additional context from the log file.
     log_excerpt = _tail_file(log_file, 20)
 
+    if status == "error":
+        details = _augment_error_details(details, log_excerpt)
+
     if log_dir_path is None and log_file.exists():
         log_file.unlink(missing_ok=True)
 
@@ -247,32 +250,78 @@ def _tail_file(path: Path, line_count: int) -> List[str]:
     return [line.rstrip() for line in lines[-line_count:]]
 
 
+def _augment_error_details(default_details: str, log_excerpt: List[str]) -> str:
+    """Provide more actionable feedback by surfacing the most relevant log line."""
+
+    if not log_excerpt:
+        return default_details
+
+    error_keywords = (
+        "AUTH_FAILED",
+        "TLS ERROR",
+        "AUTH",
+        "FATAL",
+        "ERROR",
+        "FAILED",
+    )
+
+    chosen_line: Optional[str] = None
+    for line in reversed(log_excerpt):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        upper = stripped.upper()
+        if any(keyword in upper for keyword in error_keywords):
+            chosen_line = stripped
+            break
+
+    if chosen_line is None:
+        chosen_line = log_excerpt[-1].strip()
+
+    if not chosen_line:
+        return default_details
+
+    if default_details and default_details != chosen_line:
+        return f"{chosen_line} ({default_details})"
+    return chosen_line
+
+
 def run_tests(
     folder: Path,
     openvpn_path: str,
     timeout: int,
     log_dir: Optional[Path],
     auth: Optional[Tuple[str, str]],
-) -> List[TestResult]:
+) -> Tuple[List[TestResult], bool, bool]:
     results: List[TestResult] = []
+    found_any = False
+    aborted = False
     for config in iter_ovpn_files(folder):
+        found_any = True
         print(f"\nTesting {config.name}...")
         try:
             result = launch_openvpn(config, openvpn_path, timeout, log_dir, auth)
         except FileNotFoundError:
             print("  ERROR: openvpn binary was not found. Please install OpenVPN or provide --openvpn-path.")
+            aborted = True
             break
         except PermissionError:
             print("  ERROR: insufficient permissions to run OpenVPN. Try running as root.")
+            aborted = True
             break
         except Exception as exc:  # pragma: no cover - defensive programming.
             print(f"  ERROR: unexpected failure: {exc}")
+            aborted = True
             break
         else:
             status_symbol = "✅" if result.ok else "❌"
             print(f"  {status_symbol} {result.details}")
+            if not result.ok and result.log_excerpt:
+                print("    Last log lines:")
+                for line in result.log_excerpt[-8:]:
+                    print(f"      {line}")
             results.append(result)
-    return results
+    return results, found_any, aborted
 
 
 def summarize(results: Iterable[TestResult]) -> None:
@@ -311,12 +360,18 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 2
         auth = (args.auth_user, args.auth_pass)
 
-    results = run_tests(folder, args.openvpn_path, args.timeout, args.log_dir, auth)
+    results, found_any, aborted = run_tests(folder, args.openvpn_path, args.timeout, args.log_dir, auth)
     if results:
         summarize(results)
 
-    if not results:
+    if not found_any:
         print("No .ovpn files were discovered. Nothing to test.")
+        return 1
+
+    if aborted:
+        print("\nTesting stopped early because the previous error prevented continuing.")
+
+    if aborted and not results:
         return 1
 
     if any(not result.ok for result in results):

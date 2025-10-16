@@ -399,10 +399,12 @@ Key behaviour:
 
 - Files are tested sequentially with a configurable timeout (default 45
   seconds). Processes are terminated automatically if they exceed the timeout.
-- Log output is tailed and summarised in the console. Provide `--log-dir` to
-  persist full OpenVPN logs for later inspection; otherwise temporary log files
-  are discarded after each run. The console summary shows the final 20 lines of
-  the OpenVPN log for additional context.
+- Log output is tailed and summarised in the console. Each failure prints the
+  last few log lines in-line so authentication or TLS issues are easy to spot.
+  Provide `--log-dir` to persist full OpenVPN logs for later inspection;
+  otherwise temporary log files are discarded after each run. The console
+  summary still shows the final 20 lines of the OpenVPN log for additional
+  context.
 - Supply `--openvpn-path` if the binary is not discoverable on `PATH`.
 - On Windows environments point `--openvpn-path` to the actual
   `openvpn.exe` (for example `"C:\\Program Files\\OpenVPN\\bin\\openvpn.exe"`).
