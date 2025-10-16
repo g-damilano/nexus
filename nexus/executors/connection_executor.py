@@ -4,7 +4,11 @@ from __future__ import annotations
 import asyncio
 import random
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Tuple
+
+import aiohttp
+from aiohttp import BasicAuth, ClientError, ClientTimeout
+from yarl import URL
 
 import aiohttp
 from aiohttp import BasicAuth, ClientError, ClientTimeout
@@ -87,7 +91,6 @@ class ConnectionExecutor(BaseExecutor):
 
         metadata = transaction.get("wrap_metadata", {})
         follow_redirect = bool(metadata.get("follow_redirect", True))
-        scheme = str(metadata.get("upstream_scheme", "http"))
 
         creds = self.credentials_store.get_credentials(endpoint.endpoint_id)
         if not creds:
@@ -96,20 +99,7 @@ class ConnectionExecutor(BaseExecutor):
                 endpoint=endpoint.endpoint_id,
             )
 
-        host_header = headers.get("Host") or headers.get("host")
-        target_host = endpoint.hostname or host_header
-        if not target_host:
-            raise RuntimeError("Unable to resolve upstream host for transaction")
-
-        if path.startswith("http://") or path.startswith("https://"):
-            url = path
-        else:
-            normalised_path = path if path.startswith("/") else f"/{path}"
-            if target_host.startswith("http://") or target_host.startswith("https://"):
-                base = target_host.rstrip("/")
-                url = f"{base}{normalised_path}"
-            else:
-                url = f"{scheme}://{target_host}{normalised_path}"
+        url, outbound_host = self._build_target_url(path, headers, metadata, endpoint)
 
         timeout_total_ms = metadata.get("timeout_ms")
         timeout_connect_ms = metadata.get("connection_timeout_ms")
@@ -127,11 +117,13 @@ class ConnectionExecutor(BaseExecutor):
 
         auth = BasicAuth(*creds) if creds else None
 
-        request_headers = dict(headers)
-        if host_header:
-            request_headers["Host"] = host_header
-        elif "host" in request_headers:
-            request_headers["Host"] = request_headers.pop("host")
+        request_headers = {
+            key: value
+            for key, value in headers.items()
+            if key.lower() != "host"
+        }
+        if outbound_host:
+            request_headers["Host"] = outbound_host
 
         start = time.perf_counter()
         try:
@@ -174,6 +166,86 @@ class ConnectionExecutor(BaseExecutor):
                 latency_ms=latency_ms,
             )
             raise RuntimeError(f"connection failure: {exc}") from exc
+
+    def _build_target_url(
+        self,
+        path: str,
+        headers: Dict[str, str],
+        metadata: Dict[str, Any],
+        endpoint: EndpointInfo,
+    ) -> Tuple[str, str]:
+        """Resolve the upstream URL and host header for the outbound request."""
+
+        raw_path = path or "/"
+        host_header = headers.get("Host") or headers.get("host")
+
+        def _normalise_authority(candidate: str) -> Optional[str]:
+            candidate = candidate.strip()
+            if not candidate:
+                return None
+            try:
+                parsed = URL(candidate)
+            except ValueError:
+                try:
+                    parsed = URL(f"http://{candidate}")
+                except ValueError:
+                    return candidate
+            authority = parsed.raw_authority
+            if authority:
+                return authority
+            if parsed.host:
+                if parsed.port:
+                    return f"{parsed.host}:{parsed.port}"
+                return parsed.host
+            return candidate
+
+        if raw_path.startswith("http://") or raw_path.startswith("https://"):
+            url_obj = URL(raw_path)
+            if not url_obj.host:
+                raise RuntimeError("Unable to parse upstream host from absolute URL")
+            outbound_host = url_obj.raw_authority or url_obj.host
+            return str(url_obj), outbound_host
+
+        authority_sources = (
+            host_header,
+            metadata.get("upstream_host"),
+            endpoint.hostname,
+        )
+        authority = next(
+            (value for value in authority_sources if value),
+            None,
+        )
+        if not authority:
+            raise RuntimeError("Unable to resolve upstream host for transaction")
+
+        normalised_authority = _normalise_authority(str(authority))
+        if not normalised_authority:
+            raise RuntimeError("Unable to resolve upstream host for transaction")
+
+        scheme = metadata.get("upstream_scheme")
+        if scheme:
+            scheme = str(scheme)
+        else:
+            upstream_port = metadata.get("upstream_port")
+            parsed_authority = None
+            try:
+                parsed_authority = URL(f"http://{normalised_authority}")
+            except ValueError:
+                parsed_authority = None
+            if upstream_port:
+                try:
+                    if int(upstream_port) == 443:
+                        scheme = "https"
+                except (TypeError, ValueError):
+                    scheme = None
+            if not scheme and parsed_authority and parsed_authority.port == 443:
+                scheme = "https"
+            scheme = scheme or "http"
+
+        normalised_path = raw_path if raw_path.startswith("/") else f"/{raw_path}"
+        url_obj = URL(f"{scheme}://{normalised_authority}{normalised_path}")
+        outbound_host = url_obj.raw_authority or normalised_authority
+        return str(url_obj), outbound_host
 
     async def execute(self, payload: Dict[str, Any]) -> Dict[str, Any]:  # pragma: no cover
         return await self.perform_connection(payload["transaction"], payload["endpoint"])
