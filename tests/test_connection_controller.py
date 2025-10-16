@@ -119,22 +119,30 @@ async def test_connection_controller_logs_failure_message(caplog):
         "wrap_metadata": {"transaction_retries": 2, "per_vpn_retry": 1, "retry_delay": 0},
     }
 
-    original_warning = controller.logger.warning
+    original_error = controller.logger.error
+    emitted_logs: List[Dict[str, Any]] = []
 
-    def patched_warning(self, message: str, **fields: Any) -> None:
-        logging.getLogger("nexus.test.log").warning(message)
-        original_warning(message, **fields)
+    def patched_error(self, message: str, **fields: Any) -> None:
+        logging.getLogger("nexus.test.log").error(message)
+        emitted_logs.append({"message": message, "fields": dict(fields)})
+        original_error(message, **fields)
 
-    controller.logger.warning = MethodType(patched_warning, controller.logger)
+    controller.logger.error = MethodType(patched_error, controller.logger)
 
     try:
-        with caplog.at_level("WARNING"):
+        with caplog.at_level("ERROR"):
             await controller.queue_transaction(transaction)
     finally:
-        controller.logger.warning = original_warning
+        controller.logger.error = original_error
 
-    warning_messages = [record.getMessage() for record in caplog.records]
-    assert any("boom" in message for message in warning_messages)
+    error_messages = [record.getMessage() for record in caplog.records]
+    assert any("boom" in message for message in error_messages)
+    assert any("attempt 1" in message for message in error_messages)
+    assert any("details={'exception_args': ('boom',)}" in message for message in error_messages)
+    assert any(
+        entry["fields"].get("structured_error", {}).get("message") == "boom"
+        for entry in emitted_logs
+    )
 
     await controller.shutdown()
     await tracer.stop()

@@ -138,6 +138,8 @@ class ConnectionController(BaseController):
                     str(exc),
                     latency_ms,
                     attempt,
+                    details={"exception_args": exc.args},
+                    exc=exc,
                 )
                 await asyncio.sleep(metadata.get("retry_delay", 0.2))
                 continue
@@ -162,6 +164,10 @@ class ConnectionController(BaseController):
                     latency_ms,
                     attempt,
                     status_code=result.get("status_code"),
+                    details={
+                        "latency_threshold_ms": threshold,
+                        "response": {k: v for k, v in result.items() if k != "body"},
+                    },
                 )
                 await asyncio.sleep(metadata.get("retry_delay", 0.2))
                 continue
@@ -180,9 +186,16 @@ class ConnectionController(BaseController):
                 latency_ms,
                 attempt,
                 status_code=result.get("status_code"),
+                details={"response": {k: v for k, v in result.items() if k != "body"}},
             )
 
         if last_error:
+            self.logger.error(
+                f"Transaction exhausted all connection attempts: {last_error.message}",
+                transaction_id=transaction_id,
+                endpoint=last_error.endpoint or "-",
+                structured_error=last_error.to_dict(),
+            )
             raise last_error
         raise build_structured_error(
             endpoint=None,
@@ -266,7 +279,19 @@ class ConnectionController(BaseController):
         attempt: int,
         *,
         status_code: Optional[int] = None,
+        details: Optional[Dict[str, Any]] = None,
+        exc: Optional[BaseException] = None,
     ) -> StructuredError:
+        failure_extra: Dict[str, Any] = {
+            "latency_ms": latency_ms,
+            "attempt": attempt,
+        }
+        if status_code is not None:
+            failure_extra["status_code"] = status_code
+        if details:
+            failure_extra["details"] = details
+        if exc:
+            failure_extra["exception_type"] = type(exc).__name__
         error_obj = build_structured_error(
             endpoint=endpoint.endpoint_id,
             status_code=status_code,
@@ -274,6 +299,7 @@ class ConnectionController(BaseController):
             retry_count=attempt,
             transaction_id=transaction_id,
             origin_module=self.__class__.__name__,
+            extra=failure_extra,
         )
         await self.connection_tracer.record_connection_status(
             {
@@ -295,12 +321,26 @@ class ConnectionController(BaseController):
             },
         )
         await self.restart_or_swap_endpoint(endpoint)
-        self.logger.warning(
-            f"Connection failure (attempt {attempt}, latency {latency_ms:.3f}ms): {message}",
-            endpoint=endpoint.endpoint_id,
-            transaction_id=transaction_id,
-            latency_ms=latency_ms,
-            error=message,
+        log_context: Dict[str, Any] = {
+            "endpoint": endpoint.endpoint_id,
+            "transaction_id": transaction_id,
+            "latency_ms": latency_ms,
+            "error": message,
+            "retry_count": attempt,
+            "structured_error": error_obj.to_dict(),
+        }
+        if status_code is not None:
+            log_context["status_code"] = status_code
+        if details:
+            log_context["details"] = details
+        if exc is not None:
+            log_context["exception_type"] = type(exc).__name__
+        status_fragment = status_code if status_code is not None else "unknown"
+        details_fragment = f" | details={details}" if details else ""
+        self.logger.error(
+            f"Connection failure (attempt {attempt}, latency {latency_ms:.3f}ms, status_code={status_fragment}): {message}{details_fragment}",
+            **log_context,
+            exception=exc,
         )
         return error_obj
 

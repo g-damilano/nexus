@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from asyncio import subprocess as aio_subprocess
 import contextlib
 import os
@@ -156,6 +157,18 @@ class ConnectionExecutor(BaseExecutor):
         if outbound_host:
             request_headers["Host"] = outbound_host
 
+        request_snapshot = {
+            "method": method,
+            "path": path,
+            "url": str(url),
+            "headers": request_headers,
+            "follow_redirect": follow_redirect,
+            "verify_ssl": verify_ssl,
+            "timeout_total_ms": timeout_total_ms,
+            "timeout_connect_ms": timeout_connect_ms,
+            "body_length": len(body_bytes) if body_bytes else 0,
+        }
+
         start = time.perf_counter()
         try:
             async with aiohttp.ClientSession(timeout=timeout) as session:
@@ -189,14 +202,19 @@ class ConnectionExecutor(BaseExecutor):
                     }
         except (asyncio.TimeoutError, ClientError) as exc:
             latency_ms = round((time.perf_counter() - start) * 1000, 3)
-            self.logger.warning(
-                f"Connection attempt failed after {latency_ms:.3f}ms: {exc}",
+            request_summary = json.dumps(request_snapshot, sort_keys=True)
+            self.logger.error(
+                f"Connection attempt failed after {latency_ms:.3f}ms for {method} {url}: {exc} | request={request_summary}",
                 transaction_id=transaction_id,
                 endpoint=endpoint.endpoint_id,
                 error=str(exc),
                 latency_ms=latency_ms,
+                request=request_snapshot,
+                exception=exc,
             )
-            raise RuntimeError(f"connection failure: {exc}") from exc
+            raise RuntimeError(
+                f"connection failure after {latency_ms:.3f}ms for {method} {url}: {exc}"
+            ) from exc
 
     def _build_target_url(
         self,
