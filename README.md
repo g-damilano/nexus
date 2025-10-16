@@ -404,6 +404,8 @@ Key behaviour:
   are discarded after each run. The console summary shows the final 20 lines of
   the OpenVPN log for additional context.
 - Supply `--openvpn-path` if the binary is not discoverable on `PATH`.
+- On Windows environments point `--openvpn-path` to the actual
+  `openvpn.exe` (for example `"C:\\Program Files\\OpenVPN\\bin\\openvpn.exe"`).
 - Profiles that require `auth-user-pass` credentials can be exercised by
   passing `--auth-user` and `--auth-pass`. The script writes the credentials to
   a temporary file with restricted permissions for the duration of each test

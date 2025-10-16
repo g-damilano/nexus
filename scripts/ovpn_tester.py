@@ -24,13 +24,15 @@ from __future__ import annotations
 
 import argparse
 import os
+import queue
 import sys
 import tempfile
 import textwrap
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, List, Optional, Tuple
+from typing import Iterable, List, Optional, Tuple, TextIO
 
 # ``subprocess`` and ``select`` are imported lazily to keep the global import
 # section tidy.  They are only required when we actually launch OpenVPN.
@@ -133,6 +135,8 @@ def launch_openvpn(
 
     start_time = time.time()
     process: Optional[subprocess.Popen[str]] = None
+    reader_thread: Optional[threading.Thread] = None
+    line_queue: "queue.Queue[Optional[str]]" = queue.Queue()
 
     status = "timeout"
     details = "Reached timeout before connection could be established."
@@ -146,6 +150,18 @@ def launch_openvpn(
             bufsize=1,
         )
 
+        assert process.stdout is not None  # for type checkers
+
+        def _reader(stream: TextIO) -> None:
+            try:
+                for line in iter(stream.readline, ""):
+                    line_queue.put(line)
+            finally:
+                line_queue.put(None)
+
+        reader_thread = threading.Thread(target=_reader, args=(process.stdout,), daemon=True)
+        reader_thread.start()
+
         poller = select.poll() if hasattr(select, "poll") else None
         if poller:
             poller.register(process.stdout, select.POLLIN)
@@ -155,20 +171,25 @@ def launch_openvpn(
             if remaining <= 0:
                 break
 
-            if process.poll() is not None:
+            if process.poll() is not None and line_queue.empty():
                 break
 
+            line: Optional[str]
             if poller:
-                events = poller.poll(int(remaining * 1000))
+                events = poller.poll(int(max(remaining, 0.1) * 1000))
                 if not events:
                     continue
+                try:
+                    line = line_queue.get_nowait()
+                except queue.Empty:
+                    continue
             else:
-                ready, _, _ = select.select([process.stdout], [], [], remaining)
-                if not ready:
+                try:
+                    line = line_queue.get(timeout=max(0.1, min(1.0, remaining)))
+                except queue.Empty:
                     continue
 
-            line = process.stdout.readline()
-            if not line:
+            if line is None:
                 if process.poll() is not None:
                     break
                 continue
@@ -195,6 +216,9 @@ def launch_openvpn(
                     process.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     process.kill()
+
+            if reader_thread is not None:
+                reader_thread.join(timeout=1)
 
             if process.stdout:
                 try:
