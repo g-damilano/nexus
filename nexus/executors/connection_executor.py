@@ -2,22 +2,37 @@
 from __future__ import annotations
 
 import asyncio
+from asyncio import subprocess as aio_subprocess
+import contextlib
+import os
 import random
+import tempfile
 import time
-from typing import Any, Dict, Optional, Tuple
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, Iterable, Optional, Tuple
 
 import aiohttp
 from aiohttp import BasicAuth, ClientError, ClientTimeout
 from yarl import URL
-
-import aiohttp
-from aiohttp import BasicAuth, ClientError, ClientTimeout
 
 from nexus.executors.base_executor import BaseExecutor
 from nexus.logger import get_logger
 from nexus.utilities.credentials_store import CredentialsStore, default_credentials_store
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.async_tools import QueuePolicy
+
+
+@dataclass(slots=True)
+class _VPNConnection:
+    """Track state for an OpenVPN subprocess bound to an endpoint."""
+
+    process: aio_subprocess.Process
+    ready: asyncio.Future[None]
+    readers: Tuple[asyncio.Task[None], ...]
+    monitor: Optional[asyncio.Task[None]]
+    work_dir: Path
+    auth_file: Path
 
 
 class ConnectionExecutor(BaseExecutor):
@@ -36,6 +51,16 @@ class ConnectionExecutor(BaseExecutor):
         )
         self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
         self.credentials_store = credentials_store or default_credentials_store
+        self._connections: Dict[str, _VPNConnection] = {}
+        self._connection_locks: Dict[str, asyncio.Lock] = {}
+        self._connection_start_timeout = 45.0
+
+    def _lock_for(self, endpoint_id: str) -> asyncio.Lock:
+        lock = self._connection_locks.get(endpoint_id)
+        if lock is None:
+            lock = asyncio.Lock()
+            self._connection_locks[endpoint_id] = lock
+        return lock
 
     async def perform_connection(
         self,
@@ -62,6 +87,7 @@ class ConnectionExecutor(BaseExecutor):
             }
 
         async def _run() -> Dict[str, Any]:
+            await self._ensure_connection(endpoint)
             result = await self._execute_connection(transaction, endpoint)
             result.setdefault("headers", {})
             return result
@@ -71,6 +97,11 @@ class ConnectionExecutor(BaseExecutor):
             transaction_id=transaction_id,
             endpoint=endpoint.endpoint_id,
         )
+
+    async def _ensure_connection(self, endpoint: EndpointInfo) -> None:
+        if self.dry_run:
+            return
+        await self.connect(endpoint)
 
     async def _execute_connection(self, transaction: Dict[str, Any], endpoint: EndpointInfo) -> Dict[str, Any]:
         transaction_id = transaction.get("transaction_id", "-")
@@ -253,11 +284,212 @@ class ConnectionExecutor(BaseExecutor):
     async def inject_credentials(self, endpoint: EndpointInfo, username: str, password: str) -> None:
         self.credentials_store.set_credentials(endpoint.endpoint_id, username, password)
 
-    async def connect(self, endpoint: EndpointInfo) -> None:  # pragma: no cover - placeholder
-        self.logger.debug("Connect called", endpoint=endpoint.endpoint_id)
+    async def connect(self, endpoint: EndpointInfo) -> None:
+        if self.dry_run:
+            self.logger.debug("Dry-run connect skipped", endpoint=endpoint.endpoint_id)
+            return
 
-    async def disconnect(self, endpoint: EndpointInfo) -> None:  # pragma: no cover - placeholder
-        self.logger.debug("Disconnect called", endpoint=endpoint.endpoint_id)
+        lock = self._lock_for(endpoint.endpoint_id)
+        async with lock:
+            existing = self._connections.get(endpoint.endpoint_id)
+            if existing and existing.process.returncode is None:
+                try:
+                    await asyncio.wait_for(asyncio.shield(existing.ready), timeout=self._connection_start_timeout)
+                except asyncio.TimeoutError:
+                    self.logger.warning(
+                        "Existing VPN connection did not finish initialising in time",
+                        endpoint=endpoint.endpoint_id,
+                    )
+                return
+
+            if existing:
+                self._connections.pop(endpoint.endpoint_id, None)
+                await self._cleanup_connection(endpoint.endpoint_id, existing)
+
+            credentials = self.credentials_store.get_credentials(endpoint.endpoint_id)
+            if not credentials:
+                raise RuntimeError(f"No credentials configured for endpoint '{endpoint.endpoint_id}'")
+
+            if not endpoint.ovpn_path.exists():
+                raise RuntimeError(
+                    f"OVPN configuration missing for endpoint '{endpoint.endpoint_id}': {endpoint.ovpn_path}"
+                )
+
+            self.logger.info(
+                "Starting VPN connection",
+                endpoint=endpoint.endpoint_id,
+                config=str(endpoint.ovpn_path),
+            )
+
+            connection = await self._spawn_openvpn(endpoint, credentials)
+            self._connections[endpoint.endpoint_id] = connection
+
+            try:
+                await asyncio.wait_for(asyncio.shield(connection.ready), timeout=self._connection_start_timeout)
+            except Exception:
+                await self._terminate_connection(endpoint.endpoint_id, connection)
+                self._connections.pop(endpoint.endpoint_id, None)
+                raise
+
+            if connection.ready.done() and not connection.ready.cancelled():
+                exc = connection.ready.exception()
+                if exc:
+                    await self._terminate_connection(endpoint.endpoint_id, connection)
+                    self._connections.pop(endpoint.endpoint_id, None)
+                    raise exc
+
+            self.logger.info("VPN connection established", endpoint=endpoint.endpoint_id)
+
+    async def disconnect(self, endpoint: EndpointInfo) -> None:
+        lock = self._lock_for(endpoint.endpoint_id)
+        async with lock:
+            existing = self._connections.pop(endpoint.endpoint_id, None)
+            if not existing:
+                return
+            await self._terminate_connection(endpoint.endpoint_id, existing)
+            self.logger.info("VPN connection terminated", endpoint=endpoint.endpoint_id)
+
+    async def shutdown(self) -> None:
+        endpoints = list(self._connections.keys())
+        for endpoint_id in endpoints:
+            endpoint_info = EndpointInfo(
+                endpoint_id=endpoint_id,
+                region="",
+                ovpn_path=Path("."),
+                hostname="",
+            )
+            # Reuse disconnect logic with existing handle.
+            await self.disconnect(endpoint_info)
+
+    async def _spawn_openvpn(
+        self,
+        endpoint: EndpointInfo,
+        credentials: Tuple[str, str],
+    ) -> _VPNConnection:
+        loop = asyncio.get_running_loop()
+        username, password = credentials
+        work_dir = Path(tempfile.mkdtemp(prefix="nexus-vpn-"))
+        auth_file = work_dir / "auth.txt"
+        auth_file.write_text(f"{username}\n{password}\n", encoding="utf-8")
+
+        process = await aio_subprocess.create_subprocess_exec(
+            "openvpn",
+            "--config",
+            str(endpoint.ovpn_path),
+            "--auth-user-pass",
+            str(auth_file),
+            stdout=aio_subprocess.PIPE,
+            stderr=aio_subprocess.PIPE,
+        )
+
+        ready: asyncio.Future[None] = loop.create_future()
+
+        readers: list[asyncio.Task[None]] = []
+        for stream_name, stream in ("stdout", process.stdout), ("stderr", process.stderr):
+            if stream is None:
+                continue
+            readers.append(
+                asyncio.create_task(
+                    self._consume_vpn_stream(stream, endpoint, ready, stream_name),
+                    name=f"openvpn-{endpoint.endpoint_id}-{stream_name}",
+                )
+            )
+
+        monitor = asyncio.create_task(
+            self._monitor_vpn_process(process, endpoint, ready),
+            name=f"openvpn-{endpoint.endpoint_id}-monitor",
+        )
+
+        return _VPNConnection(
+            process=process,
+            ready=ready,
+            readers=tuple(readers),
+            monitor=monitor,
+            work_dir=work_dir,
+            auth_file=auth_file,
+        )
+
+    async def _consume_vpn_stream(
+        self,
+        stream: asyncio.StreamReader,
+        endpoint: EndpointInfo,
+        ready: asyncio.Future[None],
+        stream_name: str,
+    ) -> None:
+        try:
+            while True:
+                line = await stream.readline()
+                if not line:
+                    break
+                text = line.decode("utf-8", "replace").strip()
+                if text:
+                    self.logger.debug(
+                        "OpenVPN output",
+                        endpoint=endpoint.endpoint_id,
+                        stream=stream_name,
+                        line=text,
+                    )
+                upper = text.upper()
+                if "AUTH_FAILED" in upper:
+                    raise RuntimeError("OpenVPN authentication failed")
+                if "AUTH" in upper and "FAILED" in upper:
+                    raise RuntimeError(text or "OpenVPN authentication failure")
+                if "INITIALIZATION SEQUENCE COMPLETED" in upper:
+                    if not ready.done():
+                        ready.set_result(None)
+        except Exception as exc:
+            if not ready.done():
+                ready.set_exception(exc)
+
+    async def _monitor_vpn_process(
+        self,
+        process: aio_subprocess.Process,
+        endpoint: EndpointInfo,
+        ready: asyncio.Future[None],
+    ) -> None:
+        returncode = await process.wait()
+        if returncode != 0 and not ready.done():
+            ready.set_exception(RuntimeError(f"OpenVPN exited with code {returncode}"))
+            self.logger.error(
+                "OpenVPN process exited unexpectedly",
+                endpoint=endpoint.endpoint_id,
+                returncode=returncode,
+            )
+        elif not ready.done():
+            ready.set_result(None)
+
+    async def _terminate_connection(self, endpoint_id: str, connection: _VPNConnection) -> None:
+        process = connection.process
+        if process.returncode is None:
+            process.terminate()
+            try:
+                await asyncio.wait_for(process.wait(), timeout=10.0)
+            except asyncio.TimeoutError:
+                process.kill()
+                await process.wait()
+
+        tasks: Iterable[Optional[asyncio.Task[None]]] = [*connection.readers, connection.monitor]
+        for task in tasks:
+            if task:
+                task.cancel()
+        for task in tasks:
+            if task:
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
+
+        await self._cleanup_connection(endpoint_id, connection)
+
+    async def _cleanup_connection(self, endpoint_id: str, connection: _VPNConnection) -> None:
+        with contextlib.suppress(OSError):
+            if connection.auth_file.exists():
+                os.remove(connection.auth_file)
+        with contextlib.suppress(OSError):
+            if connection.work_dir.exists():
+                for child in connection.work_dir.iterdir():
+                    if child.exists():
+                        os.remove(child)
+                connection.work_dir.rmdir()
+        self.logger.debug("Cleaned VPN workspace", endpoint=endpoint_id)
 
     async def status_check(self) -> Dict[str, Any]:
         status = await super().status_check()

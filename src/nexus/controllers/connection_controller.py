@@ -216,6 +216,8 @@ class ConnectionController(BaseController):
         return result.get("status") == "success" and result.get("endpoint", endpoint.endpoint_id) == endpoint.endpoint_id
 
     async def restart_or_swap_endpoint(self, endpoint: EndpointInfo) -> None:
+        if not self.connection_executor.dry_run:
+            await self.connection_executor.disconnect(endpoint)
         self.vpn_registry.update_scoring_metrics(
             endpoint.endpoint_id,
             {"success_rate": 0.0, "latency_ms": 0.0, "connection_drops": 1.0},

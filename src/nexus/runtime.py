@@ -13,7 +13,7 @@ from nexus.proxy.proxy_listener import ProxyListener
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
 from nexus.utilities.credentials_store import CredentialsStore
-from nexus.utilities.vpn_registry import VPNRegistry
+from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 from nexus.utilities.logger import Logger
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.database.db_handler import DBHandler, DBMapper
@@ -120,6 +120,7 @@ class NexusRuntime:
             self._listeners[port] = listener
 
         await asyncio.gather(*(listener.start() for listener in self._listeners.values()))
+        await self._warm_initial_connections()
         self._metrics_task = asyncio.create_task(self._metrics_loop(), name="nexus-metrics-loop")
         self._started = True
         if self.enable_metrics_server and self.prometheus_collector:
@@ -163,6 +164,7 @@ class NexusRuntime:
             for connection_controller in controller.connection_controllers.values():
                 await connection_controller.shutdown()
 
+        await self.connection_executor.shutdown()
         self._controllers.clear()
         self._listeners.clear()
         self._connection_tracers.clear()
@@ -182,6 +184,45 @@ class NexusRuntime:
             )
             self._connection_tracers[region] = tracer
         return tracer
+
+    async def _warm_initial_connections(self) -> None:
+        if self.dry_run:
+            return
+
+        endpoints: list[EndpointInfo] = []
+        seen: set[str] = set()
+        for region in {region for region in self.port_map.values() if region}:
+            for endpoint in self.vpn_registry.get_endpoints(region):
+                if endpoint.endpoint_id not in seen:
+                    endpoints.append(endpoint)
+                    seen.add(endpoint.endpoint_id)
+                    break
+
+        if not endpoints:
+            return
+
+        self.logger.info(
+            "Warming VPN connections",
+            count=len(endpoints),
+        )
+
+        results = await asyncio.gather(
+            *(self.connection_executor.connect(endpoint) for endpoint in endpoints),
+            return_exceptions=True,
+        )
+
+        for endpoint, result in zip(endpoints, results):
+            if isinstance(result, Exception):
+                self.logger.error(
+                    "Failed to warm VPN connection",
+                    endpoint=endpoint.endpoint_id,
+                    error=str(result),
+                )
+            else:
+                self.logger.debug(
+                    "Warmed VPN endpoint",
+                    endpoint=endpoint.endpoint_id,
+                )
 
     async def _metrics_loop(self) -> None:
         try:

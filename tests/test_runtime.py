@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from pathlib import Path
+import types
 
 import pytest
 from aiohttp import ClientSession, web
@@ -55,7 +56,7 @@ def test_runtime_port_map_normalises_region_aliases(tmp_path, monkeypatch) -> No
 
 
 @pytest.mark.asyncio
-async def test_runtime_proxies_upstream_response(unused_tcp_port_factory) -> None:
+async def test_runtime_proxies_upstream_response(unused_tcp_port_factory, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     upstream_port = unused_tcp_port_factory()
     proxy_port = unused_tcp_port_factory()
 
@@ -92,15 +93,26 @@ async def test_runtime_proxies_upstream_response(unused_tcp_port_factory) -> Non
         dry_run=False,
         db_handler=_NoopDBHandler(),
     )
+    ovpn_path = tmp_path / "test-endpoint.ovpn"
+    ovpn_path.write_text("client\n", encoding="utf-8")
     endpoint = EndpointInfo(
         endpoint_id="test-region:endpoint",
         region="test-region",
-        ovpn_path=Path("test-endpoint.ovpn"),
+        ovpn_path=ovpn_path,
         hostname=f"127.0.0.1:{upstream_port}",
     )
     runtime.vpn_registry._endpoints = defaultdict(list, {"test-region": [endpoint]})
     runtime.vpn_registry._endpoint_index = {endpoint.endpoint_id: endpoint}
     runtime.vpn_registry.port_region_map = {proxy_port: "test-region"}
+
+    async def fake_connect(self, _endpoint: EndpointInfo) -> None:
+        return None
+
+    monkeypatch.setattr(
+        runtime.connection_executor,
+        "connect",
+        types.MethodType(fake_connect, runtime.connection_executor),
+    )
 
     await runtime.start()
 
