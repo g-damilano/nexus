@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shlex
 import queue
 import sys
 import tempfile
@@ -145,6 +146,8 @@ def launch_openvpn(
 
     if credential_file is not None:
         cmd.extend(["--auth-user-pass", str(credential_file)])
+
+    print(f"    Launching command: {_format_command(cmd)}")
 
     start_time = time.time()
     process: Optional[subprocess.Popen[str]] = None
@@ -410,7 +413,12 @@ def _normalise_crl_body(body_lines: List[str]) -> Optional[List[str]]:
     if new_normalised == original_normalised:
         return None
 
-    return [line.strip() for line in reencoded_pem.strip().splitlines()]
+    normalised_lines = [line.strip() for line in reencoded_pem.strip().splitlines()]
+    print("    Re-encoded CRL contents:")
+    for entry in normalised_lines:
+        print(f"      {entry}")
+
+    return normalised_lines
 
 
 def _reencode_crl(pem_text: str) -> str:
@@ -427,6 +435,10 @@ def _reencode_crl(pem_text: str) -> str:
 
     reencoded = crl.public_bytes(serialization.Encoding.PEM)
     return reencoded.decode("ascii")
+
+
+def _format_command(parts: List[str]) -> str:
+    return " ".join(shlex.quote(part) for part in parts)
 def run_tests(
     folder: Path,
     openvpn_path: str,
