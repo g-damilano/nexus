@@ -1,6 +1,8 @@
 import asyncio
+import logging
 from pathlib import Path
 from typing import Any, Dict, List
+from types import MethodType
 
 import pytest
 
@@ -87,6 +89,52 @@ async def test_connection_controller_rotates_endpoints_on_failure():
     assert any(not record["success"] for record in tracer_records)
     assert any(record["success"] for record in tracer_records)
     assert registry.metrics_updates
+
+    await controller.shutdown()
+    await tracer.stop()
+
+
+@pytest.mark.asyncio
+async def test_connection_controller_logs_failure_message(caplog):
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first"),
+        EndpointInfo(endpoint_id="region:second", region="region", ovpn_path=Path("second.ovpn"), hostname="second"),
+    ]
+    registry = StubRegistry(endpoints)
+    executor = ScriptedConnectionExecutor([
+        RuntimeError("boom"),
+        {"status": "success", "latency_ms": 12.0},
+    ])
+    tracer = ConnectionTracer(dry_run=True)
+    controller = ConnectionController(
+        region="region",
+        vpn_registry=registry,
+        connection_executor=executor,
+        connection_tracer=tracer,
+        dry_run=False,
+    )
+
+    transaction = {
+        "transaction_id": "tx-log",
+        "wrap_metadata": {"transaction_retries": 2, "per_vpn_retry": 1, "retry_delay": 0},
+    }
+
+    original_warning = controller.logger.warning
+
+    def patched_warning(self, message: str, **fields: Any) -> None:
+        logging.getLogger("nexus.test.log").warning(message)
+        original_warning(message, **fields)
+
+    controller.logger.warning = MethodType(patched_warning, controller.logger)
+
+    try:
+        with caplog.at_level("WARNING"):
+            await controller.queue_transaction(transaction)
+    finally:
+        controller.logger.warning = original_warning
+
+    warning_messages = [record.getMessage() for record in caplog.records]
+    assert any("boom" in message for message in warning_messages)
 
     await controller.shutdown()
     await tracer.stop()

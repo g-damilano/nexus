@@ -190,7 +190,7 @@ class ConnectionExecutor(BaseExecutor):
         except (asyncio.TimeoutError, ClientError) as exc:
             latency_ms = round((time.perf_counter() - start) * 1000, 3)
             self.logger.warning(
-                "Connection attempt failed",
+                f"Connection attempt failed after {latency_ms:.3f}ms: {exc}",
                 transaction_id=transaction_id,
                 endpoint=endpoint.endpoint_id,
                 error=str(exc),

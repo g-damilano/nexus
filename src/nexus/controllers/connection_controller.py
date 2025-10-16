@@ -296,7 +296,7 @@ class ConnectionController(BaseController):
         )
         await self.restart_or_swap_endpoint(endpoint)
         self.logger.warning(
-            "Connection failure",
+            f"Connection failure (attempt {attempt}, latency {latency_ms:.3f}ms): {message}",
             endpoint=endpoint.endpoint_id,
             transaction_id=transaction_id,
             latency_ms=latency_ms,
