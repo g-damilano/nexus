@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import time
 from datetime import datetime, timezone
+from random import Random
 from typing import Any, Dict, Optional
 
 from nexus.controllers.base_controller import BaseController
@@ -27,6 +28,7 @@ class ConnectionController(BaseController):
         connection_executor: ConnectionExecutor,
         connection_tracer: Optional[ConnectionTracer] = None,
         dry_run: bool = True,
+        rng: Optional[Random] = None,
     ) -> None:
         super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
         self.region = region
@@ -35,6 +37,7 @@ class ConnectionController(BaseController):
         self.connection_tracer = connection_tracer or ConnectionTracer(dry_run=dry_run)
         self.logger = get_logger(f"{self.__class__.__name__}:{region}", dry_run=dry_run)
         self._workers_started = False
+        self._rng = rng or Random()
 
     async def start(self) -> None:
         if self._workers_started:
@@ -211,7 +214,7 @@ class ConnectionController(BaseController):
         return self._select_endpoint(endpoint_attempts, per_vpn_retry)
 
     def _select_endpoint(self, endpoint_attempts: Dict[str, int], per_vpn_retry: int) -> Optional[EndpointInfo]:
-        candidates = self.vpn_registry.get_endpoints(self.region)
+        candidates = list(self.vpn_registry.get_endpoints(self.region))
         if not candidates:
             return None
         eligible = [
@@ -221,9 +224,25 @@ class ConnectionController(BaseController):
         ]
         if not eligible:
             return None
-        chosen = eligible[0]
+        chosen = self._select_from_eligible(eligible)
         chosen.last_used = time.time()
         return chosen
+
+    def _select_from_eligible(self, eligible: list[EndpointInfo]) -> EndpointInfo:
+        eligible.sort(key=lambda endpoint: endpoint.current_score, reverse=True)
+        top_score = eligible[0].current_score
+        top_bucket = [
+            endpoint
+            for endpoint in eligible
+            if self._scores_within_tolerance(endpoint.current_score, top_score)
+        ]
+        if len(top_bucket) == 1:
+            return top_bucket[0]
+        return self._rng.choice(top_bucket)
+
+    @staticmethod
+    def _scores_within_tolerance(score: float, reference: float, tolerance: float = 1e-6) -> bool:
+        return abs((score or 0.0) - (reference or 0.0)) <= tolerance
 
     def verify_connection_status(self, result: Dict[str, Any], endpoint: EndpointInfo) -> bool:
         return result.get("status") == "success" and result.get("endpoint", endpoint.endpoint_id) == endpoint.endpoint_id
