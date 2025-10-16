@@ -30,7 +30,7 @@ import tempfile
 import textwrap
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Iterable, List, Optional, Tuple, TextIO
 
@@ -50,6 +50,19 @@ ERROR_PATTERNS: tuple[str, ...] = (
     "FATAL",
     "Exiting due to fatal error",
 )
+
+
+_KNOWN_HINTS: tuple[tuple[tuple[str, ...], str], ...] = (
+    (
+        ("UTCTIME IS TOO SHORT",),
+        (
+            "The embedded CRL uses a legacy timestamp encoding that OpenSSL 3.x rejects. "
+            "The tester will try to re-encode it automatically before retrying."
+        ),
+    ),
+)
+
+_CRL_ERROR_KEYWORDS: tuple[str, ...] = ("UTCTIME IS TOO SHORT",)
 
 
 @dataclass
@@ -281,11 +294,139 @@ def _augment_error_details(default_details: str, log_excerpt: List[str]) -> str:
     if not chosen_line:
         return default_details
 
-    if default_details and default_details != chosen_line:
-        return f"{chosen_line} ({default_details})"
-    return chosen_line
+    hint = _detect_known_hint(log_excerpt)
+    message_parts = [chosen_line]
+    if hint and hint not in message_parts:
+        message_parts.append(hint)
+
+    combined = " — ".join(part for part in message_parts if part)
+
+    if default_details and default_details not in combined:
+        return f"{combined} ({default_details})"
+    return combined
 
 
+def _detect_known_hint(log_excerpt: List[str]) -> Optional[str]:
+    """Detect specific failure signatures that benefit from tailored guidance."""
+
+    if not log_excerpt:
+        return None
+
+    upper_lines = [line.upper() for line in log_excerpt]
+    for keywords, message in _KNOWN_HINTS:
+        if all(any(keyword in line for line in upper_lines) for keyword in keywords):
+            return message
+    return None
+
+
+def _crl_error_detected(log_excerpt: List[str]) -> bool:
+    """Return True when the log excerpt includes a known CRL parsing failure."""
+
+    if not log_excerpt:
+        return False
+
+    upper_lines = [line.upper() for line in log_excerpt]
+    return any(keyword in line for keyword in _CRL_ERROR_KEYWORDS for line in upper_lines)
+
+
+def _attempt_crl_normalization(config: Path) -> Optional[Path]:
+    """Generate a sanitized copy of ``config`` with CRL timestamps padded for OpenSSL 3.x."""
+
+    try:
+        sanitized_contents = _rewrite_config_with_fixed_crl(config)
+    except ImportError:
+        print("    Unable to normalise CRL automatically because the 'cryptography' package is not installed.")
+        return None
+    except ValueError as exc:
+        print(f"    Unable to normalise CRL automatically: {exc}")
+        return None
+
+    if sanitized_contents is None:
+        return None
+
+    handle = tempfile.NamedTemporaryFile(prefix=f"{config.stem}-", suffix="-crlfix.ovpn", delete=False, mode="w", encoding="utf-8")
+    with handle:
+        handle.write(sanitized_contents)
+
+    return Path(handle.name)
+
+
+def _rewrite_config_with_fixed_crl(config: Path) -> Optional[str]:
+    original_text = config.read_text(encoding="utf-8")
+    lines = original_text.splitlines()
+
+    for index, line in enumerate(lines):
+        if line.strip().lower() == "<crl-verify>":
+            indent = line[: len(line) - len(line.lstrip())]
+            close_index = _find_closing_tag(lines, index + 1)
+            if close_index is None:
+                raise ValueError("inline <crl-verify> block is missing a closing tag")
+
+            body_lines = [lines[i].strip() for i in range(index + 1, close_index) if lines[i].strip()]
+            if not body_lines:
+                raise ValueError("inline <crl-verify> block does not contain a CRL")
+
+            normalised_lines = _normalise_crl_body(body_lines)
+            if normalised_lines is None:
+                return None
+
+            updated_lines = (
+                lines[: index + 1]
+                + [f"{indent}{entry}" for entry in normalised_lines]
+                + lines[close_index:]
+            )
+
+            rewritten = "\n".join(updated_lines)
+            if original_text.endswith("\n"):
+                rewritten += "\n"
+            return rewritten
+
+    raise ValueError("configuration does not contain an inline <crl-verify> block to normalise")
+
+
+def _find_closing_tag(lines: List[str], start_index: int) -> Optional[int]:
+    for position in range(start_index, len(lines)):
+        if lines[position].strip().lower() == "</crl-verify>":
+            return position
+    return None
+
+
+def _normalise_crl_body(body_lines: List[str]) -> Optional[List[str]]:
+    pem_lines = [line.strip() for line in body_lines if line.strip()]
+    if not pem_lines:
+        raise ValueError("inline crl-verify block does not contain a CRL body")
+
+    header = pem_lines[0]
+    footer = pem_lines[-1]
+    if not header.startswith("-----BEGIN") or not footer.startswith("-----END"):
+        raise ValueError("inline crl-verify block does not contain a PEM encoded CRL")
+
+    pem_text = "\n".join(pem_lines) + "\n"
+
+    reencoded_pem = _reencode_crl(pem_text)
+    original_normalised = pem_text.strip()
+    new_normalised = reencoded_pem.strip()
+
+    if new_normalised == original_normalised:
+        return None
+
+    return [line.strip() for line in reencoded_pem.strip().splitlines()]
+
+
+def _reencode_crl(pem_text: str) -> str:
+    try:
+        from cryptography import x509
+        from cryptography.hazmat.primitives import serialization
+    except ImportError as exc:  # pragma: no cover - exercised in production environments only
+        raise ImportError(str(exc))
+
+    try:
+        crl = x509.load_pem_x509_crl(pem_text.encode("ascii"))
+    except ValueError as exc:
+        raise ValueError(f"unable to parse CRL: {exc}")
+
+    reencoded = crl.public_bytes(serialization.Encoding.PEM)
+    return reencoded.decode("ascii")
 def run_tests(
     folder: Path,
     openvpn_path: str,
@@ -296,31 +437,64 @@ def run_tests(
     results: List[TestResult] = []
     found_any = False
     aborted = False
-    for config in iter_ovpn_files(folder):
-        found_any = True
-        print(f"\nTesting {config.name}...")
-        try:
-            result = launch_openvpn(config, openvpn_path, timeout, log_dir, auth)
-        except FileNotFoundError:
-            print("  ERROR: openvpn binary was not found. Please install OpenVPN or provide --openvpn-path.")
-            aborted = True
-            break
-        except PermissionError:
-            print("  ERROR: insufficient permissions to run OpenVPN. Try running as root.")
-            aborted = True
-            break
-        except Exception as exc:  # pragma: no cover - defensive programming.
-            print(f"  ERROR: unexpected failure: {exc}")
-            aborted = True
-            break
-        else:
+    cleanup_paths: List[Path] = []
+
+    try:
+        for config in iter_ovpn_files(folder):
+            found_any = True
+            print(f"\nTesting {config.name}...")
+            try:
+                result = launch_openvpn(config, openvpn_path, timeout, log_dir, auth)
+            except FileNotFoundError:
+                print("  ERROR: openvpn binary was not found. Please install OpenVPN or provide --openvpn-path.")
+                aborted = True
+                break
+            except PermissionError:
+                print("  ERROR: insufficient permissions to run OpenVPN. Try running as root.")
+                aborted = True
+                break
+            except Exception as exc:  # pragma: no cover - defensive programming.
+                print(f"  ERROR: unexpected failure: {exc}")
+                aborted = True
+                break
+
+            remediation_used = False
+            if not result.ok and _crl_error_detected(result.log_excerpt):
+                patched_config = _attempt_crl_normalization(config)
+                if patched_config is not None:
+                    cleanup_paths.append(patched_config)
+                    remediation_used = True
+                    print("  ⚙️  Detected legacy CRL encoding. Normalizing certificate revocation list and retrying...")
+                    try:
+                        retry_result = launch_openvpn(patched_config, openvpn_path, timeout, log_dir, auth)
+                    except Exception as exc:  # pragma: no cover - defensive programming.
+                        print(f"  ERROR: remediation retry failed to launch: {exc}")
+                        aborted = True
+                        break
+                    else:
+                        result = replace(retry_result, config=config)
+                        if result.ok:
+                            result = replace(
+                                result,
+                                details=f"{result.details} (after CRL normalization)",
+                            )
+
             status_symbol = "✅" if result.ok else "❌"
             print(f"  {status_symbol} {result.details}")
+            if remediation_used and result.ok:
+                print("    Remediation successful: sanitized CRL allowed the connection to complete.")
             if not result.ok and result.log_excerpt:
                 print("    Last log lines:")
                 for line in result.log_excerpt[-8:]:
                     print(f"      {line}")
+            elif remediation_used and not result.ok:
+                print("    Remediation attempt was unsuccessful. Inspect the log lines above for details.")
+
             results.append(result)
+    finally:
+        for path in cleanup_paths:
+            path.unlink(missing_ok=True)
+
     return results, found_any, aborted
 
 

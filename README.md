@@ -405,6 +405,14 @@ Key behaviour:
   otherwise temporary log files are discarded after each run. The console
   summary still shows the final 20 lines of the OpenVPN log for additional
   context.
+- When OpenVPN emits a known signature (for example `asn1 encoding routines::`
+  `utctime is too short` from outdated CRLs on Windows/OpenSSL 3.x) the tester
+  automatically generates a temporary copy of the profile with the embedded CRL
+  re-encoded via the Python `cryptography` library so the retry can proceed with
+  OpenSSL 3.x-compatible timestamps. The console output still includes
+  remediation guidance in case the automatic fix cannot be applied. If
+  `cryptography` is not installed the script prints a warning and leaves the
+  profile untouched so you can re-run the manual OpenSSL steps instead.
 - Supply `--openvpn-path` if the binary is not discoverable on `PATH`.
 - On Windows environments point `--openvpn-path` to the actual
   `openvpn.exe` (for example `"C:\\Program Files\\OpenVPN\\bin\\openvpn.exe"`).
