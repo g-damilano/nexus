@@ -24,8 +24,9 @@ from __future__ import annotations
 
 import argparse
 import os
-import shlex
 import queue
+import re
+import shlex
 import sys
 import tempfile
 import textwrap
@@ -33,10 +34,10 @@ import threading
 import time
 from dataclasses import dataclass, replace
 from pathlib import Path
+from shutil import which
 from typing import Iterable, List, Optional, Tuple, TextIO
 
-# ``subprocess`` and ``select`` are imported lazily to keep the global import
-# section tidy.  They are only required when we actually launch OpenVPN.
+# ``subprocess`` and ``select`` are used to spawn and monitor OpenVPN processes.
 import subprocess
 import select
 
@@ -58,12 +59,29 @@ _KNOWN_HINTS: tuple[tuple[tuple[str, ...], str], ...] = (
         ("UTCTIME IS TOO SHORT",),
         (
             "The embedded CRL uses a legacy timestamp encoding that OpenSSL 3.x rejects. "
-            "The tester will try to re-encode it automatically before retrying."
+            "Trying to re-encode it automatically."
+        ),
+    ),
+    (
+        ("CRL NOT LOADED", "CERTIFICATE VERIFY FAILED"),
+        (
+            "OpenVPN could not load the configured CRL. Attempting to normalise it before retrying."
         ),
     ),
 )
 
-_CRL_ERROR_KEYWORDS: tuple[str, ...] = ("UTCTIME IS TOO SHORT",)
+_CRL_ERROR_KEYWORDS: tuple[str, ...] = (
+    "UTCTIME IS TOO SHORT",
+    "CRL: CANNOT READ CRL",
+    "CRL NOT LOADED",
+    "ASN1 LIB",
+    "NESTED ASN1 ERROR",
+    "X509_CRL",
+    "PEM ROUTINES::ASN1 LIB",
+    "CERTIFICATE VERIFY FAILED",
+)
+
+_CRLF_RE = re.compile(r"\r\n?")
 
 
 @dataclass
@@ -346,109 +364,164 @@ def _crl_error_detected(log_lines: Iterable[str]) -> bool:
     return any(keyword in line for keyword in _CRL_ERROR_KEYWORDS for line in upper_lines)
 
 
-def _attempt_crl_normalization(config: Path) -> Optional[Path]:
-    """Generate a sanitized copy of ``config`` with CRL timestamps padded for OpenSSL 3.x."""
+def _extract_crl_source(config_text: str) -> Optional[Tuple[str, str]]:
+    """Return ("inline", pem_text) or ("file", path) when a CRL is configured."""
+
+    inline_match = re.search(r"(?im)^\s*<crl-verify>\s*$", config_text)
+    if inline_match:
+        start = inline_match.end()
+        closing_match = re.search(r"(?im)^\s*</crl-verify>\s*$", config_text[start:])
+        if not closing_match:
+            raise ValueError("inline <crl-verify> block is missing a closing tag")
+        body = config_text[start : start + closing_match.start()]
+        pem = "\n".join(line.strip() for line in body.splitlines() if line.strip())
+        if not pem:
+            raise ValueError("inline <crl-verify> block does not contain a CRL body")
+        return ("inline", pem)
+
+    file_match = re.search(r'(?im)^\s*crl-verify\s+("?)([^"\r\n]+)\1\s*$', config_text)
+    if file_match:
+        path = file_match.group(2).strip()
+        if not path:
+            raise ValueError("crl-verify directive does not specify a file path")
+        return ("file", path)
+
+    return None
+
+
+def _reencode_crl(pem_text: str) -> str:
+    """Attempt to re-encode ``pem_text`` using cryptography or openssl(1)."""
+
+    normalised = _CRLF_RE.sub("\n", pem_text).strip() + "\n"
+
+    try:  # Prefer in-process parsing first.
+        from cryptography import x509  # type: ignore
+        from cryptography.hazmat.primitives import serialization  # type: ignore
+
+        try:
+            crl = x509.load_pem_x509_crl(normalised.encode("ascii"))
+        except Exception:
+            pass
+        else:
+            return crl.public_bytes(serialization.Encoding.PEM).decode("ascii")
+    except ImportError:
+        pass
+
+    openssl_path = which("openssl")
+    if openssl_path:
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".pem") as in_handle:
+            in_handle.write(normalised)
+            in_path = in_handle.name
+        out_path = f"{in_path}.out"
+        try:
+            subprocess.run(
+                [openssl_path, "crl", "-in", in_path, "-out", out_path, "-inform", "PEM", "-outform", "PEM"],
+                check=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+        except subprocess.CalledProcessError as exc:
+            stderr = exc.stderr.strip() if exc.stderr else ""
+            raise ValueError(f"openssl crl failed: {stderr or exc}") from exc
+        finally:
+            try:
+                os.unlink(in_path)
+            except OSError:
+                pass
+
+        try:
+            with open(out_path, "r", encoding="ascii", errors="strict") as out_handle:
+                rewritten = _CRLF_RE.sub("\n", out_handle.read()).strip() + "\n"
+        finally:
+            try:
+                os.unlink(out_path)
+            except OSError:
+                pass
+
+        return rewritten
+
+    raise ValueError("unable to parse or re-encode the CRL with available tooling")
+
+
+def _attempt_crl_normalization(config: Path) -> Optional[Tuple[Path, Optional[Path]]]:
+    """Generate a sanitized copy of ``config`` with CRL data rewritten.
+
+    Returns a tuple of the temporary configuration path and an optional CRL
+    path that should be cleaned up after the retry.
+    """
 
     try:
-        sanitized_contents = _rewrite_config_with_fixed_crl(config)
-    except ImportError:
-        print("    Unable to normalise CRL automatically because the 'cryptography' package is not installed.")
+        original_text = config.read_text(encoding="utf-8")
+    except OSError as exc:
+        print(f"    Unable to read configuration for CRL normalisation: {exc}")
         return None
+
+    try:
+        source = _extract_crl_source(original_text)
     except ValueError as exc:
         print(f"    Unable to normalise CRL automatically: {exc}")
         return None
 
-    if sanitized_contents is None:
+    if not source:
+        print("    No CRL found to normalise.")
         return None
 
-    handle = tempfile.NamedTemporaryFile(prefix=f"{config.stem}-", suffix="-crlfix.ovpn", delete=False, mode="w", encoding="utf-8")
-    with handle:
-        handle.write(sanitized_contents)
+    mode, payload = source
 
-    return Path(handle.name)
+    extra_cleanup: Optional[Path] = None
 
-
-def _rewrite_config_with_fixed_crl(config: Path) -> Optional[str]:
-    original_text = config.read_text(encoding="utf-8")
-    lines = original_text.splitlines()
-
-    for index, line in enumerate(lines):
-        if line.strip().lower() == "<crl-verify>":
-            indent = line[: len(line) - len(line.lstrip())]
-            close_index = _find_closing_tag(lines, index + 1)
-            if close_index is None:
-                raise ValueError("inline <crl-verify> block is missing a closing tag")
-
-            body_lines = [lines[i].strip() for i in range(index + 1, close_index) if lines[i].strip()]
-            if not body_lines:
-                raise ValueError("inline <crl-verify> block does not contain a CRL")
-
-            normalised_lines = _normalise_crl_body(body_lines)
-            if normalised_lines is None:
+    try:
+        if mode == "inline":
+            fixed_pem = _reencode_crl(payload)
+            new_text = re.sub(
+                r"(?ims)(^\s*<crl-verify>\s*$).*?(^\s*</crl-verify>\s*$)",
+                lambda match: f"{match.group(1)}\n{fixed_pem.strip()}\n{match.group(2)}",
+                original_text,
+            )
+            print("    Re-encoded inline CRL for retry.")
+        else:
+            crl_path = Path(payload).expanduser()
+            if not crl_path.is_absolute():
+                crl_path = (config.parent / crl_path).resolve()
+            if not crl_path.exists():
+                print(f"    CRL file '{crl_path}' not found; cannot normalise.")
                 return None
 
-            updated_lines = (
-                lines[: index + 1]
-                + [f"{indent}{entry}" for entry in normalised_lines]
-                + lines[close_index:]
+            fixed_pem = _reencode_crl(crl_path.read_text(encoding="ascii", errors="ignore"))
+            replacement_handle = tempfile.NamedTemporaryFile(
+                "w",
+                delete=False,
+                suffix=".fixed.crl.pem",
+                encoding="ascii",
+                newline="\n",
             )
-
-            rewritten = "\n".join(updated_lines)
-            if original_text.endswith("\n"):
-                rewritten += "\n"
-            return rewritten
-
-    raise ValueError("configuration does not contain an inline <crl-verify> block to normalise")
-
-
-def _find_closing_tag(lines: List[str], start_index: int) -> Optional[int]:
-    for position in range(start_index, len(lines)):
-        if lines[position].strip().lower() == "</crl-verify>":
-            return position
-    return None
-
-
-def _normalise_crl_body(body_lines: List[str]) -> Optional[List[str]]:
-    pem_lines = [line.strip() for line in body_lines if line.strip()]
-    if not pem_lines:
-        raise ValueError("inline crl-verify block does not contain a CRL body")
-
-    header = pem_lines[0]
-    footer = pem_lines[-1]
-    if not header.startswith("-----BEGIN") or not footer.startswith("-----END"):
-        raise ValueError("inline crl-verify block does not contain a PEM encoded CRL")
-
-    pem_text = "\n".join(pem_lines) + "\n"
-
-    reencoded_pem = _reencode_crl(pem_text)
-    original_normalised = pem_text.strip()
-    new_normalised = reencoded_pem.strip()
-
-    if new_normalised == original_normalised:
+            with replacement_handle:
+                replacement_handle.write(fixed_pem)
+            replacement_path = Path(replacement_handle.name)
+            extra_cleanup = replacement_path
+            print(f"    Re-encoded CRL written to {replacement_path} for retry.")
+            new_text = re.sub(
+                r'(?im)^\s*crl-verify\s+("?)[^"\r\n]+\1\s*$',
+                f'crl-verify "{replacement_path}"',
+                original_text,
+            )
+    except ValueError as exc:
+        print(f"    Unable to normalise CRL automatically: {exc}")
         return None
 
-    normalised_lines = [line.strip() for line in reencoded_pem.strip().splitlines()]
-    print("    Re-encoded CRL contents:")
-    for entry in normalised_lines:
-        print(f"      {entry}")
+    handle = tempfile.NamedTemporaryFile(
+        prefix=f"{config.stem}-",
+        suffix="-crlfix.ovpn",
+        delete=False,
+        mode="w",
+        encoding="utf-8",
+        newline="\n",
+    )
+    with handle:
+        handle.write(new_text)
 
-    return normalised_lines
-
-
-def _reencode_crl(pem_text: str) -> str:
-    try:
-        from cryptography import x509
-        from cryptography.hazmat.primitives import serialization
-    except ImportError as exc:  # pragma: no cover - exercised in production environments only
-        raise ImportError(str(exc))
-
-    try:
-        crl = x509.load_pem_x509_crl(pem_text.encode("ascii"))
-    except ValueError as exc:
-        raise ValueError(f"unable to parse CRL: {exc}")
-
-    reencoded = crl.public_bytes(serialization.Encoding.PEM)
-    return reencoded.decode("ascii")
+    return Path(handle.name), extra_cleanup
 
 
 def _format_command(parts: List[str]) -> str:
@@ -490,9 +563,12 @@ def run_tests(
                 crl_error_detected = _crl_error_detected(full_log if full_log else result.log_excerpt)
 
             if not result.ok and crl_error_detected:
-                patched_config = _attempt_crl_normalization(config)
-                if patched_config is not None:
+                patched = _attempt_crl_normalization(config)
+                if patched is not None:
+                    patched_config, extra_cleanup = patched
                     cleanup_paths.append(patched_config)
+                    if extra_cleanup is not None:
+                        cleanup_paths.append(extra_cleanup)
                     remediation_used = True
                     print("  ⚙️  Detected legacy CRL encoding. Normalizing certificate revocation list and retrying...")
                     try:
