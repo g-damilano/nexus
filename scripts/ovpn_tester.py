@@ -10,6 +10,12 @@ Example usage::
 
     python ovpn_tester.py /path/to/ovpn/files
 
+Supply ``--auth-user`` and ``--auth-pass`` when testing profiles that rely on
+``auth-user-pass`` credentials. The script writes the pair to a temporary file
+with restricted permissions and removes it once the OpenVPN process exits. The
+summary printed to stdout includes the final 20 lines of OpenVPN's log output
+for each profile unless ``--log-dir`` is used to persist the complete logs.
+
 The script assumes that the ``openvpn`` binary is installed locally and that
 it is executed with the required privileges (typically ``root``).
 """
@@ -17,13 +23,14 @@ it is executed with the required privileges (typically ``root``).
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import tempfile
 import textwrap
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, List, Optional
+from typing import Iterable, List, Optional, Tuple
 
 # ``subprocess`` and ``select`` are imported lazily to keep the global import
 # section tidy.  They are only required when we actually launch OpenVPN.
@@ -63,7 +70,13 @@ def iter_ovpn_files(root: Path) -> Iterable[Path]:
     return sorted(p for p in root.glob("*.ovpn") if p.is_file())
 
 
-def launch_openvpn(config: Path, openvpn_path: str, timeout: int, log_dir: Optional[Path]) -> TestResult:
+def launch_openvpn(
+    config: Path,
+    openvpn_path: str,
+    timeout: int,
+    log_dir: Optional[Path],
+    auth: Optional[Tuple[str, str]],
+) -> TestResult:
     """Launch openvpn with the provided configuration and collect diagnostics."""
 
     log_dir_path: Optional[Path]
@@ -76,6 +89,30 @@ def launch_openvpn(config: Path, openvpn_path: str, timeout: int, log_dir: Optio
         log_file_handle = tempfile.NamedTemporaryFile(prefix=f"{config.stem}-", suffix=".log", delete=False)
         log_file = Path(log_file_handle.name)
         log_file_handle.close()
+
+    credential_file: Optional[Path] = None
+    if auth is not None:
+        username, password = auth
+        credential_handle = tempfile.NamedTemporaryFile(
+            prefix=f"{config.stem}-",
+            suffix=".auth",
+            delete=False,
+            mode="w",
+        )
+        credential_handle.write(f"{username}\n{password}\n")
+        credential_handle.flush()
+        try:
+            os.fsync(credential_handle.fileno())
+        except OSError:
+            # Some platforms (e.g. certain networked filesystems) do not support fsync.
+            pass
+        credential_file = Path(credential_handle.name)
+        credential_handle.close()
+        try:
+            credential_file.chmod(0o600)
+        except PermissionError:
+            # On some platforms chmod is restricted for temporary files; best-effort.
+            pass
 
     cmd = [
         openvpn_path,
@@ -91,19 +128,24 @@ def launch_openvpn(config: Path, openvpn_path: str, timeout: int, log_dir: Optio
         "3",
     ]
 
+    if credential_file is not None:
+        cmd.extend(["--auth-user-pass", str(credential_file)])
+
     start_time = time.time()
-    process = subprocess.Popen(
-        cmd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1,
-    )
+    process: Optional[subprocess.Popen[str]] = None
 
     status = "timeout"
     details = "Reached timeout before connection could be established."
 
     try:
+        process = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+        )
+
         poller = select.poll() if hasattr(select, "poll") else None
         if poller:
             poller.register(process.stdout, select.POLLIN)
@@ -146,18 +188,22 @@ def launch_openvpn(config: Path, openvpn_path: str, timeout: int, log_dir: Optio
             details = f"OpenVPN exited with code {exit_code}."
 
     finally:
-        if process.poll() is None:
-            process.terminate()
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.kill()
+        if process is not None:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
 
-        if process.stdout:
-            try:
-                process.stdout.close()
-            except Exception:
-                pass
+            if process.stdout:
+                try:
+                    process.stdout.close()
+                except Exception:
+                    pass
+
+        if credential_file is not None:
+            credential_file.unlink(missing_ok=True)
 
     # Grab additional context from the log file.
     log_excerpt = _tail_file(log_file, 20)
@@ -177,12 +223,18 @@ def _tail_file(path: Path, line_count: int) -> List[str]:
     return [line.rstrip() for line in lines[-line_count:]]
 
 
-def run_tests(folder: Path, openvpn_path: str, timeout: int, log_dir: Optional[Path]) -> List[TestResult]:
+def run_tests(
+    folder: Path,
+    openvpn_path: str,
+    timeout: int,
+    log_dir: Optional[Path],
+    auth: Optional[Tuple[str, str]],
+) -> List[TestResult]:
     results: List[TestResult] = []
     for config in iter_ovpn_files(folder):
         print(f"\nTesting {config.name}...")
         try:
-            result = launch_openvpn(config, openvpn_path, timeout, log_dir)
+            result = launch_openvpn(config, openvpn_path, timeout, log_dir, auth)
         except FileNotFoundError:
             print("  ERROR: openvpn binary was not found. Please install OpenVPN or provide --openvpn-path.")
             break
@@ -215,6 +267,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--openvpn-path", default="openvpn", help="Path to the openvpn binary. Default: openvpn")
     parser.add_argument("--timeout", type=int, default=45, help="Maximum seconds to wait for each test. Default: 45")
     parser.add_argument("--log-dir", type=Path, help="Optional directory to keep log files. If omitted, temporary logs are deleted.")
+    parser.add_argument("--auth-user", help="Username for profiles that require auth-user-pass.")
+    parser.add_argument("--auth-pass", help="Password for profiles that require auth-user-pass.")
     return parser.parse_args(argv)
 
 
@@ -226,7 +280,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"ERROR: {folder} is not a directory.")
         return 2
 
-    results = run_tests(folder, args.openvpn_path, args.timeout, args.log_dir)
+    auth: Optional[Tuple[str, str]] = None
+    if args.auth_user is not None or args.auth_pass is not None:
+        if args.auth_user is None or args.auth_pass is None:
+            print("ERROR: --auth-user and --auth-pass must be provided together.")
+            return 2
+        auth = (args.auth_user, args.auth_pass)
+
+    results = run_tests(folder, args.openvpn_path, args.timeout, args.log_dir, auth)
     if results:
         summarize(results)
 
