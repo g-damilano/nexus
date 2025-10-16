@@ -30,9 +30,18 @@ class CredentialsStore:
     def get_credentials(self, vpn_endpoint: str) -> Optional[Tuple[str, str]]:
         with self._lock:
             creds = self._store.get(vpn_endpoint)
-            if not creds:
-                return None
-            return creds.username, creds.password
+            if creds:
+                return creds.username, creds.password
+
+            # Fallback: allow prefix matches before any suffix metadata (e.g. "Region:ip")
+            if ":" in vpn_endpoint:
+                prefix = vpn_endpoint.split(":", 1)[0].strip()
+                if prefix:
+                    fallback = self._store.get(prefix)
+                    if fallback:
+                        return fallback.username, fallback.password
+
+            return None
 
     def list_credentials(self) -> Dict[str, Credentials]:
         with self._lock:

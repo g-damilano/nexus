@@ -1,6 +1,8 @@
 import asyncio
+import logging
 from pathlib import Path
 from typing import Any, Dict, List
+from types import MethodType
 
 import pytest
 
@@ -87,6 +89,60 @@ async def test_connection_controller_rotates_endpoints_on_failure():
     assert any(not record["success"] for record in tracer_records)
     assert any(record["success"] for record in tracer_records)
     assert registry.metrics_updates
+
+    await controller.shutdown()
+    await tracer.stop()
+
+
+@pytest.mark.asyncio
+async def test_connection_controller_logs_failure_message(caplog):
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first"),
+        EndpointInfo(endpoint_id="region:second", region="region", ovpn_path=Path("second.ovpn"), hostname="second"),
+    ]
+    registry = StubRegistry(endpoints)
+    executor = ScriptedConnectionExecutor([
+        RuntimeError("boom"),
+        {"status": "success", "latency_ms": 12.0},
+    ])
+    tracer = ConnectionTracer(dry_run=True)
+    controller = ConnectionController(
+        region="region",
+        vpn_registry=registry,
+        connection_executor=executor,
+        connection_tracer=tracer,
+        dry_run=False,
+    )
+
+    transaction = {
+        "transaction_id": "tx-log",
+        "wrap_metadata": {"transaction_retries": 2, "per_vpn_retry": 1, "retry_delay": 0},
+    }
+
+    original_error = controller.logger.error
+    emitted_logs: List[Dict[str, Any]] = []
+
+    def patched_error(self, message: str, **fields: Any) -> None:
+        logging.getLogger("nexus.test.log").error(message)
+        emitted_logs.append({"message": message, "fields": dict(fields)})
+        original_error(message, **fields)
+
+    controller.logger.error = MethodType(patched_error, controller.logger)
+
+    try:
+        with caplog.at_level("ERROR"):
+            await controller.queue_transaction(transaction)
+    finally:
+        controller.logger.error = original_error
+
+    error_messages = [record.getMessage() for record in caplog.records]
+    assert any("boom" in message for message in error_messages)
+    assert any("attempt 1" in message for message in error_messages)
+    assert any("details={'exception_args': ('boom',)}" in message for message in error_messages)
+    assert any(
+        entry["fields"].get("structured_error", {}).get("message") == "boom"
+        for entry in emitted_logs
+    )
 
     await controller.shutdown()
     await tracer.stop()
