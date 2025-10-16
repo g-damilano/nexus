@@ -317,6 +317,24 @@ system end-to-end.
    docker build -f docker/Dockerfile.debian -t nexus-tests .
    ```
 
+   Additional Dockerfiles are available for specialised environments:
+
+   - **Debian Bullseye parity:** mirrors the standard image but pins to
+     `debian:bullseye-slim` for workloads that require the older base system.
+
+     ```bash
+     docker build -f docker/Dockerfile.debian-bullseye -t nexus-tests-bullseye .
+     ```
+
+   - **OpenVPN with OpenSSL 1.1.1:** keeps the Bookworm base image while
+     pulling `libssl1.1` and the Bullseye OpenVPN packages so tunnels run
+     against the legacy crypto stack when strict certificate handling under
+     OpenSSL 3.x is an issue.
+
+     ```bash
+     docker build -f docker/Dockerfile.debian-openssl111 -t nexus-tests-openssl111 .
+     ```
+
    Ensure Docker Desktop is running with the Linux engine enabled (on Windows
    you can switch engines from the Docker Desktop UI or via `& "C:\\Program
    Files\\Docker\\Docker\\DockerCli.exe" -SwitchLinuxEngine`).
