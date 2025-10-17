@@ -1,12 +1,14 @@
-import asyncio
-from datetime import datetime
+from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 import pytest
 
 from nexus.proxy.proxy_controller import ProxyController
+from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.wrappers.http_wrapper import HTTPWrapper
+from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.utilities.vpn_registry import EndpointInfo
 
 
 class StubProxyExecutor:
@@ -142,3 +144,90 @@ def test_proxy_controller_status_flags_missing_endpoints():
 
     assert not status["healthy"]
     assert status["details"]["regions_without_endpoints"]
+
+
+class _StubRegistry:
+    def __init__(self, endpoint: EndpointInfo) -> None:
+        self._endpoint = endpoint
+        self.port_region_map = {1080: endpoint.region}
+
+    def resolve_region_for_port(self, port: int) -> Optional[str]:
+        return self.port_region_map.get(port)
+
+    def get_endpoints(self, region: str, *, ordered: bool = True):
+        if region != self._endpoint.region:
+            return []
+        return [self._endpoint]
+
+    def update_scoring_metrics(self, endpoint_id: str, metrics: Dict[str, float]) -> None:
+        return None
+
+
+class _StubConnectionExecutor(ConnectionExecutor):
+    def __init__(self) -> None:
+        super().__init__(dry_run=False)
+        self.invocations: list[tuple[Dict[str, Any], EndpointInfo]] = []
+
+    async def perform_connection(self, transaction: Dict[str, Any], endpoint: EndpointInfo) -> Dict[str, Any]:
+        snapshot = {
+            **transaction,
+            "request": dict(transaction.get("request", {})),
+        }
+        self.invocations.append((snapshot, endpoint))
+        return {
+            "transaction_id": transaction.get("transaction_id"),
+            "status": "success",
+            "status_code": 200,
+            "endpoint": endpoint.endpoint_id,
+            "latency_ms": 1.0,
+            "headers": {},
+            "body": b"",
+        }
+
+
+@pytest.mark.asyncio
+async def test_proxy_pipeline_reaches_connection_executor(tmp_path: Path) -> None:
+    ovpn_path = tmp_path / "demo.ovpn"
+    ovpn_path.write_text("client\n", encoding="utf-8")
+    endpoint = EndpointInfo(
+        endpoint_id="demo:endpoint",
+        region="demo",
+        ovpn_path=ovpn_path,
+        hostname="demo",
+    )
+
+    registry = _StubRegistry(endpoint)
+    executor = _StubConnectionExecutor()
+
+    controller = ProxyController(
+        wrapper_registry={"http": HTTPWrapper(dry_run=False)},
+        vpn_registry=registry,
+        connection_executor=executor,
+        connection_tracer_factory=lambda region: ConnectionTracer(dry_run=True),
+        dry_run=False,
+    )
+    controller.transaction_tracer.set_dry_run(True)
+
+    raw_request = {
+        "method": "GET",
+        "path": "/health",
+        "headers": {"Host": "demo"},
+        "body": b"",
+        "protocol": "http",
+    }
+
+    transaction = await controller.wrap_transaction(raw_request, port=1080)
+    result = await controller.execute_transaction(transaction)
+
+    assert result["status"] == "success"
+    assert executor.invocations
+    recorded_tx, recorded_endpoint = executor.invocations[0]
+    assert recorded_endpoint is endpoint
+    assert recorded_tx.get("vpn_endpoint") == endpoint.endpoint_id
+
+    await controller.transaction_controller.shutdown()
+    await controller.transaction_tracer.stop()
+    for child in controller.connection_controllers.values():
+        await child.shutdown()
+        await child.connection_tracer.stop()
+
