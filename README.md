@@ -465,6 +465,18 @@ Pass `--region`, `--endpoint-id`, or `--hostname` to mimic specific inventory
 entries. Each attempt prints whether warm-up created an active connection and
 displays the stubbed transaction result.
 
+To confirm that the diagnostic script behaves the same way as the live runtime,
+append `--via-controller`. Transactions will then traverse the
+`ConnectionController` queueing and endpoint-selection logic before reaching the
+`ConnectionExecutor`, matching the production path. Pair this with
+`--trace-flow` to emit a chronological trace of executor calls (connect,
+OpenVPN spawn, request execution, and disconnect) so you can diff the sequence
+against runtime logs when investigating discrepancies. When you need *complete*
+parity with the production routing stack, add `--via-proxy`. This routes the
+synthetic request through the `ProxyController`, `TransactionController`, and
+`ConnectionController` chain, reproducing the wrapping, retry metadata, and
+controller lifecycle that the runtime executes for real traffic.
+
 When you want to exercise an actual `.ovpn` profile and authenticate against a
 real VPN endpoint, provide `--real-openvpn` along with `--ovpn-file` and your
 credentials. The script still short-circuits outbound HTTP requests but will
@@ -579,6 +591,14 @@ YDQ8z9v+DMO6iwyIDRiU
 
 disable-occ
 ```
+
+For production parity while running the full Nexus runtime, you can enable the
+same connection-flow tracer by exporting `NEXUS_TRACE_CONNECTION_FLOW=1` before
+starting the service. The runtime will attach the tracer to its
+`ConnectionExecutor` instance and print the invocation order (connect, spawn,
+execute, disconnect) once shutdown completes, which you can compare directly
+against `scripts/debug_vpn_flow.py --trace-flow` output.
+
 
 ---
 

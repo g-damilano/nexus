@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import shutil
 import sys
 import tempfile
@@ -29,8 +30,12 @@ if str(ROOT) not in sys.path:
 if str(SRC_PATH) not in sys.path:
     sys.path.insert(0, str(SRC_PATH))
 
+from nexus.controllers.connection_controller import ConnectionController
+from nexus.debug.connection_flow_tracer import ConnectionFlowTracer
 from nexus.runtime import NexusRuntime
 from nexus.utilities.vpn_registry import EndpointInfo
+from nexus.proxy.proxy_controller import ProxyController
+from nexus.wrappers.http_wrapper import HTTPWrapper
 
 # ``tests.test_connection_executor`` already ships compact helpers that
 # fabricate EndpointInfo objects and fake ``_VPNConnection`` instances. Reuse
@@ -105,6 +110,30 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Keep the temporary working directory for later inspection.",
     )
+    parser.add_argument(
+        "--via-controller",
+        action="store_true",
+        help=(
+            "Route transactions through ConnectionController to mirror the runtime "
+            "queueing and endpoint selection logic."
+        ),
+    )
+    parser.add_argument(
+        "--via-proxy",
+        action="store_true",
+        help=(
+            "Exercise the full ProxyController pipeline (wrap -> transaction -> "
+            "connection controllers) so the flow matches NexusRuntime end-to-end."
+        ),
+    )
+    parser.add_argument(
+        "--trace-flow",
+        action="store_true",
+        help=(
+            "Emit a chronological trace of ConnectionExecutor activity so the "
+            "sequence can be compared with runtime execution."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -125,6 +154,10 @@ def _fabricate_endpoint(
 
 async def _run(argv: list[str]) -> int:
     args = _parse_args(argv)
+
+    if args.via_proxy:
+        # Proxy mode already routes through ConnectionController internally.
+        args.via_controller = False
 
     warm_success = False
     request_success = False
@@ -155,6 +188,25 @@ async def _run(argv: list[str]) -> int:
         if args.real_openvpn and args.ovpn_file is None:
             raise SystemExit("--real-openvpn requires --ovpn-file to be set")
 
+        controller: ConnectionController | None = None
+        proxy_controller: ProxyController | None = None
+        if args.via_proxy:
+            proxy_controller = ProxyController(
+                wrapper_registry={"http": HTTPWrapper(dry_run=False)},
+                vpn_registry=runtime.vpn_registry,
+                connection_executor=runtime.connection_executor,
+                transaction_tracer=runtime.transaction_tracer,
+                connection_tracer_factory=runtime._connection_tracer_for_region,
+                dry_run=False,
+            )
+        elif args.via_controller:
+            controller = ConnectionController(
+                region=endpoint.region,
+                vpn_registry=runtime.vpn_registry,
+                connection_executor=runtime.connection_executor,
+                dry_run=False,
+            )
+
         async def _fake_spawn(
             self, endpoint_arg: EndpointInfo, credentials: tuple[str, str]
         ):
@@ -184,7 +236,7 @@ async def _run(argv: list[str]) -> int:
                 "status_code": 200,
                 "endpoint": endpoint_arg.endpoint_id,
                 "latency_ms": 1.0,
-                "body": b"",
+                "body": "",
                 "headers": {"x-debug": "synthetic"},
             }
             if args.real_openvpn:
@@ -202,50 +254,107 @@ async def _run(argv: list[str]) -> int:
         )  # type: ignore[attr-defined]
         runtime.connection_executor._log_connection_result = lambda *args, **kwargs: None  # type: ignore[attr-defined]
 
-        print("[+] Initialising synthetic environment...")
-        try:
-            await runtime._warm_initial_connections()
-        except Exception as exc:  # pragma: no cover - diagnostic surface
-            print(f"[!] Warm-up failed: {exc}")
+        flow_tracer_cm: contextlib.AbstractContextManager
+        if args.trace_flow:
+            flow_tracer_cm = ConnectionFlowTracer(runtime.connection_executor)
         else:
-            if endpoint.endpoint_id in runtime.connection_executor._connections:
-                warm_success = True
-                print(f"[+] Warm-up succeeded for endpoint {endpoint.endpoint_id}")
-            else:
-                print(
-                    "[!] Warm-up completed but the executor did not record an active connection."
-                )
+            flow_tracer_cm = contextlib.nullcontext()
 
-        try:
-            total_attempts = max(args.attempts, 1)
-            for attempt in range(1, total_attempts + 1):
-                print(f"[+] Starting perform_connection attempt {attempt}/{total_attempts}")
-                try:
-                    result = await runtime.connection_executor.perform_connection(
-                        {
-                            "transaction_id": f"{args.transaction_id}-{attempt}",
-                            "request": {
-                                "method": "GET",
-                                "path": "/health",
-                                "headers": {},
-                            },
-                        },
-                        endpoint,
-                    )
-                except Exception as exc:  # pragma: no cover - diagnostic surface
-                    print(f"[!] perform_connection attempt {attempt} failed: {exc}")
-                    request_success = False
-                    break
-                else:
-                    request_success = result.get("status") == "success"
-                    print("[+] perform_connection result:")
-                    for key, value in result.items():
-                        print(f"    {key}: {value}")
-        finally:
+        with flow_tracer_cm:
+            print("[+] Initialising synthetic environment...")
             try:
-                await runtime.connection_executor.disconnect(endpoint)
+                await runtime._warm_initial_connections()
+            except Exception as exc:  # pragma: no cover - diagnostic surface
+                print(f"[!] Warm-up failed: {exc}")
+            else:
+                if endpoint.endpoint_id in runtime.connection_executor._connections:
+                    warm_success = True
+                    print(f"[+] Warm-up succeeded for endpoint {endpoint.endpoint_id}")
+                else:
+                    print(
+                        "[!] Warm-up completed but the executor did not record an active connection."
+                    )
+
+            try:
+                total_attempts = max(args.attempts, 1)
+                for attempt in range(1, total_attempts + 1):
+                    print(
+                        f"[+] Starting perform_connection attempt {attempt}/{total_attempts}"
+                    )
+                    payload = {
+                        "transaction_id": f"{args.transaction_id}-{attempt}",
+                        "request": {
+                            "method": "GET",
+                            "path": "/health",
+                            "headers": {},
+                        },
+                    }
+                    try:
+                        if proxy_controller is not None:
+                            raw_request = {
+                                "protocol": "http",
+                                "method": payload["request"]["method"],
+                                "path": payload["request"]["path"],
+                                "headers": payload["request"]["headers"],
+                                "body": payload["request"].get("body", b""),
+                            }
+                            wrapped = await proxy_controller.wrap_transaction(
+                                raw_request, port=args.port
+                            )
+                            wrapped["transaction_id"] = payload["transaction_id"]
+                            wrapped.setdefault("request", {}).update(payload["request"])
+                            metadata = wrapped.setdefault("wrap_metadata", {})
+                            metadata.setdefault("transaction_retries", 1)
+                            metadata.setdefault("per_vpn_retry", 1)
+                            metadata.setdefault("retry_delay", 0.0)
+                            wrapped.setdefault("region", endpoint.region)
+                            wrapped.setdefault("vpn_endpoint", endpoint.endpoint_id)
+                            wrapped.setdefault("proxy_port_route", args.port)
+                            result = await proxy_controller.execute_transaction(wrapped)
+                        elif controller is None:
+                            result = await runtime.connection_executor.perform_connection(
+                                payload,
+                                endpoint,
+                            )
+                        else:
+                            transaction = dict(payload)
+                            transaction.update(
+                                {
+                                    "region": endpoint.region,
+                                    "proxy_port_route": args.port,
+                                    "wrap_metadata": {
+                                        "transaction_retries": 1,
+                                        "per_vpn_retry": 1,
+                                        "retry_delay": 0.0,
+                                    },
+                                }
+                            )
+                            result = await controller.queue_transaction(transaction)
+                    except Exception as exc:  # pragma: no cover - diagnostic surface
+                        print(f"[!] perform_connection attempt {attempt} failed: {exc}")
+                        request_success = False
+                        break
+                    else:
+                        request_success = result.get("status") == "success"
+                        print("[+] perform_connection result:")
+                        for key, value in result.items():
+                            print(f"    {key}: {value}")
             finally:
-                await runtime.connection_executor.shutdown()
+                try:
+                    await runtime.connection_executor.disconnect(endpoint)
+                finally:
+                    await runtime.connection_executor.shutdown()
+                if controller is not None:
+                    await controller.shutdown()
+                if proxy_controller is not None:
+                    await proxy_controller.transaction_controller.shutdown()
+                    await proxy_controller.transaction_tracer.stop()
+                    for child in proxy_controller.connection_controllers.values():
+                        await child.shutdown()
+                        await child.connection_tracer.stop()
+
+        if args.trace_flow and isinstance(flow_tracer_cm, ConnectionFlowTracer):
+            flow_tracer_cm.report()
 
         if args.retain_tmp:
             target_dir = ROOT / "debug-vpn-artifacts"
