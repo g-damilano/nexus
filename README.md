@@ -261,6 +261,65 @@ unless they are provided via `--username`/`--password` or from files. The
 utility respects stored Fernet keys, environment variable names, and supports
 replacing existing entries with `--replace`.
 
+### `nexus_config.json` structure and editing guide
+
+The runtime expects a single JSON document that mirrors the schema below. Every
+top-level key is optional unless marked as **required**, but omitting a section
+means the related feature is disabled at startup.
+
+| Key | Type | Required | Purpose |
+| --- | ---- | -------- | ------- |
+| `host` | string | ✓ | Listener bind address shared by all proxy ports. Use `0.0.0.0` to listen on every interface. |
+| `dry_run` | boolean | ✓ | Toggles real VPN connections. Set to `true` for integration testing. |
+| `metrics_interval` | integer |  | Seconds between controller telemetry snapshots. |
+| `port_map` | object | ✓ | Maps exposed proxy ports (as strings) to human-friendly region labels such as `"US East"` or `"UK London"`. The labels are referenced by downstream pools and credentials. |
+| `vpn_pool_roles` | object | ✓ | Declares connection counts per region and role (`main`, `backup`, `discovery`). Supports a wildcard region (`"*"`) for defaults and nested `ports` overrides per listener. |
+| `metrics_server` | object |  | Enables Prometheus metrics when `{ "enabled": true }`. Configure `host`/`port` to match your scraping setup. |
+| `credentials` | object |  | Seeds the in-memory credential store. Supports Fernet encryption via `fernet_key_env` or `fernet_key_file` and an `entries` array of endpoint secrets. |
+| `port_redistribution` | object |  | Optional ingress fan-out map where each key is an ingress port and the value is a list of proxy ports that should receive reassigned traffic. |
+| `vpn_dns_fallback` | array |  | List of DNS IP addresses used when VPN tunnels omit DNS settings. |
+
+#### Nested sections at a glance
+
+- **`port_map`**: keys must be quoted strings (JSON forbids bare numbers). The
+  value is a descriptive label used throughout the rest of the document. If you
+  need to serve London traffic, use `"UK London"`; the legacy `"EU London"`
+  identifier is not recognised by the runtime or sample configuration.
+- **`vpn_pool_roles`**: every entry mirrors the structure of the top-level
+  default. Provide counts per role, then use a `ports` block to adjust pool
+  sizes for individual listeners. When a port lacks a specific override it falls
+  back to the `"*"` entry.
+- **`credentials.entries`**: each object must include an `endpoint` that matches
+  a region label from `port_map` or a runtime endpoint identifier. Populate
+  either `username`/`password` (plain text) or `username_encrypted`/
+  `password_encrypted` (Fernet tokens). Remember to keep the encryption key in
+  sync with `fernet_key_env` or `fernet_key_file`.
+- **`port_redistribution`**: declare ingress ports (for example `"8443"`) and
+  list the proxy ports that should receive redistributed requests (`[8080,
+  8081]`). The runtime will pick one of the targets at random per request.
+
+#### Editing workflow
+
+1. **Make a copy** of `nexus_config.json` or start from
+   `nexus_config.sample.json` when crafting a new environment.
+2. **Update `port_map`** first so you have canonical region labels. Ensure that
+   each listener port is unique and that regions exist (e.g. `"UK London"`).
+3. **Adjust `vpn_pool_roles`** to reflect capacity planning. Match the region
+   names to your `port_map` entries and use `ports` overrides when a single
+   listener needs additional workers.
+4. **Provision credentials** by adding objects to `credentials.entries`. Encrypt
+   values with `nexus-secrets encrypt` when running outside of development and
+   set the corresponding Fernet key reference.
+5. **Validate the JSON** with `python -m json.tool nexus_config.json` or your
+   editor’s linting before deploying changes. The runtime logs a descriptive
+   error and refuses to start if the document is malformed.
+6. **Restart the runtime** so it reloads the updated configuration. When using
+   systemd or Docker, this typically means `systemctl restart nexus` or
+   re-running the container.
+
+Following this workflow keeps every subsystem aligned and prevents mismatches
+between listener ports, region pools, and credential endpoints.
+
 ### 6. Issue a Test Request
 
 With the listener running in dry-run mode, you can exercise the full pipeline without real VPN connections:
