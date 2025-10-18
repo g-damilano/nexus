@@ -26,7 +26,7 @@ import tempfile
 from dataclasses import replace
 from pathlib import Path
 import types
-from typing import Iterable
+from typing import Iterable, Iterator
 
 try:
     import aiodns  # type: ignore[import]
@@ -52,6 +52,24 @@ from yarl import URL
 # fabricate EndpointInfo objects and fake ``_VPNConnection`` instances. Reuse
 # them so the behaviour matches our unit tests.
 from tests.test_connection_executor import _create_endpoint, _stub_connection
+
+
+@contextlib.contextmanager
+def _temporary_method(
+    obj: object, name: str, func: types.FunctionType | types.MethodType
+) -> Iterator[None]:
+    """Temporarily replace ``obj.name`` with ``func`` and restore afterwards."""
+
+    sentinel = object()
+    original = getattr(obj, name, sentinel)
+    setattr(obj, name, types.MethodType(func, obj))
+    try:
+        yield
+    finally:
+        if original is sentinel:
+            delattr(obj, name)
+        else:
+            setattr(obj, name, original)
 
 
 def _parse_args(argv: list[str]) -> argparse.Namespace:
@@ -498,56 +516,71 @@ async def _run(argv: list[str]) -> int:
                 )
             return _stub_connection(tmp_path)
 
-        if not args.real_openvpn:
-            runtime.connection_executor._spawn_openvpn = types.MethodType(
-                _fake_spawn, runtime.connection_executor
-            )  # type: ignore[attr-defined]
-
         synthetic_transaction = target_url is None
-        if synthetic_transaction:
-            async def _fake_execute(
-                self, transaction: dict[str, object], endpoint_arg: EndpointInfo
-            ):
-                if endpoint_arg != endpoint:
-                    raise RuntimeError(
-                        "Unexpected endpoint passed to _execute_connection"
+        with contextlib.ExitStack() as patch_stack:
+            if not args.real_openvpn:
+                patch_stack.enter_context(
+                    _temporary_method(
+                        runtime.connection_executor,
+                        "_spawn_openvpn",
+                        _fake_spawn,
                     )
-                result: dict[str, object] = {
-                    "transaction_id": transaction.get("transaction_id"),
-                    "status": "success",
-                    "status_code": 200,
-                    "endpoint": endpoint_arg.endpoint_id,
-                    "latency_ms": 1.0,
-                    "body": "",
-                    "headers": {"x-debug": "synthetic"},
-                }
-                if args.real_openvpn:
-                    connection = runtime.connection_executor._connections.get(
-                        endpoint_arg.endpoint_id
-                    )
-                    if not connection or not connection.ready.done():
+                )
+
+            if synthetic_transaction:
+                async def _fake_execute(
+                    self,
+                    transaction: dict[str, object],
+                    endpoint_arg: EndpointInfo,
+                ):
+                    if endpoint_arg != endpoint:
                         raise RuntimeError(
-                            "VPN connection did not report readiness before execute"
+                            "Unexpected endpoint passed to _execute_connection"
                         )
-                return result
+                    result: dict[str, object] = {
+                        "transaction_id": transaction.get("transaction_id"),
+                        "status": "success",
+                        "status_code": 200,
+                        "endpoint": endpoint_arg.endpoint_id,
+                        "latency_ms": 1.0,
+                        "body": "",
+                        "headers": {"x-debug": "synthetic"},
+                    }
+                    if args.real_openvpn:
+                        connection = runtime.connection_executor._connections.get(
+                            endpoint_arg.endpoint_id
+                        )
+                        if not connection or not connection.ready.done():
+                            raise RuntimeError(
+                                "VPN connection did not report readiness before execute"
+                            )
+                    return result
 
-            runtime.connection_executor._execute_connection = types.MethodType(
-                _fake_execute, runtime.connection_executor
-            )  # type: ignore[attr-defined]
-            runtime.connection_executor._log_connection_result = (  # type: ignore[attr-defined]
-                lambda *args, **kwargs: None
-            )
+                patch_stack.enter_context(
+                    _temporary_method(
+                        runtime.connection_executor,
+                        "_execute_connection",
+                        _fake_execute,
+                    )
+                )
+                patch_stack.enter_context(
+                    _temporary_method(
+                        runtime.connection_executor,
+                        "_log_connection_result",
+                        lambda *args, **kwargs: None,
+                    )
+                )
 
-        flow_tracer_cm: contextlib.AbstractContextManager
-        if args.trace_flow:
-            flow_tracer_cm = ConnectionFlowTracer(runtime.connection_executor)
-        else:
-            flow_tracer_cm = contextlib.nullcontext()
+            flow_tracer_cm: contextlib.AbstractContextManager
+            if args.trace_flow:
+                flow_tracer_cm = ConnectionFlowTracer(runtime.connection_executor)
+            else:
+                flow_tracer_cm = contextlib.nullcontext()
 
-        with flow_tracer_cm:
-            print("[+] Initialising synthetic environment...")
-            try:
-                await runtime._warm_initial_connections()
+            with flow_tracer_cm:
+                print("[+] Initialising synthetic environment...")
+                try:
+                    await runtime._warm_initial_connections()
             except Exception as exc:  # pragma: no cover - diagnostic surface
                 print(f"[!] Warm-up failed: {exc}")
             else:

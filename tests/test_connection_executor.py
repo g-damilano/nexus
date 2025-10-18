@@ -5,7 +5,8 @@ import types
 from pathlib import Path
 
 import pytest
-from aiohttp import ClientTimeout
+from aiohttp import ClientTimeout, client_exceptions
+from aiohttp.client_reqrep import ConnectionKey
 
 from nexus.executors.connection_executor import ConnectionExecutor, _VPNConnection
 from nexus.utilities.credentials_store import CredentialsStore
@@ -106,6 +107,48 @@ async def test_connection_executor_non_dry_run_uses_credentials(tmp_path: Path) 
     assert result["status"] == "success"
     assert result["endpoint"] == endpoint.endpoint_id
     assert result["headers"] == {}
+
+
+@pytest.mark.asyncio
+async def test_perform_connection_handles_missing_log_helper(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Older runtimes may omit the connection-result logger."""
+
+    store = CredentialsStore()
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "example")
+    store.set_credentials(endpoint.endpoint_id, "user", "pass")
+
+    async def fake_execute(_transaction, _endpoint):
+        return {
+            "transaction_id": _transaction.get("transaction_id"),
+            "status": "success",
+            "status_code": 200,
+            "endpoint": _endpoint.endpoint_id,
+            "latency_ms": 5.0,
+        }
+
+    executor._execute_connection = fake_execute  # type: ignore[assignment]
+
+    async def noop(self, _endpoint):
+        return None
+
+    executor._ensure_connection = types.MethodType(noop, executor)  # type: ignore[assignment]
+
+    monkeypatch.setattr(
+        ConnectionExecutor,
+        "_log_connection_result",
+        None,
+        raising=False,
+    )
+
+    result = await executor.perform_connection(
+        {"transaction_id": "tx", "request": {}}, endpoint
+    )
+
+    assert result["status"] == "success"
+    assert result["endpoint"] == endpoint.endpoint_id
 
 
 def test_build_target_url_prefers_absolute_path(tmp_path: Path) -> None:
@@ -385,6 +428,124 @@ async def test_execute_connection_handles_resolver_failure(
 
     assert result["status_code"] == 200
     assert result["body"] == b"fallback"
+
+
+@pytest.mark.asyncio
+async def test_execute_connection_retries_with_system_dns(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    store = CredentialsStore()
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "vpn-host")
+    store.set_credentials(endpoint.endpoint_id, "user", "pass")
+
+    connection = _stub_connection(tmp_path, dns_servers=("10.10.10.10",))
+    executor._connections[endpoint.endpoint_id] = connection
+
+    captured_nameservers: tuple[str, ...] | None = None
+    connector_instances: list[object] = []
+    first_attempt = {"pending": True}
+
+    class DummyResolver:
+        def __init__(self, *, nameservers: list[str]) -> None:
+            nonlocal captured_nameservers
+            captured_nameservers = tuple(nameservers)
+
+        async def close(self) -> None:
+            return None
+
+    class DummyConnector:
+        def __init__(self, *, resolver: DummyResolver, ttl_dns_cache: int) -> None:
+            self.resolver = resolver
+            self.ttl_dns_cache = ttl_dns_cache
+            connector_instances.append(self)
+
+        async def close(self) -> None:
+            return None
+
+    class DummyResponse:
+        status = 204
+        headers = {"X-Test": "retry"}
+
+        async def read(self) -> bytes:
+            return b"ok"
+
+    class DummyRequestContext:
+        def __init__(self, should_fail: bool) -> None:
+            self._should_fail = should_fail
+            self._response = DummyResponse()
+
+        async def __aenter__(self) -> DummyResponse:
+            if self._should_fail:
+                connection_key = ConnectionKey(
+                    host="www.example.com",
+                    port=80,
+                    is_ssl=False,
+                    ssl=None,
+                    proxy=None,
+                    proxy_auth=None,
+                    proxy_headers_hash=None,
+                )
+                raise client_exceptions.ClientConnectorDNSError(
+                    connection_key, OSError("dns")
+                )
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(
+            self,
+            *,
+            timeout: ClientTimeout,
+            connector: DummyConnector | None = None,
+        ) -> None:
+            self.timeout = timeout
+            self.connector = connector
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        def request(self, *args, **kwargs) -> DummyRequestContext:
+            should_fail = bool(self.connector) and first_attempt["pending"]
+            if should_fail:
+                first_attempt["pending"] = False
+            return DummyRequestContext(should_fail)
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.AsyncResolver",
+        DummyResolver,
+    )
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.TCPConnector",
+        DummyConnector,
+    )
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    transaction = {
+        "transaction_id": "tx",
+        "request": {
+            "method": "GET",
+            "path": "/",
+            "headers": {"Host": "www.example.com"},
+        },
+    }
+
+    result = await executor._execute_connection(transaction, endpoint)
+
+    assert result["status_code"] == 204
+    assert result["body"] == b"ok"
+    assert captured_nameservers == connection.dns_servers
+    assert first_attempt["pending"] is False
+    assert len(connector_instances) == 1
 
 
 @pytest.mark.asyncio

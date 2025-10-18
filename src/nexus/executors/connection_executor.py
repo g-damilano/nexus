@@ -16,7 +16,12 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, Optional, Tuple
 
 import aiohttp
-from aiohttp import BasicAuth, ClientError, ClientTimeout
+from aiohttp import (
+    BasicAuth,
+    ClientError,
+    ClientTimeout,
+    client_exceptions,
+)
 from yarl import URL
 
 from nexus.executors.base_executor import BaseExecutor
@@ -89,6 +94,24 @@ class ConnectionExecutor(BaseExecutor):
 
         self.logger.info("Connection attempt finished", **extra)
 
+    def _emit_connection_result_log(
+        self,
+        transaction_id: str,
+        endpoint_id: str,
+        result: Dict[str, Any],
+    ) -> None:
+        """Invoke the connection-result logger if present.
+
+        Older runtime builds invoked ``perform_connection`` without bundling the
+        logging helper.  Using ``getattr`` with a default keeps the new
+        diagnostics compatible with those deployments while still logging when
+        the helper exists (the common case for the source tree).
+        """
+
+        log_method = getattr(self, "_log_connection_result", None)
+        if callable(log_method):
+            log_method(transaction_id, endpoint_id, result)
+
     @staticmethod
     def _normalise_dns_servers(servers: Iterable[str]) -> Tuple[str, ...]:
         normalised: list[str] = []
@@ -140,7 +163,9 @@ class ConnectionExecutor(BaseExecutor):
                 "body": transaction.get("request", {}).get("body", b""),
                 "headers": {},
             }
-            self._log_connection_result(transaction_id, endpoint.endpoint_id, result)
+            self._emit_connection_result_log(
+                transaction_id, endpoint.endpoint_id, result
+            )
             return result
 
         async def _run() -> Dict[str, Any]:
@@ -154,7 +179,9 @@ class ConnectionExecutor(BaseExecutor):
             transaction_id=transaction_id,
             endpoint=endpoint.endpoint_id,
         )
-        self._log_connection_result(transaction_id, endpoint.endpoint_id, result)
+        self._emit_connection_result_log(
+            transaction_id, endpoint.endpoint_id, result
+        )
         return result
 
     async def _ensure_connection(self, endpoint: EndpointInfo) -> None:
@@ -229,6 +256,7 @@ class ConnectionExecutor(BaseExecutor):
 
         start = time.perf_counter()
         connector: aiohttp.BaseConnector | None = None
+        attempted_custom_dns = False
         try:
             connection_state = self._connections.get(endpoint.endpoint_id)
             dns_candidates: Tuple[str, ...] = ()
@@ -250,6 +278,7 @@ class ConnectionExecutor(BaseExecutor):
                 try:
                     resolver = aiohttp.AsyncResolver(nameservers=list(dns_candidates))
                     connector = aiohttp.TCPConnector(resolver=resolver, ttl_dns_cache=300)
+                    attempted_custom_dns = True
                 except Exception as resolver_exc:  # pragma: no cover - depends on optional deps
                     connector = None
                     self.logger.warning(
@@ -259,39 +288,55 @@ class ConnectionExecutor(BaseExecutor):
                         dns_servers=list(dns_candidates),
                     )
 
-            session_kwargs = {"timeout": timeout}
-            if connector is not None:
-                session_kwargs["connector"] = connector
+            async def _issue_request(
+                connector_override: aiohttp.BaseConnector | None,
+            ) -> Dict[str, Any]:
+                session_kwargs = {"timeout": timeout}
+                if connector_override is not None:
+                    session_kwargs["connector"] = connector_override
 
-            async with aiohttp.ClientSession(**session_kwargs) as session:
-                async with session.request(
-                    method,
-                    url,
-                    data=body_bytes if body_bytes else None,
-                    headers=request_headers,
-                    allow_redirects=follow_redirect,
-                    auth=auth,
-                    ssl=ssl,
-                ) as response:
-                    response_body = await response.read()
-                    latency_ms = round((time.perf_counter() - start) * 1000, 3)
-                    response_headers = dict(response.headers)
-                    self.logger.debug(
-                        "Connection executed",
-                        transaction_id=transaction_id,
+                async with aiohttp.ClientSession(**session_kwargs) as session:
+                    async with session.request(
+                        method,
+                        url,
+                        data=body_bytes if body_bytes else None,
+                        headers=request_headers,
+                        allow_redirects=follow_redirect,
+                        auth=auth,
+                        ssl=ssl,
+                    ) as response:
+                        response_body = await response.read()
+                        latency_ms = round((time.perf_counter() - start) * 1000, 3)
+                        response_headers = dict(response.headers)
+                        self.logger.debug(
+                            "Connection executed",
+                            transaction_id=transaction_id,
+                            endpoint=endpoint.endpoint_id,
+                            status=response.status,
+                            latency_ms=latency_ms,
+                        )
+                        return {
+                            "transaction_id": transaction_id,
+                            "status": "success",
+                            "status_code": response.status,
+                            "endpoint": endpoint.endpoint_id,
+                            "latency_ms": latency_ms,
+                            "body": response_body,
+                            "headers": response_headers,
+                        }
+
+            try:
+                return await _issue_request(connector)
+            except client_exceptions.ClientConnectorDNSError as dns_exc:
+                if connector is not None or attempted_custom_dns:
+                    self.logger.warning(
+                        "DNS lookup failed with custom resolver, retrying with system",
                         endpoint=endpoint.endpoint_id,
-                        status=response.status,
-                        latency_ms=latency_ms,
+                        dns_servers=list(dns_candidates),
+                        error=str(dns_exc),
                     )
-                    return {
-                        "transaction_id": transaction_id,
-                        "status": "success",
-                        "status_code": response.status,
-                        "endpoint": endpoint.endpoint_id,
-                        "latency_ms": latency_ms,
-                        "body": response_body,
-                        "headers": response_headers,
-                    }
+                    return await _issue_request(None)
+                raise
         except (asyncio.TimeoutError, ClientError) as exc:
             latency_ms = round((time.perf_counter() - start) * 1000, 3)
             request_summary = json.dumps(request_snapshot, sort_keys=True)

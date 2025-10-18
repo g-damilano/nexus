@@ -192,8 +192,20 @@ def test_connection_controller_retries_and_updates_scoring():
 
 async def _run_connection_controller_test():
     endpoints = [
-        EndpointInfo(endpoint_id="region:one", region="region", ovpn_path=Path("one.ovpn"), hostname="one"),
-        EndpointInfo(endpoint_id="region:two", region="region", ovpn_path=Path("two.ovpn"), hostname="two"),
+        EndpointInfo(
+            endpoint_id="region:one",
+            region="region",
+            ovpn_path=Path("one.ovpn"),
+            hostname="one",
+            current_score=1.0,
+        ),
+        EndpointInfo(
+            endpoint_id="region:two",
+            region="region",
+            ovpn_path=Path("two.ovpn"),
+            hostname="two",
+            current_score=0.5,
+        ),
     ]
     registry = FakeRegistry(endpoints)
     tracer = StubConnectionTracer()
