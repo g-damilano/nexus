@@ -9,6 +9,7 @@ import pytest
 from nexus.controllers.connection_controller import ConnectionController
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.tracers.connection_tracer import ConnectionTracer
+from nexus.runtime_config import RoleCounts
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.structured_error import StructuredError
 
@@ -32,7 +33,7 @@ class StubRegistry:
         self.metrics_updates: List[Dict[str, Any]] = []
 
     def get_endpoints(self, region: str) -> List[EndpointInfo]:  # pragma: no cover - simple stub
-        return self._endpoints
+        return sorted(self._endpoints, key=lambda endpoint: endpoint.current_score, reverse=True)
 
     def select_endpoint(self, region: str) -> EndpointInfo:  # pragma: no cover - compatibility
         return self._endpoints[0]
@@ -86,9 +87,12 @@ async def test_connection_controller_rotates_endpoints_on_failure():
     tracer = ConnectionTracer(dry_run=True, metric_sink=lambda record: tracer_records.append(record))
     controller = ConnectionController(
         region="region",
+        pool_key="region:8000",
         vpn_registry=registry,
         connection_executor=executor,
         connection_tracer=tracer,
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
         dry_run=False,
         rng=SequenceRandom([0]),
     )
@@ -102,7 +106,11 @@ async def test_connection_controller_rotates_endpoints_on_failure():
     assert result["endpoint"] == "region:second"
     assert any(not record["success"] for record in tracer_records)
     assert any(record["success"] for record in tracer_records)
-    assert registry.metrics_updates
+    assert len(registry.metrics_updates) >= 2
+    pools = controller.status()["details"]["pools"]
+    assert pools["main"] == ["region:second"]
+    assert pools["backup"] == []
+    assert pools["discovery"] == ["region:first"]
 
     await controller.shutdown()
     await tracer.stop()
@@ -122,9 +130,12 @@ async def test_connection_controller_logs_failure_message(caplog):
     tracer = ConnectionTracer(dry_run=True)
     controller = ConnectionController(
         region="region",
+        pool_key="region:8000",
         vpn_registry=registry,
         connection_executor=executor,
         connection_tracer=tracer,
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
         dry_run=False,
         rng=SequenceRandom([0]),
     )
@@ -203,8 +214,11 @@ def test_select_endpoint_randomizes_ties():
     rng = SequenceRandom([1])
     controller = ConnectionController(
         region="region",
+        pool_key="region:8000",
         vpn_registry=registry,
         connection_executor=ConnectionExecutor(dry_run=True),
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
         dry_run=True,
         rng=rng,
     )
@@ -217,6 +231,8 @@ def test_select_endpoint_randomizes_ties():
     endpoints[1].current_score = 0.1
     rng.calls.clear()
     rng.indices.append(0)
+
+    controller._refresh_assignments()
 
     chosen = controller.select_endpoint({}, per_vpn_retry=2)
     assert chosen.endpoint_id == "region:first"
@@ -242,9 +258,12 @@ async def test_connection_controller_allows_high_latency_without_threshold():
     )
     controller = ConnectionController(
         region="region",
+        pool_key="region:8000",
         vpn_registry=registry,
         connection_executor=executor,
         connection_tracer=tracer,
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
         dry_run=False,
         rng=SequenceRandom([0]),
     )
@@ -288,9 +307,12 @@ async def test_connection_controller_respects_latency_override():
     tracer = ConnectionTracer(dry_run=True, metric_sink=lambda record: tracer_records.append(record))
     controller = ConnectionController(
         region="region",
+        pool_key="region:8000",
         vpn_registry=registry,
         connection_executor=executor,
         connection_tracer=tracer,
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
         dry_run=False,
         rng=SequenceRandom([0]),
     )
@@ -323,3 +345,103 @@ async def test_connection_controller_respects_latency_override():
 
     await controller.shutdown()
     await tracer.stop()
+
+
+@pytest.mark.asyncio
+async def test_connection_controller_promotes_backup_and_discovery_on_main_failure():
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first", current_score=0.9),
+        EndpointInfo(endpoint_id="region:second", region="region", ovpn_path=Path("second.ovpn"), hostname="second", current_score=0.8),
+        EndpointInfo(endpoint_id="region:third", region="region", ovpn_path=Path("third.ovpn"), hostname="third", current_score=0.7),
+    ]
+    registry = StubRegistry(endpoints)
+    executor = ScriptedConnectionExecutor([
+        RuntimeError("main offline"),
+        {"status": "success", "latency_ms": 8.0},
+    ])
+    tracer = ConnectionTracer(dry_run=True)
+    controller = ConnectionController(
+        region="region",
+        pool_key="region:8000",
+        vpn_registry=registry,
+        connection_executor=executor,
+        connection_tracer=tracer,
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
+        dry_run=False,
+    )
+
+    transaction = {
+        "transaction_id": "tx-promote",
+        "wrap_metadata": {"transaction_retries": 3, "per_vpn_retry": 1, "retry_delay": 0},
+    }
+
+    result = await controller.queue_transaction(transaction)
+    assert result["endpoint"] == "region:second"
+    pools = controller.status()["details"]["pools"]
+    assert pools["main"] == ["region:second"]
+    assert pools["backup"] == ["region:third"]
+    assert pools["discovery"] == ["region:first"]
+
+    await controller.shutdown()
+    await tracer.stop()
+
+
+def test_connection_controller_promotes_discovery_when_backup_fails():
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first", current_score=0.9),
+        EndpointInfo(endpoint_id="region:second", region="region", ovpn_path=Path("second.ovpn"), hostname="second", current_score=0.8),
+        EndpointInfo(endpoint_id="region:third", region="region", ovpn_path=Path("third.ovpn"), hostname="third", current_score=0.7),
+    ]
+    registry = StubRegistry(endpoints)
+    controller = ConnectionController(
+        region="region",
+        pool_key="region:8000",
+        vpn_registry=registry,
+        connection_executor=ConnectionExecutor(dry_run=True),
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
+        dry_run=True,
+    )
+
+    original_main = controller.status()["details"]["pools"]["main"][0]
+    assert original_main == "region:first"
+
+    demoted_endpoint = controller._main_pool[0]
+    controller._handle_pool_failure(demoted_endpoint)
+    failing_backup = controller._backup
+    assert failing_backup is not None
+    controller._handle_pool_failure(failing_backup)
+
+    pools = controller.status()["details"]["pools"]
+    assert pools["main"] == ["region:second"]
+    assert pools["backup"] == ["region:first"]
+    assert pools["discovery"] == ["region:third"]
+
+
+def test_connection_controller_refresh_assignments_reorders_main():
+    endpoints = [
+        EndpointInfo(endpoint_id="region:first", region="region", ovpn_path=Path("first.ovpn"), hostname="first", current_score=0.4),
+        EndpointInfo(endpoint_id="region:second", region="region", ovpn_path=Path("second.ovpn"), hostname="second", current_score=0.6),
+        EndpointInfo(endpoint_id="region:third", region="region", ovpn_path=Path("third.ovpn"), hostname="third", current_score=0.5),
+    ]
+    registry = StubRegistry(endpoints)
+    controller = ConnectionController(
+        region="region",
+        pool_key="region:8000",
+        vpn_registry=registry,
+        connection_executor=ConnectionExecutor(dry_run=True),
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.1,
+        dry_run=True,
+    )
+
+    pools = controller.status()["details"]["pools"]
+    assert pools["main"] == ["region:second"]
+
+    endpoints[0].current_score = 0.9
+    endpoints[1].current_score = 0.2
+    controller._refresh_assignments()
+
+    updated = controller.status()["details"]["pools"]
+    assert updated["main"] == ["region:first"]

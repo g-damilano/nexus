@@ -88,6 +88,7 @@ class RegionRoleSettings:
     default: RoleCounts
     port_overrides: Dict[int, RoleCounts] = field(default_factory=dict)
     special_listeners: Optional[RoleCounts] = None
+    rotation_interval: float = 60.0
 
     def to_dict(self) -> dict:
         payload = self.default.to_dict()
@@ -98,6 +99,7 @@ class RegionRoleSettings:
             ports[str(port)] = counts.to_dict()
         if ports:
             payload["ports"] = ports
+        payload["rotation_interval"] = float(self.rotation_interval)
         return payload
 
 
@@ -132,9 +134,13 @@ def _parse_region_role_settings(region: str, raw_region: Any) -> RegionRoleSetti
                 if raw_region.special_listeners
                 else None
             ),
+            rotation_interval=float(raw_region.rotation_interval),
         )
     if isinstance(raw_region, (int, float)):
-        return RegionRoleSettings(default=RoleCounts.from_config(raw_region))
+        return RegionRoleSettings(
+            default=RoleCounts.from_config(raw_region),
+            rotation_interval=60.0,
+        )
     if not isinstance(raw_region, Mapping):
         raise ValueError("region configuration must be a mapping or integer")
 
@@ -165,10 +171,13 @@ def _parse_region_role_settings(region: str, raw_region: Any) -> RegionRoleSetti
 
             port_overrides[port] = port_roles
 
+    rotation_interval = float(raw_region.get("rotation_interval", 60.0))
+
     return RegionRoleSettings(
         default=default_roles,
         port_overrides=port_overrides,
         special_listeners=special_roles,
+        rotation_interval=rotation_interval,
     )
 
 

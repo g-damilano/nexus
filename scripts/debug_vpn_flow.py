@@ -43,6 +43,7 @@ if str(SRC_PATH) not in sys.path:
 from nexus.controllers.connection_controller import ConnectionController
 from nexus.debug.connection_flow_tracer import ConnectionFlowTracer
 from nexus.runtime import NexusRuntime
+from nexus.runtime_config import RoleCounts
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.proxy.proxy_controller import ProxyController
 from nexus.wrappers.http_wrapper import HTTPWrapper
@@ -605,13 +606,17 @@ async def _run(argv: list[str]) -> int:
                 connection_executor=runtime.connection_executor,
                 transaction_tracer=runtime.transaction_tracer,
                 connection_tracer_factory=runtime._connection_tracer_for_region,
+                vpn_pool_roles=runtime.vpn_pool_roles,
                 dry_run=False,
             )
         elif args.via_controller:
             controller = ConnectionController(
                 region=endpoint.region,
+                pool_key=f"{endpoint.region}:debug",
                 vpn_registry=runtime.vpn_registry,
                 connection_executor=runtime.connection_executor,
+                role_counts=RoleCounts(main=1, backup=1, discovery=1),
+                rotation_interval=runtime.metrics_interval,
                 dry_run=False,
             )
 

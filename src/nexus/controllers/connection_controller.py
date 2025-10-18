@@ -3,13 +3,15 @@ from __future__ import annotations
 
 import asyncio
 import time
+from collections import deque
 from datetime import datetime, timezone
 from random import Random
-from typing import Any, Dict, Optional
+from typing import Any, Deque, Dict, List, Optional
 
 from nexus.controllers.base_controller import BaseController
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.logger import get_logger
+from nexus.runtime_config import RoleCounts
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.utils.async_tools import QueuePolicy
 from nexus.utils.structured_error import StructuredError, build_structured_error
@@ -24,20 +26,31 @@ class ConnectionController(BaseController):
         self,
         *,
         region: str,
+        pool_key: Optional[str] = None,
         vpn_registry: VPNRegistry,
         connection_executor: ConnectionExecutor,
         connection_tracer: Optional[ConnectionTracer] = None,
+        role_counts: Optional[RoleCounts] = None,
+        rotation_interval: float = 60.0,
         dry_run: bool = True,
         rng: Optional[Random] = None,
     ) -> None:
-        super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
+        controller_name = pool_key or f"{region}:pool"
+        super().__init__(name=f"ConnectionController[{controller_name}]", queue_policy=self.queue_policy, dry_run=dry_run)
         self.region = region
+        self.pool_key = controller_name
         self.vpn_registry = vpn_registry
         self.connection_executor = connection_executor
         self.connection_tracer = connection_tracer or ConnectionTracer(dry_run=dry_run)
-        self.logger = get_logger(f"{self.__class__.__name__}:{region}", dry_run=dry_run)
+        self.logger = get_logger(f"{self.__class__.__name__}:{controller_name}", dry_run=dry_run)
         self._workers_started = False
         self._rng = rng or Random()
+        self.role_counts = role_counts or RoleCounts(main=1, backup=1, discovery=1)
+        self.rotation_interval = float(rotation_interval)
+        self._main_pool: Deque[EndpointInfo] = deque()
+        self._backup: Optional[EndpointInfo] = None
+        self._discovery: Optional[EndpointInfo] = None
+        self._seed_pools()
 
     async def start(self) -> None:
         if self._workers_started:
@@ -59,10 +72,17 @@ class ConnectionController(BaseController):
 
         task = asyncio.create_task(
             worker(),
-            name=f"ConnectionController-{self.region}-worker",
+            name=f"ConnectionController-{self.pool_key}-worker",
         )
         self.track_task(task)
         self._workers_started = True
+
+        if self.rotation_interval > 0:
+            rotation_task = asyncio.create_task(
+                self._rotation_loop(),
+                name=f"ConnectionController-{self.pool_key}-rotation",
+            )
+            self.track_task(rotation_task)
 
     async def queue_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         await self.start()
@@ -217,34 +237,24 @@ class ConnectionController(BaseController):
         )
 
     def select_endpoint(self, endpoint_attempts: Dict[str, int], per_vpn_retry: int) -> Optional[EndpointInfo]:
-        return self._select_endpoint(endpoint_attempts, per_vpn_retry)
+        self._backfill_missing_roles()
+        if not self._main_pool and self._backup:
+            self._main_pool.append(self._backup)
+            self._backup = None
+            self._backfill_missing_roles()
 
-    def _select_endpoint(self, endpoint_attempts: Dict[str, int], per_vpn_retry: int) -> Optional[EndpointInfo]:
-        candidates = list(self.vpn_registry.get_endpoints(self.region))
-        if not candidates:
-            return None
-        eligible = [
-            endpoint
-            for endpoint in sorted(candidates, key=lambda e: e.current_score, reverse=True)
-            if endpoint_attempts.get(endpoint.endpoint_id, 0) < per_vpn_retry
-        ]
-        if not eligible:
-            return None
-        chosen = self._select_from_eligible(eligible)
-        chosen.last_used = time.time()
-        return chosen
+        for _ in range(len(self._main_pool)):
+            candidate = self._main_pool[0]
+            self._main_pool.rotate(-1)
+            if endpoint_attempts.get(candidate.endpoint_id, 0) < per_vpn_retry:
+                candidate.last_used = time.time()
+                return candidate
 
-    def _select_from_eligible(self, eligible: list[EndpointInfo]) -> EndpointInfo:
-        eligible.sort(key=lambda endpoint: endpoint.current_score, reverse=True)
-        top_score = eligible[0].current_score
-        top_bucket = [
-            endpoint
-            for endpoint in eligible
-            if self._scores_within_tolerance(endpoint.current_score, top_score)
-        ]
-        if len(top_bucket) == 1:
-            return top_bucket[0]
-        return self._rng.choice(top_bucket)
+        for candidate in [self._backup, self._discovery]:
+            if candidate and endpoint_attempts.get(candidate.endpoint_id, 0) < per_vpn_retry:
+                candidate.last_used = time.time()
+                return candidate
+        return None
 
     @staticmethod
     def _scores_within_tolerance(score: float, reference: float, tolerance: float = 1e-6) -> bool:
@@ -346,6 +356,7 @@ class ConnectionController(BaseController):
             },
         )
         await self.restart_or_swap_endpoint(endpoint)
+        self._handle_pool_failure(endpoint)
         log_context: Dict[str, Any] = {
             "endpoint": endpoint.endpoint_id,
             "transaction_id": transaction_id,
@@ -373,3 +384,200 @@ class ConnectionController(BaseController):
         super().set_dry_run(value)
         self.connection_executor.set_dry_run(value)
         self.connection_tracer.set_dry_run(value)
+        self._update_status()
+
+    # ------------------------------------------------------------------
+    # Pool management helpers
+    def _seed_pools(self) -> None:
+        self._main_pool.clear()
+        self._backup = None
+        self._discovery = None
+        endpoints = self.vpn_registry.get_endpoints(self.region)
+        remaining = list(endpoints)
+        mains: List[EndpointInfo] = []
+        while len(mains) < self.role_counts.main and remaining:
+            chosen = self._choose_from_top(remaining)
+            mains.append(chosen)
+            remaining.remove(chosen)
+        self._main_pool = deque(mains)
+        if self.role_counts.backup > 0 and remaining:
+            self._backup = remaining.pop(0)
+        if self.role_counts.discovery > 0 and remaining:
+            self._discovery = remaining.pop(0)
+        self._rebalance_main_pool()
+        self._update_status()
+
+    def _backfill_missing_roles(self) -> None:
+        assigned_ids = {endpoint.endpoint_id for endpoint in self._main_pool}
+        if self._backup:
+            assigned_ids.add(self._backup.endpoint_id)
+        if self._discovery:
+            assigned_ids.add(self._discovery.endpoint_id)
+
+        candidates = self.vpn_registry.get_endpoints(self.region)
+        remaining = [
+            endpoint for endpoint in candidates if endpoint.endpoint_id not in assigned_ids
+        ]
+
+        while len(self._main_pool) < self.role_counts.main and remaining:
+            chosen = self._choose_from_top(remaining)
+            self._main_pool.append(chosen)
+            assigned_ids.add(chosen.endpoint_id)
+            remaining.remove(chosen)
+
+        for endpoint in list(remaining):
+            if self.role_counts.backup > 0 and self._backup is None:
+                self._backup = endpoint
+                assigned_ids.add(endpoint.endpoint_id)
+                remaining.remove(endpoint)
+                continue
+            if self.role_counts.discovery > 0 and self._discovery is None:
+                self._discovery = endpoint
+                assigned_ids.add(endpoint.endpoint_id)
+                remaining.remove(endpoint)
+                continue
+            if (
+                self.role_counts.main > 0
+                and self._main_pool
+                and endpoint.current_score
+                > min(self._main_pool, key=lambda item: item.current_score).current_score
+            ):
+                worst = min(self._main_pool, key=lambda item: item.current_score, default=None)
+                if worst:
+                    self._main_pool = deque(
+                        item for item in self._main_pool if item.endpoint_id != worst.endpoint_id
+                    )
+                    assigned_ids.discard(worst.endpoint_id)
+                    self._main_pool.append(endpoint)
+                    assigned_ids.add(endpoint.endpoint_id)
+                    remaining.remove(endpoint)
+
+        self._rebalance_main_pool()
+        self._update_status()
+
+    def _rebalance_main_pool(self) -> None:
+        if not self._main_pool:
+            return
+        unique: Dict[str, EndpointInfo] = {}
+        for endpoint in list(self._main_pool):
+            unique[endpoint.endpoint_id] = endpoint
+        mains: List[EndpointInfo] = sorted(
+            unique.values(), key=lambda endpoint: endpoint.current_score, reverse=True
+        )
+        if mains:
+            top_score = mains[0].current_score
+            top_bucket = [
+                endpoint
+                for endpoint in mains
+                if self._scores_within_tolerance(endpoint.current_score, top_score)
+            ]
+            if len(top_bucket) > 1:
+                chosen = self._rng.choice(top_bucket)
+                mains.remove(chosen)
+                mains.insert(0, chosen)
+        limited = mains[: self.role_counts.main]
+        self._main_pool = deque(limited)
+
+    def _handle_pool_failure(self, endpoint: EndpointInfo) -> None:
+        endpoint_id = endpoint.endpoint_id
+        if any(item.endpoint_id == endpoint_id for item in self._main_pool):
+            self._main_pool = deque(
+                item for item in self._main_pool if item.endpoint_id != endpoint_id
+            )
+            demoted = endpoint
+            promoted_backup = self._backup
+            promoted_discovery = self._discovery
+            if promoted_backup is not None:
+                self._main_pool.append(promoted_backup)
+                self._backup = None
+            if promoted_discovery is not None and self.role_counts.backup > 0:
+                self._backup = promoted_discovery
+                self._discovery = None
+            if self.role_counts.discovery > 0:
+                self._discovery = demoted
+        elif self._backup and self._backup.endpoint_id == endpoint_id:
+            self._backup = None
+            if self._discovery is not None and self.role_counts.backup > 0:
+                self._backup = self._discovery
+                self._discovery = None
+        elif self._discovery and self._discovery.endpoint_id == endpoint_id:
+            self._discovery = None
+
+        self._backfill_missing_roles()
+
+    def _refresh_assignments(self) -> None:
+        endpoints = self.vpn_registry.get_endpoints(self.region)
+        if not endpoints:
+            self._main_pool.clear()
+            self._backup = None
+            self._discovery = None
+            self._update_status()
+            return
+
+        remaining = list(endpoints)
+        new_main: List[EndpointInfo] = []
+        while len(new_main) < self.role_counts.main and remaining:
+            chosen = self._choose_from_top(remaining)
+            new_main.append(chosen)
+            remaining.remove(chosen)
+
+        new_backup: Optional[EndpointInfo] = remaining.pop(0) if (
+            self.role_counts.backup > 0 and remaining
+        ) else None
+        new_discovery: Optional[EndpointInfo] = remaining.pop(0) if (
+            self.role_counts.discovery > 0 and remaining
+        ) else None
+
+        self._main_pool = deque(new_main)
+        self._backup = new_backup if self.role_counts.backup > 0 else None
+        if self.role_counts.discovery > 0:
+            if new_discovery is not None:
+                self._discovery = new_discovery
+            else:
+                additional = [
+                    endpoint
+                    for endpoint in endpoints
+                    if endpoint.endpoint_id
+                    not in {item.endpoint_id for item in self._main_pool}
+                    and (not self._backup or endpoint.endpoint_id != self._backup.endpoint_id)
+                ]
+                self._discovery = additional[0] if additional else None
+        else:
+            self._discovery = None
+
+        self._rebalance_main_pool()
+        self._update_status()
+
+    async def _rotation_loop(self) -> None:
+        try:
+            while True:
+                await asyncio.sleep(self.rotation_interval)
+                self._refresh_assignments()
+        except asyncio.CancelledError:
+            raise
+
+    def _update_status(self) -> None:
+        pools = {
+            "main": [endpoint.endpoint_id for endpoint in self._main_pool],
+            "backup": [self._backup.endpoint_id] if self._backup else [],
+            "discovery": [self._discovery.endpoint_id] if self._discovery else [],
+        }
+        self._state.details = {
+            "region": self.region,
+            "pool_key": self.pool_key,
+            "role_counts": self.role_counts.to_dict(),
+            "rotation_interval": self.rotation_interval,
+            "pools": pools,
+        }
+
+    def _choose_from_top(self, candidates: List[EndpointInfo]) -> EndpointInfo:
+        ordered = sorted(candidates, key=lambda endpoint: endpoint.current_score, reverse=True)
+        top_score = ordered[0].current_score
+        top_bucket = [
+            endpoint
+            for endpoint in ordered
+            if self._scores_within_tolerance(endpoint.current_score, top_score)
+        ]
+        if len(top_bucket) == 1:
+            return top_bucket[0]
+        return self._rng.choice(top_bucket)
