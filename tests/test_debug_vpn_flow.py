@@ -21,7 +21,7 @@ async def test_diagnose_dns_retries_with_ipv4(monkeypatch, capsys):
     async def fake_getaddrinfo(hostname, port, *, family, type):  # type: ignore[override]
         system_families.append(family)
         if family == socket.AF_UNSPEC:
-            raise asyncio.TimeoutError()
+            raise socket.gaierror("temporary failure")
         return [(None, None, None, None, ("203.0.113.10", port))]
 
     monkeypatch.setattr(loop, "getaddrinfo", fake_getaddrinfo)
@@ -39,7 +39,7 @@ async def test_diagnose_dns_retries_with_ipv4(monkeypatch, capsys):
         async def gethostbyname(self, hostname, family):
             self.calls.append(family)
             if family == socket.AF_UNSPEC:
-                raise asyncio.TimeoutError()
+                raise fake_aiodns.error.DNSError("temporary failure")
             return FakeResponse()
 
     def fake_dns_resolver(nameservers):

@@ -458,7 +458,7 @@ async def _diagnose_dns(
     response = None
 
     vpn_fallback_exceptions: tuple[type[BaseException], ...]
-    vpn_fallback_exceptions = (asyncio.TimeoutError,)
+    vpn_fallback_exceptions = (asyncio.TimeoutError, socket.gaierror)
     dns_error_cls = getattr(getattr(aiodns, "error", None), "DNSError", None)
     if isinstance(dns_error_cls, type):
         vpn_fallback_exceptions = vpn_fallback_exceptions + (dns_error_cls,)
