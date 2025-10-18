@@ -18,6 +18,7 @@ import argparse
 import asyncio
 import asyncio.subprocess
 import contextlib
+import socket
 import shutil
 import sys
 import tempfile
@@ -25,6 +26,11 @@ from dataclasses import replace
 from pathlib import Path
 import types
 from typing import Iterable
+
+try:
+    import aiodns  # type: ignore[import]
+except Exception:  # pragma: no cover - optional dependency
+    aiodns = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_PATH = ROOT / "src"
@@ -200,6 +206,34 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Skip the default 8.8.8.8 latency check when --target-url is used.",
     )
+    parser.add_argument(
+        "--dns-test-host",
+        help=(
+            "Hostname to resolve for VPN diagnostics. Defaults to the --target-url "
+            "host when available."
+        ),
+    )
+    parser.add_argument(
+        "--dns-timeout",
+        type=float,
+        default=5.0,
+        help="Seconds to wait for DNS diagnostic lookups (default: 5.0).",
+    )
+    parser.add_argument(
+        "--skip-dns-diagnostics",
+        action="store_true",
+        help="Do not perform resolver checks after warm-up succeeds.",
+    )
+    parser.add_argument(
+        "--force-system-resolver",
+        action="store_true",
+        help="Clear captured VPN DNS servers so HTTP requests use the system resolver.",
+    )
+    parser.add_argument(
+        "--require-vpn-dns",
+        action="store_true",
+        help="Abort if the VPN session does not report DNS servers in its logs.",
+    )
     return parser.parse_args(argv)
 
 
@@ -255,12 +289,87 @@ async def _ping_host(host: str, count: int) -> bool:
     return False
 
 
+def _dump_resolv_conf() -> None:
+    resolv_path = Path("/etc/resolv.conf")
+    if not resolv_path.exists():
+        print("[!] /etc/resolv.conf not found; skipping resolver dump.")
+        return
+    try:
+        contents = resolv_path.read_text(encoding="utf-8")
+    except Exception as exc:  # pragma: no cover - filesystem issues
+        print(f"[!] Unable to read /etc/resolv.conf: {exc}")
+        return
+    print("[+] /etc/resolv.conf contents:")
+    for line in contents.splitlines():
+        print(f"    {line}")
+
+
+async def _diagnose_dns(
+    connection,
+    host: str,
+    timeout: float,
+    *,
+    attempt_vpn_resolution: bool,
+) -> None:
+    print(f"[+] Running DNS diagnostics for {host}")
+    loop = asyncio.get_running_loop()
+    try:
+        infos = await asyncio.wait_for(
+            loop.getaddrinfo(host, 80, family=socket.AF_UNSPEC, type=socket.SOCK_STREAM),
+            timeout=timeout,
+        )
+    except Exception as exc:
+        print(f"[!] System resolver lookup failed for {host}: {exc}")
+    else:
+        resolved = sorted({info[4][0] for info in infos if info and info[4]})
+        print(f"[+] System resolver addresses: {', '.join(resolved) if resolved else '(none)'}")
+
+    nameservers = list(getattr(connection, "dns_servers", ()))
+    if not attempt_vpn_resolution:
+        if nameservers:
+            print(
+                "[+] Skipping VPN resolver lookup because --force-system-resolver was supplied."
+            )
+        return
+
+    if not nameservers:
+        print("[!] No VPN DNS servers recorded; skipping VPN resolver lookup.")
+        return
+
+    if aiodns is None:  # pragma: no cover - depends on optional dependency
+        print(
+            "[!] aiodns is not installed, unable to query VPN DNS servers directly."
+        )
+        return
+
+    resolver = aiodns.DNSResolver(nameservers=nameservers)
+    try:
+        response = await asyncio.wait_for(
+            resolver.gethostbyname(host, socket.AF_UNSPEC),
+            timeout=timeout,
+        )
+    except Exception as exc:
+        print(
+            "[!] VPN resolver lookup failed for "
+            f"{host} via {', '.join(nameservers)}: {exc}"
+        )
+    else:
+        addresses = sorted(set(getattr(response, "addresses", []) or []))
+        print(
+            "[+] VPN resolver addresses via "
+            f"{', '.join(nameservers)}: {', '.join(addresses) if addresses else '(none)'}"
+        )
+
+
 async def _run(argv: list[str]) -> int:
     args = _parse_args(argv)
 
     if args.via_proxy:
         # Proxy mode already routes through ConnectionController internally.
         args.via_controller = False
+
+    if args.force_system_resolver and args.require_vpn_dns:
+        raise SystemExit("--force-system-resolver cannot be combined with --require-vpn-dns")
 
     target_url: URL | None = None
     real_headers: dict[str, str] = {}
@@ -294,6 +403,7 @@ async def _run(argv: list[str]) -> int:
 
     warm_success = False
     request_success = False
+    dns_host = args.dns_test_host
 
     with tempfile.TemporaryDirectory(prefix="nexus-debug-") as tmp_dir:
         tmp_path = Path(tmp_dir)
@@ -421,6 +531,11 @@ async def _run(argv: list[str]) -> int:
                         print(
                             "[!] VPN connection did not expose DNS servers in OpenVPN output."
                         )
+                        if args.require_vpn_dns:
+                            print(
+                                "[!] Exiting because --require-vpn-dns was provided and no servers were captured."
+                            )
+                            return 1
                 else:
                     print(
                         "[!] Warm-up completed but the executor did not record an active connection."
@@ -429,6 +544,32 @@ async def _run(argv: list[str]) -> int:
             if warm_success and ping_hosts:
                 for host in ping_hosts:
                     await _ping_host(host, args.ping_count)
+
+            connection = None
+            if warm_success:
+                connection = runtime.connection_executor._connections.get(
+                    endpoint.endpoint_id
+                )
+                if args.force_system_resolver and connection is not None:
+                    if connection.dns_servers:
+                        print(
+                            "[+] Clearing captured VPN DNS servers to force system resolver usage."
+                        )
+                    connection.dns_servers = tuple()  # type: ignore[assignment]
+
+            if warm_success and not args.skip_dns_diagnostics:
+                if not dns_host and target_url is not None:
+                    dns_host = target_url.host
+                if dns_host:
+                    _dump_resolv_conf()
+                    await _diagnose_dns(
+                        connection,
+                        dns_host,
+                        args.dns_timeout,
+                        attempt_vpn_resolution=not args.force_system_resolver,
+                    )
+                else:
+                    print("[!] DNS diagnostics skipped because no host was provided.")
 
             try:
                 total_attempts = max(args.attempts, 1)

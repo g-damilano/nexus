@@ -528,11 +528,23 @@ network failures:
   `--disable-default-ping`.
 - `--disable-verify-ssl` – disable TLS validation for quick connectivity
   experiments.
+- `--dns-test-host` – force DNS diagnostics for a specific hostname (defaults to
+  the `--target-url` host). The helper now dumps `/etc/resolv.conf`, performs
+  lookups via both the system resolver and any VPN-provided nameservers, and
+  reports the results.
+- `--force-system-resolver` – clear the captured VPN DNS servers so the
+  transaction uses the host resolver. Pair this with a `--target-url` retry to
+  confirm whether the VPN-provided nameservers are responsible for failures.
+- `--require-vpn-dns` – exit immediately if the OpenVPN output does not include
+  DNS push directives (useful when validating inventory that should provision
+  resolvers).
+- `--skip-dns-diagnostics` – disable the resolver checks entirely when you only
+  care about HTTP execution.
 
 The helper prints any DNS servers advertised by OpenVPN so you can confirm that
 runtime transactions reuse them. When real requests fail, the output includes
-the precise exception message, ping results, and whether the VPN workspace was
-cleaned up successfully.
+the precise exception message, ping results, DNS diagnostic summaries, and
+whether the VPN workspace was cleaned up successfully.
 
 Example configuration shared in support requests:
 
