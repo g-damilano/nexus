@@ -202,6 +202,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--latency-threshold-ms",
         type=float,
+        default=None,
         help=(
             "Override the latency viability threshold (in ms) enforced by the "
             "runtime. When omitted no latency limit is applied."
