@@ -1,6 +1,6 @@
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 import pytest
 
@@ -8,6 +8,7 @@ from nexus.proxy.proxy_controller import ProxyController
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.wrappers.http_wrapper import HTTPWrapper
 from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.runtime_config import RegionRoleSettings, RoleCounts
 from nexus.utilities.vpn_registry import EndpointInfo
 
 
@@ -265,4 +266,86 @@ async def test_proxy_pipeline_reaches_connection_executor(tmp_path: Path) -> Non
     for child in controller.connection_controllers.values():
         await child.shutdown()
         await child.connection_tracer.stop()
+
+
+@pytest.mark.asyncio
+async def test_wildcard_listener_uses_configured_role_policy(tmp_path: Path) -> None:
+    primary = tmp_path / "primary.ovpn"
+    secondary = tmp_path / "secondary.ovpn"
+    primary.write_text("client\n", encoding="utf-8")
+    secondary.write_text("client\n", encoding="utf-8")
+
+    endpoints: List[EndpointInfo] = [
+        EndpointInfo(
+            endpoint_id="any:first",
+            region="any",
+            ovpn_path=primary,
+            hostname="first",
+        ),
+        EndpointInfo(
+            endpoint_id="any:second",
+            region="any",
+            ovpn_path=secondary,
+            hostname="second",
+        ),
+    ]
+    endpoints[0].current_score = 0.9
+    endpoints[1].current_score = 0.6
+
+    class WildcardRegistry:
+        def __init__(self, population: List[EndpointInfo]) -> None:
+            self._population = population
+            self.port_region_map = {9000: "*"}
+
+        def resolve_region_for_port(self, port: int) -> Optional[str]:
+            return self.port_region_map.get(port)
+
+        def get_endpoints(self, region: str, *, ordered: bool = True):
+            items = list(self._population)
+            if ordered:
+                items.sort(key=lambda info: info.current_score, reverse=True)
+            return items
+
+        def update_scoring_metrics(self, endpoint_id: str, metrics: Dict[str, float]) -> None:
+            return None
+
+    registry = WildcardRegistry(endpoints)
+    wildcard_policy = RegionRoleSettings(
+        default=RoleCounts(main=2, backup=1, discovery=1),
+        rotation_interval=300.0,
+    )
+
+    controller = ProxyController(
+        wrapper_registry={"http": HTTPWrapper(dry_run=True)},
+        vpn_registry=registry,
+        connection_executor=ConnectionExecutor(dry_run=True),
+        connection_tracer_factory=lambda region: ConnectionTracer(dry_run=True),
+        vpn_pool_roles={"*": wildcard_policy},
+        dry_run=True,
+    )
+
+    raw_request = {
+        "method": "GET",
+        "path": "/status",
+        "headers": {"Host": "example"},
+        "body": b"",
+        "protocol": "http",
+    }
+
+    transaction = await controller.wrap_transaction(raw_request, port=9000)
+    assert transaction["region"] == "*"
+
+    connection_controller = controller._connection_controller_for_transaction(transaction)
+    pools = connection_controller.status()["details"]["pools"]
+    assert len(pools["main"]) == 2
+    assert connection_controller.role_counts.main == 2
+    assert connection_controller.rotation_interval == 300.0
+
+    port_snapshot = controller.status()["details"]["port_map"]["9000"]
+    assert port_snapshot["region"] == "*"
+    assert port_snapshot["role_policy"]["counts"]["main"] == 2
+    assert port_snapshot["role_policy"]["rotation_interval"] == 300.0
+
+    await connection_controller.shutdown()
+    await connection_controller.connection_tracer.stop()
 

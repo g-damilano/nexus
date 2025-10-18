@@ -146,17 +146,10 @@ def test_runtime_config_parses_vpn_pool_roles(tmp_path: Path) -> None:
             "vpn_pool_roles": {
                 "*": {
                     "main": 2,
-                    "ports": {
-                        "*": {"main": 1},
-                        "8080": {"main": 3},
-                    },
                 },
                 "US East": {
                     "main": 4,
                     "rotation_interval": 42,
-                    "ports": {
-                        "8080": {"main": 5},
-                    },
                 },
             }
         },
@@ -165,15 +158,32 @@ def test_runtime_config_parses_vpn_pool_roles(tmp_path: Path) -> None:
     cfg = RuntimeConfig.load(path)
     defaults = cfg.vpn_pool_roles["*"]
     assert defaults.default.main == 2
-    assert defaults.special_listeners is not None
-    assert defaults.special_listeners.main == 1
-    assert defaults.port_overrides[8080].main == 3
+    assert defaults.default.backup == 1
+    assert defaults.default.discovery == 1
     assert defaults.rotation_interval == 60.0
 
     east = cfg.vpn_pool_roles["US East"]
     assert east.default.main == 4
-    assert east.port_overrides[8080].main == 5
+    assert east.default.backup == 1
+    assert east.default.discovery == 1
     assert east.rotation_interval == 42.0
+
+
+def test_runtime_config_rejects_port_overrides(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_pool_roles": {
+                "US East": {
+                    "main": 2,
+                    "ports": {"8080": {"main": 3}},
+                }
+            }
+        },
+    )
+
+    with pytest.raises(ValueError):
+        RuntimeConfig.load(path)
 
 
 def test_runtime_config_validates_role_counts(tmp_path: Path) -> None:
@@ -227,3 +237,16 @@ def test_runtime_from_config_exposes_vpn_pool_roles(tmp_path: Path) -> None:
     runtime = NexusRuntime.from_config(path)
     assert runtime.vpn_pool_roles["US East"].default.main == 6
     assert runtime.vpn_pool_roles["US East"].rotation_interval == 55.0
+
+
+def test_runtime_config_supports_region_agnostic_listener(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "port_map": {"8080": "US East", "8090": "*"},
+        },
+    )
+
+    cfg = RuntimeConfig.load(path)
+    assert cfg.port_map[8080] == "US East"
+    assert cfg.port_map[8090] == "*"

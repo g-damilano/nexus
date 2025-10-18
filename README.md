@@ -143,15 +143,20 @@ Configuration keys:
 - `host`: bind address for all proxy listeners.
 - `dry_run`: default dry-run flag.
 - `metrics_interval`: seconds between telemetry snapshots.
-- `port_map`: mapping of exposed proxy ports to logical regions.
+- `port_map`: mapping of exposed proxy ports to logical regions. Assign `"*"`
+  as the region for any listener that should pull from the aggregated,
+  region-agnostic pool while leaving other ports mapped to explicit regions.
 - `vpn_pool_roles`: declares how many connections Nexus should maintain for each
   role (`main`, `backup`, `discovery`). Provide counts per region, with the
   special `"*"` region acting as the default for any listener lacking a
   dedicated block. Operators size the `main` pool based on expected traffic,
   while `backup` and `discovery` remain fixed at `1` to guarantee a hot standby
-  and a crawler endpoint. Nested `ports` overrides allow tailoring the main pool
-  for individual listener ports; use the `"*"` port entry to apply settings to
-  any special listeners that do not correspond to a numbered proxy port.
+  and a crawler endpoint. Each region entry may also specify a
+  `rotation_interval` (seconds) that controls how often the controller refreshes
+  main/backup/discovery assignments. During failover the controller promotes the
+  single backup into the main pool, moves the failing main into discovery (after
+  resetting its tunnel), and elevates the previous discovery endpoint to serve
+  as the new backup.
 - `port_redistribution`: optional mapping of ingress ports to a list of proxy
   ports that should receive redistributed traffic. When set, any request that
   lands on the ingress port is reassigned to one of the target ports at random,
@@ -272,8 +277,8 @@ means the related feature is disabled at startup.
 | `host` | string | ✓ | Listener bind address shared by all proxy ports. Use `0.0.0.0` to listen on every interface. |
 | `dry_run` | boolean | ✓ | Toggles real VPN connections. Set to `true` for integration testing. |
 | `metrics_interval` | integer |  | Seconds between controller telemetry snapshots. |
-| `port_map` | object | ✓ | Maps exposed proxy ports (as strings) to human-friendly region labels such as `"US East"` or `"UK London"`. The labels are referenced by downstream pools and credentials. |
-| `vpn_pool_roles` | object | ✓ | Declares connection counts per region and role (`main`, `backup`, `discovery`). Supports a wildcard region (`"*"`) for defaults and nested `ports` overrides per listener. |
+| `port_map` | object | ✓ | Maps exposed proxy ports (as strings) to human-friendly region labels such as `"US East"` or `"UK London"`. Assign `"*"` to any listener that should pull from the aggregated, region-agnostic pool. |
+| `vpn_pool_roles` | object | ✓ | Declares connection counts per region and role (`main`, `backup`, `discovery`). Supports a wildcard region (`"*"`) for defaults and optional `rotation_interval` values that govern how frequently role assignments are refreshed. |
 | `metrics_server` | object |  | Enables Prometheus metrics when `{ "enabled": true }`. Configure `host`/`port` to match your scraping setup. |
 | `credentials` | object |  | Seeds the in-memory credential store. Supports Fernet encryption via `fernet_key_env` or `fernet_key_file` and an `entries` array of endpoint secrets. |
 | `port_redistribution` | object |  | Optional ingress fan-out map where each key is an ingress port and the value is a list of proxy ports that should receive reassigned traffic. |
@@ -282,13 +287,17 @@ means the related feature is disabled at startup.
 #### Nested sections at a glance
 
 - **`port_map`**: keys must be quoted strings (JSON forbids bare numbers). The
-  value is a descriptive label used throughout the rest of the document. If you
-  need to serve London traffic, use `"UK London"`; the legacy `"EU London"`
-  identifier is not recognised by the runtime or sample configuration.
+  value is a descriptive label used throughout the rest of the document. Use
+  `"*"` for any listener that should tap into the global pool built from every
+  region; all other ports should reference explicit regions (for example
+  `"UK London"`).
 - **`vpn_pool_roles`**: every entry mirrors the structure of the top-level
-  default. Provide counts per role, then use a `ports` block to adjust pool
-  sizes for individual listeners. When a port lacks a specific override it falls
-  back to the `"*"` entry.
+  default. Provide counts per role, and rely on the wildcard `"*"` region for
+  listeners that do not have an explicit block. You may also specify
+  `rotation_interval` to control how often Nexus refreshes role assignments.
+  During failover the controller promotes the backup tunnel to main, moves the
+  failing main into discovery, and elevates the previous discovery tunnel to
+  serve as the new backup.
 - **`credentials.entries`**: each object must include an `endpoint` that matches
   a region label from `port_map` or a runtime endpoint identifier. Populate
   either `username`/`password` (plain text) or `username_encrypted`/
@@ -305,8 +314,9 @@ means the related feature is disabled at startup.
 2. **Update `port_map`** first so you have canonical region labels. Ensure that
    each listener port is unique and that regions exist (e.g. `"UK London"`).
 3. **Adjust `vpn_pool_roles`** to reflect capacity planning. Match the region
-   names to your `port_map` entries and use `ports` overrides when a single
-   listener needs additional workers.
+   names to your `port_map` entries, keep `backup` and `discovery` at `1`, and
+   size the `main` count according to expected load. Use the wildcard `*`
+   definition to cover any listener that lacks an explicit regional override.
 4. **Provision credentials** by adding objects to `credentials.entries`. Encrypt
    values with `nexus-secrets encrypt` when running outside of development and
    set the corresponding Fernet key reference.

@@ -99,14 +99,6 @@ class ProxyController(BaseController):
             policy_details[region_key] = {
                 "rotation_interval": float(settings.rotation_interval),
                 "default": settings.default.to_dict(),
-                "special_listeners": (
-                    settings.special_listeners.to_dict()
-                    if settings.special_listeners
-                    else None
-                ),
-                "port_overrides": {
-                    str(port): counts.to_dict() for port, counts in sorted(settings.port_overrides.items())
-                },
             }
         details["vpn_pool_roles"] = policy_details
         if regions_without_endpoints:
@@ -281,17 +273,7 @@ class ProxyController(BaseController):
         ) -> Optional[Tuple[RoleCounts, float, str]]:
             if not settings:
                 return None
-            counts: Optional[RoleCounts]
-            if port is not None and port in settings.port_overrides:
-                counts = settings.port_overrides[port]
-            elif port is None and settings.special_listeners is not None:
-                counts = settings.special_listeners
-            elif port is not None and settings.special_listeners is not None:
-                counts = settings.special_listeners
-            else:
-                counts = settings.default
-            if counts is None:
-                return None
+            counts = settings.default
             resolved_counts = RoleCounts(
                 main=counts.main,
                 backup=counts.backup,
