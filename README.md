@@ -499,22 +499,38 @@ credentials:
    EOF
    ```
 
-2. Run the debug helper and request a few connection attempts:
+2. Run the debug helper with one of the common VPN flow checks below (quote the
+   profile path when it contains spaces):
 
-   ```bash
-   sudo python scripts/debug_vpn_flow.py \
-     --username p8975496 \
-     --password 'jdD6D%.YzfYi9-a' \
-     --ovpn-file pia.ovpn \
-     --real-openvpn \
-     --target-url http://www.google.it/ \
-     --via-proxy \
-     --attempts 3
-   ```
+   - **Warm tunnel handshake and synthetic request via the controller stack** –
+     exercises queueing, retries, and tracing without touching the real
+     OpenVPN binary:
 
-Use `--retain-tmp` to persist the temporary working directory under
-`debug-vpn-artifacts/` for post-mortem analysis (e.g., to collect the generated
-auth file or the copied configuration).
+       ```bash
+       python scripts/debug_vpn_flow.py --username p8975496 --password 'jdD6D%.YzfYi9-a' --attempts 2 --via-controller --via-proxy --trace-flow
+       ```
+
+   - **Real tunnel handshake with a production-style HTTP probe** – mirrors the
+     runtime defaults while minimising optional diagnostics:
+
+       ```bash
+       sudo python scripts/debug_vpn_flow.py --username p8975496 --password 'jdD6D%.YzfYi9-a' --ovpn-file "./regions/US East/138-199-10-9.ovpn" --real-openvpn --target-url http://www.google.com/ --via-proxy --attempts 1
+       ```
+
+   - **Real tunnel plus DNS and latency validation** – layers on resolver
+     checks so you can diff VPN-provided DNS behaviour against the host:
+
+       ```bash
+       sudo python scripts/debug_vpn_flow.py --username p8975496 --password 'jdD6D%.YzfYi9-a' --ovpn-file "./regions/US East/138-199-10-9.ovpn" --real-openvpn --target-url http://www.google.com/ --dns-test-host www.google.com --ping-host 1.1.1.1 --retain-tmp
+       ```
+
+   The flags above focus on the most common investigations. Run
+   `python scripts/debug_vpn_flow.py --help` to see the complete list of
+   toggles when you need to tailor the flow further.
+
+Use `--retain-tmp` (as shown in the DNS example) to persist the temporary
+working directory under `debug-vpn-artifacts/` for post-mortem analysis (e.g.,
+to collect the generated auth file or the copied configuration).
 
 > **Note:** Running against a real profile requires the `openvpn` binary and the
 > appropriate privileges (typically root on Linux). Substitute your own
@@ -561,6 +577,30 @@ the `.ovpn` inventory or runtime configuration. Once you confirm the addresses
 that work reliably, add them to the `vpn_dns_fallback` array in
 `nexus_config.json` (or pass them to `NexusRuntime(vpn_dns_fallback=...)`) so the
 production runtime benefits from the same resolver override.
+
+#### Test prompts for `debug_vpn_proxy.py`
+
+The forthcoming `scripts/debug_vpn_proxy.py` helper leans on the proxy stack,
+so keep its behaviour aligned with the unit tests below. Each entry lists the
+`pytest` prompt to run alongside the scenario it validates:
+
+| Prompt | Scenario exercised |
+| --- | --- |
+| `pytest tests/test_proxy_controller.py::test_wrap_transaction_injects_defaults` | Confirms proxy wrapping populates retry metadata, history, and region hints for synthetic requests. |
+| `pytest tests/test_proxy_controller.py::test_execute_transaction_records_history` | Verifies proxy execution records `proxy.execute` events and returns controller results. |
+| `pytest tests/test_proxy_controller.py::test_wrap_transaction_redistributes_port` | Ensures ingress redistribution selects the expected target port before forwarding. |
+| `pytest tests/test_proxy_controller.py::test_proxy_controller_status_flags_missing_endpoints` | Checks the status summary surfaces regions that lack any resolved VPN endpoints. |
+| `pytest tests/test_proxy_controller.py::test_proxy_pipeline_reaches_connection_executor` | Exercises the full proxy→transaction→connection pipeline, proving the executor receives staged transactions. |
+| `pytest tests/test_proxy_executor.py::test_proxy_executor_dry_run_short_circuit` | Validates the executor short-circuits in dry-run mode without touching downstream controllers. |
+| `pytest tests/test_proxy_executor.py::test_proxy_executor_delegates_to_controller` | Confirms non-dry-run invocations delegate to the configured controller. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_processes_request` | Sends an HTTP request through the listener to ensure wrapping, queuing, and execution succeed end-to-end. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_queue_drop_returns_error` | Simulates queue saturation and expects the listener to emit a structured overload response. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_returns_structured_error_on_failure` | Forces controller failures and confirms the response body includes diagnostic metadata. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_healthcheck_get_returns_status` | Exercises the `/health` GET path so status telemetry remains accurate. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_healthcheck_head_is_empty` | Ensures the HEAD variant returns the correct headers while omitting a body. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_healthcheck_path_is_normalised` | Verifies extra path segments on the health endpoint are normalised rather than treated as errors. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_healthcheck_reports_degraded_status` | Checks degraded registry conditions bubble up via the health response. |
+| `pytest tests/test_proxy_listener.py::test_proxy_listener_handles_unexpected_listener_errors` | Injects unexpected listener exceptions and confirms the 500 response preserves traceability. |
 
 Example configuration shared in support requests:
 

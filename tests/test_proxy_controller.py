@@ -54,12 +54,44 @@ async def test_wrap_transaction_injects_defaults(monkeypatch):
 
     assert tx["request"]["path"] == "/hello"
     assert tx["region"] == "test-region"
-    assert tx["wrap_metadata"]["max_retries"] == 3
+    metadata = tx["wrap_metadata"]
+    assert metadata["max_retries"] == 3
+    assert metadata["transaction_retries"] == 3
+    assert metadata["per_vpn_retry"] == 2
+    assert metadata["connection_retries"] == 2
+    assert metadata["upstream_host"] == "example"
+    assert metadata["upstream_scheme"] == "http"
+    assert metadata.get("upstream_port") is None
     assert tx["history"]
     assert tx["ingress_port"] == 8081
     history_entry = tx["history"][-1]
     assert history_entry["ingress_port"] == 8081
     assert history_entry["proxy_port_route"] == 8081
+
+
+@pytest.mark.asyncio
+async def test_wrap_transaction_parses_absolute_target():
+    controller = ProxyController(
+        wrapper_registry={"http": HTTPWrapper()},
+        vpn_registry=StubRegistry(),
+        dry_run=True,
+    )
+
+    raw = {
+        "method": "GET",
+        "path": "http://example.com:8080/hello",
+        "headers": {},
+        "body": b"",
+        "protocol": "http",
+    }
+
+    tx = await controller.wrap_transaction(raw, port=8080)
+
+    metadata = tx["wrap_metadata"]
+    assert metadata["upstream_host"] == "example.com:8080"
+    assert metadata["upstream_port"] == 8080
+    assert metadata["upstream_scheme"] == "http"
+    assert tx["request"]["headers"]["Host"] == "example.com:8080"
 
 
 @pytest.mark.asyncio
@@ -224,6 +256,9 @@ async def test_proxy_pipeline_reaches_connection_executor(tmp_path: Path) -> Non
     recorded_tx, recorded_endpoint = executor.invocations[0]
     assert recorded_endpoint is endpoint
     assert recorded_tx.get("vpn_endpoint") == endpoint.endpoint_id
+    recorded_metadata = recorded_tx.get("wrap_metadata", {})
+    assert recorded_metadata.get("upstream_host") == "demo"
+    assert recorded_metadata.get("upstream_scheme") == "http"
 
     await controller.transaction_controller.shutdown()
     await controller.transaction_tracer.stop()
