@@ -7,6 +7,28 @@
     "8001": "UK London",
     "8002": "Italy"
   },
+  "vpn_pool_roles": {
+    "*": {
+      "main": 2,
+      "backup": 1,
+      "discovery": 1,
+      "ports": {
+        "*": {
+          "main": 1
+        }
+      }
+    },
+    "US East": {
+      "main": 3,
+      "backup": 1,
+      "discovery": 1,
+      "ports": {
+        "8000": {
+          "main": 4
+        }
+      }
+    }
+  },
   "port_redistribution": {
     "8005": [8000, 8001, 8002]
   },

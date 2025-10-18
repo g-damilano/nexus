@@ -5,6 +5,13 @@
   "port_map": {
     "8080": "Dry Run"
   },
+  "vpn_pool_roles": {
+    "*": {
+      "main": 1,
+      "backup": 1,
+      "discovery": 1
+    }
+  },
   "metrics_server": {
     "enabled": true,
     "host": "0.0.0.0",

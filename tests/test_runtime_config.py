@@ -137,3 +137,89 @@ def test_runtime_config_parses_vpn_dns_fallback(tmp_path: Path) -> None:
 
     cfg = RuntimeConfig.load(path)
     assert cfg.vpn_dns_fallback == ("8.8.8.8", "1.1.1.1")
+
+
+def test_runtime_config_parses_vpn_pool_roles(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_pool_roles": {
+                "*": {
+                    "main": 2,
+                    "ports": {
+                        "*": {"main": 1},
+                        "8080": {"main": 3},
+                    },
+                },
+                "US East": {
+                    "main": 4,
+                    "ports": {
+                        "8080": {"main": 5},
+                    },
+                },
+            }
+        },
+    )
+
+    cfg = RuntimeConfig.load(path)
+    defaults = cfg.vpn_pool_roles["*"]
+    assert defaults.default.main == 2
+    assert defaults.special_listeners is not None
+    assert defaults.special_listeners.main == 1
+    assert defaults.port_overrides[8080].main == 3
+
+    east = cfg.vpn_pool_roles["US East"]
+    assert east.default.main == 4
+    assert east.port_overrides[8080].main == 5
+
+
+def test_runtime_config_validates_role_counts(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_pool_roles": {
+                "US East": {"main": 0},
+            }
+        },
+    )
+
+    with pytest.raises(ValueError):
+        RuntimeConfig.load(path)
+
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_pool_roles": {
+                "US East": {"main": 1, "backup": 2},
+            }
+        },
+    )
+
+    with pytest.raises(ValueError):
+        RuntimeConfig.load(path)
+
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_pool_roles": {
+                "US East": {"main": 1, "discovery": 0},
+            }
+        },
+    )
+
+    with pytest.raises(ValueError):
+        RuntimeConfig.load(path)
+
+
+def test_runtime_from_config_exposes_vpn_pool_roles(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_pool_roles": {
+                "US East": {"main": 6},
+            }
+        },
+    )
+
+    runtime = NexusRuntime.from_config(path)
+    assert runtime.vpn_pool_roles["US East"].default.main == 6
