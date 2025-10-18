@@ -59,6 +59,7 @@ def test_configure_command_non_interactive(tmp_path):
         "host": "0.0.0.0",
         "port": 9005,
     }
+    assert data.get("vpn_dns_fallback") == []
 
 
 def test_setup_command_creates_default_config(tmp_path, monkeypatch):

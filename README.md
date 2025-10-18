@@ -26,6 +26,7 @@ This document walks through the overall architecture, highlights the responsibil
 9. [Running the Test Suite](#running-the-test-suite)
 10. [Extensibility Notes](#extensibility-notes)
 11. [Containerised Deployment with Real VPNs](#containerised-deployment-with-real-vpns)
+12. [Synthetic VPN Debug Script](#synthetic-vpn-debug-script)
 
 ---
 
@@ -158,6 +159,11 @@ Configuration keys:
   `fernet_key_env` to the name of an environment variable that exposes the
   decryption key at boot. The sample configuration demonstrates the expected
   structure.
+- `vpn_dns_fallback`: optional array of IP addresses that should be used when a
+  VPN tunnel does not advertise DNS servers. Provide well-known resolvers (for
+  example `8.8.8.8` and `1.1.1.1`) to ensure runtime transactions continue to
+  resolve hostnames even when the `.ovpn` inventory omits `dhcp-option DNS`
+  directives.
 
 #### Secure credential loading
 
@@ -444,6 +450,206 @@ Key behaviour:
 The tester requires the same privileges as a normal OpenVPN invocation (e.g. it
 may need to run as `root` on Linux) and will terminate with a non-zero exit code
 if any profile fails to connect.
+
+### Synthetic VPN debug script
+
+`scripts/debug_vpn_flow.py` validates that credentials and inventory wiring look
+correct by spinning up a `NexusRuntime`, warming connections, and issuing one or
+more synthetic transactions. By default it monkeypatches the
+`ConnectionExecutor` to avoid touching the real OpenVPN binary or external
+services, which makes it safe to run on any workstation:
+
+```bash
+python scripts/debug_vpn_flow.py \
+  --username my-user \
+  --password my-pass \
+  --attempts 3
+```
+
+Pass `--region`, `--endpoint-id`, or `--hostname` to mimic specific inventory
+entries. Each attempt prints whether warm-up created an active connection and
+displays the stubbed transaction result.
+
+To confirm that the diagnostic script behaves the same way as the live runtime,
+append `--via-controller`. Transactions will then traverse the
+`ConnectionController` queueing and endpoint-selection logic before reaching the
+`ConnectionExecutor`, matching the production path. Pair this with
+`--trace-flow` to emit a chronological trace of executor calls (connect,
+OpenVPN spawn, request execution, and disconnect) so you can diff the sequence
+against runtime logs when investigating discrepancies. When you need *complete*
+parity with the production routing stack, add `--via-proxy`. This routes the
+synthetic request through the `ProxyController`, `TransactionController`, and
+`ConnectionController` chain, reproducing the wrapping, retry metadata, and
+controller lifecycle that the runtime executes for real traffic.
+
+When you want to exercise an actual `.ovpn` profile and authenticate against a
+real VPN endpoint, provide `--real-openvpn` along with `--ovpn-file` and your
+credentials. The script will launch the real `openvpn` binary and wait for the
+tunnel to report that the initialisation sequence completed. Pair this with
+`--target-url` to send the same HTTP transactions that the production runtime
+issues, making it easy to reproduce DNS resolution problems or upstream
+timeouts. For example, to test the configuration shown below using the supplied
+credentials:
+
+1. Save the profile to disk:
+
+   ```bash
+   cat > pia.ovpn <<'EOF'
+   # paste the provided configuration block here
+   EOF
+   ```
+
+2. Run the debug helper and request a few connection attempts:
+
+   ```bash
+   sudo python scripts/debug_vpn_flow.py \
+     --username p8975496 \
+     --password 'jdD6D%.YzfYi9-a' \
+     --ovpn-file pia.ovpn \
+     --real-openvpn \
+     --target-url http://www.google.it/ \
+     --via-proxy \
+     --attempts 3
+   ```
+
+Use `--retain-tmp` to persist the temporary working directory under
+`debug-vpn-artifacts/` for post-mortem analysis (e.g., to collect the generated
+auth file or the copied configuration).
+
+> **Note:** Running against a real profile requires the `openvpn` binary and the
+> appropriate privileges (typically root on Linux). Substitute your own
+> credentials when testing production endpoints.
+
+Additional flags make the script mimic the runtime more closely when debugging
+network failures:
+
+- `--target-url` – send a real HTTP request through the VPN instead of using the
+  synthetic stub. Combine with `--request-header`, `--request-body`,
+  `--timeout-ms`, or `--connect-timeout-ms` to mirror problematic calls.
+- `--via-proxy` – route the transaction through the full proxy/controller stack
+  (recommended when comparing with `nexus-run-runtime`).
+- `--ping-host 8.8.8.8` – run latency checks after warm-up; the script defaults
+  to pinging `8.8.8.8` when `--target-url` is present unless you pass
+  `--disable-default-ping`.
+- `--disable-verify-ssl` – disable TLS validation for quick connectivity
+  experiments.
+- `--dns-test-host` – force DNS diagnostics for a specific hostname (defaults to
+  the `--target-url` host). The helper now dumps `/etc/resolv.conf`, performs
+  lookups via both the system resolver and any VPN-provided nameservers, and
+  reports the results.
+- `--force-system-resolver` – clear the captured VPN DNS servers so the
+  transaction uses the host resolver. Pair this with a `--target-url` retry to
+  confirm whether the VPN-provided nameservers are responsible for failures.
+- `--vpn-dns 8.8.8.8` – manually inject one or more resolvers when the tunnel
+  does not advertise any. Repeat the flag to provide multiple addresses (for
+  example `--vpn-dns 8.8.8.8 --vpn-dns 1.1.1.1`) and verify whether lookups
+  succeed once the override is in place.
+- `--require-vpn-dns` – exit immediately if the OpenVPN output does not include
+  DNS push directives (useful when validating inventory that should provision
+  resolvers).
+- `--skip-dns-diagnostics` – disable the resolver checks entirely when you only
+  care about HTTP execution.
+
+The helper prints any DNS servers advertised by OpenVPN so you can confirm that
+runtime transactions reuse them. When real requests fail, the output includes
+the precise exception message, ping results, DNS diagnostic summaries, and
+whether the VPN workspace was cleaned up successfully. If the warm-up logs note
+that no DNS servers were captured, rerun the helper with `--vpn-dns` to supply
+known-good resolvers (for example the same addresses you can reach via `ping`).
+This quickly proves whether name resolution is the root cause before you adjust
+the `.ovpn` inventory or runtime configuration. Once you confirm the addresses
+that work reliably, add them to the `vpn_dns_fallback` array in
+`nexus_config.json` (or pass them to `NexusRuntime(vpn_dns_fallback=...)`) so the
+production runtime benefits from the same resolver override.
+
+Example configuration shared in support requests:
+
+```ovpn
+#####################################################################################
+#  This file is automatically generated by LJPc                                     #
+#  Please take a look at https://github.com/Lars-/PIA-servers for more information  #
+#####################################################################################
+
+client
+dev tun
+proto udp
+remote 156.146.41.10 1198
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+cipher aes-128-cbc
+auth sha1
+tls-client
+remote-cert-tls server
+
+compress
+verb 1
+reneg-sec 0
+<crl-verify>
+-----BEGIN X509 CRL-----
+MIICWDCCAUAwDQYJKoZIhvcNAQENBQAwgegxCzAJBgNVBAYTAlVTMQswCQYDVQQI
+EwJDQTETMBEGA1UEBxMKTG9zQW5nZWxlczEgMB4GA1UEChMXUHJpdmF0ZSBJbnRl
+cm5ldCBBY2Nlc3MxIDAeBgNVBAsTF1ByaXZhdGUgSW50ZXJuZXQgQWNjZXNzMSAw
+HgYDVQQDExdQcml2YXRlIEludGVybmV0IEFjY2VzczEgMB4GA1UEKRMXUHJpdmF0
+ZSBJbnRlcm5ldCBBY2Nlc3MxLzAtBgkqhkiG9w0BCQEWIHNlY3VyZUBwcml2YXRl
+aW50ZXJuZXRhY2Nlc3MuY29tFw0xNjA3MDgxOTAwNDZaFw0zNjA3MDMxOTAwNDZa
+MCYwEQIBARcMMTYwNzA4MTkwMDQ2MBECAQYXDDE2MDcwODE5MDA0NjANBgkqhkiG
+9w0BAQ0FAAOCAQEAQZo9X97ci8EcPYu/uK2HB152OZbeZCINmYyluLDOdcSvg6B5
+jI+ffKN3laDvczsG6CxmY3jNyc79XVpEYUnq4rT3FfveW1+Ralf+Vf38HdpwB8EW
+B4hZlQ205+21CALLvZvR8HcPxC9KEnev1mU46wkTiov0EKc+EdRxkj5yMgv0V2Re
+ze7AP+NQ9ykvDScH4eYCsmufNpIjBLhpLE2cuZZXBLcPhuRzVoU3l7A9lvzG9mjA
+5YijHJGHNjlWFqyrn1CfYS6koa4TGEPngBoAziWRbDGdhEgJABHrpoaFYaL61zqy
+MR6jC0K2ps9qyZAN74LEBedEfK7tBOzWMwr58A==
+-----END X509 CRL-----
+</crl-verify>
+
+<ca>
+-----BEGIN CERTIFICATE-----
+MIIFqzCCBJOgAwIBAgIJAKZ7D5Yv87qDMA0GCSqGSIb3DQEBDQUAMIHoMQswCQYD
+VQQGEwJVUzELMAkGA1UECBMCQ0ExEzARBgNVBAcTCkxvc0FuZ2VsZXMxIDAeBgNV
+BAoTF1ByaXZhdGUgSW50ZXJuZXQgQWNjZXNzMSAwHgYDVQQLExdQcml2YXRlIElu
+dGVybmV0IEFjY2VzczEgMB4GA1UEAxMXUHJpdmF0ZSBJbnRlcm5ldCBBY2Nlc3Mx
+IDAeBgNVBCkTF1ByaXZhdGUgSW50ZXJuZXQgQWNjZXNzMS8wLQYJKoZIhvcNAQkB
+FiBzZWN1cmVAcHJpdmF0ZWludGVybmV0YWNjZXNzLmNvbTAeFw0xNDA0MTcxNzM1
+MThaFw0zNDA0MTIxNzM1MThaMIHoMQswCQYDVQQGEwJVUzELMAkGA1UECBMCQ0Ex
+EzARBgNVBAcTCkxvc0FuZ2VsZXMxIDAeBgNVBAoTF1ByaXZhdGUgSW50ZXJuZXQg
+QWNjZXNzMSAwHgYDVQQLExdQcml2YXRlIEludGVybmV0IEFjY2VzczEgMB4GA1UE
+AxMXUHJpdmF0ZSBJbnRlcm5ldCBBY2Nlc3MxIDAeBgNVBCkTF1ByaXZhdGUgSW50
+ZXJuZXQgQWNjZXNzMS8wLQYJKoZIhvcNAQkBFiBzZWN1cmVAcHJpdmF0ZWludGVy
+bmV0YWNjZXNzLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAPXD
+L1L9tX6DGf36liA7UBTy5I869z0UVo3lImfOs/GSiFKPtInlesP65577nd7UNzzX
+lH/P/CnFPdBWlLp5ze3HRBCc/Avgr5CdMRkEsySL5GHBZsx6w2cayQ2EcRhVTwWp
+cdldeNO+pPr9rIgPrtXqT4SWViTQRBeGM8CDxAyTopTsobjSiYZCF9Ta1gunl0G/
+8Vfp+SXfYCC+ZzWvP+L1pFhPRqzQQ8k+wMZIovObK1s+nlwPaLyayzw9a8sUnvWB
+/5rGPdIYnQWPgoNlLN9HpSmsAcw2z8DXI9pIxbr74cb3/HSfuYGOLkRqrOk6h4RC
+OfuWoTrZup1uEOn+fw8CAwEAAaOCAVQwggFQMB0GA1UdDgQWBBQv63nQ/pJAt5tL
+y8VJcbHe22ZOsjCCAR8GA1UdIwSCARYwggESgBQv63nQ/pJAt5tLy8VJcbHe22ZO
+sqGB7qSB6zCB6DELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRMwEQYDVQQHEwpM
+b3NBbmdlbGVzMSAwHgYDVQQKExdQcml2YXRlIEludGVybmV0IEFjY2VzczEgMB4G
+A1UECxMXUHJpdmF0ZSBJbnRlcm5ldCBBY2Nlc3MxIDAeBgNVBAMTF1ByaXZhdGUg
+SW50ZXJuZXQgQWNjZXNzMSAwHgYDVQQpExdQcml2YXRlIEludGVybmV0IEFjY2Vz
+czEvMC0GCSqGSIb3DQEJARYgc2VjdXJlQHByaXZhdGVpbnRlcm5ldGFjY2Vzcy5j
+b22CCQCmew+WL/O6gzAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBDQUAA4IBAQAn
+a5PgrtxfwTumD4+3/SYvwoD66cB8IcK//h1mCzAduU8KgUXocLx7QgJWo9lnZ8xU
+ryXvWab2usg4fqk7FPi00bED4f4qVQFVfGfPZIH9QQ7/48bPM9RyfzImZWUCenK3
+7pdw4Bvgoys2rHLHbGen7f28knT2j/cbMxd78tQc20TIObGjo8+ISTRclSTRBtyC
+GohseKYpTS9himFERpUgNtefvYHbn70mIOzfOJFTVqfrptf9jXa9N8Mpy3ayfodz
+1wiqdteqFXkTYoSDctgKMiZ6GdocK9nMroQipIQtpnwd4yBDWIyC6Bvlkrq5TQUt
+YDQ8z9v+DMO6iwyIDRiU
+-----END CERTIFICATE-----
+</ca>
+
+disable-occ
+```
+
+For production parity while running the full Nexus runtime, you can enable the
+same connection-flow tracer by exporting `NEXUS_TRACE_CONNECTION_FLOW=1` before
+starting the service. The runtime will attach the tracer to its
+`ConnectionExecutor` instance and print the invocation order (connect, spawn,
+execute, disconnect) once shutdown completes, which you can compare directly
+against `scripts/debug_vpn_flow.py --trace-flow` output.
+
 
 ---
 

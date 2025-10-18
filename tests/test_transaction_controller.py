@@ -5,6 +5,7 @@ from typing import Any, Dict, List
 import pytest
 
 from nexus.controllers.transaction_controller import TransactionController
+from nexus.utils.structured_error import StructuredError
 
 
 class RecordingTransactionTracer:
@@ -34,6 +35,7 @@ class StubTransactionExecutor:
         self.outcomes = asyncio.Queue()
         for outcome in outcomes:
             self.outcomes.put_nowait(outcome)
+        self.dry_run = False
 
     async def execute_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         outcome = await self.outcomes.get()
@@ -102,7 +104,7 @@ async def test_transaction_controller_raises_after_final_failure():
         "wrap_metadata": {"max_retries": 0},
     }
 
-    with pytest.raises(RuntimeError):
+    with pytest.raises(StructuredError):
         await controller.receive_wrapped_transaction(transaction)
 
     assert tracer.attempts and tracer.attempts[-1]["status"] == "failure"
@@ -122,7 +124,7 @@ async def test_transaction_controller_enforces_timeout():
         "wrap_metadata": {"timeout_ms": 10, "max_retries": 0},
     }
 
-    with pytest.raises(RuntimeError) as exc:
+    with pytest.raises(StructuredError) as exc:
         await controller.receive_wrapped_transaction(transaction)
     assert "timeout" in str(exc.value).lower()
 
