@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import random
 import os
 from pathlib import Path
 from typing import Dict, Iterable, Optional
@@ -224,10 +225,13 @@ class NexusRuntime:
 
             last_error: Exception | None = None
             warmed = False
-            index = 0
+            attempts = 0
+            seen_endpoint_ids: set[str] = set()
             total = len(endpoints)
-            while index < total:
-                endpoint = endpoints[index]
+            max_attempts = max(total * 3, total)
+
+            while attempts < max_attempts:
+                endpoint = random.choice(endpoints)
                 try:
                     await self.connection_executor.connect(endpoint)
                 except Exception as exc:  # pragma: no cover - logged for diagnostics
@@ -238,7 +242,8 @@ class NexusRuntime:
                         region=region,
                         error=str(exc),
                     )
-                    index += 1
+                    attempts += 1
+                    seen_endpoint_ids.add(endpoint.endpoint_id)
                     continue
 
                 self.logger.debug(
@@ -254,6 +259,8 @@ class NexusRuntime:
                     "Exhausted VPN warm-up candidates without success",
                     region=region,
                     error=str(last_error) if last_error else None,
+                    attempts=attempts,
+                    attempted_endpoints=sorted(seen_endpoint_ids),
                 )
 
     async def _metrics_loop(self) -> None:

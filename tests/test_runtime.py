@@ -10,6 +10,7 @@ import pytest
 from aiohttp import ClientSession, web
 
 from nexus.runtime import NexusRuntime
+import nexus.runtime as nexus_runtime
 from nexus.proxy.proxy_controller import ProxyController
 import nexus.config as nexus_config
 import nexus.utilities.vpn_registry as vpn_registry
@@ -57,7 +58,9 @@ def test_runtime_port_map_normalises_region_aliases(tmp_path, monkeypatch) -> No
 
 
 @pytest.mark.asyncio
-async def test_warm_initial_connections_rotates_through_region_endpoints(tmp_path: Path) -> None:
+async def test_warm_initial_connections_randomised_selection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     runtime = NexusRuntime(port_map={1080: "demo"}, dry_run=False, enable_metrics_server=False)
 
     primary_path = tmp_path / "primary.ovpn"
@@ -87,6 +90,13 @@ async def test_warm_initial_connections_rotates_through_region_endpoints(tmp_pat
     }
     runtime.vpn_registry.port_region_map = {1080: "demo"}
 
+    sequence = [primary, primary, backup]
+
+    def choice_stub(options):
+        return sequence.pop(0)
+
+    monkeypatch.setattr(nexus_runtime.random, "choice", choice_stub)
+
     calls: list[str] = []
 
     async def connect_stub(self, endpoint: EndpointInfo) -> None:
@@ -101,7 +111,7 @@ async def test_warm_initial_connections_rotates_through_region_endpoints(tmp_pat
 
     await runtime._warm_initial_connections()
 
-    assert calls == ["demo:primary", "demo:backup"]
+    assert calls == ["demo:primary", "demo:primary", "demo:backup"]
 
 
 @pytest.mark.asyncio
