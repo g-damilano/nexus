@@ -5,6 +5,8 @@ import random
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, Iterable, Optional, Sequence
 
+from yarl import URL
+
 from nexus.controllers.base_controller import BaseController
 from nexus.controllers.connection_controller import ConnectionController
 from nexus.controllers.transaction_controller import TransactionController
@@ -116,6 +118,8 @@ class ProxyController(BaseController):
         metadata.setdefault("max_retries", 3)
         metadata.setdefault("transaction_retries", metadata.get("max_retries", 3))
         metadata.setdefault("per_vpn_retry", 2)
+        if "connection_retries" not in metadata:
+            metadata["connection_retries"] = metadata.get("per_vpn_retry", 2)
         transaction.setdefault("protocol", raw_request.get("protocol", "http"))
         ingress_port = port
         effective_port = transaction.get("proxy_port_route", routed_port)
@@ -126,6 +130,7 @@ class ProxyController(BaseController):
             region = self.vpn_registry.resolve_region_for_port(region_port)
             if region:
                 transaction.setdefault("region", region)
+        self._apply_http_target_metadata(transaction)
         request_method = transaction.get("request", {}).get("method", "GET").upper()
         if request_method in {"POST", "PATCH"}:
             metadata.setdefault("idempotency", False)
@@ -145,6 +150,58 @@ class ProxyController(BaseController):
             proxy_port=effective_port,
         )
         return transaction
+
+    def _apply_http_target_metadata(self, transaction: Dict[str, Any]) -> None:
+        protocol = transaction.get("protocol", "http").lower()
+        if protocol != "http":
+            return
+
+        request = transaction.setdefault("request", {})
+        headers: Dict[str, str] = {
+            str(key): str(value)
+            for key, value in request.get("headers", {}).items()
+        }
+        request["headers"] = headers
+        metadata = transaction.setdefault("wrap_metadata", {})
+
+        raw_path = str(request.get("path") or "/")
+        authority: Optional[str] = None
+        parsed_url: Optional[URL] = None
+        if raw_path.startswith("http://") or raw_path.startswith("https://"):
+            try:
+                parsed_url = URL(raw_path)
+            except ValueError:
+                parsed_url = None
+        host_header = headers.get("Host") or headers.get("host")
+
+        if parsed_url and parsed_url.host:
+            authority = parsed_url.raw_authority or parsed_url.host
+            if parsed_url.port is not None and metadata.get("upstream_port") is None:
+                metadata["upstream_port"] = parsed_url.port
+            if parsed_url.scheme and metadata.get("upstream_scheme") is None:
+                metadata["upstream_scheme"] = parsed_url.scheme
+        if authority is None:
+            authority = host_header
+
+        if authority:
+            if not metadata.get("upstream_host"):
+                metadata["upstream_host"] = authority
+            headers.setdefault("Host", authority)
+            if metadata.get("upstream_port") is None and ":" in authority:
+                maybe_host, maybe_port = authority.rsplit(":", 1)
+                if maybe_port.isdigit():
+                    metadata["upstream_port"] = int(maybe_port)
+                    if not metadata.get("upstream_host"):
+                        metadata["upstream_host"] = authority
+
+        if not metadata.get("upstream_scheme"):
+            port = metadata.get("upstream_port")
+            if isinstance(port, str) and port.isdigit():
+                port = int(port)
+            if port == 443:
+                metadata["upstream_scheme"] = "https"
+            else:
+                metadata["upstream_scheme"] = "http"
 
     def _connection_controller_for_transaction(self, transaction: Dict[str, Any]) -> ConnectionController:
         region = transaction.get("region")
