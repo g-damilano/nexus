@@ -451,8 +451,8 @@ if any profile fails to connect.
 `scripts/debug_vpn_flow.py` validates that credentials and inventory wiring look
 correct by spinning up a `NexusRuntime`, warming connections, and issuing one or
 more synthetic transactions. By default it monkeypatches the
-`ConnectionExecutor` to avoid touching the real OpenVPN binary, which makes it
-safe to run on any workstation:
+`ConnectionExecutor` to avoid touching the real OpenVPN binary or external
+services, which makes it safe to run on any workstation:
 
 ```bash
 python scripts/debug_vpn_flow.py \
@@ -479,10 +479,12 @@ controller lifecycle that the runtime executes for real traffic.
 
 When you want to exercise an actual `.ovpn` profile and authenticate against a
 real VPN endpoint, provide `--real-openvpn` along with `--ovpn-file` and your
-credentials. The script still short-circuits outbound HTTP requests but will
-launch the real `openvpn` binary and wait for the tunnel to report that the
-initialisation sequence completed. For example, to test the configuration shown
-below using the supplied credentials:
+credentials. The script will launch the real `openvpn` binary and wait for the
+tunnel to report that the initialisation sequence completed. Pair this with
+`--target-url` to send the same HTTP transactions that the production runtime
+issues, making it easy to reproduce DNS resolution problems or upstream
+timeouts. For example, to test the configuration shown below using the supplied
+credentials:
 
 1. Save the profile to disk:
 
@@ -500,6 +502,8 @@ below using the supplied credentials:
      --password 'jdD6D%.YzfYi9-a' \
      --ovpn-file pia.ovpn \
      --real-openvpn \
+     --target-url http://www.google.it/ \
+     --via-proxy \
      --attempts 3
    ```
 
@@ -510,6 +514,25 @@ auth file or the copied configuration).
 > **Note:** Running against a real profile requires the `openvpn` binary and the
 > appropriate privileges (typically root on Linux). Substitute your own
 > credentials when testing production endpoints.
+
+Additional flags make the script mimic the runtime more closely when debugging
+network failures:
+
+- `--target-url` – send a real HTTP request through the VPN instead of using the
+  synthetic stub. Combine with `--request-header`, `--request-body`,
+  `--timeout-ms`, or `--connect-timeout-ms` to mirror problematic calls.
+- `--via-proxy` – route the transaction through the full proxy/controller stack
+  (recommended when comparing with `nexus-run-runtime`).
+- `--ping-host 8.8.8.8` – run latency checks after warm-up; the script defaults
+  to pinging `8.8.8.8` when `--target-url` is present unless you pass
+  `--disable-default-ping`.
+- `--disable-verify-ssl` – disable TLS validation for quick connectivity
+  experiments.
+
+The helper prints any DNS servers advertised by OpenVPN so you can confirm that
+runtime transactions reuse them. When real requests fail, the output includes
+the precise exception message, ping results, and whether the VPN workspace was
+cleaned up successfully.
 
 Example configuration shared in support requests:
 

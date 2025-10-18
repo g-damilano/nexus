@@ -7,14 +7,16 @@ loaded into the in-memory store, ``_warm_initial_connections`` is executed, and 
 dummy ``perform_connection`` call is issued so operators can validate credential
 and configuration plumbing end-to-end. When ``--real-openvpn`` is provided the
 script will hand the supplied ``.ovpn`` profile to the actual ``openvpn``
-binary, allowing operators to validate credential issues against real
-infrastructure while still short-circuiting outbound HTTP requests.
+binary. Pair it with ``--target-url`` to drive the same HTTP request flow that
+the runtime executes; otherwise outbound requests are short-circuited with a
+synthetic response so the helper remains safe to run on any workstation.
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import asyncio.subprocess
 import contextlib
 import shutil
 import sys
@@ -22,6 +24,7 @@ import tempfile
 from dataclasses import replace
 from pathlib import Path
 import types
+from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_PATH = ROOT / "src"
@@ -36,6 +39,7 @@ from nexus.runtime import NexusRuntime
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.proxy.proxy_controller import ProxyController
 from nexus.wrappers.http_wrapper import HTTPWrapper
+from yarl import URL
 
 # ``tests.test_connection_executor`` already ships compact helpers that
 # fabricate EndpointInfo objects and fake ``_VPNConnection`` instances. Reuse
@@ -134,6 +138,68 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
             "sequence can be compared with runtime execution."
         ),
     )
+    parser.add_argument(
+        "--target-url",
+        help=(
+            "Issue a real HTTP transaction through the VPN using this absolute URL. "
+            "When omitted the script returns synthetic results."
+        ),
+    )
+    parser.add_argument(
+        "--request-method",
+        default="GET",
+        help="HTTP method to use when --target-url is provided (default: GET).",
+    )
+    parser.add_argument(
+        "--request-header",
+        action="append",
+        default=[],
+        metavar="HEADER:VALUE",
+        help=(
+            "Custom request header applied when --target-url is provided. Repeat "
+            "for multiple headers."
+        ),
+    )
+    parser.add_argument(
+        "--request-body",
+        help="Literal body payload sent with the real transaction (UTF-8 encoded).",
+    )
+    parser.add_argument(
+        "--timeout-ms",
+        type=int,
+        help="Total timeout (in ms) applied to the real transaction.",
+    )
+    parser.add_argument(
+        "--connect-timeout-ms",
+        type=int,
+        help="Connect timeout (in ms) applied to the real transaction.",
+    )
+    parser.add_argument(
+        "--disable-verify-ssl",
+        action="store_true",
+        help="Disable TLS certificate verification for the real transaction.",
+    )
+    parser.add_argument(
+        "--ping-host",
+        action="append",
+        default=[],
+        metavar="HOST",
+        help=(
+            "Host or IP to ping once the VPN connection reports readiness. Repeat "
+            "for multiple hosts."
+        ),
+    )
+    parser.add_argument(
+        "--ping-count",
+        type=int,
+        default=4,
+        help="Number of ICMP echo requests per --ping-host (default: 4).",
+    )
+    parser.add_argument(
+        "--disable-default-ping",
+        action="store_true",
+        help="Skip the default 8.8.8.8 latency check when --target-url is used.",
+    )
     return parser.parse_args(argv)
 
 
@@ -152,12 +218,79 @@ def _fabricate_endpoint(
     return replace(endpoint, endpoint_id=full_id, region=region, hostname=hostname)
 
 
+def _parse_headers(values: Iterable[str]) -> dict[str, str]:
+    headers: dict[str, str] = {}
+    for raw in values:
+        if ":" not in raw:
+            raise SystemExit(f"Invalid header format (expected 'Key: Value'): {raw}")
+        key, value = raw.split(":", 1)
+        headers[key.strip()] = value.strip()
+    return headers
+
+
+async def _ping_host(host: str, count: int) -> bool:
+    print(f"[+] Pinging {host} ({count} packets)...")
+    try:
+        process = await asyncio.create_subprocess_exec(
+            "ping",
+            "-c",
+            str(max(count, 1)),
+            host,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+    except FileNotFoundError:
+        print("[!] ping utility is not available on this system.")
+        return False
+
+    stdout, stderr = await process.communicate()
+    if stdout:
+        print(stdout.decode("utf-8", errors="ignore"))
+    if stderr:
+        print(stderr.decode("utf-8", errors="ignore"))
+    if process.returncode == 0:
+        print(f"[+] ping {host} succeeded.")
+        return True
+    print(f"[!] ping {host} failed with exit code {process.returncode}.")
+    return False
+
+
 async def _run(argv: list[str]) -> int:
     args = _parse_args(argv)
 
     if args.via_proxy:
         # Proxy mode already routes through ConnectionController internally.
         args.via_controller = False
+
+    target_url: URL | None = None
+    real_headers: dict[str, str] = {}
+    real_body: bytes = b""
+    real_method = args.request_method.upper()
+    ping_hosts: list[str] = list(args.ping_host)
+    if args.target_url:
+        try:
+            target_url = URL(args.target_url)
+        except ValueError as exc:  # pragma: no cover - defensive guard
+            raise SystemExit(f"Unable to parse --target-url: {exc}") from exc
+        if not target_url.host:
+            raise SystemExit("--target-url must include a hostname (e.g. https://example.com)")
+        if target_url.scheme not in {"http", "https"}:
+            raise SystemExit("--target-url must use http or https")
+        real_headers = _parse_headers(args.request_header)
+        authority = target_url.raw_authority or target_url.host
+        if authority and not any(key.lower() == "host" for key in real_headers):
+            real_headers["Host"] = authority
+        if args.request_body is not None:
+            real_body = args.request_body.encode("utf-8")
+        if real_method in {"GET", "HEAD"} and real_body:
+            print(
+                "[!] Ignoring --request-body because the method does not usually carry a payload."
+            )
+            real_body = b""
+        if not ping_hosts and not args.disable_default_ping:
+            ping_hosts = ["8.8.8.8"]
+    else:
+        real_body = b""
 
     warm_success = False
     request_success = False
@@ -171,6 +304,8 @@ async def _run(argv: list[str]) -> int:
             args.hostname,
             args.ovpn_file,
         )
+
+        http_wrapper = HTTPWrapper(dry_run=False)
 
         runtime = NexusRuntime(
             dry_run=False,
@@ -192,7 +327,7 @@ async def _run(argv: list[str]) -> int:
         proxy_controller: ProxyController | None = None
         if args.via_proxy:
             proxy_controller = ProxyController(
-                wrapper_registry={"http": HTTPWrapper(dry_run=False)},
+                wrapper_registry={"http": http_wrapper},
                 vpn_registry=runtime.vpn_registry,
                 connection_executor=runtime.connection_executor,
                 transaction_tracer=runtime.transaction_tracer,
@@ -225,34 +360,40 @@ async def _run(argv: list[str]) -> int:
                 _fake_spawn, runtime.connection_executor
             )  # type: ignore[attr-defined]
 
-        async def _fake_execute(
-            self, transaction: dict[str, object], endpoint_arg: EndpointInfo
-        ):
-            if endpoint_arg != endpoint:
-                raise RuntimeError("Unexpected endpoint passed to _execute_connection")
-            result: dict[str, object] = {
-                "transaction_id": transaction.get("transaction_id"),
-                "status": "success",
-                "status_code": 200,
-                "endpoint": endpoint_arg.endpoint_id,
-                "latency_ms": 1.0,
-                "body": "",
-                "headers": {"x-debug": "synthetic"},
-            }
-            if args.real_openvpn:
-                connection = runtime.connection_executor._connections.get(
-                    endpoint_arg.endpoint_id
-                )
-                if not connection or not connection.ready.done():
+        synthetic_transaction = target_url is None
+        if synthetic_transaction:
+            async def _fake_execute(
+                self, transaction: dict[str, object], endpoint_arg: EndpointInfo
+            ):
+                if endpoint_arg != endpoint:
                     raise RuntimeError(
-                        "VPN connection did not report readiness before execute"
+                        "Unexpected endpoint passed to _execute_connection"
                     )
-            return result
+                result: dict[str, object] = {
+                    "transaction_id": transaction.get("transaction_id"),
+                    "status": "success",
+                    "status_code": 200,
+                    "endpoint": endpoint_arg.endpoint_id,
+                    "latency_ms": 1.0,
+                    "body": "",
+                    "headers": {"x-debug": "synthetic"},
+                }
+                if args.real_openvpn:
+                    connection = runtime.connection_executor._connections.get(
+                        endpoint_arg.endpoint_id
+                    )
+                    if not connection or not connection.ready.done():
+                        raise RuntimeError(
+                            "VPN connection did not report readiness before execute"
+                        )
+                return result
 
-        runtime.connection_executor._execute_connection = types.MethodType(
-            _fake_execute, runtime.connection_executor
-        )  # type: ignore[attr-defined]
-        runtime.connection_executor._log_connection_result = lambda *args, **kwargs: None  # type: ignore[attr-defined]
+            runtime.connection_executor._execute_connection = types.MethodType(
+                _fake_execute, runtime.connection_executor
+            )  # type: ignore[attr-defined]
+            runtime.connection_executor._log_connection_result = (  # type: ignore[attr-defined]
+                lambda *args, **kwargs: None
+            )
 
         flow_tracer_cm: contextlib.AbstractContextManager
         if args.trace_flow:
@@ -270,10 +411,24 @@ async def _run(argv: list[str]) -> int:
                 if endpoint.endpoint_id in runtime.connection_executor._connections:
                     warm_success = True
                     print(f"[+] Warm-up succeeded for endpoint {endpoint.endpoint_id}")
+                    connection = runtime.connection_executor._connections.get(
+                        endpoint.endpoint_id
+                    )
+                    if connection and connection.dns_servers:
+                        dns_summary = ", ".join(connection.dns_servers)
+                        print(f"[+] Captured VPN DNS servers: {dns_summary}")
+                    elif connection:
+                        print(
+                            "[!] VPN connection did not expose DNS servers in OpenVPN output."
+                        )
                 else:
                     print(
                         "[!] Warm-up completed but the executor did not record an active connection."
                     )
+
+            if warm_success and ping_hosts:
+                for host in ping_hosts:
+                    await _ping_host(host, args.ping_count)
 
             try:
                 total_attempts = max(args.attempts, 1)
@@ -281,36 +436,64 @@ async def _run(argv: list[str]) -> int:
                     print(
                         f"[+] Starting perform_connection attempt {attempt}/{total_attempts}"
                     )
-                    payload = {
-                        "transaction_id": f"{args.transaction_id}-{attempt}",
-                        "request": {
-                            "method": "GET",
-                            "path": "/health",
-                            "headers": {},
-                        },
-                    }
-                    try:
-                        if proxy_controller is not None:
-                            raw_request = {
-                                "protocol": "http",
-                                "method": payload["request"]["method"],
-                                "path": payload["request"]["path"],
-                                "headers": payload["request"]["headers"],
-                                "body": payload["request"].get("body", b""),
-                            }
+                    transaction_id = f"{args.transaction_id}-{attempt}"
+                    if synthetic_transaction:
+                        payload = {
+                            "transaction_id": transaction_id,
+                            "request": {
+                                "method": "GET",
+                                "path": "/health",
+                                "headers": {},
+                            },
+                        }
+                    else:
+                        assert target_url is not None  # for type-checkers
+                        path_qs = target_url.raw_path_qs or "/"
+                        raw_request = {
+                            "protocol": "http",
+                            "method": real_method,
+                            "path": path_qs,
+                            "headers": dict(real_headers),
+                            "body": real_body if real_body else b"",
+                        }
+                        if args.via_proxy:
                             wrapped = await proxy_controller.wrap_transaction(
                                 raw_request, port=args.port
                             )
-                            wrapped["transaction_id"] = payload["transaction_id"]
-                            wrapped.setdefault("request", {}).update(payload["request"])
+                            wrapped["transaction_id"] = transaction_id
                             metadata = wrapped.setdefault("wrap_metadata", {})
-                            metadata.setdefault("transaction_retries", 1)
-                            metadata.setdefault("per_vpn_retry", 1)
-                            metadata.setdefault("retry_delay", 0.0)
+                        else:
+                            wrapped = http_wrapper.wrap(raw_request, port=args.port)
+                            wrapped["transaction_id"] = transaction_id
+                            metadata = wrapped.setdefault("wrap_metadata", {})
                             wrapped.setdefault("region", endpoint.region)
                             wrapped.setdefault("vpn_endpoint", endpoint.endpoint_id)
                             wrapped.setdefault("proxy_port_route", args.port)
-                            result = await proxy_controller.execute_transaction(wrapped)
+                        authority = target_url.raw_authority or target_url.host
+                        metadata["transaction_retries"] = 1
+                        metadata["per_vpn_retry"] = 1
+                        metadata["retry_delay"] = 0.0
+                        metadata["upstream_scheme"] = target_url.scheme or "http"
+                        if authority:
+                            metadata["upstream_host"] = authority
+                        if target_url.port:
+                            metadata["upstream_port"] = target_url.port
+                        if args.timeout_ms is not None:
+                            metadata["timeout_ms"] = args.timeout_ms
+                        if args.connect_timeout_ms is not None:
+                            metadata["connection_timeout_ms"] = args.connect_timeout_ms
+                        if args.disable_verify_ssl:
+                            metadata["verify_ssl"] = False
+                        wrapped.setdefault("request", {}).setdefault("headers", {}).setdefault(
+                            "Host", authority or target_url.host
+                        )
+                        payload = wrapped
+                        print(
+                            f"[+] Issuing real transaction {real_method} {target_url}"
+                        )
+                    try:
+                        if proxy_controller is not None:
+                            result = await proxy_controller.execute_transaction(payload)
                         elif controller is None:
                             result = await runtime.connection_executor.perform_connection(
                                 payload,
