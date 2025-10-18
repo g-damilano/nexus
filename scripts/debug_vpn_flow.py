@@ -387,16 +387,50 @@ async def _diagnose_dns(
 ) -> None:
     print(f"[+] Running DNS diagnostics for {host}")
     loop = asyncio.get_running_loop()
+    system_infos: list[tuple[Any, ...]] | None = None
+    system_ipv4_fallback = False
     try:
-        infos = await asyncio.wait_for(
+        system_infos = await asyncio.wait_for(
             loop.getaddrinfo(host, 80, family=socket.AF_UNSPEC, type=socket.SOCK_STREAM),
             timeout=timeout,
         )
+    except (asyncio.TimeoutError, socket.gaierror) as exc:
+        print(
+            "[!] System resolver lookup failed for "
+            f"{host} using AF_UNSPEC: {exc}. Retrying with IPv4 only."
+        )
+        try:
+            system_infos = await asyncio.wait_for(
+                loop.getaddrinfo(
+                    host,
+                    80,
+                    family=socket.AF_INET,
+                    type=socket.SOCK_STREAM,
+                ),
+                timeout=timeout,
+            )
+        except Exception as retry_exc:
+            print(
+                "[!] System resolver IPv4-only retry failed for "
+                f"{host}: {retry_exc}"
+            )
+        else:
+            system_ipv4_fallback = True
     except Exception as exc:
         print(f"[!] System resolver lookup failed for {host}: {exc}")
-    else:
-        resolved = sorted({info[4][0] for info in infos if info and info[4]})
-        print(f"[+] System resolver addresses: {', '.join(resolved) if resolved else '(none)'}")
+
+    if system_infos is not None:
+        resolved = sorted({info[4][0] for info in system_infos if info and info[4]})
+        if system_ipv4_fallback:
+            print(
+                "[+] System resolver addresses (IPv4-only fallback): "
+                f"{', '.join(resolved) if resolved else '(none)'}"
+            )
+        else:
+            print(
+                f"[+] System resolver addresses: "
+                f"{', '.join(resolved) if resolved else '(none)'}"
+            )
 
     nameservers = list(getattr(connection, "dns_servers", ()))
     if manual_dns:
@@ -420,22 +454,57 @@ async def _diagnose_dns(
         return
 
     resolver = aiodns.DNSResolver(nameservers=nameservers)
+    vpn_ipv4_fallback = False
+    response = None
+
+    vpn_fallback_exceptions: tuple[type[BaseException], ...]
+    vpn_fallback_exceptions = (asyncio.TimeoutError,)
+    dns_error_cls = getattr(getattr(aiodns, "error", None), "DNSError", None)
+    if isinstance(dns_error_cls, type):
+        vpn_fallback_exceptions = vpn_fallback_exceptions + (dns_error_cls,)
+
     try:
         response = await asyncio.wait_for(
             resolver.gethostbyname(host, socket.AF_UNSPEC),
             timeout=timeout,
         )
+    except vpn_fallback_exceptions as exc:
+        print(
+            "[!] VPN resolver lookup failed for "
+            f"{host} via {', '.join(nameservers)} using AF_UNSPEC: {exc}. "
+            "Retrying with IPv4 only."
+        )
+        try:
+            response = await asyncio.wait_for(
+                resolver.gethostbyname(host, socket.AF_INET),
+                timeout=timeout,
+            )
+        except Exception as retry_exc:
+            print(
+                "[!] VPN resolver IPv4-only retry failed for "
+                f"{host} via {', '.join(nameservers)}: {retry_exc}"
+            )
+        else:
+            vpn_ipv4_fallback = True
     except Exception as exc:
         print(
             "[!] VPN resolver lookup failed for "
             f"{host} via {', '.join(nameservers)}: {exc}"
         )
-    else:
+
+    if response is not None:
         addresses = sorted(set(getattr(response, "addresses", []) or []))
-        print(
-            "[+] VPN resolver addresses via "
-            f"{', '.join(nameservers)}: {', '.join(addresses) if addresses else '(none)'}"
-        )
+        if vpn_ipv4_fallback:
+            print(
+                "[+] VPN resolver addresses via "
+                f"{', '.join(nameservers)} (IPv4-only fallback): "
+                f"{', '.join(addresses) if addresses else '(none)'}"
+            )
+        else:
+            print(
+                "[+] VPN resolver addresses via "
+                f"{', '.join(nameservers)}: {', '.join(addresses) if addresses else '(none)'}"
+            )
 
 
 async def _run(argv: list[str]) -> int:
