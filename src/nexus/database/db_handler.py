@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import sqlite3
 import threading
@@ -84,8 +85,47 @@ class DBHandler:
             (str(self.info.schema_version),),
         )
 
+    # ------------------------------------------------------------------
+    # Serialisation helpers
+    _BYTES_KEY = "__nexus_serialized_bytes__"
+
+    @classmethod
+    def _encode_for_json(cls, value: Any) -> Any:
+        if isinstance(value, (bytes, bytearray, memoryview)):
+            raw = bytes(value)
+            encoded = base64.b64encode(raw).decode("ascii")
+            return {cls._BYTES_KEY: encoded}
+        if isinstance(value, dict):
+            return {str(key): cls._encode_for_json(val) for key, val in value.items()}
+        if isinstance(value, (list, tuple, set)):
+            return [cls._encode_for_json(item) for item in value]
+        return value
+
+    @classmethod
+    def _decode_from_json(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            if value.keys() == {cls._BYTES_KEY}:
+                data = value[cls._BYTES_KEY]
+                if not isinstance(data, str):
+                    return data
+                return base64.b64decode(data.encode("ascii"))
+            return {key: cls._decode_from_json(val) for key, val in value.items()}
+        if isinstance(value, list):
+            return [cls._decode_from_json(item) for item in value]
+        return value
+
+    @classmethod
+    def _serialise_record(cls, record: Dict[str, Any]) -> str:
+        safe_record = cls._encode_for_json(record)
+        return json.dumps(safe_record)
+
+    @classmethod
+    def _deserialise_record(cls, payload: str) -> Dict[str, Any]:
+        raw: Dict[str, Any] = json.loads(payload)
+        return cls._decode_from_json(raw)
+
     async def write(self, record: Dict[str, Any]) -> None:
-        payload = json.dumps(record)
+        payload = self._serialise_record(record)
         await asyncio.get_running_loop().run_in_executor(
             None, self._write_sync, record.get("kind", "unknown"), payload
         )
@@ -109,7 +149,10 @@ class DBHandler:
                 conn.close()
 
     async def batch_write(self, records: Iterable[Dict[str, Any]]) -> None:
-        payloads = [(record.get("kind", "unknown"), json.dumps(record)) for record in records]
+        payloads = [
+            (record.get("kind", "unknown"), self._serialise_record(record))
+            for record in records
+        ]
         await asyncio.get_running_loop().run_in_executor(None, self._batch_write_sync, payloads)
 
     def _batch_write_sync(self, payloads: Iterable[tuple[str, str]]) -> None:
@@ -126,7 +169,7 @@ class DBHandler:
 
     async def read(self, limit: int = 100) -> list[Dict[str, Any]]:
         rows = await asyncio.get_running_loop().run_in_executor(None, self._read_sync, limit)
-        return [json.loads(row["payload"]) for row in rows]
+        return [self._deserialise_record(row["payload"]) for row in rows]
 
     def _read_sync(self, limit: int) -> list[sqlite3.Row]:
         conn = self._connect()
