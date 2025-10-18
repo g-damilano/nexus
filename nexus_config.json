@@ -6,6 +6,9 @@
     "8080": "US East",
     "8081": "UK London",
     "8090": "*"
+    "8082": "Italy",
+    "8083": "US West",
+    "8084": "Estonia"
   },
   "vpn_pool_roles": {
     "*": {
@@ -45,10 +48,25 @@
         "endpoint": "UK London",
         "username_encrypted": "gAAAAABo7-vPQE9DM7hjc2FTw82smr0lwd6mXLp2w7BvLJJ0JHlkgIEsN0ayTgVsgFZhKrcInt933m1dlNPWjXGdGQ8OBmkIMw==",
         "password_encrypted": "gAAAAABo7-vfbWBO4axdE92jKFgoannWyEMD2oel5mxlgbgXxkvS6IgYpTdMWwbMuQit40uv7bGB6LPGDGkE3rxUaT6G7N2k9Q=="
+      },
+      {
+        "endpoint": "Italy",
+        "username_encrypted": "gAAAAABo7-vPQE9DM7hjc2FTw82smr0lwd6mXLp2w7BvLJJ0JHlkgIEsN0ayTgVsgFZhKrcInt933m1dlNPWjXGdGQ8OBmkIMw==",
+        "password_encrypted": "gAAAAABo7-vfbWBO4axdE92jKFgoannWyEMD2oel5mxlgbgXxkvS6IgYpTdMWwbMuQit40uv7bGB6LPGDGkE3rxUaT6G7N2k9Q=="
+      },
+      {
+        "endpoint": "US West",
+        "username_encrypted": "gAAAAABo7-vPQE9DM7hjc2FTw82smr0lwd6mXLp2w7BvLJJ0JHlkgIEsN0ayTgVsgFZhKrcInt933m1dlNPWjXGdGQ8OBmkIMw==",
+        "password_encrypted": "gAAAAABo7-vfbWBO4axdE92jKFgoannWyEMD2oel5mxlgbgXxkvS6IgYpTdMWwbMuQit40uv7bGB6LPGDGkE3rxUaT6G7N2k9Q=="
+      },
+      {
+        "endpoint": "Estonia",
+        "username_encrypted": "gAAAAABo7-vPQE9DM7hjc2FTw82smr0lwd6mXLp2w7BvLJJ0JHlkgIEsN0ayTgVsgFZhKrcInt933m1dlNPWjXGdGQ8OBmkIMw==",
+        "password_encrypted": "gAAAAABo7-vfbWBO4axdE92jKFgoannWyEMD2oel5mxlgbgXxkvS6IgYpTdMWwbMuQit40uv7bGB6LPGDGkE3rxUaT6G7N2k9Q=="
       }
     ]
   },
   "port_redistribution": {
-    "8443": [8080, 8081]
+    "8443": [8080, 8081, 8082, 8083, 8084]
   }
 }
