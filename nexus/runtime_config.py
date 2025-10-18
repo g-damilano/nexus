@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import ipaddress
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Optional, Tuple
@@ -40,6 +41,7 @@ class RuntimeConfig:
     )
     metrics_server: MetricsServerConfig = field(default_factory=MetricsServerConfig)
     credentials: Dict[str, Tuple[str, str]] = field(default_factory=dict)
+    vpn_dns_fallback: Tuple[str, ...] = field(default_factory=tuple)
 
     @classmethod
     def load(cls, path: Path | str) -> "RuntimeConfig":
@@ -76,6 +78,15 @@ class RuntimeConfig:
             host=str(metrics_data.get("host", "127.0.0.1")),
             port=int(metrics_data.get("port", 8001)),
         )
+
+        fallback_dns: list[str] = []
+        for raw_entry in data.get("vpn_dns_fallback", []) or []:
+            try:
+                candidate = str(ipaddress.ip_address(str(raw_entry).strip()))
+            except ValueError:
+                continue
+            if candidate not in fallback_dns:
+                fallback_dns.append(candidate)
 
         credentials_section = data.get("credentials") or {}
         credential_entries = credentials_section.get("entries") or []
@@ -153,6 +164,7 @@ class RuntimeConfig:
             },
             metrics_server=metrics_config,
             credentials=credentials,
+            vpn_dns_fallback=tuple(fallback_dns),
         )
 
     def to_dict(self) -> dict:
@@ -168,6 +180,7 @@ class RuntimeConfig:
                 for ingress, targets in sorted(self.port_redistribution.items())
             },
             "metrics_server": self.metrics_server.to_dict(),
+            "vpn_dns_fallback": list(self.vpn_dns_fallback),
         }
 
     def save(self, path: Path | str) -> None:

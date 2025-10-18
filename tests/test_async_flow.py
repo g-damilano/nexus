@@ -117,6 +117,7 @@ class FakeRegistry:
 class FakeConnectionExecutor:
     def __init__(self, outcomes):
         self.outcomes = list(outcomes)
+        self.dry_run = False
 
     async def perform_connection(self, transaction, endpoint):
         if not self.outcomes:
@@ -127,6 +128,9 @@ class FakeConnectionExecutor:
         result = dict(outcome)
         result.setdefault("endpoint", endpoint.endpoint_id)
         return result
+
+    async def disconnect(self, _endpoint):  # pragma: no cover - simple stub
+        return None
 
 
 class StubDBHandler:

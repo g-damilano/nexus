@@ -5,8 +5,10 @@ import asyncio
 import json
 from asyncio import subprocess as aio_subprocess
 import contextlib
+import ipaddress
 import os
 import random
+import re
 import tempfile
 import time
 from dataclasses import dataclass
@@ -23,6 +25,8 @@ from nexus.utilities.credentials_store import CredentialsStore, default_credenti
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.async_tools import QueuePolicy
 
+_DNS_OPTION_PATTERN = re.compile(r"dhcp-option\s+DNS\s+([0-9a-fA-F:.]+)", re.IGNORECASE)
+
 
 @dataclass(slots=True)
 class _VPNConnection:
@@ -34,6 +38,7 @@ class _VPNConnection:
     monitor: Optional[asyncio.Task[None]]
     work_dir: Path
     auth_file: Path
+    dns_servers: Tuple[str, ...] = ()
 
 
 class ConnectionExecutor(BaseExecutor):
@@ -44,6 +49,7 @@ class ConnectionExecutor(BaseExecutor):
         *,
         credentials_store: Optional[CredentialsStore] = None,
         dry_run: bool = True,
+        fallback_dns_servers: Optional[Iterable[str]] = None,
     ) -> None:
         super().__init__(
             name=self.__class__.__name__,
@@ -55,6 +61,54 @@ class ConnectionExecutor(BaseExecutor):
         self._connections: Dict[str, _VPNConnection] = {}
         self._connection_locks: Dict[str, asyncio.Lock] = {}
         self._connection_start_timeout = 45.0
+        self._fallback_dns_servers: Tuple[str, ...] = ()
+        self._logged_fallback_dns = False
+        if fallback_dns_servers:
+            self.set_fallback_dns_servers(fallback_dns_servers)
+
+    def _log_connection_result(
+        self,
+        transaction_id: str,
+        endpoint_id: str,
+        result: Dict[str, Any],
+    ) -> None:
+        """Emit a structured log entry for completed VPN transactions."""
+
+        status = result.get("status", "unknown")
+        status_code = result.get("status_code")
+        latency = result.get("latency_ms")
+        extra: Dict[str, Any] = {
+            "transaction_id": transaction_id,
+            "endpoint": endpoint_id,
+            "status": status,
+        }
+        if status_code is not None:
+            extra["status_code"] = status_code
+        if latency is not None:
+            extra["latency_ms"] = latency
+
+        self.logger.info("Connection attempt finished", **extra)
+
+    @staticmethod
+    def _normalise_dns_servers(servers: Iterable[str]) -> Tuple[str, ...]:
+        normalised: list[str] = []
+        seen: set[str] = set()
+        for entry in servers:
+            try:
+                candidate = str(ipaddress.ip_address(str(entry).strip()))
+            except ValueError:
+                continue
+            if candidate in seen:
+                continue
+            seen.add(candidate)
+            normalised.append(candidate)
+        return tuple(normalised)
+
+    def set_fallback_dns_servers(self, servers: Iterable[str]) -> None:
+        """Configure resolver fallbacks used when VPN connections provide no DNS."""
+
+        self._fallback_dns_servers = self._normalise_dns_servers(servers)
+        self._logged_fallback_dns = False
 
     def _lock_for(self, endpoint_id: str) -> asyncio.Lock:
         lock = self._connection_locks.get(endpoint_id)
@@ -170,8 +224,42 @@ class ConnectionExecutor(BaseExecutor):
         }
 
         start = time.perf_counter()
+        connector: aiohttp.BaseConnector | None = None
         try:
-            async with aiohttp.ClientSession(timeout=timeout) as session:
+            connection_state = self._connections.get(endpoint.endpoint_id)
+            dns_candidates: Tuple[str, ...] = ()
+            if connection_state and connection_state.dns_servers:
+                dns_candidates = connection_state.dns_servers
+            elif self._fallback_dns_servers:
+                dns_candidates = self._fallback_dns_servers
+                if not self._logged_fallback_dns:
+                    self.logger.debug(
+                        "Using fallback DNS resolvers",
+                        endpoint=endpoint.endpoint_id,
+                        dns_servers=dns_candidates,
+                    )
+                    self._logged_fallback_dns = True
+            if connection_state and not connection_state.dns_servers and dns_candidates:
+                connection_state.dns_servers = dns_candidates
+
+            if dns_candidates:
+                try:
+                    resolver = aiohttp.AsyncResolver(nameservers=list(dns_candidates))
+                    connector = aiohttp.TCPConnector(resolver=resolver, ttl_dns_cache=300)
+                except Exception as resolver_exc:  # pragma: no cover - depends on optional deps
+                    connector = None
+                    self.logger.warning(
+                        "Failed to configure VPN DNS resolver",
+                        endpoint=endpoint.endpoint_id,
+                        error=str(resolver_exc),
+                        dns_servers=list(dns_candidates),
+                    )
+
+            session_kwargs = {"timeout": timeout}
+            if connector is not None:
+                session_kwargs["connector"] = connector
+
+            async with aiohttp.ClientSession(**session_kwargs) as session:
                 async with session.request(
                     method,
                     url,
@@ -215,6 +303,9 @@ class ConnectionExecutor(BaseExecutor):
             raise RuntimeError(
                 f"connection failure after {latency_ms:.3f}ms for {method} {url}: {exc}"
             ) from exc
+        finally:
+            if connector is not None:
+                await connector.close()
 
     def _build_target_url(
         self,
@@ -402,30 +493,33 @@ class ConnectionExecutor(BaseExecutor):
 
         ready: asyncio.Future[None] = loop.create_future()
 
+        connection = _VPNConnection(
+            process=process,
+            ready=ready,
+            readers=tuple(),
+            monitor=None,
+            work_dir=work_dir,
+            auth_file=auth_file,
+        )
+
         readers: list[asyncio.Task[None]] = []
         for stream_name, stream in ("stdout", process.stdout), ("stderr", process.stderr):
             if stream is None:
                 continue
             readers.append(
                 asyncio.create_task(
-                    self._consume_vpn_stream(stream, endpoint, ready, stream_name),
+                    self._consume_vpn_stream(stream, endpoint, ready, stream_name, connection),
                     name=f"openvpn-{endpoint.endpoint_id}-{stream_name}",
                 )
             )
 
-        monitor = asyncio.create_task(
+        connection.readers = tuple(readers)
+        connection.monitor = asyncio.create_task(
             self._monitor_vpn_process(process, endpoint, ready),
             name=f"openvpn-{endpoint.endpoint_id}-monitor",
         )
 
-        return _VPNConnection(
-            process=process,
-            ready=ready,
-            readers=tuple(readers),
-            monitor=monitor,
-            work_dir=work_dir,
-            auth_file=auth_file,
-        )
+        return connection
 
     async def _consume_vpn_stream(
         self,
@@ -433,6 +527,7 @@ class ConnectionExecutor(BaseExecutor):
         endpoint: EndpointInfo,
         ready: asyncio.Future[None],
         stream_name: str,
+        connection: _VPNConnection,
     ) -> None:
         try:
             while True:
@@ -447,6 +542,7 @@ class ConnectionExecutor(BaseExecutor):
                         stream=stream_name,
                         line=text,
                     )
+                    self._record_dns_servers(connection, text, endpoint)
                 upper = text.upper()
                 if "AUTH_FAILED" in upper:
                     raise RuntimeError("OpenVPN authentication failed")
@@ -459,6 +555,33 @@ class ConnectionExecutor(BaseExecutor):
             if not ready.done():
                 ready.set_exception(exc)
 
+    def _record_dns_servers(
+        self,
+        connection: _VPNConnection,
+        line: str,
+        endpoint: EndpointInfo,
+    ) -> None:
+        matches = _DNS_OPTION_PATTERN.findall(line)
+        if not matches:
+            return
+
+        existing = set(connection.dns_servers)
+        updated = False
+        for match in matches:
+            server = match.strip()
+            if server and server not in existing:
+                existing.add(server)
+                updated = True
+
+        if not updated:
+            return
+
+        connection.dns_servers = tuple(sorted(existing))
+        self.logger.debug(
+            "Captured VPN DNS servers",
+            endpoint=endpoint.endpoint_id,
+            dns_servers=connection.dns_servers,
+        )
     async def _monitor_vpn_process(
         self,
         process: aio_subprocess.Process,
