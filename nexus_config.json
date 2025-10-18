@@ -4,31 +4,27 @@
   "metrics_interval": 15,
   "port_map": {
     "8080": "US East",
-    "8081": "UK London"
+    "8081": "UK London",
+    "8090": "*"
   },
   "vpn_pool_roles": {
     "*": {
       "main": 1,
       "backup": 1,
       "discovery": 1,
-      "ports": {
-        "*": {
-          "main": 1
-        },
-        "8080": {
-          "main": 2
-        }
-      }
+      "rotation_interval": 900
     },
     "US East": {
+      "main": 3,
+      "backup": 1,
+      "discovery": 1,
+      "rotation_interval": 600
+    },
+    "UK London": {
       "main": 2,
       "backup": 1,
       "discovery": 1,
-      "ports": {
-        "8080": {
-          "main": 3
-        }
-      }
+      "rotation_interval": 600
     }
   },
   "metrics_server": {

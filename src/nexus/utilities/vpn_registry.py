@@ -115,18 +115,12 @@ class RoleAllocation:
 
 @dataclass(slots=True)
 class RegionRolePolicy:
-    """Role allocations for a region including port-specific overrides."""
+    """Role allocations for a region."""
 
     default: RoleAllocation
-    port_overrides: Dict[int, RoleAllocation] = field(default_factory=dict)
-    special_listeners: Optional[RoleAllocation] = None
 
     def clone(self) -> "RegionRolePolicy":
-        return RegionRolePolicy(
-            default=self.default.clone(),
-            port_overrides={port: alloc.clone() for port, alloc in self.port_overrides.items()},
-            special_listeners=self.special_listeners.clone() if self.special_listeners else None,
-        )
+        return RegionRolePolicy(default=self.default.clone())
 
 
 class VPNRegistry:
@@ -300,43 +294,24 @@ class VPNRegistry:
         if _RuntimeRegionRoleSettings is not None and isinstance(
             raw_region, _RuntimeRegionRoleSettings
         ):
+            port_overrides = getattr(raw_region, "port_overrides", {})
+            special = getattr(raw_region, "special_listeners", None)
+            if port_overrides or special:
+                raise ValueError(
+                    "port-specific role overrides are no longer supported"
+                )
             default = self._coerce_role_allocation(raw_region.default)
-            port_overrides = {
-                int(port): self._coerce_role_allocation(allocation)
-                for port, allocation in raw_region.port_overrides.items()
-            }
-            special = (
-                self._coerce_role_allocation(raw_region.special_listeners)
-                if raw_region.special_listeners
-                else None
-            )
-            return RegionRolePolicy(
-                default=default,
-                port_overrides=port_overrides,
-                special_listeners=special,
-            )
+            return RegionRolePolicy(default=default)
 
         if isinstance(raw_region, Mapping):
-            default = self._coerce_role_allocation(raw_region)
-            port_overrides: Dict[int, RoleAllocation] = {}
-            special: Optional[RoleAllocation] = None
-            ports_mapping = raw_region.get("ports") or raw_region.get("port_roles") or {}
-            if isinstance(ports_mapping, Mapping):
-                for port_key, port_value in ports_mapping.items():
-                    allocation = self._coerce_role_allocation(
-                        port_value, default_main=default.main
+            if any(key in raw_region for key in ("ports", "port_roles")):
+                ports_value = raw_region.get("ports") or raw_region.get("port_roles")
+                if ports_value:
+                    raise ValueError(
+                        "port-specific role overrides are not supported"
                     )
-                    try:
-                        port = int(str(port_key))
-                    except (TypeError, ValueError):
-                        special = allocation
-                        continue
-                    port_overrides[port] = allocation
-            return RegionRolePolicy(
-                default=default,
-                port_overrides=port_overrides,
-                special_listeners=special,
-            )
+            default = self._coerce_role_allocation(raw_region)
+            return RegionRolePolicy(default=default)
 
         return RegionRolePolicy(default=self._coerce_role_allocation(raw_region))
 
@@ -386,11 +361,6 @@ class VPNRegistry:
 
     def get_role_counts(self, region: str, *, port: Optional[int] = None) -> RoleAllocation:
         policy = self._resolve_role_policy(region)
-        if port is not None and policy.port_overrides:
-            if port in policy.port_overrides:
-                return policy.port_overrides[port].clone()
-        if port is not None and policy.special_listeners is not None:
-            return policy.special_listeners.clone()
         return policy.default.clone()
 
     @staticmethod

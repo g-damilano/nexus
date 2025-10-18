@@ -86,19 +86,10 @@ class RegionRoleSettings:
     """Configuration describing pool sizes for a region."""
 
     default: RoleCounts
-    port_overrides: Dict[int, RoleCounts] = field(default_factory=dict)
-    special_listeners: Optional[RoleCounts] = None
     rotation_interval: float = 60.0
 
     def to_dict(self) -> dict:
         payload = self.default.to_dict()
-        ports: Dict[str, dict] = {}
-        if self.special_listeners is not None:
-            ports["*"] = self.special_listeners.to_dict()
-        for port, counts in sorted(self.port_overrides.items()):
-            ports[str(port)] = counts.to_dict()
-        if ports:
-            payload["ports"] = ports
         payload["rotation_interval"] = float(self.rotation_interval)
         return payload
 
@@ -126,14 +117,14 @@ def _parse_vpn_pool_roles(raw_roles: Mapping[Any, Any]) -> Dict[str, RegionRoleS
 
 def _parse_region_role_settings(region: str, raw_region: Any) -> RegionRoleSettings:
     if isinstance(raw_region, RegionRoleSettings):
+        port_overrides = getattr(raw_region, "port_overrides", {})
+        special = getattr(raw_region, "special_listeners", None)
+        if port_overrides or special:
+            raise ValueError(
+                "port-specific role overrides are no longer supported"
+            )
         return RegionRoleSettings(
             default=RoleCounts.from_config(raw_region.default),
-            port_overrides={port: RoleCounts.from_config(counts) for port, counts in raw_region.port_overrides.items()},
-            special_listeners=(
-                RoleCounts.from_config(raw_region.special_listeners)
-                if raw_region.special_listeners
-                else None
-            ),
             rotation_interval=float(raw_region.rotation_interval),
         )
     if isinstance(raw_region, (int, float)):
@@ -144,39 +135,20 @@ def _parse_region_role_settings(region: str, raw_region: Any) -> RegionRoleSetti
     if not isinstance(raw_region, Mapping):
         raise ValueError("region configuration must be a mapping or integer")
 
+    if any(key in raw_region for key in ("ports", "port_roles")):
+        ports_value = raw_region.get("ports") or raw_region.get("port_roles")
+        if ports_value:
+            raise ValueError("port-specific role overrides are not supported")
+
     try:
         default_roles = RoleCounts.from_config(raw_region, default_main=1)
     except ValueError as exc:
         raise ValueError(f"invalid role counts: {exc}") from exc
 
-    port_overrides: Dict[int, RoleCounts] = {}
-    special_roles: Optional[RoleCounts] = None
-    raw_ports = raw_region.get("ports") or raw_region.get("port_roles") or {}
-    if isinstance(raw_ports, Mapping):
-        for port_key, port_value in raw_ports.items():
-            try:
-                port_roles = RoleCounts.from_config(port_value, default_main=default_roles.main)
-            except ValueError as exc:
-                raise ValueError(f"invalid port override '{port_key}': {exc}") from exc
-
-            try:
-                port = int(str(port_key))
-            except (TypeError, ValueError):
-                if special_roles is not None and special_roles != port_roles:
-                    raise ValueError(
-                        "conflicting role counts for special listeners"
-                    )
-                special_roles = port_roles
-                continue
-
-            port_overrides[port] = port_roles
-
     rotation_interval = float(raw_region.get("rotation_interval", 60.0))
 
     return RegionRoleSettings(
         default=default_roles,
-        port_overrides=port_overrides,
-        special_listeners=special_roles,
         rotation_interval=rotation_interval,
     )
 

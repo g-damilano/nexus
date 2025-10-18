@@ -87,6 +87,17 @@ class TestVPNRegistry(unittest.TestCase):
         self.assertEqual(len(limited_main), 1)
         self.assertEqual(limited_main[0].endpoint_id, allocations["main"][0].endpoint_id)
 
+    def test_role_policy_rejects_port_overrides(self) -> None:
+        role_config = {
+            "test-region": {
+                "main": 3,
+                "ports": {"8000": {"main": 4}},
+            }
+        }
+
+        with self.assertRaises(ValueError):
+            VPNRegistry(regions_dir=self.temp_dir, role_settings=role_config, dry_run=True)
+
 
 class TestVPNPopulator(unittest.TestCase):
     def setUp(self) -> None:

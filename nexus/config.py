@@ -65,14 +65,16 @@ LISTENER_HOST = _env_str('NEXUS_LISTENER_HOST', '127.0.0.1')
 DEFAULT_TIMEOUT = _env_int('NEXUS_DEFAULT_TIMEOUT', 10)
 VPN_LIBRARY_PATH = _env_str('VPN_LIBRARY_PATH', 'regions')  # relative path by default; override via env
 
-# Default VPN pool role allocations. The `*` region applies to any listener
-# without an explicit region-specific override. Backup and discovery pools are
-# pinned to a single connection each to ensure a hot standby and steady
-# discovery crawl, while operators size the main pool to match traffic volume.
+# Default VPN pool role allocations. The `*` region acts as a wildcard that is
+# applied to any listener lacking an explicit regional override. Backup and
+# discovery roles are fixed at a single tunnel so that every listener maintains
+# a hot standby and a continuous discovery probe, while operators adjust the
+# number of active "main" tunnels per listener to balance load.
 VPN_POOL_ROLES = {
     "*": {
         "main": 1,
         "backup": 1,
         "discovery": 1,
+        "rotation_interval": 900,
     }
 }
