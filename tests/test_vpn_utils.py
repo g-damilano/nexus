@@ -39,6 +39,54 @@ class TestVPNRegistry(unittest.TestCase):
         self.assertEqual(chosen.endpoint_id, endpoint.endpoint_id)
         self.assertGreaterEqual(chosen.current_score, 0.5)
 
+    def test_wildcard_region_merges_sorted_inventory(self) -> None:
+        other_dir = self.temp_dir / "other-region"
+        other_dir.mkdir(parents=True, exist_ok=True)
+        (other_dir / "10-0-0-1.ovpn").write_text("client\ndev tun\n")
+
+        registry = VPNRegistry(regions_dir=self.temp_dir, dry_run=True)
+        original = registry.get_endpoints("test-region", ordered=False)[0]
+        original.current_score = 0.4
+        secondary = registry.get_endpoints("other-region", ordered=False)[0]
+        secondary.current_score = 0.9
+
+        combined = registry.get_endpoints("*")
+        self.assertEqual(len(combined), 2)
+        self.assertEqual([endpoint.region for endpoint in combined], ["other-region", "test-region"])
+
+    def test_port_region_map_accepts_wildcard(self) -> None:
+        registry = VPNRegistry(
+            regions_dir=self.temp_dir,
+            port_region_map={8000: "*", 8001: "test-region"},
+            dry_run=True,
+        )
+        self.assertEqual(registry.resolve_region_for_port(8000), "*")
+        self.assertEqual(registry.resolve_region_for_port(8001), "test-region")
+
+    def test_role_allocations_with_sparse_inventory(self) -> None:
+        (self.region_dir / "5-6-7-8.ovpn").write_text("client\ndev tun\n")
+        role_config = {
+            "*": {"main": 1, "backup": 1, "discovery": 1},
+            "test-region": {"main": 2, "backup": 1, "discovery": 1},
+        }
+        registry = VPNRegistry(regions_dir=self.temp_dir, role_settings=role_config, dry_run=True)
+        endpoints = registry.get_endpoints("test-region", ordered=False)
+        endpoints[0].current_score = 0.9
+        endpoints[1].current_score = 0.5
+
+        counts = registry.get_role_counts("test-region")
+        self.assertEqual((counts.main, counts.backup, counts.discovery), (2, 1, 1))
+
+        allocations = registry.get_role_allocations("test-region")
+        self.assertEqual(len(allocations["main"]), 2)
+        self.assertEqual(allocations["main"][0].current_score, 0.9)
+        self.assertEqual(allocations["backup"][0].endpoint_id, allocations["main"][0].endpoint_id)
+        self.assertEqual(allocations["discovery"][0].endpoint_id, allocations["main"][0].endpoint_id)
+
+        limited_main = registry.get_role_slice("test-region", "main", count=1)
+        self.assertEqual(len(limited_main), 1)
+        self.assertEqual(limited_main[0].endpoint_id, allocations["main"][0].endpoint_id)
+
 
 class TestVPNPopulator(unittest.TestCase):
     def setUp(self) -> None:
