@@ -26,7 +26,7 @@ import tempfile
 from dataclasses import replace
 from pathlib import Path
 import types
-from typing import Iterable, Iterator
+from typing import Any, Iterable, Iterator
 
 try:
     import aiodns  # type: ignore[import]
@@ -202,9 +202,10 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--latency-threshold-ms",
         type=float,
+        default=None,
         help=(
             "Override the latency viability threshold (in ms) enforced by the "
-            "runtime. When omitted the controller default (400ms) is used."
+            "runtime. When omitted no latency limit is applied."
         ),
     )
     parser.add_argument(
@@ -273,6 +274,15 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="Abort if the VPN session does not report DNS servers in its logs.",
     )
     return parser.parse_args(argv)
+
+
+def _apply_latency_threshold(metadata: dict[str, Any], threshold: float | None) -> None:
+    """Update ``metadata`` with the optional latency viability threshold."""
+
+    if threshold is None:
+        metadata.pop("max_latency_ms", None)
+    else:
+        metadata["max_latency_ms"] = threshold
 
 
 def _fabricate_endpoint(
@@ -741,8 +751,7 @@ async def _run(argv: list[str]) -> int:
                             metadata["timeout_ms"] = args.timeout_ms
                         if args.connect_timeout_ms is not None:
                             metadata["connection_timeout_ms"] = args.connect_timeout_ms
-                        if args.latency_threshold_ms is not None:
-                            metadata["max_latency_ms"] = args.latency_threshold_ms
+                        _apply_latency_threshold(metadata, args.latency_threshold_ms)
                         if args.disable_verify_ssl:
                             metadata["verify_ssl"] = False
                         wrapped.setdefault("request", {}).setdefault("headers", {}).setdefault(
@@ -767,8 +776,9 @@ async def _run(argv: list[str]) -> int:
                                 "per_vpn_retry": 1,
                                 "retry_delay": 0.0,
                             }
-                            if args.latency_threshold_ms is not None:
-                                wrap_metadata["max_latency_ms"] = args.latency_threshold_ms
+                            _apply_latency_threshold(
+                                wrap_metadata, args.latency_threshold_ms
+                            )
                             transaction.update(
                                 {
                                     "region": endpoint.region,

@@ -6,6 +6,7 @@ import pytest
 
 from nexus import cli
 from nexus.runtime_config import RuntimeConfig
+from scripts.debug_vpn_flow import _apply_latency_threshold, _parse_args
 
 
 def test_parse_port_map_success():
@@ -118,3 +119,32 @@ def test_autorun_command_exits_after_clean_run(tmp_path, monkeypatch):
 
     assert exit_code == 0
     assert len(calls) == 1
+
+
+def test_apply_latency_threshold_sets_value():
+    metadata: dict[str, float] = {}
+    _apply_latency_threshold(metadata, 125.0)
+    assert metadata["max_latency_ms"] == 125.0
+
+
+def test_apply_latency_threshold_unsets_value():
+    metadata = {"max_latency_ms": 42.0}
+    _apply_latency_threshold(metadata, None)
+    assert "max_latency_ms" not in metadata
+
+
+def test_debug_vpn_flow_default_threshold_is_none():
+    args = _parse_args(["--username", "user", "--password", "pass"])
+    assert args.latency_threshold_ms is None
+
+
+def test_debug_vpn_flow_explicit_threshold_override():
+    args = _parse_args([
+        "--username",
+        "user",
+        "--password",
+        "pass",
+        "--latency-threshold-ms",
+        "275.5",
+    ])
+    assert args.latency_threshold_ms == pytest.approx(275.5)
