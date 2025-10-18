@@ -287,6 +287,8 @@ class ConnectionExecutor(BaseExecutor):
 
             async def _issue_request(
                 connector_override: aiohttp.BaseConnector | None,
+                *,
+                allow_redirects_override: Optional[bool] = None,
             ) -> Dict[str, Any]:
                 session_kwargs = {"timeout": timeout}
                 if connector_override is not None:
@@ -298,7 +300,11 @@ class ConnectionExecutor(BaseExecutor):
                         url,
                         data=body_bytes if body_bytes else None,
                         headers=request_headers,
-                        allow_redirects=follow_redirect,
+                        allow_redirects=(
+                            follow_redirect
+                            if allow_redirects_override is None
+                            else allow_redirects_override
+                        ),
                         auth=auth,
                         ssl=ssl,
                     ) as response:
@@ -324,6 +330,29 @@ class ConnectionExecutor(BaseExecutor):
 
             try:
                 return await _issue_request(connector)
+            except client_exceptions.TooManyRedirects as redirect_exc:
+                redirect_history = [
+                    {
+                        "status": entry.status,
+                        "location": entry.headers.get("Location"),
+                        "url": str(entry.url),
+                    }
+                    for entry in getattr(redirect_exc, "history", []) or []
+                ]
+                self.logger.warning(
+                    "Too many redirects encountered",
+                    transaction_id=transaction_id,
+                    endpoint=endpoint.endpoint_id,
+                    redirect_count=len(redirect_history),
+                    redirect_history=redirect_history,
+                )
+                if follow_redirect:
+                    request_snapshot["follow_redirect"] = False
+                    return await _issue_request(
+                        connector,
+                        allow_redirects_override=False,
+                    )
+                raise
             except client_exceptions.ClientConnectorDNSError as dns_exc:
                 if connector is not None or attempted_custom_dns:
                     self.logger.error(
