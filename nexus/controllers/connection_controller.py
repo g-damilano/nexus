@@ -18,7 +18,7 @@ from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 
 class ConnectionController(BaseController):
     queue_policy = QueuePolicy(max_size=200, concurrency=8, backpressure="drop")
-    latency_viability_threshold_ms = 400.0
+    latency_viability_threshold_ms: Optional[float] = None
 
     def __init__(
         self,
@@ -148,11 +148,17 @@ class ConnectionController(BaseController):
                 continue
 
             latency_ms = round((time.perf_counter() - start_perf) * 1000, 3)
-            threshold = float(
-                metadata.get("max_latency_ms", self.latency_viability_threshold_ms)
-            )
+            threshold_raw = metadata.get("max_latency_ms")
+            if threshold_raw is not None:
+                threshold: Optional[float] = float(threshold_raw)
+            elif self.latency_viability_threshold_ms is not None:
+                threshold = float(self.latency_viability_threshold_ms)
+            else:
+                threshold = None
+
             if (
                 result.get("status") == "success"
+                and threshold is not None
                 and threshold > 0
                 and latency_ms > threshold
             ):
