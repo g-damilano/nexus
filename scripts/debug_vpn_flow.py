@@ -581,31 +581,33 @@ async def _run(argv: list[str]) -> int:
                 print("[+] Initialising synthetic environment...")
                 try:
                     await runtime._warm_initial_connections()
-            except Exception as exc:  # pragma: no cover - diagnostic surface
-                print(f"[!] Warm-up failed: {exc}")
-            else:
-                if endpoint.endpoint_id in runtime.connection_executor._connections:
-                    warm_success = True
-                    print(f"[+] Warm-up succeeded for endpoint {endpoint.endpoint_id}")
-                    connection = runtime.connection_executor._connections.get(
-                        endpoint.endpoint_id
-                    )
-                    if connection and connection.dns_servers:
-                        dns_summary = ", ".join(connection.dns_servers)
-                        print(f"[+] Captured VPN DNS servers: {dns_summary}")
-                    elif connection:
-                        print(
-                            "[!] VPN connection did not expose DNS servers in OpenVPN output."
-                        )
-                        if args.require_vpn_dns:
-                            print(
-                                "[!] Exiting because --require-vpn-dns was provided and no servers were captured."
-                            )
-                            return 1
+                except Exception as exc:  # pragma: no cover - diagnostic surface
+                    print(f"[!] Warm-up failed: {exc}")
                 else:
-                    print(
-                        "[!] Warm-up completed but the executor did not record an active connection."
-                    )
+                    if endpoint.endpoint_id in runtime.connection_executor._connections:
+                        warm_success = True
+                        print(
+                            f"[+] Warm-up succeeded for endpoint {endpoint.endpoint_id}"
+                        )
+                        connection = runtime.connection_executor._connections.get(
+                            endpoint.endpoint_id
+                        )
+                        if connection and connection.dns_servers:
+                            dns_summary = ", ".join(connection.dns_servers)
+                            print(f"[+] Captured VPN DNS servers: {dns_summary}")
+                        elif connection:
+                            print(
+                                "[!] VPN connection did not expose DNS servers in OpenVPN output."
+                            )
+                            if args.require_vpn_dns:
+                                print(
+                                    "[!] Exiting because --require-vpn-dns was provided and no servers were captured."
+                                )
+                                return 1
+                    else:
+                        print(
+                            "[!] Warm-up completed but the executor did not record an active connection."
+                        )
 
             if warm_success and ping_hosts:
                 for host in ping_hosts:
