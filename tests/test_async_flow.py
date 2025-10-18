@@ -117,6 +117,7 @@ class FakeRegistry:
 class FakeConnectionExecutor:
     def __init__(self, outcomes):
         self.outcomes = list(outcomes)
+        self.dry_run = False
 
     async def perform_connection(self, transaction, endpoint):
         if not self.outcomes:
@@ -127,6 +128,9 @@ class FakeConnectionExecutor:
         result = dict(outcome)
         result.setdefault("endpoint", endpoint.endpoint_id)
         return result
+
+    async def disconnect(self, _endpoint):  # pragma: no cover - simple stub
+        return None
 
 
 class StubDBHandler:
@@ -188,8 +192,20 @@ def test_connection_controller_retries_and_updates_scoring():
 
 async def _run_connection_controller_test():
     endpoints = [
-        EndpointInfo(endpoint_id="region:one", region="region", ovpn_path=Path("one.ovpn"), hostname="one"),
-        EndpointInfo(endpoint_id="region:two", region="region", ovpn_path=Path("two.ovpn"), hostname="two"),
+        EndpointInfo(
+            endpoint_id="region:one",
+            region="region",
+            ovpn_path=Path("one.ovpn"),
+            hostname="one",
+            current_score=1.0,
+        ),
+        EndpointInfo(
+            endpoint_id="region:two",
+            region="region",
+            ovpn_path=Path("two.ovpn"),
+            hostname="two",
+            current_score=0.5,
+        ),
     ]
     registry = FakeRegistry(endpoints)
     tracer = StubConnectionTracer()
