@@ -200,6 +200,14 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="Connect timeout (in ms) applied to the real transaction.",
     )
     parser.add_argument(
+        "--latency-threshold-ms",
+        type=float,
+        help=(
+            "Override the latency viability threshold (in ms) enforced by the "
+            "runtime. When omitted the controller default (400ms) is used."
+        ),
+    )
+    parser.add_argument(
         "--disable-verify-ssl",
         action="store_true",
         help="Disable TLS certificate verification for the real transaction.",
@@ -292,14 +300,37 @@ def _parse_headers(values: Iterable[str]) -> dict[str, str]:
     return headers
 
 
-async def _ping_host(host: str, count: int) -> bool:
-    print(f"[+] Pinging {host} ({count} packets)...")
+async def _ping_host(host: str, count: int, *, interface: str | None = None) -> bool:
+    host_display = host
+    if interface:
+        print(
+            f"[+] Pinging {host_display} ({count} packets) via interface {interface}..."
+        )
+    else:
+        print(f"[+] Pinging {host_display} ({count} packets)...")
+
     try:
+        ip = ipaddress.ip_address(host)
+        is_ipv6 = ip.version == 6
+    except ValueError:
+        is_ipv6 = False
+
+    try:
+        binary: list[str]
+        if is_ipv6 and shutil.which("ping6"):
+            binary = ["ping6"]
+        else:
+            binary = ["ping"]
+            if is_ipv6:
+                binary.append("-6")
+
+        command = [*binary, "-c", str(max(count, 1))]
+        if interface:
+            command.extend(["-I", interface])
+        command.append(host)
+
         process = await asyncio.create_subprocess_exec(
-            "ping",
-            "-c",
-            str(max(count, 1)),
-            host,
+            *command,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
         )
@@ -313,9 +344,11 @@ async def _ping_host(host: str, count: int) -> bool:
     if stderr:
         print(stderr.decode("utf-8", errors="ignore"))
     if process.returncode == 0:
-        print(f"[+] ping {host} succeeded.")
+        print(f"[+] ping {host_display} succeeded.")
         return True
-    print(f"[!] ping {host} failed with exit code {process.returncode}.")
+    print(
+        f"[!] ping {host_display} failed with exit code {process.returncode}."
+    )
     return False
 
 
@@ -609,10 +642,6 @@ async def _run(argv: list[str]) -> int:
                             "[!] Warm-up completed but the executor did not record an active connection."
                         )
 
-            if warm_success and ping_hosts:
-                for host in ping_hosts:
-                    await _ping_host(host, args.ping_count)
-
             connection = None
             if warm_success:
                 connection = runtime.connection_executor._connections.get(
@@ -630,6 +659,20 @@ async def _run(argv: list[str]) -> int:
                             "[+] Clearing captured VPN DNS servers to force system resolver usage."
                         )
                     connection.dns_servers = tuple()  # type: ignore[assignment]
+
+            vpn_interface: str | None = None
+            if connection is not None:
+                vpn_interface = getattr(connection, "interface_name", None)
+                if vpn_interface:
+                    print(f"[+] VPN interface: {vpn_interface}")
+                elif args.real_openvpn:
+                    print(
+                        "[!] Unable to determine VPN interface from OpenVPN output."
+                    )
+
+            if warm_success and ping_hosts:
+                for host in ping_hosts:
+                    await _ping_host(host, args.ping_count, interface=vpn_interface)
 
             if warm_success and not args.skip_dns_diagnostics:
                 if not dns_host and target_url is not None:
@@ -698,6 +741,8 @@ async def _run(argv: list[str]) -> int:
                             metadata["timeout_ms"] = args.timeout_ms
                         if args.connect_timeout_ms is not None:
                             metadata["connection_timeout_ms"] = args.connect_timeout_ms
+                        if args.latency_threshold_ms is not None:
+                            metadata["max_latency_ms"] = args.latency_threshold_ms
                         if args.disable_verify_ssl:
                             metadata["verify_ssl"] = False
                         wrapped.setdefault("request", {}).setdefault("headers", {}).setdefault(
@@ -717,15 +762,18 @@ async def _run(argv: list[str]) -> int:
                             )
                         else:
                             transaction = dict(payload)
+                            wrap_metadata = {
+                                "transaction_retries": 1,
+                                "per_vpn_retry": 1,
+                                "retry_delay": 0.0,
+                            }
+                            if args.latency_threshold_ms is not None:
+                                wrap_metadata["max_latency_ms"] = args.latency_threshold_ms
                             transaction.update(
                                 {
                                     "region": endpoint.region,
                                     "proxy_port_route": args.port,
-                                    "wrap_metadata": {
-                                        "transaction_retries": 1,
-                                        "per_vpn_retry": 1,
-                                        "retry_delay": 0.0,
-                                    },
+                                    "wrap_metadata": wrap_metadata,
                                 }
                             )
                             result = await controller.queue_transaction(transaction)

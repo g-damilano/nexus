@@ -31,6 +31,8 @@ from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.async_tools import QueuePolicy
 
 _DNS_OPTION_PATTERN = re.compile(r"dhcp-option\s+DNS\s+([0-9a-fA-F:.]+)", re.IGNORECASE)
+_TUN_DEVICE_PATTERN = re.compile(r"TUN/TAP device\s+([^\s]+)\s+opened", re.IGNORECASE)
+_NET_IFACE_PATTERN = re.compile(r"net_iface\s*=\s*['\"]?([A-Za-z0-9_.:-]+)", re.IGNORECASE)
 
 
 @dataclass(slots=True)
@@ -44,6 +46,7 @@ class _VPNConnection:
     work_dir: Path
     auth_file: Path
     dns_servers: Tuple[str, ...] = ()
+    interface_name: Optional[str] = None
 
 
 class ConnectionExecutor(BaseExecutor):
@@ -323,13 +326,12 @@ class ConnectionExecutor(BaseExecutor):
                 return await _issue_request(connector)
             except client_exceptions.ClientConnectorDNSError as dns_exc:
                 if connector is not None or attempted_custom_dns:
-                    self.logger.warning(
-                        "DNS lookup failed with custom resolver, retrying with system",
+                    self.logger.error(
+                        "DNS lookup failed via VPN resolver",
                         endpoint=endpoint.endpoint_id,
                         dns_servers=list(dns_candidates),
                         error=str(dns_exc),
                     )
-                    return await _issue_request(None)
                 raise
         except (asyncio.TimeoutError, ClientError) as exc:
             latency_ms = round((time.perf_counter() - start) * 1000, 3)
@@ -585,6 +587,7 @@ class ConnectionExecutor(BaseExecutor):
                         stream=stream_name,
                         line=text,
                     )
+                    self._record_interface_name(connection, text, endpoint)
                     self._record_dns_servers(connection, text, endpoint)
                 upper = text.upper()
                 if "AUTH_FAILED" in upper:
@@ -624,6 +627,29 @@ class ConnectionExecutor(BaseExecutor):
             "Captured VPN DNS servers",
             endpoint=endpoint.endpoint_id,
             dns_servers=connection.dns_servers,
+        )
+
+    def _record_interface_name(
+        self,
+        connection: _VPNConnection,
+        line: str,
+        endpoint: EndpointInfo,
+    ) -> None:
+        if connection.interface_name:
+            return
+        match = _TUN_DEVICE_PATTERN.search(line)
+        if not match:
+            match = _NET_IFACE_PATTERN.search(line)
+        if not match:
+            return
+        interface = match.group(1).strip()
+        if not interface:
+            return
+        connection.interface_name = interface
+        self.logger.debug(
+            "Captured VPN interface",
+            endpoint=endpoint.endpoint_id,
+            interface=interface,
         )
     async def _monitor_vpn_process(
         self,

@@ -29,6 +29,7 @@ def _stub_connection(
     *,
     ready: asyncio.Future[None] | None = None,
     dns_servers: tuple[str, ...] = (),
+    interface_name: str | None = None,
 ) -> _VPNConnection:
     loop = asyncio.get_running_loop()
     ready_future = ready or loop.create_future()
@@ -66,6 +67,7 @@ def _stub_connection(
         work_dir=work_dir,
         auth_file=auth_file,
         dns_servers=dns_servers,
+        interface_name=interface_name,
     )
 
 
@@ -149,6 +151,30 @@ async def test_perform_connection_handles_missing_log_helper(
 
     assert result["status"] == "success"
     assert result["endpoint"] == endpoint.endpoint_id
+
+
+@pytest.mark.asyncio
+async def test_record_interface_name_from_openvpn_output(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "vpn-host")
+    connection = _stub_connection(tmp_path)
+
+    executor._record_interface_name(
+        connection,
+        "TUN/TAP device tun123 opened",
+        endpoint,
+    )
+
+    assert connection.interface_name == "tun123"
+
+    # Subsequent log lines should not override the captured interface.
+    executor._record_interface_name(
+        connection,
+        "net_iface = tun456",
+        endpoint,
+    )
+
+    assert connection.interface_name == "tun123"
 
 
 def test_build_target_url_prefers_absolute_path(tmp_path: Path) -> None:
@@ -431,7 +457,7 @@ async def test_execute_connection_handles_resolver_failure(
 
 
 @pytest.mark.asyncio
-async def test_execute_connection_retries_with_system_dns(
+async def test_execute_connection_raises_when_vpn_dns_fails(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
@@ -539,10 +565,11 @@ async def test_execute_connection_retries_with_system_dns(
         },
     }
 
-    result = await executor._execute_connection(transaction, endpoint)
+    with pytest.raises(RuntimeError) as excinfo:
+        await executor._execute_connection(transaction, endpoint)
 
-    assert result["status_code"] == 204
-    assert result["body"] == b"ok"
+    message = str(excinfo.value).lower()
+    assert "cannot connect to host" in message
     assert captured_nameservers == connection.dns_servers
     assert first_attempt["pending"] is False
     assert len(connector_instances) == 1
