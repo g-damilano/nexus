@@ -8,7 +8,12 @@ import os
 from pathlib import Path
 from typing import Dict, Iterable, Optional
 
-from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
+from nexus.config import (
+    LISTENER_HOST,
+    PROXY_PORTS,
+    PROXY_PORT_REDISTRIBUTION,
+    VPN_POOL_ROLES,
+)
 from nexus.logger import get_logger
 from nexus.proxy.proxy_controller import ProxyController
 from nexus.proxy.proxy_listener import ProxyListener
@@ -42,6 +47,8 @@ class NexusRuntime:
         host: str = LISTENER_HOST,
         port_map: Optional[Dict[int, str]] = None,
         port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
+        vpn_pool_roles: Optional[Dict[str, Dict[str, int]]] = None,
+        port_roles: Optional[Dict[int, Dict[str, int]]] = None,
         dry_run: bool = True,
         metrics_interval: float = 30.0,
         db_handler: Optional[DBHandler] = None,
@@ -59,6 +66,13 @@ class NexusRuntime:
             int(ingress): tuple(int(port) for port in targets)
             for ingress, targets in (port_redistribution or PROXY_PORT_REDISTRIBUTION).items()
             if targets
+        }
+        self.vpn_pool_roles = {
+            str(region): dict(counts)
+            for region, counts in (vpn_pool_roles or VPN_POOL_ROLES).items()
+        }
+        self.port_roles = {
+            int(port): dict(counts) for port, counts in (port_roles or {}).items()
         }
         self.dry_run = dry_run
         self.metrics_interval = metrics_interval
@@ -309,6 +323,8 @@ class NexusRuntime:
             host=cfg.host,
             port_map=cfg.port_map,
             port_redistribution=cfg.port_redistribution,
+            vpn_pool_roles=cfg.vpn_pool_roles,
+            port_roles=cfg.port_roles,
             dry_run=cfg.dry_run,
             metrics_interval=cfg.metrics_interval,
             enable_metrics_server=cfg.metrics_server.enabled,

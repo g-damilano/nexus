@@ -64,3 +64,11 @@ PROXY_PORT_REDISTRIBUTION = {}
 LISTENER_HOST = _env_str('NEXUS_LISTENER_HOST', '127.0.0.1')
 DEFAULT_TIMEOUT = _env_int('NEXUS_DEFAULT_TIMEOUT', 10)
 VPN_LIBRARY_PATH = _env_str('VPN_LIBRARY_PATH', 'regions')  # relative path by default; override via env
+
+# Default connection role counts per region. The special "*" entry acts as the
+# fallback for listeners without an explicit override. Backup and discovery
+# controllers remain fixed at a single instance across regions to preserve
+# existing runtime heuristics.
+VPN_POOL_ROLES = {
+    "*": {"main": 2, "backup": 1, "discovery": 1},
+}

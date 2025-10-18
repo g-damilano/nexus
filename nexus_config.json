@@ -6,6 +6,30 @@
     "8080": "US East",
     "8081": "EU London"
   },
+  "port_roles": {
+    "8080": {
+      "main": 3,
+      "backup": 1,
+      "discovery": 1
+    },
+    "8081": {
+      "main": 2,
+      "backup": 1,
+      "discovery": 1
+    }
+  },
+  "vpn_pool_roles": {
+    "*": {
+      "main": 2,
+      "backup": 1,
+      "discovery": 1
+    },
+    "US East": {
+      "main": 4,
+      "backup": 1,
+      "discovery": 1
+    }
+  },
   "metrics_server": {
     "enabled": true,
     "host": "0.0.0.0",

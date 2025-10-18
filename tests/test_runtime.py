@@ -34,6 +34,8 @@ def test_runtime_from_config_propagates_port_map(tmp_path: Path):
                 "dry_run": True,
                 "metrics_interval": 15,
                 "port_map": {"8080": "US-East"},
+                "port_roles": {"8080": {"main": 3}},
+                "vpn_pool_roles": {"US-East": {"main": 4}},
                 "credentials": {"entries": []},
             }
         ),
@@ -41,6 +43,9 @@ def test_runtime_from_config_propagates_port_map(tmp_path: Path):
     )
 
     runtime = NexusRuntime.from_config(config_path)
+
+    assert runtime.vpn_pool_roles["US-East"]["main"] == 4
+    assert runtime.port_roles[8080]["main"] == 3
 
 def test_runtime_port_map_normalises_region_aliases(tmp_path, monkeypatch) -> None:
     regions_dir = tmp_path / "regions"

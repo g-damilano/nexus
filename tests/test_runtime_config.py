@@ -137,3 +137,32 @@ def test_runtime_config_parses_vpn_dns_fallback(tmp_path: Path) -> None:
 
     cfg = RuntimeConfig.load(path)
     assert cfg.vpn_dns_fallback == ("8.8.8.8", "1.1.1.1")
+
+
+def test_runtime_config_role_overrides(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "port_map": {"8080": "US East"},
+            "vpn_pool_roles": {"US East": {"main": 5}},
+            "port_roles": {"8080": {"main": 3}},
+        },
+    )
+
+    cfg = RuntimeConfig.load(path)
+
+    assert cfg.vpn_pool_roles["US East"] == {"main": 5, "backup": 1, "discovery": 1}
+    assert cfg.vpn_pool_roles["*"]["backup"] == 1
+    assert cfg.port_roles[8080] == {"main": 3, "backup": 1, "discovery": 1}
+
+
+def test_runtime_config_rejects_invalid_backup(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_pool_roles": {"US East": {"main": 3, "backup": 2}},
+        },
+    )
+
+    with pytest.raises(ValueError):
+        RuntimeConfig.load(path)

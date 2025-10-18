@@ -6,9 +6,14 @@ import os
 import ipaddress
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, Mapping, Optional, Tuple
 
-from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
+from nexus.config import (
+    LISTENER_HOST,
+    PROXY_PORTS,
+    PROXY_PORT_REDISTRIBUTION,
+    VPN_POOL_ROLES,
+)
 from nexus.utilities.secrets import SecretDecryptionError, decrypt_secret
 
 
@@ -39,6 +44,10 @@ class RuntimeConfig:
     port_redistribution: Dict[int, list[int]] = field(
         default_factory=lambda: {int(k): [int(v) for v in values] for k, values in PROXY_PORT_REDISTRIBUTION.items()}
     )
+    vpn_pool_roles: Dict[str, Dict[str, int]] = field(
+        default_factory=lambda: {region: dict(counts) for region, counts in VPN_POOL_ROLES.items()}
+    )
+    port_roles: Dict[int, Dict[str, int]] = field(default_factory=dict)
     metrics_server: MetricsServerConfig = field(default_factory=MetricsServerConfig)
     credentials: Dict[str, Tuple[str, str]] = field(default_factory=dict)
     vpn_dns_fallback: Tuple[str, ...] = field(default_factory=tuple)
@@ -78,6 +87,94 @@ class RuntimeConfig:
             host=str(metrics_data.get("host", "127.0.0.1")),
             port=int(metrics_data.get("port", 8001)),
         )
+
+        default_role_templates: Dict[str, Dict[str, int]] = {}
+
+        def _normalise_role_counts(
+            location: str,
+            raw_counts: Mapping[str, Any] | None,
+            *,
+            defaults: Mapping[str, Any] | None,
+        ) -> Dict[str, int]:
+            counts: Dict[str, int] = {}
+            if defaults:
+                for role, value in defaults.items():
+                    if role not in {"main", "backup", "discovery"}:
+                        continue
+                    try:
+                        counts[role] = int(value)
+                    except (TypeError, ValueError) as exc:  # pragma: no cover - defensive
+                        raise ValueError(
+                            f"{location} default for role '{role}' must be an integer"
+                        ) from exc
+            if raw_counts:
+                for role, value in raw_counts.items():
+                    if role not in {"main", "backup", "discovery"}:
+                        continue
+                    try:
+                        counts[role] = int(value)
+                    except (TypeError, ValueError) as exc:
+                        raise ValueError(
+                            f"{location} value for role '{role}' must be an integer"
+                        ) from exc
+            for fixed in ("backup", "discovery"):
+                value = counts.get(fixed)
+                if value is None:
+                    counts[fixed] = 1
+                    continue
+                if value != 1:
+                    raise ValueError(f"{location} '{fixed}' role count must be exactly 1")
+            main_count = counts.get("main")
+            if main_count is None:
+                raise ValueError(f"{location} must define a 'main' role count")
+            if main_count <= 0:
+                raise ValueError(f"{location} 'main' role count must be positive")
+            counts["main"] = main_count
+            counts.setdefault("backup", 1)
+            counts.setdefault("discovery", 1)
+            return counts
+
+        for region, template in VPN_POOL_ROLES.items():
+            default_role_templates[region] = _normalise_role_counts(
+                f"default vpn_pool_roles[{region}]",
+                template,
+                defaults=None,
+            )
+
+        raw_region_roles = data.get("vpn_pool_roles") or {}
+        vpn_pool_roles: Dict[str, Dict[str, int]] = {}
+        for region, template in default_role_templates.items():
+            vpn_pool_roles[region] = dict(template)
+        for region, raw_counts in raw_region_roles.items():
+            if not isinstance(raw_counts, Mapping):
+                raise ValueError(f"vpn_pool_roles[{region}] must be an object")
+            defaults = default_role_templates.get(region) or default_role_templates.get("*")
+            vpn_pool_roles[region] = _normalise_role_counts(
+                f"vpn_pool_roles[{region}]",
+                raw_counts,
+                defaults=defaults,
+            )
+
+        raw_port_roles = data.get("port_roles") or {}
+        port_roles: Dict[int, Dict[str, int]] = {}
+        for key, raw_counts in raw_port_roles.items():
+            try:
+                port = int(key)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"Port role key '{key}' is not a valid integer") from exc
+            if not isinstance(raw_counts, Mapping):
+                raise ValueError(f"port_roles[{port}] must be an object")
+            region_defaults: Mapping[str, int] | None = None
+            region = port_map.get(port)
+            if region and region in vpn_pool_roles:
+                region_defaults = vpn_pool_roles[region]
+            elif "*" in vpn_pool_roles:
+                region_defaults = vpn_pool_roles["*"]
+            port_roles[port] = _normalise_role_counts(
+                f"port_roles[{port}]",
+                raw_counts,
+                defaults=region_defaults,
+            )
 
         fallback_dns: list[str] = []
         for raw_entry in data.get("vpn_dns_fallback", []) or []:
@@ -162,6 +259,10 @@ class RuntimeConfig:
                 int(k): [int(v) for v in values]
                 for k, values in PROXY_PORT_REDISTRIBUTION.items()
             },
+            vpn_pool_roles=vpn_pool_roles or {
+                region: dict(counts) for region, counts in default_role_templates.items()
+            },
+            port_roles=port_roles,
             metrics_server=metrics_config,
             credentials=credentials,
             vpn_dns_fallback=tuple(fallback_dns),
@@ -178,6 +279,12 @@ class RuntimeConfig:
             "port_redistribution": {
                 str(ingress): [int(port) for port in targets]
                 for ingress, targets in sorted(self.port_redistribution.items())
+            },
+            "vpn_pool_roles": {
+                region: dict(counts) for region, counts in sorted(self.vpn_pool_roles.items())
+            },
+            "port_roles": {
+                str(port): dict(counts) for port, counts in sorted(self.port_roles.items())
             },
             "metrics_server": self.metrics_server.to_dict(),
             "vpn_dns_fallback": list(self.vpn_dns_fallback),

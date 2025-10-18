@@ -39,3 +39,11 @@ LISTENER_HOST = '127.0.0.1'
 DEFAULT_TIMEOUT = 10
 import os
 VPN_LIBRARY_PATH = os.environ.get('VPN_LIBRARY_PATH', 'regions')  # relative path by default; override via env
+
+# Default connection role counts per region. The special "*" entry is used as a
+# fallback for ports or regions that do not declare an explicit override. The
+# architecture currently expects exactly one backup and one discovery
+# controller, so those counts remain fixed at 1 across the fleet.
+VPN_POOL_ROLES = {
+    "*": {"main": 2, "backup": 1, "discovery": 1},
+}
