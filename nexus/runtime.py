@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import random
 from pathlib import Path
 from typing import Dict, Iterable, Optional
 
@@ -13,7 +14,7 @@ from nexus.proxy.proxy_listener import ProxyListener
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
 from nexus.utilities.credentials_store import CredentialsStore
-from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
+from nexus.utilities.vpn_registry import VPNRegistry
 from nexus.utilities.logger import Logger
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.database.db_handler import DBHandler, DBMapper
@@ -189,39 +190,62 @@ class NexusRuntime:
         if self.dry_run:
             return
 
-        endpoints: list[EndpointInfo] = []
-        seen: set[str] = set()
-        for region in {region for region in self.port_map.values() if region}:
-            for endpoint in self.vpn_registry.get_endpoints(region):
-                if endpoint.endpoint_id not in seen:
-                    endpoints.append(endpoint)
-                    seen.add(endpoint.endpoint_id)
-                    break
-
-        if not endpoints:
+        regions = {region for region in self.port_map.values() if region}
+        if not regions:
             return
 
         self.logger.info(
             "Warming VPN connections",
-            count=len(endpoints),
+            count=len(regions),
         )
 
-        results = await asyncio.gather(
-            *(self.connection_executor.connect(endpoint) for endpoint in endpoints),
-            return_exceptions=True,
-        )
-
-        for endpoint, result in zip(endpoints, results):
-            if isinstance(result, Exception):
-                self.logger.error(
-                    "Failed to warm VPN connection",
-                    endpoint=endpoint.endpoint_id,
-                    error=str(result),
+        for region in sorted(regions):
+            endpoints = self.vpn_registry.get_endpoints(region)
+            if not endpoints:
+                self.logger.warning(
+                    "No VPN endpoints configured for warm-up",
+                    region=region,
                 )
-            else:
+                continue
+
+            last_error: Exception | None = None
+            warmed = False
+            attempts = 0
+            seen_endpoint_ids: set[str] = set()
+            total = len(endpoints)
+            max_attempts = max(total * 3, total)
+
+            while attempts < max_attempts:
+                endpoint = random.choice(endpoints)
+                try:
+                    await self.connection_executor.connect(endpoint)
+                except Exception as exc:  # pragma: no cover - logged for diagnostics
+                    last_error = exc
+                    self.logger.error(
+                        "Failed to warm VPN connection",
+                        endpoint=endpoint.endpoint_id,
+                        region=region,
+                        error=str(exc),
+                    )
+                    attempts += 1
+                    seen_endpoint_ids.add(endpoint.endpoint_id)
+                    continue
+
                 self.logger.debug(
                     "Warmed VPN endpoint",
                     endpoint=endpoint.endpoint_id,
+                    region=region,
+                )
+                warmed = True
+                break
+
+            if not warmed:
+                self.logger.error(
+                    "Exhausted VPN warm-up candidates without success",
+                    region=region,
+                    error=str(last_error) if last_error else None,
+                    attempts=attempts,
+                    attempted_endpoints=sorted(seen_endpoint_ids),
                 )
 
     async def _metrics_loop(self) -> None:

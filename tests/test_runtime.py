@@ -1,6 +1,7 @@
 """Tests for the Nexus runtime orchestration helpers."""
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 from pathlib import Path
 import types
@@ -9,6 +10,7 @@ import pytest
 from aiohttp import ClientSession, web
 
 from nexus.runtime import NexusRuntime
+import nexus.runtime as nexus_runtime
 from nexus.proxy.proxy_controller import ProxyController
 import nexus.config as nexus_config
 import nexus.utilities.vpn_registry as vpn_registry
@@ -53,6 +55,63 @@ def test_runtime_port_map_normalises_region_aliases(tmp_path, monkeypatch) -> No
     runtime = NexusRuntime(port_map={8080: "us-east"}, dry_run=True)
 
     assert runtime.vpn_registry.resolve_region_for_port(8080) == region_name
+
+
+@pytest.mark.asyncio
+async def test_warm_initial_connections_randomised_selection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = NexusRuntime(port_map={1080: "demo"}, dry_run=False, enable_metrics_server=False)
+
+    primary_path = tmp_path / "primary.ovpn"
+    backup_path = tmp_path / "backup.ovpn"
+    primary_path.write_text("client\n", encoding="utf-8")
+    backup_path.write_text("client\n", encoding="utf-8")
+
+    primary = EndpointInfo(
+        endpoint_id="demo:primary",
+        region="demo",
+        ovpn_path=primary_path,
+        hostname="primary",
+        current_score=10.0,
+    )
+    backup = EndpointInfo(
+        endpoint_id="demo:backup",
+        region="demo",
+        ovpn_path=backup_path,
+        hostname="backup",
+        current_score=9.0,
+    )
+
+    runtime.vpn_registry._endpoints = defaultdict(list, {"demo": [primary, backup]})
+    runtime.vpn_registry._endpoint_index = {
+        primary.endpoint_id: primary,
+        backup.endpoint_id: backup,
+    }
+    runtime.vpn_registry.port_region_map = {1080: "demo"}
+
+    sequence = [primary, primary, backup]
+
+    def choice_stub(options):
+        return sequence.pop(0)
+
+    monkeypatch.setattr(nexus_runtime.random, "choice", choice_stub)
+
+    calls: list[str] = []
+
+    async def connect_stub(self, endpoint: EndpointInfo) -> None:
+        calls.append(endpoint.endpoint_id)
+        if endpoint is primary:
+            raise RuntimeError("vpn failure")
+
+    runtime.connection_executor.connect = types.MethodType(
+        connect_stub,
+        runtime.connection_executor,
+    )
+
+    await runtime._warm_initial_connections()
+
+    assert calls == ["demo:primary", "demo:primary", "demo:backup"]
 
 
 @pytest.mark.asyncio
