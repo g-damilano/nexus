@@ -6,7 +6,18 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import re
 from pathlib import Path
-from typing import Deque, Dict, Iterable, List, Optional
+from typing import Any, Deque, Dict, Iterable, List, Mapping, Optional
+
+try:  # pragma: no cover - optional import for richer configuration support
+    from nexus.runtime_config import (
+        RegionRoleSettings as _RuntimeRegionRoleSettings,
+        RoleCounts as _RuntimeRoleCounts,
+        default_vpn_pool_roles as _runtime_default_vpn_pool_roles,
+    )
+except Exception:  # pragma: no cover - runtime_config not available during docs
+    _RuntimeRegionRoleSettings = None
+    _RuntimeRoleCounts = None
+    _runtime_default_vpn_pool_roles = None
 
 from nexus.config import PROXY_PORTS, REGIONS_DIR
 from .logger import get_logger
@@ -85,6 +96,39 @@ class EndpointInfo:
     last_used: Optional[float] = None
 
 
+@dataclass(slots=True)
+class RoleAllocation:
+    """Role allocation counts for an endpoint pool."""
+
+    main: int = 1
+    backup: int = 1
+    discovery: int = 1
+
+    def __post_init__(self) -> None:
+        self.main = max(0, int(self.main))
+        self.backup = max(0, int(self.backup))
+        self.discovery = max(0, int(self.discovery))
+
+    def clone(self) -> "RoleAllocation":
+        return RoleAllocation(main=self.main, backup=self.backup, discovery=self.discovery)
+
+
+@dataclass(slots=True)
+class RegionRolePolicy:
+    """Role allocations for a region including port-specific overrides."""
+
+    default: RoleAllocation
+    port_overrides: Dict[int, RoleAllocation] = field(default_factory=dict)
+    special_listeners: Optional[RoleAllocation] = None
+
+    def clone(self) -> "RegionRolePolicy":
+        return RegionRolePolicy(
+            default=self.default.clone(),
+            port_overrides={port: alloc.clone() for port, alloc in self.port_overrides.items()},
+            special_listeners=self.special_listeners.clone() if self.special_listeners else None,
+        )
+
+
 class VPNRegistry:
     """Maintain canonical endpoint inventory and adaptive scoring."""
 
@@ -102,6 +146,7 @@ class VPNRegistry:
         *,
         regions_dir: Optional[Path] = None,
         port_region_map: Optional[Dict[int, str]] = None,
+        role_settings: Optional[Mapping[str, Any]] = None,
         dry_run: bool = True,
     ) -> None:
         self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
@@ -114,8 +159,11 @@ class VPNRegistry:
         self._endpoints: Dict[str, List[EndpointInfo]] = defaultdict(list)
         self._endpoint_index: Dict[str, EndpointInfo] = {}
         self._region_aliases: Dict[str, str] = {}
+        self._role_settings: Dict[str, RegionRolePolicy] = {}
+        self._role_settings_aliases: Dict[str, str] = {}
         self._load_endpoints()
         self._normalise_port_region_map()
+        self._role_settings = self._coerce_role_settings(role_settings)
 
     # ------------------------------------------------------------------
     # Discovery helpers
@@ -153,7 +201,15 @@ class VPNRegistry:
         return sorted(self._endpoints.keys())
 
     def get_endpoints(self, region: str, *, ordered: bool = True) -> List[EndpointInfo]:
-        endpoints = list(self._endpoints.get(region, ()))
+        region_key = str(region).strip()
+        if region_key == "*":
+            endpoints = [
+                endpoint
+                for endpoints in self._endpoints.values()
+                for endpoint in endpoints
+            ]
+        else:
+            endpoints = list(self._endpoints.get(region_key, ()))
         if ordered:
             endpoints.sort(key=lambda endpoint: endpoint.current_score, reverse=True)
         return endpoints
@@ -165,12 +221,15 @@ class VPNRegistry:
     # Normalisation helpers
     @staticmethod
     def _canonicalise_region_name(region: str) -> str:
-        cleaned = re.sub(r"[^a-z0-9]+", "-", region.strip().lower())
+        region = region.strip()
+        if region == "*":
+            return "*"
+        cleaned = re.sub(r"[^a-z0-9]+", "-", region.lower())
         return cleaned.strip("-")
 
     def _register_region_alias(self, region: str) -> None:
         canonical = self._canonicalise_region_name(region)
-        if canonical:
+        if canonical and canonical != "*":
             self._region_aliases.setdefault(canonical, region)
 
     def _normalise_port_region_map(self) -> None:
@@ -180,6 +239,9 @@ class VPNRegistry:
         normalised: Dict[int, str] = {}
         for port, region in self.port_region_map.items():
             canonical = self._canonicalise_region_name(region)
+            if canonical == "*":
+                normalised[port] = "*"
+                continue
             resolved = self._region_aliases.get(canonical)
             if resolved is None:
                 resolved = next(
@@ -201,6 +263,189 @@ class VPNRegistry:
             normalised[port] = resolved
 
         self.port_region_map = normalised
+
+    def _coerce_role_settings(
+        self, role_settings: Optional[Mapping[str, Any]]
+    ) -> Dict[str, RegionRolePolicy]:
+        if role_settings is None:
+            if _runtime_default_vpn_pool_roles is not None:
+                raw_settings: Mapping[str, Any] = _runtime_default_vpn_pool_roles()
+            else:
+                raw_settings = {"*": {"main": 1, "backup": 1, "discovery": 1}}
+        else:
+            raw_settings = role_settings
+
+        parsed: Dict[str, RegionRolePolicy] = {}
+        aliases: Dict[str, str] = {}
+
+        for region_key, raw_region in raw_settings.items():
+            region_name = str(region_key).strip() or "*"
+            policy = self._coerce_region_role_policy(raw_region)
+            parsed[region_name] = policy
+            aliases.setdefault(region_name, region_name)
+            canonical = self._canonicalise_region_name(region_name)
+            if canonical:
+                aliases.setdefault(canonical, region_name)
+
+        if "*" not in parsed:
+            parsed["*"] = RegionRolePolicy(default=RoleAllocation())
+        aliases.setdefault("*", "*")
+        self._role_settings_aliases = aliases
+        return parsed
+
+    def _coerce_region_role_policy(self, raw_region: Any) -> RegionRolePolicy:
+        if isinstance(raw_region, RegionRolePolicy):
+            return raw_region.clone()
+
+        if _RuntimeRegionRoleSettings is not None and isinstance(
+            raw_region, _RuntimeRegionRoleSettings
+        ):
+            default = self._coerce_role_allocation(raw_region.default)
+            port_overrides = {
+                int(port): self._coerce_role_allocation(allocation)
+                for port, allocation in raw_region.port_overrides.items()
+            }
+            special = (
+                self._coerce_role_allocation(raw_region.special_listeners)
+                if raw_region.special_listeners
+                else None
+            )
+            return RegionRolePolicy(
+                default=default,
+                port_overrides=port_overrides,
+                special_listeners=special,
+            )
+
+        if isinstance(raw_region, Mapping):
+            default = self._coerce_role_allocation(raw_region)
+            port_overrides: Dict[int, RoleAllocation] = {}
+            special: Optional[RoleAllocation] = None
+            ports_mapping = raw_region.get("ports") or raw_region.get("port_roles") or {}
+            if isinstance(ports_mapping, Mapping):
+                for port_key, port_value in ports_mapping.items():
+                    allocation = self._coerce_role_allocation(
+                        port_value, default_main=default.main
+                    )
+                    try:
+                        port = int(str(port_key))
+                    except (TypeError, ValueError):
+                        special = allocation
+                        continue
+                    port_overrides[port] = allocation
+            return RegionRolePolicy(
+                default=default,
+                port_overrides=port_overrides,
+                special_listeners=special,
+            )
+
+        return RegionRolePolicy(default=self._coerce_role_allocation(raw_region))
+
+    def _coerce_role_allocation(
+        self, value: Any, *, default_main: Optional[int] = None
+    ) -> RoleAllocation:
+        if isinstance(value, RoleAllocation):
+            return value.clone()
+
+        if _RuntimeRoleCounts is not None and isinstance(value, _RuntimeRoleCounts):
+            return RoleAllocation(main=value.main, backup=value.backup, discovery=value.discovery)
+
+        if isinstance(value, Mapping):
+            main_value = value.get("main", default_main if default_main is not None else 1)
+            backup_value = value.get("backup", 1)
+            discovery_value = value.get("discovery", 1)
+            return RoleAllocation(main=main_value, backup=backup_value, discovery=discovery_value)
+
+        if isinstance(value, (int, float)):
+            return RoleAllocation(main=value, backup=1, discovery=1)
+
+        raise TypeError(f"Unsupported role allocation type: {type(value)!r}")
+
+    def _resolve_role_policy(self, region: str) -> RegionRolePolicy:
+        if not self._role_settings:
+            return RegionRolePolicy(default=RoleAllocation())
+
+        region_key = str(region).strip()
+        if not region_key:
+            return self._role_settings.get("*", RegionRolePolicy(default=RoleAllocation()))
+
+        direct = self._role_settings.get(region_key)
+        if direct is not None:
+            return direct
+
+        alias_key = self._role_settings_aliases.get(region_key)
+        if alias_key and alias_key in self._role_settings:
+            return self._role_settings[alias_key]
+
+        canonical = self._canonicalise_region_name(region_key)
+        if canonical:
+            alias_key = self._role_settings_aliases.get(canonical)
+            if alias_key and alias_key in self._role_settings:
+                return self._role_settings[alias_key]
+
+        return self._role_settings.get("*", RegionRolePolicy(default=RoleAllocation()))
+
+    def get_role_counts(self, region: str, *, port: Optional[int] = None) -> RoleAllocation:
+        policy = self._resolve_role_policy(region)
+        if port is not None and policy.port_overrides:
+            if port in policy.port_overrides:
+                return policy.port_overrides[port].clone()
+        if port is not None and policy.special_listeners is not None:
+            return policy.special_listeners.clone()
+        return policy.default.clone()
+
+    @staticmethod
+    def _allocate_role_slices(
+        endpoints: List[EndpointInfo], counts: RoleAllocation
+    ) -> Dict[str, List[EndpointInfo]]:
+        ordered_roles = [
+            ("main", counts.main),
+            ("backup", counts.backup),
+            ("discovery", counts.discovery),
+        ]
+        total = len(endpoints)
+        cursor = 0
+        allocations: Dict[str, List[EndpointInfo]] = {}
+        for role, desired in ordered_roles:
+            desired = max(0, int(desired))
+            if desired == 0 or total == 0:
+                allocations[role] = []
+                continue
+            slice_end = cursor + desired
+            role_slice = list(endpoints[cursor:slice_end])
+            if len(role_slice) < desired:
+                role_slice = list(endpoints[: min(desired, total)])
+            allocations[role] = role_slice
+            cursor += desired
+        return allocations
+
+    def get_role_allocations(
+        self,
+        region: str,
+        *,
+        port: Optional[int] = None,
+        ordered: bool = True,
+    ) -> Dict[str, List[EndpointInfo]]:
+        counts = self.get_role_counts(region, port=port)
+        endpoints = self.get_endpoints(region, ordered=ordered)
+        return self._allocate_role_slices(endpoints, counts)
+
+    def get_role_slice(
+        self,
+        region: str,
+        role: str,
+        *,
+        port: Optional[int] = None,
+        count: Optional[int] = None,
+        ordered: bool = True,
+    ) -> List[EndpointInfo]:
+        allocations = self.get_role_allocations(region, port=port, ordered=ordered)
+        role_key = role.lower()
+        if role_key not in allocations:
+            return []
+        slice_list = allocations[role_key]
+        if count is not None:
+            return list(slice_list[:count])
+        return slice_list
 
     def update_scoring_metrics(self, endpoint_id: str, metrics: Dict[str, float]) -> None:
         info = self._endpoint_index.get(endpoint_id)
