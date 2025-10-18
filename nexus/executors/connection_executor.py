@@ -294,17 +294,19 @@ class ConnectionExecutor(BaseExecutor):
                 if connector_override is not None:
                     session_kwargs["connector"] = connector_override
 
+                effective_allow_redirects = (
+                    follow_redirect
+                    if allow_redirects_override is None
+                    else allow_redirects_override
+                )
+
                 async with aiohttp.ClientSession(**session_kwargs) as session:
                     async with session.request(
                         method,
                         url,
                         data=body_bytes if body_bytes else None,
                         headers=request_headers,
-                        allow_redirects=(
-                            follow_redirect
-                            if allow_redirects_override is None
-                            else allow_redirects_override
-                        ),
+                        allow_redirects=effective_allow_redirects,
                         auth=auth,
                         ssl=ssl,
                     ) as response:
