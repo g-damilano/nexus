@@ -1,9 +1,10 @@
 """ProxyController implementation matching the Nexus specification."""
 from __future__ import annotations
 
+import copy
 import random
 from datetime import datetime, timezone
-from typing import Any, Callable, Dict, Iterable, Optional, Sequence
+from typing import Any, Callable, Dict, Iterable, Optional, Sequence, Tuple
 
 from yarl import URL
 
@@ -17,6 +18,7 @@ from nexus.logger import get_logger
 from nexus.proxy.proxy_executor import ProxyExecutor
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
+from nexus.runtime_config import RegionRoleSettings, RoleCounts, default_vpn_pool_roles
 from nexus.utilities.vpn_registry import VPNRegistry
 from nexus.utils.async_tools import QueuePolicy
 from nexus.wrappers.base_wrapper import BaseWrapper
@@ -36,6 +38,7 @@ class ProxyController(BaseController):
         connection_executor: Optional[ConnectionExecutor] = None,
         connection_tracer_factory: Optional[Callable[[str], ConnectionTracer]] = None,
         port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
+        vpn_pool_roles: Optional[Dict[str, RegionRoleSettings]] = None,
         redistribution_selector: Optional[Callable[[Sequence[int]], int]] = None,
         dry_run: bool = True,
     ) -> None:
@@ -55,6 +58,8 @@ class ProxyController(BaseController):
         self._redistribution_selector = redistribution_selector or (
             lambda options: random.choice(list(options))
         )
+        self._vpn_pool_roles = copy.deepcopy(vpn_pool_roles or default_vpn_pool_roles())
+        self._controller_metadata: Dict[str, Dict[str, Any]] = {}
         self.transaction_executor = TransactionExecutor(dry_run=dry_run)
         self.transaction_executor.set_connection_controller_factory(self._connection_controller_for_transaction)
         self.transaction_controller = TransactionController(
@@ -78,19 +83,44 @@ class ProxyController(BaseController):
                 "region": region,
                 "endpoint_count": len(endpoints),
             }
+            role_counts, rotation_interval, policy_region = self._resolve_role_settings(region, port)
+            port_info["role_policy"] = {
+                "source": policy_region,
+                "counts": role_counts.to_dict(),
+                "rotation_interval": rotation_interval,
+            }
             port_map_details[str(port)] = port_info
             if not endpoints:
                 regions_without_endpoints.append({"port": int(port), "region": region})
 
         details["port_map"] = port_map_details
+        policy_details: Dict[str, Any] = {}
+        for region_key, settings in sorted(self._vpn_pool_roles.items()):
+            policy_details[region_key] = {
+                "rotation_interval": float(settings.rotation_interval),
+                "default": settings.default.to_dict(),
+                "special_listeners": (
+                    settings.special_listeners.to_dict()
+                    if settings.special_listeners
+                    else None
+                ),
+                "port_overrides": {
+                    str(port): counts.to_dict() for port, counts in sorted(settings.port_overrides.items())
+                },
+            }
+        details["vpn_pool_roles"] = policy_details
         if regions_without_endpoints:
             details["regions_without_endpoints"] = regions_without_endpoints
             details.setdefault("issues", []).append("regions_without_endpoints")
             base_status["healthy"] = False
 
         child_status = {}
-        for region, controller in self._connection_controllers.items():
-            child_status[region] = controller.status()
+        for key, controller in self._connection_controllers.items():
+            controller_status = controller.status()
+            metadata = self._controller_metadata.get(key)
+            if metadata:
+                controller_status.setdefault("details", {}).setdefault("role_policy", metadata)
+            child_status[key] = controller_status
         if child_status:
             details["connection_controllers"] = child_status
 
@@ -203,6 +233,7 @@ class ProxyController(BaseController):
             else:
                 metadata["upstream_scheme"] = "http"
 
+
     def _connection_controller_for_transaction(self, transaction: Dict[str, Any]) -> ConnectionController:
         region = transaction.get("region")
         if region is None:
@@ -210,18 +241,75 @@ class ProxyController(BaseController):
             region = self.vpn_registry.resolve_region_for_port(port) if port else None
         if region is None:
             region = "default"
-        controller = self._connection_controllers.get(region)
+        port_hint = transaction.get("proxy_port_route")
+        if port_hint is None:
+            port_hint = transaction.get("ingress_port")
+        role_counts, rotation_interval, policy_region = self._resolve_role_settings(region, port_hint)
+        controller_key = self._controller_key(region, port_hint)
+        controller = self._connection_controllers.get(controller_key)
         if controller is None:
             tracer = self._connection_tracer_factory(region) if self._connection_tracer_factory else None
             controller = ConnectionController(
                 region=region,
+                pool_key=controller_key,
                 vpn_registry=self.vpn_registry,
                 connection_executor=self.connection_executor,
                 connection_tracer=tracer,
+                role_counts=role_counts,
+                rotation_interval=rotation_interval,
                 dry_run=self.dry_run,
             )
-            self._connection_controllers[region] = controller
+            self._connection_controllers[controller_key] = controller
+            self._controller_metadata[controller_key] = {
+                "region": region,
+                "port": port_hint,
+                "source": policy_region,
+                "role_counts": role_counts.to_dict(),
+                "rotation_interval": rotation_interval,
+            }
         return controller
+
+    def _controller_key(self, region: str, port: Optional[int]) -> str:
+        port_fragment = str(port) if port is not None else "*"
+        return f"{region}:{port_fragment}"
+
+    def _resolve_role_settings(
+        self, region: Optional[str], port: Optional[int]
+    ) -> Tuple[RoleCounts, float, str]:
+        def choose(
+            settings: Optional[RegionRoleSettings], source: str
+        ) -> Optional[Tuple[RoleCounts, float, str]]:
+            if not settings:
+                return None
+            counts: Optional[RoleCounts]
+            if port is not None and port in settings.port_overrides:
+                counts = settings.port_overrides[port]
+            elif port is None and settings.special_listeners is not None:
+                counts = settings.special_listeners
+            elif port is not None and settings.special_listeners is not None:
+                counts = settings.special_listeners
+            else:
+                counts = settings.default
+            if counts is None:
+                return None
+            resolved_counts = RoleCounts(
+                main=counts.main,
+                backup=counts.backup,
+                discovery=counts.discovery,
+            )
+            return (resolved_counts, float(settings.rotation_interval), source)
+
+        if region:
+            candidate = choose(self._vpn_pool_roles.get(region), region)
+            if candidate:
+                return candidate
+
+        fallback = choose(self._vpn_pool_roles.get("*"), "*")
+        if fallback:
+            return fallback
+
+        default_counts = RoleCounts(main=1, backup=1, discovery=1)
+        return default_counts, 60.0, region or "*"
 
     def _resolve_route_port(self, ingress_port: Optional[int]) -> Optional[int]:
         if ingress_port is None:

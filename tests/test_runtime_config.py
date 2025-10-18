@@ -153,6 +153,7 @@ def test_runtime_config_parses_vpn_pool_roles(tmp_path: Path) -> None:
                 },
                 "US East": {
                     "main": 4,
+                    "rotation_interval": 42,
                     "ports": {
                         "8080": {"main": 5},
                     },
@@ -167,10 +168,12 @@ def test_runtime_config_parses_vpn_pool_roles(tmp_path: Path) -> None:
     assert defaults.special_listeners is not None
     assert defaults.special_listeners.main == 1
     assert defaults.port_overrides[8080].main == 3
+    assert defaults.rotation_interval == 60.0
 
     east = cfg.vpn_pool_roles["US East"]
     assert east.default.main == 4
     assert east.port_overrides[8080].main == 5
+    assert east.rotation_interval == 42.0
 
 
 def test_runtime_config_validates_role_counts(tmp_path: Path) -> None:
@@ -216,10 +219,11 @@ def test_runtime_from_config_exposes_vpn_pool_roles(tmp_path: Path) -> None:
         tmp_path,
         {
             "vpn_pool_roles": {
-                "US East": {"main": 6},
+                "US East": {"main": 6, "rotation_interval": 55},
             }
         },
     )
 
     runtime = NexusRuntime.from_config(path)
     assert runtime.vpn_pool_roles["US East"].default.main == 6
+    assert runtime.vpn_pool_roles["US East"].rotation_interval == 55.0

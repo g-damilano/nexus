@@ -126,6 +126,7 @@ class NexusRuntime:
                 transaction_tracer=self.transaction_tracer,
                 connection_tracer_factory=self._connection_tracer_for_region,
                 port_redistribution=self.port_redistribution,
+                vpn_pool_roles=self.vpn_pool_roles,
                 dry_run=self.dry_run,
             )
             listener = ProxyListener(

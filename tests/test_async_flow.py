@@ -44,6 +44,7 @@ import pytest
 
 from nexus.controllers.connection_controller import ConnectionController
 from nexus.controllers.transaction_controller import TransactionController
+from nexus.runtime_config import RoleCounts
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
 from nexus.utilities.vpn_registry import EndpointInfo
@@ -216,9 +217,12 @@ async def _run_connection_controller_test():
 
     controller = ConnectionController(
         region="region",
+        pool_key="region:async",
         vpn_registry=registry,
         connection_executor=executor,
         connection_tracer=tracer,
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
         dry_run=True,
     )
 

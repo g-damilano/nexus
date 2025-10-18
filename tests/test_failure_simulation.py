@@ -1,4 +1,5 @@
 import asyncio
+import asyncio
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,7 @@ from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.executors.transaction_executor import TransactionExecutor
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
+from nexus.runtime_config import RoleCounts
 from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 from nexus.utils.async_tools import AsyncQueue, QueuePolicy
 
@@ -78,9 +80,12 @@ async def _run_failure_simulation_flow():
     transaction_tracer = TransactionTracer(dry_run=True)
     connection_controller = ConnectionController(
         region="region",
+        pool_key="region:simulation",
         vpn_registry=registry,
         connection_executor=conn_executor,
         connection_tracer=connection_tracer,
+        role_counts=RoleCounts(main=1, backup=1, discovery=1),
+        rotation_interval=0.5,
         dry_run=True,
     )
 
