@@ -18,6 +18,7 @@ import argparse
 import asyncio
 import asyncio.subprocess
 import contextlib
+import ipaddress
 import socket
 import shutil
 import sys
@@ -225,6 +226,17 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="Do not perform resolver checks after warm-up succeeds.",
     )
     parser.add_argument(
+        "--vpn-dns",
+        action="append",
+        default=[],
+        metavar="IP",
+        help=(
+            "Manually inject one or more DNS servers into the active VPN session. "
+            "Useful when the tunnel does not advertise resolvers but you know "
+            "which addresses should be reachable (repeat for multiple entries)."
+        ),
+    )
+    parser.add_argument(
         "--force-system-resolver",
         action="store_true",
         help="Clear captured VPN DNS servers so HTTP requests use the system resolver.",
@@ -310,6 +322,7 @@ async def _diagnose_dns(
     timeout: float,
     *,
     attempt_vpn_resolution: bool,
+    manual_dns: Iterable[str] | None = None,
 ) -> None:
     print(f"[+] Running DNS diagnostics for {host}")
     loop = asyncio.get_running_loop()
@@ -325,6 +338,9 @@ async def _diagnose_dns(
         print(f"[+] System resolver addresses: {', '.join(resolved) if resolved else '(none)'}")
 
     nameservers = list(getattr(connection, "dns_servers", ()))
+    if manual_dns:
+        manual_set = ", ".join(manual_dns)
+        print(f"[+] Manual VPN DNS override in effect: {manual_set}")
     if not attempt_vpn_resolution:
         if nameservers:
             print(
@@ -364,12 +380,25 @@ async def _diagnose_dns(
 async def _run(argv: list[str]) -> int:
     args = _parse_args(argv)
 
+    manual_dns: list[str] = []
+    if args.vpn_dns:
+        try:
+            manual_dns = [str(ipaddress.ip_address(entry.strip())) for entry in args.vpn_dns]
+        except ValueError as exc:
+            raise SystemExit(f"Invalid --vpn-dns value: {exc}") from exc
+        # Remove duplicates while preserving the caller's order.
+        seen: set[str] = set()
+        manual_dns = [entry for entry in manual_dns if not (entry in seen or seen.add(entry))]
+
     if args.via_proxy:
         # Proxy mode already routes through ConnectionController internally.
         args.via_controller = False
 
     if args.force_system_resolver and args.require_vpn_dns:
         raise SystemExit("--force-system-resolver cannot be combined with --require-vpn-dns")
+
+    if args.force_system_resolver and manual_dns:
+        raise SystemExit("--force-system-resolver cannot be combined with --vpn-dns")
 
     target_url: URL | None = None
     real_headers: dict[str, str] = {}
@@ -550,6 +579,12 @@ async def _run(argv: list[str]) -> int:
                 connection = runtime.connection_executor._connections.get(
                     endpoint.endpoint_id
                 )
+                if manual_dns and connection is not None:
+                    print(
+                        "[+] Injecting manual VPN DNS servers: "
+                        + ", ".join(manual_dns)
+                    )
+                    connection.dns_servers = tuple(manual_dns)  # type: ignore[assignment]
                 if args.force_system_resolver and connection is not None:
                     if connection.dns_servers:
                         print(
@@ -567,6 +602,7 @@ async def _run(argv: list[str]) -> int:
                         dns_host,
                         args.dns_timeout,
                         attempt_vpn_resolution=not args.force_system_resolver,
+                        manual_dns=tuple(manual_dns) if manual_dns else None,
                     )
                 else:
                     print("[!] DNS diagnostics skipped because no host was provided.")

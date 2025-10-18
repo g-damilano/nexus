@@ -535,6 +535,10 @@ network failures:
 - `--force-system-resolver` – clear the captured VPN DNS servers so the
   transaction uses the host resolver. Pair this with a `--target-url` retry to
   confirm whether the VPN-provided nameservers are responsible for failures.
+- `--vpn-dns 8.8.8.8` – manually inject one or more resolvers when the tunnel
+  does not advertise any. Repeat the flag to provide multiple addresses (for
+  example `--vpn-dns 8.8.8.8 --vpn-dns 1.1.1.1`) and verify whether lookups
+  succeed once the override is in place.
 - `--require-vpn-dns` – exit immediately if the OpenVPN output does not include
   DNS push directives (useful when validating inventory that should provision
   resolvers).
@@ -544,7 +548,11 @@ network failures:
 The helper prints any DNS servers advertised by OpenVPN so you can confirm that
 runtime transactions reuse them. When real requests fail, the output includes
 the precise exception message, ping results, DNS diagnostic summaries, and
-whether the VPN workspace was cleaned up successfully.
+whether the VPN workspace was cleaned up successfully. If the warm-up logs note
+that no DNS servers were captured, rerun the helper with `--vpn-dns` to supply
+known-good resolvers (for example the same addresses you can reach via `ping`).
+This quickly proves whether name resolution is the root cause before you adjust
+the `.ovpn` inventory or runtime configuration.
 
 Example configuration shared in support requests:
 
