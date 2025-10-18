@@ -118,8 +118,22 @@ def test_runtime_from_config_preloads_credentials(tmp_path: Path, monkeypatch: p
                     }
                 ],
             },
+            "vpn_dns_fallback": ["8.8.8.8", "1.1.1.1", "8.8.8.8"],
         },
     )
 
     runtime = NexusRuntime.from_config(path)
     assert runtime.credentials_store.get_credentials("US East") == ("user", "pass")
+    assert runtime.vpn_dns_fallback == ("8.8.8.8", "1.1.1.1")
+
+
+def test_runtime_config_parses_vpn_dns_fallback(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path,
+        {
+            "vpn_dns_fallback": ["8.8.8.8", "not-an-ip", "1.1.1.1"],
+        },
+    )
+
+    cfg = RuntimeConfig.load(path)
+    assert cfg.vpn_dns_fallback == ("8.8.8.8", "1.1.1.1")

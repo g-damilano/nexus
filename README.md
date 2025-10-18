@@ -159,6 +159,11 @@ Configuration keys:
   `fernet_key_env` to the name of an environment variable that exposes the
   decryption key at boot. The sample configuration demonstrates the expected
   structure.
+- `vpn_dns_fallback`: optional array of IP addresses that should be used when a
+  VPN tunnel does not advertise DNS servers. Provide well-known resolvers (for
+  example `8.8.8.8` and `1.1.1.1`) to ensure runtime transactions continue to
+  resolve hostnames even when the `.ovpn` inventory omits `dhcp-option DNS`
+  directives.
 
 #### Secure credential loading
 
@@ -552,7 +557,10 @@ whether the VPN workspace was cleaned up successfully. If the warm-up logs note
 that no DNS servers were captured, rerun the helper with `--vpn-dns` to supply
 known-good resolvers (for example the same addresses you can reach via `ping`).
 This quickly proves whether name resolution is the root cause before you adjust
-the `.ovpn` inventory or runtime configuration.
+the `.ovpn` inventory or runtime configuration. Once you confirm the addresses
+that work reliably, add them to the `vpn_dns_fallback` array in
+`nexus_config.json` (or pass them to `NexusRuntime(vpn_dns_fallback=...)`) so the
+production runtime benefits from the same resolver override.
 
 Example configuration shared in support requests:
 

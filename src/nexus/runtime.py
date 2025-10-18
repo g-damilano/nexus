@@ -51,6 +51,7 @@ class NexusRuntime:
         metrics_server_host: str = "127.0.0.1",
         metrics_server_port: int = 8001,
         prometheus_collector: Optional[PrometheusCollector] = None,
+        vpn_dns_fallback: Optional[Iterable[str]] = None,
     ) -> None:
         self.host = host
         self.port_map = dict(port_map or PROXY_PORTS)
@@ -84,7 +85,9 @@ class NexusRuntime:
         self.connection_executor = ConnectionExecutor(
             credentials_store=self.credentials_store,
             dry_run=dry_run,
+            fallback_dns_servers=vpn_dns_fallback,
         )
+        self.vpn_dns_fallback = tuple(vpn_dns_fallback or ())
         self._connection_flow_tracer: Optional[ConnectionFlowTracer] = None
         if os.environ.get(TRACE_ENV_VAR):
             tracer = ConnectionFlowTracer(self.connection_executor)
@@ -311,6 +314,7 @@ class NexusRuntime:
             enable_metrics_server=cfg.metrics_server.enabled,
             metrics_server_host=cfg.metrics_server.host,
             metrics_server_port=cfg.metrics_server.port,
+            vpn_dns_fallback=cfg.vpn_dns_fallback,
         )
         for endpoint, (username, password) in cfg.credentials.items():
             runtime.credentials_store.set_credentials(endpoint, username, password)

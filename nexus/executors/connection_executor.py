@@ -5,6 +5,7 @@ import asyncio
 import json
 from asyncio import subprocess as aio_subprocess
 import contextlib
+import ipaddress
 import os
 import random
 import re
@@ -48,6 +49,7 @@ class ConnectionExecutor(BaseExecutor):
         *,
         credentials_store: Optional[CredentialsStore] = None,
         dry_run: bool = True,
+        fallback_dns_servers: Optional[Iterable[str]] = None,
     ) -> None:
         super().__init__(
             name=self.__class__.__name__,
@@ -59,6 +61,54 @@ class ConnectionExecutor(BaseExecutor):
         self._connections: Dict[str, _VPNConnection] = {}
         self._connection_locks: Dict[str, asyncio.Lock] = {}
         self._connection_start_timeout = 45.0
+        self._fallback_dns_servers: Tuple[str, ...] = ()
+        self._logged_fallback_dns = False
+        if fallback_dns_servers:
+            self.set_fallback_dns_servers(fallback_dns_servers)
+
+    def _log_connection_result(
+        self,
+        transaction_id: str,
+        endpoint_id: str,
+        result: Dict[str, Any],
+    ) -> None:
+        """Emit a structured log entry for completed VPN transactions."""
+
+        status = result.get("status", "unknown")
+        status_code = result.get("status_code")
+        latency = result.get("latency_ms")
+        extra: Dict[str, Any] = {
+            "transaction_id": transaction_id,
+            "endpoint": endpoint_id,
+            "status": status,
+        }
+        if status_code is not None:
+            extra["status_code"] = status_code
+        if latency is not None:
+            extra["latency_ms"] = latency
+
+        self.logger.info("Connection attempt finished", **extra)
+
+    @staticmethod
+    def _normalise_dns_servers(servers: Iterable[str]) -> Tuple[str, ...]:
+        normalised: list[str] = []
+        seen: set[str] = set()
+        for entry in servers:
+            try:
+                candidate = str(ipaddress.ip_address(str(entry).strip()))
+            except ValueError:
+                continue
+            if candidate in seen:
+                continue
+            seen.add(candidate)
+            normalised.append(candidate)
+        return tuple(normalised)
+
+    def set_fallback_dns_servers(self, servers: Iterable[str]) -> None:
+        """Configure resolver fallbacks used when VPN connections provide no DNS."""
+
+        self._fallback_dns_servers = self._normalise_dns_servers(servers)
+        self._logged_fallback_dns = False
 
     def _lock_for(self, endpoint_id: str) -> asyncio.Lock:
         lock = self._connection_locks.get(endpoint_id)
@@ -177,9 +227,24 @@ class ConnectionExecutor(BaseExecutor):
         connector: aiohttp.BaseConnector | None = None
         try:
             connection_state = self._connections.get(endpoint.endpoint_id)
+            dns_candidates: Tuple[str, ...] = ()
             if connection_state and connection_state.dns_servers:
+                dns_candidates = connection_state.dns_servers
+            elif self._fallback_dns_servers:
+                dns_candidates = self._fallback_dns_servers
+                if not self._logged_fallback_dns:
+                    self.logger.debug(
+                        "Using fallback DNS resolvers",
+                        endpoint=endpoint.endpoint_id,
+                        dns_servers=dns_candidates,
+                    )
+                    self._logged_fallback_dns = True
+            if connection_state and not connection_state.dns_servers and dns_candidates:
+                connection_state.dns_servers = dns_candidates
+
+            if dns_candidates:
                 try:
-                    resolver = aiohttp.AsyncResolver(nameservers=list(connection_state.dns_servers))
+                    resolver = aiohttp.AsyncResolver(nameservers=list(dns_candidates))
                     connector = aiohttp.TCPConnector(resolver=resolver, ttl_dns_cache=300)
                 except Exception as resolver_exc:  # pragma: no cover - depends on optional deps
                     connector = None
@@ -187,7 +252,7 @@ class ConnectionExecutor(BaseExecutor):
                         "Failed to configure VPN DNS resolver",
                         endpoint=endpoint.endpoint_id,
                         error=str(resolver_exc),
-                        dns_servers=list(connection_state.dns_servers),
+                        dns_servers=list(dns_candidates),
                     )
 
             session_kwargs = {"timeout": timeout}

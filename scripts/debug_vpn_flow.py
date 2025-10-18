@@ -450,6 +450,7 @@ async def _run(argv: list[str]) -> int:
             dry_run=False,
             port_map={args.port: args.region},
             enable_metrics_server=False,
+            vpn_dns_fallback=manual_dns if manual_dns else None,
         )
 
         runtime.vpn_registry._endpoints[args.region] = [endpoint]
@@ -458,6 +459,9 @@ async def _run(argv: list[str]) -> int:
         runtime.credentials_store.set_credentials(
             endpoint.endpoint_id, args.username, args.password
         )
+
+        if manual_dns:
+            runtime.connection_executor.set_fallback_dns_servers(manual_dns)
 
         if args.real_openvpn and args.ovpn_file is None:
             raise SystemExit("--real-openvpn requires --ovpn-file to be set")
