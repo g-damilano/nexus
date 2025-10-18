@@ -144,6 +144,14 @@ Configuration keys:
 - `dry_run`: default dry-run flag.
 - `metrics_interval`: seconds between telemetry snapshots.
 - `port_map`: mapping of exposed proxy ports to logical regions.
+- `vpn_pool_roles`: declares how many connections Nexus should maintain for each
+  role (`main`, `backup`, `discovery`). Provide counts per region, with the
+  special `"*"` region acting as the default for any listener lacking a
+  dedicated block. Operators size the `main` pool based on expected traffic,
+  while `backup` and `discovery` remain fixed at `1` to guarantee a hot standby
+  and a crawler endpoint. Nested `ports` overrides allow tailoring the main pool
+  for individual listener ports; use the `"*"` port entry to apply settings to
+  any special listeners that do not correspond to a numbered proxy port.
 - `port_redistribution`: optional mapping of ingress ports to a list of proxy
   ports that should receive redistributed traffic. When set, any request that
   lands on the ingress port is reassigned to one of the target ports at random,

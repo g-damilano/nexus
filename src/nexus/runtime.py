@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import copy
 import random
 import os
 from pathlib import Path
@@ -22,7 +23,7 @@ from nexus.database.db_handler import DBHandler, DBMapper
 from nexus.wrappers.http_wrapper import HTTPWrapper
 from nexus.observability.prometheus import PrometheusCollector
 from nexus.observability.metrics_server import MetricsServer
-from nexus.runtime_config import RuntimeConfig
+from nexus.runtime_config import RuntimeConfig, RegionRoleSettings, default_vpn_pool_roles
 from nexus.debug.connection_flow_tracer import ConnectionFlowTracer, TRACE_ENV_VAR
 
 
@@ -42,6 +43,7 @@ class NexusRuntime:
         host: str = LISTENER_HOST,
         port_map: Optional[Dict[int, str]] = None,
         port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
+        vpn_pool_roles: Optional[Dict[str, RegionRoleSettings]] = None,
         dry_run: bool = True,
         metrics_interval: float = 30.0,
         db_handler: Optional[DBHandler] = None,
@@ -60,6 +62,7 @@ class NexusRuntime:
             for ingress, targets in (port_redistribution or PROXY_PORT_REDISTRIBUTION).items()
             if targets
         }
+        self.vpn_pool_roles = copy.deepcopy(vpn_pool_roles or default_vpn_pool_roles())
         self.dry_run = dry_run
         self.metrics_interval = metrics_interval
         self.logger = logger or get_logger("NexusRuntime", dry_run=dry_run)
@@ -309,6 +312,7 @@ class NexusRuntime:
             host=cfg.host,
             port_map=cfg.port_map,
             port_redistribution=cfg.port_redistribution,
+            vpn_pool_roles=cfg.vpn_pool_roles,
             dry_run=cfg.dry_run,
             metrics_interval=cfg.metrics_interval,
             enable_metrics_server=cfg.metrics_server.enabled,

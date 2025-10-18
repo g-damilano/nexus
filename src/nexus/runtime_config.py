@@ -6,9 +6,14 @@ import os
 import ipaddress
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, Mapping, Optional, Tuple
 
-from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
+from nexus.config import (
+    LISTENER_HOST,
+    PROXY_PORTS,
+    PROXY_PORT_REDISTRIBUTION,
+    VPN_POOL_ROLES,
+)
 from nexus.utilities.secrets import SecretDecryptionError, decrypt_secret
 
 
@@ -29,6 +34,145 @@ class MetricsServerConfig:
 
 
 @dataclass(slots=True)
+class RoleCounts:
+    """Role allocation counts for VPN connection pools."""
+
+    main: int
+    backup: int = 1
+    discovery: int = 1
+
+    def __post_init__(self) -> None:
+        self.main = self._coerce(self.main, "main")
+        self.backup = self._coerce(self.backup, "backup")
+        self.discovery = self._coerce(self.discovery, "discovery")
+
+        if self.main <= 0:
+            raise ValueError("main role count must be a positive integer")
+        if self.backup != 1:
+            raise ValueError("backup role count must be exactly 1")
+        if self.discovery != 1:
+            raise ValueError("discovery role count must be exactly 1")
+
+    @staticmethod
+    def _coerce(value: Any, label: str) -> int:
+        try:
+            return int(value)
+        except (TypeError, ValueError) as exc:  # pragma: no cover - defensive
+            raise ValueError(f"{label} role count must be an integer") from exc
+
+    @classmethod
+    def from_config(cls, raw: Any, *, default_main: Optional[int] = None) -> "RoleCounts":
+        if isinstance(raw, cls):
+            return cls(main=raw.main, backup=raw.backup, discovery=raw.discovery)
+        if isinstance(raw, (int, float)):
+            return cls(main=raw)
+        if isinstance(raw, Mapping):
+            main_value = raw.get("main", default_main if default_main is not None else 1)
+            backup_value = raw.get("backup", 1)
+            discovery_value = raw.get("discovery", 1)
+            return cls(main=main_value, backup=backup_value, discovery=discovery_value)
+        raise ValueError("role configuration must be an integer or mapping")
+
+    def to_dict(self) -> dict:
+        return {
+            "main": int(self.main),
+            "backup": int(self.backup),
+            "discovery": int(self.discovery),
+        }
+
+
+@dataclass(slots=True)
+class RegionRoleSettings:
+    """Configuration describing pool sizes for a region."""
+
+    default: RoleCounts
+    port_overrides: Dict[int, RoleCounts] = field(default_factory=dict)
+    special_listeners: Optional[RoleCounts] = None
+
+    def to_dict(self) -> dict:
+        payload = self.default.to_dict()
+        ports: Dict[str, dict] = {}
+        if self.special_listeners is not None:
+            ports["*"] = self.special_listeners.to_dict()
+        for port, counts in sorted(self.port_overrides.items()):
+            ports[str(port)] = counts.to_dict()
+        if ports:
+            payload["ports"] = ports
+        return payload
+
+
+def default_vpn_pool_roles() -> Dict[str, RegionRoleSettings]:
+    """Return a fresh copy of the default VPN pool role configuration."""
+
+    return _parse_vpn_pool_roles(VPN_POOL_ROLES)
+
+
+def _parse_vpn_pool_roles(raw_roles: Mapping[Any, Any]) -> Dict[str, RegionRoleSettings]:
+    parsed: Dict[str, RegionRoleSettings] = {}
+    for region_key, region_value in raw_roles.items():
+        region = str(region_key).strip() or "*"
+        try:
+            parsed[region] = _parse_region_role_settings(region, region_value)
+        except ValueError as exc:
+            raise ValueError(
+                f"Invalid vpn_pool_roles entry for region '{region}': {exc}"
+            ) from exc
+    if "*" not in parsed:
+        parsed["*"] = RegionRoleSettings(default=RoleCounts(main=1))
+    return parsed
+
+
+def _parse_region_role_settings(region: str, raw_region: Any) -> RegionRoleSettings:
+    if isinstance(raw_region, RegionRoleSettings):
+        return RegionRoleSettings(
+            default=RoleCounts.from_config(raw_region.default),
+            port_overrides={port: RoleCounts.from_config(counts) for port, counts in raw_region.port_overrides.items()},
+            special_listeners=(
+                RoleCounts.from_config(raw_region.special_listeners)
+                if raw_region.special_listeners
+                else None
+            ),
+        )
+    if isinstance(raw_region, (int, float)):
+        return RegionRoleSettings(default=RoleCounts.from_config(raw_region))
+    if not isinstance(raw_region, Mapping):
+        raise ValueError("region configuration must be a mapping or integer")
+
+    try:
+        default_roles = RoleCounts.from_config(raw_region, default_main=1)
+    except ValueError as exc:
+        raise ValueError(f"invalid role counts: {exc}") from exc
+
+    port_overrides: Dict[int, RoleCounts] = {}
+    special_roles: Optional[RoleCounts] = None
+    raw_ports = raw_region.get("ports") or raw_region.get("port_roles") or {}
+    if isinstance(raw_ports, Mapping):
+        for port_key, port_value in raw_ports.items():
+            try:
+                port_roles = RoleCounts.from_config(port_value, default_main=default_roles.main)
+            except ValueError as exc:
+                raise ValueError(f"invalid port override '{port_key}': {exc}") from exc
+
+            try:
+                port = int(str(port_key))
+            except (TypeError, ValueError):
+                if special_roles is not None and special_roles != port_roles:
+                    raise ValueError(
+                        "conflicting role counts for special listeners"
+                    )
+                special_roles = port_roles
+                continue
+
+            port_overrides[port] = port_roles
+
+    return RegionRoleSettings(
+        default=default_roles,
+        port_overrides=port_overrides,
+        special_listeners=special_roles,
+    )
+
+
+@dataclass(slots=True)
 class RuntimeConfig:
     """Strongly-typed representation of runtime settings."""
 
@@ -39,6 +183,7 @@ class RuntimeConfig:
     port_redistribution: Dict[int, list[int]] = field(
         default_factory=lambda: {int(k): [int(v) for v in values] for k, values in PROXY_PORT_REDISTRIBUTION.items()}
     )
+    vpn_pool_roles: Dict[str, RegionRoleSettings] = field(default_factory=default_vpn_pool_roles)
     metrics_server: MetricsServerConfig = field(default_factory=MetricsServerConfig)
     credentials: Dict[str, Tuple[str, str]] = field(default_factory=dict)
     vpn_dns_fallback: Tuple[str, ...] = field(default_factory=tuple)
@@ -153,6 +298,12 @@ class RuntimeConfig:
 
                 credentials[str(endpoint)] = (str(username), str(password))
 
+        vpn_pool_roles = default_vpn_pool_roles()
+        raw_vpn_roles = data.get("vpn_pool_roles")
+        if isinstance(raw_vpn_roles, Mapping):
+            overrides = _parse_vpn_pool_roles(raw_vpn_roles)
+            vpn_pool_roles.update(overrides)
+
         return cls(
             host=str(data.get("host", LISTENER_HOST)),
             dry_run=bool(data.get("dry_run", True)),
@@ -162,6 +313,7 @@ class RuntimeConfig:
                 int(k): [int(v) for v in values]
                 for k, values in PROXY_PORT_REDISTRIBUTION.items()
             },
+            vpn_pool_roles=vpn_pool_roles,
             metrics_server=metrics_config,
             credentials=credentials,
             vpn_dns_fallback=tuple(fallback_dns),
@@ -178,6 +330,10 @@ class RuntimeConfig:
             "port_redistribution": {
                 str(ingress): [int(port) for port in targets]
                 for ingress, targets in sorted(self.port_redistribution.items())
+            },
+            "vpn_pool_roles": {
+                region: settings.to_dict()
+                for region, settings in sorted(self.vpn_pool_roles.items())
             },
             "metrics_server": self.metrics_server.to_dict(),
             "vpn_dns_fallback": list(self.vpn_dns_fallback),

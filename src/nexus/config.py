@@ -39,3 +39,15 @@ LISTENER_HOST = '127.0.0.1'
 DEFAULT_TIMEOUT = 10
 import os
 VPN_LIBRARY_PATH = os.environ.get('VPN_LIBRARY_PATH', 'regions')  # relative path by default; override via env
+
+# Default VPN pool role allocations. The `*` region applies to any listener
+# without an explicit region-specific override. Backup and discovery pools are
+# fixed at a single connection each to guarantee a healthy standby and the
+# discovery crawler, while operators size the main pool to match traffic volume.
+VPN_POOL_ROLES = {
+    "*": {
+        "main": 1,
+        "backup": 1,
+        "discovery": 1,
+    }
+}
