@@ -9,11 +9,12 @@ import ipaddress
 import os
 import random
 import re
+import socket
 import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Tuple
+from typing import Any, Dict, Iterable, Mapping, Optional, Tuple
 
 import aiohttp
 from aiohttp import (
@@ -22,6 +23,7 @@ from aiohttp import (
     ClientTimeout,
     client_exceptions,
 )
+from aiohttp.abc import AbstractResolver
 from yarl import URL
 
 from nexus.executors.base_executor import BaseExecutor
@@ -51,6 +53,141 @@ class _VPNConnection:
     interface_name: Optional[str] = None
 
 
+@dataclass(slots=True)
+class _DNSStrategy:
+    source: str
+    servers: Tuple[str, ...]
+    persist: bool = False
+
+
+@dataclass(slots=True)
+class _CachedResolutionEntry:
+    addresses: Tuple[str, ...]
+    expires_at: float
+    stale_expires_at: float
+
+
+class _ResolutionCache:
+    """In-memory cache for resolved upstream host addresses."""
+
+    def __init__(self, *, ttl: float = 300.0, stale_ttl: float = 300.0) -> None:
+        self._entries: Dict[Tuple[str, int], _CachedResolutionEntry] = {}
+        self._ttl = float(ttl)
+        self._stale_ttl = float(stale_ttl)
+
+    def store(self, host: str, port: int, addresses: Iterable[str]) -> None:
+        values = [str(addr).strip() for addr in addresses if str(addr).strip()]
+        if not values:
+            return
+        now = time.monotonic()
+        entry = _CachedResolutionEntry(
+            addresses=tuple(values),
+            expires_at=now + self._ttl,
+            stale_expires_at=now + self._ttl + self._stale_ttl,
+        )
+        self._entries[(host, port)] = entry
+
+    def lookup(self, host: str, port: int) -> Optional[Tuple[str, ...]]:
+        entry = self._entries.get((host, port))
+        if not entry:
+            return None
+        now = time.monotonic()
+        if now <= entry.expires_at:
+            return entry.addresses
+        if now > entry.stale_expires_at:
+            self._entries.pop((host, port), None)
+        return None
+
+    def lookup_stale(self, host: str, port: int) -> Optional[Tuple[str, ...]]:
+        entry = self._entries.get((host, port))
+        if not entry:
+            return None
+        now = time.monotonic()
+        if now <= entry.stale_expires_at and now > entry.expires_at:
+            return entry.addresses
+        if now > entry.stale_expires_at:
+            self._entries.pop((host, port), None)
+        return None
+
+    def invalidate(self, host: str, port: int) -> None:
+        self._entries.pop((host, port), None)
+
+
+def _records_from_addresses(hostname: str, port: int, addresses: Iterable[str]) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    for addr in addresses:
+        try:
+            ip_obj = ipaddress.ip_address(addr)
+        except ValueError:
+            continue
+        family = socket.AF_INET6 if ip_obj.version == 6 else socket.AF_INET
+        records.append(
+            {
+                "hostname": hostname,
+                "host": ip_obj.compressed,
+                "port": port,
+                "family": family,
+                "proto": socket.IPPROTO_TCP,
+                "flags": socket.AI_NUMERICHOST,
+            }
+        )
+    return records
+
+
+class _CachedResolver(AbstractResolver):
+    """Resolver that prefers cached responses but falls back to another resolver."""
+
+    def __init__(
+        self,
+        *,
+        base: AbstractResolver,
+        cache: _ResolutionCache,
+        source: str,
+        event_callback,
+        logger,
+    ) -> None:
+        self._base = base
+        self._cache = cache
+        self._source = source
+        self._event_callback = event_callback
+        self._logger = logger
+
+    async def resolve(self, host: str, port: int = 0, family: int = socket.AF_UNSPEC) -> list[dict[str, Any]]:  # type: ignore[override]
+        cached = self._cache.lookup(host, port)
+        if cached:
+            self._event_callback(self._source, "cache_hit")
+            return _records_from_addresses(host, port, cached)
+
+        try:
+            result = await self._base.resolve(host, port, family=family)
+        except OSError as exc:
+            stale = self._cache.lookup_stale(host, port)
+            if stale:
+                self._logger.warning(
+                    "DNS resolver unavailable, using stale cache entry",
+                    host=host,
+                    port=port,
+                    source=self._source,
+                    error=str(exc),
+                )
+                self._event_callback(self._source, "cache_stale")
+                return _records_from_addresses(host, port, stale)
+            self._event_callback(self._source, "failure")
+            raise
+
+        addresses = tuple(entry.get("host") for entry in result if entry.get("host"))
+        if addresses:
+            self._cache.store(host, port, addresses)
+        self._event_callback(self._source, "success")
+        return result
+
+    async def close(self) -> None:
+        await self._base.close()
+
+
+class _ConnectorSetupError(RuntimeError):
+    """Raised when a DNS strategy cannot produce a usable connector."""
+
 class ConnectionExecutor(BaseExecutor):
     queue_policy = QueuePolicy(max_size=200, concurrency=8, backpressure="drop")
 
@@ -60,6 +197,9 @@ class ConnectionExecutor(BaseExecutor):
         credentials_store: Optional[CredentialsStore] = None,
         dry_run: bool = True,
         fallback_dns_servers: Optional[Iterable[str]] = None,
+        region_fallback_dns: Optional[Mapping[str, Iterable[str]]] = None,
+        prometheus_collector: Optional[Any] = None,
+        state_path: Optional[Path] = None,
     ) -> None:
         super().__init__(
             name=self.__class__.__name__,
@@ -72,9 +212,25 @@ class ConnectionExecutor(BaseExecutor):
         self._connection_locks: Dict[str, asyncio.Lock] = {}
         self._connection_start_timeout = 45.0
         self._fallback_dns_servers: Tuple[str, ...] = ()
+        self._region_fallback_dns: Dict[str, Tuple[str, ...]] = {}
         self._logged_fallback_dns = False
-        if fallback_dns_servers:
-            self.set_fallback_dns_servers(fallback_dns_servers)
+        self._persisted_dns_servers: Dict[str, Tuple[str, ...]] = {}
+        self._prometheus = prometheus_collector
+        self._ipv6_available = socket.has_ipv6
+        self._host_resolution_cache = _ResolutionCache(ttl=300.0, stale_ttl=300.0)
+        if state_path:
+            self._dns_state_path = Path(state_path)
+        else:
+            env_path = os.getenv("NEXUS_DNS_STATE")
+            if env_path:
+                self._dns_state_path = Path(env_path).expanduser()
+            else:
+                self._dns_state_path = Path(tempfile.gettempdir()) / "nexus_dns_servers.json"
+        self._load_persisted_dns_servers()
+        self.set_fallback_dns_servers(
+            fallback_dns_servers,
+            region_map=region_fallback_dns,
+        )
 
     def _log_connection_result(
         self,
@@ -117,26 +273,197 @@ class ConnectionExecutor(BaseExecutor):
         if callable(log_method):
             log_method(transaction_id, endpoint_id, result)
 
-    @staticmethod
-    def _normalise_dns_servers(servers: Iterable[str]) -> Tuple[str, ...]:
+    def _normalise_dns_servers(self, servers: Iterable[str] | None, *, label: str = "dns") -> Tuple[str, ...]:
         normalised: list[str] = []
         seen: set[str] = set()
+        if not servers:
+            return tuple()
         for entry in servers:
-            try:
-                candidate = str(ipaddress.ip_address(str(entry).strip()))
-            except ValueError:
+            raw = str(entry).strip()
+            if not raw:
                 continue
+            try:
+                ip_obj = ipaddress.ip_address(raw)
+            except ValueError:
+                self.logger.debug(
+                    "Skipping invalid DNS server entry",
+                    entry=raw,
+                    context=label,
+                )
+                continue
+            if ip_obj.version == 6 and not self._ipv6_available:
+                self.logger.debug(
+                    "Omitting IPv6 DNS server due to missing IPv6 support",
+                    server=ip_obj.compressed,
+                    context=label,
+                )
+                continue
+            candidate = ip_obj.compressed
             if candidate in seen:
                 continue
             seen.add(candidate)
             normalised.append(candidate)
         return tuple(normalised)
 
-    def set_fallback_dns_servers(self, servers: Iterable[str]) -> None:
+    def set_fallback_dns_servers(
+        self,
+        servers: Optional[Iterable[str] | Mapping[str, Iterable[str]]] = None,
+        *,
+        region_map: Optional[Mapping[str, Iterable[str]]] = None,
+    ) -> None:
         """Configure resolver fallbacks used when VPN connections provide no DNS."""
 
-        self._fallback_dns_servers = self._normalise_dns_servers(servers)
+        default_entries: Iterable[str] = ()
+        aggregated_region_map: Dict[str, Iterable[str]] = {}
+
+        if isinstance(servers, Mapping):
+            default_entries = servers.get("default", ())
+            raw_regions = servers.get("regions")
+            if isinstance(raw_regions, Mapping):
+                aggregated_region_map.update({str(k): v for k, v in raw_regions.items()})
+            else:
+                aggregated_region_map.update(
+                    {str(k): v for k, v in servers.items() if k != "default"}
+                )
+        elif servers is not None:
+            default_entries = servers
+
+        if region_map:
+            aggregated_region_map.update({str(k): v for k, v in region_map.items()})
+
+        self._fallback_dns_servers = self._normalise_dns_servers(
+            default_entries,
+            label="fallback[default]",
+        )
+        self._region_fallback_dns = {}
+        for region, values in aggregated_region_map.items():
+            normalised = self._normalise_dns_servers(values, label=f"fallback[{region}]")
+            if normalised:
+                self._region_fallback_dns[region] = normalised
         self._logged_fallback_dns = False
+
+    def _load_persisted_dns_servers(self) -> None:
+        if not getattr(self, "_dns_state_path", None):
+            return
+        try:
+            if not self._dns_state_path.exists():
+                return
+            with self._dns_state_path.open("r", encoding="utf-8") as handle:
+                data = json.load(handle)
+        except Exception as exc:  # pragma: no cover - best-effort persistence
+            self.logger.warning(
+                "Failed to load persisted DNS servers",
+                path=str(self._dns_state_path),
+                error=str(exc),
+            )
+            return
+
+        if not isinstance(data, dict):
+            return
+
+        for endpoint_id, values in data.items():
+            normalised = self._normalise_dns_servers(
+                values,
+                label=f"persisted[{endpoint_id}]",
+            )
+            if normalised:
+                self._persisted_dns_servers[str(endpoint_id)] = normalised
+
+    def _persist_dns_servers(self, endpoint_id: str, servers: Tuple[str, ...]) -> None:
+        if not getattr(self, "_dns_state_path", None):
+            return
+        if servers:
+            self._persisted_dns_servers[endpoint_id] = servers
+        else:
+            self._persisted_dns_servers.pop(endpoint_id, None)
+
+        payload = {
+            key: list(values)
+            for key, values in sorted(self._persisted_dns_servers.items())
+            if values
+        }
+
+        try:  # pragma: no cover - filesystem errors depend on runtime env
+            self._dns_state_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path = self._dns_state_path.with_suffix(".tmp")
+            with tmp_path.open("w", encoding="utf-8") as handle:
+                json.dump(payload, handle, indent=2, sort_keys=True)
+            tmp_path.replace(self._dns_state_path)
+        except Exception as exc:
+            self.logger.warning(
+                "Failed to persist DNS servers",
+                endpoint=endpoint_id,
+                path=str(self._dns_state_path),
+                error=str(exc),
+            )
+
+    def _record_dns_event(self, source: str, outcome: str) -> None:
+        if self._prometheus:
+            try:
+                self._prometheus.observe_dns_resolution(source=source, outcome=outcome)
+            except Exception:  # pragma: no cover - observability is best effort
+                self.logger.debug(
+                    "Prometheus collector rejected DNS metric",
+                    source=source,
+                    outcome=outcome,
+                )
+
+    def _build_dns_strategies(
+        self,
+        endpoint: EndpointInfo,
+        connection_state: Optional[_VPNConnection],
+    ) -> list[_DNSStrategy]:
+        strategies: list[_DNSStrategy] = []
+        seen: set[Tuple[str, ...]] = set()
+
+        def add_strategy(source: str, servers: Tuple[str, ...], *, persist: bool = False) -> None:
+            if servers in seen:
+                return
+            seen.add(servers)
+            strategies.append(_DNSStrategy(source=source, servers=servers, persist=persist))
+
+        if connection_state and connection_state.dns_servers:
+            add_strategy("vpn", connection_state.dns_servers, persist=True)
+
+        persisted = self._persisted_dns_servers.get(endpoint.endpoint_id)
+        if persisted:
+            if not connection_state or not connection_state.dns_servers:
+                add_strategy("vpn_persisted", persisted, persist=True)
+
+        region_servers = self._region_fallback_dns.get(endpoint.region)
+        if region_servers:
+            add_strategy(f"region:{endpoint.region}", region_servers)
+
+        if self._fallback_dns_servers:
+            add_strategy("fallback", self._fallback_dns_servers)
+
+        add_strategy("system", tuple())
+        return strategies
+
+    def _create_connector(self, strategy: _DNSStrategy) -> aiohttp.TCPConnector:
+        nameservers = list(strategy.servers)
+        try:
+            base_resolver = aiohttp.AsyncResolver(
+                nameservers=nameservers or None
+            )
+        except Exception as exc:
+            self.logger.warning(
+                "Failed to configure DNS resolver",
+                source=strategy.source,
+                dns_servers=nameservers,
+                error=str(exc),
+            )
+            self._record_dns_event(strategy.source, "init_failure")
+            raise _ConnectorSetupError(str(exc)) from exc
+
+        resolver = _CachedResolver(
+            base=base_resolver,
+            cache=self._host_resolution_cache,
+            source=strategy.source,
+            event_callback=self._record_dns_event,
+            logger=self.logger,
+        )
+        return aiohttp.TCPConnector(resolver=resolver, ttl_dns_cache=0)
 
     def _lock_for(self, endpoint_id: str) -> asyncio.Lock:
         lock = self._connection_locks.get(endpoint_id)
@@ -260,116 +587,162 @@ class ConnectionExecutor(BaseExecutor):
         }
 
         start = time.perf_counter()
-        connector: aiohttp.BaseConnector | None = None
-        attempted_custom_dns = False
-        try:
-            connection_state = self._connections.get(endpoint.endpoint_id)
-            dns_candidates: Tuple[str, ...] = ()
-            if connection_state and connection_state.dns_servers:
-                dns_candidates = connection_state.dns_servers
-            elif self._fallback_dns_servers:
-                dns_candidates = self._fallback_dns_servers
-                if not self._logged_fallback_dns:
+        url_obj = URL(str(url))
+        target_host = url_obj.host
+        if not target_host:
+            raise RuntimeError("Unable to determine upstream host for transaction")
+        target_port = url_obj.port or (443 if url_obj.scheme == "https" else 80)
+
+        connection_state = self._connections.get(endpoint.endpoint_id)
+        persisted_dns = self._persisted_dns_servers.get(endpoint.endpoint_id)
+        if connection_state and not connection_state.dns_servers and persisted_dns:
+            connection_state.dns_servers = persisted_dns
+
+        strategies = self._build_dns_strategies(endpoint, connection_state)
+        last_dns_exc: Optional[client_exceptions.ClientConnectorDNSError] = None
+        chosen_strategy: Optional[_DNSStrategy] = None
+        result_payload: Optional[Dict[str, Any]] = None
+
+        async def _issue_request(
+            connector_override: aiohttp.BaseConnector,
+            *,
+            allow_redirects_override: Optional[bool] = None,
+        ) -> Dict[str, Any]:
+            session_kwargs = {"timeout": timeout, "connector": connector_override}
+
+            async with aiohttp.ClientSession(**session_kwargs) as session:
+                async with session.request(
+                    method,
+                    url,
+                    data=body_bytes if body_bytes else None,
+                    headers=request_headers,
+                    allow_redirects=(
+                        follow_redirect
+                        if allow_redirects_override is None
+                        else allow_redirects_override
+                    ),
+                    auth=auth,
+                    ssl=ssl,
+                ) as response:
+                    response_body = await response.read()
+                    latency_ms = round((time.perf_counter() - start) * 1000, 3)
+                    response_headers = dict(response.headers)
                     self.logger.debug(
-                        "Using fallback DNS resolvers",
+                        "Connection executed",
+                        transaction_id=transaction_id,
                         endpoint=endpoint.endpoint_id,
-                        dns_servers=dns_candidates,
+                        status=response.status,
+                        latency_ms=latency_ms,
                     )
-                    self._logged_fallback_dns = True
-            if connection_state and not connection_state.dns_servers and dns_candidates:
-                connection_state.dns_servers = dns_candidates
-
-            if dns_candidates:
-                try:
-                    resolver = aiohttp.AsyncResolver(nameservers=list(dns_candidates))
-                    connector = aiohttp.TCPConnector(resolver=resolver, ttl_dns_cache=300)
-                    attempted_custom_dns = True
-                except Exception as resolver_exc:  # pragma: no cover - depends on optional deps
-                    connector = None
-                    self.logger.warning(
-                        "Failed to configure VPN DNS resolver",
-                        endpoint=endpoint.endpoint_id,
-                        error=str(resolver_exc),
-                        dns_servers=list(dns_candidates),
-                    )
-
-            async def _issue_request(
-                connector_override: aiohttp.BaseConnector | None,
-                *,
-                allow_redirects_override: Optional[bool] = None,
-            ) -> Dict[str, Any]:
-                session_kwargs = {"timeout": timeout}
-                if connector_override is not None:
-                    session_kwargs["connector"] = connector_override
-
-                async with aiohttp.ClientSession(**session_kwargs) as session:
-                    async with session.request(
-                        method,
-                        url,
-                        data=body_bytes if body_bytes else None,
-                        headers=request_headers,
-                        allow_redirects=(
-                            follow_redirect
-                            if allow_redirects_override is None
-                            else allow_redirects_override
-                        ),
-                        auth=auth,
-                        ssl=ssl,
-                    ) as response:
-                        response_body = await response.read()
-                        latency_ms = round((time.perf_counter() - start) * 1000, 3)
-                        response_headers = dict(response.headers)
-                        self.logger.debug(
-                            "Connection executed",
-                            transaction_id=transaction_id,
-                            endpoint=endpoint.endpoint_id,
-                            status=response.status,
-                            latency_ms=latency_ms,
-                        )
-                        return {
-                            "transaction_id": transaction_id,
-                            "status": "success",
-                            "status_code": response.status,
-                            "endpoint": endpoint.endpoint_id,
-                            "latency_ms": latency_ms,
-                            "body": response_body,
-                            "headers": response_headers,
-                        }
-
-            try:
-                return await _issue_request(connector)
-            except client_exceptions.TooManyRedirects as redirect_exc:
-                redirect_history = [
-                    {
-                        "status": entry.status,
-                        "location": entry.headers.get("Location"),
-                        "url": str(entry.url),
+                    return {
+                        "transaction_id": transaction_id,
+                        "status": "success",
+                        "status_code": response.status,
+                        "endpoint": endpoint.endpoint_id,
+                        "latency_ms": latency_ms,
+                        "body": response_body,
+                        "headers": response_headers,
                     }
-                    for entry in getattr(redirect_exc, "history", []) or []
-                ]
-                self.logger.warning(
-                    "Too many redirects encountered",
-                    transaction_id=transaction_id,
-                    endpoint=endpoint.endpoint_id,
-                    redirect_count=len(redirect_history),
-                    redirect_history=redirect_history,
-                )
-                if follow_redirect:
-                    request_snapshot["follow_redirect"] = False
+
+        async def _attempt_strategy(strategy: _DNSStrategy) -> Dict[str, Any]:
+            allow_redirects_override: Optional[bool] = None
+            while True:
+                connector: Optional[aiohttp.BaseConnector] = None
+                try:
+                    connector = self._create_connector(strategy)
+                except _ConnectorSetupError as setup_exc:
+                    raise setup_exc
+                try:
                     return await _issue_request(
                         connector,
-                        allow_redirects_override=False,
+                        allow_redirects_override=allow_redirects_override,
                     )
-                raise
-            except client_exceptions.ClientConnectorDNSError as dns_exc:
-                if connector is not None or attempted_custom_dns:
-                    self.logger.error(
-                        "DNS lookup failed via VPN resolver",
+                except client_exceptions.TooManyRedirects as redirect_exc:
+                    redirect_history = [
+                        {
+                            "status": entry.status,
+                            "location": entry.headers.get("Location"),
+                            "url": str(entry.url),
+                        }
+                        for entry in getattr(redirect_exc, "history", []) or []
+                    ]
+                    self.logger.warning(
+                        "Too many redirects encountered",
+                        transaction_id=transaction_id,
                         endpoint=endpoint.endpoint_id,
-                        dns_servers=list(dns_candidates),
+                        strategy=strategy.source,
+                        redirect_count=len(redirect_history),
+                        redirect_history=redirect_history,
+                    )
+                    if follow_redirect and allow_redirects_override is None:
+                        request_snapshot["follow_redirect"] = False
+                        allow_redirects_override = False
+                        continue
+                    raise
+                finally:
+                    if connector is not None:
+                        await connector.close()
+
+        try:
+            for attempt_index, strategy in enumerate(strategies, start=1):
+                self.logger.debug(
+                    "Attempting outbound request with DNS strategy",
+                    transaction_id=transaction_id,
+                    endpoint=endpoint.endpoint_id,
+                    strategy=strategy.source,
+                    dns_servers=list(strategy.servers),
+                    attempt=attempt_index,
+                )
+                try:
+                    result_payload = await _attempt_strategy(strategy)
+                except _ConnectorSetupError as connector_exc:
+                    self.logger.warning(
+                        "Skipping DNS strategy due to resolver setup failure",
+                        transaction_id=transaction_id,
+                        endpoint=endpoint.endpoint_id,
+                        strategy=strategy.source,
+                        dns_servers=list(strategy.servers),
+                        error=str(connector_exc),
+                    )
+                    continue
+                except client_exceptions.ClientConnectorDNSError as dns_exc:
+                    last_dns_exc = dns_exc
+                    self.logger.warning(
+                        "DNS lookup failed",
+                        transaction_id=transaction_id,
+                        endpoint=endpoint.endpoint_id,
+                        strategy=strategy.source,
+                        dns_servers=list(strategy.servers),
                         error=str(dns_exc),
                     )
-                raise
+                    self._host_resolution_cache.invalidate(target_host, target_port)
+                    continue
+
+                chosen_strategy = strategy
+                break
+
+            if result_payload is None or chosen_strategy is None:
+                if last_dns_exc:
+                    raise last_dns_exc
+                raise RuntimeError("DNS resolution exhausted all strategies")
+
+            if chosen_strategy.persist:
+                if connection_state:
+                    connection_state.dns_servers = chosen_strategy.servers
+                self._persist_dns_servers(endpoint.endpoint_id, chosen_strategy.servers)
+
+            if chosen_strategy.source not in {"vpn", "vpn_persisted"}:
+                self.logger.info(
+                    "DNS fallback strategy applied",
+                    transaction_id=transaction_id,
+                    endpoint=endpoint.endpoint_id,
+                    strategy=chosen_strategy.source,
+                    dns_servers=list(chosen_strategy.servers),
+                )
+                if chosen_strategy.source == "fallback" and not self._logged_fallback_dns:
+                    self._logged_fallback_dns = True
+
+            return result_payload
         except (asyncio.TimeoutError, ClientError) as exc:
             latency_ms = round((time.perf_counter() - start) * 1000, 3)
             request_summary = json.dumps(request_snapshot, sort_keys=True)
@@ -385,9 +758,6 @@ class ConnectionExecutor(BaseExecutor):
             raise RuntimeError(
                 f"connection failure after {latency_ms:.3f}ms for {method} {url}: {exc}"
             ) from exc
-        finally:
-            if connector is not None:
-                await connector.close()
 
     def _build_target_url(
         self,
@@ -513,6 +883,14 @@ class ConnectionExecutor(BaseExecutor):
             )
 
             connection = await self._spawn_openvpn(endpoint, credentials)
+            persisted_dns = self._persisted_dns_servers.get(endpoint.endpoint_id)
+            if persisted_dns and not connection.dns_servers:
+                connection.dns_servers = persisted_dns
+                self.logger.debug(
+                    "Seeded VPN DNS servers from persisted cache",
+                    endpoint=endpoint.endpoint_id,
+                    dns_servers=connection.dns_servers,
+                )
             self._connections[endpoint.endpoint_id] = connection
 
             try:
@@ -665,6 +1043,7 @@ class ConnectionExecutor(BaseExecutor):
             endpoint=endpoint.endpoint_id,
             dns_servers=connection.dns_servers,
         )
+        self._persist_dns_servers(endpoint.endpoint_id, connection.dns_servers)
 
     def _record_interface_name(
         self,
