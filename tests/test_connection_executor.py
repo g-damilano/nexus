@@ -899,6 +899,7 @@ async def test_run_leak_test_confirms_expected_ip(
     assert result["warnings"] == []
     assert result["expected_ip"] == "198.51.100.10"
     assert result["observed_ip"] == "198.51.100.10"
+    assert result["detected_ip"] == "198.51.100.10"
     assert result["probe_results"][0]["success"] is True
     assert calls == list(executor._egress_probe_urls)
 
@@ -959,6 +960,7 @@ async def test_run_leak_test_flags_ip_mismatch(
     assert "ip_mismatch" in result["indicators"]
     assert result["expected_ip"] == "198.51.100.10"
     assert result["observed_ip"] == "203.0.113.7"
+    assert result["detected_ip"] == "203.0.113.7"
     assert result["warnings"] == []
 
 
@@ -1002,6 +1004,7 @@ async def test_run_leak_test_marks_unverified_on_errors(
     assert result["leak_detected"] is True
     assert result["indicators"] == ["egress_unverified"]
     assert result["observed_ip"] is None
+    assert result["detected_ip"] is None
     assert result["warnings"] == []
     assert len(result["probe_results"]) == len(executor._egress_probe_urls)
     assert all(not entry["success"] for entry in result["probe_results"])
