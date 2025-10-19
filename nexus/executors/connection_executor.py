@@ -1540,11 +1540,7 @@ class ConnectionExecutor(BaseExecutor):
 
         connection_state = self._connections.get(endpoint.endpoint_id)
         if not connection_state or connection_state.process.returncode is not None:
-            self.logger.warning(
-                "Latency probe requested without an active connection",
-                endpoint=endpoint.endpoint_id,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "no_active_connection",
@@ -1553,14 +1549,16 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": None,
             }
+            self.logger.warning(
+                "Latency probe requested without an active connection",
+                endpoint=endpoint.endpoint_id,
+                payload=result,
+            )
+            return result
 
         host_for_ping = self._select_latency_target(endpoint, connection_state).strip()
         if not host_for_ping:
-            self.logger.warning(
-                "Cannot derive latency target host",
-                endpoint=endpoint.endpoint_id,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "missing_hostname",
@@ -1569,6 +1567,12 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": None,
             }
+            self.logger.warning(
+                "Cannot derive latency target host",
+                endpoint=endpoint.endpoint_id,
+                payload=result,
+            )
+            return result
 
         cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
         if connection_state.interface_name:
@@ -1581,8 +1585,7 @@ class ConnectionExecutor(BaseExecutor):
                 stderr=aio_subprocess.PIPE,
             )
         except FileNotFoundError:
-            self.logger.warning("Ping command not available", command=" ".join(cmd))
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "ping_unavailable",
@@ -1591,15 +1594,14 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
-        except Exception as exc:  # pragma: no cover - defensive guard
-            self.logger.error(
-                "Failed to launch latency probe",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
+            self.logger.warning(
+                "Ping command not available",
                 command=" ".join(cmd),
-                exception=exc,
+                payload=result,
             )
-            return {
+            return result
+        except Exception as exc:  # pragma: no cover - defensive guard
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "unexpected_exception",
@@ -1608,6 +1610,15 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
+            self.logger.error(
+                "Failed to launch latency probe",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                command=" ".join(cmd),
+                exception=exc,
+                payload=result,
+            )
+            return result
 
         start = time.perf_counter()
         try:
@@ -1618,13 +1629,7 @@ class ConnectionExecutor(BaseExecutor):
         except asyncio.TimeoutError:
             process.kill()
             await process.communicate()
-            self.logger.warning(
-                "Latency probe timed out",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
-                timeout_s=self._latency_probe_timeout,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "timeout",
@@ -1633,16 +1638,18 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
+            self.logger.warning(
+                "Latency probe timed out",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                timeout_s=self._latency_probe_timeout,
+                payload=result,
+            )
+            return result
         except Exception as exc:  # pragma: no cover - defensive guard
             process.kill()
             await process.communicate()
-            self.logger.error(
-                "Latency probe encountered an unexpected error",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
-                exception=exc,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "unexpected_exception",
@@ -1651,6 +1658,14 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
+            self.logger.error(
+                "Latency probe encountered an unexpected error",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                exception=exc,
+                payload=result,
+            )
+            return result
 
         duration_ms = round((time.perf_counter() - start) * 1000, 3)
         combined_output = ((stdout or b"") + (stderr or b"")).decode(
@@ -1678,12 +1693,7 @@ class ConnectionExecutor(BaseExecutor):
             "returncode": process.returncode,
         }
 
-        if success:
-            self.logger.info("Latency probe completed", **log_kwargs)
-        else:
-            self.logger.warning("Latency probe failed", error_detail=error_detail, **log_kwargs)
-
-        return {
+        result = {
             "latency_ms": latency_ms,
             "success": success,
             "error": error_code,
@@ -1692,6 +1702,18 @@ class ConnectionExecutor(BaseExecutor):
             "skipped": False,
             "host": host_for_ping,
         }
+
+        if success:
+            self.logger.info("Latency probe completed", payload=result, **log_kwargs)
+        else:
+            self.logger.warning(
+                "Latency probe failed",
+                error_detail=error_detail,
+                payload=result,
+                **log_kwargs,
+            )
+
+        return result
 
     async def shutdown(self) -> None:
         endpoints = list(self._connections.keys())
@@ -2146,25 +2168,28 @@ class ConnectionExecutor(BaseExecutor):
             finally:
                 await connector.close()
 
+        result = {
+            "success": success,
+            "host": target_host,
+            "strategies": diagnostics,
+        }
+
         if success:
             self.logger.info(
                 "Completed VPN DNS diagnostics",
                 endpoint=endpoint.endpoint_id,
                 host=target_host,
-                success=True,
+                payload=result,
             )
         else:
             self.logger.error(
                 "DNS diagnostics completed without successful resolution",
                 endpoint=endpoint.endpoint_id,
                 host=target_host,
+                payload=result,
             )
 
-        return {
-            "success": success,
-            "host": target_host,
-            "strategies": diagnostics,
-        }
+        return result
 
     def _select_latency_target(
         self, endpoint: EndpointInfo, connection: _VPNConnection
