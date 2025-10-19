@@ -5,9 +5,10 @@ import asyncio
 import contextlib
 from dataclasses import dataclass
 from http import HTTPStatus
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Iterable, Optional, Tuple
 
 from aiohttp import web
+from multidict import CIMultiDict
 
 from nexus.logger import get_logger
 from nexus.proxy.proxy_controller import ProxyController
@@ -28,6 +29,16 @@ def _normalize_path(path: str) -> str:
 
 
 HEALTHCHECK_PATHS = {_normalize_path(path) for path in RAW_HEALTHCHECK_PATHS}
+
+HOP_BY_HOP_HEADERS = {
+    "connection",
+    "keep-alive",
+    "proxy-connection",
+    "transfer-encoding",
+    "upgrade",
+    "te",
+    "trailer",
+}
 
 
 @dataclass(frozen=True)
@@ -158,6 +169,8 @@ class ProxyListener:
     async def _handle_http(self, request: web.Request) -> web.Response:
         if self._is_healthcheck(request):
             return self._healthcheck_response(request)
+        if request.method.upper() == "CONNECT":
+            return await self._handle_connect(request)
         raw_request = {
             "method": request.method,
             "path": str(request.rel_url),
@@ -179,6 +192,167 @@ class ProxyListener:
             )
             response_bytes = self._error_response(error)
         return await self.send_response(response_bytes)
+
+    async def _handle_connect(self, request: web.Request) -> web.StreamResponse:
+        target = request.raw_path or request.path_qs
+        try:
+            host, port = self._parse_connect_target(target)
+        except ValueError as exc:
+            self.logger.warning(
+                "Rejecting CONNECT request with invalid authority",
+                port=self.port,
+                target=target,
+                error=str(exc),
+            )
+            raise web.HTTPBadRequest(reason="Invalid CONNECT target") from exc
+
+        self.logger.debug(
+            "Handling CONNECT tunnel request",
+            port=self.port,
+            target=target,
+            host=host,
+            upstream_port=port,
+        )
+
+        try:
+            upstream_reader, upstream_writer = await asyncio.open_connection(host, port)
+        except Exception as exc:
+            self.logger.error(
+                "Failed to establish upstream tunnel",
+                port=self.port,
+                target=target,
+                error=str(exc),
+            )
+            raise web.HTTPBadGateway(reason="Unable to reach upstream host") from exc
+
+        response = web.StreamResponse(status=200, reason="Connection Established")
+        response.content_length = 0
+        response.headers["Connection"] = "keep-alive"
+        await response.prepare(request)
+
+        client_transport = request.transport
+        if client_transport is None:
+            upstream_writer.close()
+            await upstream_writer.wait_closed()
+            return response
+
+        protocol = getattr(request, "_protocol", None)
+        if protocol is not None and hasattr(protocol, "pause_reading"):
+            protocol.pause_reading()
+
+        loop = asyncio.get_running_loop()
+        client_socket = client_transport.get_extra_info("socket")
+        if client_socket is None:
+            self.logger.warning(
+                "CONNECT tunnel missing client socket",
+                port=self.port,
+                target=target,
+            )
+            upstream_writer.close()
+            await upstream_writer.wait_closed()
+            client_transport.close()
+            return response
+
+        try:
+            client_socket.setblocking(False)
+        except Exception:
+            pass
+
+        buffered = bytearray()
+        while True:
+            try:
+                chunk = request.content.read_nowait()
+            except asyncio.QueueEmpty:
+                break
+            if not chunk:
+                break
+            buffered.extend(chunk)
+        if buffered:
+            upstream_writer.write(buffered)
+            await upstream_writer.drain()
+
+        async def _pipe_client_to_upstream() -> None:
+            try:
+                while True:
+                    data = await loop.sock_recv(client_socket, 65536)
+                    if not data:
+                        break
+                    upstream_writer.write(data)
+                    await upstream_writer.drain()
+            except (asyncio.CancelledError, ConnectionError):
+                raise
+            except OSError:
+                pass
+
+        async def _pipe_upstream_to_client() -> None:
+            try:
+                while True:
+                    data = await upstream_reader.read(65536)
+                    if not data:
+                        break
+                    if client_transport.is_closing():
+                        break
+                    client_transport.write(data)
+            except asyncio.CancelledError:
+                raise
+            except ConnectionError:
+                pass
+
+        pump_tasks = [
+            asyncio.create_task(_pipe_client_to_upstream(), name="connect-upstream-write"),
+            asyncio.create_task(_pipe_upstream_to_client(), name="connect-upstream-read"),
+        ]
+
+        try:
+            await asyncio.wait(pump_tasks, return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            for task in pump_tasks:
+                task.cancel()
+            await asyncio.gather(*pump_tasks, return_exceptions=True)
+            upstream_writer.close()
+            with contextlib.suppress(Exception):
+                await upstream_writer.wait_closed()
+            client_transport.close()
+
+        return response
+
+    @staticmethod
+    def _parse_connect_target(target: str) -> Tuple[str, int]:
+        value = (target or "").strip()
+        if not value:
+            raise ValueError("Missing authority in CONNECT request")
+        host: str
+        port_str: Optional[str]
+        port: int
+        if value.startswith("["):
+            closing = value.find("]")
+            if closing == -1:
+                raise ValueError("Malformed IPv6 authority")
+            host = value[1:closing]
+            remainder = value[closing + 1 :]
+            if remainder.startswith(":"):
+                port_str = remainder[1:]
+            else:
+                port_str = None
+        else:
+            host, sep, remainder = value.partition(":")
+            if sep:
+                port_str = remainder
+            else:
+                port_str = None
+        host = host.strip()
+        if not host:
+            raise ValueError("Missing host in CONNECT authority")
+        if port_str:
+            try:
+                port = int(port_str)
+            except ValueError as exc:
+                raise ValueError("Invalid port in CONNECT authority") from exc
+        else:
+            port = 443
+        if port <= 0 or port > 65535:
+            raise ValueError("CONNECT port out of range")
+        return host, port
 
     def _is_healthcheck(self, request: web.Request) -> bool:
         if request.method not in {"GET", "HEAD"}:
@@ -246,14 +420,70 @@ class ProxyListener:
             status_line = header_lines[0] if header_lines else 'HTTP/1.1 200 OK'
             parts = status_line.split()
             status = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 200
-            headers: Dict[str, str] = {}
+            header_items: list[Tuple[str, str]] = []
             for line in header_lines[1:]:
                 if not line or ':' not in line:
                     continue
                 key, value = line.split(':', 1)
-                headers[key.strip()] = value.strip()
-            return web.Response(status=status, headers=headers, body=body)
+                header_items.append((key.strip(), value.strip()))
+
+            body = self._maybe_decode_chunked_body(header_items, body)
+
+            response_headers = CIMultiDict()
+            for key, value in header_items:
+                if key.lower() in HOP_BY_HOP_HEADERS:
+                    continue
+                try:
+                    response_headers.add(key, value)
+                except ValueError:
+                    self.logger.warning(
+                        "Dropping invalid upstream header",
+                        port=self.port,
+                        header=key,
+                    )
+
+            return web.Response(status=status, headers=response_headers, body=body)
         return web.Response(body=payload)
+
+    def _maybe_decode_chunked_body(
+        self, headers: list[Tuple[str, str]], body: bytes
+    ) -> bytes:
+        transfer_encodings = self._collect_header_values(headers, "transfer-encoding")
+        if not transfer_encodings:
+            return body
+
+        encodings: list[str] = []
+        for raw_value in transfer_encodings:
+            encodings.extend(
+                token.strip() for token in raw_value.split(",") if token.strip()
+            )
+        if not any(token.lower() == "chunked" for token in encodings):
+            return body
+
+        try:
+            decoded_body = self._decode_chunked_body(body)
+        except ValueError:
+            self.logger.warning(
+                "Failed to decode chunked body; forwarding raw payload",
+                port=self.port,
+            )
+            return body
+
+        headers[:] = [
+            (key, value)
+            for key, value in headers
+            if key.lower() not in {"transfer-encoding", "content-length"}
+        ]
+        headers.append(("Content-Length", str(len(decoded_body))))
+        return decoded_body
+
+    @staticmethod
+    def _collect_header_values(
+        headers: Iterable[Tuple[str, str]],
+        name: str,
+    ) -> list[str]:
+        target = name.lower()
+        return [value for key, value in headers if key.lower() == target]
 
     def _healthcheck_response(self, request: web.Request) -> web.Response:
         controller_status: Dict[str, Any] = {}
