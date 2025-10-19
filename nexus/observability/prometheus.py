@@ -11,9 +11,15 @@ class PrometheusCollector:
 
     def __init__(self) -> None:
         self._connection_stats: Dict[str, Dict[str, float]] = defaultdict(
-            lambda: {"success": 0.0, "failure": 0.0, "latency_sum": 0.0, "observations": 0.0}
+            lambda: {
+                "success": 0.0,
+                "failure": 0.0,
+                "latency_sum": 0.0,
+                "observations": 0.0,
+            }
         )
         self._transaction_stats = {"success": 0.0, "failure": 0.0, "latency_sum": 0.0, "observations": 0.0}
+        self._dns_resolution_stats = defaultdict(lambda: defaultdict(float))
         self._lock = RLock()
 
     def observe_connection(self, *, endpoint: str, latency_ms: float = 0.0, success: bool) -> None:
@@ -30,6 +36,12 @@ class PrometheusCollector:
             self._transaction_stats["observations"] += 1.0
             key = "success" if success else "failure"
             self._transaction_stats[key] += 1.0
+
+    def observe_dns_resolution(self, *, source: str, outcome: str) -> None:
+        """Track DNS resolution outcomes grouped by source (vpn/fallback/etc)."""
+
+        with self._lock:
+            self._dns_resolution_stats[source][outcome] += 1.0
 
     def render(self) -> str:
         with self._lock:
@@ -65,4 +77,19 @@ class PrometheusCollector:
                     f"nexus_transaction_failure_total {self._transaction_stats['failure']:.0f}",
                 ]
             )
+
+            if self._dns_resolution_stats:
+                lines.extend(
+                    [
+                        "# HELP nexus_dns_resolution_total DNS resolution attempts grouped by source/outcome",
+                        "# TYPE nexus_dns_resolution_total counter",
+                    ]
+                )
+                for source in sorted(self._dns_resolution_stats):
+                    outcomes = self._dns_resolution_stats[source]
+                    for outcome in sorted(outcomes):
+                        value = outcomes[outcome]
+                        lines.append(
+                            f'nexus_dns_resolution_total{{source="{source}",outcome="{outcome}"}} {value:.0f}'
+                        )
             return "\n".join(lines) + "\n"

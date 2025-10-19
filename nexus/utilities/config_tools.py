@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Dict, List, MutableMapping, Optional
 
 from nexus.config import LISTENER_HOST, PROXY_PORTS
+from nexus.runtime_config import default_vpn_pool_roles
 from nexus.utilities.secrets import encrypt_secret
 
 
@@ -21,6 +22,10 @@ def _default_config() -> Dict[str, Any]:
         "dry_run": True,
         "metrics_interval": 30.0,
         "port_map": {str(port): region for port, region in PROXY_PORTS.items()},
+        "vpn_pool_roles": {
+            region: settings.to_dict()
+            for region, settings in default_vpn_pool_roles().items()
+        },
         "metrics_server": {"enabled": False, "host": "127.0.0.1", "port": 8001},
         "credentials": {"fernet_key_env": DEFAULT_FERNET_ENV, "entries": []},
     }
