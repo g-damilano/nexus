@@ -290,9 +290,9 @@ class ProxyListener:
                     data = await upstream_reader.read(65536)
                     if not data:
                         break
-                    if client_transport.is_closing():
-                        break
                     client_transport.write(data)
+                    if hasattr(client_transport, "drain"):
+                        await client_transport.drain()
             except asyncio.CancelledError:
                 raise
             except ConnectionError:
@@ -531,6 +531,48 @@ class ProxyListener:
         lines.append('')
         response = '\r\n'.join(lines).encode('utf-8') + b'\r\n' + body
         return response
+
+    def _decode_chunked_body(self, payload: bytes) -> bytes:
+        position = 0
+        length = len(payload)
+        decoded = bytearray()
+
+        while position < length:
+            line_end = payload.find(b"\r\n", position)
+            if line_end == -1:
+                raise ValueError("Incomplete chunk size line")
+            size_line = payload[position:line_end]
+            position = line_end + 2
+            if not size_line:
+                continue
+            size_str, _, _ = size_line.partition(b";")
+            try:
+                chunk_size = int(size_str.strip(), 16)
+            except ValueError as exc:
+                raise ValueError("Invalid chunk size") from exc
+
+            if chunk_size == 0:
+                # Consume the trailing CRLF after the zero-size chunk
+                # and any optional trailer section.
+                terminator = payload.find(b"\r\n\r\n", position)
+                if terminator == -1:
+                    position = length
+                else:
+                    position = terminator + 4
+                break
+
+            chunk_end = position + chunk_size
+            if chunk_end > length:
+                raise ValueError("Chunk extends beyond payload length")
+            decoded.extend(payload[position:chunk_end])
+            position = chunk_end
+
+            # Expect CRLF after the chunk data.
+            if payload[position:position + 2] != b"\r\n":
+                raise ValueError("Chunk data missing terminator")
+            position += 2
+
+        return bytes(decoded)
 
     def _build_error_from_exception(
         self, exc: Exception, transaction: Optional[Dict[str, Any]]
