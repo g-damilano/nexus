@@ -270,8 +270,11 @@ class ConnectionExecutor(BaseExecutor):
         self._dns_probe_timeout = 5.0
         default_egress_urls: Tuple[str, ...] = (
             "https://api.ipify.org?format=json",
+            "http://api.ipify.org?format=json",
             "https://ifconfig.me/ip",
+            "http://ifconfig.me/ip",
             "https://icanhazip.com",
+            "http://icanhazip.com",
         )
         configured_urls = [
             str(url).strip()
