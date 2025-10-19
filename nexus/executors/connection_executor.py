@@ -1138,6 +1138,7 @@ class ConnectionExecutor(BaseExecutor):
             return None, diagnostics
 
         timeout = ClientTimeout(total=self._egress_probe_timeout)
+        observed_ip: Optional[str] = None
         for url in self._egress_probe_urls:
             start = time.perf_counter()
             probe_result: Dict[str, Any] = {"url": url}
@@ -1145,14 +1146,32 @@ class ConnectionExecutor(BaseExecutor):
                 async with aiohttp.ClientSession(timeout=timeout) as session:
                     async with session.get(url, allow_redirects=False) as response:
                         body = await response.text()
-                        probe_result["status"] = response.status
+                        probe_result["status"] = getattr(response, "status", None)
+                        reason = getattr(response, "reason", None)
+                        if reason:
+                            probe_result["reason"] = reason
+                        headers = getattr(response, "headers", None)
+                        if headers and isinstance(headers, Mapping):
+                            content_type = headers.get("Content-Type")
+                        else:
+                            content_type = None
+                        if content_type:
+                            probe_result["content_type"] = content_type
                         probe_result["latency_ms"] = round(
                             (time.perf_counter() - start) * 1000,
                             3,
                         )
             except Exception as exc:
-                probe_result["success"] = False
-                probe_result["error"] = str(exc)
+                elapsed_ms = round((time.perf_counter() - start) * 1000, 3)
+                message = str(exc) or repr(exc)
+                probe_result.update(
+                    {
+                        "success": False,
+                        "error": message,
+                        "error_type": type(exc).__name__,
+                        "latency_ms": elapsed_ms,
+                    }
+                )
                 diagnostics.append(probe_result)
                 continue
 
@@ -1160,17 +1179,22 @@ class ConnectionExecutor(BaseExecutor):
             if candidate:
                 probe_result["success"] = True
                 probe_result["ip"] = candidate
+                if observed_ip is None:
+                    observed_ip = candidate
                 diagnostics.append(probe_result)
-                return candidate, diagnostics
+                continue
 
             probe_result["success"] = False
-            probe_result["error"] = "ip_not_detected"
+            if probe_result.get("status", 0) >= 400:
+                probe_result["error"] = f"http_error_{probe_result['status']}"
+            else:
+                probe_result["error"] = "ip_not_detected"
             snippet = body.strip()
             if snippet:
                 probe_result["body_sample"] = snippet[:200]
             diagnostics.append(probe_result)
 
-        return None, diagnostics
+        return observed_ip, diagnostics
 
     async def run_leak_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Inspect the live tunnel for obvious leak indicators."""
@@ -1200,6 +1224,7 @@ class ConnectionExecutor(BaseExecutor):
                 "expected_ip": self._expected_egress_ip(endpoint),
                 "observed_ip": None,
                 "probe_results": [],
+                "observed_ip_candidates": [],
                 "skipped": False,
             }
 
@@ -1215,30 +1240,40 @@ class ConnectionExecutor(BaseExecutor):
         if expected_ip is None:
             warnings.append("expected_ip_unknown")
 
-        observed_ip: Optional[str]
-        probe_results: List[Dict[str, Any]]
-        try:
-            observed_ip, probe_results = await self._probe_egress_identity(
-                endpoint, connection_state
-            )
-        except Exception as exc:  # pragma: no cover - defensive guard
-            self.logger.error(
-                "VPN leak test encountered an unexpected error",
-                endpoint=endpoint.endpoint_id,
-                exception=exc,
-            )
-            return {
-                "leak_detected": True,
-                "indicators": ["unexpected_exception"],
-                "warnings": warnings,
-                "dns_servers": connection_state.dns_servers,
-                "interface": connection_state.interface_name,
-                "expected_ip": expected_ip,
-                "observed_ip": None,
-                "probe_results": [],
-                "skipped": False,
-                "error": str(exc),
-            }
+        if not self._egress_probe_urls:
+            warnings.append("missing_egress_probes")
+            observed_ip = None
+            probe_results = []
+        else:
+            try:
+                observed_ip, probe_results = await self._probe_egress_identity(
+                    endpoint, connection_state
+                )
+            except Exception as exc:  # pragma: no cover - defensive guard
+                self.logger.error(
+                    "VPN leak test encountered an unexpected error",
+                    endpoint=endpoint.endpoint_id,
+                    exception=exc,
+                )
+                return {
+                    "leak_detected": True,
+                    "indicators": ["unexpected_exception"],
+                    "warnings": warnings,
+                    "dns_servers": connection_state.dns_servers,
+                    "interface": connection_state.interface_name,
+                    "expected_ip": expected_ip,
+                    "observed_ip": None,
+                    "probe_results": [],
+                    "observed_ip_candidates": [],
+                    "skipped": False,
+                    "error": str(exc),
+                }
+
+        observed_ip_candidates = [
+            result["ip"]
+            for result in probe_results
+            if result.get("ip")
+        ]
 
         leak_indicators: list[str] = []
         leak_detected = False
@@ -1256,6 +1291,7 @@ class ConnectionExecutor(BaseExecutor):
             "warnings": warnings or None,
             "expected_ip": expected_ip,
             "observed_ip": observed_ip,
+            "observed_ip_candidates": observed_ip_candidates or None,
             "probe_results": probe_results or None,
             "dns_servers": connection_state.dns_servers or None,
             "interface": connection_state.interface_name,
@@ -1278,6 +1314,7 @@ class ConnectionExecutor(BaseExecutor):
             "interface": connection_state.interface_name,
             "expected_ip": expected_ip,
             "observed_ip": observed_ip,
+            "observed_ip_candidates": observed_ip_candidates,
             "probe_results": probe_results,
             "skipped": False,
         }
