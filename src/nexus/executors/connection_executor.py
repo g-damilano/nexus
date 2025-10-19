@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 from asyncio import subprocess as aio_subprocess
-import contextlib
 import ipaddress
 import os
 import random
@@ -65,6 +65,20 @@ class _VPNConnection:
     auth_file: Path
     dns_servers: Tuple[str, ...] = ()
     interface_name: Optional[str] = None
+
+
+class _InterfaceBindingUnsupported(RuntimeError):
+    """Raised when socket binding to a device is not supported on this host."""
+
+
+class InterfaceBindingError(RuntimeError):
+    """Raised when a socket cannot be bound to the requested interface."""
+
+    def __init__(self, interface: str, cause: BaseException) -> None:
+        message = f"Unable to bind socket to interface {interface!r}: {cause}"
+        super().__init__(message)
+        self.interface = interface
+        self.__cause__ = cause  # Preserve underlying reason for introspection.
 
 
 @dataclass(slots=True)
@@ -233,6 +247,7 @@ class ConnectionExecutor(BaseExecutor):
         state_path: Optional[Path] = None,
         egress_probe_urls: Optional[Iterable[str]] = None,
         egress_probe_timeout: float | None = None,
+        ignore_redirect_gateway: bool = True,
     ) -> None:
         super().__init__(
             name=self.__class__.__name__,
@@ -270,10 +285,10 @@ class ConnectionExecutor(BaseExecutor):
         self._dns_probe_timeout = 5.0
         default_egress_urls: Tuple[str, ...] = (
             "https://api.ipify.org?format=json",
-            "http://api.ipify.org?format=json",
             "https://ifconfig.me/ip",
-            "http://ifconfig.me/ip",
             "https://icanhazip.com",
+            "http://api.ipify.org?format=json",
+            "http://ifconfig.me/ip",
             "http://icanhazip.com",
         )
         configured_urls = [
@@ -287,6 +302,7 @@ class ConnectionExecutor(BaseExecutor):
             if egress_probe_timeout is not None
             else 5.0
         )
+        self._ignore_redirect_gateway = bool(ignore_redirect_gateway)
         if state_path:
             self._dns_state_path = Path(state_path)
         else:
@@ -1133,6 +1149,44 @@ class ConnectionExecutor(BaseExecutor):
 
         return None
 
+    def _create_interface_bound_connector(self, interface_name: str) -> aiohttp.BaseConnector:
+        if not interface_name:
+            raise ValueError("Interface name must be a non-empty string")
+        bind_option = getattr(socket, "SO_BINDTODEVICE", None)
+        if bind_option is None:
+            raise _InterfaceBindingUnsupported(
+                "SO_BINDTODEVICE is not available on this platform"
+            )
+
+        encoded = interface_name.encode("utf-8", "ignore")
+        if b"\x00" not in encoded:
+            encoded += b"\x00"
+
+        def socket_factory(address_info: Tuple[Any, ...]) -> socket.socket:
+            family = address_info[0]
+            socktype = address_info[1]
+            proto = address_info[2]
+            sock = socket.socket(family=family, type=socktype, proto=proto)
+            try:
+                sock.setsockopt(socket.SOL_SOCKET, bind_option, encoded)
+            except OSError as exc:
+                sock.close()
+                raise InterfaceBindingError(interface_name, exc) from exc
+            return sock
+
+        return aiohttp.TCPConnector(socket_factory=socket_factory, force_close=True)
+
+    @staticmethod
+    def _is_interface_binding_error(exc: BaseException) -> bool:
+        seen: set[int] = set()
+        current: Optional[BaseException] = exc
+        while current and id(current) not in seen:
+            seen.add(id(current))
+            if isinstance(current, InterfaceBindingError):
+                return True
+            current = current.__cause__ or current.__context__
+        return False
+
     async def _probe_egress_identity(
         self, endpoint: EndpointInfo, connection: _VPNConnection
     ) -> Tuple[Optional[str], List[Dict[str, Any]]]:
@@ -1141,12 +1195,63 @@ class ConnectionExecutor(BaseExecutor):
             return None, diagnostics
 
         timeout = ClientTimeout(total=self._egress_probe_timeout)
+        interface_name = connection.interface_name
+        binding_enabled = bool(interface_name) and hasattr(socket, "SO_BINDTODEVICE")
+        binding_warning_emitted = False
+        if not interface_name:
+            self.logger.warning(
+                "VPN leak test cannot bind probes to a tunnel interface; results may be unreliable",
+                endpoint=endpoint.endpoint_id,
+            )
+        elif not hasattr(socket, "SO_BINDTODEVICE"):
+            self.logger.warning(
+                "SO_BINDTODEVICE unavailable; leak probes will use default routing",
+                endpoint=endpoint.endpoint_id,
+                interface=interface_name,
+            )
+
         observed_ip: Optional[str] = None
+        stop_after_success = False
         for url in self._egress_probe_urls:
-            start = time.perf_counter()
-            probe_result: Dict[str, Any] = {"url": url}
-            try:
-                async with aiohttp.ClientSession(timeout=timeout) as session:
+            if stop_after_success:
+                break
+
+            url_obj = URL(url)
+            while True:
+                connector: Optional[aiohttp.BaseConnector] = None
+                session_kwargs: Dict[str, Any] = {"timeout": timeout}
+                if binding_enabled and interface_name:
+                    try:
+                        connector = self._create_interface_bound_connector(interface_name)
+                    except InterfaceBindingError as exc:
+                        binding_enabled = False
+                        if not binding_warning_emitted:
+                            self.logger.warning(
+                                "Failed to bind leak probe to interface; falling back to default routing",
+                                endpoint=endpoint.endpoint_id,
+                                interface=interface_name,
+                                error=str(exc),
+                            )
+                            binding_warning_emitted = True
+                        continue
+                    except _InterfaceBindingUnsupported as exc:
+                        binding_enabled = False
+                        if not binding_warning_emitted:
+                            self.logger.warning(
+                                "Interface binding unsupported; leak probes will use default routing",
+                                endpoint=endpoint.endpoint_id,
+                                interface=interface_name,
+                                error=str(exc),
+                            )
+                            binding_warning_emitted = True
+                        continue
+                    else:
+                        session_kwargs["connector"] = connector
+
+                start = time.perf_counter()
+                probe_result: Dict[str, Any] = {"url": url}
+                session = aiohttp.ClientSession(**session_kwargs)
+                try:
                     async with session.get(url, allow_redirects=False) as response:
                         body = await response.text()
                         probe_result["status"] = getattr(response, "status", None)
@@ -1164,38 +1269,63 @@ class ConnectionExecutor(BaseExecutor):
                             (time.perf_counter() - start) * 1000,
                             3,
                         )
-            except Exception as exc:
-                elapsed_ms = round((time.perf_counter() - start) * 1000, 3)
-                message = str(exc) or repr(exc)
-                probe_result.update(
-                    {
-                        "success": False,
-                        "error": message,
-                        "error_type": type(exc).__name__,
-                        "latency_ms": elapsed_ms,
-                    }
-                )
-                diagnostics.append(probe_result)
-                continue
+                except Exception as exc:
+                    elapsed_ms = round((time.perf_counter() - start) * 1000, 3)
+                    message = str(exc) or repr(exc)
+                    probe_result.update(
+                        {
+                            "success": False,
+                            "error": message,
+                            "error_type": type(exc).__name__,
+                            "latency_ms": elapsed_ms,
+                        }
+                    )
+                    if binding_enabled and connector and self._is_interface_binding_error(exc):
+                        binding_enabled = False
+                        if not binding_warning_emitted:
+                            self.logger.warning(
+                                "Encountered interface binding error; leak probes will use default routing",
+                                endpoint=endpoint.endpoint_id,
+                                interface=interface_name,
+                                error=str(exc),
+                            )
+                            binding_warning_emitted = True
+                        await session.close()
+                        await connector.close()
+                        continue
+                    diagnostics.append(probe_result)
+                    await session.close()
+                    if connector:
+                        await connector.close()
+                    break
 
-            candidate = self._extract_ip_from_payload(body)
-            if candidate:
-                probe_result["success"] = True
-                probe_result["ip"] = candidate
-                if observed_ip is None:
-                    observed_ip = candidate
-                diagnostics.append(probe_result)
-                continue
+                candidate = self._extract_ip_from_payload(body)
+                if candidate:
+                    probe_result["success"] = True
+                    probe_result["ip"] = candidate
+                    if observed_ip is None:
+                        observed_ip = candidate
+                    diagnostics.append(probe_result)
+                    await session.close()
+                    if connector:
+                        await connector.close()
+                    if url_obj.scheme.lower() == "https":
+                        stop_after_success = True
+                    break
 
-            probe_result["success"] = False
-            if probe_result.get("status", 0) >= 400:
-                probe_result["error"] = f"http_error_{probe_result['status']}"
-            else:
-                probe_result["error"] = "ip_not_detected"
-            snippet = body.strip()
-            if snippet:
-                probe_result["body_sample"] = snippet[:200]
-            diagnostics.append(probe_result)
+                probe_result["success"] = False
+                if probe_result.get("status", 0) >= 400:
+                    probe_result["error"] = f"http_error_{probe_result['status']}"
+                else:
+                    probe_result["error"] = "ip_not_detected"
+                snippet = body.strip()
+                if snippet:
+                    probe_result["body_sample"] = snippet[:200]
+                diagnostics.append(probe_result)
+                await session.close()
+                if connector:
+                    await connector.close()
+                break
 
         return observed_ip, diagnostics
 
@@ -1208,8 +1338,8 @@ class ConnectionExecutor(BaseExecutor):
                 "leak_detected": False,
                 "indicators": [],
                 "warnings": [],
-                "detected_ip": None,
                 "observed_ip": None,
+                "detected_ip": None,
                 "skipped": True,
                 "reason": "dry_run",
             }
@@ -1852,12 +1982,11 @@ class ConnectionExecutor(BaseExecutor):
             "--auth-nocache",
         ]
 
-        # Prevent the VPN profile from hijacking the global default route.
-        # Some providers recently started pushing ``redirect-gateway`` for IPv4,
-        # which caused every listener to share the same tunnel.  Ignoring the
-        # directive keeps routing behaviour consistent with earlier releases
-        # where each proxy maintained its own egress path.
-        command.extend(("--pull-filter", "ignore", "redirect-gateway"))
+        if self._ignore_redirect_gateway:
+            # Ensure pushed configuration does not override the host default route.
+            # Without this guard a ``redirect-gateway`` directive forces every proxy
+            # listener through the same tunnel, defeating per-port isolation.
+            command.extend(("--pull-filter", "ignore", "redirect-gateway"))
 
         if not self._ipv6_available:
             ipv6_directives = (

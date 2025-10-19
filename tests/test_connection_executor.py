@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from aiohttp import ClientTimeout, client_exceptions
 from aiohttp.client_reqrep import ConnectionKey
+from yarl import URL
 
 import nexus.executors.connection_executor as connection_executor_module
 from nexus.executors.connection_executor import ConnectionExecutor, _VPNConnection
@@ -413,6 +414,9 @@ async def test_execute_connection_uses_connection_dns(
         async def __aexit__(self, exc_type, exc, tb) -> bool:
             return False
 
+        async def close(self) -> None:
+            return None
+
         def request(self, *args, **kwargs) -> DummyRequestContext:
             return DummyRequestContext()
 
@@ -513,6 +517,9 @@ async def test_execute_connection_uses_ipv6_dns_servers(
         async def __aexit__(self, exc_type, exc, tb) -> bool:
             return False
 
+        async def close(self) -> None:
+            return None
+
         def request(self, *args, **kwargs) -> DummyRequestContext:
             return DummyRequestContext()
 
@@ -593,6 +600,9 @@ async def test_execute_connection_handles_resolver_failure(
 
         async def __aexit__(self, exc_type, exc, tb) -> bool:
             return False
+
+        async def close(self) -> None:
+            return None
 
         def request(self, *args, **kwargs) -> DummyRequestContext:
             return DummyRequestContext()
@@ -705,6 +715,9 @@ async def test_execute_connection_raises_when_vpn_dns_fails(
 
         async def __aexit__(self, exc_type, exc, tb) -> bool:
             return False
+
+        async def close(self) -> None:
+            return None
 
         def request(self, *args, **kwargs) -> DummyRequestContext:
             should_fail = bool(self.connector) and first_attempt["pending"]
@@ -840,6 +853,213 @@ async def test_execute_connection_uses_fallback_dns_when_missing(
 
 
 @pytest.mark.asyncio
+async def test_probe_egress_identity_binds_interface(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "198.51.100.10")
+    connection = _stub_connection(tmp_path, interface_name="tun0")
+    executor._egress_probe_urls = ("https://probe.test/ip",)
+
+    connectors: list[object] = []
+
+    class DummyConnector:
+        def __init__(self, *, socket_factory=None, **_: object) -> None:
+            self.socket_factory = socket_factory
+            connectors.append(self)
+
+        async def close(self) -> None:
+            return None
+
+    class DummyResponse:
+        def __init__(self, body: str) -> None:
+            self._body = body
+            self.status = 200
+            self.reason = "OK"
+            self.headers = {"Content-Type": "text/plain"}
+
+        async def text(self) -> str:
+            return self._body
+
+    class DummyRequestContext:
+        def __init__(self, response: DummyResponse) -> None:
+            self._response = response
+
+        async def __aenter__(self) -> DummyResponse:
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(
+            self, *, timeout: ClientTimeout, connector: object | None = None
+        ) -> None:
+            self.timeout = timeout
+            self.connector = connector
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        async def close(self) -> None:
+            return None
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            return DummyRequestContext(DummyResponse("198.51.100.10"))
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.TCPConnector",
+        DummyConnector,
+    )
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    observed_ip, diagnostics = await executor._probe_egress_identity(endpoint, connection)
+
+    assert observed_ip == "198.51.100.10"
+    assert diagnostics and diagnostics[0]["success"] is True
+    assert connectors and getattr(connectors[0], "socket_factory") is not None
+
+
+@pytest.mark.asyncio
+async def test_probe_egress_identity_short_circuits_plain_http(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "198.51.100.10")
+    connection = _stub_connection(tmp_path, interface_name="tun0")
+    executor._egress_probe_urls = (
+        "https://probe.test/ip",
+        "http://probe.test/ip",
+    )
+
+    requested: list[str] = []
+
+    class DummyResponse:
+        def __init__(self, body: str) -> None:
+            self._body = body
+            self.status = 200
+            self.reason = "OK"
+            self.headers = {"Content-Type": "text/plain"}
+
+        async def text(self) -> str:
+            return self._body
+
+    class DummyRequestContext:
+        def __init__(self, response: DummyResponse) -> None:
+            self._response = response
+
+        async def __aenter__(self) -> DummyResponse:
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(
+            self, *, timeout: ClientTimeout, connector: object | None = None
+        ) -> None:
+            self.timeout = timeout
+            self.connector = connector
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        async def close(self) -> None:
+            return None
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            requested.append(url)
+            return DummyRequestContext(DummyResponse("198.51.100.10"))
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    observed_ip, diagnostics = await executor._probe_egress_identity(endpoint, connection)
+
+    assert observed_ip == "198.51.100.10"
+    assert [URL(url).scheme for url in requested] == ["https"]
+    assert diagnostics and len(diagnostics) == 1
+
+
+@pytest.mark.asyncio
+async def test_probe_egress_identity_falls_back_to_http(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "198.51.100.10")
+    connection = _stub_connection(tmp_path, interface_name="tun0")
+    executor._egress_probe_urls = (
+        "https://probe.test/ip",
+        "http://probe.test/ip",
+    )
+
+    requested: list[str] = []
+
+    class DummyResponse:
+        def __init__(self, body: str) -> None:
+            self._body = body
+            self.status = 200
+            self.reason = "OK"
+            self.headers = {"Content-Type": "text/plain"}
+
+        async def text(self) -> str:
+            return self._body
+
+    class DummyRequestContext:
+        def __init__(self, response: DummyResponse) -> None:
+            self._response = response
+
+        async def __aenter__(self) -> DummyResponse:
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(
+            self, *, timeout: ClientTimeout, connector: object | None = None
+        ) -> None:
+            self.timeout = timeout
+            self.connector = connector
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        async def close(self) -> None:
+            return None
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            requested.append(url)
+            if url.startswith("https://"):
+                return DummyRequestContext(DummyResponse("unavailable"))
+            return DummyRequestContext(DummyResponse("198.51.100.10"))
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    observed_ip, diagnostics = await executor._probe_egress_identity(endpoint, connection)
+
+    assert observed_ip == "198.51.100.10"
+    assert requested == list(executor._egress_probe_urls)
+    assert diagnostics[0]["success"] is False
+    assert diagnostics[1]["success"] is True
+
+
+@pytest.mark.asyncio
 async def test_run_leak_test_confirms_expected_ip(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -874,14 +1094,20 @@ async def test_run_leak_test_confirms_expected_ip(
             return False
 
     class DummySession:
-        def __init__(self, *, timeout: ClientTimeout) -> None:
+        def __init__(
+            self, *, timeout: ClientTimeout, connector: object | None = None
+        ) -> None:
             self.timeout = timeout
+            self.connector = connector
 
         async def __aenter__(self) -> "DummySession":
             return self
 
         async def __aexit__(self, exc_type, exc, tb) -> bool:
             return False
+
+        async def close(self) -> None:
+            return None
 
         def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
             calls.append(url)
@@ -937,14 +1163,20 @@ async def test_run_leak_test_flags_ip_mismatch(
             return False
 
     class DummySession:
-        def __init__(self, *, timeout: ClientTimeout) -> None:
+        def __init__(
+            self, *, timeout: ClientTimeout, connector: object | None = None
+        ) -> None:
             self.timeout = timeout
+            self.connector = connector
 
         async def __aenter__(self) -> "DummySession":
             return self
 
         async def __aexit__(self, exc_type, exc, tb) -> bool:
             return False
+
+        async def close(self) -> None:
+            return None
 
         def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
             return DummyRequestContext(DummyResponse("203.0.113.7"))
@@ -982,14 +1214,20 @@ async def test_run_leak_test_marks_unverified_on_errors(
     )
 
     class DummySession:
-        def __init__(self, *, timeout: ClientTimeout) -> None:
+        def __init__(
+            self, *, timeout: ClientTimeout, connector: object | None = None
+        ) -> None:
             self.timeout = timeout
+            self.connector = connector
 
         async def __aenter__(self) -> "DummySession":
             return self
 
         async def __aexit__(self, exc_type, exc, tb) -> bool:
             return False
+
+        async def close(self) -> None:
+            return None
 
         def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
             raise RuntimeError("probe failure")
@@ -1290,4 +1528,58 @@ async def test_spawn_openvpn_filters_redirect_gateway(
     assert "redirect-gateway" in captured_args
 
     # clean up tasks created by the executor
+    await connection.process.wait()
+
+
+@pytest.mark.asyncio
+async def test_spawn_openvpn_honours_redirect_gateway_flag(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False, ignore_redirect_gateway=False)
+    endpoint = _create_endpoint(tmp_path, "vpn-host")
+    await executor.inject_credentials(endpoint, "user", "pass")
+
+    captured_args: tuple[str, ...] = ()
+
+    class DummyStream:
+        def __init__(self, lines: list[bytes]) -> None:
+            self._lines = lines
+
+        async def readline(self) -> bytes:
+            await asyncio.sleep(0)
+            if self._lines:
+                return self._lines.pop(0)
+            return b""
+
+    class DummyProcess:
+        def __init__(self) -> None:
+            self.stdout = DummyStream(
+                [
+                    b"TUN/TAP device tun42 opened\n",
+                    b"Initialization Sequence Completed\n",
+                ]
+            )
+            self.stderr = DummyStream([b""])
+            self.returncode: int | None = None
+
+        async def wait(self) -> int:
+            await asyncio.sleep(0)
+            self.returncode = 0
+            return 0
+
+    async def fake_create_subprocess_exec(*args: object, **kwargs: object) -> DummyProcess:
+        nonlocal captured_args
+        captured_args = tuple(str(part) for part in args)
+        return DummyProcess()
+
+    monkeypatch.setattr(
+        connection_executor_module.aio_subprocess,
+        "create_subprocess_exec",
+        fake_create_subprocess_exec,
+    )
+
+    connection = await executor._spawn_openvpn(endpoint, ("user", "pass"))
+    assert connection.process is not None
+    assert "--pull-filter" not in captured_args
+
     await connection.process.wait()
