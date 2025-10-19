@@ -840,6 +840,174 @@ async def test_execute_connection_uses_fallback_dns_when_missing(
 
 
 @pytest.mark.asyncio
+async def test_run_leak_test_confirms_expected_ip(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "198.51.100.10")
+    connection = _stub_connection(
+        tmp_path,
+        dns_servers=("10.0.0.2",),
+        interface_name="tun0",
+    )
+    executor._connections[endpoint.endpoint_id] = connection
+    executor._egress_probe_urls = ("https://probe.test/ip",)
+
+    calls: list[str] = []
+
+    class DummyResponse:
+        def __init__(self, body: str) -> None:
+            self._body = body
+            self.status = 200
+
+        async def text(self) -> str:
+            return self._body
+
+    class DummyRequestContext:
+        def __init__(self, response: DummyResponse) -> None:
+            self._response = response
+
+        async def __aenter__(self) -> DummyResponse:
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(self, *, timeout: ClientTimeout) -> None:
+            self.timeout = timeout
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            calls.append(url)
+            return DummyRequestContext(DummyResponse("198.51.100.10"))
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    result = await executor.run_leak_test(endpoint)
+
+    assert result["leak_detected"] is False
+    assert result["indicators"] == []
+    assert result["warnings"] == []
+    assert result["expected_ip"] == "198.51.100.10"
+    assert result["observed_ip"] == "198.51.100.10"
+    assert result["probe_results"][0]["success"] is True
+    assert calls == list(executor._egress_probe_urls)
+
+
+@pytest.mark.asyncio
+async def test_run_leak_test_flags_ip_mismatch(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "198.51.100.10")
+    connection = _stub_connection(
+        tmp_path,
+        dns_servers=("10.0.0.2",),
+        interface_name="tun0",
+    )
+    executor._connections[endpoint.endpoint_id] = connection
+    executor._egress_probe_urls = ("https://probe.test/ip",)
+
+    class DummyResponse:
+        def __init__(self, body: str) -> None:
+            self._body = body
+            self.status = 200
+
+        async def text(self) -> str:
+            return self._body
+
+    class DummyRequestContext:
+        def __init__(self, response: DummyResponse) -> None:
+            self._response = response
+
+        async def __aenter__(self) -> DummyResponse:
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(self, *, timeout: ClientTimeout) -> None:
+            self.timeout = timeout
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            return DummyRequestContext(DummyResponse("203.0.113.7"))
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    result = await executor.run_leak_test(endpoint)
+
+    assert result["leak_detected"] is True
+    assert "ip_mismatch" in result["indicators"]
+    assert result["expected_ip"] == "198.51.100.10"
+    assert result["observed_ip"] == "203.0.113.7"
+    assert result["warnings"] == []
+
+
+@pytest.mark.asyncio
+async def test_run_leak_test_marks_unverified_on_errors(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "198.51.100.10")
+    connection = _stub_connection(
+        tmp_path,
+        dns_servers=("10.0.0.2",),
+        interface_name="tun0",
+    )
+    executor._connections[endpoint.endpoint_id] = connection
+    executor._egress_probe_urls = (
+        "https://probe.test/ip",
+        "https://second-probe.test/ip",
+    )
+
+    class DummySession:
+        def __init__(self, *, timeout: ClientTimeout) -> None:
+            self.timeout = timeout
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            raise RuntimeError("probe failure")
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    result = await executor.run_leak_test(endpoint)
+
+    assert result["leak_detected"] is True
+    assert result["indicators"] == ["egress_unverified"]
+    assert result["observed_ip"] is None
+    assert result["warnings"] == []
+    assert len(result["probe_results"]) == len(executor._egress_probe_urls)
+    assert all(not entry["success"] for entry in result["probe_results"])
+
+
+@pytest.mark.asyncio
 async def test_run_latency_test_parses_average_latency(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -877,6 +1045,8 @@ async def test_run_latency_test_parses_average_latency(
     assert result["success"] is True
     assert result["host"] == "latency.example"
     assert result["latency_ms"] == pytest.approx(20.5)
+    assert result["error"] is None
+    assert result["duration_ms"] is not None
 
 
 @pytest.mark.asyncio
@@ -914,6 +1084,8 @@ async def test_run_latency_test_falls_back_when_unparsed(
 
     assert result["latency_ms"] == pytest.approx(41.0)
     assert result["host"] == "fallback.example"
+    assert result["success"] is True
+    assert result["error"] is None
 
 
 @pytest.mark.asyncio
@@ -927,6 +1099,8 @@ async def test_run_latency_test_skips_in_dry_run(tmp_path: Path) -> None:
 
     assert result["skipped"] is True
     assert result["latency_ms"] == 0.0
+    assert result["error"] == "dry_run"
+    assert result["host"] == "skip.example"
 
 
 @pytest.mark.asyncio
@@ -934,8 +1108,13 @@ async def test_run_latency_test_requires_active_connection(tmp_path: Path) -> No
     executor = ConnectionExecutor(dry_run=False)
     endpoint = _create_endpoint(tmp_path, "missing.example")
 
-    with pytest.raises(RuntimeError):
-        await executor.run_latency_test(endpoint)
+    result = await executor.run_latency_test(endpoint)
+
+    assert result["success"] is False
+    assert result["error"] == "no_active_connection"
+    assert result["host"] is None
+    assert result["latency_ms"] is None
+    assert result["duration_ms"] is None
 
 
 @pytest.mark.asyncio
