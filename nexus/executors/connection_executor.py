@@ -33,6 +33,12 @@ from nexus.utilities.credentials_store import CredentialsStore, default_credenti
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.async_tools import QueuePolicy
 
+_EMERGENCY_FALLBACK_DNS = (
+    "1.1.1.1",
+    "8.8.8.8",
+    "9.9.9.9",
+)
+
 _DNS_OPTION_PATTERN = re.compile(
     r"dhcp-option\s+DNS6?\s+([0-9a-fA-F:.]+)", re.IGNORECASE
 )
@@ -249,6 +255,11 @@ class ConnectionExecutor(BaseExecutor):
             self.logger.info(
                 "IPv6 support unavailable – suppressing IPv6 routes",
             )
+        self._emergency_dns_servers = self._normalise_dns_servers(
+            _EMERGENCY_FALLBACK_DNS,
+            label="emergency_fallback",
+        )
+        self._logged_emergency_dns = False
         if not self._has_net_admin_capability():
             self.logger.warning(
                 "Process lacks NET_ADMIN capability; OpenVPN may fail to configure routes",
@@ -442,10 +453,24 @@ class ConnectionExecutor(BaseExecutor):
         if region_map:
             aggregated_region_map.update({str(k): v for k, v in region_map.items()})
 
-        self._fallback_dns_servers = self._normalise_dns_servers(
+        configured_default = self._normalise_dns_servers(
             default_entries,
             label="fallback[default]",
         )
+        if configured_default:
+            self._fallback_dns_servers = configured_default
+            self._logged_emergency_dns = False
+        elif self._emergency_dns_servers:
+            if not self._logged_emergency_dns:
+                self.logger.warning(
+                    "No fallback DNS configured – applying emergency defaults",
+                    emergency_dns=list(self._emergency_dns_servers),
+                )
+                self._logged_emergency_dns = True
+            self._fallback_dns_servers = self._emergency_dns_servers
+        else:
+            self._fallback_dns_servers = tuple()
+            self._logged_emergency_dns = False
         self._region_fallback_dns = {}
         for region, values in aggregated_region_map.items():
             normalised = self._normalise_dns_servers(values, label=f"fallback[{region}]")
@@ -1462,10 +1487,14 @@ class ConnectionExecutor(BaseExecutor):
                         connection_state.dns_servers = tuple(
                             server_info["server"] for server_info in validated_servers
                         )
-                        self.logger.info(
+                        fallback_reason = (
+                            "dhcp_dns_missing" if not dhcp_dns else "dhcp_dns_failed_validation"
+                        )
+                        self.logger.warning(
                             "Using fallback DNS servers",
                             endpoint=endpoint.endpoint_id,
                             dns_servers=list(connection_state.dns_servers),
+                            reason=fallback_reason,
                         )
                 else:
                     steps.append("no_fallback_dns_configured")
@@ -2102,6 +2131,7 @@ class ConnectionExecutor(BaseExecutor):
                 f"Endpoint '{endpoint.endpoint_id}' is not connected for DNS diagnostics"
             )
 
+        original_dns = tuple(connection.dns_servers)
         strategies = self._build_dns_strategies(endpoint, connection)
         self.logger.info(
             "Starting VPN DNS diagnostics",
@@ -2194,6 +2224,16 @@ class ConnectionExecutor(BaseExecutor):
                 if strategy.persist and strategy.servers:
                     connection.dns_servers = strategy.servers
                     self._persist_dns_servers(endpoint.endpoint_id, strategy.servers)
+                    if strategy.source == "fallback":
+                        fallback_reason = (
+                            "dhcp_dns_missing" if not original_dns else "dhcp_dns_failed_validation"
+                        )
+                        self.logger.warning(
+                            "Using fallback DNS servers",
+                            endpoint=endpoint.endpoint_id,
+                            dns_servers=list(strategy.servers),
+                            reason=fallback_reason,
+                        )
             finally:
                 await connector.close()
 
