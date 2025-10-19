@@ -6,6 +6,7 @@ import json
 from asyncio import subprocess as aio_subprocess
 import contextlib
 import ipaddress
+import socket
 import os
 import random
 import re
@@ -80,6 +81,7 @@ class ConnectionExecutor(BaseExecutor):
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._logged_fallback_dns = False
         self._openvpn_data_cipher_support: bool | None = None
+        self._ipv6_available = socket.has_ipv6
         if fallback_dns_servers:
             self.set_fallback_dns_servers(fallback_dns_servers)
 
