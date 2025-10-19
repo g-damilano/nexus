@@ -43,9 +43,9 @@ DEFAULT_LOG_DIR.mkdir(parents=True, exist_ok=True)
 _LOGGER_CONFIGURED = False
 
 LOG_FORMAT = (
-    "{time:YYYY-MM-DDTHH:mm:ss.SSS!UTC} | {level:<8} | {extra[module]:<24} | "
-    "tx={extra[transaction_id]!s:<36} | endpoint={extra[endpoint]!s:<16} | "
-    "dry_run={extra[dry_run]!s:<5} | {message}"
+    "{time:YYYY-MM-DDTHH:mm:ss.SSS} | {level:<8} | {extra[module]:<24} | "
+    "tx={extra[transaction_id]!s:<36} | endpoint={extra[endpoint]!s:<24} | "
+    "{message}"
 )
 
 
