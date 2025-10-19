@@ -23,6 +23,7 @@ from nexus.utilities.vpn_registry import VPNRegistry
 from nexus.utils.async_tools import QueuePolicy
 from nexus.wrappers.base_wrapper import BaseWrapper
 from nexus.wrappers.http_wrapper import HTTPWrapper
+from nexus.wrappers.https_wrapper import HTTPSWrapper
 
 
 class ProxyController(BaseController):
@@ -44,7 +45,10 @@ class ProxyController(BaseController):
     ) -> None:
         super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
         self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
-        self.wrapper_registry = wrapper_registry or {"http": HTTPWrapper(dry_run=dry_run)}
+        self.wrapper_registry = wrapper_registry or {
+            "http": HTTPWrapper(dry_run=dry_run),
+            "https": HTTPSWrapper(dry_run=dry_run),
+        }
         self.vpn_registry = vpn_registry or VPNRegistry(dry_run=dry_run)
         self.connection_executor = connection_executor or ConnectionExecutor(dry_run=dry_run)
         self.transaction_tracer = transaction_tracer or TransactionTracer(dry_run=dry_run)
@@ -175,7 +179,7 @@ class ProxyController(BaseController):
 
     def _apply_http_target_metadata(self, transaction: Dict[str, Any]) -> None:
         protocol = transaction.get("protocol", "http").lower()
-        if protocol != "http":
+        if protocol not in {"http", "https"}:
             return
 
         request = transaction.setdefault("request", {})
@@ -216,11 +220,14 @@ class ProxyController(BaseController):
                     if not metadata.get("upstream_host"):
                         metadata["upstream_host"] = authority
 
+        if metadata.get("upstream_port") is None and protocol == "https":
+            metadata["upstream_port"] = 443
+
         if not metadata.get("upstream_scheme"):
             port = metadata.get("upstream_port")
             if isinstance(port, str) and port.isdigit():
                 port = int(port)
-            if port == 443:
+            if protocol == "https" or port == 443:
                 metadata["upstream_scheme"] = "https"
             else:
                 metadata["upstream_scheme"] = "http"
