@@ -16,7 +16,7 @@ from nexus.proxy.proxy_listener import ProxyListener
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
 from nexus.utilities.credentials_store import CredentialsStore
-from nexus.utilities.vpn_registry import VPNRegistry
+from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 from nexus.utilities.logger import Logger
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.database.db_handler import DBHandler, DBMapper
@@ -244,6 +244,7 @@ class NexusRuntime:
             seen_endpoint_ids: set[str] = set()
             total = len(endpoints)
             max_attempts = max(total * 3, total)
+            warmed_endpoint: Optional[EndpointInfo] = None
 
             while attempts < max_attempts:
                 endpoint = random.choice(endpoints)
@@ -267,6 +268,7 @@ class NexusRuntime:
                     region=region,
                 )
                 warmed = True
+                warmed_endpoint = endpoint
                 break
 
             if not warmed:
@@ -277,6 +279,23 @@ class NexusRuntime:
                     attempts=attempts,
                     attempted_endpoints=sorted(seen_endpoint_ids),
                 )
+                continue
+
+            if not warmed_endpoint:
+                continue
+
+            leak_result = await self.connection_executor.run_leak_test(warmed_endpoint)
+            latency_result = await self.connection_executor.run_latency_test(warmed_endpoint)
+            self.logger.info(
+                "Post warm-up diagnostics",
+                region=region,
+                endpoint=warmed_endpoint.endpoint_id,
+                leak_detected=leak_result.get("leak_detected"),
+                leak_indicators=leak_result.get("indicators"),
+                latency_ms=latency_result.get("latency_ms"),
+                latency_success=latency_result.get("success"),
+                latency_error=latency_result.get("error"),
+            )
 
     async def _metrics_loop(self) -> None:
         try:
