@@ -3,9 +3,12 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from http import HTTPStatus
 from typing import Any, Dict, Iterable, Optional, Tuple
+from uuid import uuid4
 
 from aiohttp import web
 from multidict import CIMultiDict
@@ -214,6 +217,11 @@ class ProxyListener:
             upstream_port=port,
         )
 
+        transaction_id = str(uuid4())
+        attempt_id = f"{transaction_id}-connect-1"
+        start_wall = datetime.now(timezone.utc)
+        start_perf = time.perf_counter()
+
         try:
             upstream_reader, upstream_writer = await asyncio.open_connection(host, port)
         except Exception as exc:
@@ -223,7 +231,31 @@ class ProxyListener:
                 target=target,
                 error=str(exc),
             )
+            await self._record_connect_metrics(
+                transaction_id=transaction_id,
+                attempt_id=attempt_id,
+                host=host,
+                port=port,
+                start_wall=start_wall,
+                latency_ms=round((time.perf_counter() - start_perf) * 1000, 3),
+                status="failure",
+                status_code=HTTPStatus.BAD_GATEWAY.value,
+                error_obj={"message": str(exc), "type": exc.__class__.__name__},
+            )
             raise web.HTTPBadGateway(reason="Unable to reach upstream host") from exc
+
+        latency_ms = round((time.perf_counter() - start_perf) * 1000, 3)
+        await self._record_connect_metrics(
+            transaction_id=transaction_id,
+            attempt_id=attempt_id,
+            host=host,
+            port=port,
+            start_wall=start_wall,
+            latency_ms=latency_ms,
+            status="success",
+            status_code=HTTPStatus.OK.value,
+            error_obj=None,
+        )
 
         response = web.StreamResponse(status=200, reason="Connection Established")
         response.content_length = 0
@@ -343,6 +375,62 @@ class ProxyListener:
                     client_read_sock.close()
                 client_read_sock_closed = True
 
+    async def _record_connect_metrics(
+        self,
+        *,
+        transaction_id: str,
+        attempt_id: Optional[str],
+        host: str,
+        port: int,
+        start_wall: datetime,
+        latency_ms: float,
+        status: str,
+        status_code: Optional[int],
+        error_obj: Optional[Dict[str, Any]],
+    ) -> None:
+        tracer = getattr(self.controller, "transaction_tracer", None)
+        if tracer is None or attempt_id is None:
+            return
+
+        status_lower = status.lower()
+        attempt_payload: Dict[str, Any] = {
+            "attempt_id": attempt_id,
+            "transaction_id": transaction_id,
+            "vpn_endpoint": None,
+            "attempt_start": start_wall.isoformat(),
+            "attempt_end": datetime.now(timezone.utc).isoformat(),
+            "status": "success" if status_lower == "success" else "failure",
+            "http_status": status_code,
+            "latency_ms": float(latency_ms),
+            "error_obj": error_obj or {},
+            "protocol": "https",
+            "listener_port": self.port,
+            "upstream_host": host,
+            "upstream_port": port,
+        }
+
+        result_payload: Dict[str, Any] = {
+            "status": "success" if status_lower == "success" else "error",
+            "latency_ms": float(latency_ms),
+            "status_code": status_code,
+            "protocol": "https",
+            "listener_port": self.port,
+            "upstream_host": host,
+            "upstream_port": port,
+        }
+        if error_obj:
+            result_payload["error"] = error_obj
+
+        try:
+            await tracer.record_transaction_attempt(attempt_payload)
+            await tracer.record_transaction_result(transaction_id, result_payload)
+        except Exception as exc:  # pragma: no cover - defensive guard
+            self.logger.debug(
+                "Failed to record CONNECT transaction metrics",
+                transaction_id=transaction_id,
+                error=str(exc),
+            )
+
     @staticmethod
     def _parse_connect_target(target: str) -> Tuple[str, int]:
         value = (target or "").strip()
@@ -449,9 +537,9 @@ class ProxyListener:
             status = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 200
             header_items: list[Tuple[str, str]] = []
             for line in header_lines[1:]:
-                if not line or ':' not in line:
+                if not line or ":" not in line:
                     continue
-                key, value = line.split(':', 1)
+                key, value = line.split(":", 1)
                 header_items.append((key.strip(), value.strip()))
 
             body = self._maybe_decode_chunked_body(header_items, body)
