@@ -54,6 +54,7 @@ class NexusRuntime:
         metrics_server_port: int = 8001,
         prometheus_collector: Optional[PrometheusCollector] = None,
         vpn_dns_fallback: Optional[Iterable[str]] = None,
+        vpn_dns_region_fallback: Optional[Dict[str, Iterable[str]]] = None,
     ) -> None:
         self.host = host
         self.port_map = dict(port_map or PROXY_PORTS)
@@ -89,8 +90,15 @@ class NexusRuntime:
             credentials_store=self.credentials_store,
             dry_run=dry_run,
             fallback_dns_servers=vpn_dns_fallback,
+            region_fallback_dns=vpn_dns_region_fallback,
+            prometheus_collector=self.prometheus_collector,
         )
         self.vpn_dns_fallback = tuple(vpn_dns_fallback or ())
+        self.vpn_dns_region_fallback = {
+            region: tuple(values)
+            for region, values in (vpn_dns_region_fallback or {}).items()
+            if values
+        }
         self._connection_flow_tracer: Optional[ConnectionFlowTracer] = None
         if os.environ.get(TRACE_ENV_VAR):
             tracer = ConnectionFlowTracer(self.connection_executor)
@@ -288,9 +296,7 @@ class NexusRuntime:
             dns_result = await self._run_dns_diagnostics(warmed_endpoint, region)
 
             try:
-                leak_result = await self.connection_executor.run_leak_test(
-                    warmed_endpoint
-                )
+                leak_result = await self.connection_executor.run_leak_test(warmed_endpoint)
             except Exception as exc:  # pragma: no cover - defensive guard
                 self.logger.error(
                     "Post warm-up leak diagnostics failed",
@@ -308,9 +314,7 @@ class NexusRuntime:
                 }
 
             try:
-                latency_result = await self.connection_executor.run_latency_test(
-                    warmed_endpoint
-                )
+                latency_result = await self.connection_executor.run_latency_test(warmed_endpoint)
             except Exception as exc:  # pragma: no cover - defensive guard
                 self.logger.error(
                     "Post warm-up latency diagnostics failed",
@@ -334,8 +338,7 @@ class NexusRuntime:
                 entries = dns_result.get("validated_servers") or []
                 if entries:
                     details = ", ".join(
-                        f"{entry.get('server')} via {entry.get('source')}"
-                        for entry in entries
+                        f"{entry.get('server')} via {entry.get('source')}" for entry in entries
                     )
                     dns_summary += f" [{details}]"
             else:
@@ -479,6 +482,7 @@ class NexusRuntime:
             metrics_server_host=cfg.metrics_server.host,
             metrics_server_port=cfg.metrics_server.port,
             vpn_dns_fallback=cfg.vpn_dns_fallback,
+            vpn_dns_region_fallback=cfg.vpn_dns_region_fallback,
         )
         for endpoint, (username, password) in cfg.credentials.items():
             runtime.credentials_store.set_credentials(endpoint, username, password)

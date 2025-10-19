@@ -6,7 +6,6 @@ import asyncio
 import sys
 import textwrap
 import time
-from importlib import resources
 from pathlib import Path
 from typing import Iterable, Dict, List, Optional
 
@@ -325,11 +324,14 @@ def setup_command(args: argparse.Namespace) -> int:
     print(f"Created default configuration at {config_path}.")
 
     try:
-        sample = resources.files(__package__).joinpath("nexus_config.sample.json")
-        with resources.as_file(sample) as sample_path:
-            if sample_path.exists():
-                print(f"You can reference {sample_path.name} for advanced options.")
-    except FileNotFoundError:
+        from importlib.resources import files
+
+        sample_resource = files("nexus").joinpath("nexus_config.sample.json")
+        if sample_resource.is_file():
+            print("You can reference nexus_config.sample.json for advanced options.")
+    except (ModuleNotFoundError, FileNotFoundError):
+        # Editable installs during development already have access to the
+        # sample file on disk, so we can ignore importlib failures here.
         pass
 
     logs_dir = Path("logs")

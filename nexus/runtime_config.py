@@ -168,6 +168,7 @@ class RuntimeConfig:
     metrics_server: MetricsServerConfig = field(default_factory=MetricsServerConfig)
     credentials: Dict[str, Tuple[str, str]] = field(default_factory=dict)
     vpn_dns_fallback: Tuple[str, ...] = field(default_factory=tuple)
+    vpn_dns_region_fallback: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Path | str) -> "RuntimeConfig":
@@ -205,14 +206,43 @@ class RuntimeConfig:
             port=int(metrics_data.get("port", 8001)),
         )
 
+        def _parse_dns_entries(raw_entries: Any) -> list[str]:
+            entries: list[str] = []
+            if raw_entries is None:
+                return entries
+            if isinstance(raw_entries, (str, int)):
+                raw_iterable = [raw_entries]
+            else:
+                raw_iterable = raw_entries
+            for raw_entry in raw_iterable or []:
+                try:
+                    candidate = str(ipaddress.ip_address(str(raw_entry).strip()))
+                except ValueError:
+                    continue
+                if candidate not in entries:
+                    entries.append(candidate)
+            return entries
+
         fallback_dns: list[str] = []
-        for raw_entry in data.get("vpn_dns_fallback", []) or []:
-            try:
-                candidate = str(ipaddress.ip_address(str(raw_entry).strip()))
-            except ValueError:
-                continue
-            if candidate not in fallback_dns:
-                fallback_dns.append(candidate)
+        region_fallback_dns: Dict[str, Tuple[str, ...]] = {}
+        raw_fallback = data.get("vpn_dns_fallback")
+        if isinstance(raw_fallback, Mapping):
+            fallback_dns = _parse_dns_entries(raw_fallback.get("default"))
+            region_section = raw_fallback.get("regions")
+            if isinstance(region_section, Mapping):
+                region_iter = region_section.items()
+            else:
+                region_iter = (
+                    (str(region), entries)
+                    for region, entries in raw_fallback.items()
+                    if region != "default"
+                )
+            for region, entries in region_iter:
+                parsed = _parse_dns_entries(entries)
+                if parsed:
+                    region_fallback_dns[str(region)] = tuple(parsed)
+        else:
+            fallback_dns = _parse_dns_entries(raw_fallback or [])
 
         credentials_section = data.get("credentials") or {}
         credential_entries = credentials_section.get("entries") or []
@@ -298,12 +328,13 @@ class RuntimeConfig:
             metrics_server=metrics_config,
             credentials=credentials,
             vpn_dns_fallback=tuple(fallback_dns),
+            vpn_dns_region_fallback={region: tuple(values) for region, values in region_fallback_dns.items()},
         )
 
     def to_dict(self) -> dict:
         """Serialise the runtime configuration into a JSON-ready dictionary."""
 
-        return {
+        payload = {
             "host": str(self.host),
             "dry_run": bool(self.dry_run),
             "metrics_interval": float(self.metrics_interval),
@@ -317,8 +348,20 @@ class RuntimeConfig:
                 for region, settings in sorted(self.vpn_pool_roles.items())
             },
             "metrics_server": self.metrics_server.to_dict(),
-            "vpn_dns_fallback": list(self.vpn_dns_fallback),
         }
+
+        if self.vpn_dns_region_fallback:
+            payload["vpn_dns_fallback"] = {
+                "default": list(self.vpn_dns_fallback),
+                "regions": {
+                    region: list(values)
+                    for region, values in sorted(self.vpn_dns_region_fallback.items())
+                },
+            }
+        else:
+            payload["vpn_dns_fallback"] = list(self.vpn_dns_fallback)
+
+        return payload
 
     def save(self, path: Path | str) -> None:
         """Persist the configuration to disk as JSON."""
@@ -327,4 +370,5 @@ class RuntimeConfig:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", encoding="utf-8") as handle:
             json.dump(self.to_dict(), handle, indent=2, sort_keys=True)
+            handle.write("\n")
 

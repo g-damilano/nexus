@@ -2,15 +2,13 @@
 import os
 from pathlib import Path
 
-# Package directory for runtime assets
-PACKAGE_DIR = Path(__file__).resolve().parent
-
-# Root directory of the nexus project (repository checkout)
-_candidate_root = PACKAGE_DIR.parent
-if (_candidate_root / "pyproject.toml").exists():
-    ROOT_DIR = _candidate_root
-else:
-    ROOT_DIR = PACKAGE_DIR
+# Root directory of the nexus project
+_PACKAGE_ROOT = Path(__file__).resolve().parent
+ROOT_DIR = _PACKAGE_ROOT
+for candidate in _PACKAGE_ROOT.parents:
+    if (candidate / "pyproject.toml").exists() or (candidate / "tests").exists() or (candidate / "docker").exists():
+        ROOT_DIR = candidate
+        break
 
 
 def _env_path(name: str, default: Path) -> Path:
@@ -36,7 +34,7 @@ def _env_int(name: str, default: int) -> int:
 
 
 # Regions directory containing VPN .ovpn files
-REGIONS_DIR = _env_path("NEXUS_REGIONS_DIR", PACKAGE_DIR / "regions")
+REGIONS_DIR = _env_path("NEXUS_REGIONS_DIR", ROOT_DIR / "regions")
 
 # Default VPN credentials (can be overridden at runtime)
 VPN_USERNAME = _env_str("NEXUS_VPN_USERNAME", "your_vpn_username")
@@ -61,15 +59,14 @@ PROXY_PORTS = {
 # one of the target ports to forward the transaction to, enabling a single
 # public endpoint to fan out across multiple VPN regions.
 PROXY_PORT_REDISTRIBUTION = {}
-LISTENER_HOST = _env_str('NEXUS_LISTENER_HOST', '127.0.0.1')
-DEFAULT_TIMEOUT = _env_int('NEXUS_DEFAULT_TIMEOUT', 10)
-VPN_LIBRARY_PATH = _env_str('VPN_LIBRARY_PATH', 'regions')  # relative path by default; override via env
+LISTENER_HOST = _env_str("NEXUS_LISTENER_HOST", "127.0.0.1")
+DEFAULT_TIMEOUT = _env_int("NEXUS_DEFAULT_TIMEOUT", 10)
+VPN_LIBRARY_PATH = os.environ.get("VPN_LIBRARY_PATH", "regions")  # relative path by default; override via env
 
-# Default VPN pool role allocations. The `*` region acts as a wildcard that is
-# applied to any listener lacking an explicit regional override. Backup and
-# discovery roles are fixed at a single tunnel so that every listener maintains
-# a hot standby and a continuous discovery probe, while operators adjust the
-# number of active "main" tunnels per listener to balance load.
+# Default VPN pool role allocations. The `*` region applies to any listener
+# without an explicit region-specific override. Backup and discovery pools are
+# fixed at a single connection each to guarantee a healthy standby and the
+# discovery crawler, while operators size the main pool to match traffic volume.
 VPN_POOL_ROLES = {
     "*": {
         "main": 1,

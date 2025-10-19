@@ -5,28 +5,27 @@
   "port_map": {
     "8000": "US East",
     "8001": "UK London",
-    "8002": "Italy"
+    "8002": "Italy",
+    "8009": "*"
   },
   "vpn_pool_roles": {
     "*": {
-      "main": 2,
+      "main": 1,
       "backup": 1,
       "discovery": 1,
-      "ports": {
-        "*": {
-          "main": 1
-        }
-      }
+      "rotation_interval": 900
     },
     "US East": {
       "main": 3,
       "backup": 1,
       "discovery": 1,
-      "ports": {
-        "8000": {
-          "main": 4
-        }
-      }
+      "rotation_interval": 600
+    },
+    "UK London": {
+      "main": 2,
+      "backup": 1,
+      "discovery": 1,
+      "rotation_interval": 600
     }
   },
   "port_redistribution": {
