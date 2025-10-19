@@ -1849,6 +1849,13 @@ class ConnectionExecutor(BaseExecutor):
             "--auth-nocache",
         ]
 
+        # Prevent the VPN profile from hijacking the global default route.
+        # Some providers recently started pushing ``redirect-gateway`` for IPv4,
+        # which caused every listener to share the same tunnel.  Ignoring the
+        # directive keeps routing behaviour consistent with earlier releases
+        # where each proxy maintained its own egress path.
+        command.extend(("--pull-filter", "ignore", "redirect-gateway"))
+
         if not self._ipv6_available:
             ipv6_directives = (
                 "route-ipv6",
