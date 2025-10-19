@@ -10,6 +10,7 @@ import os
 import random
 import re
 import socket
+import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
@@ -219,6 +220,7 @@ class ConnectionExecutor(BaseExecutor):
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._region_fallback_dns: Dict[str, Tuple[str, ...]] = {}
         self._logged_fallback_dns = False
+        self._openvpn_data_cipher_support: bool | None = None
         self._persisted_dns_servers: Dict[str, Tuple[str, ...]] = {}
         self._prometheus = prometheus_collector
         self._ipv6_available = socket.has_ipv6
@@ -1175,6 +1177,9 @@ class ConnectionExecutor(BaseExecutor):
         working without warnings.
         """
 
+        if not self._openvpn_supports_data_cipher_negotiation():
+            return []
+
         try:
             config_text = endpoint.ovpn_path.read_text(encoding="utf-8")
         except OSError as exc:
@@ -1229,6 +1234,42 @@ class ConnectionExecutor(BaseExecutor):
             )
 
         return args
+
+    def _openvpn_supports_data_cipher_negotiation(self) -> bool:
+        cached = self._openvpn_data_cipher_support
+        if cached is not None:
+            return cached
+
+        support = False
+        try:
+            result = subprocess.run(
+                ["openvpn", "--version"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                check=False,
+                timeout=5,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            self.logger.debug(
+                "Unable to determine OpenVPN data-ciphers support",
+                error=str(exc),
+            )
+        else:
+            output = result.stdout or ""
+            match = re.search(r"OpenVPN\s+(\d+)\.(\d+)\.(\d+)", output)
+            if match:
+                major, minor, patch = (int(part) for part in match.groups())
+                support = (major, minor, patch) >= (2, 5, 0)
+            else:
+                first_line = output.splitlines()[0] if output else ""
+                self.logger.debug(
+                    "Unable to parse OpenVPN version output",
+                    output_line=first_line,
+                )
+
+        self._openvpn_data_cipher_support = support
+        return support
 
     async def _consume_vpn_stream(
         self,

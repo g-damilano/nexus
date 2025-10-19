@@ -290,6 +290,7 @@ async def test_connect_propagates_startup_errors(monkeypatch: pytest.MonkeyPatch
 
 def test_build_data_cipher_args_from_legacy_cipher(tmp_path: Path) -> None:
     executor = ConnectionExecutor(dry_run=False)
+    executor._openvpn_data_cipher_support = True
     endpoint = _create_endpoint(tmp_path)
     endpoint.ovpn_path.write_text("client\ncipher AES-128-CBC\n", encoding="utf-8")
 
@@ -305,10 +306,22 @@ def test_build_data_cipher_args_from_legacy_cipher(tmp_path: Path) -> None:
 
 def test_build_data_cipher_args_skips_when_present(tmp_path: Path) -> None:
     executor = ConnectionExecutor(dry_run=False)
+    executor._openvpn_data_cipher_support = True
     endpoint = _create_endpoint(tmp_path)
     endpoint.ovpn_path.write_text(
         "client\ndata-ciphers AES-256-GCM:AES-128-GCM\n", encoding="utf-8"
     )
+
+    args = executor._build_data_cipher_args(endpoint)
+
+    assert args == []
+
+
+def test_build_data_cipher_args_disabled_when_openvpn_lacks_support(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    executor._openvpn_data_cipher_support = False
+    endpoint = _create_endpoint(tmp_path)
+    endpoint.ovpn_path.write_text("client\n", encoding="utf-8")
 
     args = executor._build_data_cipher_args(endpoint)
 
