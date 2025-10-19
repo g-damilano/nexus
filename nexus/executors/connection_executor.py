@@ -15,7 +15,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Tuple
 
 import aiohttp
 from aiohttp import (
@@ -121,6 +121,13 @@ class _ResolutionCache:
         self._entries.pop((host, port), None)
 
 
+def _serialise_payload(payload: Any) -> str:
+    try:
+        return json.dumps(payload, sort_keys=True, default=str)
+    except TypeError:
+        return repr(payload)
+
+
 def _records_from_addresses(hostname: str, port: int, addresses: Iterable[str]) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     for addr in addresses:
@@ -198,6 +205,16 @@ class _ConnectorSetupError(RuntimeError):
 
 class ConnectionExecutor(BaseExecutor):
     queue_policy = QueuePolicy(max_size=200, concurrency=8, backpressure="drop")
+
+    def _log_payload(
+        self,
+        log_method: Callable[..., None],
+        message: str,
+        payload: Any,
+        **fields: Any,
+    ) -> None:
+        payload_repr = _serialise_payload(payload)
+        log_method(f"{message} – payload: {payload_repr}", payload=payload, **fields)
 
     def __init__(
         self,
@@ -1549,10 +1566,11 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": None,
             }
-            self.logger.warning(
+            self._log_payload(
+                self.logger.warning,
                 "Latency probe requested without an active connection",
+                result,
                 endpoint=endpoint.endpoint_id,
-                payload=result,
             )
             return result
 
@@ -1567,10 +1585,11 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": None,
             }
-            self.logger.warning(
+            self._log_payload(
+                self.logger.warning,
                 "Cannot derive latency target host",
+                result,
                 endpoint=endpoint.endpoint_id,
-                payload=result,
             )
             return result
 
@@ -1594,10 +1613,11 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
-            self.logger.warning(
+            self._log_payload(
+                self.logger.warning,
                 "Ping command not available",
+                result,
                 command=" ".join(cmd),
-                payload=result,
             )
             return result
         except Exception as exc:  # pragma: no cover - defensive guard
@@ -1610,13 +1630,14 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
-            self.logger.error(
+            self._log_payload(
+                self.logger.error,
                 "Failed to launch latency probe",
+                result,
                 endpoint=endpoint.endpoint_id,
                 host=host_for_ping,
                 command=" ".join(cmd),
                 exception=exc,
-                payload=result,
             )
             return result
 
@@ -1638,12 +1659,13 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
-            self.logger.warning(
+            self._log_payload(
+                self.logger.warning,
                 "Latency probe timed out",
+                result,
                 endpoint=endpoint.endpoint_id,
                 host=host_for_ping,
                 timeout_s=self._latency_probe_timeout,
-                payload=result,
             )
             return result
         except Exception as exc:  # pragma: no cover - defensive guard
@@ -1658,12 +1680,13 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
-            self.logger.error(
+            self._log_payload(
+                self.logger.error,
                 "Latency probe encountered an unexpected error",
+                result,
                 endpoint=endpoint.endpoint_id,
                 host=host_for_ping,
                 exception=exc,
-                payload=result,
             )
             return result
 
@@ -1704,12 +1727,18 @@ class ConnectionExecutor(BaseExecutor):
         }
 
         if success:
-            self.logger.info("Latency probe completed", payload=result, **log_kwargs)
+            self._log_payload(
+                self.logger.info,
+                "Latency probe completed",
+                result,
+                **log_kwargs,
+            )
         else:
-            self.logger.warning(
+            self._log_payload(
+                self.logger.warning,
                 "Latency probe failed",
+                result,
                 error_detail=error_detail,
-                payload=result,
                 **log_kwargs,
             )
 
@@ -2175,15 +2204,18 @@ class ConnectionExecutor(BaseExecutor):
         }
 
         if success:
-            self.logger.info(
+            self._log_payload(
+                self.logger.info,
                 "Completed VPN DNS diagnostics",
+                result,
                 endpoint=endpoint.endpoint_id,
                 host=target_host,
-                payload=result,
             )
         else:
-            self.logger.error(
+            self._log_payload(
+                self.logger.error,
                 "DNS diagnostics completed without successful resolution",
+                result,
                 endpoint=endpoint.endpoint_id,
                 host=target_host,
                 payload=result,
