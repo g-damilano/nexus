@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 from asyncio import subprocess as aio_subprocess
 import contextlib
@@ -81,6 +82,8 @@ class ConnectionExecutor(BaseExecutor):
         self._connection_start_timeout = 45.0
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._logged_fallback_dns = False
+        self._openvpn_data_cipher_support: bool | None = None
+        self._ipv6_available = socket.has_ipv6
         self._latency_probe_count = 3
         self._latency_probe_timeout = 15.0
         self._dns_probe_timeout = 5.0
@@ -1361,6 +1364,145 @@ class ConnectionExecutor(BaseExecutor):
         status = await super().status_check()
         status["credentials_cached"] = len(self.credentials_store.list_credentials())
         return status
+
+    async def run_dns_diagnostics(
+        self,
+        endpoint: EndpointInfo,
+        host: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Resolve a hostname using the active VPN's DNS configuration."""
+
+        target_host = host or endpoint.hostname or endpoint.endpoint_id
+        if not target_host:
+            target_host = "example.com"
+
+        if self.dry_run:
+            self.logger.debug(
+                "Skipping DNS diagnostics in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+            )
+            return {
+                "success": True,
+                "host": target_host,
+                "skipped": True,
+                "strategies": [],
+            }
+
+        connection = self._connections.get(endpoint.endpoint_id)
+        if not connection or connection.process.returncode is not None:
+            raise RuntimeError(
+                f"Endpoint '{endpoint.endpoint_id}' is not connected for DNS diagnostics"
+            )
+
+        strategies: list[tuple[str, tuple[str, ...]]] = []
+        if connection.dns_servers:
+            strategies.append(("vpn", connection.dns_servers))
+        if self._fallback_dns_servers:
+            strategies.append(("fallback", self._fallback_dns_servers))
+        strategies.append(("system", tuple()))
+
+        self.logger.info(
+            "Starting VPN DNS diagnostics",
+            endpoint=endpoint.endpoint_id,
+            host=target_host,
+            strategies=[name for name, _ in strategies],
+        )
+
+        diagnostics: list[Dict[str, Any]] = []
+        success = False
+
+        for source, servers in strategies:
+            resolver: aiohttp.abc.AbstractResolver | None = None
+            try:
+                resolver = aiohttp.AsyncResolver(nameservers=list(servers) or None)
+            except Exception as exc:
+                self.logger.warning(
+                    "Unable to initialise resolver for DNS diagnostics",
+                    endpoint=endpoint.endpoint_id,
+                    host=target_host,
+                    strategy=source,
+                    dns_servers=list(servers),
+                    error=str(exc),
+                )
+                diagnostics.append(
+                    {
+                        "strategy": source,
+                        "dns_servers": list(servers),
+                        "success": False,
+                        "error": str(exc),
+                    }
+                )
+                continue
+
+            try:
+                records = await resolver.resolve(
+                    target_host,
+                    80,
+                    family=socket.AF_UNSPEC,
+                )
+            except asyncio.CancelledError:  # pragma: no cover - cooperative cancellation
+                raise
+            except Exception as exc:
+                self.logger.error(
+                    "DNS diagnostics failed",
+                    endpoint=endpoint.endpoint_id,
+                    host=target_host,
+                    strategy=source,
+                    dns_servers=list(servers),
+                    error=str(exc),
+                )
+                diagnostics.append(
+                    {
+                        "strategy": source,
+                        "dns_servers": list(servers),
+                        "success": False,
+                        "error": str(exc),
+                    }
+                )
+            else:
+                addresses = sorted(
+                    {
+                        entry.get("host")
+                        for entry in records
+                        if isinstance(entry, dict) and entry.get("host")
+                    }
+                )
+                diagnostics.append(
+                    {
+                        "strategy": source,
+                        "dns_servers": list(servers),
+                        "success": True,
+                        "addresses": addresses,
+                    }
+                )
+                success = success or bool(addresses)
+            finally:
+                if resolver is not None:
+                    close_result = resolver.close()
+                    if inspect.isawaitable(close_result):
+                        with contextlib.suppress(Exception):
+                            await close_result
+
+        if success:
+            self.logger.info(
+                "Completed VPN DNS diagnostics",
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+                success=True,
+            )
+        else:
+            self.logger.error(
+                "DNS diagnostics completed without successful resolution",
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+            )
+
+        return {
+            "success": success,
+            "host": target_host,
+            "strategies": diagnostics,
+        }
 
     async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Run a lightweight latency probe against an active VPN connection."""

@@ -42,6 +42,7 @@ _DATA_CIPHERS_DIRECTIVE = re.compile(r"^\s*data-ciphers\b", re.IGNORECASE | re.M
 _LEGACY_CIPHER_DIRECTIVE = re.compile(
     r"^\s*cipher\s+([^\s#;]+)", re.IGNORECASE | re.MULTILINE
 )
+_PING_AVG_LATENCY = re.compile(r"=\s*[^/=]+/([^/]+)/", re.IGNORECASE)
 _DEFAULT_DATA_CIPHERS: tuple[str, ...] = ("AES-256-GCM", "AES-128-GCM")
 
 
@@ -226,7 +227,7 @@ class ConnectionExecutor(BaseExecutor):
         self._ipv6_available = socket.has_ipv6
         self._host_resolution_cache = _ResolutionCache(ttl=300.0, stale_ttl=300.0)
         self._latency_probe_count = 3
-        self._latency_probe_timeout = 15.0
+        self._latency_probe_timeout = 10.0
         self._dns_probe_timeout = 5.0
         if state_path:
             self._dns_state_path = Path(state_path)
@@ -1746,3 +1747,251 @@ class ConnectionExecutor(BaseExecutor):
         status = await super().status_check()
         status["credentials_cached"] = len(self.credentials_store.list_credentials())
         return status
+
+    async def run_dns_diagnostics(
+        self,
+        endpoint: EndpointInfo,
+        host: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Resolve a hostname using the active VPN's DNS configuration."""
+
+        target_host = host or endpoint.hostname or endpoint.endpoint_id
+        if not target_host:
+            target_host = "example.com"
+
+        if self.dry_run:
+            self.logger.debug(
+                "Skipping DNS diagnostics in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+            )
+            return {
+                "success": True,
+                "host": target_host,
+                "skipped": True,
+                "strategies": [],
+            }
+
+        connection = self._connections.get(endpoint.endpoint_id)
+        if not connection or connection.process.returncode is not None:
+            raise RuntimeError(
+                f"Endpoint '{endpoint.endpoint_id}' is not connected for DNS diagnostics"
+            )
+
+        strategies = self._build_dns_strategies(endpoint, connection)
+        self.logger.info(
+            "Starting VPN DNS diagnostics",
+            endpoint=endpoint.endpoint_id,
+            host=target_host,
+            strategies=[strategy.source for strategy in strategies],
+        )
+
+        diagnostics: list[Dict[str, Any]] = []
+        success = False
+
+        for strategy in strategies:
+            try:
+                connector = self._create_connector(strategy)
+            except _ConnectorSetupError as exc:
+                self.logger.warning(
+                    "Unable to initialise resolver for DNS diagnostics",
+                    endpoint=endpoint.endpoint_id,
+                    host=target_host,
+                    strategy=strategy.source,
+                    dns_servers=list(strategy.servers),
+                    error=str(exc),
+                )
+                diagnostics.append(
+                    {
+                        "strategy": strategy.source,
+                        "dns_servers": list(strategy.servers),
+                        "success": False,
+                        "error": str(exc),
+                    }
+                )
+                continue
+
+            resolver = getattr(connector, "_resolver", None)
+            if resolver is None:
+                diagnostics.append(
+                    {
+                        "strategy": strategy.source,
+                        "dns_servers": list(strategy.servers),
+                        "success": False,
+                        "error": "resolver unavailable",
+                    }
+                )
+                await connector.close()
+                continue
+
+            try:
+                records = await resolver.resolve(
+                    target_host,
+                    80,
+                    family=socket.AF_UNSPEC,
+                )
+            except asyncio.CancelledError:  # pragma: no cover - cooperative cancellation
+                await connector.close()
+                raise
+            except Exception as exc:
+                self.logger.error(
+                    "DNS diagnostics failed",
+                    endpoint=endpoint.endpoint_id,
+                    host=target_host,
+                    strategy=strategy.source,
+                    dns_servers=list(strategy.servers),
+                    error=str(exc),
+                )
+                diagnostics.append(
+                    {
+                        "strategy": strategy.source,
+                        "dns_servers": list(strategy.servers),
+                        "success": False,
+                        "error": str(exc),
+                    }
+                )
+            else:
+                addresses = sorted(
+                    {
+                        entry.get("host")
+                        for entry in records
+                        if isinstance(entry, dict) and entry.get("host")
+                    }
+                )
+                diagnostics.append(
+                    {
+                        "strategy": strategy.source,
+                        "dns_servers": list(strategy.servers),
+                        "success": True,
+                        "addresses": addresses,
+                    }
+                )
+                success = success or bool(addresses)
+                if strategy.persist and strategy.servers:
+                    connection.dns_servers = strategy.servers
+                    self._persist_dns_servers(endpoint.endpoint_id, strategy.servers)
+            finally:
+                await connector.close()
+
+        if success:
+            self.logger.info(
+                "Completed VPN DNS diagnostics",
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+                success=True,
+            )
+        else:
+            self.logger.error(
+                "DNS diagnostics completed without successful resolution",
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+            )
+
+        return {
+            "success": success,
+            "host": target_host,
+            "strategies": diagnostics,
+        }
+
+    async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Run a lightweight latency probe against an active VPN connection."""
+
+        if self.dry_run:
+            self.logger.debug(
+                "Skipping latency probe in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": True,
+                "latency_ms": 0.0,
+                "host": endpoint.hostname,
+                "skipped": True,
+            }
+
+        connection = self._connections.get(endpoint.endpoint_id)
+        if not connection or connection.process.returncode is not None:
+            raise RuntimeError(
+                f"Endpoint '{endpoint.endpoint_id}' is not connected for latency probing"
+            )
+
+        host_for_ping = self._select_latency_target(endpoint, connection)
+        self.logger.info(
+            "Starting VPN latency probe",
+            endpoint=endpoint.endpoint_id,
+            host=host_for_ping,
+            count=self._latency_probe_count,
+        )
+
+        cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
+        if connection.interface_name:
+            cmd.extend(["-I", connection.interface_name])
+
+        start = time.perf_counter()
+        process = await aio_subprocess.create_subprocess_exec(
+            *cmd,
+            stdout=aio_subprocess.PIPE,
+            stderr=aio_subprocess.PIPE,
+        )
+
+        try:
+            stdout_bytes, stderr_bytes = await asyncio.wait_for(
+                process.communicate(),
+                timeout=self._latency_probe_timeout,
+            )
+        except asyncio.TimeoutError as exc:
+            process.kill()
+            await process.communicate()
+            raise RuntimeError("Latency probe timed out") from exc
+
+        stdout = (stdout_bytes or b"").decode("utf-8", "replace")
+        stderr = (stderr_bytes or b"").decode("utf-8", "replace")
+
+        if process.returncode != 0:
+            self.logger.error(
+                "Latency probe failed",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                returncode=process.returncode,
+                stderr=stderr.strip() or None,
+            )
+            raise RuntimeError(
+                f"Latency probe failed for '{endpoint.endpoint_id}' (exit {process.returncode})"
+            )
+
+        latency_ms = self._parse_latency(stdout)
+        if latency_ms is None:
+            elapsed_ms = round(
+                (time.perf_counter() - start) * 1000 / self._latency_probe_count,
+                3,
+            )
+            latency_ms = elapsed_ms
+
+        self.logger.info(
+            "Completed VPN latency probe",
+            endpoint=endpoint.endpoint_id,
+            host=host_for_ping,
+            latency_ms=latency_ms,
+        )
+
+        return {
+            "success": True,
+            "latency_ms": latency_ms,
+            "host": host_for_ping,
+        }
+
+    def _select_latency_target(
+        self, endpoint: EndpointInfo, connection: _VPNConnection
+    ) -> str:
+        if connection.dns_servers:
+            return connection.dns_servers[0]
+        return endpoint.hostname or endpoint.endpoint_id
+
+    @staticmethod
+    def _parse_latency(output: str) -> Optional[float]:
+        match = _PING_AVG_LATENCY.search(output)
+        if not match:
+            return None
+        try:
+            return round(float(match.group(1)), 3)
+        except (TypeError, ValueError):
+            return None
