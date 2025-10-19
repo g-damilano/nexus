@@ -112,6 +112,32 @@ async def test_connection_executor_non_dry_run_uses_credentials(tmp_path: Path) 
 
 
 @pytest.mark.asyncio
+async def test_record_dns_servers_captures_ipv4_and_ipv6(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path)
+    connection = _stub_connection(tmp_path)
+
+    executor._record_dns_servers(
+        connection,
+        "dhcp-option DNS 10.0.0.53",
+        endpoint,
+    )
+    executor._record_dns_servers(
+        connection,
+        "dhcp-option DNS6 2001:db8::1",
+        endpoint,
+    )
+    executor._record_dns_servers(
+        connection,
+        "dhcp-option DNS6 2001:db8::1",
+        endpoint,
+    )
+
+    assert set(connection.dns_servers) == {"10.0.0.53", "2001:db8::1"}
+    assert len(connection.dns_servers) == 2
+
+
+@pytest.mark.asyncio
 async def test_perform_connection_handles_missing_log_helper(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -375,6 +401,107 @@ async def test_execute_connection_uses_connection_dns(
     assert result["status_code"] == 200
     assert result["body"] == b"ok"
     assert captured_nameservers == connection.dns_servers
+    assert connector_closed is True
+
+
+@pytest.mark.asyncio
+async def test_execute_connection_uses_ipv6_dns_servers(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    store = CredentialsStore()
+    executor = ConnectionExecutor(credentials_store=store, dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "vpn-host")
+    store.set_credentials(endpoint.endpoint_id, "user", "pass")
+
+    connection = _stub_connection(tmp_path)
+    executor._connections[endpoint.endpoint_id] = connection
+
+    executor._record_dns_servers(
+        connection,
+        "dhcp-option DNS6 2001:db8::1",
+        endpoint,
+    )
+
+    captured_nameservers: tuple[str, ...] | None = None
+    connector_closed = False
+
+    class DummyResolver:
+        def __init__(self, *, nameservers: list[str]) -> None:
+            nonlocal captured_nameservers
+            captured_nameservers = tuple(nameservers)
+
+        async def close(self) -> None:  # pragma: no cover - compatibility shim
+            return None
+
+    class DummyConnector:
+        def __init__(self, *, resolver: DummyResolver, ttl_dns_cache: int) -> None:
+            self.resolver = resolver
+            self.ttl_dns_cache = ttl_dns_cache
+
+        async def close(self) -> None:
+            nonlocal connector_closed
+            connector_closed = True
+
+    class DummyResponse:
+        status = 200
+        headers = {"X-Test": "ipv6"}
+
+        async def read(self) -> bytes:
+            return b"ok"
+
+    class DummyRequestContext:
+        def __init__(self) -> None:
+            self._response = DummyResponse()
+
+        async def __aenter__(self) -> DummyResponse:
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(self, *, timeout: ClientTimeout, connector: DummyConnector | None = None) -> None:
+            self.timeout = timeout
+            self.connector = connector
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        def request(self, *args, **kwargs) -> DummyRequestContext:
+            return DummyRequestContext()
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.AsyncResolver",
+        DummyResolver,
+    )
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.TCPConnector",
+        DummyConnector,
+    )
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    transaction = {
+        "transaction_id": "tx",
+        "request": {
+            "method": "GET",
+            "path": "/",
+            "headers": {"Host": "www.example.com"},
+        },
+    }
+
+    result = await executor._execute_connection(transaction, endpoint)
+
+    assert result["status_code"] == 200
+    assert result["body"] == b"ok"
+    assert captured_nameservers == connection.dns_servers
+    assert captured_nameservers == ("2001:db8::1",)
     assert connector_closed is True
 
 
