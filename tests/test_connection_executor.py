@@ -1412,7 +1412,7 @@ async def test_run_dns_diagnostics_skips_in_dry_run(tmp_path: Path) -> None:
 
 
 @pytest.mark.asyncio
-async def test_spawn_openvpn_filters_redirect_gateway(
+async def test_spawn_openvpn_filters_redirect_gateway_by_default(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     executor = ConnectionExecutor(dry_run=False)
@@ -1462,6 +1462,61 @@ async def test_spawn_openvpn_filters_redirect_gateway(
     assert connection.process is not None
     assert "--pull-filter" in captured_args
     assert "redirect-gateway" in captured_args
+
+    # clean up tasks created by the executor
+    await connection.process.wait()
+
+
+@pytest.mark.asyncio
+async def test_spawn_openvpn_can_preserve_redirect_gateway(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False, suppress_redirect_gateway=False)
+    endpoint = _create_endpoint(tmp_path, "vpn-host")
+    await executor.inject_credentials(endpoint, "user", "pass")
+
+    captured_args: tuple[str, ...] = ()
+
+    class DummyStream:
+        def __init__(self, lines: list[bytes]) -> None:
+            self._lines = lines
+
+        async def readline(self) -> bytes:
+            await asyncio.sleep(0)
+            if self._lines:
+                return self._lines.pop(0)
+            return b""
+
+    class DummyProcess:
+        def __init__(self) -> None:
+            self.stdout = DummyStream(
+                [
+                    b"TUN/TAP device tun42 opened\n",
+                    b"Initialization Sequence Completed\n",
+                ]
+            )
+            self.stderr = DummyStream([b""])
+            self.returncode: int | None = None
+
+        async def wait(self) -> int:
+            await asyncio.sleep(0)
+            self.returncode = 0
+            return 0
+
+    async def fake_create_subprocess_exec(*args: object, **kwargs: object) -> DummyProcess:
+        nonlocal captured_args
+        captured_args = tuple(str(part) for part in args)
+        return DummyProcess()
+
+    monkeypatch.setattr(
+        connection_executor_module.aio_subprocess,
+        "create_subprocess_exec",
+        fake_create_subprocess_exec,
+    )
+
+    connection = await executor._spawn_openvpn(endpoint, ("user", "pass"))
+    assert connection.process is not None
+    assert "redirect-gateway" not in captured_args
 
     # clean up tasks created by the executor
     await connection.process.wait()
