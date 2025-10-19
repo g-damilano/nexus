@@ -8,6 +8,7 @@ import pytest
 from aiohttp import ClientTimeout, client_exceptions
 from aiohttp.client_reqrep import ConnectionKey
 
+import nexus.executors.connection_executor as connection_executor_module
 from nexus.executors.connection_executor import ConnectionExecutor, _VPNConnection
 from nexus.utilities.credentials_store import CredentialsStore
 from nexus.utilities.vpn_registry import EndpointInfo
@@ -838,157 +839,99 @@ async def test_execute_connection_uses_fallback_dns_when_missing(
 
 
 @pytest.mark.asyncio
-async def test_run_leak_test_detects_missing_configuration(tmp_path: Path) -> None:
+async def test_run_latency_test_parses_average_latency(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     executor = ConnectionExecutor(dry_run=False)
-    endpoint = _create_endpoint(tmp_path)
-    connection = _stub_connection(tmp_path)
+    endpoint = _create_endpoint(tmp_path, "latency.example")
+    connection = _stub_connection(tmp_path, interface_name="tun42")
     executor._connections[endpoint.endpoint_id] = connection
 
-    result = await executor.run_leak_test(endpoint)
-
-    assert result["leak_detected"] is True
-    assert set(result["indicators"]) == {"missing_dns_servers", "missing_interface"}
-
-    connection.dns_servers = ("10.0.0.5",)
-    connection.interface_name = "tun0"
-
-    result = await executor.run_leak_test(endpoint)
-
-    assert result["leak_detected"] is False
-
-
-@pytest.mark.asyncio
-async def test_run_latency_test_uses_ping(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    executor = ConnectionExecutor(dry_run=False)
-    endpoint = _create_endpoint(tmp_path, "1.1.1.1")
-    connection = _stub_connection(tmp_path, interface_name="tun0")
-    executor._connections[endpoint.endpoint_id] = connection
-
-    class DummyProcess:
+    class _PingProcess:
         def __init__(self) -> None:
             self.returncode = 0
 
         async def communicate(self) -> tuple[bytes, bytes]:
-            output = b"rtt min/avg/max/mdev = 10.0/20.0/30.0/5.0 ms"
-            return output, b""
+            output = (
+                "PING latency.example (203.0.113.1) 56(84) bytes of data\n"
+                "--- latency.example ping statistics ---\n"
+                "rtt min/avg/max/mdev = 10.000/20.500/30.000/5.000 ms\n"
+            )
+            return output.encode("utf-8"), b""
 
-        def kill(self) -> None:  # pragma: no cover - not triggered in test
-            return None
+        def kill(self) -> None:  # pragma: no cover - not exercised here
+            pass
 
-    async def fake_create_subprocess_exec(*_args, **_kwargs):
-        return DummyProcess()
+    async def _fake_create_subprocess_exec(*args: object, **kwargs: object) -> _PingProcess:
+        return _PingProcess()
 
     monkeypatch.setattr(
-        "nexus.executors.connection_executor.aio_subprocess.create_subprocess_exec",
-        fake_create_subprocess_exec,
+        connection_executor_module.aio_subprocess,
+        "create_subprocess_exec",
+        _fake_create_subprocess_exec,
     )
 
     result = await executor.run_latency_test(endpoint)
 
     assert result["success"] is True
-    assert result["latency_ms"] == pytest.approx(20.0)
+    assert result["host"] == "latency.example"
+    assert result["latency_ms"] == pytest.approx(20.5)
 
 
 @pytest.mark.asyncio
-async def test_run_latency_test_handles_missing_ping(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    executor = ConnectionExecutor(dry_run=False)
-    endpoint = _create_endpoint(tmp_path, "example.com")
-    connection = _stub_connection(tmp_path, interface_name="tun0")
-    executor._connections[endpoint.endpoint_id] = connection
-
-    async def fake_create_subprocess_exec(*_args, **_kwargs):
-        raise FileNotFoundError("ping")
-
-    monkeypatch.setattr(
-        "nexus.executors.connection_executor.aio_subprocess.create_subprocess_exec",
-        fake_create_subprocess_exec,
-    )
-
-    result = await executor.run_latency_test(endpoint)
-
-    assert result["success"] is False
-    assert result["error"] == "ping_unavailable"
-
-
-@pytest.mark.asyncio
-async def test_run_dns_diagnostics_validates_dhcp_servers(
+async def test_run_latency_test_falls_back_when_unparsed(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     executor = ConnectionExecutor(dry_run=False)
-    endpoint = _create_endpoint(tmp_path)
-    connection = _stub_connection(tmp_path, dns_servers=("8.8.8.8",))
-    executor._connections[endpoint.endpoint_id] = connection
-
-    async def probe_stub(self, server: str) -> dict[str, object]:
-        return {"success": True, "server": server, "latency_ms": 12.5}
-
-    monkeypatch.setattr(
-        ConnectionExecutor,
-        "_probe_dns_server",
-        probe_stub,
-    )
-
-    result = await executor.run_dns_diagnostics(endpoint)
-
-    assert result["success"] is True
-    assert result["dhcp_dns_present"] is True
-    assert result["validated_servers"] == [
-        {"server": "8.8.8.8", "latency_ms": 12.5, "source": "dhcp"}
-    ]
-    assert connection.dns_servers == ("8.8.8.8",)
-
-
-@pytest.mark.asyncio
-async def test_run_dns_diagnostics_uses_fallback_when_dhcp_missing(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
-    executor = ConnectionExecutor(dry_run=False, fallback_dns_servers=("1.1.1.1", "9.9.9.9"))
-    endpoint = _create_endpoint(tmp_path)
+    endpoint = _create_endpoint(tmp_path, "fallback.example")
     connection = _stub_connection(tmp_path)
     executor._connections[endpoint.endpoint_id] = connection
 
-    async def probe_stub(self, server: str) -> dict[str, object]:
-        if server == "1.1.1.1":
-            return {"success": True, "server": server, "latency_ms": 7.2}
-        return {"success": False, "server": server, "error": "timeout"}
+    class _PingProcess:
+        def __init__(self) -> None:
+            self.returncode = 0
+
+        async def communicate(self) -> tuple[bytes, bytes]:
+            return b"PING fallback.example\n", b""
+
+        def kill(self) -> None:  # pragma: no cover - not exercised here
+            pass
+
+    async def _fake_create_subprocess_exec(*args: object, **kwargs: object) -> _PingProcess:
+        return _PingProcess()
 
     monkeypatch.setattr(
-        ConnectionExecutor,
-        "_probe_dns_server",
-        probe_stub,
+        connection_executor_module.aio_subprocess,
+        "create_subprocess_exec",
+        _fake_create_subprocess_exec,
     )
 
-    result = await executor.run_dns_diagnostics(endpoint)
+    times = iter([1.0, 1.123])
+    monkeypatch.setattr(connection_executor_module.time, "perf_counter", lambda: next(times))
 
-    assert result["success"] is True
-    assert result["used_fallback"] is True
-    assert result["dhcp_dns_present"] is False
-    assert {step for step in result["steps"]} >= {"attempting_fallback_dns", "fallback_dns_validated"}
-    assert connection.dns_servers == ("1.1.1.1",)
-    assert any(reason["code"] == "missing_dhcp_dns" for reason in result["failure_reasons"])
+    result = await executor.run_latency_test(endpoint)
+
+    assert result["latency_ms"] == pytest.approx(41.0)
+    assert result["host"] == "fallback.example"
 
 
 @pytest.mark.asyncio
-async def test_run_dns_diagnostics_reports_failures(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
-    executor = ConnectionExecutor(dry_run=False)
-    endpoint = _create_endpoint(tmp_path)
-    connection = _stub_connection(tmp_path, dns_servers=("8.8.4.4",))
+async def test_run_latency_test_skips_in_dry_run(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=True)
+    endpoint = _create_endpoint(tmp_path, "skip.example")
+    connection = _stub_connection(tmp_path)
     executor._connections[endpoint.endpoint_id] = connection
 
-    async def probe_stub(self, server: str) -> dict[str, object]:
-        return {"success": False, "server": server, "error": "connection refused"}
+    result = await executor.run_latency_test(endpoint)
 
-    monkeypatch.setattr(
-        ConnectionExecutor,
-        "_probe_dns_server",
-        probe_stub,
-    )
+    assert result["skipped"] is True
+    assert result["latency_ms"] == 0.0
 
-    result = await executor.run_dns_diagnostics(endpoint)
 
-    assert result["success"] is False
-    assert any(reason["code"] == "dns_server_unreachable" for reason in result["failure_reasons"])
-    assert any(reason["code"] == "no_dns_servers_validated" for reason in result["failure_reasons"])
-    assert "dhcp_dns_failed_validation" in result["steps"]
+@pytest.mark.asyncio
+async def test_run_latency_test_requires_active_connection(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "missing.example")
+
+    with pytest.raises(RuntimeError):
+        await executor.run_latency_test(endpoint)

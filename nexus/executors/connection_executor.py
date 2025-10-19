@@ -41,6 +41,7 @@ _DATA_CIPHERS_DIRECTIVE = re.compile(r"^\s*data-ciphers\b", re.IGNORECASE | re.M
 _LEGACY_CIPHER_DIRECTIVE = re.compile(
     r"^\s*cipher\s+([^\s#;]+)", re.IGNORECASE | re.MULTILINE
 )
+_PING_AVG_LATENCY = re.compile(r"=\s*[^/=]+/([^/]+)/", re.IGNORECASE)
 _DEFAULT_DATA_CIPHERS: tuple[str, ...] = ("AES-256-GCM", "AES-128-GCM")
 
 
@@ -80,9 +81,10 @@ class ConnectionExecutor(BaseExecutor):
         self._connection_start_timeout = 45.0
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._logged_fallback_dns = False
+        self._openvpn_data_cipher_support: bool | None = None
+        self._ipv6_available = socket.has_ipv6
         self._latency_probe_count = 3
-        self._latency_probe_timeout = 15.0
-        self._dns_probe_timeout = 5.0
+        self._latency_probe_timeout = 10.0
         if fallback_dns_servers:
             self.set_fallback_dns_servers(fallback_dns_servers)
 
@@ -1360,3 +1362,103 @@ class ConnectionExecutor(BaseExecutor):
         status = await super().status_check()
         status["credentials_cached"] = len(self.credentials_store.list_credentials())
         return status
+
+    async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Run a lightweight latency probe against an active VPN connection."""
+
+        if self.dry_run:
+            self.logger.debug(
+                "Skipping latency probe in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": True,
+                "latency_ms": 0.0,
+                "host": endpoint.hostname,
+                "skipped": True,
+            }
+
+        connection = self._connections.get(endpoint.endpoint_id)
+        if not connection or connection.process.returncode is not None:
+            raise RuntimeError(
+                f"Endpoint '{endpoint.endpoint_id}' is not connected for latency probing"
+            )
+
+        host_for_ping = self._select_latency_target(endpoint, connection)
+        self.logger.info(
+            "Starting VPN latency probe",
+            endpoint=endpoint.endpoint_id,
+            host=host_for_ping,
+            count=self._latency_probe_count,
+        )
+
+        cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
+        if connection.interface_name:
+            cmd.extend(["-I", connection.interface_name])
+
+        start = time.perf_counter()
+        process = await aio_subprocess.create_subprocess_exec(
+            *cmd,
+            stdout=aio_subprocess.PIPE,
+            stderr=aio_subprocess.PIPE,
+        )
+
+        try:
+            stdout_bytes, stderr_bytes = await asyncio.wait_for(
+                process.communicate(),
+                timeout=self._latency_probe_timeout,
+            )
+        except asyncio.TimeoutError as exc:
+            process.kill()
+            await process.communicate()
+            raise RuntimeError("Latency probe timed out") from exc
+
+        stdout = (stdout_bytes or b"").decode("utf-8", "replace")
+        stderr = (stderr_bytes or b"").decode("utf-8", "replace")
+
+        if process.returncode != 0:
+            self.logger.error(
+                "Latency probe failed",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                returncode=process.returncode,
+                stderr=stderr.strip() or None,
+            )
+            raise RuntimeError(
+                f"Latency probe failed for '{endpoint.endpoint_id}' (exit {process.returncode})"
+            )
+
+        latency_ms = self._parse_latency(stdout)
+        if latency_ms is None:
+            elapsed_ms = round((time.perf_counter() - start) * 1000 / self._latency_probe_count, 3)
+            latency_ms = elapsed_ms
+
+        self.logger.info(
+            "Completed VPN latency probe",
+            endpoint=endpoint.endpoint_id,
+            host=host_for_ping,
+            latency_ms=latency_ms,
+        )
+
+        return {
+            "success": True,
+            "latency_ms": latency_ms,
+            "host": host_for_ping,
+        }
+
+    def _select_latency_target(
+        self, endpoint: EndpointInfo, connection: _VPNConnection
+    ) -> str:
+        if connection.dns_servers:
+            return connection.dns_servers[0]
+        return endpoint.hostname or endpoint.endpoint_id
+
+    @staticmethod
+    def _parse_latency(output: str) -> Optional[float]:
+        match = _PING_AVG_LATENCY.search(output)
+        if not match:
+            return None
+        try:
+            return round(float(match.group(1)), 3)
+        except (TypeError, ValueError):
+            return None
