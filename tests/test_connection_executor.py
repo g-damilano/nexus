@@ -205,6 +205,180 @@ async def test_record_interface_name_from_openvpn_output(tmp_path: Path) -> None
     assert connection.interface_name == "tun123"
 
 
+@pytest.mark.asyncio
+async def test_probe_egress_identity_binds_interface(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    executor._egress_probe_urls = ("https://egress.test",)
+    endpoint = _create_endpoint(tmp_path)
+    connection = _stub_connection(tmp_path, interface_name="tun42")
+
+    observed_payload_ip = "203.0.113.55"
+    created_sessions: list[object] = []
+
+    class FakeResponse:
+        status = 200
+        reason = "OK"
+        headers = {"Content-Type": "application/json"}
+
+        def __init__(self, url: str) -> None:
+            self.url = url
+
+        async def __aenter__(self) -> "FakeResponse":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        async def text(self) -> str:
+            return f"{{\"ip\": \"{observed_payload_ip}\"}}"
+
+    class FakeSession:
+        def __init__(self, *, timeout, connector=None) -> None:  # type: ignore[no-untyped-def]
+            self.timeout = timeout
+            self.connector = connector
+            created_sessions.append(self)
+
+        async def __aenter__(self) -> "FakeSession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> FakeResponse:
+            assert allow_redirects is False
+            return FakeResponse(url)
+
+    monkeypatch.setattr(
+        connection_executor_module.aiohttp,
+        "ClientSession",
+        FakeSession,
+    )
+
+    bound_sockets: list[object] = []
+
+    class BoundSocket:
+        def __init__(self, family: int, sock_type: int, proto: int) -> None:
+            self.family = family
+            self.sock_type = sock_type
+            self.proto = proto
+            self.options: list[tuple[int, int, bytes]] = []
+
+        def setsockopt(self, level: int, optname: int, value: bytes) -> None:
+            self.options.append((level, optname, value))
+
+    def fake_socket(family: int, sock_type: int, proto: int) -> BoundSocket:
+        sock = BoundSocket(family, sock_type, proto)
+        bound_sockets.append(sock)
+        return sock
+
+    monkeypatch.setattr(connection_executor_module.socket, "socket", fake_socket)
+
+    observed_ip, diagnostics = await executor._probe_egress_identity(endpoint, connection)
+
+    assert observed_ip == observed_payload_ip
+    assert diagnostics and diagnostics[0]["success"] is True
+
+    assert created_sessions, "egress probe should create a client session"
+    session = created_sessions[0]
+    connector = getattr(session, "connector", None)
+    assert connector is not None, "connector should be configured when interface is known"
+
+    addr_info = (
+        socket.AF_INET,
+        socket.SOCK_STREAM,
+        socket.IPPROTO_TCP,
+        "",
+        ("198.51.100.10", 443),
+    )
+    created_socket = connector._socket_factory(addr_info)  # type: ignore[attr-defined]
+
+    assert created_socket is bound_sockets[0]
+    assert any(
+        opt == socket.SO_BINDTODEVICE and value == b"tun42\0"
+        for _, opt, value in created_socket.options
+    )
+
+
+@pytest.mark.asyncio
+async def test_probe_egress_identity_warns_without_interface(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    executor._egress_probe_urls = ("https://egress.test",)
+    endpoint = _create_endpoint(tmp_path)
+    connection = _stub_connection(tmp_path, interface_name=None)
+
+    observed_payload_ip = "198.51.100.77"
+    created_sessions: list[object] = []
+
+    class FakeResponse:
+        status = 200
+        reason = "OK"
+        headers = {"Content-Type": "application/json"}
+
+        def __init__(self, url: str) -> None:
+            self.url = url
+
+        async def __aenter__(self) -> "FakeResponse":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        async def text(self) -> str:
+            return f"{{\"ip\": \"{observed_payload_ip}\"}}"
+
+    class FakeSession:
+        def __init__(self, *, timeout, connector=None) -> None:  # type: ignore[no-untyped-def]
+            self.timeout = timeout
+            self.connector = connector
+            created_sessions.append(self)
+
+        async def __aenter__(self) -> "FakeSession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> FakeResponse:
+            assert allow_redirects is False
+            return FakeResponse(url)
+
+    monkeypatch.setattr(
+        connection_executor_module.aiohttp,
+        "ClientSession",
+        FakeSession,
+    )
+
+    warnings: list[tuple[str, dict[str, object]]] = []
+
+    class RecorderLogger:
+        def warning(self, message: str, **fields: object) -> None:
+            warnings.append((message, fields))
+
+        def info(self, *args: object, **kwargs: object) -> None:  # pragma: no cover - helper
+            return None
+
+        def debug(self, *args: object, **kwargs: object) -> None:  # pragma: no cover - helper
+            return None
+
+    executor.logger = RecorderLogger()  # type: ignore[assignment]
+
+    observed_ip, diagnostics = await executor._probe_egress_identity(endpoint, connection)
+
+    assert observed_ip == observed_payload_ip
+    assert diagnostics and diagnostics[0]["success"] is True
+
+    assert warnings, "warning should be emitted when interface is unknown"
+    warning_messages = [message for message, _ in warnings]
+    assert any("Cannot enforce egress leak test" in message for message in warning_messages)
+
+    session = created_sessions[0]
+    assert getattr(session, "connector", None) is None
+
+
 def test_build_target_url_prefers_absolute_path(tmp_path: Path) -> None:
     executor = ConnectionExecutor(dry_run=False)
     endpoint = _create_endpoint(tmp_path, "vpn-host")
