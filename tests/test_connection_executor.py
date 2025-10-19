@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import socket
 import types
 from pathlib import Path
 
@@ -8,6 +9,7 @@ import pytest
 from aiohttp import ClientTimeout, client_exceptions
 from aiohttp.client_reqrep import ConnectionKey
 
+import nexus.executors.connection_executor as connection_executor_module
 from nexus.executors.connection_executor import ConnectionExecutor, _VPNConnection
 from nexus.utilities.credentials_store import CredentialsStore
 from nexus.utilities.vpn_registry import EndpointInfo
@@ -286,6 +288,46 @@ async def test_connect_propagates_startup_errors(monkeypatch: pytest.MonkeyPatch
 
     assert endpoint.endpoint_id not in executor._connections
     assert not connection.work_dir.exists()
+
+
+def test_build_data_cipher_args_from_legacy_cipher(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    executor._openvpn_data_cipher_support = True
+    endpoint = _create_endpoint(tmp_path)
+    endpoint.ovpn_path.write_text("client\ncipher AES-128-CBC\n", encoding="utf-8")
+
+    args = executor._build_data_cipher_args(endpoint)
+
+    assert "--data-ciphers" in args
+    data_idx = args.index("--data-ciphers")
+    assert args[data_idx + 1].split(":")[-1] == "AES-128-CBC"
+    assert "--data-ciphers-fallback" in args
+    fallback_idx = args.index("--data-ciphers-fallback")
+    assert args[fallback_idx + 1] == "AES-128-CBC"
+
+
+def test_build_data_cipher_args_skips_when_present(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    executor._openvpn_data_cipher_support = True
+    endpoint = _create_endpoint(tmp_path)
+    endpoint.ovpn_path.write_text(
+        "client\ndata-ciphers AES-256-GCM:AES-128-GCM\n", encoding="utf-8"
+    )
+
+    args = executor._build_data_cipher_args(endpoint)
+
+    assert args == []
+
+
+def test_build_data_cipher_args_disabled_when_openvpn_lacks_support(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    executor._openvpn_data_cipher_support = False
+    endpoint = _create_endpoint(tmp_path)
+    endpoint.ovpn_path.write_text("client\n", encoding="utf-8")
+
+    args = executor._build_data_cipher_args(endpoint)
+
+    assert args == []
 
 
 @pytest.mark.asyncio
@@ -795,3 +837,157 @@ async def test_execute_connection_uses_fallback_dns_when_missing(
     assert result["status_code"] == 204
     assert captured_nameservers == ("8.8.8.8", "1.1.1.1")
     assert connection.dns_servers == ("8.8.8.8", "1.1.1.1")
+
+
+@pytest.mark.asyncio
+async def test_run_latency_test_parses_average_latency(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "latency.example")
+    connection = _stub_connection(tmp_path, interface_name="tun42")
+    executor._connections[endpoint.endpoint_id] = connection
+
+    class _PingProcess:
+        def __init__(self) -> None:
+            self.returncode = 0
+
+        async def communicate(self) -> tuple[bytes, bytes]:
+            output = (
+                "PING latency.example (203.0.113.1) 56(84) bytes of data\n"
+                "--- latency.example ping statistics ---\n"
+                "rtt min/avg/max/mdev = 10.000/20.500/30.000/5.000 ms\n"
+            )
+            return output.encode("utf-8"), b""
+
+        def kill(self) -> None:  # pragma: no cover - not exercised here
+            pass
+
+    async def _fake_create_subprocess_exec(*args: object, **kwargs: object) -> _PingProcess:
+        return _PingProcess()
+
+    monkeypatch.setattr(
+        connection_executor_module.aio_subprocess,
+        "create_subprocess_exec",
+        _fake_create_subprocess_exec,
+    )
+
+    result = await executor.run_latency_test(endpoint)
+
+    assert result["success"] is True
+    assert result["host"] == "latency.example"
+    assert result["latency_ms"] == pytest.approx(20.5)
+
+
+@pytest.mark.asyncio
+async def test_run_latency_test_falls_back_when_unparsed(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "fallback.example")
+    connection = _stub_connection(tmp_path)
+    executor._connections[endpoint.endpoint_id] = connection
+
+    class _PingProcess:
+        def __init__(self) -> None:
+            self.returncode = 0
+
+        async def communicate(self) -> tuple[bytes, bytes]:
+            return b"PING fallback.example\n", b""
+
+        def kill(self) -> None:  # pragma: no cover - not exercised here
+            pass
+
+    async def _fake_create_subprocess_exec(*args: object, **kwargs: object) -> _PingProcess:
+        return _PingProcess()
+
+    monkeypatch.setattr(
+        connection_executor_module.aio_subprocess,
+        "create_subprocess_exec",
+        _fake_create_subprocess_exec,
+    )
+
+    times = iter([1.0, 1.123])
+    monkeypatch.setattr(connection_executor_module.time, "perf_counter", lambda: next(times))
+
+    result = await executor.run_latency_test(endpoint)
+
+    assert result["latency_ms"] == pytest.approx(41.0)
+    assert result["host"] == "fallback.example"
+
+
+@pytest.mark.asyncio
+async def test_run_latency_test_skips_in_dry_run(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=True)
+    endpoint = _create_endpoint(tmp_path, "skip.example")
+    connection = _stub_connection(tmp_path)
+    executor._connections[endpoint.endpoint_id] = connection
+
+    result = await executor.run_latency_test(endpoint)
+
+    assert result["skipped"] is True
+    assert result["latency_ms"] == 0.0
+
+
+@pytest.mark.asyncio
+async def test_run_latency_test_requires_active_connection(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "missing.example")
+
+    with pytest.raises(RuntimeError):
+        await executor.run_latency_test(endpoint)
+
+
+@pytest.mark.asyncio
+async def test_run_dns_diagnostics_collects_results(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    executor.set_fallback_dns_servers(["8.8.8.8"])
+    endpoint = _create_endpoint(tmp_path, "dns.example")
+    connection = _stub_connection(tmp_path, dns_servers=("10.0.0.2",))
+    executor._connections[endpoint.endpoint_id] = connection
+
+    created: list[tuple[str, ...]] = []
+
+    class DummyResolver:
+        def __init__(self, *, nameservers: list[str] | None = None) -> None:
+            created.append(tuple(nameservers or ()))
+
+        async def resolve(
+            self,
+            host: str,
+            port: int = 0,
+            *,
+            family: int = socket.AF_UNSPEC,
+        ) -> list[dict[str, str]]:
+            return [{"host": "203.0.113.10"}]
+
+        def close(self) -> None:
+            return None
+
+    monkeypatch.setattr(
+        connection_executor_module.aiohttp,
+        "AsyncResolver",
+        lambda nameservers=None: DummyResolver(nameservers=nameservers),
+    )
+
+    result = await executor.run_dns_diagnostics(endpoint, host="example.com")
+
+    assert result["success"] is True
+    strategies = {entry["strategy"] for entry in result["strategies"]}
+    assert strategies == {"vpn", "fallback", "system"}
+    assert any(entry["addresses"] for entry in result["strategies"])
+    # Ensure resolvers were created for each strategy (vpn/fallback/system -> 3 entries)
+    assert len(created) == 3
+
+
+@pytest.mark.asyncio
+async def test_run_dns_diagnostics_skips_in_dry_run(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=True)
+    endpoint = _create_endpoint(tmp_path, "dryrun.example")
+
+    result = await executor.run_dns_diagnostics(endpoint)
+
+    assert result["skipped"] is True
+    assert result["success"] is True
