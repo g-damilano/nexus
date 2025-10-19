@@ -109,9 +109,49 @@ async def test_warm_initial_connections_randomised_selection(
         runtime.connection_executor,
     )
 
+    dns_calls: list[str] = []
+    leak_calls: list[str] = []
+    latency_calls: list[str] = []
+
+    async def dns_stub(self, endpoint: EndpointInfo) -> dict[str, object]:
+        dns_calls.append(endpoint.endpoint_id)
+        return {
+            "success": True,
+            "dhcp_dns_present": True,
+            "validated_servers": [],
+            "failure_reasons": [],
+            "used_fallback": False,
+            "steps": [],
+            "skipped": False,
+        }
+
+    async def leak_stub(self, endpoint: EndpointInfo) -> dict[str, object]:
+        leak_calls.append(endpoint.endpoint_id)
+        return {"leak_detected": False, "indicators": []}
+
+    async def latency_stub(self, endpoint: EndpointInfo) -> dict[str, object]:
+        latency_calls.append(endpoint.endpoint_id)
+        return {"latency_ms": 42.0, "success": True, "error": None}
+
+    runtime.connection_executor.run_dns_diagnostics = types.MethodType(  # type: ignore[assignment]
+        dns_stub,
+        runtime.connection_executor,
+    )
+    runtime.connection_executor.run_leak_test = types.MethodType(  # type: ignore[assignment]
+        leak_stub,
+        runtime.connection_executor,
+    )
+    runtime.connection_executor.run_latency_test = types.MethodType(  # type: ignore[assignment]
+        latency_stub,
+        runtime.connection_executor,
+    )
+
     await runtime._warm_initial_connections()
 
     assert calls == ["demo:primary", "demo:primary", "demo:backup"]
+    assert dns_calls == ["demo:backup"]
+    assert leak_calls == ["demo:backup"]
+    assert latency_calls == ["demo:backup"]
 
 
 @pytest.mark.asyncio
