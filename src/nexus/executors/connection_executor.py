@@ -15,7 +15,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterable, Mapping, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 import aiohttp
 from aiohttp import (
@@ -227,6 +227,7 @@ class ConnectionExecutor(BaseExecutor):
         self._host_resolution_cache = _ResolutionCache(ttl=300.0, stale_ttl=300.0)
         self._latency_probe_count = 3
         self._latency_probe_timeout = 15.0
+        self._dns_probe_timeout = 5.0
         if state_path:
             self._dns_state_path = Path(state_path)
         else:
@@ -997,6 +998,269 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "error": str(exc),
             }
+
+    async def _probe_dns_server(self, server: str) -> Dict[str, Any]:
+        """Attempt to establish a TCP connection to a DNS server."""
+
+        start = time.perf_counter()
+        try:
+            _reader, writer = await asyncio.wait_for(
+                asyncio.open_connection(server, 53),
+                timeout=self._dns_probe_timeout,
+            )
+            writer.close()
+            with contextlib.suppress(Exception):
+                await writer.wait_closed()
+            latency_ms = round((time.perf_counter() - start) * 1000, 3)
+            return {
+                "success": True,
+                "server": server,
+                "latency_ms": latency_ms,
+            }
+        except Exception as exc:
+            return {
+                "success": False,
+                "server": server,
+                "error": str(exc),
+            }
+
+    @staticmethod
+    def _summarise_dns_failures(failure_reasons: Iterable[Dict[str, Any]]) -> str:
+        parts: List[str] = []
+        for reason in failure_reasons:
+            code = str(reason.get("code", "unknown"))
+            if code == "dns_server_unreachable":
+                server = reason.get("server") or "unknown"
+                source = reason.get("source") or "unknown"
+                detail = reason.get("error")
+                fragment = f"{server} via {source}"
+                if detail:
+                    fragment += f" ({detail})"
+                parts.append(f"unreachable resolver {fragment}")
+            elif code == "missing_dhcp_dns":
+                parts.append("DHCP did not advertise DNS servers")
+            elif code == "no_active_connection":
+                parts.append("no active VPN connection")
+            elif code == "no_dns_servers_validated":
+                parts.append("no resolvers passed validation")
+            elif code == "dry_run":
+                parts.append("dry-run mode")
+            else:
+                parts.append(code)
+        return "; ".join(parts)
+
+    @staticmethod
+    def _summarise_validated_servers(
+        validated_servers: Iterable[Dict[str, Any]], *, used_fallback: bool
+    ) -> str:
+        parts: List[str] = []
+        for entry in validated_servers:
+            server = entry.get("server", "unknown")
+            source = entry.get("source", "unknown")
+            latency = entry.get("latency_ms")
+            latency_text = f" {latency} ms" if latency is not None else ""
+            parts.append(f"{server} via {source}{latency_text}")
+        summary = ", ".join(parts)
+        if used_fallback:
+            if summary:
+                summary += "; "
+            summary += "fallback resolvers applied"
+        return summary
+
+    async def run_dns_diagnostics(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Validate VPN-provided DNS settings and fall back when required."""
+
+        if self.dry_run:
+            self.logger.debug(
+                "Skipping DNS diagnostics in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": False,
+                "dhcp_dns_present": False,
+                "validated_servers": [],
+                "failure_reasons": [{"code": "dry_run"}],
+                "used_fallback": False,
+                "skipped": True,
+            }
+
+        connection_state = self._connections.get(endpoint.endpoint_id)
+        if not connection_state:
+            self.logger.warning(
+                "Unable to run DNS diagnostics without an active connection",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": False,
+                "dhcp_dns_present": False,
+                "validated_servers": [],
+                "failure_reasons": [
+                    {"code": "no_active_connection", "endpoint": endpoint.endpoint_id}
+                ],
+                "used_fallback": False,
+                "skipped": False,
+            }
+
+        failure_reasons: List[Dict[str, Any]] = []
+        steps: List[str] = []
+
+        dhcp_dns = tuple(connection_state.dns_servers)
+        self.logger.info(
+            "Starting VPN DNS diagnostics",
+            endpoint=endpoint.endpoint_id,
+            dhcp_dns_present=bool(dhcp_dns),
+            dhcp_dns=list(dhcp_dns) or None,
+        )
+
+        if not dhcp_dns:
+            failure_reasons.append({"code": "missing_dhcp_dns"})
+            steps.append("dhcp_dns_missing")
+        else:
+            steps.append("dhcp_dns_detected")
+
+        validated_servers: List[Dict[str, Any]] = []
+        used_fallback = False
+        success = False
+
+        try:
+            async def _validate_servers(
+                servers: Iterable[str],
+                *,
+                source: str,
+            ) -> List[Dict[str, Any]]:
+                results: List[Dict[str, Any]] = []
+                for server in servers:
+                    probe = await self._probe_dns_server(server)
+                    if probe["success"]:
+                        entry = {
+                            "server": server,
+                            "latency_ms": probe.get("latency_ms"),
+                            "source": source,
+                        }
+                        results.append(entry)
+                        self.logger.info(
+                            "Validated DNS server",
+                            endpoint=endpoint.endpoint_id,
+                            dns_server=server,
+                            latency_ms=entry.get("latency_ms"),
+                            source=source,
+                        )
+                    else:
+                        failure_reasons.append(
+                            {
+                                "code": "dns_server_unreachable",
+                                "server": server,
+                                "source": source,
+                                "error": probe.get("error"),
+                            }
+                        )
+                        self.logger.warning(
+                            "DNS server validation failed",
+                            endpoint=endpoint.endpoint_id,
+                            dns_server=server,
+                            source=source,
+                            error=probe.get("error"),
+                        )
+                return results
+
+            if dhcp_dns:
+                validated_servers = await _validate_servers(dhcp_dns, source="dhcp")
+                if validated_servers:
+                    steps.append("dhcp_dns_validated")
+
+            if not validated_servers:
+                if dhcp_dns:
+                    steps.append("dhcp_dns_failed_validation")
+                if self._fallback_dns_servers:
+                    steps.append("attempting_fallback_dns")
+                    self.logger.info(
+                        "Attempting fallback DNS servers",
+                        endpoint=endpoint.endpoint_id,
+                        fallback_dns=list(self._fallback_dns_servers),
+                    )
+                    validated_servers = await _validate_servers(
+                        self._fallback_dns_servers,
+                        source="fallback",
+                    )
+                    if validated_servers:
+                        steps.append("fallback_dns_validated")
+                        used_fallback = True
+                        connection_state.dns_servers = tuple(
+                            server_info["server"] for server_info in validated_servers
+                        )
+                        self.logger.info(
+                            "Using fallback DNS servers",
+                            endpoint=endpoint.endpoint_id,
+                            dns_servers=list(connection_state.dns_servers),
+                        )
+                else:
+                    steps.append("no_fallback_dns_configured")
+
+            if validated_servers and not used_fallback:
+                connection_state.dns_servers = tuple(
+                    server_info["server"] for server_info in validated_servers
+                )
+
+            success = bool(validated_servers)
+            if not success:
+                failure_reasons.append({"code": "no_dns_servers_validated"})
+                summary = self._summarise_dns_failures(failure_reasons)
+                message = "DNS diagnostics failed"
+                if summary:
+                    message = f"{message}: {summary}"
+                self.logger.error(
+                    message,
+                    endpoint=endpoint.endpoint_id,
+                    failure_reasons=failure_reasons,
+                    steps=steps or None,
+                    used_fallback=used_fallback,
+                )
+            else:
+                summary = self._summarise_validated_servers(
+                    validated_servers, used_fallback=used_fallback
+                )
+                message = "DNS diagnostics completed"
+                if summary:
+                    message = f"{message}: {summary}"
+                self.logger.info(
+                    message,
+                    endpoint=endpoint.endpoint_id,
+                    validated_servers=validated_servers,
+                    used_fallback=used_fallback,
+                    steps=steps or None,
+                )
+        except Exception as exc:  # pragma: no cover - defensive guard
+            failure_reasons.append(
+                {"code": "unexpected_exception", "error": str(exc)}
+            )
+            steps.append("unexpected_exception")
+            self.logger.error(
+                "DNS diagnostics encountered an unexpected error",
+                endpoint=endpoint.endpoint_id,
+                failure_reasons=failure_reasons,
+                steps=steps or None,
+                used_fallback=used_fallback,
+                exception=exc,
+            )
+            return {
+                "success": False,
+                "dhcp_dns_present": bool(dhcp_dns),
+                "validated_servers": [],
+                "failure_reasons": failure_reasons,
+                "used_fallback": used_fallback,
+                "steps": steps,
+                "skipped": False,
+            }
+
+        return {
+            "success": success,
+            "dhcp_dns_present": bool(dhcp_dns),
+            "validated_servers": validated_servers,
+            "failure_reasons": failure_reasons,
+            "used_fallback": used_fallback,
+            "steps": steps,
+            "skipped": False,
+        }
 
     async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Measure round-trip latency to the endpoint host."""

@@ -81,10 +81,9 @@ class ConnectionExecutor(BaseExecutor):
         self._connection_start_timeout = 45.0
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._logged_fallback_dns = False
-        self._openvpn_data_cipher_support: bool | None = None
-        self._ipv6_available = socket.has_ipv6
         self._latency_probe_count = 3
-        self._latency_probe_timeout = 10.0
+        self._latency_probe_timeout = 15.0
+        self._dns_probe_timeout = 5.0
         if fallback_dns_servers:
             self.set_fallback_dns_servers(fallback_dns_servers)
 
