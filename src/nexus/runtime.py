@@ -7,7 +7,7 @@ import copy
 import random
 import os
 from pathlib import Path
-from typing import Dict, Iterable, Optional
+from typing import Any, Dict, Iterable, Optional
 
 from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
 from nexus.logger import get_logger
@@ -239,15 +239,16 @@ class NexusRuntime:
                 continue
 
             last_error: Exception | None = None
-            warmed = False
             attempts = 0
             seen_endpoint_ids: set[str] = set()
             total = len(endpoints)
             max_attempts = max(total * 3, total)
             warmed_endpoint: Optional[EndpointInfo] = None
 
-            while attempts < max_attempts:
+            for attempt in range(1, max_attempts + 1):
                 endpoint = random.choice(endpoints)
+                attempts = attempt
+                seen_endpoint_ids.add(endpoint.endpoint_id)
                 try:
                     await self.connection_executor.connect(endpoint)
                 except Exception as exc:  # pragma: no cover - logged for diagnostics
@@ -256,63 +257,43 @@ class NexusRuntime:
                         "Failed to warm VPN connection",
                         endpoint=endpoint.endpoint_id,
                         region=region,
+                        hostname=getattr(endpoint, "hostname", None),
+                        ovpn_path=str(endpoint.ovpn_path),
+                        attempt=attempt,
+                        max_attempts=max_attempts,
+                        unique_candidates=len(seen_endpoint_ids),
+                        total_candidates=total,
+                        error_type=type(exc).__name__,
                         error=str(exc),
                     )
-                    attempts += 1
-                    seen_endpoint_ids.add(endpoint.endpoint_id)
                     continue
 
                 self.logger.debug(
                     "Warmed VPN endpoint",
                     endpoint=endpoint.endpoint_id,
                     region=region,
+                    attempt=attempt,
+                    unique_candidates=len(seen_endpoint_ids),
+                    total_candidates=total,
                 )
-                warmed = True
                 warmed_endpoint = endpoint
                 break
 
-            if not warmed:
+            if not warmed_endpoint:
                 self.logger.error(
                     "Exhausted VPN warm-up candidates without success",
                     region=region,
-                    error=str(last_error) if last_error else None,
                     attempts=attempts,
+                    max_attempts=max_attempts,
+                    unique_candidates=len(seen_endpoint_ids),
+                    total_candidates=total,
                     attempted_endpoints=sorted(seen_endpoint_ids),
+                    last_error=str(last_error) if last_error else None,
+                    last_error_type=type(last_error).__name__ if last_error else None,
                 )
                 continue
 
-            if not warmed_endpoint:
-                continue
-
-            if hasattr(self.connection_executor, "run_dns_diagnostics"):
-                try:
-                    dns_result = await self.connection_executor.run_dns_diagnostics(  # type: ignore[attr-defined]
-                        warmed_endpoint
-                    )
-                except Exception as exc:  # pragma: no cover - defensive guard
-                    self.logger.error(
-                        "Post warm-up DNS diagnostics failed",
-                        region=region,
-                        endpoint=warmed_endpoint.endpoint_id,
-                        exception=exc,
-                    )
-                    dns_result = {
-                        "success": False,
-                        "validated_servers": [],
-                        "failure_reasons": [
-                            {"code": "unexpected_exception", "error": str(exc)}
-                        ],
-                        "used_fallback": False,
-                        "skipped": False,
-                    }
-            else:
-                dns_result = {
-                    "success": False,
-                    "validated_servers": [],
-                    "failure_reasons": [{"code": "dns_diagnostics_unavailable"}],
-                    "used_fallback": False,
-                    "skipped": True,
-                }
+            dns_result = await self._run_dns_diagnostics(warmed_endpoint, region)
 
             try:
                 leak_result = await self.connection_executor.run_leak_test(warmed_endpoint)
@@ -406,6 +387,50 @@ class NexusRuntime:
                 latency_error_detail=latency_result.get("error_detail"),
                 diagnostic_summary=diagnostic_summary,
             )
+
+    async def _run_dns_diagnostics(
+        self, endpoint: EndpointInfo, region: str
+    ) -> Dict[str, Any]:
+        if not hasattr(self.connection_executor, "run_dns_diagnostics"):
+            self.logger.debug(
+                "DNS diagnostics unavailable on connection executor",
+                region=region,
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": False,
+                "dhcp_dns_present": False,
+                "validated_servers": [],
+                "failure_reasons": [
+                    {"code": "dns_diagnostics_unavailable"}
+                ],
+                "used_fallback": False,
+                "steps": [],
+                "skipped": True,
+            }
+
+        try:
+            return await self.connection_executor.run_dns_diagnostics(  # type: ignore[attr-defined]
+                endpoint
+            )
+        except Exception as exc:  # pragma: no cover - defensive guard
+            self.logger.error(
+                "Post warm-up DNS diagnostics failed",
+                region=region,
+                endpoint=endpoint.endpoint_id,
+                exception=exc,
+            )
+            return {
+                "success": False,
+                "dhcp_dns_present": False,
+                "validated_servers": [],
+                "failure_reasons": [
+                    {"code": "unexpected_exception", "error": str(exc)}
+                ],
+                "used_fallback": False,
+                "steps": ["unexpected_exception"],
+                "skipped": False,
+            }
 
     async def _metrics_loop(self) -> None:
         try:
