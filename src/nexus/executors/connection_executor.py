@@ -1707,7 +1707,16 @@ class ConnectionExecutor(BaseExecutor):
         ]
 
         if not self._ipv6_available:
-            command.extend(("--pull-filter", "ignore", "route-ipv6"))
+            ipv6_directives = (
+                "route-ipv6",
+                "ifconfig-ipv6",
+                "ifconfig-ipv6-pool",
+                "redirect-gateway ipv6",
+                "tun-ipv6",
+                "dhcp-option DNS6",
+            )
+            for directive in ipv6_directives:
+                command.extend(("--pull-filter", "ignore", directive))
 
         command.extend(self._build_data_cipher_args(endpoint))
 
