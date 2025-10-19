@@ -1843,6 +1843,11 @@ class ConnectionExecutor(BaseExecutor):
             "--auth-nocache",
         ]
 
+        # Ensure pushed configuration does not override the host default route.
+        # Without this guard a ``redirect-gateway`` directive forces every proxy
+        # listener through the same tunnel, defeating per-port isolation.
+        command.extend(("--pull-filter", "ignore", "redirect-gateway"))
+
         if not self._ipv6_available:
             ipv6_directives = (
                 "route-ipv6",
