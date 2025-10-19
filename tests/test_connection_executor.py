@@ -288,6 +288,33 @@ async def test_connect_propagates_startup_errors(monkeypatch: pytest.MonkeyPatch
     assert not connection.work_dir.exists()
 
 
+def test_build_data_cipher_args_from_legacy_cipher(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path)
+    endpoint.ovpn_path.write_text("client\ncipher AES-128-CBC\n", encoding="utf-8")
+
+    args = executor._build_data_cipher_args(endpoint)
+
+    assert "--data-ciphers" in args
+    data_idx = args.index("--data-ciphers")
+    assert args[data_idx + 1].split(":")[-1] == "AES-128-CBC"
+    assert "--data-ciphers-fallback" in args
+    fallback_idx = args.index("--data-ciphers-fallback")
+    assert args[fallback_idx + 1] == "AES-128-CBC"
+
+
+def test_build_data_cipher_args_skips_when_present(tmp_path: Path) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path)
+    endpoint.ovpn_path.write_text(
+        "client\ndata-ciphers AES-256-GCM:AES-128-GCM\n", encoding="utf-8"
+    )
+
+    args = executor._build_data_cipher_args(endpoint)
+
+    assert args == []
+
+
 @pytest.mark.asyncio
 async def test_disconnect_terminates_process(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     store = CredentialsStore()
