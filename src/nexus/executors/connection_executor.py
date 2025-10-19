@@ -997,7 +997,7 @@ class ConnectionExecutor(BaseExecutor):
                 text = line.decode("utf-8", "replace").strip()
                 if text:
                     self.logger.debug(
-                        "OpenVPN output",
+                        text,
                         endpoint=endpoint.endpoint_id,
                         stream=stream_name,
                         line=text,
