@@ -7,6 +7,7 @@ import pytest
 from nexus.proxy.proxy_controller import ProxyController
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.wrappers.http_wrapper import HTTPWrapper
+from nexus.wrappers.https_wrapper import HTTPSWrapper
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.runtime_config import RegionRoleSettings, RoleCounts
 from nexus.utilities.vpn_registry import EndpointInfo
@@ -68,6 +69,33 @@ async def test_wrap_transaction_injects_defaults(monkeypatch):
     history_entry = tx["history"][-1]
     assert history_entry["ingress_port"] == 8081
     assert history_entry["proxy_port_route"] == 8081
+
+
+@pytest.mark.asyncio
+async def test_wrap_transaction_https_metadata_defaults():
+    controller = ProxyController(
+        wrapper_registry={
+            "http": HTTPWrapper(),
+            "https": HTTPSWrapper(),
+        },
+        vpn_registry=StubRegistry(),
+        dry_run=True,
+    )
+
+    raw = {
+        "method": "GET",
+        "path": "/secure",
+        "headers": {"Host": "secure.example"},
+        "body": b"",
+        "protocol": "https",
+    }
+
+    tx = await controller.wrap_transaction(raw, port=8443)
+
+    metadata = tx["wrap_metadata"]
+    assert metadata["upstream_host"] == "secure.example"
+    assert metadata["upstream_port"] == 443
+    assert metadata["upstream_scheme"] == "https"
 
 
 @pytest.mark.asyncio

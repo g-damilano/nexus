@@ -1,6 +1,7 @@
 # tests/test_wrappers.py
 
 from nexus.wrappers.http_wrapper import HTTPWrapper
+from nexus.wrappers.https_wrapper import HTTPSWrapper
 
 
 def test_wrap_injects_metadata_and_unwrap_bytes():
@@ -41,3 +42,20 @@ def test_unwrap_uses_status_code_and_handles_non_numeric_status():
     )
 
     assert response_bytes.startswith(b"HTTP/1.1 201 Created")
+
+
+def test_https_wrapper_sets_protocol_and_metadata_defaults():
+    wrapper = HTTPSWrapper()
+    raw = {
+        "method": "POST",
+        "path": "/secure",
+        "headers": {"Host": "example.com"},
+        "body": b"payload",
+        "protocol": "https",
+    }
+
+    wrapped = wrapper.wrap(raw, port=8443)
+
+    assert wrapped["protocol"] == "https"
+    assert wrapped["wrap_metadata"]["follow_redirect"] is True
+    assert wrapped["request"]["method"] == "POST"

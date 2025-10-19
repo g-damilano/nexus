@@ -21,6 +21,7 @@ from nexus.utilities.logger import Logger
 from nexus.executors.connection_executor import ConnectionExecutor
 from nexus.database.db_handler import DBHandler, DBMapper
 from nexus.wrappers.http_wrapper import HTTPWrapper
+from nexus.wrappers.https_wrapper import HTTPSWrapper
 from nexus.observability.prometheus import PrometheusCollector
 from nexus.observability.metrics_server import MetricsServer
 from nexus.runtime_config import RuntimeConfig, RegionRoleSettings, default_vpn_pool_roles
@@ -128,7 +129,10 @@ class NexusRuntime:
 
         for port, region in self.port_map.items():
             controller = ProxyController(
-                wrapper_registry={"http": HTTPWrapper(dry_run=self.dry_run)},
+                wrapper_registry={
+                    "http": HTTPWrapper(dry_run=self.dry_run),
+                    "https": HTTPSWrapper(dry_run=self.dry_run),
+                },
                 vpn_registry=self.vpn_registry,
                 connection_executor=self.connection_executor,
                 transaction_tracer=self.transaction_tracer,
