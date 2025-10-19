@@ -290,9 +290,9 @@ class ProxyListener:
                     data = await upstream_reader.read(65536)
                     if not data:
                         break
-                    if client_transport.is_closing():
-                        break
                     client_transport.write(data)
+                    if hasattr(client_transport, "drain"):
+                        await client_transport.drain()
             except asyncio.CancelledError:
                 raise
             except ConnectionError:
