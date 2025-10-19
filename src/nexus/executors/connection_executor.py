@@ -207,6 +207,8 @@ class ConnectionExecutor(BaseExecutor):
         region_fallback_dns: Optional[Mapping[str, Iterable[str]]] = None,
         prometheus_collector: Optional[Any] = None,
         state_path: Optional[Path] = None,
+        egress_probe_urls: Optional[Iterable[str]] = None,
+        egress_probe_timeout: float | None = None,
     ) -> None:
         super().__init__(
             name=self.__class__.__name__,
@@ -229,6 +231,22 @@ class ConnectionExecutor(BaseExecutor):
         self._latency_probe_count = 3
         self._latency_probe_timeout = 10.0
         self._dns_probe_timeout = 5.0
+        default_egress_urls: Tuple[str, ...] = (
+            "https://api.ipify.org?format=json",
+            "https://ifconfig.me/ip",
+            "https://icanhazip.com",
+        )
+        configured_urls = [
+            str(url).strip()
+            for url in (egress_probe_urls or default_egress_urls)
+            if str(url).strip()
+        ]
+        self._egress_probe_urls: Tuple[str, ...] = tuple(dict.fromkeys(configured_urls))
+        self._egress_probe_timeout = (
+            float(egress_probe_timeout)
+            if egress_probe_timeout is not None
+            else 5.0
+        )
         if state_path:
             self._dns_state_path = Path(state_path)
         else:
@@ -425,28 +443,37 @@ class ConnectionExecutor(BaseExecutor):
         connection_state: Optional[_VPNConnection],
     ) -> list[_DNSStrategy]:
         strategies: list[_DNSStrategy] = []
-        seen: set[Tuple[str, ...]] = set()
+        seen: set[Tuple[str, Tuple[str, ...]]] = set()
 
         def add_strategy(source: str, servers: Tuple[str, ...], *, persist: bool = False) -> None:
-            if servers in seen:
+            key = (source, servers)
+            if key in seen:
                 return
-            seen.add(servers)
+            seen.add(key)
+            if not servers and source != "system":
+                return
             strategies.append(_DNSStrategy(source=source, servers=servers, persist=persist))
 
-        if connection_state and connection_state.dns_servers:
-            add_strategy("vpn", connection_state.dns_servers, persist=True)
+        has_active_dns = bool(connection_state and connection_state.dns_servers)
+
+        if has_active_dns:
+            add_strategy("vpn", connection_state.dns_servers, persist=True)  # type: ignore[arg-type]
 
         persisted = self._persisted_dns_servers.get(endpoint.endpoint_id)
-        if persisted:
-            if not connection_state or not connection_state.dns_servers:
-                add_strategy("vpn_persisted", persisted, persist=True)
-
         region_servers = self._region_fallback_dns.get(endpoint.region)
+        if (
+            persisted
+            and not has_active_dns
+            and not self._fallback_dns_servers
+            and not region_servers
+        ):
+            add_strategy("vpn_persisted", persisted, persist=True)
+
         if region_servers:
             add_strategy(f"region:{endpoint.region}", region_servers)
 
         if self._fallback_dns_servers:
-            add_strategy("fallback", self._fallback_dns_servers)
+            add_strategy("fallback", self._fallback_dns_servers, persist=True)
 
         add_strategy("system", tuple())
         return strategies
@@ -605,9 +632,6 @@ class ConnectionExecutor(BaseExecutor):
         target_port = url_obj.port or (443 if url_obj.scheme == "https" else 80)
 
         connection_state = self._connections.get(endpoint.endpoint_id)
-        persisted_dns = self._persisted_dns_servers.get(endpoint.endpoint_id)
-        if connection_state and not connection_state.dns_servers and persisted_dns:
-            connection_state.dns_servers = persisted_dns
 
         strategies = self._build_dns_strategies(endpoint, connection_state)
         last_dns_exc: Optional[client_exceptions.ClientConnectorDNSError] = None
@@ -660,7 +684,8 @@ class ConnectionExecutor(BaseExecutor):
             while True:
                 connector: Optional[aiohttp.BaseConnector] = None
                 try:
-                    connector = self._create_connector(strategy)
+                    if strategy.servers:
+                        connector = self._create_connector(strategy)
                 except _ConnectorSetupError as setup_exc:
                     raise setup_exc
                 try:
@@ -727,6 +752,8 @@ class ConnectionExecutor(BaseExecutor):
                         error=str(dns_exc),
                     )
                     self._host_resolution_cache.invalidate(target_host, target_port)
+                    if strategy.source in {"vpn", "vpn_persisted"}:
+                        raise
                     continue
 
                 chosen_strategy = strategy
@@ -894,14 +921,6 @@ class ConnectionExecutor(BaseExecutor):
             )
 
             connection = await self._spawn_openvpn(endpoint, credentials)
-            persisted_dns = self._persisted_dns_servers.get(endpoint.endpoint_id)
-            if persisted_dns and not connection.dns_servers:
-                connection.dns_servers = persisted_dns
-                self.logger.debug(
-                    "Seeded VPN DNS servers from persisted cache",
-                    endpoint=endpoint.endpoint_id,
-                    dns_servers=connection.dns_servers,
-                )
             self._connections[endpoint.endpoint_id] = connection
 
             try:
@@ -929,6 +948,123 @@ class ConnectionExecutor(BaseExecutor):
             await self._terminate_connection(endpoint.endpoint_id, existing)
             self.logger.info("VPN connection terminated", endpoint=endpoint.endpoint_id)
 
+    def _hydrate_connection_state(
+        self, endpoint: EndpointInfo, connection: _VPNConnection
+    ) -> None:
+        if connection.dns_servers:
+            return
+        persisted = self._persisted_dns_servers.get(endpoint.endpoint_id)
+        if not persisted:
+            return
+        connection.dns_servers = persisted
+        self.logger.debug(
+            "Restored persisted DNS servers for connection",
+            endpoint=endpoint.endpoint_id,
+            dns_servers=connection.dns_servers,
+        )
+
+    @staticmethod
+    def _expected_egress_ip(endpoint: EndpointInfo) -> Optional[str]:
+        host = (endpoint.hostname or "").strip()
+        if not host:
+            return None
+        try:
+            return ipaddress.ip_address(host).compressed
+        except ValueError:
+            return None
+
+    @staticmethod
+    def _normalise_ip_candidate(value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
+        candidate = value.strip()
+        if not candidate:
+            return None
+        try:
+            return ipaddress.ip_address(candidate).compressed
+        except ValueError:
+            return None
+
+    def _extract_ip_from_payload(self, payload: str) -> Optional[str]:
+        text = (payload or "").strip()
+        if not text:
+            return None
+
+        direct = self._normalise_ip_candidate(text)
+        if direct:
+            return direct
+
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            data = None
+
+        if data is not None:
+            stack: list[Any] = [data]
+            while stack:
+                item = stack.pop()
+                if isinstance(item, (list, tuple, set)):
+                    stack.extend(item)
+                    continue
+                if isinstance(item, dict):
+                    stack.extend(item.values())
+                    continue
+                if isinstance(item, (int, float)):
+                    candidate = self._normalise_ip_candidate(str(item))
+                else:
+                    candidate = self._normalise_ip_candidate(str(item))
+                if candidate:
+                    return candidate
+
+        for fragment in re.split(r"[^0-9A-Fa-f:.]+", text):
+            candidate = self._normalise_ip_candidate(fragment)
+            if candidate:
+                return candidate
+
+        return None
+
+    async def _probe_egress_identity(
+        self, endpoint: EndpointInfo, connection: _VPNConnection
+    ) -> Tuple[Optional[str], List[Dict[str, Any]]]:
+        diagnostics: List[Dict[str, Any]] = []
+        if not self._egress_probe_urls:
+            return None, diagnostics
+
+        timeout = ClientTimeout(total=self._egress_probe_timeout)
+        for url in self._egress_probe_urls:
+            start = time.perf_counter()
+            probe_result: Dict[str, Any] = {"url": url}
+            try:
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    async with session.get(url, allow_redirects=False) as response:
+                        body = await response.text()
+                        probe_result["status"] = response.status
+                        probe_result["latency_ms"] = round(
+                            (time.perf_counter() - start) * 1000,
+                            3,
+                        )
+            except Exception as exc:
+                probe_result["success"] = False
+                probe_result["error"] = str(exc)
+                diagnostics.append(probe_result)
+                continue
+
+            candidate = self._extract_ip_from_payload(body)
+            if candidate:
+                probe_result["success"] = True
+                probe_result["ip"] = candidate
+                diagnostics.append(probe_result)
+                return candidate, diagnostics
+
+            probe_result["success"] = False
+            probe_result["error"] = "ip_not_detected"
+            snippet = body.strip()
+            if snippet:
+                probe_result["body_sample"] = snippet[:200]
+            diagnostics.append(probe_result)
+
+        return None, diagnostics
+
     async def run_leak_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Inspect the live tunnel for obvious leak indicators."""
 
@@ -937,68 +1073,103 @@ class ConnectionExecutor(BaseExecutor):
             return {
                 "leak_detected": False,
                 "indicators": [],
+                "warnings": [],
                 "skipped": True,
                 "reason": "dry_run",
             }
 
         connection_state = self._connections.get(endpoint.endpoint_id)
-        if not connection_state:
-            self.logger.warning(
+        if not connection_state or connection_state.process.returncode is not None:
+            self.logger.error(
                 "Unable to run VPN leak test without an active connection",
                 endpoint=endpoint.endpoint_id,
             )
             return {
                 "leak_detected": True,
                 "indicators": ["no_active_connection"],
+                "warnings": [],
+                "dns_servers": (),
+                "interface": None,
+                "expected_ip": self._expected_egress_ip(endpoint),
+                "observed_ip": None,
+                "probe_results": [],
                 "skipped": False,
             }
 
-        indicators: list[str] = []
+        self._hydrate_connection_state(endpoint, connection_state)
+
+        warnings: list[str] = []
+        if not connection_state.dns_servers:
+            warnings.append("missing_dns_servers")
+        if not connection_state.interface_name:
+            warnings.append("missing_interface")
+
+        expected_ip = self._expected_egress_ip(endpoint)
+        if expected_ip is None:
+            warnings.append("expected_ip_unknown")
+
+        observed_ip: Optional[str]
+        probe_results: List[Dict[str, Any]]
         try:
-            if not connection_state.dns_servers:
-                indicators.append("missing_dns_servers")
-            if not connection_state.interface_name:
-                indicators.append("missing_interface")
-
-            leak_detected = bool(indicators)
-            log_method = self.logger.warning if leak_detected else self.logger.info
-            message = (
-                "VPN leak test detected potential issues"
-                if leak_detected
-                else "VPN leak test passed without leak indicators"
+            observed_ip, probe_results = await self._probe_egress_identity(
+                endpoint, connection_state
             )
-            log_method(
-                message,
-                endpoint=endpoint.endpoint_id,
-                leak_detected=leak_detected,
-                indicators=indicators or None,
-                dns_servers=connection_state.dns_servers or None,
-                interface=connection_state.interface_name,
-            )
-            return {
-                "leak_detected": leak_detected,
-                "indicators": indicators,
-                "dns_servers": connection_state.dns_servers,
-                "interface": connection_state.interface_name,
-                "skipped": False,
-            }
         except Exception as exc:  # pragma: no cover - defensive guard
             self.logger.error(
                 "VPN leak test encountered an unexpected error",
                 endpoint=endpoint.endpoint_id,
-                indicators=indicators or None,
-                dns_servers=connection_state.dns_servers or None,
-                interface=connection_state.interface_name,
                 exception=exc,
             )
             return {
                 "leak_detected": True,
-                "indicators": indicators + ["unexpected_exception"],
+                "indicators": ["unexpected_exception"],
+                "warnings": warnings,
                 "dns_servers": connection_state.dns_servers,
                 "interface": connection_state.interface_name,
+                "expected_ip": expected_ip,
+                "observed_ip": None,
+                "probe_results": [],
                 "skipped": False,
                 "error": str(exc),
             }
+
+        leak_indicators: list[str] = []
+        leak_detected = False
+        if observed_ip is None:
+            leak_detected = True
+            leak_indicators.append("egress_unverified")
+        elif expected_ip and observed_ip != expected_ip:
+            leak_detected = True
+            leak_indicators.append("ip_mismatch")
+
+        log_payload = {
+            "endpoint": endpoint.endpoint_id,
+            "leak_detected": leak_detected,
+            "indicators": leak_indicators or None,
+            "warnings": warnings or None,
+            "expected_ip": expected_ip,
+            "observed_ip": observed_ip,
+            "probe_results": probe_results or None,
+            "dns_servers": connection_state.dns_servers or None,
+            "interface": connection_state.interface_name,
+        }
+
+        if leak_detected:
+            self.logger.error("VPN leak test failed", **log_payload)
+        else:
+            self.logger.info("VPN leak test verified tunnel egress", **log_payload)
+
+        return {
+            "leak_detected": leak_detected,
+            "indicators": leak_indicators,
+            "warnings": warnings,
+            "dns_servers": connection_state.dns_servers,
+            "interface": connection_state.interface_name,
+            "expected_ip": expected_ip,
+            "observed_ip": observed_ip,
+            "probe_results": probe_results,
+            "skipped": False,
+        }
 
     async def _probe_dns_server(self, server: str) -> Dict[str, Any]:
         """Attempt to establish a TCP connection to a DNS server."""
@@ -1266,18 +1437,24 @@ class ConnectionExecutor(BaseExecutor):
     async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Measure round-trip latency to the endpoint host."""
 
+        host_hint = (endpoint.hostname or "").strip() or None
         if self.dry_run:
-            self.logger.debug("Skipping latency probe in dry-run mode", endpoint=endpoint.endpoint_id)
+            self.logger.debug(
+                "Skipping latency probe in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+            )
             return {
-                "latency_ms": None,
+                "latency_ms": 0.0,
                 "success": False,
                 "error": "dry_run",
                 "error_detail": None,
+                "duration_ms": 0.0,
                 "skipped": True,
+                "host": host_hint,
             }
 
         connection_state = self._connections.get(endpoint.endpoint_id)
-        if not connection_state:
+        if not connection_state or connection_state.process.returncode is not None:
             self.logger.warning(
                 "Latency probe requested without an active connection",
                 endpoint=endpoint.endpoint_id,
@@ -1287,26 +1464,26 @@ class ConnectionExecutor(BaseExecutor):
                 "success": False,
                 "error": "no_active_connection",
                 "error_detail": None,
+                "duration_ms": None,
                 "skipped": False,
+                "host": None,
             }
 
-        host = endpoint.hostname.strip()
-        if not host:
-            self.logger.warning("Cannot derive latency target host", endpoint=endpoint.endpoint_id)
+        host_for_ping = self._select_latency_target(endpoint, connection_state).strip()
+        if not host_for_ping:
+            self.logger.warning(
+                "Cannot derive latency target host",
+                endpoint=endpoint.endpoint_id,
+            )
             return {
                 "latency_ms": None,
                 "success": False,
                 "error": "missing_hostname",
                 "error_detail": None,
+                "duration_ms": None,
                 "skipped": False,
+                "host": None,
             }
-
-        if host.startswith("[") and "]" in host:
-            host_for_ping = host[1 : host.index("]")]
-        elif ":" in host and not re.match(r"^[0-9a-fA-F:]+$", host):
-            host_for_ping = host.split(":", 1)[0]
-        else:
-            host_for_ping = host
 
         cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
         if connection_state.interface_name:
@@ -1325,7 +1502,9 @@ class ConnectionExecutor(BaseExecutor):
                 "success": False,
                 "error": "ping_unavailable",
                 "error_detail": "ping binary not found",
+                "duration_ms": None,
                 "skipped": False,
+                "host": host_for_ping,
             }
         except Exception as exc:  # pragma: no cover - defensive guard
             self.logger.error(
@@ -1340,7 +1519,9 @@ class ConnectionExecutor(BaseExecutor):
                 "success": False,
                 "error": "unexpected_exception",
                 "error_detail": str(exc),
+                "duration_ms": None,
                 "skipped": False,
+                "host": host_for_ping,
             }
 
         start = time.perf_counter()
@@ -1363,7 +1544,9 @@ class ConnectionExecutor(BaseExecutor):
                 "success": False,
                 "error": "timeout",
                 "error_detail": f"exceeded {self._latency_probe_timeout}s timeout",
+                "duration_ms": round((time.perf_counter() - start) * 1000, 3),
                 "skipped": False,
+                "host": host_for_ping,
             }
         except Exception as exc:  # pragma: no cover - defensive guard
             process.kill()
@@ -1379,54 +1562,50 @@ class ConnectionExecutor(BaseExecutor):
                 "success": False,
                 "error": "unexpected_exception",
                 "error_detail": str(exc),
+                "duration_ms": round((time.perf_counter() - start) * 1000, 3),
                 "skipped": False,
+                "host": host_for_ping,
             }
 
         duration_ms = round((time.perf_counter() - start) * 1000, 3)
-        output = ((stdout or b"") + (stderr or b"")).decode("utf-8", "replace")
-        match = re.search(r"= [^/]+/([^/]+)/", output)
-        avg_latency = None
-        if match:
-            try:
-                avg_latency = float(match.group(1))
-            except ValueError:
-                avg_latency = None
+        combined_output = ((stdout or b"") + (stderr or b"")).decode(
+            "utf-8", "replace"
+        )
+        latency_ms = self._parse_latency(combined_output)
 
-        success = process.returncode == 0 and avg_latency is not None
+        success = process.returncode == 0
+        if success and latency_ms is None:
+            divisor = self._latency_probe_count or 1
+            latency_ms = round(duration_ms / divisor, 3)
+
         error_detail = None
+        error_code = None
         if not success:
-            lines = [line.strip() for line in output.splitlines() if line.strip()]
+            error_code = "probe_failed"
+            lines = [line.strip() for line in combined_output.splitlines() if line.strip()]
             error_detail = lines[-1] if lines else None
 
+        log_kwargs = {
+            "endpoint": endpoint.endpoint_id,
+            "host": host_for_ping,
+            "latency_ms": latency_ms,
+            "duration_ms": duration_ms,
+            "returncode": process.returncode,
+        }
+
         if success:
-            self.logger.info(
-                "Latency probe completed",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
-                latency_ms=avg_latency,
-                duration_ms=duration_ms,
-            )
+            self.logger.info("Latency probe completed", **log_kwargs)
         else:
-            message = "Latency probe failed"
-            if error_detail:
-                message = f"{message}: {error_detail}"
-            self.logger.warning(
-                message,
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
-                returncode=process.returncode,
-                latency_ms=avg_latency,
-                duration_ms=duration_ms,
-                error_detail=error_detail,
-            )
+            self.logger.warning("Latency probe failed", error_detail=error_detail, **log_kwargs)
 
         return {
-            "latency_ms": avg_latency,
+            "latency_ms": latency_ms,
             "success": success,
-            "error": None if success else "probe_failed",
+            "error": error_code,
             "error_detail": error_detail,
             "duration_ms": duration_ms,
             "skipped": False,
+            "host": host_for_ping,
         }
 
     async def shutdown(self) -> None:
@@ -1891,92 +2070,6 @@ class ConnectionExecutor(BaseExecutor):
             "success": success,
             "host": target_host,
             "strategies": diagnostics,
-        }
-
-    async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
-        """Run a lightweight latency probe against an active VPN connection."""
-
-        if self.dry_run:
-            self.logger.debug(
-                "Skipping latency probe in dry-run mode",
-                endpoint=endpoint.endpoint_id,
-            )
-            return {
-                "success": True,
-                "latency_ms": 0.0,
-                "host": endpoint.hostname,
-                "skipped": True,
-            }
-
-        connection = self._connections.get(endpoint.endpoint_id)
-        if not connection or connection.process.returncode is not None:
-            raise RuntimeError(
-                f"Endpoint '{endpoint.endpoint_id}' is not connected for latency probing"
-            )
-
-        host_for_ping = self._select_latency_target(endpoint, connection)
-        self.logger.info(
-            "Starting VPN latency probe",
-            endpoint=endpoint.endpoint_id,
-            host=host_for_ping,
-            count=self._latency_probe_count,
-        )
-
-        cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
-        if connection.interface_name:
-            cmd.extend(["-I", connection.interface_name])
-
-        start = time.perf_counter()
-        process = await aio_subprocess.create_subprocess_exec(
-            *cmd,
-            stdout=aio_subprocess.PIPE,
-            stderr=aio_subprocess.PIPE,
-        )
-
-        try:
-            stdout_bytes, stderr_bytes = await asyncio.wait_for(
-                process.communicate(),
-                timeout=self._latency_probe_timeout,
-            )
-        except asyncio.TimeoutError as exc:
-            process.kill()
-            await process.communicate()
-            raise RuntimeError("Latency probe timed out") from exc
-
-        stdout = (stdout_bytes or b"").decode("utf-8", "replace")
-        stderr = (stderr_bytes or b"").decode("utf-8", "replace")
-
-        if process.returncode != 0:
-            self.logger.error(
-                "Latency probe failed",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
-                returncode=process.returncode,
-                stderr=stderr.strip() or None,
-            )
-            raise RuntimeError(
-                f"Latency probe failed for '{endpoint.endpoint_id}' (exit {process.returncode})"
-            )
-
-        latency_ms = self._parse_latency(stdout)
-        if latency_ms is None:
-            elapsed_ms = round(
-                (time.perf_counter() - start) * 1000 / self._latency_probe_count,
-                3,
-            )
-            latency_ms = elapsed_ms
-
-        self.logger.info(
-            "Completed VPN latency probe",
-            endpoint=endpoint.endpoint_id,
-            host=host_for_ping,
-            latency_ms=latency_ms,
-        )
-
-        return {
-            "success": True,
-            "latency_ms": latency_ms,
-            "host": host_for_ping,
         }
 
     def _select_latency_target(
