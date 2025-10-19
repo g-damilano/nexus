@@ -30,6 +30,16 @@ def _normalize_path(path: str) -> str:
 
 HEALTHCHECK_PATHS = {_normalize_path(path) for path in RAW_HEALTHCHECK_PATHS}
 
+HOP_BY_HOP_HEADERS = {
+    "connection",
+    "keep-alive",
+    "proxy-connection",
+    "transfer-encoding",
+    "upgrade",
+    "te",
+    "trailer",
+}
+
 
 @dataclass(frozen=True)
 class RetryDefaults:
@@ -226,18 +236,55 @@ class ProxyListener:
             await upstream_writer.wait_closed()
             return response
 
-        async def _pipe_request_body() -> None:
-            try:
-                async for chunk in request.content.iter_chunked(65536):
-                    if not chunk:
-                        break
-                    upstream_writer.write(chunk)
-                    await upstream_writer.drain()
-            finally:
-                with contextlib.suppress(Exception):
-                    upstream_writer.write_eof()
+        protocol = getattr(request, "_protocol", None)
+        if protocol is not None and hasattr(protocol, "pause_reading"):
+            protocol.pause_reading()
 
-        async def _pipe_upstream() -> None:
+        loop = asyncio.get_running_loop()
+        client_socket = client_transport.get_extra_info("socket")
+        if client_socket is None:
+            self.logger.warning(
+                "CONNECT tunnel missing client socket",
+                port=self.port,
+                target=target,
+            )
+            upstream_writer.close()
+            await upstream_writer.wait_closed()
+            client_transport.close()
+            return response
+
+        try:
+            client_socket.setblocking(False)
+        except Exception:
+            pass
+
+        buffered = bytearray()
+        while True:
+            try:
+                chunk = request.content.read_nowait()
+            except asyncio.QueueEmpty:
+                break
+            if not chunk:
+                break
+            buffered.extend(chunk)
+        if buffered:
+            upstream_writer.write(buffered)
+            await upstream_writer.drain()
+
+        async def _pipe_client_to_upstream() -> None:
+            try:
+                while True:
+                    data = await loop.sock_recv(client_socket, 65536)
+                    if not data:
+                        break
+                    upstream_writer.write(data)
+                    await upstream_writer.drain()
+            except (asyncio.CancelledError, ConnectionError):
+                raise
+            except OSError:
+                pass
+
+        async def _pipe_upstream_to_client() -> None:
             try:
                 while True:
                     data = await upstream_reader.read(65536)
@@ -246,16 +293,18 @@ class ProxyListener:
                     if client_transport.is_closing():
                         break
                     client_transport.write(data)
-            finally:
-                client_transport.close()
+            except asyncio.CancelledError:
+                raise
+            except ConnectionError:
+                pass
 
         pump_tasks = [
-            asyncio.create_task(_pipe_request_body(), name="connect-upstream-write"),
-            asyncio.create_task(_pipe_upstream(), name="connect-upstream-read"),
+            asyncio.create_task(_pipe_client_to_upstream(), name="connect-upstream-write"),
+            asyncio.create_task(_pipe_upstream_to_client(), name="connect-upstream-read"),
         ]
 
         try:
-            await asyncio.wait(pump_tasks, return_when=asyncio.ALL_COMPLETED)
+            await asyncio.wait(pump_tasks, return_when=asyncio.FIRST_COMPLETED)
         finally:
             for task in pump_tasks:
                 task.cancel()
@@ -263,6 +312,7 @@ class ProxyListener:
             upstream_writer.close()
             with contextlib.suppress(Exception):
                 await upstream_writer.wait_closed()
+            client_transport.close()
 
         return response
 
@@ -381,7 +431,16 @@ class ProxyListener:
 
             response_headers = CIMultiDict()
             for key, value in header_items:
-                response_headers.add(key, value)
+                if key.lower() in HOP_BY_HOP_HEADERS:
+                    continue
+                try:
+                    response_headers.add(key, value)
+                except ValueError:
+                    self.logger.warning(
+                        "Dropping invalid upstream header",
+                        port=self.port,
+                        header=key,
+                    )
 
             return web.Response(status=status, headers=response_headers, body=body)
         return web.Response(body=payload)
