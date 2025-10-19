@@ -1206,7 +1206,7 @@ class ConnectionExecutor(BaseExecutor):
         binding_warning_emitted = False
         if not interface_name:
             self.logger.warning(
-                "VPN leak test cannot bind probes to a tunnel interface; results may be unreliable",
+                "Cannot enforce egress leak test reliability; probes cannot bind to a tunnel interface",
                 endpoint=endpoint.endpoint_id,
             )
         elif not hasattr(socket, "SO_BINDTODEVICE"):
@@ -1296,11 +1296,11 @@ class ConnectionExecutor(BaseExecutor):
                                 error=str(exc),
                             )
                             binding_warning_emitted = True
-                        await session.close()
+                        await self._close_session(session)
                         await connector.close()
                         continue
                     diagnostics.append(probe_result)
-                    await session.close()
+                    await self._close_session(session)
                     if connector:
                         await connector.close()
                     break
@@ -1312,7 +1312,7 @@ class ConnectionExecutor(BaseExecutor):
                     if observed_ip is None:
                         observed_ip = candidate
                     diagnostics.append(probe_result)
-                    await session.close()
+                    await self._close_session(session)
                     if connector:
                         await connector.close()
                     if url_obj.scheme.lower() == "https":
@@ -1328,12 +1328,23 @@ class ConnectionExecutor(BaseExecutor):
                 if snippet:
                     probe_result["body_sample"] = snippet[:200]
                 diagnostics.append(probe_result)
-                await session.close()
+                await self._close_session(session)
                 if connector:
                     await connector.close()
                 break
 
         return observed_ip, diagnostics
+
+    async def _close_session(self, session: aiohttp.ClientSession) -> None:
+        closer = getattr(session, "close", None)
+        if closer is None:
+            return
+        try:
+            result = closer()
+        except TypeError:
+            result = closer  # type: ignore[assignment]
+        if asyncio.iscoroutine(result) or isinstance(result, asyncio.Future):
+            await result  # type: ignore[awaitable-required]
 
     def _build_interface_bound_connector(
         self, interface_name: str
