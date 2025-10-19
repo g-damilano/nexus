@@ -10,6 +10,7 @@ import os
 import random
 import re
 import socket
+import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
@@ -37,6 +38,11 @@ _DNS_OPTION_PATTERN = re.compile(
 )
 _TUN_DEVICE_PATTERN = re.compile(r"TUN/TAP device\s+([^\s]+)\s+opened", re.IGNORECASE)
 _NET_IFACE_PATTERN = re.compile(r"net_iface\s*=\s*['\"]?([A-Za-z0-9_.:-]+)", re.IGNORECASE)
+_DATA_CIPHERS_DIRECTIVE = re.compile(r"^\s*data-ciphers\b", re.IGNORECASE | re.MULTILINE)
+_LEGACY_CIPHER_DIRECTIVE = re.compile(
+    r"^\s*cipher\s+([^\s#;]+)", re.IGNORECASE | re.MULTILINE
+)
+_DEFAULT_DATA_CIPHERS: tuple[str, ...] = ("AES-256-GCM", "AES-128-GCM")
 
 
 @dataclass(slots=True)
@@ -214,6 +220,7 @@ class ConnectionExecutor(BaseExecutor):
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._region_fallback_dns: Dict[str, Tuple[str, ...]] = {}
         self._logged_fallback_dns = False
+        self._openvpn_data_cipher_support: bool | None = None
         self._persisted_dns_servers: Dict[str, Tuple[str, ...]] = {}
         self._prometheus = prometheus_collector
         self._ipv6_available = socket.has_ipv6
@@ -940,13 +947,24 @@ class ConnectionExecutor(BaseExecutor):
         work_dir = Path(tempfile.mkdtemp(prefix="nexus-vpn-"))
         auth_file = work_dir / "auth.txt"
         auth_file.write_text(f"{username}\n{password}\n", encoding="utf-8")
+        auth_file.chmod(0o600)
 
-        process = await aio_subprocess.create_subprocess_exec(
+        command = [
             "openvpn",
             "--config",
             str(endpoint.ovpn_path),
             "--auth-user-pass",
             str(auth_file),
+            "--auth-nocache",
+        ]
+
+        if not self._ipv6_available:
+            command.extend(("--pull-filter", "ignore", "route-ipv6"))
+
+        command.extend(self._build_data_cipher_args(endpoint))
+
+        process = await aio_subprocess.create_subprocess_exec(
+            *command,
             stdout=aio_subprocess.PIPE,
             stderr=aio_subprocess.PIPE,
         )
@@ -980,6 +998,109 @@ class ConnectionExecutor(BaseExecutor):
         )
 
         return connection
+
+    def _build_data_cipher_args(self, endpoint: EndpointInfo) -> list[str]:
+        """Determine additional OpenVPN cipher negotiation flags.
+
+        If the supplied profile already specifies modern ``data-ciphers``
+        directives, we defer to it. Otherwise we provide a sane default list and
+        fall back to the legacy ``cipher`` directive so existing endpoints keep
+        working without warnings.
+        """
+
+        if not self._openvpn_supports_data_cipher_negotiation():
+            return []
+
+        try:
+            config_text = endpoint.ovpn_path.read_text(encoding="utf-8")
+        except OSError as exc:
+            self.logger.debug(
+                "Unable to inspect OVPN profile for data-ciphers",
+                endpoint=endpoint.endpoint_id,
+                error=str(exc),
+            )
+            return []
+
+        if _DATA_CIPHERS_DIRECTIVE.search(config_text):
+            return []
+
+        legacy_cipher: str | None = None
+        match = _LEGACY_CIPHER_DIRECTIVE.search(config_text)
+        if match:
+            legacy_cipher = match.group(1).strip()
+
+        seen: set[str] = set()
+        ciphers: list[str] = []
+
+        def _append(cipher: str) -> None:
+            key = cipher.lower()
+            if key not in seen:
+                seen.add(key)
+                ciphers.append(cipher)
+
+        for cipher in _DEFAULT_DATA_CIPHERS:
+            _append(cipher)
+
+        if legacy_cipher:
+            _append(legacy_cipher)
+
+        if not ciphers:
+            return []
+
+        args = ["--data-ciphers", ":".join(ciphers)]
+
+        if legacy_cipher:
+            args.extend(["--data-ciphers-fallback", legacy_cipher])
+            self.logger.debug(
+                "Injecting data-ciphers fallback for legacy profile",
+                endpoint=endpoint.endpoint_id,
+                data_ciphers=args[1],
+                fallback=legacy_cipher,
+            )
+        else:
+            self.logger.debug(
+                "Injecting default data-ciphers for profile lacking directive",
+                endpoint=endpoint.endpoint_id,
+                data_ciphers=args[1],
+            )
+
+        return args
+
+    def _openvpn_supports_data_cipher_negotiation(self) -> bool:
+        cached = self._openvpn_data_cipher_support
+        if cached is not None:
+            return cached
+
+        support = False
+        try:
+            result = subprocess.run(
+                ["openvpn", "--version"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                check=False,
+                timeout=5,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            self.logger.debug(
+                "Unable to determine OpenVPN data-ciphers support",
+                error=str(exc),
+            )
+        else:
+            output = result.stdout or ""
+            match = re.search(r"OpenVPN\s+(\d+)\.(\d+)\.(\d+)", output)
+            if match:
+                major, minor, patch = (int(part) for part in match.groups())
+                support = (major, minor, patch) >= (2, 5, 0)
+            else:
+                first_line = output.splitlines()[0] if output else ""
+                self.logger.debug(
+                    "Unable to parse OpenVPN version output",
+                    output_line=first_line,
+                )
+
+        self._openvpn_data_cipher_support = support
+        return support
 
     async def _consume_vpn_stream(
         self,

@@ -6,9 +6,11 @@ import json
 from asyncio import subprocess as aio_subprocess
 import contextlib
 import ipaddress
+import socket
 import os
 import random
 import re
+import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
@@ -35,6 +37,12 @@ _DNS_OPTION_PATTERN = re.compile(
 )
 _TUN_DEVICE_PATTERN = re.compile(r"TUN/TAP device\s+([^\s]+)\s+opened", re.IGNORECASE)
 _NET_IFACE_PATTERN = re.compile(r"net_iface\s*=\s*['\"]?([A-Za-z0-9_.:-]+)", re.IGNORECASE)
+_DATA_CIPHERS_DIRECTIVE = re.compile(r"^\s*data-ciphers\b", re.IGNORECASE | re.MULTILINE)
+_LEGACY_CIPHER_DIRECTIVE = re.compile(
+    r"^\s*cipher\s+([^\s#;]+)", re.IGNORECASE | re.MULTILINE
+)
+_PING_AVG_LATENCY = re.compile(r"=\s*[^/=]+/([^/]+)/", re.IGNORECASE)
+_DEFAULT_DATA_CIPHERS: tuple[str, ...] = ("AES-256-GCM", "AES-128-GCM")
 
 
 @dataclass(slots=True)
@@ -73,6 +81,10 @@ class ConnectionExecutor(BaseExecutor):
         self._connection_start_timeout = 45.0
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._logged_fallback_dns = False
+        self._openvpn_data_cipher_support: bool | None = None
+        self._ipv6_available = socket.has_ipv6
+        self._latency_probe_count = 3
+        self._latency_probe_timeout = 10.0
         if fallback_dns_servers:
             self.set_fallback_dns_servers(fallback_dns_servers)
 
@@ -556,13 +568,24 @@ class ConnectionExecutor(BaseExecutor):
         work_dir = Path(tempfile.mkdtemp(prefix="nexus-vpn-"))
         auth_file = work_dir / "auth.txt"
         auth_file.write_text(f"{username}\n{password}\n", encoding="utf-8")
+        auth_file.chmod(0o600)
 
-        process = await aio_subprocess.create_subprocess_exec(
+        command = [
             "openvpn",
             "--config",
             str(endpoint.ovpn_path),
             "--auth-user-pass",
             str(auth_file),
+            "--auth-nocache",
+        ]
+
+        if not self._ipv6_available:
+            command.extend(("--pull-filter", "ignore", "route-ipv6"))
+
+        command.extend(self._build_data_cipher_args(endpoint))
+
+        process = await aio_subprocess.create_subprocess_exec(
+            *command,
             stdout=aio_subprocess.PIPE,
             stderr=aio_subprocess.PIPE,
         )
@@ -596,6 +619,109 @@ class ConnectionExecutor(BaseExecutor):
         )
 
         return connection
+
+    def _build_data_cipher_args(self, endpoint: EndpointInfo) -> list[str]:
+        """Determine additional OpenVPN cipher negotiation flags.
+
+        If the supplied profile already specifies modern ``data-ciphers``
+        directives, we defer to it. Otherwise we provide a sane default list and
+        fall back to the legacy ``cipher`` directive so existing endpoints keep
+        working without warnings.
+        """
+
+        if not self._openvpn_supports_data_cipher_negotiation():
+            return []
+
+        try:
+            config_text = endpoint.ovpn_path.read_text(encoding="utf-8")
+        except OSError as exc:
+            self.logger.debug(
+                "Unable to inspect OVPN profile for data-ciphers",
+                endpoint=endpoint.endpoint_id,
+                error=str(exc),
+            )
+            return []
+
+        if _DATA_CIPHERS_DIRECTIVE.search(config_text):
+            return []
+
+        legacy_cipher: str | None = None
+        match = _LEGACY_CIPHER_DIRECTIVE.search(config_text)
+        if match:
+            legacy_cipher = match.group(1).strip()
+
+        seen: set[str] = set()
+        ciphers: list[str] = []
+
+        def _append(cipher: str) -> None:
+            key = cipher.lower()
+            if key not in seen:
+                seen.add(key)
+                ciphers.append(cipher)
+
+        for cipher in _DEFAULT_DATA_CIPHERS:
+            _append(cipher)
+
+        if legacy_cipher:
+            _append(legacy_cipher)
+
+        if not ciphers:
+            return []
+
+        args = ["--data-ciphers", ":".join(ciphers)]
+
+        if legacy_cipher:
+            args.extend(["--data-ciphers-fallback", legacy_cipher])
+            self.logger.debug(
+                "Injecting data-ciphers fallback for legacy profile",
+                endpoint=endpoint.endpoint_id,
+                data_ciphers=args[1],
+                fallback=legacy_cipher,
+            )
+        else:
+            self.logger.debug(
+                "Injecting default data-ciphers for profile lacking directive",
+                endpoint=endpoint.endpoint_id,
+                data_ciphers=args[1],
+            )
+
+        return args
+
+    def _openvpn_supports_data_cipher_negotiation(self) -> bool:
+        cached = self._openvpn_data_cipher_support
+        if cached is not None:
+            return cached
+
+        support = False
+        try:
+            result = subprocess.run(
+                ["openvpn", "--version"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                check=False,
+                timeout=5,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            self.logger.debug(
+                "Unable to determine OpenVPN data-ciphers support",
+                error=str(exc),
+            )
+        else:
+            output = result.stdout or ""
+            match = re.search(r"OpenVPN\s+(\d+)\.(\d+)\.(\d+)", output)
+            if match:
+                major, minor, patch = (int(part) for part in match.groups())
+                support = (major, minor, patch) >= (2, 5, 0)
+            else:
+                first_line = output.splitlines()[0] if output else ""
+                self.logger.debug(
+                    "Unable to parse OpenVPN version output",
+                    output_line=first_line,
+                )
+
+        self._openvpn_data_cipher_support = support
+        return support
 
     async def _consume_vpn_stream(
         self,
@@ -736,3 +862,103 @@ class ConnectionExecutor(BaseExecutor):
         status = await super().status_check()
         status["credentials_cached"] = len(self.credentials_store.list_credentials())
         return status
+
+    async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Run a lightweight latency probe against an active VPN connection."""
+
+        if self.dry_run:
+            self.logger.debug(
+                "Skipping latency probe in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": True,
+                "latency_ms": 0.0,
+                "host": endpoint.hostname,
+                "skipped": True,
+            }
+
+        connection = self._connections.get(endpoint.endpoint_id)
+        if not connection or connection.process.returncode is not None:
+            raise RuntimeError(
+                f"Endpoint '{endpoint.endpoint_id}' is not connected for latency probing"
+            )
+
+        host_for_ping = self._select_latency_target(endpoint, connection)
+        self.logger.info(
+            "Starting VPN latency probe",
+            endpoint=endpoint.endpoint_id,
+            host=host_for_ping,
+            count=self._latency_probe_count,
+        )
+
+        cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
+        if connection.interface_name:
+            cmd.extend(["-I", connection.interface_name])
+
+        start = time.perf_counter()
+        process = await aio_subprocess.create_subprocess_exec(
+            *cmd,
+            stdout=aio_subprocess.PIPE,
+            stderr=aio_subprocess.PIPE,
+        )
+
+        try:
+            stdout_bytes, stderr_bytes = await asyncio.wait_for(
+                process.communicate(),
+                timeout=self._latency_probe_timeout,
+            )
+        except asyncio.TimeoutError as exc:
+            process.kill()
+            await process.communicate()
+            raise RuntimeError("Latency probe timed out") from exc
+
+        stdout = (stdout_bytes or b"").decode("utf-8", "replace")
+        stderr = (stderr_bytes or b"").decode("utf-8", "replace")
+
+        if process.returncode != 0:
+            self.logger.error(
+                "Latency probe failed",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                returncode=process.returncode,
+                stderr=stderr.strip() or None,
+            )
+            raise RuntimeError(
+                f"Latency probe failed for '{endpoint.endpoint_id}' (exit {process.returncode})"
+            )
+
+        latency_ms = self._parse_latency(stdout)
+        if latency_ms is None:
+            elapsed_ms = round((time.perf_counter() - start) * 1000 / self._latency_probe_count, 3)
+            latency_ms = elapsed_ms
+
+        self.logger.info(
+            "Completed VPN latency probe",
+            endpoint=endpoint.endpoint_id,
+            host=host_for_ping,
+            latency_ms=latency_ms,
+        )
+
+        return {
+            "success": True,
+            "latency_ms": latency_ms,
+            "host": host_for_ping,
+        }
+
+    def _select_latency_target(
+        self, endpoint: EndpointInfo, connection: _VPNConnection
+    ) -> str:
+        if connection.dns_servers:
+            return connection.dns_servers[0]
+        return endpoint.hostname or endpoint.endpoint_id
+
+    @staticmethod
+    def _parse_latency(output: str) -> Optional[float]:
+        match = _PING_AVG_LATENCY.search(output)
+        if not match:
+            return None
+        try:
+            return round(float(match.group(1)), 3)
+        except (TypeError, ValueError):
+            return None
