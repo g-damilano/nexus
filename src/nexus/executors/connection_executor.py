@@ -44,6 +44,7 @@ _LEGACY_CIPHER_DIRECTIVE = re.compile(
 )
 _PING_AVG_LATENCY = re.compile(r"=\s*[^/=]+/([^/]+)/", re.IGNORECASE)
 _DEFAULT_DATA_CIPHERS: tuple[str, ...] = ("AES-256-GCM", "AES-128-GCM")
+_CAP_NET_ADMIN_BIT = 1 << 12
 
 
 @dataclass(slots=True)
@@ -226,7 +227,15 @@ class ConnectionExecutor(BaseExecutor):
         self._openvpn_data_cipher_support: bool | None = None
         self._persisted_dns_servers: Dict[str, Tuple[str, ...]] = {}
         self._prometheus = prometheus_collector
-        self._ipv6_available = socket.has_ipv6
+        self._ipv6_available = self._detect_ipv6_support()
+        if not self._ipv6_available:
+            self.logger.info(
+                "IPv6 support unavailable – suppressing IPv6 routes",
+            )
+        if not self._has_net_admin_capability():
+            self.logger.warning(
+                "Process lacks NET_ADMIN capability; OpenVPN may fail to configure routes",
+            )
         self._host_resolution_cache = _ResolutionCache(ttl=300.0, stale_ttl=300.0)
         self._latency_probe_count = 3
         self._latency_probe_timeout = 10.0
@@ -260,6 +269,62 @@ class ConnectionExecutor(BaseExecutor):
             fallback_dns_servers,
             region_map=region_fallback_dns,
         )
+
+    def _detect_ipv6_support(self) -> bool:
+        if not socket.has_ipv6:
+            self.logger.debug("Python runtime reports IPv6 unavailable")
+            return False
+
+        disable_flags = (
+            Path("/proc/sys/net/ipv6/conf/all/disable_ipv6"),
+            Path("/proc/sys/net/ipv6/conf/default/disable_ipv6"),
+        )
+        for flag_path in disable_flags:
+            try:
+                contents = flag_path.read_text(encoding="utf-8").strip()
+            except FileNotFoundError:
+                continue
+            except OSError as exc:
+                self.logger.debug(
+                    "Unable to inspect IPv6 disable flag",
+                    path=str(flag_path),
+                    error=str(exc),
+                )
+                continue
+            if contents and contents[0] == "1":
+                self.logger.debug(
+                    "Detected IPv6 disable flag",
+                    path=str(flag_path),
+                    value=contents,
+                )
+                return False
+
+        return True
+
+    def _has_net_admin_capability(self) -> bool:
+        status_path = Path("/proc/self/status")
+        try:
+            data = status_path.read_text(encoding="utf-8")
+        except OSError as exc:
+            self.logger.debug(
+                "Unable to read process capability status",
+                path=str(status_path),
+                error=str(exc),
+            )
+            return False
+
+        for line in data.splitlines():
+            if line.startswith("CapEff:"):
+                parts = line.split()
+                if len(parts) < 2:
+                    return False
+                try:
+                    effective_caps = int(parts[1], 16)
+                except ValueError:
+                    return False
+                return bool(effective_caps & _CAP_NET_ADMIN_BIT)
+
+        return False
 
     def _log_connection_result(
         self,
