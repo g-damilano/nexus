@@ -2218,6 +2218,7 @@ class ConnectionExecutor(BaseExecutor):
                 result,
                 endpoint=endpoint.endpoint_id,
                 host=target_host,
+                payload=result,
             )
 
         return result
