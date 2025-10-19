@@ -1220,7 +1220,11 @@ class ConnectionExecutor(BaseExecutor):
         }
 
         if leak_detected:
-            self.logger.error("VPN leak test failed", **log_payload)
+            summary = self._summarize_leak_failure(log_payload)
+            self.logger.error(
+                f"VPN leak test failed – details: {summary}",
+                **log_payload,
+            )
         else:
             self.logger.info("VPN leak test verified tunnel egress", **log_payload)
 
@@ -1235,6 +1239,22 @@ class ConnectionExecutor(BaseExecutor):
             "probe_results": probe_results,
             "skipped": False,
         }
+
+    @staticmethod
+    def _summarize_leak_failure(payload: Dict[str, Any]) -> str:
+        """Render a compact JSON summary for leak-test failures."""
+
+        filtered: Dict[str, Any] = {}
+        for key, value in payload.items():
+            if value is None:
+                continue
+            if isinstance(value, (list, tuple, dict)) and not value:
+                continue
+            filtered[key] = value
+        try:
+            return json.dumps(filtered, sort_keys=True)
+        except (TypeError, ValueError):
+            return ", ".join(f"{key}={value!r}" for key, value in filtered.items()) or "{}"
 
     async def _probe_dns_server(self, server: str) -> Dict[str, Any]:
         """Attempt to establish a TCP connection to a DNS server."""
