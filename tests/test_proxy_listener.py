@@ -1,5 +1,6 @@
 import asyncio
 import json
+from datetime import datetime, timezone
 from types import SimpleNamespace
 
 
@@ -83,6 +84,18 @@ class UnhealthyProxyController(StubProxyController):
             "queue_depth": 0,
             "dry_run": True,
         }
+
+
+class DummyTracer:
+    def __init__(self):
+        self.attempts = []
+        self.results = []
+
+    async def record_transaction_attempt(self, attempt):  # pragma: no cover - test helper
+        self.attempts.append(attempt)
+
+    async def record_transaction_result(self, transaction_id, result):  # pragma: no cover - test helper
+        self.results.append((transaction_id, result))
 
 
 @pytest.mark.asyncio
@@ -190,6 +203,68 @@ async def test_proxy_listener_healthcheck_path_is_normalised():
     response = await listener._handle_http(request)
 
     assert response.status == 200
+
+
+@pytest.mark.asyncio
+async def test_record_connect_metrics_success_updates_tracer():
+    tracer = DummyTracer()
+    controller = StubProxyController()
+    controller.transaction_tracer = tracer
+    listener = ProxyListener(controller=controller, dry_run=True)
+
+    start_wall = datetime.now(timezone.utc)
+    await listener._record_connect_metrics(
+        transaction_id="tx-123",
+        attempt_id="tx-123-connect-1",
+        host="example.com",
+        port=443,
+        start_wall=start_wall,
+        latency_ms=12.5,
+        status="success",
+        status_code=200,
+        error_obj=None,
+    )
+
+    assert tracer.attempts, "Attempt should be recorded"
+    assert tracer.results, "Result should be recorded"
+    attempt = tracer.attempts[-1]
+    result_tx, result_payload = tracer.results[-1]
+
+    assert attempt["status"] == "success"
+    assert attempt["protocol"] == "https"
+    assert result_tx == "tx-123"
+    assert result_payload["status"] == "success"
+    assert result_payload["protocol"] == "https"
+
+
+@pytest.mark.asyncio
+async def test_record_connect_metrics_failure_tracks_error():
+    tracer = DummyTracer()
+    controller = StubProxyController()
+    controller.transaction_tracer = tracer
+    listener = ProxyListener(controller=controller, dry_run=True)
+
+    error_obj = {"message": "boom"}
+    start_wall = datetime.now(timezone.utc)
+    await listener._record_connect_metrics(
+        transaction_id="tx-456",
+        attempt_id="tx-456-connect-1",
+        host="example.com",
+        port=8443,
+        start_wall=start_wall,
+        latency_ms=7.2,
+        status="failure",
+        status_code=502,
+        error_obj=error_obj,
+    )
+
+    attempt = tracer.attempts[-1]
+    _, result_payload = tracer.results[-1]
+
+    assert attempt["status"] == "failure"
+    assert attempt["error_obj"] == error_obj
+    assert result_payload["status"] == "error"
+    assert result_payload["error"] == error_obj
 
 
 @pytest.mark.asyncio
