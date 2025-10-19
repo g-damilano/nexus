@@ -30,7 +30,9 @@ from nexus.utilities.credentials_store import CredentialsStore, default_credenti
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.async_tools import QueuePolicy
 
-_DNS_OPTION_PATTERN = re.compile(r"dhcp-option\s+DNS\s+([0-9a-fA-F:.]+)", re.IGNORECASE)
+_DNS_OPTION_PATTERN = re.compile(
+    r"dhcp-option\s+DNS6?\s+([0-9a-fA-F:.]+)", re.IGNORECASE
+)
 _TUN_DEVICE_PATTERN = re.compile(r"TUN/TAP device\s+([^\s]+)\s+opened", re.IGNORECASE)
 _NET_IFACE_PATTERN = re.compile(r"net_iface\s*=\s*['\"]?([A-Za-z0-9_.:-]+)", re.IGNORECASE)
 
