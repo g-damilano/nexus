@@ -88,7 +88,8 @@ class ProxyListener:
         self._queue = AsyncQueue(self.queue_policy, name=f"listener-{port}")
         self._workers: set[asyncio.Task[Any]] = set()
         self._app: Optional[web.Application] = None
-        self._runner: Optional[web.AppRunner] = None
+        self._server: Optional[web.Server] = None
+        self._runner: Optional[web.BaseRunner] = None
         self._site: Optional[web.TCPSite] = None
 
     @property
@@ -116,14 +117,18 @@ class ProxyListener:
         if self._runner:
             await self._runner.cleanup()
             self._runner = None
+            self._server = None
             self._app = None
             self._site = None
         self.logger.info("ProxyListener stopped", port=self.port)
 
     async def _start_http_server(self) -> None:
-        self._app = web.Application()
-        self._app.router.add_route("*", "/{tail:.*}", self._handle_http)
-        self._runner = web.AppRunner(self._app)
+        # Use the low-level web.Server so that aiohttp will dispatch CONNECT
+        # requests (which use authority-form request targets such as
+        # "example.com:443") to our handler.  The higher-level router refuses
+        # to match those requests, resulting in 404 responses.
+        self._server = web.Server(self._handle_http)
+        self._runner = web.ServerRunner(self._server)
         await self._runner.setup()
         self._site = web.TCPSite(self._runner, self.host, self.port)
         await self._site.start()
