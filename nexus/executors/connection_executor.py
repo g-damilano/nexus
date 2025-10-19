@@ -14,7 +14,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import aiohttp
 from aiohttp import (
@@ -540,6 +540,358 @@ class ConnectionExecutor(BaseExecutor):
                 return
             await self._terminate_connection(endpoint.endpoint_id, existing)
             self.logger.info("VPN connection terminated", endpoint=endpoint.endpoint_id)
+
+    async def run_leak_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Inspect the live tunnel for obvious leak indicators."""
+
+        if self.dry_run:
+            self.logger.debug("Skipping VPN leak test in dry-run mode", endpoint=endpoint.endpoint_id)
+            return {
+                "leak_detected": False,
+                "indicators": [],
+                "skipped": True,
+                "reason": "dry_run",
+            }
+
+        connection_state = self._connections.get(endpoint.endpoint_id)
+        if not connection_state:
+            self.logger.warning(
+                "Unable to run VPN leak test without an active connection",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "leak_detected": True,
+                "indicators": ["no_active_connection"],
+                "skipped": False,
+            }
+
+        indicators: list[str] = []
+        if not connection_state.dns_servers:
+            indicators.append("missing_dns_servers")
+        if not connection_state.interface_name:
+            indicators.append("missing_interface")
+
+        leak_detected = bool(indicators)
+        log_method = self.logger.warning if leak_detected else self.logger.info
+        log_method(
+            "VPN leak test completed",
+            endpoint=endpoint.endpoint_id,
+            leak_detected=leak_detected,
+            indicators=indicators or None,
+            dns_servers=connection_state.dns_servers or None,
+            interface=connection_state.interface_name,
+        )
+        return {
+            "leak_detected": leak_detected,
+            "indicators": indicators,
+            "dns_servers": connection_state.dns_servers,
+            "interface": connection_state.interface_name,
+            "skipped": False,
+        }
+
+    async def _probe_dns_server(self, server: str) -> Dict[str, Any]:
+        """Attempt to establish a TCP connection to a DNS server."""
+
+        start = time.perf_counter()
+        try:
+            _reader, writer = await asyncio.wait_for(
+                asyncio.open_connection(server, 53),
+                timeout=self._dns_probe_timeout,
+            )
+            writer.close()
+            with contextlib.suppress(Exception):
+                await writer.wait_closed()
+            latency_ms = round((time.perf_counter() - start) * 1000, 3)
+            return {
+                "success": True,
+                "server": server,
+                "latency_ms": latency_ms,
+            }
+        except Exception as exc:
+            return {
+                "success": False,
+                "server": server,
+                "error": str(exc),
+            }
+
+    async def run_dns_diagnostics(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Validate VPN-provided DNS settings and fall back when required."""
+
+        if self.dry_run:
+            self.logger.debug(
+                "Skipping DNS diagnostics in dry-run mode",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": False,
+                "dhcp_dns_present": False,
+                "validated_servers": [],
+                "failure_reasons": [{"code": "dry_run"}],
+                "used_fallback": False,
+                "skipped": True,
+            }
+
+        connection_state = self._connections.get(endpoint.endpoint_id)
+        if not connection_state:
+            self.logger.warning(
+                "Unable to run DNS diagnostics without an active connection",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "success": False,
+                "dhcp_dns_present": False,
+                "validated_servers": [],
+                "failure_reasons": [
+                    {"code": "no_active_connection", "endpoint": endpoint.endpoint_id}
+                ],
+                "used_fallback": False,
+                "skipped": False,
+            }
+
+        failure_reasons: List[Dict[str, Any]] = []
+        steps: List[str] = []
+
+        dhcp_dns = tuple(connection_state.dns_servers)
+        self.logger.info(
+            "Starting VPN DNS diagnostics",
+            endpoint=endpoint.endpoint_id,
+            dhcp_dns_present=bool(dhcp_dns),
+            dhcp_dns=list(dhcp_dns) or None,
+        )
+
+        if not dhcp_dns:
+            failure_reasons.append({"code": "missing_dhcp_dns"})
+            steps.append("dhcp_dns_missing")
+        else:
+            steps.append("dhcp_dns_detected")
+
+        validated_servers: List[Dict[str, Any]] = []
+        used_fallback = False
+
+        async def _validate_servers(
+            servers: Iterable[str],
+            *,
+            source: str,
+        ) -> List[Dict[str, Any]]:
+            results: List[Dict[str, Any]] = []
+            for server in servers:
+                probe = await self._probe_dns_server(server)
+                if probe["success"]:
+                    entry = {
+                        "server": server,
+                        "latency_ms": probe.get("latency_ms"),
+                        "source": source,
+                    }
+                    results.append(entry)
+                    self.logger.info(
+                        "Validated DNS server",
+                        endpoint=endpoint.endpoint_id,
+                        dns_server=server,
+                        latency_ms=entry.get("latency_ms"),
+                        source=source,
+                    )
+                else:
+                    failure_reasons.append(
+                        {
+                            "code": "dns_server_unreachable",
+                            "server": server,
+                            "source": source,
+                            "error": probe.get("error"),
+                        }
+                    )
+                    self.logger.warning(
+                        "DNS server validation failed",
+                        endpoint=endpoint.endpoint_id,
+                        dns_server=server,
+                        source=source,
+                        error=probe.get("error"),
+                    )
+            return results
+
+        if dhcp_dns:
+            validated_servers = await _validate_servers(dhcp_dns, source="dhcp")
+            if validated_servers:
+                steps.append("dhcp_dns_validated")
+
+        if not validated_servers:
+            if dhcp_dns:
+                steps.append("dhcp_dns_failed_validation")
+            if self._fallback_dns_servers:
+                steps.append("attempting_fallback_dns")
+                self.logger.info(
+                    "Attempting fallback DNS servers",
+                    endpoint=endpoint.endpoint_id,
+                    fallback_dns=list(self._fallback_dns_servers),
+                )
+                validated_servers = await _validate_servers(
+                    self._fallback_dns_servers,
+                    source="fallback",
+                )
+                if validated_servers:
+                    steps.append("fallback_dns_validated")
+                    used_fallback = True
+                    connection_state.dns_servers = tuple(
+                        server_info["server"] for server_info in validated_servers
+                    )
+                    self.logger.info(
+                        "Using fallback DNS servers",
+                        endpoint=endpoint.endpoint_id,
+                        dns_servers=list(connection_state.dns_servers),
+                    )
+            else:
+                steps.append("no_fallback_dns_configured")
+
+        if validated_servers and not used_fallback:
+            connection_state.dns_servers = tuple(
+                server_info["server"] for server_info in validated_servers
+            )
+
+        success = bool(validated_servers)
+        if not success:
+            failure_reasons.append({"code": "no_dns_servers_validated"})
+            self.logger.error(
+                "DNS diagnostics failed",
+                endpoint=endpoint.endpoint_id,
+                failure_reasons=failure_reasons,
+                steps=steps or None,
+            )
+        else:
+            self.logger.info(
+                "DNS diagnostics completed",
+                endpoint=endpoint.endpoint_id,
+                validated_servers=validated_servers,
+                used_fallback=used_fallback,
+                steps=steps or None,
+            )
+
+        return {
+            "success": success,
+            "dhcp_dns_present": bool(dhcp_dns),
+            "validated_servers": validated_servers,
+            "failure_reasons": failure_reasons,
+            "used_fallback": used_fallback,
+            "steps": steps,
+            "skipped": False,
+        }
+
+    async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Measure round-trip latency to the endpoint host."""
+
+        if self.dry_run:
+            self.logger.debug("Skipping latency probe in dry-run mode", endpoint=endpoint.endpoint_id)
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "dry_run",
+                "skipped": True,
+            }
+
+        connection_state = self._connections.get(endpoint.endpoint_id)
+        if not connection_state:
+            self.logger.warning(
+                "Latency probe requested without an active connection",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "no_active_connection",
+                "skipped": False,
+            }
+
+        host = endpoint.hostname.strip()
+        if not host:
+            self.logger.warning("Cannot derive latency target host", endpoint=endpoint.endpoint_id)
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "missing_hostname",
+                "skipped": False,
+            }
+
+        if host.startswith("[") and "]" in host:
+            host_for_ping = host[1 : host.index("]")]
+        elif ":" in host and not re.match(r"^[0-9a-fA-F:]+$", host):
+            host_for_ping = host.split(":", 1)[0]
+        else:
+            host_for_ping = host
+
+        cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
+        if connection_state.interface_name:
+            cmd.extend(["-I", connection_state.interface_name])
+
+        try:
+            process = await aio_subprocess.create_subprocess_exec(
+                *cmd,
+                stdout=aio_subprocess.PIPE,
+                stderr=aio_subprocess.PIPE,
+            )
+        except FileNotFoundError:
+            self.logger.warning("Ping command not available", command=" ".join(cmd))
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "ping_unavailable",
+                "skipped": False,
+            }
+
+        start = time.perf_counter()
+        try:
+            stdout, stderr = await asyncio.wait_for(
+                process.communicate(),
+                timeout=self._latency_probe_timeout,
+            )
+        except asyncio.TimeoutError:
+            process.kill()
+            await process.communicate()
+            self.logger.warning(
+                "Latency probe timed out",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                timeout_s=self._latency_probe_timeout,
+            )
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "timeout",
+                "skipped": False,
+            }
+
+        duration_ms = round((time.perf_counter() - start) * 1000, 3)
+        output = ((stdout or b"") + (stderr or b"")).decode("utf-8", "replace")
+        match = re.search(r"= [^/]+/([^/]+)/", output)
+        avg_latency = None
+        if match:
+            try:
+                avg_latency = float(match.group(1))
+            except ValueError:
+                avg_latency = None
+
+        success = process.returncode == 0 and avg_latency is not None
+        if success:
+            self.logger.info(
+                "Latency probe completed",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                latency_ms=avg_latency,
+            )
+        else:
+            self.logger.warning(
+                "Latency probe failed",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                returncode=process.returncode,
+                latency_ms=avg_latency,
+                duration_ms=duration_ms,
+            )
+
+        return {
+            "latency_ms": avg_latency,
+            "success": success,
+            "error": None if success else "probe_failed",
+            "duration_ms": duration_ms,
+            "skipped": False,
+        }
 
     async def shutdown(self) -> None:
         endpoints = list(self._connections.keys())
