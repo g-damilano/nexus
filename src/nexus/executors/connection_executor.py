@@ -233,6 +233,7 @@ class ConnectionExecutor(BaseExecutor):
         state_path: Optional[Path] = None,
         egress_probe_urls: Optional[Iterable[str]] = None,
         egress_probe_timeout: float | None = None,
+        suppress_redirect_gateway: bool = True,
     ) -> None:
         super().__init__(
             name=self.__class__.__name__,
@@ -251,6 +252,7 @@ class ConnectionExecutor(BaseExecutor):
         self._persisted_dns_servers: Dict[str, Tuple[str, ...]] = {}
         self._prometheus = prometheus_collector
         self._ipv6_available = self._detect_ipv6_support()
+        self._suppress_redirect_gateway = bool(suppress_redirect_gateway)
         if not self._ipv6_available:
             self.logger.info(
                 "IPv6 support unavailable – suppressing IPv6 routes",
@@ -1852,12 +1854,14 @@ class ConnectionExecutor(BaseExecutor):
             "--auth-nocache",
         ]
 
-        # Prevent the VPN profile from hijacking the global default route.
-        # Some providers recently started pushing ``redirect-gateway`` for IPv4,
-        # which caused every listener to share the same tunnel.  Ignoring the
-        # directive keeps routing behaviour consistent with earlier releases
-        # where each proxy maintained its own egress path.
-        command.extend(("--pull-filter", "ignore", "redirect-gateway"))
+        if self._suppress_redirect_gateway:
+            # Prevent the VPN profile from hijacking the global default route.
+            # Some providers recently started pushing ``redirect-gateway`` for IPv4,
+            # which caused every listener to share the same tunnel.  Ignoring the
+            # directive keeps routing behaviour consistent with earlier releases
+            # where each proxy maintained its own egress path.  Operators can
+            # disable this behaviour to opt into full-tunnel routing if desired.
+            command.extend(("--pull-filter", "ignore", "redirect-gateway"))
 
         if not self._ipv6_available:
             ipv6_directives = (
