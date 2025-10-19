@@ -952,28 +952,51 @@ class ConnectionExecutor(BaseExecutor):
             }
 
         indicators: list[str] = []
-        if not connection_state.dns_servers:
-            indicators.append("missing_dns_servers")
-        if not connection_state.interface_name:
-            indicators.append("missing_interface")
+        try:
+            if not connection_state.dns_servers:
+                indicators.append("missing_dns_servers")
+            if not connection_state.interface_name:
+                indicators.append("missing_interface")
 
-        leak_detected = bool(indicators)
-        log_method = self.logger.warning if leak_detected else self.logger.info
-        log_method(
-            "VPN leak test completed",
-            endpoint=endpoint.endpoint_id,
-            leak_detected=leak_detected,
-            indicators=indicators or None,
-            dns_servers=connection_state.dns_servers or None,
-            interface=connection_state.interface_name,
-        )
-        return {
-            "leak_detected": leak_detected,
-            "indicators": indicators,
-            "dns_servers": connection_state.dns_servers,
-            "interface": connection_state.interface_name,
-            "skipped": False,
-        }
+            leak_detected = bool(indicators)
+            log_method = self.logger.warning if leak_detected else self.logger.info
+            message = (
+                "VPN leak test detected potential issues"
+                if leak_detected
+                else "VPN leak test passed without leak indicators"
+            )
+            log_method(
+                message,
+                endpoint=endpoint.endpoint_id,
+                leak_detected=leak_detected,
+                indicators=indicators or None,
+                dns_servers=connection_state.dns_servers or None,
+                interface=connection_state.interface_name,
+            )
+            return {
+                "leak_detected": leak_detected,
+                "indicators": indicators,
+                "dns_servers": connection_state.dns_servers,
+                "interface": connection_state.interface_name,
+                "skipped": False,
+            }
+        except Exception as exc:  # pragma: no cover - defensive guard
+            self.logger.error(
+                "VPN leak test encountered an unexpected error",
+                endpoint=endpoint.endpoint_id,
+                indicators=indicators or None,
+                dns_servers=connection_state.dns_servers or None,
+                interface=connection_state.interface_name,
+                exception=exc,
+            )
+            return {
+                "leak_detected": True,
+                "indicators": indicators + ["unexpected_exception"],
+                "dns_servers": connection_state.dns_servers,
+                "interface": connection_state.interface_name,
+                "skipped": False,
+                "error": str(exc),
+            }
 
     async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Measure round-trip latency to the endpoint host."""
@@ -984,6 +1007,7 @@ class ConnectionExecutor(BaseExecutor):
                 "latency_ms": None,
                 "success": False,
                 "error": "dry_run",
+                "error_detail": None,
                 "skipped": True,
             }
 
@@ -997,6 +1021,7 @@ class ConnectionExecutor(BaseExecutor):
                 "latency_ms": None,
                 "success": False,
                 "error": "no_active_connection",
+                "error_detail": None,
                 "skipped": False,
             }
 
@@ -1007,6 +1032,7 @@ class ConnectionExecutor(BaseExecutor):
                 "latency_ms": None,
                 "success": False,
                 "error": "missing_hostname",
+                "error_detail": None,
                 "skipped": False,
             }
 
@@ -1033,6 +1059,22 @@ class ConnectionExecutor(BaseExecutor):
                 "latency_ms": None,
                 "success": False,
                 "error": "ping_unavailable",
+                "error_detail": "ping binary not found",
+                "skipped": False,
+            }
+        except Exception as exc:  # pragma: no cover - defensive guard
+            self.logger.error(
+                "Failed to launch latency probe",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                command=" ".join(cmd),
+                exception=exc,
+            )
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "unexpected_exception",
+                "error_detail": str(exc),
                 "skipped": False,
             }
 
@@ -1055,6 +1097,23 @@ class ConnectionExecutor(BaseExecutor):
                 "latency_ms": None,
                 "success": False,
                 "error": "timeout",
+                "error_detail": f"exceeded {self._latency_probe_timeout}s timeout",
+                "skipped": False,
+            }
+        except Exception as exc:  # pragma: no cover - defensive guard
+            process.kill()
+            await process.communicate()
+            self.logger.error(
+                "Latency probe encountered an unexpected error",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                exception=exc,
+            )
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "unexpected_exception",
+                "error_detail": str(exc),
                 "skipped": False,
             }
 
@@ -1069,27 +1128,38 @@ class ConnectionExecutor(BaseExecutor):
                 avg_latency = None
 
         success = process.returncode == 0 and avg_latency is not None
+        error_detail = None
+        if not success:
+            lines = [line.strip() for line in output.splitlines() if line.strip()]
+            error_detail = lines[-1] if lines else None
+
         if success:
             self.logger.info(
                 "Latency probe completed",
                 endpoint=endpoint.endpoint_id,
                 host=host_for_ping,
                 latency_ms=avg_latency,
+                duration_ms=duration_ms,
             )
         else:
+            message = "Latency probe failed"
+            if error_detail:
+                message = f"{message}: {error_detail}"
             self.logger.warning(
-                "Latency probe failed",
+                message,
                 endpoint=endpoint.endpoint_id,
                 host=host_for_ping,
                 returncode=process.returncode,
                 latency_ms=avg_latency,
                 duration_ms=duration_ms,
+                error_detail=error_detail,
             )
 
         return {
             "latency_ms": avg_latency,
             "success": success,
             "error": None if success else "probe_failed",
+            "error_detail": error_detail,
             "duration_ms": duration_ms,
             "skipped": False,
         }

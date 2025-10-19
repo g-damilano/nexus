@@ -276,11 +276,112 @@ class NexusRuntime:
             if not warmed_endpoint:
                 continue
 
-            dns_result = await self.connection_executor.run_dns_diagnostics(warmed_endpoint)
-            leak_result = await self.connection_executor.run_leak_test(warmed_endpoint)
-            latency_result = await self.connection_executor.run_latency_test(warmed_endpoint)
+            try:
+                dns_result = await self.connection_executor.run_dns_diagnostics(
+                    warmed_endpoint
+                )
+            except Exception as exc:  # pragma: no cover - defensive guard
+                self.logger.error(
+                    "Post warm-up DNS diagnostics failed",
+                    region=region,
+                    endpoint=warmed_endpoint.endpoint_id,
+                    exception=exc,
+                )
+                dns_result = {
+                    "success": False,
+                    "dhcp_dns_present": False,
+                    "validated_servers": [],
+                    "failure_reasons": [
+                        {"code": "unexpected_exception", "error": str(exc)}
+                    ],
+                    "used_fallback": False,
+                    "steps": ["unexpected_exception"],
+                    "skipped": False,
+                }
+
+            try:
+                leak_result = await self.connection_executor.run_leak_test(
+                    warmed_endpoint
+                )
+            except Exception as exc:  # pragma: no cover - defensive guard
+                self.logger.error(
+                    "Post warm-up leak diagnostics failed",
+                    region=region,
+                    endpoint=warmed_endpoint.endpoint_id,
+                    exception=exc,
+                )
+                leak_result = {
+                    "leak_detected": True,
+                    "indicators": ["unexpected_exception"],
+                    "dns_servers": (),
+                    "interface": None,
+                    "skipped": False,
+                    "error": str(exc),
+                }
+
+            try:
+                latency_result = await self.connection_executor.run_latency_test(
+                    warmed_endpoint
+                )
+            except Exception as exc:  # pragma: no cover - defensive guard
+                self.logger.error(
+                    "Post warm-up latency diagnostics failed",
+                    region=region,
+                    endpoint=warmed_endpoint.endpoint_id,
+                    exception=exc,
+                )
+                latency_result = {
+                    "latency_ms": None,
+                    "success": False,
+                    "error": "unexpected_exception",
+                    "error_detail": str(exc),
+                    "duration_ms": None,
+                    "skipped": False,
+                }
+
+            dns_summary = "success" if dns_result.get("success") else "failed"
+            if dns_result.get("used_fallback"):
+                dns_summary += " (fallback)"
+            if dns_result.get("success"):
+                entries = dns_result.get("validated_servers") or []
+                if entries:
+                    details = ", ".join(
+                        f"{entry.get('server')} via {entry.get('source')}"
+                        for entry in entries
+                    )
+                    dns_summary += f" [{details}]"
+            else:
+                codes = [
+                    reason.get("code")
+                    for reason in dns_result.get("failure_reasons", [])
+                    if reason.get("code")
+                ]
+                if codes:
+                    dns_summary += f" [{', '.join(codes)}]"
+
+            leak_summary = "clear"
+            if leak_result.get("leak_detected"):
+                indicators = leak_result.get("indicators") or []
+                leak_summary = (
+                    "indicators:" + ",".join(indicators)
+                    if indicators
+                    else "indicators_detected"
+                )
+
+            if latency_result.get("success"):
+                latency_summary = f"{latency_result.get('latency_ms')} ms"
+            else:
+                latency_summary = latency_result.get("error") or "failed"
+                detail = latency_result.get("error_detail")
+                if detail:
+                    latency_summary += f" ({detail})"
+
+            diagnostic_summary = (
+                f"dns={dns_summary}; leak={leak_summary}; latency={latency_summary}"
+            )
+
             self.logger.info(
-                "Post warm-up diagnostics",
+                "Post warm-up diagnostics completed",
                 region=region,
                 endpoint=warmed_endpoint.endpoint_id,
                 dns_success=dns_result.get("success"),
@@ -292,6 +393,8 @@ class NexusRuntime:
                 latency_ms=latency_result.get("latency_ms"),
                 latency_success=latency_result.get("success"),
                 latency_error=latency_result.get("error"),
+                latency_error_detail=latency_result.get("error_detail"),
+                diagnostic_summary=diagnostic_summary,
             )
 
     async def _metrics_loop(self) -> None:

@@ -25,3 +25,20 @@
 - Cache successfully resolved IPs per upstream host so subsequent requests can bypass DNS temporarily during resolver outages.
 - Promote persistent storage (or configuration injection) for VPN-provided DNS servers so they survive process restarts.
 - Surface metrics for resolver selection/failures (e.g., count of requests served via fallback vs. VPN-provided DNS) to highlight misconfigurations early.
+
+## Diagnostics Blueprint Refinement
+
+### Warm-up Diagnostic Pipeline
+- **DNS validation** now executes immediately after a tunnel is established. The executor enumerates DHCP-provided resolvers, probes them individually, and composes a human-readable summary describing which addresses responded and whether fallbacks were required.
+- **Leak detection** reports whether essential tunnel artefacts (interface name, resolver catalogue) are missing. Logs explicitly differentiate successful runs ("passed without leak indicators") from degradations while capturing the contributing indicators.
+- **Latency sampling** launches a bounded `ping` probe scoped to the tunnel interface, capturing round-trip statistics, command failures, and a digestible final line from the probe output when errors occur.
+
+### Failure Handling Matrix
+- All diagnostics wrap their internal probes in defensive `try`/`except` blocks so unexpected exceptions no longer abort warm-up. Instead, the runtime records structured failure payloads and continues evaluating remaining checks.
+- The runtime aggregates DNS/Leak/Latency outcomes into a single summary string (`dns=…; leak=…; latency=…`) so operational logs immediately convey the health of each stage.
+- When DNS validation encounters unreachable resolvers, the executor logs per-address errors and, if fallbacks succeed, rebinds the tunnel to the verified set while persisting that decision in the warm-up log entry.
+- Latency tests promote actionable context by tracking return codes, durations, and probe output excerpts, allowing operators to distinguish binary absence (`ping` missing) from network-level failures (`timeout`, `host unreachable`).
+
+## Iteration Status
+- **Status:** Iteration 4 complete – diagnostics telemetry enriched and guarded with graceful fallbacks.
+- **Overall completion:** ~62% of the diagnostic observability roadmap implemented.
