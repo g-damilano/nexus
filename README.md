@@ -302,7 +302,9 @@ means the related feature is disabled at startup.
   a region label from `port_map` or a runtime endpoint identifier. Populate
   either `username`/`password` (plain text) or `username_encrypted`/
   `password_encrypted` (Fernet tokens). Remember to keep the encryption key in
-  sync with `fernet_key_env` or `fernet_key_file`.
+  sync with `fernet_key_env` or `fernet_key_file`. Declare an entry with
+  `"endpoint": "*"` to provide a shared set of credentials used whenever a
+  region-specific secret is unavailable.
 - **`port_redistribution`**: declare ingress ports (for example `"8443"`) and
   list the proxy ports that should receive redistributed requests (`[8080,
   8081]`). The runtime will pick one of the targets at random per request.

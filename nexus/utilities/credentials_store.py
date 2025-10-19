@@ -41,6 +41,11 @@ class CredentialsStore:
                     if fallback:
                         return fallback.username, fallback.password
 
+            # Fallback: wildcard entry shared across regions
+            wildcard = self._store.get("*")
+            if wildcard:
+                return wildcard.username, wildcard.password
+
             return None
 
     def list_credentials(self) -> Dict[str, Credentials]:
