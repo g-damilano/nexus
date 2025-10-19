@@ -44,6 +44,11 @@
         "endpoint": "US East",
         "username_encrypted": "paste-generated-token",
         "password_encrypted": "paste-generated-token"
+      },
+      {
+        "endpoint": "*",
+        "username_encrypted": "shared-credential-token",
+        "password_encrypted": "shared-credential-token"
       }
     ]
   }

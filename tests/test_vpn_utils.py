@@ -177,6 +177,19 @@ class TestCredentialsStore(unittest.TestCase):
         specific = store.get_credentials("UK London:138-199-28-248")
         self.assertEqual(specific, ("specific-user", "specific-pass"))
 
+    def test_credentials_wildcard_fallback(self) -> None:
+        store = CredentialsStore(dry_run=True)
+        store.set_credentials("*", "shared-user", "shared-pass")
+
+        # Unknown regions should fall back to the wildcard entry
+        creds = store.get_credentials("Spain")
+        self.assertEqual(creds, ("shared-user", "shared-pass"))
+
+        # Prefix fallback should still win over the wildcard when present
+        store.set_credentials("Spain", "regional-user", "regional-pass")
+        regional = store.get_credentials("Spain")
+        self.assertEqual(regional, ("regional-user", "regional-pass"))
+
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
