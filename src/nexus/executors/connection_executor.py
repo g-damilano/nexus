@@ -218,6 +218,8 @@ class ConnectionExecutor(BaseExecutor):
         self._prometheus = prometheus_collector
         self._ipv6_available = socket.has_ipv6
         self._host_resolution_cache = _ResolutionCache(ttl=300.0, stale_ttl=300.0)
+        self._latency_probe_count = 3
+        self._latency_probe_timeout = 15.0
         if state_path:
             self._dns_state_path = Path(state_path)
         else:
@@ -917,6 +919,173 @@ class ConnectionExecutor(BaseExecutor):
                 return
             await self._terminate_connection(endpoint.endpoint_id, existing)
             self.logger.info("VPN connection terminated", endpoint=endpoint.endpoint_id)
+
+    async def run_leak_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Inspect the live tunnel for obvious leak indicators."""
+
+        if self.dry_run:
+            self.logger.debug("Skipping VPN leak test in dry-run mode", endpoint=endpoint.endpoint_id)
+            return {
+                "leak_detected": False,
+                "indicators": [],
+                "skipped": True,
+                "reason": "dry_run",
+            }
+
+        connection_state = self._connections.get(endpoint.endpoint_id)
+        if not connection_state:
+            self.logger.warning(
+                "Unable to run VPN leak test without an active connection",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "leak_detected": True,
+                "indicators": ["no_active_connection"],
+                "skipped": False,
+            }
+
+        indicators: list[str] = []
+        if not connection_state.dns_servers:
+            indicators.append("missing_dns_servers")
+        if not connection_state.interface_name:
+            indicators.append("missing_interface")
+
+        leak_detected = bool(indicators)
+        log_method = self.logger.warning if leak_detected else self.logger.info
+        log_method(
+            "VPN leak test completed",
+            endpoint=endpoint.endpoint_id,
+            leak_detected=leak_detected,
+            indicators=indicators or None,
+            dns_servers=connection_state.dns_servers or None,
+            interface=connection_state.interface_name,
+        )
+        return {
+            "leak_detected": leak_detected,
+            "indicators": indicators,
+            "dns_servers": connection_state.dns_servers,
+            "interface": connection_state.interface_name,
+            "skipped": False,
+        }
+
+    async def run_latency_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
+        """Measure round-trip latency to the endpoint host."""
+
+        if self.dry_run:
+            self.logger.debug("Skipping latency probe in dry-run mode", endpoint=endpoint.endpoint_id)
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "dry_run",
+                "skipped": True,
+            }
+
+        connection_state = self._connections.get(endpoint.endpoint_id)
+        if not connection_state:
+            self.logger.warning(
+                "Latency probe requested without an active connection",
+                endpoint=endpoint.endpoint_id,
+            )
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "no_active_connection",
+                "skipped": False,
+            }
+
+        host = endpoint.hostname.strip()
+        if not host:
+            self.logger.warning("Cannot derive latency target host", endpoint=endpoint.endpoint_id)
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "missing_hostname",
+                "skipped": False,
+            }
+
+        if host.startswith("[") and "]" in host:
+            host_for_ping = host[1 : host.index("]")]
+        elif ":" in host and not re.match(r"^[0-9a-fA-F:]+$", host):
+            host_for_ping = host.split(":", 1)[0]
+        else:
+            host_for_ping = host
+
+        cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
+        if connection_state.interface_name:
+            cmd.extend(["-I", connection_state.interface_name])
+
+        try:
+            process = await aio_subprocess.create_subprocess_exec(
+                *cmd,
+                stdout=aio_subprocess.PIPE,
+                stderr=aio_subprocess.PIPE,
+            )
+        except FileNotFoundError:
+            self.logger.warning("Ping command not available", command=" ".join(cmd))
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "ping_unavailable",
+                "skipped": False,
+            }
+
+        start = time.perf_counter()
+        try:
+            stdout, stderr = await asyncio.wait_for(
+                process.communicate(),
+                timeout=self._latency_probe_timeout,
+            )
+        except asyncio.TimeoutError:
+            process.kill()
+            await process.communicate()
+            self.logger.warning(
+                "Latency probe timed out",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                timeout_s=self._latency_probe_timeout,
+            )
+            return {
+                "latency_ms": None,
+                "success": False,
+                "error": "timeout",
+                "skipped": False,
+            }
+
+        duration_ms = round((time.perf_counter() - start) * 1000, 3)
+        output = ((stdout or b"") + (stderr or b"")).decode("utf-8", "replace")
+        match = re.search(r"= [^/]+/([^/]+)/", output)
+        avg_latency = None
+        if match:
+            try:
+                avg_latency = float(match.group(1))
+            except ValueError:
+                avg_latency = None
+
+        success = process.returncode == 0 and avg_latency is not None
+        if success:
+            self.logger.info(
+                "Latency probe completed",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                latency_ms=avg_latency,
+            )
+        else:
+            self.logger.warning(
+                "Latency probe failed",
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                returncode=process.returncode,
+                latency_ms=avg_latency,
+                duration_ms=duration_ms,
+            )
+
+        return {
+            "latency_ms": avg_latency,
+            "success": success,
+            "error": None if success else "probe_failed",
+            "duration_ms": duration_ms,
+            "skipped": False,
+        }
 
     async def shutdown(self) -> None:
         endpoints = list(self._connections.keys())
