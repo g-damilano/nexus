@@ -254,67 +254,94 @@ class ProxyListener:
             return response
 
         try:
-            client_socket.setblocking(False)
+            client_read_sock = client_socket.dup()
+        except OSError as exc:
+            self.logger.error(
+                "Failed to duplicate client socket for CONNECT tunnel",
+                port=self.port,
+                target=target,
+                error=str(exc),
+            )
+            upstream_writer.close()
+            await upstream_writer.wait_closed()
+            client_transport.close()
+            return response
+
+        try:
+            client_read_sock.setblocking(False)
         except Exception:
             pass
 
-        buffered = bytearray()
-        while True:
-            try:
-                chunk = request.content.read_nowait()
-            except asyncio.QueueEmpty:
-                break
-            if not chunk:
-                break
-            buffered.extend(chunk)
-        if buffered:
-            upstream_writer.write(buffered)
-            await upstream_writer.drain()
-
-        async def _pipe_client_to_upstream() -> None:
-            try:
-                while True:
-                    data = await loop.sock_recv(client_socket, 65536)
-                    if not data:
-                        break
-                    upstream_writer.write(data)
-                    await upstream_writer.drain()
-            except (asyncio.CancelledError, ConnectionError):
-                raise
-            except OSError:
-                pass
-
-        async def _pipe_upstream_to_client() -> None:
-            try:
-                while True:
-                    data = await upstream_reader.read(65536)
-                    if not data:
-                        break
-                    client_transport.write(data)
-                    if hasattr(client_transport, "drain"):
-                        await client_transport.drain()
-            except asyncio.CancelledError:
-                raise
-            except ConnectionError:
-                pass
-
-        pump_tasks = [
-            asyncio.create_task(_pipe_client_to_upstream(), name="connect-upstream-write"),
-            asyncio.create_task(_pipe_upstream_to_client(), name="connect-upstream-read"),
-        ]
+        client_read_sock_closed = False
 
         try:
-            await asyncio.wait(pump_tasks, return_when=asyncio.FIRST_COMPLETED)
-        finally:
-            for task in pump_tasks:
-                task.cancel()
-            await asyncio.gather(*pump_tasks, return_exceptions=True)
-            upstream_writer.close()
-            with contextlib.suppress(Exception):
-                await upstream_writer.wait_closed()
-            client_transport.close()
+            buffered = bytearray()
+            while True:
+                try:
+                    chunk = request.content.read_nowait()
+                except asyncio.QueueEmpty:
+                    break
+                if not chunk:
+                    break
+                buffered.extend(chunk)
+            if buffered:
+                upstream_writer.write(buffered)
+                await upstream_writer.drain()
 
-        return response
+            async def _pipe_client_to_upstream() -> None:
+                nonlocal client_read_sock_closed
+                try:
+                    while True:
+                        data = await loop.sock_recv(client_read_sock, 65536)
+                        if not data:
+                            break
+                        upstream_writer.write(data)
+                        await upstream_writer.drain()
+                except (asyncio.CancelledError, ConnectionError):
+                    raise
+                except OSError:
+                    pass
+                finally:
+                    with contextlib.suppress(Exception):
+                        client_read_sock.close()
+                    client_read_sock_closed = True
+
+            async def _pipe_upstream_to_client() -> None:
+                try:
+                    while True:
+                        data = await upstream_reader.read(65536)
+                        if not data:
+                            break
+                        client_transport.write(data)
+                        if hasattr(client_transport, "drain"):
+                            await client_transport.drain()
+                except asyncio.CancelledError:
+                    raise
+                except ConnectionError:
+                    pass
+
+            pump_tasks = [
+                asyncio.create_task(_pipe_client_to_upstream(), name="connect-upstream-write"),
+                asyncio.create_task(_pipe_upstream_to_client(), name="connect-upstream-read"),
+            ]
+
+            try:
+                await asyncio.wait(pump_tasks, return_when=asyncio.FIRST_COMPLETED)
+            finally:
+                for task in pump_tasks:
+                    task.cancel()
+                await asyncio.gather(*pump_tasks, return_exceptions=True)
+                upstream_writer.close()
+                with contextlib.suppress(Exception):
+                    await upstream_writer.wait_closed()
+                client_transport.close()
+
+            return response
+        finally:
+            if not client_read_sock_closed:
+                with contextlib.suppress(Exception):
+                    client_read_sock.close()
+                client_read_sock_closed = True
 
     @staticmethod
     def _parse_connect_target(target: str) -> Tuple[str, int]:
