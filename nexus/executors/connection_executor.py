@@ -1141,12 +1141,25 @@ class ConnectionExecutor(BaseExecutor):
             return None, diagnostics
 
         timeout = ClientTimeout(total=self._egress_probe_timeout)
+        session_kwargs: Dict[str, Any] = {"timeout": timeout}
+        connector: Optional[aiohttp.BaseConnector] = None
+        interface_name = connection.interface_name
+        if interface_name:
+            connector = self._build_interface_bound_connector(interface_name)
+            if connector is not None:
+                session_kwargs["connector"] = connector
+        else:
+            self.logger.warning(
+                "Cannot enforce egress leak test without interface binding",
+                endpoint=endpoint.endpoint_id,
+            )
+
         observed_ip: Optional[str] = None
-        for url in self._egress_probe_urls:
-            start = time.perf_counter()
-            probe_result: Dict[str, Any] = {"url": url}
-            try:
-                async with aiohttp.ClientSession(timeout=timeout) as session:
+        async with aiohttp.ClientSession(**session_kwargs) as session:
+            for url in self._egress_probe_urls:
+                start = time.perf_counter()
+                probe_result: Dict[str, Any] = {"url": url}
+                try:
                     async with session.get(url, allow_redirects=False) as response:
                         body = await response.text()
                         probe_result["status"] = getattr(response, "status", None)
@@ -1164,40 +1177,95 @@ class ConnectionExecutor(BaseExecutor):
                             (time.perf_counter() - start) * 1000,
                             3,
                         )
-            except Exception as exc:
-                elapsed_ms = round((time.perf_counter() - start) * 1000, 3)
-                message = str(exc) or repr(exc)
-                probe_result.update(
-                    {
-                        "success": False,
-                        "error": message,
-                        "error_type": type(exc).__name__,
-                        "latency_ms": elapsed_ms,
-                    }
-                )
-                diagnostics.append(probe_result)
-                continue
+                except Exception as exc:
+                    elapsed_ms = round((time.perf_counter() - start) * 1000, 3)
+                    message = str(exc) or repr(exc)
+                    probe_result.update(
+                        {
+                            "success": False,
+                            "error": message,
+                            "error_type": type(exc).__name__,
+                            "latency_ms": elapsed_ms,
+                        }
+                    )
+                    diagnostics.append(probe_result)
+                    continue
 
-            candidate = self._extract_ip_from_payload(body)
-            if candidate:
-                probe_result["success"] = True
-                probe_result["ip"] = candidate
-                if observed_ip is None:
-                    observed_ip = candidate
-                diagnostics.append(probe_result)
-                continue
+                candidate = self._extract_ip_from_payload(body)
+                if candidate:
+                    probe_result["success"] = True
+                    probe_result["ip"] = candidate
+                    if observed_ip is None:
+                        observed_ip = candidate
+                    diagnostics.append(probe_result)
+                    continue
 
-            probe_result["success"] = False
-            if probe_result.get("status", 0) >= 400:
-                probe_result["error"] = f"http_error_{probe_result['status']}"
-            else:
-                probe_result["error"] = "ip_not_detected"
-            snippet = body.strip()
-            if snippet:
-                probe_result["body_sample"] = snippet[:200]
-            diagnostics.append(probe_result)
+                probe_result["success"] = False
+                if probe_result.get("status", 0) >= 400:
+                    probe_result["error"] = f"http_error_{probe_result['status']}"
+                else:
+                    probe_result["error"] = "ip_not_detected"
+                snippet = body.strip()
+                if snippet:
+                    probe_result["body_sample"] = snippet[:200]
+                diagnostics.append(probe_result)
+
+        if connector is not None:
+            with contextlib.suppress(Exception):
+                await connector.close()
 
         return observed_ip, diagnostics
+
+    def _build_interface_bound_connector(
+        self, interface_name: str
+    ) -> Optional[aiohttp.BaseConnector]:
+        interface = interface_name.strip()
+        if not interface:
+            return None
+
+        option = getattr(socket, "SO_BINDTODEVICE", None)
+        if option is None:
+            self.logger.warning(
+                "Platform does not support SO_BINDTODEVICE; cannot bind egress probe",
+                interface=interface,
+            )
+            return None
+
+        try:
+            encoded_interface = interface.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            self.logger.warning(
+                "Unable to encode interface name for egress probe binding",
+                interface=interface,
+                error=str(exc),
+            )
+            return None
+
+        if not encoded_interface.endswith(b"\0"):
+            encoded_interface += b"\0"
+
+        def _socket_factory(addr_info: Tuple[Any, ...]) -> socket.socket:
+            family, sock_type, proto = addr_info[:3]
+            sock = socket.socket(family, sock_type, proto)
+            try:
+                sock.setsockopt(socket.SOL_SOCKET, option, encoded_interface)
+            except OSError as exc:
+                self.logger.warning(
+                    "Failed to bind egress probe socket to interface",
+                    interface=interface,
+                    error=str(exc),
+                )
+            return sock
+
+        try:
+            return aiohttp.TCPConnector(socket_factory=_socket_factory)
+        except Exception as exc:
+            self.logger.warning(
+                "Unable to create egress probe connector",
+                interface=interface,
+                error=str(exc),
+            )
+            return None
 
     async def run_leak_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Inspect the live tunnel for obvious leak indicators."""
