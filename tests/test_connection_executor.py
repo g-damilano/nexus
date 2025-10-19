@@ -1162,6 +1162,68 @@ async def test_run_dns_diagnostics_collects_results(
 
 
 @pytest.mark.asyncio
+async def test_run_dns_diagnostics_uses_emergency_defaults_when_missing(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+
+    endpoint = _create_endpoint(tmp_path, "dns.example")
+    connection = _stub_connection(tmp_path)
+    executor._connections[endpoint.endpoint_id] = connection
+
+    created: list[tuple[str, ...]] = []
+
+    class DummyResolver:
+        def __init__(self, *, nameservers: list[str] | None = None) -> None:
+            created.append(tuple(nameservers or ()))
+
+        async def resolve(
+            self,
+            host: str,
+            port: int = 0,
+            *,
+            family: int = socket.AF_UNSPEC,
+        ) -> list[dict[str, str]]:
+            return [{"host": "203.0.113.10"}]
+
+        def close(self) -> None:
+            return None
+
+    class DummyConnector:
+        def __init__(self, *, resolver: DummyResolver, ttl_dns_cache: int) -> None:
+            self._resolver = resolver
+
+        async def close(self) -> None:
+            return None
+
+    monkeypatch.setattr(
+        connection_executor_module.aiohttp,
+        "AsyncResolver",
+        lambda nameservers=None: DummyResolver(nameservers=nameservers),
+    )
+    monkeypatch.setattr(
+        connection_executor_module.aiohttp,
+        "TCPConnector",
+        DummyConnector,
+    )
+
+    result = await executor.run_dns_diagnostics(endpoint, host="example.com")
+
+    assert result["success"] is True
+    assert any(
+        entry["strategy"] == "fallback" and entry["success"] for entry in result["strategies"]
+    )
+    assert executor._fallback_dns_servers == connection_executor_module._EMERGENCY_FALLBACK_DNS
+    assert connection.dns_servers == executor._fallback_dns_servers
+    assert connection.dns_servers
+    assert any(servers for servers in created)
+    assert any(
+        nameservers == executor._fallback_dns_servers for nameservers in created if nameservers
+    )
+
+
+@pytest.mark.asyncio
 async def test_run_dns_diagnostics_skips_in_dry_run(tmp_path: Path) -> None:
     executor = ConnectionExecutor(dry_run=True)
     endpoint = _create_endpoint(tmp_path, "dryrun.example")

@@ -15,7 +15,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Tuple
 
 import aiohttp
 from aiohttp import (
@@ -32,6 +32,12 @@ from nexus.logger import get_logger
 from nexus.utilities.credentials_store import CredentialsStore, default_credentials_store
 from nexus.utilities.vpn_registry import EndpointInfo
 from nexus.utils.async_tools import QueuePolicy
+
+_EMERGENCY_FALLBACK_DNS = (
+    "1.1.1.1",
+    "8.8.8.8",
+    "9.9.9.9",
+)
 
 _DNS_OPTION_PATTERN = re.compile(
     r"dhcp-option\s+DNS6?\s+([0-9a-fA-F:.]+)", re.IGNORECASE
@@ -121,6 +127,13 @@ class _ResolutionCache:
         self._entries.pop((host, port), None)
 
 
+def _serialise_payload(payload: Any) -> str:
+    try:
+        return json.dumps(payload, sort_keys=True, default=str)
+    except TypeError:
+        return repr(payload)
+
+
 def _records_from_addresses(hostname: str, port: int, addresses: Iterable[str]) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     for addr in addresses:
@@ -199,6 +212,16 @@ class _ConnectorSetupError(RuntimeError):
 class ConnectionExecutor(BaseExecutor):
     queue_policy = QueuePolicy(max_size=200, concurrency=8, backpressure="drop")
 
+    def _log_payload(
+        self,
+        log_method: Callable[..., None],
+        message: str,
+        payload: Any,
+        **fields: Any,
+    ) -> None:
+        payload_repr = _serialise_payload(payload)
+        log_method(f"{message} – payload: {payload_repr}", payload=payload, **fields)
+
     def __init__(
         self,
         *,
@@ -232,6 +255,11 @@ class ConnectionExecutor(BaseExecutor):
             self.logger.info(
                 "IPv6 support unavailable – suppressing IPv6 routes",
             )
+        self._emergency_dns_servers = self._normalise_dns_servers(
+            _EMERGENCY_FALLBACK_DNS,
+            label="emergency_fallback",
+        )
+        self._logged_emergency_dns = False
         if not self._has_net_admin_capability():
             self.logger.warning(
                 "Process lacks NET_ADMIN capability; OpenVPN may fail to configure routes",
@@ -425,10 +453,24 @@ class ConnectionExecutor(BaseExecutor):
         if region_map:
             aggregated_region_map.update({str(k): v for k, v in region_map.items()})
 
-        self._fallback_dns_servers = self._normalise_dns_servers(
+        configured_default = self._normalise_dns_servers(
             default_entries,
             label="fallback[default]",
         )
+        if configured_default:
+            self._fallback_dns_servers = configured_default
+            self._logged_emergency_dns = False
+        elif self._emergency_dns_servers:
+            if not self._logged_emergency_dns:
+                self.logger.warning(
+                    "No fallback DNS configured – applying emergency defaults",
+                    emergency_dns=list(self._emergency_dns_servers),
+                )
+                self._logged_emergency_dns = True
+            self._fallback_dns_servers = self._emergency_dns_servers
+        else:
+            self._fallback_dns_servers = tuple()
+            self._logged_emergency_dns = False
         self._region_fallback_dns = {}
         for region, values in aggregated_region_map.items():
             normalised = self._normalise_dns_servers(values, label=f"fallback[{region}]")
@@ -1445,10 +1487,14 @@ class ConnectionExecutor(BaseExecutor):
                         connection_state.dns_servers = tuple(
                             server_info["server"] for server_info in validated_servers
                         )
-                        self.logger.info(
+                        fallback_reason = (
+                            "dhcp_dns_missing" if not dhcp_dns else "dhcp_dns_failed_validation"
+                        )
+                        self.logger.warning(
                             "Using fallback DNS servers",
                             endpoint=endpoint.endpoint_id,
                             dns_servers=list(connection_state.dns_servers),
+                            reason=fallback_reason,
                         )
                 else:
                     steps.append("no_fallback_dns_configured")
@@ -1540,11 +1586,7 @@ class ConnectionExecutor(BaseExecutor):
 
         connection_state = self._connections.get(endpoint.endpoint_id)
         if not connection_state or connection_state.process.returncode is not None:
-            self.logger.warning(
-                "Latency probe requested without an active connection",
-                endpoint=endpoint.endpoint_id,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "no_active_connection",
@@ -1553,14 +1595,17 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": None,
             }
+            self._log_payload(
+                self.logger.warning,
+                "Latency probe requested without an active connection",
+                result,
+                endpoint=endpoint.endpoint_id,
+            )
+            return result
 
         host_for_ping = self._select_latency_target(endpoint, connection_state).strip()
         if not host_for_ping:
-            self.logger.warning(
-                "Cannot derive latency target host",
-                endpoint=endpoint.endpoint_id,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "missing_hostname",
@@ -1569,6 +1614,13 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": None,
             }
+            self._log_payload(
+                self.logger.warning,
+                "Cannot derive latency target host",
+                result,
+                endpoint=endpoint.endpoint_id,
+            )
+            return result
 
         cmd = ["ping", "-c", str(self._latency_probe_count), "-n", host_for_ping]
         if connection_state.interface_name:
@@ -1581,8 +1633,7 @@ class ConnectionExecutor(BaseExecutor):
                 stderr=aio_subprocess.PIPE,
             )
         except FileNotFoundError:
-            self.logger.warning("Ping command not available", command=" ".join(cmd))
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "ping_unavailable",
@@ -1591,15 +1642,15 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
-        except Exception as exc:  # pragma: no cover - defensive guard
-            self.logger.error(
-                "Failed to launch latency probe",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
+            self._log_payload(
+                self.logger.warning,
+                "Ping command not available",
+                result,
                 command=" ".join(cmd),
-                exception=exc,
             )
-            return {
+            return result
+        except Exception as exc:  # pragma: no cover - defensive guard
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "unexpected_exception",
@@ -1608,6 +1659,16 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
+            self._log_payload(
+                self.logger.error,
+                "Failed to launch latency probe",
+                result,
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                command=" ".join(cmd),
+                exception=exc,
+            )
+            return result
 
         start = time.perf_counter()
         try:
@@ -1618,13 +1679,7 @@ class ConnectionExecutor(BaseExecutor):
         except asyncio.TimeoutError:
             process.kill()
             await process.communicate()
-            self.logger.warning(
-                "Latency probe timed out",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
-                timeout_s=self._latency_probe_timeout,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "timeout",
@@ -1633,16 +1688,19 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
+            self._log_payload(
+                self.logger.warning,
+                "Latency probe timed out",
+                result,
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                timeout_s=self._latency_probe_timeout,
+            )
+            return result
         except Exception as exc:  # pragma: no cover - defensive guard
             process.kill()
             await process.communicate()
-            self.logger.error(
-                "Latency probe encountered an unexpected error",
-                endpoint=endpoint.endpoint_id,
-                host=host_for_ping,
-                exception=exc,
-            )
-            return {
+            result = {
                 "latency_ms": None,
                 "success": False,
                 "error": "unexpected_exception",
@@ -1651,6 +1709,15 @@ class ConnectionExecutor(BaseExecutor):
                 "skipped": False,
                 "host": host_for_ping,
             }
+            self._log_payload(
+                self.logger.error,
+                "Latency probe encountered an unexpected error",
+                result,
+                endpoint=endpoint.endpoint_id,
+                host=host_for_ping,
+                exception=exc,
+            )
+            return result
 
         duration_ms = round((time.perf_counter() - start) * 1000, 3)
         combined_output = ((stdout or b"") + (stderr or b"")).decode(
@@ -1678,12 +1745,7 @@ class ConnectionExecutor(BaseExecutor):
             "returncode": process.returncode,
         }
 
-        if success:
-            self.logger.info("Latency probe completed", **log_kwargs)
-        else:
-            self.logger.warning("Latency probe failed", error_detail=error_detail, **log_kwargs)
-
-        return {
+        result = {
             "latency_ms": latency_ms,
             "success": success,
             "error": error_code,
@@ -1692,6 +1754,24 @@ class ConnectionExecutor(BaseExecutor):
             "skipped": False,
             "host": host_for_ping,
         }
+
+        if success:
+            self._log_payload(
+                self.logger.info,
+                "Latency probe completed",
+                result,
+                **log_kwargs,
+            )
+        else:
+            self._log_payload(
+                self.logger.warning,
+                "Latency probe failed",
+                result,
+                error_detail=error_detail,
+                **log_kwargs,
+            )
+
+        return result
 
     async def shutdown(self) -> None:
         endpoints = list(self._connections.keys())
@@ -2051,6 +2131,7 @@ class ConnectionExecutor(BaseExecutor):
                 f"Endpoint '{endpoint.endpoint_id}' is not connected for DNS diagnostics"
             )
 
+        original_dns = tuple(connection.dns_servers)
         strategies = self._build_dns_strategies(endpoint, connection)
         self.logger.info(
             "Starting VPN DNS diagnostics",
@@ -2143,28 +2224,43 @@ class ConnectionExecutor(BaseExecutor):
                 if strategy.persist and strategy.servers:
                     connection.dns_servers = strategy.servers
                     self._persist_dns_servers(endpoint.endpoint_id, strategy.servers)
+                    if strategy.source == "fallback":
+                        fallback_reason = (
+                            "dhcp_dns_missing" if not original_dns else "dhcp_dns_failed_validation"
+                        )
+                        self.logger.warning(
+                            "Using fallback DNS servers",
+                            endpoint=endpoint.endpoint_id,
+                            dns_servers=list(strategy.servers),
+                            reason=fallback_reason,
+                        )
             finally:
                 await connector.close()
 
-        if success:
-            self.logger.info(
-                "Completed VPN DNS diagnostics",
-                endpoint=endpoint.endpoint_id,
-                host=target_host,
-                success=True,
-            )
-        else:
-            self.logger.error(
-                "DNS diagnostics completed without successful resolution",
-                endpoint=endpoint.endpoint_id,
-                host=target_host,
-            )
-
-        return {
+        result = {
             "success": success,
             "host": target_host,
             "strategies": diagnostics,
         }
+
+        if success:
+            self._log_payload(
+                self.logger.info,
+                "Completed VPN DNS diagnostics",
+                result,
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+            )
+        else:
+            self._log_payload(
+                self.logger.error,
+                "DNS diagnostics completed without successful resolution",
+                result,
+                endpoint=endpoint.endpoint_id,
+                host=target_host,
+            )
+
+        return result
 
     def _select_latency_target(
         self, endpoint: EndpointInfo, connection: _VPNConnection
