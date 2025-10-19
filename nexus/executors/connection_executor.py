@@ -266,6 +266,7 @@ class ConnectionExecutor(BaseExecutor):
         self._persisted_dns_servers: Dict[str, Tuple[str, ...]] = {}
         self._prometheus = prometheus_collector
         self._ipv6_available = self._detect_ipv6_support()
+        self._suppress_redirect_gateway = bool(suppress_redirect_gateway)
         if not self._ipv6_available:
             self.logger.info(
                 "IPv6 support unavailable – suppressing IPv6 routes",
@@ -1328,6 +1329,57 @@ class ConnectionExecutor(BaseExecutor):
                 break
 
         return observed_ip, diagnostics
+
+    def _build_interface_bound_connector(
+        self, interface_name: str
+    ) -> Optional[aiohttp.BaseConnector]:
+        interface = interface_name.strip()
+        if not interface:
+            return None
+
+        option = getattr(socket, "SO_BINDTODEVICE", None)
+        if option is None:
+            self.logger.warning(
+                "Platform does not support SO_BINDTODEVICE; cannot bind egress probe",
+                interface=interface,
+            )
+            return None
+
+        try:
+            encoded_interface = interface.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            self.logger.warning(
+                "Unable to encode interface name for egress probe binding",
+                interface=interface,
+                error=str(exc),
+            )
+            return None
+
+        if not encoded_interface.endswith(b"\0"):
+            encoded_interface += b"\0"
+
+        def _socket_factory(addr_info: Tuple[Any, ...]) -> socket.socket:
+            family, sock_type, proto = addr_info[:3]
+            sock = socket.socket(family, sock_type, proto)
+            try:
+                sock.setsockopt(socket.SOL_SOCKET, option, encoded_interface)
+            except OSError as exc:
+                self.logger.warning(
+                    "Failed to bind egress probe socket to interface",
+                    interface=interface,
+                    error=str(exc),
+                )
+            return sock
+
+        try:
+            return aiohttp.TCPConnector(socket_factory=_socket_factory)
+        except Exception as exc:
+            self.logger.warning(
+                "Unable to create egress probe connector",
+                interface=interface,
+                error=str(exc),
+            )
+            return None
 
     async def run_leak_test(self, endpoint: EndpointInfo) -> Dict[str, Any]:
         """Inspect the live tunnel for obvious leak indicators."""
