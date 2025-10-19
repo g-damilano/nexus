@@ -248,6 +248,7 @@ class ConnectionExecutor(BaseExecutor):
         egress_probe_urls: Optional[Iterable[str]] = None,
         egress_probe_timeout: float | None = None,
         ignore_redirect_gateway: bool = True,
+        suppress_redirect_gateway: Optional[bool] = None,
     ) -> None:
         super().__init__(
             name=self.__class__.__name__,
@@ -266,7 +267,11 @@ class ConnectionExecutor(BaseExecutor):
         self._persisted_dns_servers: Dict[str, Tuple[str, ...]] = {}
         self._prometheus = prometheus_collector
         self._ipv6_available = self._detect_ipv6_support()
-        self._suppress_redirect_gateway = bool(suppress_redirect_gateway)
+        if suppress_redirect_gateway is not None:
+            ignore_redirect_gateway = bool(suppress_redirect_gateway)
+            self.logger.debug(
+                "Deprecated suppress_redirect_gateway parameter provided – treating as ignore_redirect_gateway",
+            )
         if not self._ipv6_available:
             self.logger.info(
                 "IPv6 support unavailable – suppressing IPv6 routes",
