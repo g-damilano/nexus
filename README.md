@@ -586,21 +586,21 @@ credentials:
      OpenVPN binary:
 
        ```bash
-       python scripts/debug_vpn_flow.py --username p8975496 --password 'jdD6D%.YzfYi9-a' --attempts 2 --via-controller --via-proxy --trace-flow
+       python scripts/debug_vpn_flow.py --username pXXXXXXX --password 'YYYYYYYYYYY' --attempts 2 --via-controller --via-proxy --trace-flow
        ```
 
    - **Real tunnel handshake with a production-style HTTP probe** – mirrors the
      runtime defaults while minimising optional diagnostics:
 
        ```bash
-       sudo python scripts/debug_vpn_flow.py --username p8975496 --password 'jdD6D%.YzfYi9-a' --ovpn-file "./regions/US East/138-199-10-9.ovpn" --real-openvpn --target-url http://www.google.com/ --via-proxy --attempts 1
+       sudo python scripts/debug_vpn_flow.py --username pXXXXXXX --password 'YYYYYYYYYYY' --ovpn-file "./regions/US East/138-199-10-9.ovpn" --real-openvpn --target-url http://www.google.com/ --via-proxy --attempts 1
        ```
 
    - **Real tunnel plus DNS and latency validation** – layers on resolver
      checks so you can diff VPN-provided DNS behaviour against the host:
 
        ```bash
-       sudo python scripts/debug_vpn_flow.py --username p8975496 --password 'jdD6D%.YzfYi9-a' --ovpn-file "./regions/US East/138-199-10-9.ovpn" --real-openvpn --target-url http://www.google.com/ --dns-test-host www.google.com --ping-host 1.1.1.1 --retain-tmp
+       sudo python scripts/debug_vpn_flow.py --username pXXXXXXX --password 'YYYYYYYYYYY' --ovpn-file "./regions/US East/138-199-10-9.ovpn" --real-openvpn --target-url http://www.google.com/ --dns-test-host www.google.com --ping-host 1.1.1.1 --retain-tmp
        ```
 
    The flags above focus on the most common investigations. Run
