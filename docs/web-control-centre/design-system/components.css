@@ -1,6 +1,6 @@
 @import url("./tokens.css");
 /* Reusable component reference. Scope to Nexus; do not import a second theme. */
-.nx {color:var(--nx-text);background:var(--nx-canvas);font:400 var(--nx-type-body)/1.5 var(--nx-font);margin:0;min-width:0}
+.nx {color:var(--nx-text);background:var(--nx-canvas);font:400 var(--nx-type-body)/1.5 var(--nx-font);margin:0;min-width:0;overflow-wrap:anywhere}
 .nx *, .nx *::before, .nx *::after {box-sizing:border-box}
 .nx a {color:var(--nx-action);text-underline-offset:3px}
 .nx button,.nx input,.nx select,.nx textarea {font:inherit}
@@ -32,12 +32,12 @@
 .nx-small {font-size:var(--nx-type-xs);color:var(--nx-muted)}
 .nx-mono {font-family:var(--nx-mono);font-size:var(--nx-type-sm);overflow-wrap:anywhere}
 .nx .nx-btn {display:inline-flex;align-items:center;justify-content:center;gap:var(--nx-space-2);min-height:var(--nx-control);border:1px solid var(--nx-control-border);border-radius:var(--nx-radius);padding:var(--nx-space-2) var(--nx-space-3);background:var(--nx-surface);color:var(--nx-text);font-size:var(--nx-type-sm);font-weight:600;text-decoration:none;cursor:pointer;transition:background var(--nx-motion)}
-.nx-btn:hover {background:var(--nx-canvas)}
+.nx .nx-btn:hover {background:var(--nx-canvas)}
 .nx .nx-btn-primary {background:var(--nx-action);color:var(--nx-surface);border-color:var(--nx-action)}
 .nx .nx-btn-primary:hover {background:var(--nx-action-hover)}
-.nx-btn-danger {color:var(--nx-danger)}
-.nx-btn-quiet {border-color:transparent;background:transparent}
-.nx-btn[disabled],.nx-btn[aria-disabled="true"] {opacity:.64;cursor:not-allowed}
+.nx .nx-btn-danger {color:var(--nx-danger)}
+.nx .nx-btn-quiet {border-color:transparent;background:transparent}
+.nx .nx-btn[disabled],.nx .nx-btn[aria-disabled="true"] {opacity:.64;cursor:not-allowed}
 .nx-field {display:grid;gap:var(--nx-space-1);min-width:0}
 .nx-field label {font-size:var(--nx-type-sm);font-weight:600}
 .nx-input {display:block;width:100%;min-height:var(--nx-control);padding:var(--nx-space-2) var(--nx-space-3);border:1px solid var(--nx-control-border);border-radius:var(--nx-radius);background:var(--nx-surface);color:var(--nx-text)}
@@ -62,7 +62,7 @@
 .nx-history .missing {background:var(--nx-neutral-bg);border:1px dashed var(--nx-muted)}
 .nx-log {margin:0;background:var(--nx-log-bg);color:var(--nx-log-text);border-radius:var(--nx-radius);padding:var(--nx-space-4);font:var(--nx-type-xs)/1.65 var(--nx-mono);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .nx-log .time {color:var(--nx-log-muted)} .nx-log .info {color:var(--nx-log-info)} .nx-log .warn {color:var(--nx-log-warn)} .nx-log .error {color:var(--nx-log-error)}
-.nx-choice {display:flex;align-items:center;gap:var(--nx-space-3);padding:var(--nx-space-4);border:1px solid var(--nx-control-border);border-radius:var(--nx-radius);background:var(--nx-surface)}
+.nx-choice {min-width:0;display:flex;align-items:center;gap:var(--nx-space-3);padding:var(--nx-space-4);border:1px solid var(--nx-control-border);border-radius:var(--nx-radius);background:var(--nx-surface)}
 .nx-choice[aria-selected="true"],.nx-choice[data-selected="true"] {border-color:var(--nx-teal);background:var(--nx-selected)}
 .nx-stepper {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--nx-space-2);font-size:var(--nx-type-xs);color:var(--nx-muted)}
 .nx-stepper span {border-top:4px solid var(--nx-line);padding-top:var(--nx-space-2)}

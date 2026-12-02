@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "design_version": "1.0",
-  "scope": "Token contrast calculation passed; all browser and workflow checks pending.",
+  "scope": "Token contrast calculation and offline embedded reference render passed after targeted CSS repairs; actual installed application, normal URL loading, complete accessibility, actual browser zoom and workflow checks pending.",
   "colors": {
     "navy": "#193B56",
     "teal": "#398B83",
@@ -210,12 +210,28 @@
     "No secrets, fake counters or dead product controls",
     "Intentionally stopped history visually and semantically distinct from missing observations"
   ],
-  "status": "DESIGN_ASSETS_ONLY_BROWSER_NOT_RUN",
+  "status": "REFERENCE_RENDER_PASS_SCOPED_PRODUCT_NOT_RUN",
   "static_source_review": {
     "icon_symbols": 22,
     "missing_icon_references": 0,
     "reference_history": "Stopped distinct from unknown; per-row textual counts.",
     "reference_status": "Inert action specimens explicitly labelled; no runtime actions.",
     "browser": "NOT_RUN"
+  },
+  "reference_render": {
+    "baseline": "evidence/render-before.json",
+    "repaired": "evidence/render-after.json",
+    "runner": "validate_reference.py",
+    "browser": "Chromium 144.0.7559.96",
+    "playwright": "1.57.0",
+    "result": "PASS_SCOPED",
+    "normal_viewports": 6,
+    "stress_viewports_before": 0,
+    "stress_viewports_after": 6,
+    "icon_instances_per_viewport": 54,
+    "component_style_before": "FAIL",
+    "component_style_after": "PASS",
+    "normal_URL_navigation": "HOLD",
+    "actual_product": "NOT_RUN"
   }
 }
