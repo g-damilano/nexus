@@ -1,0 +1,351 @@
+"""Credential-preserving desired-configuration editing, without runtime apply.
+
+Only the service editor is public. Raw documents and rollback bytes never leave
+the store. Revisions hash exact file bytes, not just the service subset. Locks
+coordinate store instances in this process; the final content check cannot
+exclude an external writer racing between that check and ``os.replace``.
+Windows does not provide the directory-fsync durability used on POSIX.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import ipaddress
+import json
+import os
+from pathlib import Path
+import stat
+import tempfile
+import threading
+from typing import Any
+import uuid
+
+from nexus.runtime_config import LISTENER_HOST, RuntimeConfig, ServiceConfig
+
+
+class ConfigurationError(ValueError):
+    """Safe, operator-facing configuration failure."""
+
+
+class RevisionConflict(ConfigurationError):
+    """The entire saved document changed since the caller's snapshot."""
+
+
+_LOCKS: dict[str, threading.RLock] = {}
+_LOCKS_GUARD = threading.Lock()
+_UNSET = object()
+
+
+def _revision(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+def _port(value: Any) -> int:
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        raise ConfigurationError("Listener ports must be integers from 1 to 65535.")
+    try:
+        port = int(value)
+    except ValueError:
+        raise ConfigurationError("Listener ports must be integers from 1 to 65535.") from None
+    if not 1 <= port <= 65535:
+        raise ConfigurationError("Listener ports must be integers from 1 to 65535.")
+    return port
+
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ConfigurationError("Duplicate JSON object keys are not supported.")
+        result[key] = value
+    return result
+
+
+class ConfigurationStore:
+    """Edit explicit services while preserving the rest of an existing JSON file.
+
+    Missing files are not silently initialized. An existing ``{}``, missing
+    listener section, or explicit empty listener map means no managed listeners,
+    not the runtime loader's default ports. This store does not qualify profile
+    availability, validate untouched advanced settings, or activate configuration.
+    """
+
+    def __init__(self, path: Path | str):
+        self.path = Path(path).resolve()
+        with _LOCKS_GUARD:
+            self._lock = _LOCKS.setdefault(os.path.normcase(str(self.path)), threading.RLock())
+        # Tokens are store-local, single-use, and contain no file bytes.
+        self._rollbacks: dict[str, tuple[str, bytes]] = {}
+
+    def _read(self) -> tuple[bytes, dict]:
+        try:
+            content = self.path.read_bytes()
+        except OSError:
+            raise ConfigurationError("Unable to read configuration file.") from None
+        try:
+            document = json.loads(content, object_pairs_hook=_unique_object)
+        except (ValueError, UnicodeError):
+            raise ConfigurationError("Configuration must be an unambiguous JSON object.") from None
+        if not isinstance(document, dict):
+            raise ConfigurationError("Configuration must be a JSON object.")
+        return content, document
+
+    @staticmethod
+    def _port_key(document: dict) -> str:
+        if "port_map" in document and "ports" in document:
+            raise ConfigurationError("Resolve conflicting port_map and ports sections before editing.")
+        return "ports" if "ports" in document else "port_map"
+
+    @classmethod
+    def _validate(cls, document: dict) -> RuntimeConfig:
+        raw_ports = document.get(cls._port_key(document), {})
+        if not isinstance(raw_ports, dict):
+            raise ConfigurationError("Listener configuration must be a mapping.")
+        ports = {}
+        for key, region in raw_ports.items():
+            port = _port(key)
+            if port in ports:
+                raise ConfigurationError("Duplicate listener ports are not supported.")
+            if not isinstance(region, str) or not region.strip():
+                raise ConfigurationError("Listener regions must be non-empty strings.")
+            ports[port] = region
+        raw_redistribution = document.get("port_redistribution", {})
+        if not isinstance(raw_redistribution, dict):
+            raise ConfigurationError("Redistribution must be a mapping.")
+        redistribution = {}
+        for key, values in raw_redistribution.items():
+            ingress = _port(key)
+            if ingress in redistribution or not isinstance(values, list):
+                raise ConfigurationError("Redistribution entries must be unique lists of listener ports.")
+            targets = [_port(value) for value in values]
+            if ingress not in ports or any(target not in ports for target in targets):
+                raise ConfigurationError("Redistribution references a missing listener.")
+            redistribution[ingress] = targets
+        try:
+            # Direct construction avoids legacy truthiness defaults and all
+            # credential decryption. Only edited structure is being validated.
+            return RuntimeConfig(
+                port_map=ports,
+                port_redistribution=redistribution,
+                services=document.get("services", {}),
+            )
+        except (ValueError, TypeError, KeyError):
+            raise ConfigurationError("Invalid service identity, membership, revisions, or redistribution.") from None
+
+    @classmethod
+    def _snapshot(cls, content: bytes, document: dict) -> dict:
+        config = cls._validate(document)
+        services = []
+        for port, region in sorted(config.port_map.items()):
+            service = config.service_for_port(port)
+            services.append({
+                "port": port,
+                "region": region,
+                "service_id": service.service_id if service else None,
+                "endpoint_ids": (
+                    list(service.endpoint_ids)
+                    if service and service.endpoint_ids is not None else None
+                ),
+                "desired_revision": service.desired_revision if service else None,
+                # A saved claim, not an observation or proof of application.
+                "recorded_applied_revision": service.applied_revision if service else None,
+            })
+        return {
+            "revision": _revision(content),
+            "services": services,
+            "state": "persisted_desired",
+            "runtime_applied": False,
+        }
+
+    def snapshot(self) -> dict:
+        """Return only allowlisted service intent and an opaque content revision."""
+        with self._lock:
+            return self._snapshot(*self._read())
+
+    @staticmethod
+    def _check_revision(content: bytes, expected_revision: str) -> None:
+        if not isinstance(expected_revision, str) or _revision(content) != expected_revision:
+            raise RevisionConflict("Configuration changed; reload before editing.")
+
+    def _replace(self, content: bytes, expected_revision: str) -> None:
+        temporary = None
+        try:
+            mode = stat.S_IMODE(self.path.stat().st_mode)
+            with tempfile.NamedTemporaryFile(
+                mode="wb", prefix=".nexus-config-", suffix=".tmp",
+                dir=self.path.parent, delete=False,
+            ) as handle:
+                temporary = Path(handle.name)
+                handle.write(content)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.chmod(temporary, mode)
+            self._check_revision(self.path.read_bytes(), expected_revision)
+            os.replace(temporary, self.path)
+            temporary = None
+        except RevisionConflict:
+            raise
+        except OSError:
+            raise ConfigurationError("Unable to atomically persist configuration.") from None
+        finally:
+            if temporary is not None:
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError:
+                    pass
+        if os.name != "nt":
+            # Replacement has succeeded; a failed directory sync must not
+            # masquerade as a failed CAS with the old file still present.
+            try:
+                descriptor = os.open(self.path.parent, os.O_RDONLY)
+                try:
+                    os.fsync(descriptor)
+                finally:
+                    os.close(descriptor)
+            except OSError:
+                pass
+
+    def _transact(self, expected_revision: str, mutation: Any) -> dict:
+        with self._lock:
+            previous, original = self._read()
+            self._check_revision(previous, expected_revision)
+            document = copy.deepcopy(original)
+            config = self._validate(document)
+            mutation(document, config)
+            self._validate(document)
+            try:
+                content = (json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+            except (ValueError, TypeError):
+                raise ConfigurationError("Configuration cannot be represented safely as JSON.") from None
+            snapshot = self._snapshot(content, document)
+            self._replace(content, expected_revision)
+            token = uuid.uuid4().hex
+            # Only the most recent mutation on this store is rollbackable.
+            self._rollbacks = {token: (snapshot["revision"], previous)}
+            return {"snapshot": snapshot, "rollback_token": token}
+
+    @staticmethod
+    def _selection(service_id: str, endpoint_ids: Any, desired: int, applied: Any) -> ServiceConfig:
+        try:
+            service = ServiceConfig(service_id, endpoint_ids, desired, applied)
+            if service.endpoint_ids is None:
+                raise ValueError("Explicit membership is required.")
+            service.validate_activation()
+            return service
+        except (TypeError, ValueError):
+            raise ConfigurationError("Choose a stable service ID and a non-empty explicit endpoint set.") from None
+
+    @staticmethod
+    def _check_new_listener_exposure(document: dict) -> None:
+        host = document.get("host", LISTENER_HOST)
+        if host == "localhost":
+            return
+        try:
+            local = ipaddress.ip_address(host).is_loopback
+        except (ValueError, TypeError):
+            local = False
+        if not local:
+            raise ConfigurationError(
+                "Adding a non-loopback listener requires a separately authorized exposure workflow."
+            )
+
+    def create_service(
+        self, *, expected_revision: str, service_id: str, port: int,
+        endpoint_ids: Any, region: str = "*",
+    ) -> dict:
+        """Add one explicit listener; never alter host, credentials, or advanced settings."""
+        port = _port(port)
+        service = self._selection(service_id, endpoint_ids, 1, None)
+
+        def mutation(document: dict, config: RuntimeConfig) -> None:
+            self._check_new_listener_exposure(document)
+            if port in config.port_map:
+                raise ConfigurationError("Listener port is already configured.")
+            key = self._port_key(document)
+            document.setdefault(key, {})[str(port)] = region
+            document.setdefault("services", {})[str(port)] = service.to_dict()
+        return self._transact(expected_revision, mutation)
+
+    def edit_service(
+        self, *, expected_revision: str, service_id: str,
+        port: Any = _UNSET, endpoint_ids: Any = _UNSET, region: Any = _UNSET,
+    ) -> dict:
+        """Edit by stable ID, increment desired revision, preserve recorded applied revision."""
+        def mutation(document: dict, config: RuntimeConfig) -> None:
+            old_port, existing = self._find(config, service_id)
+            new_port = old_port if port is _UNSET else _port(port)
+            if new_port != old_port and new_port in config.port_map:
+                raise ConfigurationError("Listener port is already configured.")
+            if new_port != old_port:
+                self._check_new_listener_exposure(document)
+            members = existing.endpoint_ids if endpoint_ids is _UNSET else endpoint_ids
+            service = self._selection(
+                existing.service_id, members, existing.desired_revision + 1,
+                existing.applied_revision,
+            )
+            key = self._port_key(document)
+            # Preserve legacy numeric spelling for untouched entries, but remove
+            # the old entry even if its spelling was not canonical (e.g. 08080).
+            port_key = next(key for key in document[key] if int(key) == old_port)
+            old_region = document[key].pop(port_key)
+            document[key][str(new_port)] = old_region if region is _UNSET else region
+            service_key = next(key for key in document["services"] if int(key) == old_port)
+            del document["services"][service_key]
+            document["services"][str(new_port)] = service.to_dict()
+            if new_port != old_port:
+                self._move_redistribution(document, old_port, new_port)
+        return self._transact(expected_revision, mutation)
+
+    @staticmethod
+    def _find(config: RuntimeConfig, service_id: str) -> tuple[int, ServiceConfig]:
+        for port, service in config.services.items():
+            if service.service_id == service_id:
+                return port, service
+        raise ConfigurationError("Service was not found.")
+
+    @staticmethod
+    def _move_redistribution(document: dict, old_port: int, new_port: int) -> None:
+        raw = document.get("port_redistribution", {})
+        moved = {}
+        for ingress, targets in raw.items():
+            moved[str(new_port) if int(ingress) == old_port else ingress] = [
+                new_port if int(target) == old_port else target for target in targets
+            ]
+        if "port_redistribution" in document:
+            document["port_redistribution"] = moved
+
+    def remove_service(self, *, expected_revision: str, service_id: str) -> dict:
+        """Remove a listener only when no other listener redistributes to it."""
+        def mutation(document: dict, config: RuntimeConfig) -> None:
+            port, _ = self._find(config, service_id)
+            for ingress, targets in config.port_redistribution.items():
+                if ingress != port and port in targets:
+                    raise ConfigurationError("Another listener redistributes to this service.")
+            key = self._port_key(document)
+            del document[key][next(key for key in document[key] if int(key) == port)]
+            del document["services"][next(key for key in document["services"] if int(key) == port)]
+            raw = document.get("port_redistribution", {})
+            for ingress in list(raw):
+                if int(ingress) == port:
+                    del raw[ingress]
+        return self._transact(expected_revision, mutation)
+
+    def rollback(self, *, expected_revision: str, rollback_token: str) -> dict:
+        """Restore exact prior bytes only if this mutation is still current."""
+        if not isinstance(rollback_token, str):
+            raise ConfigurationError("Rollback token is unavailable.")
+        with self._lock:
+            record = self._rollbacks.get(rollback_token)
+            if record is None:
+                raise ConfigurationError("Rollback token is unavailable.")
+            saved_revision, previous = record
+            if expected_revision != saved_revision:
+                raise RevisionConflict("Rollback revision does not match the saved mutation.")
+            current, _ = self._read()
+            self._check_revision(current, expected_revision)
+            # Prior bytes were validated on entry; safe view uses only allowlists.
+            document = json.loads(previous)
+            snapshot = self._snapshot(previous, document)
+            self._replace(previous, expected_revision)
+            del self._rollbacks[rollback_token]
+            return snapshot
