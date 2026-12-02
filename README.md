@@ -10,6 +10,8 @@ The control-oriented browser interface is a design-only development increment on
 
 The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/blob/4c6ac5318de9473cf04c2a65f4a201473847cff9/docs/web-control-centre-endpoint-selection-v03.md) extends the service setup design with qualified profile inventory, location and individual endpoint selection, and service-scoped routing and failover.
 
+[Development round 01 — source reconciliation and scoped routing contract](https://github.com/g-damilano/nexus/blob/ddd9f308efed0ebebcc8b39f668f84cfc3c7962e/docs/web-control-centre/round-01-source-and-routing-contract.md) records the verified source-tree comparison, routing and shared-tunnel lifecycle boundaries, proposed acceptance tests and outstanding execution holds.
+
 
 ---
 
