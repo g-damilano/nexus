@@ -4,6 +4,11 @@ Nexus is an asynchronous, modular transaction routing layer that accepts raw pro
 
 This document walks through the overall architecture, highlights the responsibilities of each module, and explains how to operate and extend the platform.
 
+## Web control centre (planned)
+
+The control-oriented browser interface is a design-only development increment on [`feature/web-control-centre-v01`](https://github.com/g-damilano/nexus/tree/feature/web-control-centre-v01). See the [UX specification v0.2](https://github.com/g-damilano/nexus/blob/4d90512584946651a8123a2fa3368c412c6d0a62/docs/web-control-centre-v02.md) for protected requirements, candidate workflows, architecture, development frontier and qualification holds. This does not change the current runtime or indicate implementation or release readiness.
+
+
 ---
 
 ## Table of Contents
