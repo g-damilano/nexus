@@ -14,6 +14,8 @@ The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/
 
 [Development round 02 — explicit endpoint resolver](https://github.com/g-damilano/nexus/blob/82b429cf8e5f6e7122e9309170499543b99c739c/docs/web-control-centre/round-02-endpoint-resolver.md) records the first component implementation, 14 passing scoped tests, exact source custody of the orchestration directive, and the pending integrated runtime and registry qualification. Runtime changes are confined to the feature branch; this is an index-only update.
 
+**OpenCode development handoff:** [repository instructions](https://github.com/g-damilano/nexus/blob/9bd23a3b4f4193addc0e338b766bab8eac82d426/AGENTS.md), [continuation dossier](https://github.com/g-damilano/nexus/blob/9bd23a3b4f4193addc0e338b766bab8eac82d426/docs/web-control-centre/OPENCODE-HANDOFF.md) and [compact goal prompt](https://github.com/g-damilano/nexus/blob/9bd23a3b4f4193addc0e338b766bab8eac82d426/docs/web-control-centre/OPENCODE-GOAL.txt). Continue on `feature/web-control-centre-v01`; OpenCode session execution and local replay remain unverified.
+
 
 ---
 
