@@ -12,6 +12,8 @@ The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/
 
 [Development round 01 — source reconciliation and scoped routing contract](https://github.com/g-damilano/nexus/blob/ddd9f308efed0ebebcc8b39f668f84cfc3c7962e/docs/web-control-centre/round-01-source-and-routing-contract.md) records the verified source-tree comparison, routing and shared-tunnel lifecycle boundaries, proposed acceptance tests and outstanding execution holds.
 
+[Development round 02 — explicit endpoint resolver](https://github.com/g-damilano/nexus/blob/82b429cf8e5f6e7122e9309170499543b99c739c/docs/web-control-centre/round-02-endpoint-resolver.md) records the first component implementation, 14 passing scoped tests, exact source custody of the orchestration directive, and the pending integrated runtime and registry qualification. Runtime changes are confined to the feature branch; this is an index-only update.
+
 
 ---
 
