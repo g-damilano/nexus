@@ -153,6 +153,112 @@ def _parse_region_role_settings(region: str, raw_region: Any) -> RegionRoleSetti
     )
 
 
+@dataclass(frozen=True, slots=True)
+class ServiceConfig:
+    """Saved service intent; absent membership retains legacy region selection.
+
+    An explicit empty tuple is a saved, inactive selection, never a wildcard.
+    Applied revision is unknown until an application boundary records it.
+    """
+
+    service_id: str
+    endpoint_ids: Optional[Tuple[str, ...]] = None
+    desired_revision: int = 1
+    applied_revision: Optional[int] = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.service_id, str) or not self.service_id.strip():
+            raise ValueError("service_id must be a non-empty string")
+        if self.endpoint_ids is not None:
+            if not isinstance(self.endpoint_ids, (list, tuple)):
+                raise ValueError("endpoint_ids must be a list or tuple of endpoint IDs")
+            for member_id in self.endpoint_ids:
+                if not isinstance(member_id, str) or not member_id.strip():
+                    raise ValueError("endpoint_ids must contain non-empty strings")
+            object.__setattr__(self, "endpoint_ids", tuple(dict.fromkeys(self.endpoint_ids)))
+        for label, revision in (
+            ("desired_revision", self.desired_revision),
+            ("applied_revision", self.applied_revision),
+        ):
+            if label == "applied_revision" and revision is None:
+                continue
+            if type(revision) is not int or revision <= 0:
+                raise ValueError(f"{label} must be a positive integer")
+        if self.applied_revision is not None and self.applied_revision > self.desired_revision:
+            raise ValueError("applied_revision cannot exceed desired_revision")
+
+    def validate_activation(self) -> None:
+        """Reject explicit empty intent rather than activating legacy fallback."""
+
+        if self.endpoint_ids == ():
+            raise ValueError("explicit service selection is empty; activation is unsafe")
+
+    @classmethod
+    def from_config(cls, raw: Any) -> "ServiceConfig":
+        if isinstance(raw, cls):
+            return raw
+        if not isinstance(raw, Mapping):
+            raise ValueError("service configuration must be a mapping")
+        allowed = {"service_id", "endpoint_ids", "desired_revision", "applied_revision"}
+        if set(raw) - allowed:
+            raise ValueError("unknown service configuration fields")
+        if "service_id" not in raw:
+            raise ValueError("service configuration requires service_id")
+        return cls(**raw)
+
+    def to_dict(self) -> dict:
+        payload = {
+            "service_id": self.service_id,
+            "desired_revision": self.desired_revision,
+            "applied_revision": self.applied_revision,
+        }
+        if self.endpoint_ids is not None:
+            payload["endpoint_ids"] = list(self.endpoint_ids)
+        return payload
+
+
+def validate_services(
+    services: Mapping[Any, Any],
+    port_map: Mapping[int, str],
+    redistribution: Mapping[int, list[int]],
+) -> Dict[int, ServiceConfig]:
+    """Validate and copy service intent for config and direct runtime boundaries."""
+
+    if not isinstance(services, Mapping):
+        raise ValueError("services must be a mapping keyed by listener port")
+    parsed: Dict[int, ServiceConfig] = {}
+    service_ids: set[str] = set()
+    for raw_port, raw_service in services.items():
+        if isinstance(raw_port, bool) or not isinstance(raw_port, (str, int)):
+            raise ValueError("service port must be an integer listener port")
+        try:
+            port = int(raw_port)
+        except ValueError as exc:
+            raise ValueError("service port must be an integer listener port") from exc
+        if port not in port_map or not 1 <= port <= 65535:
+            raise ValueError("service port must exist in port_map")
+        if port in parsed:
+            raise ValueError("duplicate service listener port")
+        service = ServiceConfig.from_config(raw_service)
+        if service.service_id in service_ids:
+            raise ValueError("service_id must be unique")
+        service_ids.add(service.service_id)
+        parsed[port] = service
+    for ingress, targets in redistribution.items():
+        service = parsed.get(ingress)
+        if service is None or service.endpoint_ids is None:
+            continue
+        for target in targets:
+            if target not in port_map:
+                raise ValueError("redistribution destination must exist in port_map")
+            destination = parsed.get(target)
+            if destination is None or destination.endpoint_ids is None:
+                raise ValueError("explicit ingress cannot redistribute to a legacy service")
+            if not set(destination.endpoint_ids).issubset(service.endpoint_ids):
+                raise ValueError("redistribution destination exceeds ingress membership")
+    return parsed
+
+
 @dataclass(slots=True)
 class RuntimeConfig:
     """Strongly-typed representation of runtime settings."""
@@ -169,6 +275,22 @@ class RuntimeConfig:
     credentials: Dict[str, Tuple[str, str]] = field(default_factory=dict)
     vpn_dns_fallback: Tuple[str, ...] = field(default_factory=tuple)
     vpn_dns_region_fallback: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
+    services: Dict[int, ServiceConfig] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        self.services = validate_services(
+            self.services, self.port_map, self.port_redistribution
+        )
+
+    def service_for_port(self, port: int) -> Optional[ServiceConfig]:
+        """Return saved service intent, or None for an unchanged legacy listener."""
+
+        return self.services.get(port)
+
+    def validate_services(self) -> None:
+        """Check redistribution without widening an explicit ingress selection."""
+
+        validate_services(self.services, self.port_map, self.port_redistribution)
 
     @classmethod
     def load(cls, path: Path | str) -> "RuntimeConfig":
@@ -329,6 +451,7 @@ class RuntimeConfig:
             credentials=credentials,
             vpn_dns_fallback=tuple(fallback_dns),
             vpn_dns_region_fallback={region: tuple(values) for region, values in region_fallback_dns.items()},
+            services=data.get("services", {}),
         )
 
     def to_dict(self) -> dict:
@@ -349,6 +472,12 @@ class RuntimeConfig:
             },
             "metrics_server": self.metrics_server.to_dict(),
         }
+
+        if self.services:
+            payload["services"] = {
+                str(port): service.to_dict()
+                for port, service in sorted(self.services.items())
+            }
 
         if self.vpn_dns_region_fallback:
             payload["vpn_dns_fallback"] = {

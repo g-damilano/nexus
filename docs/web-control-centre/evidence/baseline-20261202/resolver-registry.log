@@ -1,0 +1,26 @@
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+...............                                                          [100%]
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED <repo>\tests\test_endpoint_selection.py::test_cross_region_selection_never_uses_unselected_high_score
+PASSED <repo>\tests\test_endpoint_selection.py::test_duplicate_ids_and_unordered_selection
+PASSED <repo>\tests\test_endpoint_selection.py::test_empty_selection_does_not_fall_back
+PASSED <repo>\tests\test_endpoint_selection.py::test_missing_member_is_not_replaced
+PASSED <repo>\tests\test_endpoint_selection.py::test_all_selected_members_missing
+PASSED <repo>\tests\test_endpoint_selection.py::test_inventory_changes_do_not_expand_membership
+PASSED <repo>\tests\test_endpoint_selection.py::test_disjoint_services_within_same_region
+PASSED <repo>\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid0]
+PASSED <repo>\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid1]
+PASSED <repo>\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid2]
+PASSED <repo>\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid3]
+PASSED <repo>\tests\test_endpoint_selection.py::test_single_string_is_not_interpreted_as_collection[UK:a0]
+PASSED <repo>\tests\test_endpoint_selection.py::test_single_string_is_not_interpreted_as_collection[UK:a1]
+PASSED <repo>\tests\test_endpoint_selection.py::test_inconsistent_inventory_identity_rejected
+PASSED <repo>\tests\test_endpoint_selection_registry.py::test_registry_resolves_explicit_members_across_locations
+15 passed in 0.77s
+Offline guard blocked events: []
+EXIT_CODE=0

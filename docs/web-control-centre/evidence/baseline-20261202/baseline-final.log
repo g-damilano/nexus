@@ -1,0 +1,30 @@
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+....................................F................................... [ 48%]
+...........sss.......................................................... [ 96%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+_________________ test_probe_egress_identity_binds_interface __________________
+..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py:1100: in test_probe_egress_identity_binds_interface
+    assert connectors and getattr(connectors[0], "socket_factory") is not None
+E   assert ([])
+============================== warnings summary ===============================
+tests/test_connection_executor.py::test_execute_connection_uses_connection_dns
+tests/test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers
+tests/test_connection_executor.py::test_execute_connection_handles_resolver_failure
+tests/test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails
+tests/test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing
+  <baseline-snapshot>\src\nexus\executors\connection_executor.py:737: DeprecationWarning: BasicAuth is deprecated and will be removed in aiohttp 4.0; use aiohttp.encode_basic_auth() with headers={'Authorization': ...} instead
+    auth = BasicAuth(*creds) if creds else None
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [3] ..\nexus-baseline-9bd23a3b\tests\test_failure_simulation.py: Failure simulation scenarios executed in later stages
+FAILED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_probe_egress_identity_binds_interface
+1 failed, 146 passed, 3 skipped, 4 deselected, 5 warnings in 5.72s
+Offline guard blocked events: []
+
+EXIT_CODE=1

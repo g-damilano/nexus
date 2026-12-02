@@ -18,7 +18,7 @@ from nexus.logger import get_logger
 from nexus.proxy.proxy_executor import ProxyExecutor
 from nexus.tracers.connection_tracer import ConnectionTracer
 from nexus.tracers.transaction_tracer import TransactionTracer
-from nexus.runtime_config import RegionRoleSettings, RoleCounts, default_vpn_pool_roles
+from nexus.runtime_config import RegionRoleSettings, RoleCounts, ServiceConfig, default_vpn_pool_roles, validate_services
 from nexus.utilities.vpn_registry import VPNRegistry
 from nexus.utils.async_tools import QueuePolicy
 from nexus.wrappers.base_wrapper import BaseWrapper
@@ -40,6 +40,8 @@ class ProxyController(BaseController):
         connection_tracer_factory: Optional[Callable[[str], ConnectionTracer]] = None,
         port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
         vpn_pool_roles: Optional[Dict[str, RegionRoleSettings]] = None,
+        services: Optional[Dict[int, ServiceConfig]] = None,
+        ingress_port: Optional[int] = None,
         redistribution_selector: Optional[Callable[[Sequence[int]], int]] = None,
         dry_run: bool = True,
     ) -> None:
@@ -64,6 +66,12 @@ class ProxyController(BaseController):
         )
         self._vpn_pool_roles = copy.deepcopy(vpn_pool_roles or default_vpn_pool_roles())
         self._controller_metadata: Dict[str, Dict[str, Any]] = {}
+        self._services = validate_services(
+            {} if services is None else services,
+            getattr(self.vpn_registry, "port_region_map", {}),
+            self._port_redistribution,
+        )
+        self._ingress_port = ingress_port
         self.transaction_executor = TransactionExecutor(dry_run=dry_run)
         self.transaction_executor.set_connection_controller_factory(self._connection_controller_for_transaction)
         self.transaction_controller = TransactionController(
@@ -82,7 +90,12 @@ class ProxyController(BaseController):
         port_map_details: Dict[str, Dict[str, Any]] = {}
         regions_without_endpoints = []
         for port, region in sorted(self.vpn_registry.port_region_map.items()):
-            endpoints = self.vpn_registry.get_endpoints(region, ordered=False)
+            service = self._services.get(port)
+            endpoints = (
+                self.vpn_registry.resolve_selected_endpoints(service.endpoint_ids, ordered=False).endpoints
+                if service is not None and service.endpoint_ids is not None
+                else self.vpn_registry.get_endpoints(region, ordered=False)
+            )
             port_info = {
                 "region": region,
                 "endpoint_count": len(endpoints),
@@ -129,6 +142,14 @@ class ProxyController(BaseController):
             raise ValueError(f"No wrapper registered for protocol '{protocol}'")
         return wrapper
 
+    def requires_scoped_connect(self, port: int) -> bool:
+        """Direct socket tunnelling cannot satisfy explicit VPN membership."""
+        ports = (port, *self._port_redistribution.get(port, ()))
+        return any(
+            service is not None and service.endpoint_ids is not None
+            for service in (self._services.get(candidate) for candidate in ports)
+        )
+
     async def wrap_transaction(
         self,
         raw_request: Dict[str, Any],
@@ -136,6 +157,10 @@ class ProxyController(BaseController):
         port: Optional[int] = None,
     ) -> Dict[str, Any]:
         wrapper = self._select_wrapper(raw_request)
+        if self._ingress_port is not None:
+            if port is not None and port != self._ingress_port:
+                raise ValueError("Request port does not match the bound listener")
+            port = self._ingress_port
         routed_port = self._resolve_route_port(port)
         transaction = wrapper.wrap(raw_request, port=routed_port)
         transaction.setdefault("request_id", transaction["transaction_id"])
@@ -148,14 +173,17 @@ class ProxyController(BaseController):
             metadata["connection_retries"] = metadata.get("per_vpn_retry", 2)
         transaction.setdefault("protocol", raw_request.get("protocol", "http"))
         ingress_port = port
-        effective_port = transaction.get("proxy_port_route", routed_port)
+        # Route identity comes from the listener and configured redistribution,
+        # never from wrapper output or caller-supplied request metadata.
+        effective_port = routed_port
+        transaction["proxy_port_route"] = effective_port
         if ingress_port is not None:
-            transaction.setdefault("ingress_port", ingress_port)
+            transaction["ingress_port"] = ingress_port
         region_port = effective_port if effective_port is not None else ingress_port
         if region_port is not None:
             region = self.vpn_registry.resolve_region_for_port(region_port)
             if region:
-                transaction.setdefault("region", region)
+                transaction["region"] = region
         self._apply_http_target_metadata(transaction)
         request_method = transaction.get("request", {}).get("method", "GET").upper()
         if request_method in {"POST", "PATCH"}:
@@ -234,20 +262,30 @@ class ProxyController(BaseController):
 
 
     def _connection_controller_for_transaction(self, transaction: Dict[str, Any]) -> ConnectionController:
+        port_hint = transaction.get("proxy_port_route")
+        if port_hint is None:
+            port_hint = transaction.get("ingress_port")
+        ingress = self._ingress_port
+        if ingress is None:
+            ingress = transaction.get("ingress_port")
+        self._validate_service_route(ingress, port_hint)
+        service = self._services.get(port_hint)
+        if service is not None:
+            service.validate_activation()
         region = transaction.get("region")
+        if service is not None:
+            region = self.vpn_registry.resolve_region_for_port(port_hint)
         if region is None:
             port = transaction.get("proxy_port_route")
             region = self.vpn_registry.resolve_region_for_port(port) if port else None
         if region is None:
             region = "default"
-        port_hint = transaction.get("proxy_port_route")
-        if port_hint is None:
-            port_hint = transaction.get("ingress_port")
         role_counts, rotation_interval, policy_region = self._resolve_role_settings(region, port_hint)
         controller_key = self._controller_key(region, port_hint)
         controller = self._connection_controllers.get(controller_key)
         if controller is None:
-            tracer = self._connection_tracer_factory(region) if self._connection_tracer_factory else None
+            tracer_key = f"service:{service.service_id}" if service is not None else region
+            tracer = self._connection_tracer_factory(tracer_key) if self._connection_tracer_factory else None
             controller = ConnectionController(
                 region=region,
                 pool_key=controller_key,
@@ -256,6 +294,7 @@ class ProxyController(BaseController):
                 connection_tracer=tracer,
                 role_counts=role_counts,
                 rotation_interval=rotation_interval,
+                endpoint_ids=service.endpoint_ids if service is not None else None,
                 dry_run=self.dry_run,
             )
             self._connection_controllers[controller_key] = controller
@@ -267,6 +306,21 @@ class ProxyController(BaseController):
                 "rotation_interval": rotation_interval,
             }
         return controller
+
+    def _validate_service_route(self, ingress: Optional[int], target: Optional[int]) -> None:
+        source = self._services.get(ingress)
+        if source is None or source.endpoint_ids is None:
+            return
+        if target is None or (
+            target != ingress and target not in self._port_redistribution.get(ingress, ())
+        ):
+            raise ValueError("Route is not configured for this service")
+        destination = self._services.get(target)
+        if (
+            destination is None or destination.endpoint_ids is None
+            or not set(destination.endpoint_ids).issubset(source.endpoint_ids)
+        ):
+            raise ValueError("Route would widen explicit service membership")
 
     def _controller_key(self, region: str, port: Optional[int]) -> str:
         port_fragment = str(port) if port is not None else "*"
@@ -305,7 +359,10 @@ class ProxyController(BaseController):
             return None
         targets = self._port_redistribution.get(ingress_port)
         if not targets:
+            self._validate_service_route(ingress_port, ingress_port)
             return ingress_port
+        for target in targets:
+            self._validate_service_route(ingress_port, target)
         valid_targets = [
             port for port in targets if self.vpn_registry.resolve_region_for_port(port) is not None
         ]

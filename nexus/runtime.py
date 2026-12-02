@@ -24,7 +24,7 @@ from nexus.wrappers.http_wrapper import HTTPWrapper
 from nexus.wrappers.https_wrapper import HTTPSWrapper
 from nexus.observability.prometheus import PrometheusCollector
 from nexus.observability.metrics_server import MetricsServer
-from nexus.runtime_config import RuntimeConfig, RegionRoleSettings, default_vpn_pool_roles
+from nexus.runtime_config import RuntimeConfig, RegionRoleSettings, ServiceConfig, default_vpn_pool_roles, validate_services
 from nexus.debug.connection_flow_tracer import ConnectionFlowTracer, TRACE_ENV_VAR
 
 
@@ -45,6 +45,7 @@ class NexusRuntime:
         port_map: Optional[Dict[int, str]] = None,
         port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
         vpn_pool_roles: Optional[Dict[str, RegionRoleSettings]] = None,
+        services: Optional[Dict[int, ServiceConfig]] = None,
         dry_run: bool = True,
         metrics_interval: float = 30.0,
         db_handler: Optional[DBHandler] = None,
@@ -65,6 +66,9 @@ class NexusRuntime:
             if targets
         }
         self.vpn_pool_roles = copy.deepcopy(vpn_pool_roles or default_vpn_pool_roles())
+        self.services = validate_services(
+            {} if services is None else services, self.port_map, self.port_redistribution
+        )
         self.dry_run = dry_run
         self.metrics_interval = metrics_interval
         self.logger = logger or get_logger("NexusRuntime", dry_run=dry_run)
@@ -127,6 +131,8 @@ class NexusRuntime:
         if self._started:
             return
 
+        for service in self.services.values():
+            service.validate_activation()
         for port, region in self.port_map.items():
             controller = ProxyController(
                 wrapper_registry={
@@ -139,6 +145,8 @@ class NexusRuntime:
                 connection_tracer_factory=self._connection_tracer_for_region,
                 port_redistribution=self.port_redistribution,
                 vpn_pool_roles=self.vpn_pool_roles,
+                services=self.services,
+                ingress_port=port,
                 dry_run=self.dry_run,
             )
             listener = ProxyListener(
@@ -224,17 +232,33 @@ class NexusRuntime:
         if self.dry_run:
             return
 
-        regions = {region for region in self.port_map.values() if region}
-        if not regions:
+        # Keep legacy warmup once per region. Explicit services use their own
+        # saved membership, including mixed-location and disjoint same-region sets.
+        scopes = [
+            (region, None)
+            for region in sorted({
+                region for port, region in self.port_map.items()
+                if region and port not in self.services
+            })
+        ]
+        scopes.extend(
+            (self.port_map[port], service)
+            for port, service in sorted(self.services.items())
+        )
+        if not scopes:
             return
 
         self.logger.info(
             "Warming VPN connections",
-            count=len(regions),
+            count=len(scopes),
         )
 
-        for region in sorted(regions):
-            endpoints = self.vpn_registry.get_endpoints(region)
+        for region, service in scopes:
+            endpoints = (
+                list(self.vpn_registry.resolve_selected_endpoints(service.endpoint_ids).endpoints)
+                if service is not None and service.endpoint_ids is not None
+                else self.vpn_registry.get_endpoints(region)
+            )
             if not endpoints:
                 self.logger.warning(
                     "No VPN endpoints configured for warm-up",
@@ -250,6 +274,12 @@ class NexusRuntime:
             warmed_endpoint: Optional[EndpointInfo] = None
 
             for attempt in range(1, max_attempts + 1):
+                if service is not None and service.endpoint_ids is not None:
+                    endpoints = list(
+                        self.vpn_registry.resolve_selected_endpoints(service.endpoint_ids).endpoints
+                    )
+                    if not endpoints:
+                        break
                 endpoint = random.choice(endpoints)
                 attempts = attempt
                 seen_endpoint_ids.add(endpoint.endpoint_id)
@@ -480,6 +510,7 @@ class NexusRuntime:
             port_map=cfg.port_map,
             port_redistribution=cfg.port_redistribution,
             vpn_pool_roles=cfg.vpn_pool_roles,
+            services=cfg.services,
             dry_run=cfg.dry_run,
             metrics_interval=cfg.metrics_interval,
             enable_metrics_server=cfg.metrics_server.enabled,

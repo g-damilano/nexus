@@ -1,0 +1,305 @@
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+....................................F...........................FF...... [ 46%]
+.............sss..F........................F............................ [ 93%]
+..........                                                               [100%]
+================================== FAILURES ===================================
+_________________ test_probe_egress_identity_binds_interface __________________
+..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py:1100: in test_probe_egress_identity_binds_interface
+    assert connectors and getattr(connectors[0], "socket_factory") is not None
+E   assert ([])
+___________ test_spawn_openvpn_filters_redirect_gateway_by_default ____________
+..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py:1699: in test_spawn_openvpn_filters_redirect_gateway_by_default
+    connection = await executor._spawn_openvpn(endpoint, ("user", "pass"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\src\nexus\executors\connection_executor.py:2071: in _spawn_openvpn
+    command.extend(self._build_data_cipher_args(endpoint))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\src\nexus\executors\connection_executor.py:2118: in _build_data_cipher_args
+    if not self._openvpn_supports_data_cipher_negotiation():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\src\nexus\executors\connection_executor.py:2183: in _openvpn_supports_data_cipher_negotiation
+    result = subprocess.run(
+..\..\..\Programs\Python\Python312\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+..\..\..\Programs\Python\Python312\Lib\subprocess.py:1534: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+..\nexus-baseline-9bd23a3b\scripts\safe_pytest.py:74: in guard
+    raise RuntimeError(f"Offline test launcher blocked {event}")
+E   RuntimeError: Offline test launcher blocked subprocess.Popen
+______________ test_spawn_openvpn_honours_redirect_gateway_flag _______________
+..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py:1755: in test_spawn_openvpn_honours_redirect_gateway_flag
+    connection = await executor._spawn_openvpn(endpoint, ("user", "pass"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\src\nexus\executors\connection_executor.py:2071: in _spawn_openvpn
+    command.extend(self._build_data_cipher_args(endpoint))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\src\nexus\executors\connection_executor.py:2118: in _build_data_cipher_args
+    if not self._openvpn_supports_data_cipher_negotiation():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\src\nexus\executors\connection_executor.py:2183: in _openvpn_supports_data_cipher_negotiation
+    result = subprocess.run(
+..\..\..\Programs\Python\Python312\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+..\..\..\Programs\Python\Python312\Lib\subprocess.py:1534: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+..\nexus-baseline-9bd23a3b\scripts\safe_pytest.py:74: in guard
+    raise RuntimeError(f"Offline test launcher blocked {event}")
+E   RuntimeError: Offline test launcher blocked subprocess.Popen
+_________________ test_metrics_server_serves_collector_output _________________
+..\nexus-baseline-9bd23a3b\tests\test_observability.py:22: in test_metrics_server_serves_collector_output
+    asyncio.run(_run_metrics_server_test())
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\tests\test_observability.py:30: in _run_metrics_server_test
+    port = await server.start_http_server()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-baseline-9bd23a3b\src\nexus\observability\metrics_server.py:30: in start_http_server
+    self._server = await asyncio.start_server(self._handle_client, bind_host, bind_port)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\streams.py:84: in start_server
+    return await loop.create_server(factory, host, port, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:1572: in create_server
+    sock.bind(sa)
+..\nexus-baseline-9bd23a3b\scripts\safe_pytest.py:74: in guard
+    raise RuntimeError(f"Offline test launcher blocked {event}")
+E   RuntimeError: Offline test launcher blocked socket.bind
+___________________ test_runtime_proxies_upstream_response ____________________
+..\nexus-baseline-9bd23a3b\tests\test_runtime.py:159: in test_runtime_proxies_upstream_response
+    upstream_port = unused_tcp_port_factory()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:1133: in factory
+    port = _unused_port(socket.SOCK_STREAM)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:1112: in _unused_port
+    sock.bind(("127.0.0.1", 0))
+..\nexus-baseline-9bd23a3b\scripts\safe_pytest.py:74: in guard
+    raise RuntimeError(f"Offline test launcher blocked {event}")
+E   RuntimeError: Offline test launcher blocked socket.bind
+============================== warnings summary ===============================
+tests/test_connection_executor.py::test_execute_connection_uses_connection_dns
+tests/test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers
+tests/test_connection_executor.py::test_execute_connection_handles_resolver_failure
+tests/test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails
+tests/test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing
+  <baseline-snapshot>\src\nexus\executors\connection_executor.py:737: DeprecationWarning: BasicAuth is deprecated and will be removed in aiohttp 4.0; use aiohttp.encode_basic_auth() with headers={'Authorization': ...} instead
+    auth = BasicAuth(*creds) if creds else None
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== PASSES ====================================
+___________________ test_configure_command_non_interactive ____________________
+---------------------------- Captured stdout call -----------------------------
+Starting from Nexus defaults.
+Configuration saved to <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_configure_command_non_int0\nexus_config.json.
+__________________ test_setup_command_creates_default_config __________________
+---------------------------- Captured stdout call -----------------------------
+Created default configuration at <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_setup_command_creates_def0\nexus_config.json.
+You can reference nexus_config.sample.json for advanced options.
+Ensured log directory at <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_setup_command_creates_def0\logs.
+_________________ test_autorun_command_exits_after_clean_run __________________
+---------------------------- Captured stdout call -----------------------------
+Starting Nexus in auto-run mode. The runtime will restart automatically if it exits
+unexpectedly. Press Ctrl+C to stop the supervisor.
+Runtime exited cleanly.
+_______________________ test_init_writes_configuration ________________________
+---------------------------- Captured stdout call -----------------------------
+Configuration written to <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_init_writes_configuration0\nexus_config.json
+_______________________ test_add_encrypted_credentials ________________________
+---------------------------- Captured stdout call -----------------------------
+Configuration written to <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_add_encrypted_credentials0\config.json
+Stored credentials for endpoint 'us-east'
+________________ test_add_encrypted_credentials_with_key_file _________________
+---------------------------- Captured stdout call -----------------------------
+Configuration written to <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_add_encrypted_credentials1\config.json
+Stored credentials for endpoint 'us-east'
+__________________________ test_set_and_remove_port ___________________________
+---------------------------- Captured stdout call -----------------------------
+Configuration written to <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_set_and_remove_port0\config.json
+Mapped port 9500 to region 'US Denver'
+Removed port 9500
+________________________ test_replace_credential_entry ________________________
+---------------------------- Captured stdout call -----------------------------
+Configuration written to <user>\AppData\Local\Temp\opencode\nexus-offline-kzb9dloa\pytest\test_replace_credential_entry0\config.json
+Stored credentials for endpoint 'endpoint-1'
+Stored credentials for endpoint 'endpoint-1'
+_______________ test_connection_controller_logs_failure_message _______________
+------------------------------ Captured log call ------------------------------
+ERROR    nexus.test.log:test_connection_controller.py:152 Connection failure (attempt 1, latency 0.005ms, status_code=unknown): boom | details={'exception_args': ('boom',)}
+______________________ test_cli_container_invokes_docker ______________________
+---------------------------- Captured stdout call -----------------------------
+Building container image: docker build -t nexus-testing:latest -f <baseline-snapshot>\docker\Dockerfile.debian <baseline-snapshot>
+Running container: docker run --rm -v <baseline-snapshot>:/workspace -w /workspace nexus-testing:latest bash -lc pip install -e .[test] && pytest -k unit
+=========================== short test summary info ===========================
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_async_flow.py::test_transaction_controller_retries_until_success
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_async_flow.py::test_connection_controller_retries_and_updates_scoring
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_async_flow.py::test_async_queue_drop_backpressure
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_async_flow.py::test_transaction_tracer_persists_and_aggregates
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_async_flow.py::test_connection_tracer_aggregates_metrics
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_parse_port_map_success
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_parse_port_map_invalid
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_parse_port_redistribution_success
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_parse_port_redistribution_invalid
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_configure_command_non_interactive
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_setup_command_creates_default_config
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_run_command_invokes_runtime
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_autorun_command_exits_after_clean_run
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_apply_latency_threshold_sets_value
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_apply_latency_threshold_unsets_value
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_debug_vpn_flow_default_threshold_is_none
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_cli.py::test_debug_vpn_flow_explicit_threshold_override
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_config_tools.py::test_init_writes_configuration
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_config_tools.py::test_add_encrypted_credentials
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_config_tools.py::test_add_encrypted_credentials_with_key_file
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_config_tools.py::test_set_and_remove_port
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_config_tools.py::test_replace_credential_entry
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_rotates_endpoints_on_failure
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_logs_failure_message
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_raises_when_all_endpoints_fail
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_select_endpoint_randomizes_ties
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_allows_high_latency_without_threshold
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_respects_latency_override
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_promotes_backup_and_discovery_on_main_failure
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_promotes_discovery_when_backup_fails
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_controller.py::test_connection_controller_refresh_assignments_reorders_main
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_connection_executor_dry_run_returns_structure
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_connection_executor_non_dry_run_uses_credentials
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_record_dns_servers_captures_ipv4_and_ipv6
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_perform_connection_handles_missing_log_helper
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_record_interface_name_from_openvpn_output
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_probe_egress_identity_warns_without_interface
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_build_target_url_prefers_absolute_path
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_build_target_url_uses_host_header_for_relative_path
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_build_target_url_falls_back_to_endpoint_hostname
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_connect_waits_for_ready_event
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_connect_propagates_startup_errors
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_build_data_cipher_args_from_legacy_cipher
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_build_data_cipher_args_skips_when_present
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_build_data_cipher_args_disabled_when_openvpn_lacks_support
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_disconnect_terminates_process
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_execute_connection_uses_connection_dns
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_execute_connection_handles_resolver_failure
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_probe_egress_identity_short_circuits_plain_http
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_probe_egress_identity_falls_back_to_http
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_leak_test_confirms_expected_ip
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_leak_test_flags_ip_mismatch
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_leak_test_marks_unverified_on_errors
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_latency_test_parses_average_latency
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_latency_test_falls_back_when_unparsed
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_latency_test_skips_in_dry_run
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_latency_test_requires_active_connection
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_dns_diagnostics_collects_results
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_dns_diagnostics_uses_emergency_defaults_when_missing
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_run_dns_diagnostics_skips_in_dry_run
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_connection_flow_tracer.py::test_flow_tracer_records_sequence
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_db_handler.py::test_db_handler_serialises_and_recovers_bytes
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_db_handler.py::test_db_handler_batch_write_handles_bytes
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_debug_vpn_flow.py::test_diagnose_dns_retries_with_ipv4
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_cross_region_selection_never_uses_unselected_high_score
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_duplicate_ids_and_unordered_selection
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_empty_selection_does_not_fall_back
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_missing_member_is_not_replaced
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_all_selected_members_missing
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_inventory_changes_do_not_expand_membership
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_disjoint_services_within_same_region
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid0]
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid1]
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid2]
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_invalid_id_rejected[invalid3]
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_single_string_is_not_interpreted_as_collection[UK:a0]
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_single_string_is_not_interpreted_as_collection[UK:a1]
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection.py::test_inconsistent_inventory_identity_rejected
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_endpoint_selection_registry.py::test_registry_resolves_explicit_members_across_locations
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_integration.py::test_proxy_controller_integration_metrics
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_observability.py::test_prometheus_collector_renders_metrics
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_wrap_transaction_injects_defaults
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_wrap_transaction_https_metadata_defaults
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_wrap_transaction_parses_absolute_target
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_execute_transaction_records_history
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_wrap_transaction_redistributes_port
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_proxy_controller_status_flags_missing_endpoints
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_proxy_pipeline_reaches_connection_executor
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_controller.py::test_wildcard_listener_uses_configured_role_policy
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_executor.py::test_proxy_executor_dry_run_short_circuit
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_executor.py::test_proxy_executor_delegates_to_controller
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_processes_request
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_queue_drop_returns_error
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_returns_structured_error_on_failure
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_healthcheck_get_returns_status
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_healthcheck_head_is_empty
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_healthcheck_path_is_normalised
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_record_connect_metrics_success_updates_tracer
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_record_connect_metrics_failure_tracks_error
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_healthcheck_reports_degraded_status
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_proxy_listener.py::test_proxy_listener_handles_unexpected_listener_errors
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime.py::test_runtime_populates_vpn_registry_with_port_map
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime.py::test_runtime_from_config_propagates_port_map
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime.py::test_runtime_port_map_normalises_region_aliases
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime.py::test_warm_initial_connections_randomised_selection
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_uses_port_map_for_vpn_registry
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_loads_plain_credentials
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_decrypts_credentials
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_decrypts_credentials_from_file
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_from_config_preloads_credentials
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_parses_vpn_dns_fallback
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_parses_vpn_pool_roles
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_rejects_port_overrides
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_validates_role_counts
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_from_config_exposes_vpn_pool_roles
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_runtime_config.py::test_runtime_config_supports_region_agnostic_listener
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_gather_environment_snapshot_contains_expected_keys
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_verify_dependencies_handles_missing_module
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_run_pytest_suite_uses_custom_runner
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_perform_runtime_smoke_test_runs_in_dry_run_mode
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_format_functions_produce_text
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_cli_main_diagnostics_json
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_cli_main_smoke_json
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_testing_cli.py::test_cli_container_invokes_docker
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_transaction_controller.py::test_transaction_controller_success_single_attempt
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_transaction_controller.py::test_transaction_controller_retries_then_succeeds
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_transaction_controller.py::test_transaction_controller_raises_after_final_failure
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_transaction_controller.py::test_transaction_controller_enforces_timeout
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNRegistry::test_port_region_map_accepts_wildcard
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNRegistry::test_region_discovery
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNRegistry::test_role_allocations_with_sparse_inventory
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNRegistry::test_role_policy_rejects_port_overrides
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNRegistry::test_scoring_update_and_selection
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNRegistry::test_wildcard_region_merges_sorted_inventory
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNPopulator::test_flag_updates_for_missing_files
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNPopulator::test_sync_download_and_delete
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestVPNPopulator::test_verify_hash_mismatch
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestCredentialsStore::test_credentials_prefix_match
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestCredentialsStore::test_credentials_round_trip
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_vpn_utils.py::TestCredentialsStore::test_credentials_wildcard_fallback
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_wrappers.py::test_wrap_injects_metadata_and_unwrap_bytes
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_wrappers.py::test_unwrap_uses_status_code_and_handles_non_numeric_status
+PASSED ..\nexus-baseline-9bd23a3b\tests\test_wrappers.py::test_https_wrapper_sets_protocol_and_metadata_defaults
+SKIPPED [3] ..\nexus-baseline-9bd23a3b\tests\test_failure_simulation.py: Failure simulation scenarios executed in later stages
+FAILED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_probe_egress_identity_binds_interface
+FAILED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default
+FAILED ..\nexus-baseline-9bd23a3b\tests\test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag
+FAILED ..\nexus-baseline-9bd23a3b\tests\test_observability.py::test_metrics_server_serves_collector_output
+FAILED ..\nexus-baseline-9bd23a3b\tests\test_runtime.py::test_runtime_proxies_upstream_response
+5 failed, 146 passed, 3 skipped, 5 warnings in 8.85s
+Offline guard blocked events: ['subprocess.Popen', 'subprocess.Popen', 'socket.bind', 'socket.bind']
+
+EXIT_CODE=1

@@ -1,5 +1,18 @@
 # Nexus V5-integrated
 
+## Web control centre development
+
+Development continues on `feature/web-control-centre-v01`, not on the production
+runtime branch. Read [AGENTS.md](AGENTS.md), the
+[handoff](docs/web-control-centre/OPENCODE-HANDOFF.md), and the
+[active goal](docs/web-control-centre/OPENCODE-GOAL.txt).
+At each round, select the next target by the fastest verified route to usable
+software, while preserving protected requirements and operational isolation.
+This branch is not a deployment or a qualified browser product.
+The [round 03 routing receipt](docs/web-control-centre/round-03-service-routing.md)
+records integrated endpoint boundaries, replay evidence, known holds and the
+ranked route to a usable browser interface.
+
 Nexus is an asynchronous, modular transaction routing layer that accepts raw proxy traffic, wraps it into a canonical transaction envelope, executes it against VPN-backed endpoints, and records detailed telemetry for adaptive routing. The system is designed to run entirely in dry-run mode by default, making it safe to develop and exercise the full control-flow without touching the network.
 
 This document walks through the overall architecture, highlights the responsibilities of each module, and explains how to operate and extend the platform.

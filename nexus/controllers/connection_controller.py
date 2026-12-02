@@ -34,11 +34,14 @@ class ConnectionController(BaseController):
         rotation_interval: float = 60.0,
         dry_run: bool = True,
         rng: Optional[Random] = None,
+        endpoint_ids: Optional[tuple[str, ...]] = None,
     ) -> None:
         controller_name = pool_key or f"{region}:pool"
         super().__init__(name=f"ConnectionController[{controller_name}]", queue_policy=self.queue_policy, dry_run=dry_run)
         self.region = region
         self.pool_key = controller_name
+        # None retains the legacy regional pool; an explicit empty set is closed.
+        self.endpoint_ids = endpoint_ids
         self.vpn_registry = vpn_registry
         self.connection_executor = connection_executor
         self.connection_tracer = connection_tracer or ConnectionTracer(dry_run=dry_run)
@@ -114,9 +117,11 @@ class ConnectionController(BaseController):
         while attempt < transaction_retries:
             endpoint = self.select_endpoint(endpoint_attempts, per_vpn_retry)
             if not endpoint:
-                available = self.vpn_registry.get_endpoints(self.region)
+                available = self._candidate_endpoints()
                 if available:
                     message = "Endpoint retry budget exhausted"
+                elif self.endpoint_ids is not None:
+                    message = "No selected endpoints available"
                 else:
                     message = f"No endpoints configured for region '{self.region}'"
                 last_error = build_structured_error(
@@ -135,6 +140,20 @@ class ConnectionController(BaseController):
                     reason=message,
                 )
                 break
+            # Revalidate object identity at the dispatch boundary. A disk refresh
+            # can replace an object even when its stable profile ID is unchanged.
+            if not any(endpoint is candidate for candidate in self._candidate_endpoints()):
+                self._prune_cached_endpoints(self._candidate_endpoints())
+                self._update_status()
+                raise build_structured_error(
+                    endpoint=endpoint.endpoint_id,
+                    status_code=503,
+                    message="Selected endpoint is no longer available",
+                    retry_count=attempt,
+                    transaction_id=transaction_id,
+                    origin_module=self.__class__.__name__,
+                    extra={"region": self.region},
+                )
             endpoint_attempts.setdefault(endpoint.endpoint_id, 0)
             if endpoint_attempts[endpoint.endpoint_id] >= per_vpn_retry:
                 self.logger.info(
@@ -388,11 +407,28 @@ class ConnectionController(BaseController):
 
     # ------------------------------------------------------------------
     # Pool management helpers
+    def _candidate_endpoints(self) -> List[EndpointInfo]:
+        """Resolve one admissible population for every pool and dispatch path."""
+        if self.endpoint_ids is None:
+            return self.vpn_registry.get_endpoints(self.region)
+        return list(self.vpn_registry.resolve_selected_endpoints(self.endpoint_ids).endpoints)
+
+    def _prune_cached_endpoints(self, candidates: List[EndpointInfo]) -> None:
+        current = {endpoint.endpoint_id: endpoint for endpoint in candidates}
+        self._main_pool = deque(
+            endpoint for endpoint in self._main_pool
+            if current.get(endpoint.endpoint_id) is endpoint
+        )
+        if self._backup is not None and current.get(self._backup.endpoint_id) is not self._backup:
+            self._backup = None
+        if self._discovery is not None and current.get(self._discovery.endpoint_id) is not self._discovery:
+            self._discovery = None
+
     def _seed_pools(self) -> None:
         self._main_pool.clear()
         self._backup = None
         self._discovery = None
-        endpoints = self.vpn_registry.get_endpoints(self.region)
+        endpoints = self._candidate_endpoints()
         remaining = list(endpoints)
         mains: List[EndpointInfo] = []
         while len(mains) < self.role_counts.main and remaining:
@@ -408,13 +444,14 @@ class ConnectionController(BaseController):
         self._update_status()
 
     def _backfill_missing_roles(self) -> None:
+        candidates = self._candidate_endpoints()
+        self._prune_cached_endpoints(candidates)
         assigned_ids = {endpoint.endpoint_id for endpoint in self._main_pool}
         if self._backup:
             assigned_ids.add(self._backup.endpoint_id)
         if self._discovery:
             assigned_ids.add(self._discovery.endpoint_id)
 
-        candidates = self.vpn_registry.get_endpoints(self.region)
         remaining = [
             endpoint for endpoint in candidates if endpoint.endpoint_id not in assigned_ids
         ]
@@ -479,6 +516,7 @@ class ConnectionController(BaseController):
         self._main_pool = deque(limited)
 
     def _handle_pool_failure(self, endpoint: EndpointInfo) -> None:
+        self._prune_cached_endpoints(self._candidate_endpoints())
         endpoint_id = endpoint.endpoint_id
         if any(item.endpoint_id == endpoint_id for item in self._main_pool):
             self._main_pool = deque(
@@ -493,7 +531,9 @@ class ConnectionController(BaseController):
             if promoted_discovery is not None and self.role_counts.backup > 0:
                 self._backup = promoted_discovery
                 self._discovery = None
-            if self.role_counts.discovery > 0:
+            if self.role_counts.discovery > 0 and (
+                self.endpoint_ids is None or self._main_pool
+            ):
                 self._discovery = demoted
         elif self._backup and self._backup.endpoint_id == endpoint_id:
             self._backup = None
@@ -506,7 +546,7 @@ class ConnectionController(BaseController):
         self._backfill_missing_roles()
 
     def _refresh_assignments(self) -> None:
-        endpoints = self.vpn_registry.get_endpoints(self.region)
+        endpoints = self._candidate_endpoints()
         if not endpoints:
             self._main_pool.clear()
             self._backup = None

@@ -197,6 +197,10 @@ class ProxyListener:
         return await self.send_response(response_bytes)
 
     async def _handle_connect(self, request: web.Request) -> web.StreamResponse:
+        if self.controller.requires_scoped_connect(self.port):
+            raise web.HTTPServiceUnavailable(
+                reason="VPN-bound CONNECT is not yet qualified for selected endpoints"
+            )
         target = request.raw_path or request.path_qs
         try:
             host, port = self._parse_connect_target(target)
