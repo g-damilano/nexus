@@ -1,0 +1,138 @@
+{
+  "scope": "Component-only Chromium interaction tests; synthetic server projections, no live eligibility, backend or deployment claims.",
+  "chromium": "144.0.7559.96",
+  "playwright": "1.57.0",
+  "git_blobs": {
+    "endpoint-picker.js": "851927bcbf65d83ce6e8cc70a18526cc09728012",
+    "components.css": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+    "tokens.css": "b6857fdc7da4acc1f7a28007498404b3883b61ca"
+  },
+  "viewports": [
+    {
+      "viewport": [
+        320,
+        700
+      ],
+      "cases": {
+        "initial_empty": true,
+        "group_selection": true,
+        "indeterminate": true,
+        "individual_exclusion": true,
+        "focus_restored": true,
+        "mixed_regions": true,
+        "search_retains_hidden_selection": true,
+        "static_not_live_ready": true,
+        "backend_eligibility_required": true,
+        "blocked_not_selectable": true,
+        "select_all_excludes_unqualified": true,
+        "refresh_retains_intent_without_widening": true,
+        "missing_selected_visible": true,
+        "remove_missing_and_stale": true,
+        "keyboard_deselect": true,
+        "safe_text_rendering": true,
+        "long_labels_no_overflow": true,
+        "no_ready_select_all_disabled": true,
+        "no_network_or_script_errors": true
+      },
+      "passed": 19,
+      "total": 19,
+      "network_requests": 0,
+      "page_errors": 0
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "cases": {
+        "initial_empty": true,
+        "group_selection": true,
+        "indeterminate": true,
+        "individual_exclusion": true,
+        "focus_restored": true,
+        "mixed_regions": true,
+        "search_retains_hidden_selection": true,
+        "static_not_live_ready": true,
+        "backend_eligibility_required": true,
+        "blocked_not_selectable": true,
+        "select_all_excludes_unqualified": true,
+        "refresh_retains_intent_without_widening": true,
+        "missing_selected_visible": true,
+        "remove_missing_and_stale": true,
+        "keyboard_deselect": true,
+        "safe_text_rendering": true,
+        "long_labels_no_overflow": true,
+        "no_ready_select_all_disabled": true,
+        "no_network_or_script_errors": true
+      },
+      "passed": 19,
+      "total": 19,
+      "network_requests": 0,
+      "page_errors": 0
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "cases": {
+        "initial_empty": true,
+        "group_selection": true,
+        "indeterminate": true,
+        "individual_exclusion": true,
+        "focus_restored": true,
+        "mixed_regions": true,
+        "search_retains_hidden_selection": true,
+        "static_not_live_ready": true,
+        "backend_eligibility_required": true,
+        "blocked_not_selectable": true,
+        "select_all_excludes_unqualified": true,
+        "refresh_retains_intent_without_widening": true,
+        "missing_selected_visible": true,
+        "remove_missing_and_stale": true,
+        "keyboard_deselect": true,
+        "safe_text_rendering": true,
+        "long_labels_no_overflow": true,
+        "no_ready_select_all_disabled": true,
+        "no_network_or_script_errors": true
+      },
+      "passed": 19,
+      "total": 19,
+      "network_requests": 0,
+      "page_errors": 0
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "cases": {
+        "initial_empty": true,
+        "group_selection": true,
+        "indeterminate": true,
+        "individual_exclusion": true,
+        "focus_restored": true,
+        "mixed_regions": true,
+        "search_retains_hidden_selection": true,
+        "static_not_live_ready": true,
+        "backend_eligibility_required": true,
+        "blocked_not_selectable": true,
+        "select_all_excludes_unqualified": true,
+        "refresh_retains_intent_without_widening": true,
+        "missing_selected_visible": true,
+        "remove_missing_and_stale": true,
+        "keyboard_deselect": true,
+        "safe_text_rendering": true,
+        "long_labels_no_overflow": true,
+        "no_ready_select_all_disabled": true,
+        "no_network_or_script_errors": true
+      },
+      "passed": 19,
+      "total": 19,
+      "network_requests": 0,
+      "page_errors": 0
+    }
+  ],
+  "passed": 76,
+  "total": 76
+}
