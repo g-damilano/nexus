@@ -207,7 +207,15 @@
     "Empty/unconfigured, loading, operational, degraded, recovering, unavailable, stopped, unknown",
     "Long labels, error and stale edit",
     "Deployment preflight, permission failure, management bootstrap and recovery",
-    "No secrets, fake counters or dead product controls"
+    "No secrets, fake counters or dead product controls",
+    "Intentionally stopped history visually and semantically distinct from missing observations"
   ],
-  "status": "DESIGN_ASSETS_ONLY_BROWSER_NOT_RUN"
+  "status": "DESIGN_ASSETS_ONLY_BROWSER_NOT_RUN",
+  "static_source_review": {
+    "icon_symbols": 22,
+    "missing_icon_references": 0,
+    "reference_history": "Stopped distinct from unknown; per-row textual counts.",
+    "reference_status": "Inert action specimens explicitly labelled; no runtime actions.",
+    "browser": "NOT_RUN"
+  }
 }
