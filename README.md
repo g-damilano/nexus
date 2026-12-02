@@ -25,6 +25,9 @@ The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/
 
 **Development round 04:** [conservative profile inventory](https://github.com/g-damilano/nexus/blob/f37f5c3ae23f0f4ab4aca7fbcee753b2a31c5626/docs/web-control-centre/round-04-static-inventory.md) and [101 passing offline tests](https://github.com/g-damilano/nexus/blob/f37f5c3ae23f0f4ab4aca7fbcee753b2a31c5626/docs/web-control-centre/evidence/round04-inventory.log). Static validity is not live tunnel/DNS/traffic qualification. No deployment or runtime change on main.
 
+
+**Development round 05:** [credential-preserving desired configuration transactions](https://github.com/g-damilano/nexus/blob/42f69f369cc571b22401e462b7bab4324bcef03b/docs/web-control-centre/round-05-configuration-store.md) and [89 passing offline tests](https://github.com/g-damilano/nexus/blob/42f69f369cc571b22401e462b7bab4324bcef03b/docs/web-control-centre/evidence/round05-final-configuration.log). No live runtime apply; credentials and unrelated legacy settings are preserved. Protected browser bootstrap is in development; no release or production runtime change.
+
 ## Table of Contents
 
 1. [System Overview](#system-overview)
