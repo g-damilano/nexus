@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "design_version": "1.0",
+  "scope": "Token contrast calculation passed; all browser and workflow checks pending.",
+  "colors": {
+    "navy": "#193B56",
+    "teal": "#398B83",
+    "action": "#276B65",
+    "actionHover": "#205650",
+    "canvas": "#F6F8FA",
+    "surface": "#FFFFFF",
+    "text": "#253746",
+    "muted": "#526579",
+    "line": "#E0E6EB",
+    "controlBorder": "#82929F",
+    "selected": "#E8F4F2",
+    "success": "#237A57",
+    "successBg": "#E8F5EE",
+    "warning": "#9A640D",
+    "warningBg": "#FFF3DD",
+    "danger": "#B63F48",
+    "dangerBg": "#FCEDEF",
+    "neutral": "#526579",
+    "neutralBg": "#EDF1F5",
+    "info": "#245A91",
+    "infoBg": "#EAF2FB",
+    "focus": "#245A91",
+    "logBg": "#13171E",
+    "logText": "#E2E8F0",
+    "logMuted": "#A6B2C2",
+    "logInfo": "#8BC7AB",
+    "logWarn": "#EFBD67",
+    "logError": "#FF9DA7"
+  },
+  "contrast_checks": [
+    {
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 12.255,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "text",
+      "background": "canvas",
+      "ratio": 11.512,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 6.006,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "muted",
+      "background": "canvas",
+      "ratio": 5.642,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "surface",
+      "background": "action",
+      "ratio": 6.218,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "surface",
+      "background": "actionHover",
+      "ratio": 8.372,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "surface",
+      "background": "navy",
+      "ratio": 11.658,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "success",
+      "background": "successBg",
+      "ratio": 4.69,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "warning",
+      "background": "warningBg",
+      "ratio": 4.549,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "danger",
+      "background": "dangerBg",
+      "ratio": 4.876,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "neutral",
+      "background": "neutralBg",
+      "ratio": 5.292,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "info",
+      "background": "infoBg",
+      "ratio": 6.31,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "focus",
+      "background": "surface",
+      "ratio": 7.127,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "foreground": "controlBorder",
+      "background": "surface",
+      "ratio": 3.201,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "foreground": "teal",
+      "background": "surface",
+      "ratio": 4.043,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "foreground": "logText",
+      "background": "logBg",
+      "ratio": 14.572,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "logMuted",
+      "background": "logBg",
+      "ratio": 8.356,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "logInfo",
+      "background": "logBg",
+      "ratio": 9.286,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "logWarn",
+      "background": "logBg",
+      "ratio": 10.389,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "logError",
+      "background": "logBg",
+      "ratio": 9.096,
+      "minimum": 4.5,
+      "pass": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 320,
+      "height": 700
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "checks": [
+    "200% zoom; no page horizontal overflow",
+    "Keyboard-only navigation, named controls and focus return",
+    "Reduced motion",
+    "Selected group partial/indeterminate and mixed location membership",
+    "Static valid is not ready",
+    "Unknown/stale history is not operational",
+    "Desired saved versus applied versus verified",
+    "Empty/unconfigured, loading, operational, degraded, recovering, unavailable, stopped, unknown",
+    "Long labels, error and stale edit",
+    "Deployment preflight, permission failure, management bootstrap and recovery",
+    "No secrets, fake counters or dead product controls"
+  ],
+  "status": "DESIGN_ASSETS_ONLY_BROWSER_NOT_RUN"
+}

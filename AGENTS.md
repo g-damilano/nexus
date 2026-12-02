@@ -22,4 +22,8 @@ Read the pinned methodology for actual procedures and G00–G17. Use its documen
 
 Read [Deployment specification](docs/web-control-centre/DEPLOYMENT-SPECIFICATION.md). Treat the clean-host installation-to-browser-to-service journey as a protected requirement, distinct from first-run configuration. Develop the minimum real bootstrap path early alongside the existing runtime/UI work. Reuse one application and state schema; prioritize qualified Linux native and Docker/Compose, then platform installers/adapters based on evidence. Normal deployment must not require source checkout, manual Python/JSON setup or hand-written container commands; retain expert paths. Use protected first access, least privilege, persistent state, safe updates/rollback and explicit port exposure. Never reuse a fixed credential-encryption key. Packaging/testing in isolated scope is distinct from actual server provisioning, live VPN operation or release publication, which require separate authority.
 
+## Visual design baseline (mandatory)
+
+Read [Nexus design system v1.0](docs/web-control-centre/design-system/README.md) before any UI or installer work. Reuse its actual tokens, components, mark, icon sprite and reference compositions. Preserve executive/diagnostic mode hierarchy, guided endpoint selection, semantic status and progressive disclosure. Bind to real backend evidence; never ship the static reference as a working dashboard. Render and qualify actual application screens, document deviations and test accessibility and responsiveness. Positive evaluation of the prior visual concept is directional, not complete visual or functional acceptance.
+
 Launch prompt: [OPENCODE-GOAL.txt](docs/web-control-centre/OPENCODE-GOAL.txt).
