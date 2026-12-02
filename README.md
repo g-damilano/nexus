@@ -22,6 +22,9 @@ The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/
 
 **Development round 03:** [integrated service endpoint boundaries](https://github.com/g-damilano/nexus/blob/c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e/docs/web-control-centre/round-03-service-routing.md), [replay evidence](https://github.com/g-damilano/nexus/tree/c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e/docs/web-control-centre/evidence/baseline-20261202), and [active goal](https://github.com/g-damilano/nexus/blob/c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e/docs/web-control-centre/OPENCODE-GOAL.txt). Routing code is on the feature branch only. Offline regression: 227 passed, 1 pre-existing Windows failure, 3 skipped, 4 deselected. Protected management bootstrap is an early next target; no live VPN, deployment or browser-product acceptance.
 
+
+**Development round 04:** [conservative profile inventory](https://github.com/g-damilano/nexus/blob/f37f5c3ae23f0f4ab4aca7fbcee753b2a31c5626/docs/web-control-centre/round-04-static-inventory.md) and [101 passing offline tests](https://github.com/g-damilano/nexus/blob/f37f5c3ae23f0f4ab4aca7fbcee753b2a31c5626/docs/web-control-centre/evidence/round04-inventory.log). Static validity is not live tunnel/DNS/traffic qualification. No deployment or runtime change on main.
+
 ## Table of Contents
 
 1. [System Overview](#system-overview)
