@@ -8,6 +8,8 @@ This document walks through the overall architecture, highlights the responsibil
 
 The control-oriented browser interface is a design-only development increment on [`feature/web-control-centre-v01`](https://github.com/g-damilano/nexus/tree/feature/web-control-centre-v01). See the [UX specification v0.2](https://github.com/g-damilano/nexus/blob/4d90512584946651a8123a2fa3368c412c6d0a62/docs/web-control-centre-v02.md) for protected requirements, candidate workflows, architecture, development frontier and qualification holds. This does not change the current runtime or indicate implementation or release readiness.
 
+The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/blob/4c6ac5318de9473cf04c2a65f4a201473847cff9/docs/web-control-centre-endpoint-selection-v03.md) extends the service setup design with qualified profile inventory, location and individual endpoint selection, and service-scoped routing and failover.
+
 
 ---
 
