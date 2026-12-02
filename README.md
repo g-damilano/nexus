@@ -18,6 +18,8 @@ The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/
 
 **Design qualification:** [reference render and CSS repair](https://github.com/g-damilano/nexus/blob/a71376da1d0875fe9c776761368a796015f08344/docs/web-control-centre/design-system/round-06-render-qualification.md), [updated assets](https://github.com/g-damilano/nexus/tree/a71376da1d0875fe9c776761368a796015f08344/docs/web-control-centre/design-system), [replay evidence](https://github.com/g-damilano/nexus/tree/a71376da1d0875fe9c776761368a796015f08344/docs/web-control-centre/design-system/evidence). All six offline viewport stress checks pass after repair; ordinary URL loading and actual installed UI qualification remain open. No runtime change.
 
+**Endpoint selector component:** [source](https://github.com/g-damilano/nexus/blob/be054d78870d87c085d7ef8a9e22d1e01c6508d8/docs/web-control-centre/design-system/endpoint-picker.js), [integration contract](https://github.com/g-damilano/nexus/blob/be054d78870d87c085d7ef8a9e22d1e01c6508d8/docs/web-control-centre/design-system/endpoint-picker-qualification.md), and [browser test evidence](https://github.com/g-damilano/nexus/blob/be054d78870d87c085d7ef8a9e22d1e01c6508d8/docs/web-control-centre/design-system/evidence/picker-report.json). Scoped synthetic browser interactions: 76/76 checks passed at four widths; server integration and live qualification remain open.
+
 
 ---
 
