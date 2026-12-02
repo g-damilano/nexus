@@ -21,6 +21,7 @@ except Exception:  # pragma: no cover - runtime_config not available during docs
 
 from nexus.config import PROXY_PORTS, REGIONS_DIR
 from .logger import get_logger
+from .endpoint_selection import EndpointSelection, resolve_explicit_endpoints
 
 
 @dataclass(slots=True)
@@ -207,6 +208,18 @@ class VPNRegistry:
         if ordered:
             endpoints.sort(key=lambda endpoint: endpoint.current_score, reverse=True)
         return endpoints
+
+    def resolve_selected_endpoints(
+        self, endpoint_ids: Iterable[str], *, ordered: bool = True
+    ) -> EndpointSelection[EndpointInfo]:
+        """Resolve explicit membership across locations, without fallback.
+
+        This is an inventory lookup, not proof of tunnel viability. Existing
+        region-based callers remain unchanged until service routing is qualified.
+        """
+        return resolve_explicit_endpoints(
+            self._endpoint_index, endpoint_ids, ordered=ordered
+        )
 
     def resolve_region_for_port(self, port: int) -> Optional[str]:
         return self.port_region_map.get(port)
