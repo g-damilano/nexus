@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_EARLY_IMMUTABLE_ARTIFACT_READY; BEFORE_BROAD_AFFECTED_REGRESSION",
+  "source_commit": "ef55842c75b401aedaf327fa194ca68d44ced0ff",
+  "application": "candidate1-custody.json",
+  "source_blob_proof_sha256": "24756cd4b25a7dbf6c8d3f3b2782aa7c3d9adfb1207d49f95e8f8a03b17d9cc2",
+  "all2602_raw_Git_before_build_and_clean_source_before_after": true,
+  "raw92_src_root_wheel_installed_and5_entries": true,
+  "minimum_installed_population": "30 passed in8.48s; exit0; zero offline guard events",
+  "first_installed_population": "30 passed in8.28s, exit0, zero guard events; then source population check failed on generated pytest cache, preserved not erased",
+  "original_source_cache_extra": {
+    "source": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-source",
+    "tracked2602_bytes_unchanged": true,
+    "extra_paths": {
+      ".pytest_cache/.gitignore": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+      ".pytest_cache/CACHEDIR.TAG": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+      ".pytest_cache/README.md": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      ".pytest_cache/v/cache/nodeids": "a130392b3dbe2dac986aa85bfba244db16c53f41dfd03ad12a83b20462be9f52"
+    },
+    "disposition": "Retained first postflight failure; no cache removed or comparison weakened"
+  },
+  "capacity": {
+    "scripts/egress_binding_installed_core.py": "5e43ddb85d8c5019fa4a3711c0d5ba3e6c567773add95852c78d06e910ae6942",
+    "scripts/egress_binding_custody.py": "229d67af8b686be2051fc64a9f1241e7d10ddd6e98c9ebfb2ad4070b48fb2043"
+  },
+  "installed_command": "F:/GitHub/nexus/.venv/Scripts/python.exe -P scripts/egress_binding_installed_core.py --source G:/NexusQualification/egress-binding-truth-runtime/candidate1-source-raw --installed G:/NexusQualification/egress-binding-truth-runtime/candidate1-installed --counterexample G:/NexusQualification/egress-binding-observation-v1/test_unbound_diagnostic_truth.py",
+  "installed_test_cache": "G:/NexusQualification/egress-binding-truth-runtime/test-cache/installed-core; original pytest plugin/oracles and audit guard unchanged",
+  "reconstruction": "git -c safe.directory=ROOT -c core.commitGraph=false -c core.autocrlf=false -c core.eol=lf archive --format=zip SOURCE_COMMIT; compare each raw blob identity before build from disposable copy",
+  "attempts": [
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-build.log",
+      "sha256": "20a8b6414608a64aeca86e3930339561fffeedf47ead740481a2b8fbc442ff31"
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-custody-after.log",
+      "sha256": "15cf8aa745db8230d44fd2c1f36779dbc32c6188881f2759744b0552cd238d01",
+      "disposition": "RETAINED_POSTFLIGHT_SOURCE_POPULATION_FAILURE",
+      "failure_tail": "    print(json.dumps(verify(args.runtime.resolve(), args.root.resolve()), indent=2))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\NexusQualification\\egress-binding-truth-v1\\scripts\\egress_binding_custody.py\", line 18, in verify\n    assert {p.relative_to(source).as_posix() for p in source.rglob(\"*\") if p.is_file()} == set(proof[\"files\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-custody-before.log",
+      "sha256": "5bdce29b10323ec81238f9d6a81fbba0b946a64a683da655e9dad4c5fc5e8bc6"
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-install.log",
+      "sha256": "7d12a4f65fe3f3375de2007510a364f14e642e1a76711028ff345c2f4b0748ee"
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-installed-core-raw.log",
+      "sha256": "25e547a83e61c3d1ff50c872a9050991aa1815e2907bc1fad6aad0de5779b2cb",
+      "summary": "30 passed in 8.48s",
+      "guard_footer": "zero_events",
+      "node_outcomes": [
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[missing_option-binding_option_unavailable-unbound] PASSED [  3%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[no_interface-missing_interface-unbound] PASSED [  6%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unsupported-binding_unsupported-unbound] PASSED [ 10%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[denied-interface_binding_failed-unbound] PASSED [ 13%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[request_binding_error-interface_binding_failed-unbound] PASSED [ 16%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[not_invoked-binding_not_observed-unknown] PASSED [ 20%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[http_error-http_success_unverified-bound] PASSED [ 23%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unknown_expected-expected_ip_unknown-bound] PASSED [ 26%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_supported_success_requires_actual_fake_socket_binding_and_HTTP_match PASSED [ 30%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[request_error-egress_unverified-egress_unverified] PASSED [ 33%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[connector_typeerror-unexpected_exception-probe_error] PASSED [ 36%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[mismatch-ip_mismatch-ip_mismatch] PASSED [ 40%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[dry_run] PASSED [ 43%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_connection] PASSED [ 46%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_probes] PASSED [ 50%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_conflict-conflicting_observations] PASSED [ 53%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_fallback-interface_binding_failed] PASSED [ 56%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[valid] PASSED [ 60%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[legacy_only] PASSED [ 63%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[identity_verified] PASSED [ 66%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[binding_status] PASSED [ 70%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[verification_scope] PASSED [ 73%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[unverified_reason] PASSED [ 76%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[probe_binding] PASSED [ 80%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[http_success] PASSED [ 83%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[socket_count] PASSED [ 86%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[truthy_flag] PASSED [ 90%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[skipped] PASSED [ 93%]",
+        "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_probe_egress_identity_binds_interface PASSED [ 96%]",
+        "..\\..\\..\\candidate1-source-raw::test_unbound_matching_ip_is_not_logged_as_verified_tunnel PASSED [100%]"
+      ]
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-installed-core.log",
+      "sha256": "ae0dd0019ce0f60b7122160aadc859bc7f7bea718d914293f4645497ffee77e4",
+      "summary": "30 passed in 8.28s",
+      "guard_footer": "zero_events",
+      "node_outcomes": [
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[missing_option-binding_option_unavailable-unbound] PASSED [  3%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[no_interface-missing_interface-unbound] PASSED [  6%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unsupported-binding_unsupported-unbound] PASSED [ 10%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[denied-interface_binding_failed-unbound] PASSED [ 13%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[request_binding_error-interface_binding_failed-unbound] PASSED [ 16%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[not_invoked-binding_not_observed-unknown] PASSED [ 20%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[http_error-http_success_unverified-bound] PASSED [ 23%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unknown_expected-expected_ip_unknown-bound] PASSED [ 26%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_supported_success_requires_actual_fake_socket_binding_and_HTTP_match PASSED [ 30%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[request_error-egress_unverified-egress_unverified] PASSED [ 33%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[connector_typeerror-unexpected_exception-probe_error] PASSED [ 36%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[mismatch-ip_mismatch-ip_mismatch] PASSED [ 40%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[dry_run] PASSED [ 43%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_connection] PASSED [ 46%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_probes] PASSED [ 50%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_conflict-conflicting_observations] PASSED [ 53%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_fallback-interface_binding_failed] PASSED [ 56%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[valid] PASSED [ 60%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[legacy_only] PASSED [ 63%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[identity_verified] PASSED [ 66%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[binding_status] PASSED [ 70%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[verification_scope] PASSED [ 73%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[unverified_reason] PASSED [ 76%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[probe_binding] PASSED [ 80%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[http_success] PASSED [ 83%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[socket_count] PASSED [ 86%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[truthy_flag] PASSED [ 90%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[skipped] PASSED [ 93%]",
+        "..\\..\\..\\candidate1-source\\tests\\test_connection_executor.py::test_probe_egress_identity_binds_interface PASSED [ 96%]",
+        "..\\..\\..\\candidate1-source::test_unbound_matching_ip_is_not_logged_as_verified_tunnel PASSED [100%]"
+      ]
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-materialize.log",
+      "sha256": "c12d13ad1152c9325a991295826bae1a1d4a95a461213c82a719c02a949040ed"
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-raw-custody-after.log",
+      "sha256": "6da090554cc61c4a3871ee5072fb9ca11a62e5e947e2f8c798f8ebddb7e5bb75"
+    },
+    {
+      "log": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-raw-custody-before.log",
+      "sha256": "6da090554cc61c4a3871ee5072fb9ca11a62e5e947e2f8c798f8ebddb7e5bb75"
+    }
+  ],
+  "limits": [
+    "No real supported-host socket/interface binding/Linux qualification",
+    "Core unit capability/socket/session simulation only; no real DNS/traffic/process/probe/VPN",
+    "No browser1194/full2499/Docker/native114/GUI/other owner/live/global dependency work",
+    "Broad affected regression not yet executed; merge after Stage07/parent independent evaluation remains held"
+  ]
+}
