@@ -1,0 +1,410 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "commit": "48cf5cc946dfb9ec10222896965469f560eba8da",
+  "parent": "229fa22ccee99e48f6fb68ac5c61100d182909ff",
+  "changed_paths": [
+    {
+      "path": "docs/web-control-centre/INDEX.md",
+      "blob": "cf1756b6ae361b80eb9791dfd750f0ca5eb77b62",
+      "sha256": "b6f166c1847f2e33951d42d6d2ac630a6d51fb5bc2b834f7716b747f88cfc3da",
+      "bytes": 7050,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/accounts-1440x900-accounts.json",
+      "blob": "1cbbb7b9218e7bda0df4a772c0770ed5439e4b3b",
+      "sha256": "9aabba9ae8fc9e0bb187e137b7c9dc8a4ce96ba98c59ad72dd08196160227930",
+      "bytes": 7339,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/accounts-1440x900-accounts.png",
+      "blob": "5058ddd07d7bb4be090393dc9988d64514edfb7c",
+      "sha256": "178725f52839ff952c367ca0eca3ba9cc7b489f2e3af488526433833ce1c31b6",
+      "bytes": 66492,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/accounts-360x800-accounts.json",
+      "blob": "f979eb5d3dddc6dfbe1ee3c47f66390b8ec254d1",
+      "sha256": "6d092c26edcfc527157034321ea1f6929a5f34e04691bc42604565010033ce3b",
+      "bytes": 7328,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/accounts-360x800-accounts.png",
+      "blob": "ce91a1cab731457cd2088e8d00e5dd8172f1a9c8",
+      "sha256": "4e80339b551e4e5ad3a87996d403413f51c75345ebdab153159da423bb4b905e",
+      "bytes": 39051,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/accounts-768x1024-accounts.json",
+      "blob": "0055ce53b511b25b0358f9d23a6f93d45ab21b9c",
+      "sha256": "b8e63236b2f34cfd33c6a25a7fabe4242457e02d9129daf0d1787dde2e7dbaf6",
+      "bytes": 7338,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/accounts-768x1024-accounts.png",
+      "blob": "da8a0ee7945bbb1c09d41bcadd04014b41fd2ac6",
+      "sha256": "8dc5aa824039b89effd86fc95bf92d227c8b54c2e73c1869fc26e32244e28ad3",
+      "bytes": 71413,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/accounts-browser.json",
+      "blob": "a38d9812298f12ffdc569d9df63711aa8fe2d345",
+      "sha256": "522e1996af354f4e7d0a6a4b3285efe85892024631b73e5739137a898666860d",
+      "bytes": 1979,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/baseline.log",
+      "blob": "569c8f2004e980d35baac2b4f80699d9e0f5745f",
+      "sha256": "c63b4acf30dfcc4551a75ba9ee04952674f573e680d5f592e1187275c462f3d8",
+      "bytes": 1466,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/browser-artifacts.json",
+      "blob": "473e487baf920d92781407934b518d6911b01ea1",
+      "sha256": "4b7c6086f656549bf15922fc5b6c1c5562603cd650f4a4bfdc56ceb3d7b1707b",
+      "bytes": 3622,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/compatibility-browser.json",
+      "blob": "4543dcf6ede35ef71b8cda2971446a03a991c75c",
+      "sha256": "c205a0a9861a255cbd47a2232fe02259d8cb595178f4c3a5d1d822019a46eb21",
+      "bytes": 5494,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-1440x900-control-full.png",
+      "blob": "1478cc9e22bb483e06352eab6f5ab0ae093b981f",
+      "sha256": "db0271f34255dfd5fbfc2a96f0df24ccc24dba1ed1854ee057c2671772658b3d",
+      "bytes": 188959,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-1440x900-control.json",
+      "blob": "64180b2b96a94826489f9075ba8a05f1f6328e27",
+      "sha256": "f50985e0905def96e67fae8bd9b507b96fe4424969f34d99756ce5ebb7862652",
+      "bytes": 8626,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-1440x900-control.png",
+      "blob": "5386eef3a0a17895a28b900564db23577a9be99c",
+      "sha256": "8250447832076be1e91160099fafaae3b0b9a5f30d2616522919d93f5e7ee21b",
+      "bytes": 68780,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-1440x900-stop-review-full.png",
+      "blob": "4f5edb4781773670c07a547e5b945ec642774691",
+      "sha256": "71a3368914f5553eefbab91b35044d468dc72581fce7a3d381330b1e4d1881cd",
+      "bytes": 212938,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-1440x900-stop-review.json",
+      "blob": "b1365a8a8383914646c9aed9e326d9267024c404",
+      "sha256": "387a68cd93fa39e1b2b81a352bbc1d82ab259d0b009079cdc1ed6ecdc25594fe",
+      "bytes": 9138,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-1440x900-stop-review.png",
+      "blob": "08362bc7ca8c776b017b5ee844c9498904dd8139",
+      "sha256": "699e0a6b85d32afc3cf823d8d6225f4a765ce1e97eb5b5334dbd1c4dfa8ffbac",
+      "bytes": 94587,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-360x800-control-full.png",
+      "blob": "5c64b7ab88807facb835ecb1d58a5f492367f006",
+      "sha256": "98a3e80a476f51b5c41566a657a3831ad8d0148bd55b96816422a00af7a5d494",
+      "bytes": 171292,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-360x800-control.json",
+      "blob": "c8d29c0ea3fe4e9b50efdcc7270fe32a2a47f690",
+      "sha256": "f43ca4bda2a46f81b7148e5f451ca388cdfe1e3f66dd5d6a3eaf9136a1ffca78",
+      "bytes": 8615,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-360x800-control.png",
+      "blob": "57d2ef6c7c2fcb3f3b9649401ebc36385a492cdd",
+      "sha256": "4057dd7c3c94a7e272ad8ce17658906c15d55ac7f27d33c3500c3aca202a151a",
+      "bytes": 34502,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-360x800-stop-review-full.png",
+      "blob": "91fcf5e292c4c0d20e47e604838ecdb63493e5be",
+      "sha256": "0c9dc765297ec424248647f3a1d0fb5a40a87b15adf3b8453c3185084a05f4b0",
+      "bytes": 175739,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-360x800-stop-review.json",
+      "blob": "dae79307a2975c0f07f2fd60d3d17f0c1a394012",
+      "sha256": "f2066d522b9223478ed2b2da63cb5d95e2fd1248f6403204c0bc587f0347b1ee",
+      "bytes": 9127,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-360x800-stop-review.png",
+      "blob": "f396fa7a2496b84b9f5ea969c1d6cdfcc929d8c3",
+      "sha256": "b287fa814f8cb49f7fb56e171160557a2128b52928af716589b359a2c57a9d9b",
+      "bytes": 43896,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-768x1024-control-full.png",
+      "blob": "c05ff6223f8b4415e3dda96d30955f5a9be39b8d",
+      "sha256": "19309fda3e47aca2459f9e4f07ec9044cce2c75bce52e86924e7def2293f39dc",
+      "bytes": 182487,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-768x1024-control.json",
+      "blob": "4fe75fb293ef3d1fc37b241b1067563ec8e8acea",
+      "sha256": "5d961a16e1d456e124b546e9fc869bf2a16eb031cd983caa4f674fc5c485191a",
+      "bytes": 8625,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-768x1024-control.png",
+      "blob": "0f1904517ce440ed736cfeec698e5ed9723461a7",
+      "sha256": "737f2dd0b8419cb952417bd6185c85641f65e44711b717d93553bc52315ce567",
+      "bytes": 66311,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-768x1024-stop-review-full.png",
+      "blob": "894e6aee6d2e5b8779fa6bdef45f1b455ea69dd8",
+      "sha256": "b165b3ef227ae599a6c9779c4a039c0e6afc94af6b03e7be83de34f8bf094d90",
+      "bytes": 182737,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-768x1024-stop-review.json",
+      "blob": "6f7d5f628cefa52238ee6b91772c35118dd8bbfd",
+      "sha256": "4fb1516e135cf7af8de63d8a40cda2a5a6ccc987c403d3e8b266810ca2a0d707",
+      "bytes": 9137,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-768x1024-stop-review.png",
+      "blob": "85270ac2b6cb25af497ae036b8570712e493ce75",
+      "sha256": "c788d4bcc4be2bc1a8b21f9fe632754cdd6982f85791584d06bb9d504a9c639d",
+      "bytes": 65627,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/control-browser.json",
+      "blob": "b84b0c67375f90b96f138c3e63e0e8fd13b7f003",
+      "sha256": "646fc296d94d52273a8d40ca7a432cf22ed5cfbc1fb8a694c09c3e653ca4fdec",
+      "bytes": 9361,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/final-installed.log",
+      "blob": "8aeb492de039e413079bc948d6667f0e183c7990",
+      "sha256": "cfc111666d7976b813d0ff824ebcf5753c2f32f24fcbafdb1a384e1bd1a7148c",
+      "bytes": 2172,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/final-package.json",
+      "blob": "271fdef7043361fd570f69417f0239e1f10c1ef9",
+      "sha256": "72256bbb3cfbed118db1f92b010900dfef2d757736eca88f40915ae468349562",
+      "bytes": 1168,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/final-population.json",
+      "blob": "d9397b13ca65c36a7401eb4d75ae6f88c6efb370",
+      "sha256": "8b42141da77172d4805902a871f557576eaf7518ace8c2593b4f032349f4d9be",
+      "bytes": 147836,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/final-regression.log",
+      "blob": "31641e0a9fe42c5ccda6c5873c5a04ac7fc0d8cf",
+      "sha256": "44ef17aba88ea4b179d78a8a02873bf18512107983e4a761eb8804645c4c111d",
+      "bytes": 4050,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round11/initial-integrated.log",
+      "blob": "e5ec60ca500fc4c42589edd128bc4b8f5b644ee8",
+      "sha256": "9afa7bfe38b0e9e113d752c2dff34eb940641dc8ab8934f3fa0b22aaf35a2a2e",
+      "bytes": 1294,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-11-accounts-integration.md",
+      "blob": "290b1b686547eb9b14fd80daa8bb5d103a5d317c",
+      "sha256": "6ddcd077a22cd14a8ee504175bd6143d4e982011a3daa9099c0780e7ddbb50f4",
+      "bytes": 15282,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/accounts.py",
+      "blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+      "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "bytes": 10031,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/integration.py",
+      "blob": "ce683c65f698b347fca5de16f3ebf604b67877f3",
+      "sha256": "94064ef1971d611899ac38981728b6cad45ac02486bda371b45ed4496b1ef278",
+      "bytes": 11034,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/server.py",
+      "blob": "033edc7995c1bf17be8d3748a9daaafed29b437f",
+      "sha256": "c96cf4a897ddcba1038f2d124fd94e05b20947c2375e3bc9d0241f622435844e",
+      "bytes": 19308,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/static/app.js",
+      "blob": "a306553b07df77d730186aa3dca17aa9fbf2a534",
+      "sha256": "d8d6f992d24e4c2752cdf99cc3b68eb32c7e7ddd18be5ffdc4cb72d3f9f1285d",
+      "bytes": 45740,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/static/index.html",
+      "blob": "f6418735559e535b110faebfb750ae2dc72d428d",
+      "sha256": "fa7028b379ce3f35245579c0591d894ba345810046de160b94648318978f2bb7",
+      "bytes": 12225,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/runtime.py",
+      "blob": "edbcf8e1cfd2d725cc6460761f5b2ca461073de4",
+      "sha256": "ad0a343f7e8c0b7930a7e83a1a0f8c145462df2b8cfbacf2cc50ec5384c0e107",
+      "bytes": 34382,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/runtime_config.py",
+      "blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "bytes": 21075,
+      "readback": "PASS"
+    },
+    {
+      "path": "scripts/management_accounts_browser.py",
+      "blob": "cc4551a401f455b30e33bf31eaae5ef3654b5373",
+      "sha256": "91182e6f1ab41e332bef32a8a21ed2ba9a8584908bd2c19e6be9071ed92f1290",
+      "bytes": 11845,
+      "readback": "PASS"
+    },
+    {
+      "path": "scripts/management_control_browser.py",
+      "blob": "fbcfe757c6f3c8cf4fba914d5deb5af827ed973b",
+      "sha256": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+      "bytes": 26213,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/accounts.py",
+      "blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+      "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "bytes": 10031,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/integration.py",
+      "blob": "ce683c65f698b347fca5de16f3ebf604b67877f3",
+      "sha256": "94064ef1971d611899ac38981728b6cad45ac02486bda371b45ed4496b1ef278",
+      "bytes": 11034,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/server.py",
+      "blob": "033edc7995c1bf17be8d3748a9daaafed29b437f",
+      "sha256": "c96cf4a897ddcba1038f2d124fd94e05b20947c2375e3bc9d0241f622435844e",
+      "bytes": 19308,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/static/app.js",
+      "blob": "a306553b07df77d730186aa3dca17aa9fbf2a534",
+      "sha256": "d8d6f992d24e4c2752cdf99cc3b68eb32c7e7ddd18be5ffdc4cb72d3f9f1285d",
+      "bytes": 45740,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/static/index.html",
+      "blob": "f6418735559e535b110faebfb750ae2dc72d428d",
+      "sha256": "fa7028b379ce3f35245579c0591d894ba345810046de160b94648318978f2bb7",
+      "bytes": 12225,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/runtime.py",
+      "blob": "edbcf8e1cfd2d725cc6460761f5b2ca461073de4",
+      "sha256": "ad0a343f7e8c0b7930a7e83a1a0f8c145462df2b8cfbacf2cc50ec5384c0e107",
+      "bytes": 34382,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/runtime_config.py",
+      "blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "bytes": 21075,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_accounts.py",
+      "blob": "6950fc10c8216b9f124cad4a5d66c2ea60cf5dc3",
+      "sha256": "7d26f256ba53c8ad4115b8f82e8a1807955c06e5611e4760aed03d056832a3f3",
+      "bytes": 14097,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_accounts_http.py",
+      "blob": "f2be77261c31075eb44af0b8ee49a032a1242445",
+      "sha256": "302d92740dbf63111dc12cbb7d612ae4c8171eee56982972badf051fb1519f9a",
+      "bytes": 10613,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_accounts_integration.py",
+      "blob": "66ce1dbf327e48866697f3171878ef59c0026519",
+      "sha256": "0ff0a18f4266c456f53d4da59dae4f58b7c2ce0af7d5701428cbeb0b4e826dd7",
+      "bytes": 7733,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_accounts_review.py",
+      "blob": "c834e41396a0bef0f3f26496610733885fd12b9a",
+      "sha256": "0893fef7780b1cd71f42975e87ac9a44ffcb20e149ea6aa6e0ead1c680952f9c",
+      "bytes": 13143,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_integration.py",
+      "blob": "6cbc40b36f6f1b58e7ba2a64f9a4811023728f87",
+      "sha256": "e0e11ba3696d710d0519333ac6631a87770a80c04f75db391ed0c5d3359cf9ce",
+      "bytes": 17759,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "8c4d083c04d09b709025d415e348e6b20896407d",
+  "unique_remote_blobs": 50,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}
