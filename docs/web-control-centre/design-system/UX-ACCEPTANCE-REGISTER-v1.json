@@ -317,7 +317,9 @@
       ],
       "scenario": "Open editor from specific service, edit port, navigate status and resume.",
       "oracle": "One draft and target preserved, irrelevant forms hidden, no mutation on navigation.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/candidate5-custody.json", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Producer final installed candidate5 matrix passes48, including exact same draft/target/fields/members/base revision through Status, Back/Resume and library, native hidden overview plus actual AX tree and keyboard checks, zero navigation mutations. Independent final artifact, combined genuine200%, integration/publication remain separate gates. No full focused-editor or stage05 closure."
     },
     {
       "id": "E02",
@@ -332,7 +334,9 @@
       ],
       "scenario": "Dirty draft, Back, Cancel, another editor, session expiry/sign-out.",
       "oracle": "No silent discard; explicit choice and safe authorized scope; secret/previews cleared, no replay.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Actual producer dirty discard rejection/acceptance, real409, read failure, retained Stop reachability and transport failure tasks pass. Six real auth-boundary flows pass36 checks; actual server500 passes5 including exact draft/config preservation and no duplicate save. Auth loss centrally clears drafts/fields/secrets/previews with generic visible loss notice; no unproved cross-reauth restoration. Original unsafe-retention assertion failure retained separately from stronger policy-adapted compatibility. Independent/integration/publication pending; stage05 reconciliation remains mandatory."
     },
     {
       "id": "E03",
@@ -347,7 +351,9 @@
       ],
       "scenario": "Simple edit and guided new service; inspect save and HTTP calls.",
       "oracle": "No redundant required steps; review exact intent; no runtime action on save; port suggestion not false OS claim.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Candidate5 actual canonical HTTP exact PUT/POST/CAS bodies and persisted mixed membership pass, with unrelated desired fields preserved and zero activation. Simple port edit stays on one existing form with explicit Save, no wizard/activation screen. Original smoke/editor source assertions pass unchanged, with3 extra persisted/runtime checks. All92 package pairs and all5 correct console registrations verified; installed1194 passes. Independent/combined/publication gates pending."
     },
     {
       "id": "E04",
@@ -360,7 +366,9 @@
       ],
       "scenario": "Keyboard and mobile editor with contextual import/recovery.",
       "oracle": "Focus logical, hidden forms not focusable, Save/Cancel reachable, exact origin/fallback return.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Installed 320/360/768/1440 short/long editor renders pass names/44px targets/overflow; actual Tab walk, AX exclusion, field Enter rejection, hidden form submission rejection, visible Back/Resume/import return and Save/Cancel exact target checks pass. Retained cleanup stays reachable after Back under failed reads. Frozen prior assertions retained with documented visible navigation adaptations where inline layout no longer applies. Parent owns genuine200% and full integrated source; full accessibility/human acceptance not inferred."
     },
     {
       "id": "P01",

@@ -1,0 +1,45 @@
+python.exe : Traceback (most recent call last):
+At line:1 char:1755
++ ... arding')) { & F:/GitHub/nexus/.venv/Scripts/python.exe -P -m scripts. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_workspace_browser.py", line 669, in <module>
+    print(asyncio.run(compatibility(args) if args.compatibility else run(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in 
+run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_workspace_browser.py", line 652, in compatibility
+    return await run(args, fixture_class=getattr(module, fixture_name), exercise_case=wrapped)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_diagnostics_browser.py", line 168, in run
+    scenarios, captures = await exercise_case(cdp, fixture, output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_workspace_browser.py", line 635, in wrapped
+    result = await original(adapter, fixture, output)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_archive_custody_browser.py", line 13, in exercise
+    scenarios, captures = await history_exercise(cdp, fixture, output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_history_recovery_browser.py", line 77, in exercise
+    envelope = json.loads(backup.read_bytes())
+                          ^^^^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'G:\\NexusQualification\\ux-stage03-runtime\\Temp\\opencode\\nexus-diagn
+ostics-browser-66j3zz5m\\owned-downloads\\nexus-history.nxbak'

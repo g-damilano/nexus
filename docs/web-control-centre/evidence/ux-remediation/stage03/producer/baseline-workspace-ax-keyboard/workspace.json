@@ -1,0 +1,605 @@
+{
+  "baseline": true,
+  "results": {
+    "E04_no_draft_has_no_enabled_hidden_Save": false,
+    "E01_focused_editor_hides_overview_and_unrelated_forms": false,
+    "E01_immutable_base_and_target_captured": false,
+    "E04_unrelated_overview_absent_from_actual_AX_tree": false,
+    "E04_keyboard_Tab_walk_never_enters_hidden_task_controls": false,
+    "E01_status_hides_editor_and_preserves_same_reference": true,
+    "E01_return_overview_has_resume_and_dirty_indicator": false,
+    "E01_resume_exact_target_fields_membership_revision": true,
+    "E01_resume_preserves_same_authoritative_draft": true,
+    "E02_back_preserves_draft_no_discard_decision": false,
+    "E02_rejected_other_editor_changes_nothing": true,
+    "E02_incompatible_editor_requires_explicit_discard_decision": true,
+    "E02_cancel_rejected_preserves_exact_draft": true,
+    "E02_rejected_cancel_focus_stays_in_editor": true,
+    "E02_rejected_signout_preserves_authorized_exact_draft": true,
+    "E02_rejected_signout_no_auth_mutation": true,
+    "E01_navigation_configuration_bytes_unchanged": true,
+    "E01_navigation_zero_mutation_HTTP": true,
+    "E01_navigation_zero_runtime_calls": true,
+    "E04_contextual_library_hides_editor_and_overview": false,
+    "E04_library_detour_exact_draft": true,
+    "E04_editor_import_focus_visible_in_one_existing_form": true,
+    "E04_import_return_exact_draft": true,
+    "E04_import_return_focus_visible_search": true,
+    "E04_search_Enter_does_not_submit_or_plan": false,
+    "E04_port_field_Enter_does_not_submit_or_plan": false,
+    "E04_hidden_service_form_cannot_submit": false,
+    "E04_cancel_returns_exact_visible_origin": true,
+    "E02_accepted_incompatible_editor_replaces_only_after_discard": false,
+    "E03_simple_edit_one_explicit_exact_PUT": true,
+    "E03_simple_edit_actual_desired_roundtrip": true,
+    "E03_save_returns_exact_origin_and_desired_only_message": true,
+    "E03_edit_save_zero_runtime_actions": true,
+    "E03_new_service_config_only_port_suggestion": true,
+    "E03_create_one_exact_POST_no_activation_step": true,
+    "E03_create_actual_mixed_members_preserve_unrelated": true,
+    "E02_real_409_preserves_exact_base_and_draft": true,
+    "E02_real_409_stale_save_fenced_no_retry": true,
+    "E02_retained_Stop_reachable_after_back_with_read_failures": true,
+    "E02_read_failures_resume_exact_draft": true,
+    "E02_failed_save_preserves_exact_draft": true,
+    "E02_uncertain_save_blocks_duplicate_mutation": false,
+    "E02_uncertainty_refresh_retains_exact_draft_and_fence_no_retry": false,
+    "E02_auth_loss_clears_draft_fields_secrets_previews": false,
+    "E02_auth_loss_notice_visible_generic_no_false_retention": false,
+    "E02_reauth_does_not_restore_or_replay_prior_draft": false,
+    "E02_reauth_zero_runtime_replay": true,
+    "E04_viewports_named_controls_targets_no_overflow": true
+  },
+  "evidence": {
+    "initial_dirty": {
+      "id": "browser-service",
+      "port": "19091",
+      "members": [
+        "east:alpha"
+      ],
+      "revision": "798ecc1aaf2b5425f7ee1a164622e823107b9b7a02615d5f36f7b27c52bbb5d6",
+      "target": "browser-service",
+      "dirty": true
+    },
+    "keyboard_walk": [
+      {
+        "id": "editor-import",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "service-id",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "port",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "save",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "cancel-edit",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": true
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "control-tab",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "status-tab",
+        "visible": true,
+        "unrelated": false
+      },
+      {
+        "id": "advanced",
+        "visible": true,
+        "unrelated": false
+      }
+    ],
+    "calls": [
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "body": {
+          "service_id": "browser-service",
+          "port": 19091,
+          "endpoint_ids": [
+            "east:alpha"
+          ],
+          "expected_revision": "798ecc1aaf2b5425f7ee1a164622e823107b9b7a02615d5f36f7b27c52bbb5d6",
+          "region": "east"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "body": {
+          "service_id": "browser-service",
+          "port": 19091,
+          "endpoint_ids": [
+            "east:alpha"
+          ],
+          "expected_revision": "88c3126eceaa299b5279bcfa85246bcf8d49b0257ae90d7e7587db0f95bb7fcd",
+          "region": "east"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "body": {
+          "service_id": "browser-service",
+          "port": 19091,
+          "endpoint_ids": [
+            "east:alpha"
+          ],
+          "expected_revision": "438fd5f14dde4fa0d329e6ff182ebf7718c43a9f44e360953b6b3b71066e3df4",
+          "region": "east"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "body": {
+          "service_id": "workspace-other-long-identity-long-identity-long-identity-long-identity-long-identity-",
+          "port": 19092,
+          "endpoint_ids": [
+            "west:beta"
+          ],
+          "expected_revision": "5b50fd78c05794975ef3ce67ffd6e01cd6e89a92c603161584d8b7db814ecfaa",
+          "region": "west"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "POST",
+        "body": {
+          "service_id": "workspace-created",
+          "port": 19093,
+          "endpoint_ids": [
+            "east:alpha",
+            "west:beta"
+          ],
+          "expected_revision": "2d0d244dbbadf23861ab9886c66ee3e8f1df15948f67d971d67800546972eaa4",
+          "region": "*"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "body": {
+          "service_id": "browser-service",
+          "port": 19094,
+          "endpoint_ids": [
+            "east:alpha"
+          ],
+          "expected_revision": "d80c453e03c9704336aadf2d27d288f006843a1960e0a17aaff10d8112f43d5b",
+          "region": "east"
+        },
+        "status": 409
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 500
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "body": {
+          "expected_revision": "809d4861d7f8b97fffe9cd99c76677f2390668365ac02e802a33b06072cfe1df",
+          "service_id": "browser-service",
+          "port": 19096,
+          "endpoint_ids": [
+            "east:alpha"
+          ],
+          "region": "east"
+        },
+        "synthetic_transport_rejected": true
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/logout",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "path": "/api/login",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "decisions": [
+      "Discard the current unsaved service draft?",
+      "Discard unsaved changes?",
+      "Sign out and discard the unsaved draft?",
+      "Discard unsaved changes?",
+      "Discard the current unsaved service draft?",
+      "Discard unsaved changes?",
+      "Discard unsaved changes?",
+      "Discard unsaved changes?"
+    ],
+    "runtime_requests": [],
+    "adapter_calls": [
+      {
+        "action": "start",
+        "service_id": "browser-service"
+      }
+    ],
+    "initial_config_sha256": "798ecc1aaf2b5425f7ee1a164622e823107b9b7a02615d5f36f7b27c52bbb5d6",
+    "final_service_intent": {
+      "19091": {
+        "service_id": "browser-service",
+        "desired_revision": 4,
+        "applied_revision": null,
+        "endpoint_ids": [
+          "east:alpha"
+        ]
+      },
+      "19092": {
+        "service_id": "workspace-other-long-identity-long-identity-long-identity-long-identity-long-identity-",
+        "desired_revision": 2,
+        "applied_revision": null,
+        "endpoint_ids": [
+          "west:beta"
+        ]
+      },
+      "19093": {
+        "service_id": "workspace-created",
+        "desired_revision": 1,
+        "applied_revision": null,
+        "endpoint_ids": [
+          "east:alpha",
+          "west:beta"
+        ]
+      }
+    },
+    "trace": [
+      "button[data-service-id=\"browser-service\"]",
+      "#status-tab",
+      "#control-tab",
+      "#control-tab",
+      "button[data-service-id=\"workspace-other-long-identity-long-identity-long-identity-long-identity-long-identity-\"]",
+      "#cancel-edit",
+      "#logout",
+      "#library-open",
+      "#library-close",
+      "#editor-import",
+      "#return-to-selection",
+      "button[data-service-id=\"browser-service\"]",
+      "button[data-service-id=\"browser-service\"]",
+      "#control-tab",
+      "button[data-service-id=\"browser-service\"]",
+      "#cancel-edit",
+      "button[data-service-id=\"browser-service\"]",
+      "#control-tab",
+      "button[data-service-id=\"workspace-other-long-identity-long-identity-long-identity-long-identity-long-identity-\"]",
+      "#save",
+      "#add-service",
+      "#save",
+      "button[data-service-id=\"browser-service\"]",
+      "#save",
+      "#cancel-edit",
+      "button[data-service-id=\"browser-service\"]",
+      "#control-tab",
+      "#cancel-edit",
+      "button[data-service-id=\"browser-service\"]",
+      "#save",
+      "#cancel-edit",
+      "button[data-service-id=\"browser-service\"]",
+      "#library-open",
+      "#library-close"
+    ]
+  },
+  "limits": "Synthetic admission/confirm decisions; actual HTTP/DOM/runtime control; no VPN or human acceptance"
+}

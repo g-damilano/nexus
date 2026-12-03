@@ -20,6 +20,9 @@ let draft = null;
 let busy = false;
 let importRefreshPending = false;
 let mode = "control";
+let controlView = "overview";
+let libraryOrigin = "overview";
+let authorizationNotice = "";
 const $ = (id) => document.getElementById(id);
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -54,12 +57,31 @@ function stateLabel(text, warning = false) {
   return node;
 }
 function message(text, error = false) {
+  if (!session && authorizationNotice) {
+    text = authorizationNotice;
+    error = true;
+  }
   $("message").textContent = text;
   $("message").hidden = !text;
   $("message").classList.toggle("nx-note-error", error);
 }
-function signedOut() {
+function signedOut(reason = "expired") {
+  authorizationNotice = reason === "logout"
+    ? "Signed out. Local drafts and temporary inputs were cleared. Nothing will be replayed. Restart management to issue a new local one-time token."
+    : "Local authorization ended. Local service drafts and temporary inputs were cleared. Drafts are not retained across sign-in because operator and instance continuity cannot be proved. No operation will be replayed. Sign in again to start a new draft.";
+  clearDraft();
+  $("return-to-selection").hidden = true;
+  controlView = "overview";
+  libraryOrigin = "overview";
+  snapshot = null;
+  endpoints = [];
+  statusProjection = null;
+  statusReceivedAt = 0;
+  if (diagnosticsExpiryTimer) clearTimeout(diagnosticsExpiryTimer);
+  diagnosticsExpiryTimer = null;
   $("services").replaceChildren();
+  for (const id of ["status-services", "advanced-services", "account-endpoints"]) $(id).replaceChildren();
+  for (const id of ["library-summary", "account-summary", "account-result", "import-result"]) $(id).textContent = "";
   $("library-tasks").open = false;
   $("profile-import").open = false;
   clearArchiveReview();
@@ -70,10 +92,12 @@ function signedOut() {
   $("history-result").textContent = "";
   $("history-result").hidden = true;
   if (cancelControlReview) cancelControlReview();
+  $("control-review").replaceChildren();
   controlProjection = null;
   controlFresh = false;
   csrf = "";
   session = "";
+  $("token").value = "";
   mode = "control";
   sessionStorage.removeItem("nexus.management.session");
   $("import-form").reset();
@@ -84,6 +108,8 @@ function signedOut() {
   $("account-fields").disabled = true;
   $("login").hidden = false;
   for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = true;
+  message(authorizationNotice, true);
+  $("token").focus();
 }
 async function api(path, method = "GET", body) {
   const response = await fetch(path, {
@@ -104,6 +130,8 @@ async function api(path, method = "GET", body) {
   return value;
 }
 function showMode(next, focus = false) {
+  captureDraftFields();
+  if (next === "control" && focus) controlView = "overview";
   mode = next;
   $("control").hidden = mode !== "control";
   $("status").hidden = mode !== "status";
@@ -111,6 +139,7 @@ function showMode(next, focus = false) {
     if (value === mode) $(`${value}-tab`).setAttribute("aria-current", "page");
     else $(`${value}-tab`).removeAttribute("aria-current");
   }
+  renderWorkspace();
   if (focus) $(`${mode}-title`).focus();
 }
 function advancedPreference() {
@@ -118,7 +147,74 @@ function advancedPreference() {
   catch (_) { return false; }
 }
 function showAdvanced() {
-  $("advanced-panel").hidden = !$("advanced").checked;
+  $("advanced-panel").hidden = !$("advanced").checked || (mode === "control" && controlView !== "overview");
+}
+function captureDraftFields() {
+  if (!draft) return;
+  draft.values.service_id = draft.service ? draft.service.service_id : $("service-id").value;
+  draft.values.port = $("port").value;
+}
+function updateDraftContext() {
+  $("draft-context").hidden = !draft || (mode === "control" && controlView === "editor");
+  $("draft-summary").textContent = draft
+    ? `${draft.dirty ? "Unsaved changes" : "Editing draft"} · ${draft.values.service_id || "New service"}${draft.stale ? " · saved revision changed" : ""}`
+    : "";
+}
+function renderWorkspace() {
+  $("control-overview").hidden = controlView !== "overview";
+  $("editor").hidden = controlView !== "editor" || !draft;
+  $("library").hidden = controlView === "editor";
+  if (controlView !== "library") $("library-tasks").open = false;
+  updateDraftContext();
+  showAdvanced();
+}
+function restoreEditorOrigin(serviceId = null) {
+  if (!session) { $("token").focus(); return; }
+  const origin = [...$("services").querySelectorAll("button[data-service-id]")].find((node) =>
+    node.dataset.serviceId === serviceId && !node.disabled);
+  (origin || (!$("add-service").disabled ? $("add-service") : $("refresh"))).focus();
+}
+function backToControl() {
+  if (busy) return;
+  captureDraftFields();
+  controlView = "overview";
+  showMode("control");
+  restoreEditorOrigin(draft?.service?.service_id);
+}
+function resumeEditor(focusId = "editor-title") {
+  if (busy || !draft || !session) return;
+  controlView = "editor";
+  showMode("control");
+  $(focusId).focus();
+}
+function openLibrary(origin = "overview", importProfile = false) {
+  if (busy || !session) return;
+  captureDraftFields();
+  libraryOrigin = origin;
+  controlView = "library";
+  showMode("control");
+  $("library-tasks").open = true;
+  if (importProfile) $("profile-import").open = true;
+  $(importProfile ? "import-region" : "library-task-title").focus();
+}
+function discardQuestion() {
+  return draft?.saveUncertain
+    ? "Discard this local draft? A prior save outcome is unconfirmed; discarding does not undo a possible save."
+    : "Discard the current unsaved service draft?";
+}
+function clearDraft() {
+  draft = null;
+  $("service-form").reset();
+  $("service-id").value = "";
+  $("service-id").readOnly = false;
+  $("port").value = "";
+  $("endpoint-search").value = "";
+  $("endpoints").replaceChildren();
+  $("selection-review").replaceChildren();
+  $("save-review").textContent = "";
+  $("save-blocker").textContent = "";
+  $("selected-count").textContent = "0 endpoints selected";
+  updateDraftContext();
 }
 function proposedSettings() {
   const names = new Set(snapshot.services.map((service) => service.service_id));
@@ -131,31 +227,46 @@ function proposedSettings() {
   return {name: `service-${suffix}`, port: port <= 65535 ? port : ""};
 }
 function openEditor(service = null) {
-  if (draft && draft.dirty && !window.confirm("Discard the current unsaved service draft?")) return;
+  if (!session || busy) return;
+  if (draft && (service?.service_id || null) === (draft.service?.service_id || null)) {
+    resumeEditor();
+    return;
+  }
+  if (draft && draft.dirty && !window.confirm(discardQuestion())) return;
   const proposed = proposedSettings();
-  draft = {
-    service, revision: snapshot.revision,
-    selected: new Set(service ? (service.endpoint_ids || []) : []),
-    dirty: false
+  const initial = {
+    service_id: service ? service.service_id : proposed.name,
+    port: service ? service.port : proposed.port, region: service ? service.region : "*",
+    endpoint_ids: Object.freeze([...(service?.endpoint_ids || [])])
   };
+  const base = Object.freeze({...initial, revision: snapshot.revision});
+  draft = {
+    selected: new Set(service ? (service.endpoint_ids || []) : []), dirty: false,
+    values: {service_id: initial.service_id, port: String(initial.port)}
+  };
+  Object.defineProperties(draft, {
+    base: {value: base, enumerable: true},
+    service: {value: service ? Object.freeze({...initial}) : null, enumerable: true},
+    revision: {value: snapshot.revision, enumerable: true}
+  });
   $("service-form").reset();
-  $("service-id").value = service ? service.service_id : proposed.name;
+  $("service-id").value = initial.service_id;
   $("service-id").readOnly = Boolean(service);
-  $("port").value = service ? service.port : proposed.port;
+  $("port").value = initial.port;
   $("editor-title").textContent = service ? "Configure service" : "Add a service";
-  $("editor").hidden = false;
+  controlView = "editor";
   showMode("control");
   renderEndpoints();
   $("editor-title").focus();
 }
 function closeEditor(force = false, serviceId = null) {
-  if (!force && draft && draft.dirty && !window.confirm("Discard unsaved changes?")) return;
+  if (!force && draft && draft.dirty && !window.confirm(discardQuestion())) return;
   const previous = serviceId || (draft && draft.service && draft.service.service_id);
-  draft = null;
-  $("editor").hidden = true;
+  clearDraft();
   $("return-to-selection").hidden = true;
-  const origin = [...$("services").querySelectorAll("button[data-service-id]")].find((node) => node.dataset.serviceId === previous);
-  (origin || $("add-service")).focus();
+  controlView = "overview";
+  if (session) showMode("control");
+  restoreEditorOrigin(previous);
 }
 function qualification(record) {
   if (!record) return "Missing profile — explicitly remove or replace this member";
@@ -171,8 +282,9 @@ function qualification(record) {
   return `${record.status === "missing" ? "Missing" : "Blocked"} — ${(record.reasons || []).join(", ") || "profile qualification required"}`;
 }
 function updateReview() {
+  updateDraftContext();
   $("return-to-selection").hidden = !draft;
-  if (!draft) return;
+  if (!draft) { $("save").disabled = true; return; }
   const selected = [...draft.selected];
   const records = new Map(endpoints.map((record) => [record.endpoint_id, record]));
   const invalid = selected.filter((id) => !records.has(id) || records.get(id).status !== "static_valid");
@@ -192,6 +304,7 @@ function updateReview() {
   else if (!selected.length) blocker = "Select at least one statically valid profile. Nothing is automatically selected.";
   else if (invalid.length) blocker = "Saved blocked or missing members remain selected. Explicitly remove or replace them before saving.";
   else if (draft.stale) blocker = "Saved configuration changed. Your draft is preserved. Cancel and reopen it against the latest saved revision before saving.";
+  else if (draft.saveUncertain) blocker = "Save outcome not confirmed. Your draft is preserved, but duplicate saving is blocked. Refresh evidence to inspect saved intent; conflict and uncertain-save reconciliation are not available in this stage.";
   $("save-blocker").textContent = blocker;
   $("save").disabled = busy || Boolean(blocker);
 }
@@ -752,7 +865,7 @@ async function openWorkspace() {
 }
 function setBusy(value) {
   busy = value;
-  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
   for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
   $("history-fields").disabled = value;
@@ -766,7 +879,7 @@ function setBusy(value) {
   $("import-form").setAttribute("aria-busy", String(value));
   $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
   for (const node of $("services").querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
-  $("save").textContent = value ? "Saving…" : "Save desired configuration";
+  $("save").textContent = value ? "Saving…" : "Save configuration";
   updateReview();
 }
 $("control-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("control", true); });
@@ -984,24 +1097,29 @@ function importFailure(error) {
   return (error.reasons || []).map((reason) => reasons[reason]).filter(Boolean).join(" ")
     || "Import could not be confirmed. No file was selected for your service and no VPN was started. Refresh inventory before retrying.";
 }
-$("editor-import").addEventListener("click", () => {
-  if (busy) return;
-  $("library-tasks").open = true;
-  $("profile-import").open = true;
-  $("import-region").focus();
-});
-$("library-open").addEventListener("click", () => {
-  if (busy) return;
-  $("library-tasks").open = true;
-  $("library-task-title").focus();
-});
+$("editor-back").addEventListener("click", backToControl);
+$("resume-edit").addEventListener("click", () => resumeEditor());
+$("editor-library").addEventListener("click", () => openLibrary("editor"));
+$("editor-import").addEventListener("click", () => openLibrary("editor", true));
+$("library-open").addEventListener("click", () => openLibrary());
 $("library-close").addEventListener("click", () => {
   if (busy) return;
-  $("library-tasks").open = false;
-  $("library-open").focus();
+  if (libraryOrigin === "editor" && draft) resumeEditor("editor-library");
+  else {
+    controlView = "overview";
+    renderWorkspace();
+    $("library-open").focus();
+  }
+});
+$("library-tasks").addEventListener("toggle", () => {
+  if ($("library-tasks").open && controlView !== "library" && session) {
+    libraryOrigin = "overview";
+    controlView = "library";
+    renderWorkspace();
+  }
 });
 $("return-to-selection").addEventListener("click", () => {
-  if (!busy && draft) $("endpoint-search").focus();
+  resumeEditor("endpoint-search");
 });
 function accountEditable() {
   return Boolean(accountProjection && accountInventoryFresh
@@ -1147,7 +1265,11 @@ $("import-form").addEventListener("submit", async (event) => {
 });
 for (const id of ["service-id", "port"]) $(id).addEventListener("input", () => {
   if (draft) draft.dirty = true;
+  captureDraftFields();
   updateReview();
+});
+$("service-form").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.target.tagName !== "BUTTON") event.preventDefault();
 });
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -1159,6 +1281,7 @@ $("login-form").addEventListener("submit", async (event) => {
     const result = await api("/api/login", "POST", {token});
     csrf = result.csrf;
     session = result.session;
+    authorizationNotice = "";
     sessionStorage.setItem("nexus.management.session", session);
     await openWorkspace();
     message("Signed in locally. No runtime action was sent. Service availability remains unknown.");
@@ -1168,10 +1291,11 @@ $("login-form").addEventListener("submit", async (event) => {
 });
 $("service-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (busy || !draft || $("save").disabled) return;
+  if (busy || !session || mode !== "control" || controlView !== "editor" || !draft || $("save").disabled) return;
+  captureDraftFields();
   const body = {
-    expected_revision: draft.revision, service_id: $("service-id").value,
-    port: Number($("port").value), endpoint_ids: [...draft.selected],
+    expected_revision: draft.revision, service_id: draft.values.service_id,
+    port: Number(draft.values.port), endpoint_ids: [...draft.selected],
     region: draft.service ? draft.service.region : "*"
   };
   const method = draft.service ? "PUT" : "POST";
@@ -1182,16 +1306,21 @@ $("service-form").addEventListener("submit", async (event) => {
     controlFresh = false;
     savedServiceId = body.service_id;
     // A successful save is not retried if a subsequent evidence refresh fails.
-    draft = null;
-    $("editor").hidden = true;
+    clearDraft();
+    controlView = "overview";
+    renderWorkspace();
     renderServices();
     renderStatus();
     message("Desired configuration saved. No runtime apply or connectivity verification has occurred.");
     try { await refresh(); } catch (_) { message("Desired configuration saved; refreshing evidence failed. Refresh evidence before another edit.", true); }
   } catch (error) {
-    if (error.status === 409) draft.stale = true;
+    if (draft) {
+      if (error.status === 409) draft.stale = true;
+      else if (!error.status || error.status >= 500) draft.saveUncertain = true;
+    }
     invalidateControl();
-    message(error.message + " Your draft selection is preserved.", true);
+    if (!session) { message(authorizationNotice, true); $("token").focus(); }
+    else message(error.message + (draft ? " Your draft selection is preserved." : ""), true);
   } finally {
     setBusy(false);
     if (savedServiceId) closeEditor(true, savedServiceId);
@@ -1208,19 +1337,13 @@ $("refresh").addEventListener("click", async () => {
 });
 $("logout").addEventListener("click", async () => {
   if (busy) return;
-  if (draft && draft.dirty && !window.confirm("Sign out and discard the unsaved draft?")) return;
+  if (draft && draft.dirty && !window.confirm("Sign out? " + discardQuestion())) return;
   $("account-username").value = "";
   $("account-password").value = "";
   setBusy(true);
   try {
     await api("/api/logout", "POST", {});
-    signedOut();
-    draft = null;
-    snapshot = null;
-    endpoints = [];
-    statusProjection = null;
-    for (const id of ["services", "endpoints", "selection-review", "status-services", "advanced-services"]) $(id).replaceChildren();
-    message("Signed out. Restart management to issue a new local one-time token.");
+    signedOut("logout");
     $("token").focus();
   } catch (error) { message(error.message, true); }
   finally { setBusy(false); }

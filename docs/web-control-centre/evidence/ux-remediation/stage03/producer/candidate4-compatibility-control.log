@@ -1,0 +1,35 @@
+python.exe : Traceback (most recent call last):
+At line:1 char:1600
++ ... action')) { & F:/GitHub/nexus/.venv/Scripts/python.exe -P -m scripts. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_workspace_browser.py", line 659, in <module>
+    print(asyncio.run(compatibility(args) if args.compatibility else run(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<operator-profile>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in 
+run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_workspace_browser.py", line 642, in compatibility
+    return await run(args, fixture_class=getattr(module, fixture_name), exercise_case=wrapped)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_diagnostics_browser.py", line 168, in run
+    scenarios, captures = await exercise_case(cdp, fixture, output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_workspace_browser.py", line 622, in wrapped
+    result = await original(adapter, fixture)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage03-v1\scripts\management_control_browser.py", line 515, in exercise
+    assert await cdp.evaluate(f"""(()=>{{
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

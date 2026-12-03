@@ -1,0 +1,124 @@
+{
+  "synthetic_only": true,
+  "scenarios": {
+    "E04_no_draft_has_no_enabled_hidden_Save": false,
+    "E01_focused_editor_hides_overview_and_unrelated_forms": false,
+    "E01_immutable_base_and_target_captured": false,
+    "E04_unrelated_overview_absent_from_actual_AX_tree": false,
+    "E04_keyboard_Tab_walk_never_enters_hidden_task_controls": false,
+    "E01_status_hides_editor_and_preserves_same_reference": true,
+    "E01_return_overview_has_resume_and_dirty_indicator": false,
+    "E01_resume_exact_target_fields_membership_revision": true,
+    "E01_resume_preserves_same_authoritative_draft": true,
+    "E02_back_preserves_draft_no_discard_decision": false,
+    "E02_rejected_other_editor_changes_nothing": true,
+    "E02_incompatible_editor_requires_explicit_discard_decision": true,
+    "E02_cancel_rejected_preserves_exact_draft": true,
+    "E02_rejected_cancel_focus_stays_in_editor": true,
+    "E02_rejected_signout_preserves_authorized_exact_draft": true,
+    "E02_rejected_signout_no_auth_mutation": true,
+    "E01_navigation_configuration_bytes_unchanged": true,
+    "E01_navigation_zero_mutation_HTTP": true,
+    "E01_navigation_zero_runtime_calls": true,
+    "E04_contextual_library_hides_editor_and_overview": false,
+    "E04_library_detour_exact_draft": true,
+    "E04_editor_import_focus_visible_in_one_existing_form": true,
+    "E04_import_return_exact_draft": true,
+    "E04_import_return_focus_visible_search": true,
+    "E04_search_Enter_does_not_submit_or_plan": false,
+    "E04_port_field_Enter_does_not_submit_or_plan": false,
+    "E04_hidden_service_form_cannot_submit": false,
+    "E04_cancel_returns_exact_visible_origin": true,
+    "E02_accepted_incompatible_editor_replaces_only_after_discard": false,
+    "E03_simple_edit_one_explicit_exact_PUT": true,
+    "E03_simple_edit_actual_desired_roundtrip": true,
+    "E03_save_returns_exact_origin_and_desired_only_message": true,
+    "E03_edit_save_zero_runtime_actions": true,
+    "E03_new_service_config_only_port_suggestion": true,
+    "E03_create_one_exact_POST_no_activation_step": true,
+    "E03_create_actual_mixed_members_preserve_unrelated": true,
+    "E02_real_409_preserves_exact_base_and_draft": true,
+    "E02_real_409_stale_save_fenced_no_retry": true,
+    "E02_retained_Stop_reachable_after_back_with_read_failures": true,
+    "E02_read_failures_resume_exact_draft": true,
+    "E02_failed_save_preserves_exact_draft": true,
+    "E02_uncertain_save_blocks_duplicate_mutation": false,
+    "E02_uncertainty_refresh_retains_exact_draft_and_fence_no_retry": false,
+    "E02_auth_loss_clears_draft_fields_secrets_previews": false,
+    "E02_auth_loss_notice_visible_generic_no_false_retention": false,
+    "E02_reauth_does_not_restore_or_replay_prior_draft": false,
+    "E02_reauth_zero_runtime_replay": true,
+    "E04_viewports_named_controls_targets_no_overflow": true
+  },
+  "captures": [
+    {
+      "name": "320x800-focused-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-focused-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-focused-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-focused-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "320x800-long-target-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-long-target-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-long-target-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-long-target-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+  "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+  "asset_sha256": {
+    "app.js": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "operation": "import",
+  "baseline": false,
+  "results": {
+    "E02_import_real_boundary_executed": true,
+    "E02_import_no_protected_state_or_false_retention_notice": true,
+    "E02_import_unauthorized_configuration_bytes_unchanged": true,
+    "E02_import_unauthorized_import_not_retained": true,
+    "E02_import_no_unauthorized_draft_restoration": true,
+    "E02_import_reauth_zero_replayed_mutation": true
+  },
+  "proof": {
+    "signed_out": true,
+    "draft_cleared": true,
+    "fields_cleared": true,
+    "secrets_cleared": true,
+    "previews_cleared": true,
+    "notice_visible": true,
+    "notice_reports_loss": true,
+    "notice_generic": true,
+    "protected_text_cleared": true
+  },
+  "calls": [
+    {
+      "path": "/api/profiles",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "runtime_requests": [],
+  "limits": "Actual handler/server401; synthetic fixture credentials and admission; no continuity assumed"
+}
