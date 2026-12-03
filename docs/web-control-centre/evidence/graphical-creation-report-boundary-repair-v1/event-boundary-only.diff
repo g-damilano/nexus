@@ -1,0 +1,11 @@
+--- original/ad253/creation_candidate_gui_broader.ps1
++++ repaired/creation_candidate_gui_broader_events_v2.ps1
+@@ -226,7 +226,7 @@
+     }finally{$driver.Stop();$driver.Dispose()}
+     if($gateFailure){break}
+     if($probe.Failure -or $probe.Phase -ne 9 -or [NexusCreationV1.Child]::CustodyCount -ne 0){throw 'gui_broader_case_failed'}
+-    $events=@(Get-Content -LiteralPath (Join-Path $fixture 'events.txt')|Where-Object {$_})
++    $events=@([IO.File]::ReadAllLines((Join-Path $fixture 'events.txt'))|Where-Object {$_})
+     $expected=if($mode -in @('preconsent_cancel','preflight_cancel')){''}elseif($mode -eq 'failure_cleanup'){
+         'volume_create|bridge_create|container_create|start|exact_new_owned_stop'
+     }else{'volume_create|bridge_create|container_create|start'}
