@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**Independent early checkpoints:** [status baseline and graphical creation](independent-status-creation-20261203.md).
+Stage07 baseline2 tasks/18 facts/4 controls and all92/all5 custody pass; no final
+D-case acceptance. Creation2 real native fault probes preserve UNKNOWN custody;
+exceptional GUI remains NOT_RUN at desktop gate, with no bypass. Canonical
+Stage07 candidate2 and broader synthetic creation qualification remain pending.
+
 **Stage07 early status/recovery source:** [core receipt](evidence/ux-remediation/stage07/producer-core-receipt.md).
 Owner `c340b54c` integrated unchanged as `d1d929b8`: scoped request summaries,
 exact service-control handoff and focused installation-wide history tasks.

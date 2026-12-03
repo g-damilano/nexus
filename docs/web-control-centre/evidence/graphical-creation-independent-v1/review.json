@@ -1,0 +1,270 @@
+{
+  "status": "PASS_SCOPED_EARLY_SOURCE_AND_TWO_NATIVE_CUSTODY_FAULTS; GRAPHICAL_EXCEPTION_QUALIFICATION_HOLD",
+  "candidate": "eabd6602fae55438873309178ef85b2d1416a747",
+  "parent": "2dd0bb1b5f50020f0d2fc79211bcb4192676f1f1",
+  "requirement_order": "Original goal/deployment and independent653/startup/custody requirements read first, then frozen eabd receipt/13-file bundle/source/tests. No old oracle replay, changing owner tree, Stage07 candidate inspection or cross-artifact replay.",
+  "freeze_sha256": "7c5b31306f8fd9da546d5402f49022d38e150f2c114ef8b06d5eb2231e533a56",
+  "prior_custody": {
+    "review": "0903b932679484a56ebe46d381d14c99f9bb8789521256ca183677b315e0aeef",
+    "source_manifest": "6a58b2d991ec5561e596816abe9e3ebd19abef151ca3bd8a5833a2e460eac4b5",
+    "original653": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a"
+  },
+  "custody": {
+    "zip_sha256": "d54e020376292328525f2916a1b421ec4503aace325fff96fc091098b654d37a",
+    "manifest_sha256": "dc2a2b8274ad1dad5e750d1ed1f9f303cdf7d78979a69cad64a32987fb87d2be",
+    "before_after_sha256": "d25fdaa738510f938c8fc2b2046b0715fdbb46c16349cefd0c87387cc5129337",
+    "fixed_file_count": 13,
+    "zip_files_including_manifest": 14,
+    "actual": "Full exact basename set/purpose, every supplied directory/ZIP/frozen byte, Git blob and SHA independently matched eabd. Noncreation bundle payload also matches exact2dd parent. Protected whole src/nexus/root/firstaccess/core diff is empty; server/bootstrap/accounts/app/index hashes independently checked unchanged.",
+    "identities": {
+      "CreateNexus.ps1": {
+        "path": "scripts/creation-v1/CreateNexus.ps1",
+        "sha256": "c136a24a4503e4ca5cd089bf518deae25169fa2681ecca7ce143e182224891ff",
+        "blob": "644701b28e82a8d56a6e98b2d5fc5791add4c709"
+      },
+      "CreationLibrary.ps1": {
+        "path": "scripts/creation-v1/CreationLibrary.ps1",
+        "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a",
+        "blob": "3a5da78352fd5e114634a7217cbb80405a93417f"
+      },
+      "CreationNative.cs": {
+        "path": "scripts/creation-v1/CreationNative.cs",
+        "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5",
+        "blob": "fb022e99d7642182d81950da999e59b8c423327f"
+      },
+      "CreationChecks.ps1": {
+        "path": "scripts/creation-v1/CreationChecks.ps1",
+        "sha256": "3047ba6b631695d33d84df9c208b6e4b2146e1f3e70656953c54ad3c08fc4591",
+        "blob": "ca73cf57c948299c50a7b877087823eb156711c9"
+      },
+      "LaunchCreate.vbs": {
+        "path": "scripts/creation-v1/LaunchCreate.vbs",
+        "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6",
+        "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c"
+      },
+      "FirstAccess.ps1": {
+        "path": "scripts/first-access-v1/FirstAccess.ps1",
+        "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f",
+        "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7"
+      },
+      "NativeFirstAccess.cs": {
+        "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+        "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+        "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6"
+      },
+      "New-FirstAccessCandidate.ps1": {
+        "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+        "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+        "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d"
+      },
+      "LaunchFirstAccess.vbs": {
+        "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+        "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+        "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f"
+      },
+      "Manage-NexusManagementCandidate.ps1": {
+        "path": "scripts/Manage-NexusManagementCandidate.ps1",
+        "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+        "blob": "d81117c9493152916ead4484ac00b08e8db46f7e"
+      },
+      "Start-NexusManagementCandidate.ps1": {
+        "path": "scripts/Start-NexusManagementCandidate.ps1",
+        "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+        "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1"
+      },
+      "tokens.css": {
+        "path": "docs/web-control-centre/design-system/tokens.css",
+        "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca"
+      },
+      "nexus-mark.svg": {
+        "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+        "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a"
+      }
+    },
+    "unchanged_auth_app": {
+      "src/nexus/management/server.py": "8537d268103957b1dfa506ec5cf0caa785c0d6d5ad30aac86092bd09c1cb7ad7",
+      "src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "src/nexus/management/accounts.py": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "src/nexus/management/static/app.js": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+      "src/nexus/management/static/index.html": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688"
+    },
+    "trust": "Unsigned local Git-byte custody only; no signature/publisher/malicious-same-user or distribution trust."
+  },
+  "source_review": {
+    "single_writer_and_consent": "Label ASCII display only; fixed executable/script/arguments, random names, G-only fresh input, process-local settings. Create's committed/attempt gate precedes one explicit ApproveCreation child. GUI introduces no Docker writer, Stop/Kill/tree/adoption/delete/restart/reissue; original sole creator,45s own-CLI kill behavior and exact new-owned launch-failure Stop unchanged.60s GUI warning is observation only, not a hard overall lifetime.",
+    "registry": "Child enters native static registry before Process allocation/property/start/drain setup. Before-start failures may mark known noChild; an attempted Start failure remains uncertain. Missing or faulted drain/EOF/disposal cannot be promoted to terminal/Release. This is truthful retained custody, not guaranteed reclamation.",
+    "streams_and_result": "Two real drain tasks keep at most64KiB each while draining excess; stderr/nonzero/overflow/parse/mismatched result fails acceptance. Evaluate only follows terminal+bothEOF; UI progression only after successful Release. Creator report is not final authority: separate VERIFY then explicit HANDOFF checks remain.",
+    "source_and_handoff": "Full13 source verification before stage, copied8 existing firstaccess/core/assets checked; MAC/ownership/live exact resource/boot/health rechecked before existing FirstAccess Form. No automatic Read/login/token/browser/clipboard path introduced.",
+    "exceptional_UI": "Primary finally stops/disposes its UI timer even with retained native custody; top-level catch opens emergency registry-custody Form. Normal Close deferred while owned children remain. These branches are source-reviewed, NOT independently GUI-fault-qualified because desktop gate blocked.",
+    "TOCTOU": "Hash checks are repeated, not an atomic execution lock. Same-user/source/manifest replacement and publisher authenticity are explicitly outside unsigned local trust. No source-race fault replay or distribution guarantee claimed."
+  },
+  "native_actual": {
+    "outcome": "PASS_SCOPED_EXPECTED_UNCERTAIN",
+    "cases": 2,
+    "results": [
+      {
+        "case": "StartAfterAssociation",
+        "pass": true,
+        "real_owned_process": true,
+        "actual_exit_observed": true,
+        "custody_retained_on_return": true,
+        "first_release_clean": false,
+        "post_exit_release_clean": false,
+        "retained_unknown_custody": true,
+        "terminal_claim_after_fault": false,
+        "allocation_or_start_retry": 0,
+        "Docker_HTTP_token_browser_clipboard_calls": 0
+      },
+      {
+        "case": "ProcessDispose",
+        "pass": true,
+        "real_owned_process": true,
+        "actual_exit_observed": true,
+        "custody_retained_on_return": true,
+        "first_release_clean": false,
+        "post_exit_release_clean": false,
+        "retained_unknown_custody": true,
+        "terminal_claim_after_fault": false,
+        "allocation_or_start_retry": 0,
+        "Docker_HTTP_token_browser_clipboard_calls": 0
+      }
+    ],
+    "production_control_flow": "Unchanged except exact Start/Dispose expression seams and isolated namespaces; actual Process objects and fixed child",
+    "remaining": "Stream allocation/EOF faults and physical OS failures NOT_RUN"
+  },
+  "native_fault_method": {
+    "original_source_sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5",
+    "test_sha256": "75f0d75c7f4a7b6922f40bbb56e451c3604fed6ea17a4d6acd32324c2470cfaa",
+    "seams": "Two isolated namespaces cloned from exact native source. Replace only Process.Start expression with actual p.Start then throw, or Process.Dispose expression with throwing seam. Original registry/catches/Terminal/Evaluate/Release unchanged. Actual fixed System32 PowerShell children, not fake Process objects.",
+    "StartAfterAssociation": "Actual child starts, injected throw occurs before drain assignment, registry retains exact Process; Release refused before and after actual exit, UNKNOWN retained, no retry/absence inference.",
+    "ProcessDispose": "Actual child exits and both drains finish; nominal projection passes before injected disposal failure. Release fails and native registry retains uncertain object; terminal/cleanup not falsely promoted.",
+    "cleanup": "Reviewer independently drains only the tiny Start-fault child after actual exit and disposes captured exited processes. Product retains uncertain registry entries in this private test host. No early product cleanup claim; test-host exit occurs with no running fixture child.",
+    "production_operations": "Zero Docker/HTTP/port/token/browser/clipboard/old-resource operations; no Stop/Kill or OS failure induction."
+  },
+  "first_failures": [
+    "First native fixture attempt failed at Reflection.Invoke argument conversion (PSObject->String), before invoking native Preflight. Initial source/log/generated C# retained. Changed only invocation to direct typed factory calls; exact fault/control-flow/oracles preserved. Ready run2/2 passed.",
+    "Exceptional Form test failed at unchanged FirstAccess interactive_sta_desktop_required gate (Desktop.Available false). No Form, preflight or creation child started. Source/result absence/log/exit retained. Gate not bypassed or mocked; no retry.",
+    "Producer's earlier G:/ versus G:\\ driver failure remains its separate historical receipt/cohort, not a reviewer execution."
+  ],
+  "graphical_probe": {
+    "status": "NOT_RUN_DESKTOP_GATE",
+    "source_sha256": "d38d9d1db23790f72a96276afe7232d21bdbb28a83ff58f16cead1dafb44f946",
+    "intended": "One real original Form and real original registry child; fixed native fixture source only, observing primary timer seam, induced primary Dispose after explicit consent, original exceptional wrapper. No fake Child.",
+    "not_observed": [
+      "postcommit emergency visible custody",
+      "primary callbacks stopped in actual fault",
+      "pending emergency Close response",
+      "late real-child completion/no VERIFY",
+      "emergency release/close"
+    ],
+    "limitation": "All remain NOT_RUN, not passed from producer early positives or source review. Pending noncloseable behavior is not human installer acceptance."
+  },
+  "remaining_NOT_RUN": [
+    "Allocation/property/stream allocation/EOF/Task.Run/physical OS failures beyond exact two expression faults",
+    "Actual exceptional Form/timer/fallback faults and pre-consent cancel/Escape/source-race cases",
+    "Production preflight/real Docker/new resources/new port, double-click WSH",
+    "Explicit real handoff, MAC/live ownership/health failures, token/auth/browser/clipboard operations",
+    "Broader future GUI/fault/accessibility/DPI matrix, ordinary install/release/distribution/publisher trust"
+  ],
+  "no_material_product_defect_observed_in_executed_scope": true,
+  "disposition": "Parent may use this early source/custody/two-native-fault disposition only. It does not open actual Docker/new-port/token/browser/clipboard gates or authorize broad readiness claims. Exceptional GUI custody is still held for supported-desktop replay; no owner repair was made.",
+  "requirements_sha256": {
+    "docs/web-control-centre/OPENCODE-GOAL.txt": "e3a248679604234dfcfe3f7675fd80ac089312c7b06c4edef748542808c3f6a3",
+    "docs/web-control-centre/DEPLOYMENT-SPECIFICATION.md": "3c9521632bc6e13d1791c2283860d80013ad1284e10e8f403ff24f0800d6b0e5"
+  },
+  "artifacts": {
+    "requirements-freeze.md": {
+      "sha256": "7c5b31306f8fd9da546d5402f49022d38e150f2c114ef8b06d5eb2231e533a56",
+      "bytes": 3185
+    },
+    "recover.py": {
+      "sha256": "52d4d8299f6c754284b309621b7377a1a87569b9956bcd3a18dda694e7d3f07d",
+      "bytes": 2720
+    },
+    "verify.py": {
+      "sha256": "78af2f3ae4a6e614410ed501cc58249d1f5d7b509c5be81408fe55c96ff6ab38",
+      "bytes": 4248
+    },
+    "finalize.py": {
+      "sha256": "e7d08d2dcb9476da7dc89a8985b65e60e5c1f062e9e64da7cf3192cadebec57a",
+      "bytes": 11314
+    },
+    "source-manifest.json": {
+      "sha256": "68f0c35b111794ca2d157c5258b7b04a60e3eeb151a68fe8aa34406a3c1730f4",
+      "bytes": 4374
+    },
+    "custody-before.json": {
+      "sha256": "d25fdaa738510f938c8fc2b2046b0715fdbb46c16349cefd0c87387cc5129337",
+      "bytes": 4110
+    },
+    "custody-after.json": {
+      "sha256": "d25fdaa738510f938c8fc2b2046b0715fdbb46c16349cefd0c87387cc5129337",
+      "bytes": 4110
+    },
+    "custody-after.log": {
+      "sha256": "f55d4758718b3ad82901a430b12fb5065d596d1f0a3fef333e382b855b971454",
+      "bytes": 134
+    },
+    "custody-after.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "native-custody-faults-first.ps1": {
+      "sha256": "68367a88a9d52f06ac3e97568342c22475cbfebc5e7cfe89ad6a63f583b4fc8b",
+      "bytes": 4816
+    },
+    "native-custody-faults.ps1": {
+      "sha256": "75f0d75c7f4a7b6922f40bbb56e451c3604fed6ea17a4d6acd32324c2470cfaa",
+      "bytes": 5011
+    },
+    "native-faults.log": {
+      "sha256": "826fb1df2bc3af1ade6123c5ee4d1441f192ff1517d741c71a0101114ce023f5",
+      "bytes": 1558
+    },
+    "native-faults.exit.txt": {
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    "native-faults-ready.log": {
+      "sha256": "8b726df4a3d40f20004035bbee740a587dc233458df888c1e2cbc99041ddd4bf",
+      "bytes": 3440
+    },
+    "native-faults-ready.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "emergency-form-fault.ps1": {
+      "sha256": "d38d9d1db23790f72a96276afe7232d21bdbb28a83ff58f16cead1dafb44f946",
+      "bytes": 8771
+    },
+    "emergency-fault.log": {
+      "sha256": "77fbeeea07b73eca89e3d44a5cdc4dd711341b50de4730292807dbdfa7b9df7a",
+      "bytes": 1670
+    },
+    "emergency-fault.exit.txt": {
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    "native-owned/StartAfterAssociation.cs": {
+      "sha256": "9a008f0ce85872825b4127e7aeee52b6eb09a96b8ac6972e0f32f10dabbcde5c",
+      "bytes": 8979
+    },
+    "native-owned-ready/StartAfterAssociation.cs": {
+      "sha256": "9a008f0ce85872825b4127e7aeee52b6eb09a96b8ac6972e0f32f10dabbcde5c",
+      "bytes": 8979
+    },
+    "native-owned-ready/ProcessDispose.cs": {
+      "sha256": "f28f7db783b96a6b698fc796f6be7e9fb71a2569ae426eb6f74048866ef14df1",
+      "bytes": 8962
+    },
+    "native-owned-ready/fixed child/CreationChecks.ps1": {
+      "sha256": "8818d60d14fad7dca4c29a0aebcf721c47caff574be47020ee4dfd06a2bf1fff",
+      "bytes": 181
+    }
+  },
+  "publication_allowlist": "This receipt and explicit reviewer/frozen public source/hash/test-output artifacts only. No fixture/private compile caches/host logs, future creation-attempt records/keys/config/envelopes or old-lab artifacts.",
+  "work_boundaries": "Only this external reviewer root written. No owner/register/Git write/push or progress polling. Stage07 baseline c4f6300e remains frozen; latest c340 artifact heads-up is not authority for candidate inspection/testing.",
+  "method_ceiling": "Bounded single-agent independent source/security/fault review. No new private/native-method/G00/G17, human/ordinary-install/live/full-product certification."
+}

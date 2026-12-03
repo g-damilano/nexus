@@ -1,0 +1,107 @@
+{
+  "commit": "eabd6602fae55438873309178ef85b2d1416a747",
+  "parent": "2dd0bb1b5f50020f0d2fc79211bcb4192676f1f1",
+  "git_files": {
+    "docs/web-control-centre/evidence/graphical-creation-candidate-v1/qualification.json": {
+      "sha256": "52de887aa023e96beddd6ab7d6512e514760d2474bb4191c18066edff83701fa",
+      "bytes": 12717
+    },
+    "docs/web-control-centre/graphical-creation-candidate-v1.md": {
+      "sha256": "7993c8169cd88ae263117f9a542af693ad2eb31d99bec234184de5bb1b5276d0",
+      "bytes": 7508
+    },
+    "scripts/creation-v1/CreateNexus.ps1": {
+      "sha256": "c136a24a4503e4ca5cd089bf518deae25169fa2681ecca7ce143e182224891ff",
+      "bytes": 13607
+    },
+    "scripts/creation-v1/CreationChecks.ps1": {
+      "sha256": "3047ba6b631695d33d84df9c208b6e4b2146e1f3e70656953c54ad3c08fc4591",
+      "bytes": 4179
+    },
+    "scripts/creation-v1/CreationLibrary.ps1": {
+      "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a",
+      "bytes": 6748
+    },
+    "scripts/creation-v1/CreationNative.cs": {
+      "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5",
+      "bytes": 8832
+    },
+    "scripts/creation-v1/LaunchCreate.vbs": {
+      "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6",
+      "bytes": 1368
+    },
+    "scripts/package_creation_candidate.py": {
+      "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+      "bytes": 3854
+    },
+    "tests/creation_candidate_early.ps1": {
+      "sha256": "6547b268a28f5f77a0252eb7ef8c8118e0b367688e88fc199d6c2cfa1097c8be",
+      "bytes": 7542
+    }
+  },
+  "bundle": {
+    "Create Nexus/CreateNexus.ps1": {
+      "sha256": "c136a24a4503e4ca5cd089bf518deae25169fa2681ecca7ce143e182224891ff",
+      "bytes": 13607
+    },
+    "Create Nexus/CreationLibrary.ps1": {
+      "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a",
+      "bytes": 6748
+    },
+    "Create Nexus/CreationNative.cs": {
+      "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5",
+      "bytes": 8832
+    },
+    "Create Nexus/CreationChecks.ps1": {
+      "sha256": "3047ba6b631695d33d84df9c208b6e4b2146e1f3e70656953c54ad3c08fc4591",
+      "bytes": 4179
+    },
+    "Create Nexus/LaunchCreate.vbs": {
+      "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6",
+      "bytes": 1368
+    },
+    "Create Nexus/FirstAccess.ps1": {
+      "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f",
+      "bytes": 25772
+    },
+    "Create Nexus/NativeFirstAccess.cs": {
+      "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+      "bytes": 16418
+    },
+    "Create Nexus/New-FirstAccessCandidate.ps1": {
+      "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+      "bytes": 5787
+    },
+    "Create Nexus/LaunchFirstAccess.vbs": {
+      "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+      "bytes": 1485
+    },
+    "Create Nexus/Manage-NexusManagementCandidate.ps1": {
+      "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+      "bytes": 24668
+    },
+    "Create Nexus/Start-NexusManagementCandidate.ps1": {
+      "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+      "bytes": 23709
+    },
+    "Create Nexus/tokens.css": {
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "bytes": 1397
+    },
+    "Create Nexus/nexus-mark.svg": {
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "bytes": 587
+    },
+    "Create Nexus/source-manifest.json": {
+      "sha256": "dc2a2b8274ad1dad5e750d1ed1f9f303cdf7d78979a69cad64a32987fb87d2be",
+      "bytes": 3305
+    }
+  },
+  "zip_sha256": "d54e020376292328525f2916a1b421ec4503aace325fff96fc091098b654d37a",
+  "original_independent": {
+    "review": "0903b932679484a56ebe46d381d14c99f9bb8789521256ca183677b315e0aeef",
+    "source_manifest": "6a58b2d991ec5561e596816abe9e3ebd19abef151ca3bd8a5833a2e460eac4b5",
+    "original653": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a"
+  },
+  "freeze_sha256": "7c5b31306f8fd9da546d5402f49022d38e150f2c114ef8b06d5eb2231e533a56"
+}
