@@ -1,0 +1,10 @@
+{
+  "scope": "Separate real installed diagnostics proof; not guarded pytest",
+  "outcome": "FAIL",
+  "exit": 1,
+  "failure_type": "OSError",
+  "errno": 30,
+  "layer": "Logger attempted to create nexus_debug.log in the inherited read-only /qualification working directory before metadata collection.",
+  "correction": "Rerun identical image and script with container workdir /tmp, already a bounded writable tmpfs. No source, production, permission or guard change.",
+  "private_original_retained": true
+}

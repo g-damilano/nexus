@@ -1,0 +1,96 @@
+{
+  "base_source_commit": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+  "base_receipt_commit": "17559b5336e7d0a5127dc088768cb714136c6b84",
+  "runtime_image_unchanged": "sha256:c717a4caa281974c6363e74dd7578c957e9b128b1ac00ad1e0b911664cf4b5c1",
+  "development_image": "sha256:1164ad5315898effadb5ff5556cb76e5b76b8a5a755dae754dba13d5c5dfd745",
+  "total_fixture_files": 1393,
+  "unchanged_raw_Git_fixture_files": 1391,
+  "changed_fixture_files": {
+    "tests/test_history_recovery.py": {
+      "before": {
+        "git_blob": "60a2975a755e41a955b6a9d6c8cd12707dcfd9f5",
+        "sha256": "52d7595f5b824243a2eeb985bb0de37496d28dceed32cb6836a56b0105845754",
+        "CRLF_count": 0
+      },
+      "after": {
+        "sha256": "2dfefe627ff7f875662e8f29d1e1eeab9874ba9de5df9b4c8dd09df5da92a55f",
+        "git_blob": "ff37e9b774c5c8e1dd76d0a2ec04ce904da652a8",
+        "CRLF_count": 0,
+        "working_byte_sha256": "67744a3a03363b9c682075b9a7f3927eeb830935e6f3d6f9b25b227bfdf8a263"
+      }
+    },
+    "tests/test_testing_cli.py": {
+      "before": {
+        "git_blob": "b4265d21613183159c837be9c3fbef1d2f1ddd8a",
+        "sha256": "a8f667802bfb9cccf197357bd3f5eb94f96dbf860ddf8f688ebd38cba06863d2",
+        "CRLF_count": 0
+      },
+      "after": {
+        "sha256": "4ee7d72379cd3b774323e51388f33653fda660ebc4ef8b132cb8e5a2a211a216",
+        "git_blob": "3a5389f064e472384a0d4357fa4fbec4b077083a",
+        "CRLF_count": 0,
+        "working_byte_sha256": "bd67af66f6b58055947623c6f71e93e8b69396e462de81b3dac273577cd5df1d"
+      }
+    }
+  },
+  "proof_runner": {
+    "sha256": "4279c2eece2c00efbddc72988dbe7acf079e87b136b63137e9b8b056e8456b47",
+    "git_blob": "1115f0cae075f6676a342f15a20c864f8934c3e8",
+    "CRLF_count": 0,
+    "working_byte_sha256": "4279c2eece2c00efbddc72988dbe7acf079e87b136b63137e9b8b056e8456b47"
+  },
+  "production_files_changed": 0,
+  "test_module_count": 84,
+  "collected": 1916,
+  "selected": 1912,
+  "passed": 1908,
+  "skipped": 4,
+  "deselected": [
+    "tests/test_observability.py::test_metrics_server_serves_collector_output",
+    "tests/test_runtime.py::test_runtime_proxies_upstream_response",
+    "tests/test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default",
+    "tests/test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag"
+  ],
+  "old_logical_selected_nodes_removed": [],
+  "collection_time_derived_nodeid_aliases": [
+    {
+      "before": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796297360.4844394-qualification_stale]",
+      "after": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796300338.326032-qualification_stale]"
+    },
+    {
+      "before": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796295360.4844444-qualification_stale]",
+      "after": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796298338.3260336-qualification_stale]"
+    }
+  ],
+  "added_nodeids": [
+    "tests/test_history_recovery.py::test_pending_history_permissions_follow_platform_contract",
+    "tests/test_testing_cli.py::test_cli_container_missing_dockerfile_rejects_before_commands",
+    "tests/test_testing_cli.py::test_cli_container_propagates_command_failure[0-9-2]",
+    "tests/test_testing_cli.py::test_cli_container_propagates_command_failure[7-0-1]"
+  ],
+  "original_five_failed_nodes_now_passed": [
+    "tests/test_history_recovery.py::test_encrypted_backup_preview_corrupt_repair_and_historical_projection",
+    "tests/test_testing_cli.py::test_gather_environment_snapshot_contains_expected_keys",
+    "tests/test_testing_cli.py::test_format_functions_produce_text",
+    "tests/test_testing_cli.py::test_cli_main_diagnostics_json",
+    "tests/test_testing_cli.py::test_cli_container_invokes_docker"
+  ],
+  "offline_guard_blocked_events": [],
+  "test_container_hardening": {
+    "ReadonlyRootfs": true,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "NetworkMode": "none",
+    "Memory": 1073741824,
+    "NanoCpus": 2000000000,
+    "PidsLimit": 128,
+    "Tmpfs": {
+      "/tmp": "rw,noexec,nosuid,size=512m"
+    }
+  },
+  "uid_gid": "10001:10001"
+}
