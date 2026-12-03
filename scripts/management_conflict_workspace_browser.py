@@ -21,6 +21,82 @@ def strict_proof(proof, required):
             and all(proof.get(key) is True for key in required))
 
 
+def legacy_body_projection(row, sample):
+    """Old five-field oracle view, only after mandatory actual new-proof checks."""
+    body = row.get("body")
+    if (not isinstance(body, dict)
+        or set(body) != {"service_id", "port", "region", "endpoint_ids", "expected_revision", "expected_incarnation"}
+        or sample.get("protocol") != "incarnation-v1" or sample.get("body") != body
+        or sample.get("method") != row.get("method")):
+        raise AssertionError("Cannot project an unproved versioned request")
+    proof = body["expected_incarnation"]
+    if row["method"] == "POST":
+        valid = proof is None and sample.get("original") is None
+    else:
+        valid = (row["method"] == "PUT" and isinstance(proof, str)
+                 and len(proof) == 32 and all(c in "0123456789abcdef" for c in proof)
+                 and proof == sample.get("original"))
+    if not valid:
+        raise AssertionError("Original incarnation proof is missing, malformed or rebound")
+    return {**row, "body": {k: v for k, v in body.items() if k != "expected_incarnation"}}
+
+
+async def endpoint_compatible(args):
+    """Retain stage04 assertions; qualify the one additive protocol field separately."""
+    from scripts import management_endpoint_workspace_browser as endpoint
+    endpoint.POPULATION = args.population
+
+    async def replay(cdp, fixture, output):
+        await cdp.evaluate("""(()=>{
+          const original=window.fetch;window.__incarnationSamples=[];
+          window.fetch=async(url,options)=>{
+            const sample={method:options?.method||'GET',
+              protocol:options?.headers?.['X-Nexus-Configuration-Protocol']||null};
+            if(url==='/api/services'){
+              sample.body=JSON.parse(options.body);sample.original=draft?.service?draft.base.incarnation:null;
+              window.__incarnationSamples.push(sample);
+            }
+            const response=await original(url,options);sample.status=response.status;return response;
+          };
+        })()""")
+
+        class Adapter:
+            def __getattr__(self, name):
+                return getattr(cdp, name)
+
+            async def evaluate(self, expression):
+                value = await cdp.evaluate(expression)
+                if expression.startswith("JSON.stringify(window.__endpointCalls") and ".filter(r=>r.method!=='GET')" in expression:
+                    samples = json.loads(await cdp.evaluate("JSON.stringify(window.__incarnationSamples)"))
+                    rows = json.loads(value)
+                    for i, row in enumerate(rows):
+                        if "expected_incarnation" in row.get("body", {}):
+                            matches = [s for s in samples if s.get("body") == row["body"] and s["method"] == row["method"]]
+                            if len(matches) != 1:
+                                raise AssertionError("Actual protocol sample is not uniquely bound")
+                            rows[i] = legacy_body_projection(row, matches[0])
+                    return json.dumps(rows)
+                return value
+
+        try:
+            results, captures = await endpoint.exercise(Adapter(), fixture, output)
+            samples = json.loads(await cdp.evaluate("JSON.stringify(window.__incarnationSamples)"))
+            native = [s for s in samples if s["protocol"] == "incarnation-v1"]
+            for sample in native:
+                legacy_body_projection({"method": sample["method"], "body": sample["body"]}, sample)
+            expected_writes = 2 if args.population is None else 1 if args.population == 1 else 0
+            results["additive_protocol_exact_native_write_count_and_original_proof"] = len(native) == expected_writes
+            qualify_cases(results)
+            return results, captures
+        finally:
+            samples = json.loads(await cdp.evaluate("JSON.stringify(window.__incarnationSamples)"))
+            (output / "incarnation-compatibility.json").write_text(json.dumps({
+                "scope": "Only old five-field assertion view adapted; actual request bytes unchanged; native versioned proof independently bound to observed original B. Expert legacy forged requests remain legacy.",
+                "samples": samples,
+            }, indent=2), encoding="utf-8", newline="\n")
+    return await run(args, fixture_class=endpoint.EndpointFixture, exercise_case=replay)
+
+
 class ConflictFixture(Fixture):
     def __init__(self, directory):
         super().__init__(directory)
@@ -73,6 +149,10 @@ async def exercise(cdp, fixture, output):
     await cdp.evaluate("""window.__conflictCalls=[];window.__conflictFetch=window.fetch;
       window.fetch=async(url,options)=>{
         const row={path:url,method:options?.method||'GET'};window.__conflictCalls.push(row);
+        if(url==='/api/services'){
+          row.protocol=options?.headers?.['X-Nexus-Configuration-Protocol']||null;
+          row.originalProof=draft?.service?draft.base.incarnation:null;
+        }
         if(url==='/api/services')row.body=JSON.parse(options.body);
         try {
           const response=await window.__conflictFetch(url,options);row.status=response.status;
@@ -87,6 +167,14 @@ async def exercise(cdp, fixture, output):
             const value=await response.json();value.revision='synthetic-unbound-revision';
             return new Response(JSON.stringify(value),{status:200,headers:{'Content-Type':'application/json'}});
           }
+          if(url==='/api/configuration'&&window.__identityMode){
+            const value=await response.json();
+            for(const service of value.services){
+              if(window.__identityMode==='missing')delete service.incarnation;
+              else if(service.service_id)service.incarnation='f'.repeat(32);
+            }
+            return new Response(JSON.stringify(value),{status:200,headers:{'Content-Type':'application/json'}});
+          }
           return response;
         } catch(error){row.rejected=true;throw error;}
       };""")
@@ -96,10 +184,127 @@ async def exercise(cdp, fixture, output):
             expected_configuration_revision=control["configuration_revision"],
             expected_control_revision=control["control_revision"])
         await refresh()
+    if CASE in ("incarnation", "incarnation-high"):
+        # Canonical initial bytes, so the second remove/create can be byte-identical.
+        fixture.store.remove_service(expected_revision=fixture.store.snapshot()["revision"], service_id="browser-service")
+        fixture.store.create_service(expected_revision=fixture.store.snapshot()["revision"],
+            service_id="browser-service", port=8001, endpoint_ids=["UK:a", "UK:b"], region="UK")
+        await refresh()
     await activate('button[data-service-id="browser-service"]')
     await value("port", "8002")
     await cdp.evaluate("window.__conflictBase=draft.base;window.__conflictDraft=draft")
-    if CASE == "helpers":
+    versioned = await cdp.evaluate("snapshot.identity_protocol==='incarnation-v1'")
+    original_proof = await cdp.evaluate("draft.base.incarnation||null")
+    if CASE in ("incarnation", "incarnation-high", "external-identity", "rollback-identity", "missing-proof", "foreign-proof", "observed-restore", "invalid-restore"):
+        before = fixture.state.config_path.read_bytes()
+        if CASE.startswith("incarnation"):
+            fixture.store.remove_service(expected_revision=fixture.store.snapshot()["revision"], service_id="browser-service")
+            fixture.store.create_service(expected_revision=fixture.store.snapshot()["revision"],
+                service_id="browser-service", port=8001, endpoint_ids=["UK:a", "UK:b"], region="UK")
+            if CASE == "incarnation-high":
+                for _ in range(3):
+                    fixture.external_edit(port=8001)
+            else:
+                results["canonical_remove_create_byte_identical_digest"] = before == fixture.state.config_path.read_bytes()
+            latest = fixture.store.snapshot()
+            before = fixture.state.config_path.read_bytes()
+            # Deliberately forged fresh-CAS/old-incarnation request; actual server authority.
+            body = {"service_id": "browser-service", "port": 8002, "region": "UK",
+                "endpoint_ids": ["UK:a", "UK:b"], "expected_revision": latest["revision"],
+                "expected_incarnation": original_proof}
+            proof = await cdp.evaluate("""(async()=>{const response=await fetch('/api/services',{method:'PUT',
+              headers:{'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf,
+                'X-Nexus-Configuration-Protocol':'incarnation-v1'},body:JSON.stringify(""" + json.dumps(body) + """)});
+              const value=await response.json();return JSON.stringify({status:response.status,reason:value.reason});})()""")
+            proof = json.loads(proof)
+            results["fresh_CAS_original_incarnation_HTTP409_distinct_no_write"] = (
+                proof == {"status": 409, "reason": "service_identity_changed"}
+                and fixture.state.config_path.read_bytes() == before)
+        elif CASE in ("observed-restore", "invalid-restore"):
+            from nexus.management.configuration import ConfigurationError
+            fixture.state.config_path.write_bytes(before + (b" " if CASE == "observed-restore" else b"not-json"))
+            if CASE == "observed-restore":
+                fixture.store.snapshot()
+            else:
+                try:
+                    fixture.store.management_snapshot()
+                except ConfigurationError:
+                    pass
+                else:
+                    raise AssertionError("Malformed external file was not actually observed")
+            fixture.state.config_path.write_bytes(before)
+            body = {"service_id": "browser-service", "port": 8002, "region": "UK",
+                "endpoint_ids": ["UK:a", "UK:b"], "expected_revision": fixture.store.snapshot()["revision"],
+                "expected_incarnation": original_proof}
+            rejected = json.loads(await cdp.evaluate("""(async()=>{const response=await fetch('/api/services',{method:'PUT',
+              headers:{'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf,
+                'X-Nexus-Configuration-Protocol':'incarnation-v1'},body:JSON.stringify(""" + json.dumps(body) + """)});
+              return JSON.stringify({status:response.status,reason:(await response.json()).reason});})()"""))
+            results["observed_external_then_restored_digest_HTTP_identity_rejection"] = (
+                rejected == {"status": 409, "reason": "service_identity_changed"}
+                and fixture.state.config_path.read_bytes() == before)
+        elif CASE == "external-identity":
+            fixture.state.config_path.write_bytes(before + b" ")
+        elif CASE == "rollback-identity":
+            changed = fixture.external_edit(port=8003)
+            fixture.store.rollback(expected_revision=changed["snapshot"]["revision"],
+                rollback_token=changed["rollback_token"])
+            results["rollback_restores_bytes_without_restoring_identity"] = fixture.state.config_path.read_bytes() == before
+        else:
+            await cdp.evaluate("window.__identityMode=" + json.dumps("missing" if CASE == "missing-proof" else "foreign"))
+        await refresh()
+        await check("identity_unavailable_or_changed_locks_original_B_D",
+            "draft===window.__conflictDraft&&draft.base===window.__conflictBase"
+            "&&document.getElementById('port').value==='8002'"
+            "&&document.getElementById('save').disabled&&document.getElementById('save-blocker').checkVisibility()"
+            "&&(!document.getElementById('review-updated').checkVisibility()||document.getElementById('review-updated').disabled)")
+        await check("opaque_proof_not_in_normal_or_comparison_ledger",
+            "!document.getElementById('workspace').textContent.includes(draft.base.incarnation)")
+        if CASE.startswith("incarnation"):
+            await cdp.evaluate("window.confirm=()=>true")
+            await activate("#cancel-edit")
+            await activate('button[data-service-id="browser-service"]')
+            await check("explicit_new_targeting_captures_new_base_not_rebinding_old_draft",
+                "draft!==window.__conflictDraft&&draft.base!==window.__conflictBase"
+                "&&draft.base.incarnation!==window.__conflictBase.incarnation"
+                "&&document.getElementById('port').value==='8001'&&!draft.targetLost")
+            await value("port", "8002")
+            await activate("#save")
+            results["explicit_new_target_save_persists_after_original_rejection"] = (
+                fixture.store.snapshot()["services"][0]["port"] == 8002)
+    elif CASE == "accepted-base":
+        fixture.external_edit(port=8003)
+        await activate("#save")
+        await click(cdp, 'input[data-conflict-field="port"][value="latest"]')
+        await activate("#conflict-accept")
+        await check("first_accept_latest_preserves_original_B_without_save",
+            "draft.base===window.__conflictBase&&draft.base.port===8001"
+            "&&document.getElementById('port').value==='8003'"
+            "&&window.__conflictCalls.filter(r=>r.path==='/api/services').length===1")
+        fixture.external_edit(port=8001)
+        before = fixture.state.config_path.read_bytes()
+        await activate("#save")
+        results["second409_preserves_latest_bytes"] = fixture.state.config_path.read_bytes() == before
+        await check("second_comparison_labels_effective_accepted_base",
+            "(()=>{const e=[...document.querySelectorAll('#conflict-fields fieldset')]"
+            ".find(e=>e.querySelector('legend').textContent==='Local port');"
+            "return !!e&&e.textContent.includes('Comparison base (last accepted saved settings): 8003')"
+            "&&e.textContent.includes('Original base (context only): 8001')"
+            "&&e.textContent.includes('Latest saved change')&&e.textContent.includes('Proposed: 8001');})()")
+        captures += await capture(cdp, output, "second-race-accepted-base")
+        await activate("#conflict-accept")
+        revision = await cdp.evaluate("draft.revision")
+        await check("second_base_acceptance_is_not_auto_save",
+            "document.getElementById('port').value==='8001'&&draft.base.port===8001"
+            "&&window.__conflictCalls.filter(r=>r.path==='/api/services').length===2")
+        await activate("#save")
+        writes = json.loads(await cdp.evaluate("JSON.stringify(window.__conflictCalls.filter(r=>r.path==='/api/services'))"))
+        results["second_base_review_actual_CAS_and_persistence"] = (
+            len(writes) == 3 and [r["status"] for r in writes] == [409, 409, 200]
+            and writes[-1]["body"]["expected_revision"] == revision
+            and writes[-1]["body"]["port"] == 8001
+            and fixture.store.snapshot()["services"][0]["port"] == 8001)
+    elif CASE == "helpers":
         expressions = {
             "actual_JS_latest_only_proposal": "compareIntent(b,b,l).find(r=>r.field==='port').proposal===8003",
             "actual_JS_draft_only_proposal": "compareIntent(b,d,b).find(r=>r.field==='port').proposal===8002",
@@ -120,9 +325,10 @@ async def exercise(cdp, fixture, output):
             await click(cdp, 'input[data-selection-key="endpoint:UK:c"]')
             fixture.external_edit(endpoint_ids=["UK:a", "UK:d"])
         elif CASE == "unrelated":
-            fixture.document = json.loads(fixture.state.config_path.read_text())
-            fixture.document["conflict_unrelated"] = "EXTERNAL-PRESERVE"
-            fixture.write_configuration()
+            if not versioned:
+                fixture.document = json.loads(fixture.state.config_path.read_text())
+                fixture.document["conflict_unrelated"] = "EXTERNAL-PRESERVE"
+                fixture.write_configuration()
             from nexus.management.accounts import AccountStore
             AccountStore(fixture.store, fixture.state.key_path).save(
                 expected_revision=fixture.store.snapshot()["revision"], endpoint_ids=["UK:d"],
@@ -202,6 +408,7 @@ async def exercise(cdp, fixture, output):
                 and writes[-1]["method"] == "PUT" and writes[0]["status"] == 409
                 and writes[-1]["body"] == {
                     "service_id": "browser-service", "expected_revision": revision,
+                    **({"expected_incarnation": original_proof} if versioned else {}),
                     "port": 8004 if CASE == "second-race" else 8002, "region": "UK",
                     "endpoint_ids": ["UK:a", "UK:d"] if CASE == "members-latest" else
                         ["UK:a", "UK:c"] if CASE == "members" else ["UK:a", "UK:b"]}
@@ -209,7 +416,7 @@ async def exercise(cdp, fixture, output):
                     ["UK:a", "UK:d"] if CASE == "members-latest" else
                     ["UK:a", "UK:c"] if CASE == "members" else ["UK:a", "UK:b"]))
             results["unrelated_fields_preserved"] = saved["conflict_unrelated"] == (
-                "EXTERNAL-PRESERVE" if CASE == "unrelated" else "SYNTHETIC-PRESERVE")
+                "EXTERNAL-PRESERVE" if CASE == "unrelated" and not versioned else "SYNTHETIC-PRESERVE")
             if CASE == "unrelated":
                 results["actual_encrypted_account_bytes_preserved"] = (
                     saved["credentials"] == encrypted_before
@@ -377,6 +584,14 @@ async def exercise(cdp, fixture, output):
     else:
         results["no_runtime_plan_or_action"] = not fixture.requests and not fixture.adapter.calls
     evidence["calls"] = json.loads(await cdp.evaluate("JSON.stringify(window.__conflictCalls)"))
+    if versioned:
+        writes = [r for r in evidence["calls"] if r["path"] == "/api/services"]
+        results["mandatory_versioned_original_proof_on_all_actual_writes"] = all(
+            r["protocol"] == "incarnation-v1" and "expected_incarnation" in r["body"]
+            and (r["body"]["expected_incarnation"] is None if r["method"] == "POST" else
+                 isinstance(r["originalProof"], str) and len(r["originalProof"]) == 32
+                 and r["body"]["expected_incarnation"] == r["originalProof"])
+            for r in writes)
     (output / "conflict-task.json").write_text(json.dumps({
         "case": CASE, "baseline": BASELINE, "results": results, "evidence": evidence,
     }, indent=2), encoding="utf-8", newline="\n")
@@ -389,9 +604,14 @@ if __name__ == "__main__":
     parser.add_argument("--installed", required=True, type=Path)
     parser.add_argument("--browser", required=True, type=Path)
     parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--endpoint-compatibility", action="store_true")
+    parser.add_argument("--population", type=int, choices=(0, 1, 72))
     parser.add_argument("--case", choices=("port", "members", "members-latest", "unrelated", "uncertain", "confirmed",
         "second-race", "deleted", "reused", "port-collision", "create-collision", "missing",
-        "latest-failure", "latest-inconsistent", "auth", "cleanup", "uncertain-different", "uncertain-unknown", "uncertain-5xx", "helpers"), default="port")
+        "latest-failure", "latest-inconsistent", "auth", "cleanup", "uncertain-different", "uncertain-unknown", "uncertain-5xx", "helpers", "accepted-base",
+        "incarnation", "incarnation-high", "external-identity", "rollback-identity", "missing-proof", "foreign-proof",
+        "observed-restore", "invalid-restore"), default="port")
     args = parser.parse_args()
     BASELINE, CASE = args.baseline, args.case
-    print(asyncio.run(run(args, fixture_class=ConflictFixture, exercise_case=exercise)))
+    print(asyncio.run(endpoint_compatible(args) if args.endpoint_compatibility else
+        run(args, fixture_class=ConflictFixture, exercise_case=exercise)))
