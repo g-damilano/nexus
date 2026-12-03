@@ -1,0 +1,44 @@
+{
+  "source_commit": "ffbe8fe4ee85f656aad8bfb803c4383f76332be3",
+  "stage": "G:\\NexusQualification\\owned-integration-f60524085475",
+  "raw_files_verified": 2277,
+  "package_root_pairs": 92,
+  "packaged_application_unchanged": true,
+  "python_command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests/test_management_owned_candidate_contract.py",
+    "-o",
+    "addopts=",
+    "-q",
+    "-ra",
+    "--tb=short"
+  ],
+  "python_result": "5 passed; zero guard events",
+  "python_log_sha256": "c764842ecf611cda22811ef3945eb51cbc099a2b3234b3107e29a663c8650829",
+  "native_command": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "G:\\NexusQualification\\owned-integration-f60524085475\\source\\tests\\management_owned_file_api.ps1",
+    "-Manager",
+    "G:\\NexusQualification\\owned-integration-f60524085475\\source\\scripts\\Manage-NexusManagementCandidate.ps1",
+    "-Root",
+    "G:\\NexusQualification\\owned-integration-f60524085475\\native-file-fixtures"
+  ],
+  "native_exit": 0,
+  "native_file_facts": {
+    "outcome": "PASS",
+    "private_file_readonly_owner_acl": true,
+    "native_handle_roundtrip": true,
+    "mac_edit_rejected": true,
+    "real_ntfs_hardlink_rejected": true,
+    "docker_network_browser_calls": 0,
+    "data": "Nonsecret metadata/key fixture on G only; all files retained"
+  },
+  "native_stdout_sha256": "cbc251dcaf78e21c079235cf07a8cf432f18f57667c26e7da7ca7bde12a5ff66",
+  "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Coordinator actual native/file fixtures only; no Docker/network/browser or operator state; all own readonly/hardlink fixtures retained"
+}

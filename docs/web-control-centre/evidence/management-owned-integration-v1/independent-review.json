@@ -1,0 +1,49 @@
+{
+  "status": "PASS_SCOPED_FROZEN_SOURCE_AND_NATIVE_MOCK_BRANCH; FILE_API_REPLAY_NOT_RUN",
+  "source_commit": "f91c82f15993af06d08983e2d1e94ee53a537216",
+  "qualification_commit": "fa00724cb81ea055ccc1dc876acd5e3b444b9799",
+  "source": {
+    "method": "Exact Git object bytes only; no changing owner worktree or production application inspection.",
+    "manager_sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "core_sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+    "owned_test_sha256": "ea1173ddf4b4e6b4a5a029b71d2f0f29ce5c9c03b878a7020380ee158b1d9f5e",
+    "core_test_sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+    "file_test_sha256": "57e18b21dd413a36a60f4122fff7eced463f7a498ac00d47af50b292fc595492",
+    "manifest": "source-manifest.json",
+    "manifest_sha256": "3bfa8ecf64bce6f70ed5080027f2afdf5bf2e4206919344b083a051dcd5c8263",
+    "receipt": "Read exact management-owned-candidate-v1 and management-owned-qualification-v1 with source-freeze/actual-lifecycle evidence. Producer actual claims remain separately attributed, not reviewer Docker replay."
+  },
+  "source_observations": {
+    "attestation": "Allowlisted schema, current user/machine and exact core/manager source identities, authenticated manifest/MAC with fresh32-byte key; original successful launch log digest and exact nonce/container-ID/volume/URL provenance. No digest-only adoption or override authority.",
+    "files": "Native reader opens final path without following reparse points, share-read only, handle-based one-link/size/type evidence and full bounded read; ancestry checked before/after. All authority artifacts readonly; key protected current-user read-only DACL/owner checked. Creation uses CreateNew with private DACL then readonly/reduced access. Keys cleared after MAC verification. This is not malicious same-user/Docker-admin protection or proof against all concurrent parent-path races.",
+    "live_authority": "Fixed qualified local image/context/Linuxamd64; exact live container ID/name/image/nonce, mount source/volume creation identity, network ID/nonce and existing full security binding. Strict boolean Running plus paused/restarting/dead/OOM flags, status and Error checked. New observation immediately before each stateful action; same-ID commands only.",
+    "consent": "Status has no state call. Start/Stop require explicit disruption consent; reject caller-supplied identity overrides. Already-running/stopped no duplicate action. No port substitution, recreation, adoption, delete or automatic retry.",
+    "uncertainty": "Exactly one attempted state call; unsuccessful/timed-out daemon response yields UNKNOWN even if a later observation is available. Missing proof yields UNKNOWN, no automatic cleanup. Strict cleanup fix remains intact.",
+    "truthfulness": "Health, running/binding, authentication and persistence are separate. Adapter never reads/transports app token or calls login. Stopped status does not probe potentially reused listener; explicit browser request only after owned Start health.",
+    "limits": "Management-only idle lifecycle, not VPN service Stop or engine control. Source hashes require same bundle; intentional source changes invalidate old authority rather than auto-migrate. Health HTTP is a request observation, not full causal/server-identity or persistence proof."
+  },
+  "actual_native_replay": {
+    "host": "Windows64 native System32 Windows PowerShell5.1, NoProfile/NonInteractive; no execution-policy/global config changes.",
+    "environment": "Fresh reviewer-owned G roots, process-child-only G TEMP/TMP/LOCALAPPDATA; DOCKER_HOST cleared only for mock controls.",
+    "core_command": "powershell.exe -NoProfile -NonInteractive -File frozen/management_launch_candidate_offline.ps1 -Adapter frozen/Start-NexusManagementCandidate.ps1 -Root fresh core70",
+    "core": "70/70 PASS, exit0; all original54 plus strict cleanup16",
+    "core_log_sha256": "81366760dcd28b9d9c7892ebf92f640e41fa6623ea937b9a21ce27820fa42a08",
+    "owned_command": "powershell.exe -NoProfile -NonInteractive -File frozen/management_owned_candidate_offline.ps1 -Manager frozen/Manage-NexusManagementCandidate.ps1 -CoreHarness frozen/management_launch_candidate_offline.ps1 -Root fresh owned44",
+    "owned": "44/44 PASS, exit0",
+    "owned_log_sha256": "ac51407087fe248c43b7c816ea78222a2c6feb36c743d486233f143d9098dba8",
+    "covered": "Status/Stop/Start positive/consent/no-duplicate; port collision; manifest/MAC/log/key/source/path proof refusal; exact live identity/security/liveness; uncertain response no retry; explicit browser gating.",
+    "mock_review": "Core replaces Docker child process, storage/registry/native compilation, socket/health/browser/sleep. Owned adds host/hash/ACL/artifact reader mocks before workflow invocation. Dot-sourcing manager/core defines functions only. Real effects limited to synthetic G event files; mocks are not OS sandbox.",
+    "real_Docker_socket_browser_clipboard_native_compilation_calls": 0,
+    "file_API": "NOT_RUN: actual management_owned_file_api.ps1 compiles native reader and creates ACL/readonly/hardlink fixtures. It does not satisfy all-external-storage/native seams mocked boundary. Source reviewed, owner historical execution not relabelled independent PASS.",
+    "Python10_fullsuite": "NOT_RUN; no unchanged repetition",
+    "extra_canary": "None added; no new material defect established by bounded source review."
+  },
+  "disposition": {
+    "findings": "No new material authority/custody/false-success defect established in reviewed frozen source/mocked population.",
+    "holds": ["Independent actual file-API execution", "Real daemon faults/timeouts", "Actual browser", "Normal installer/token handoff", "Other platforms", "Update/migrate/recreate/uninstall/adoption", "Live VPN", "Native method/human/full-product acceptance"],
+    "lineage": "Fixed033746 stage02 image only; owner idle same-ID real restart receipt is not current stage04-image qualification.",
+    "resource_custody": "No reviewer real Docker/resource/port query, creation, restart, stop, deletion or operator-state access. Owner retained stopped lab/volume/bridge untouched.",
+    "stage05": "Requirement/oracle freeze55fac8d6 completed first; no changing stage05 author assets inspected. Continue affected A0 baseline only.",
+    "publication": "All writes in this new reviewer private root; no owner source/test/register/Git writes/push. Parent owns publication/integration and broader lifecycle authority."
+  }
+}

@@ -71,6 +71,14 @@ correctly exits1/not-reproduced, not relabelled PASS. LAUNCH-IR-01 closes only f
 the exact repaired native branch. Real daemon faults/installer/first-access/
 lifecycle/latest-image holds remain; owned-instance lifecycle work resumes.
 
+**Exact-owned management lifecycle:** [bounded integration](management-owned-integration-20261203.md).
+Authenticated readonly ownership, explicit consent and exact live identity/
+security now gate same-ID Status/Stop/Start without adoption/recreate/delete.
+Owner actual idle restart preserves synthetic state and invalidates old session;
+independent70+44 native mocks pass, coordinator real file-API fixtures and new5
+contracts pass. Fixed image remains stage02; ordinary installer/first-access/
+latest-image/real-daemon-fault and broader lifecycle holds remain separate.
+
 **Reusable actual-zoom validation:** [capacity and retained counterexamples](browser-zoom-qualification-20261203.md),
 `scripts/management_browser_zoom.py`. Exact reviewed helper, 43 passing offline
 cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
