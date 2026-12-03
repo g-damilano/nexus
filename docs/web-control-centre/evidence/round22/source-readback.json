@@ -1,0 +1,39 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "commit": "a1e78215c5e476bc391c824a0ca95c19d1b81d43",
+  "parent": "ee37328e61081fcd68f2e27c0b5ca50d7de0ca46",
+  "changed_paths": [
+    {
+      "path": "docs/web-control-centre/INDEX.md",
+      "blob": "e761bde0a0ef838a760cb83b7344377d32987167",
+      "sha256": "01ab5bf899962575f5c82331eff52d37221e5aec696476234b468e217d43bf20",
+      "bytes": 14766,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round22/environment-preflight.json",
+      "blob": "3a52dda4014d966133a0d6e4a7b5024b2fe9baa9",
+      "sha256": "244e1c07af9b9da3f51e962f39c8cd0b27c224063696331afd8a000b4a4af8c1",
+      "bytes": 1683,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round22/scoped-windows-baseline.log",
+      "blob": "ac74ab5d01c01df8fdef35d2d06785e69f07f5d4",
+      "sha256": "193eb9e77c4354882fb4ee9acb0a0269c65fad533d153d0b7728ea76cf8ce0cd",
+      "bytes": 1281,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-22-linux-environment-blocker.md",
+      "blob": "3e8a5978e0277c5070097c55723e259fb74f4533",
+      "sha256": "31489456aa7e6090aaff4a58b36053a81dc19ff57d4f39a6dcb2aff1d311b3ef",
+      "bytes": 4615,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "98a2682700f65c78b54dc3bdee4d9f30546664ee",
+  "unique_remote_blobs": 4,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}
