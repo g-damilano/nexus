@@ -1,0 +1,185 @@
+{
+  "disposition": "EARLY_FROZEN_REQUIREMENTS_AND_TWO_TASK_BASELINE_CAPACITY; NOT_STAGE06_ACCEPTANCE",
+  "baseline": "a2bf7131b14e4ef0156f4db7af5561e517b4713f",
+  "baseline_cohort": "Exact candidate5 source src/root, installed and wheel; all92 plus5 console entrypoints; no Stage06 candidate",
+  "wheel_sha256": "4cbb57d4323fc25132ac5fdcf60507eec37ef7be8fcd1702ba3bf4ff38416a64",
+  "declared_package_manifest_sha256": "1fd21357e0b608c8a6d6906362e367977ae60c7e00f0c4cecce8971252c8ec69",
+  "custody_before_after_sha256": "14aa093d2c467adc9d6cea77a2e972492c19e91702850c6b20f2535f3a0ae63c",
+  "source_before_note": "sampler preflight checked all92 candidate5-source src/root and installed hashes before app execution; custody.py after rechecked Git/wheel/src/root/installed. Initial custody-before also checked all92 Git/root/wheel/installed and all5 entrypoints.",
+  "requirements_freeze_sha256": "eebac278093c9b3d64c535d18d52576e1118de4971183363b61ff5b6d284a4a8",
+  "sampler_sha256": "f4c1647c74c8fb97fdfea96ae50dcd94d21a42a7396727067cc857ec20000a10",
+  "tests_sha256": "29854760d7f546d944c77e04b63802da976fb7c3e62d9c627eda8e38fd4069a8",
+  "qualified_original_script_hashes": {
+    "management_browser_smoke.py": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+    "management_control_browser.py": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+    "management_diagnostics_browser.py": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+    "management_accounts_browser.py": "91182e6f1ab41e332bef32a8a21ed2ba9a8584908bd2c19e6be9071ed92f1290",
+    "management_ux_stage03_review_browser.py": "27c2656ed72be7410e04eb70f2201ebab0538fa653fea4dbd094888943b3668a",
+    "management_ux_stage04_review_browser.py": "d8b410cdf08441d9489382f7511993c138dc53a6e129f5d191c8f426df5a261c",
+    "management_ux_stage05_review_browser.py": "41ff1b27a5720e6e77a55937122e629556d83756ad929cd308a110cff9784379"
+  },
+  "original_helpers_sha256": "e9e1921cf4e558bfc8ceafa0d7c6b48d934950db0d9051d70b9a9bcfaf84a6c0",
+  "actual_population": "One owned Chrome/HTTP fixture run, two linked tasks, 23 observed booleans; five tiny strict evaluator tests, no second browser replay.",
+  "actual": {
+    "cohort": "a2bf7131/candidate5-installed only; not Stage06 candidate",
+    "tasks": {
+      "single_import_return": {
+        "actual_editor_import_entry": true,
+        "original_B_D_incarnation_preserved_on_entry": true,
+        "one_real_POST_accepted_persisted": true,
+        "accepted_account_required_not_live": true,
+        "no_autoselect_no_service_or_account_write": true,
+        "manual_account_target_choice_required": true,
+        "exact_return_with_visible_search_focus": true
+      },
+      "explicit_account_return_review": {
+        "actual_library_entry_and_draft": true,
+        "one_exact_canonical_target_request": true,
+        "encrypted_exact_target_unrelated_envelope_preserved": true,
+        "account_save_no_service_membership_or_incarnation_change": true,
+        "password_cleared_after_save_and_no_storage_URL_console_leak": true,
+        "saved_not_live_truth": false,
+        "known_revision_change_from_canonical_AccountStore": true,
+        "exact_return_focus_and_B_D_not_hidden_CAS_adoption": true,
+        "review_entry_visible_actionable": true,
+        "actual_explicit_review_visible": true,
+        "review_does_not_save_or_replace_B": true,
+        "explicit_accept_only_new_CAS_original_B_incarnation": true,
+        "password_cleared_on_library_close": false,
+        "hidden_account_input_rejects_focus": true,
+        "no_repeat_no_service_save_no_runtime_action": true,
+        "canonical_protocol_retained": true
+      }
+    },
+    "not_run": [
+      "duplicate/invalid/blocked import",
+      "lost response/confirmed refresh failure",
+      "auth401/cleanup retained Stop",
+      "blocked or empty selector contextual entry",
+      "Stage06 candidate",
+      "batch/archive/schema/labels",
+      "live verification"
+    ],
+    "served_before": {
+      "/": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+      "/app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+      "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+    },
+    "served_after": {
+      "/": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+      "/app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+      "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+    },
+    "status": "BASELINE_CAPACITY_OBSERVED_NOT_STAGE06_ACCEPTANCE",
+    "all_boolean_facts_observed": true
+  },
+  "safety": {
+    "browser": "Chrome/158.0.8127.89",
+    "guard_events": 0,
+    "blocked_requests": 0,
+    "page_errors": 0,
+    "served_asset_count_before_after": 7,
+    "ordinary_browser_profile": false,
+    "live_operations": false
+  },
+  "already_correct": [
+    "Accepted single-file managed import: actual201/persisted profile, no automatic account assignment or service selection, exact original B/D/incarnation and return/search focus.",
+    "One real200 account PUT to exact UK:s06-one only, not service members UK:a/UK:c; DE:d envelope and unrelated service/config fields preserved privately.",
+    "Save clears inputs, no observed storage/URL/string-console leak, no hidden service save/runtime action/retry.",
+    "AccountStore revision really changes; service Save fenced and original B/D retained until actual explicit Stage05 review/accept of new CAS. Accept itself does not save."
+  ],
+  "material_baseline_observation": {
+    "id": "S06-A0-EXIT-RETENTION",
+    "observation": "Type own synthetic password into existing account input, activate native library-close, observe nonempty hidden password input; hidden input rejects focus. Reopen and clear via actual input. No request was sent.",
+    "interpretation": "Existing library exit does not provide Stage06's secret-clearing contextual cancellation. Not an observed secret leak, auth loss failure, broken canonical store or proof that a dedicated Cancel exists.",
+    "reproduction": "After explicit account task/review, editor-library -> account-password synthetic input -> library-close -> account-password.value remains nonempty; sampler stores only false boolean.",
+    "scope": "Exact immutable Stage05 baseline only; not an author/candidate finding."
+  },
+  "contextual_task_observation": "After actual accepted import the UI requires manual lookup/check of UK:s06-one in generic account list (no automatic selection). Existing manual explicit target handling is correct; context-specific reviewed handoff remains an obligation, not a demonstrated backend defect.",
+  "first_false_predicate": {
+    "field": "saved_not_live_truth",
+    "actual": false,
+    "source": "sampler.py expects /not.*verified/; exact immutable app source message uses 'No runtime credentials were changed or verified'.",
+    "disposition": "Overnarrow text predicate retained unchanged; no saved/live product defect inferred. This task truth assertion is NOT_QUALIFIED from actual evidence; no browser replay or green relabelling."
+  },
+  "limits": [
+    "No complete L01/L02/L03 qualification; all listed unexecuted branches remain NOT_RUN, including Control/blocked/empty contextual entry, duplicate/invalid/blocked imports, transport/refresh/auth/cleanup cases.",
+    "L03 batch/optional labels are explicitly deferred; single-file scope needs no new schema/backend policy/framework.",
+    "Initial working-copy register read exposed producer observations before exact immutable a2 register recovery. No Stage06 code/assets inspected; fully blind rationale preparation cannot be claimed. Exposure retained in original freeze.",
+    "Pinned private/native method authority was not newly recovered in this bounded task; no native-method certification. Prior G00/G17/human/ordinary-install/full-product holds remain separate.",
+    "Native DOM handlers/checkbox/file UI and read-only app state instrumentation reused qualified helpers; not physical pointer timings, full accessibility/zoom or human acceptance.",
+    "No first-access IO/replay/source polling, author Stage06 code inspection, old lab mutation, Docker, real credentials/profiles/token export/clipboard or live operation."
+  ],
+  "artifacts": {
+    "independent-preparation.md": {
+      "sha256": "eebac278093c9b3d64c535d18d52576e1118de4971183363b61ff5b6d284a4a8",
+      "bytes": 3961
+    },
+    "custody.py": {
+      "sha256": "def7b37df1848b6e478bf61514d2be38569f725074cad9a4af5fac2ed78a2125",
+      "bytes": 4132
+    },
+    "sampler.py": {
+      "sha256": "f4c1647c74c8fb97fdfea96ae50dcd94d21a42a7396727067cc857ec20000a10",
+      "bytes": 14032
+    },
+    "test_capacity.py": {
+      "sha256": "29854760d7f546d944c77e04b63802da976fb7c3e62d9c627eda8e38fd4069a8",
+      "bytes": 3194
+    },
+    "finalize.py": {
+      "sha256": "b15b8c4780b5c282d79d6930917873af7183311c1bb1c4dba451612cc98eb5d4",
+      "bytes": 7309
+    },
+    "custody-before.json": {
+      "sha256": "14aa093d2c467adc9d6cea77a2e972492c19e91702850c6b20f2535f3a0ae63c",
+      "bytes": 11258
+    },
+    "custody-after.json": {
+      "sha256": "14aa093d2c467adc9d6cea77a2e972492c19e91702850c6b20f2535f3a0ae63c",
+      "bytes": 11258
+    },
+    "baseline-first.log": {
+      "sha256": "ded55585065ef56df09799e1a94fd42602b0a699a6a9621d354034943d9949ef",
+      "bytes": 180
+    },
+    "baseline-first.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "capacity-tests.log": {
+      "sha256": "3d72a4d1a78dc99d4a23a704e5fd13702b7c451489628126ce6463b6968bf89c",
+      "bytes": 1830
+    },
+    "capacity-tests.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "custody-after.log": {
+      "sha256": "1afc368555279df13c98de59631e4d4d2f23e7cae4404cb1e2cbe650640d5da5",
+      "bytes": 268
+    },
+    "custody-after.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "runs/nexus-diagnostics-browser-n4mufk05/capacity.json": {
+      "sha256": "ab0813d7a803e6907b13e70e3ad440e414bd79c162da72dcbaa1033047b9da60",
+      "bytes": 3059
+    },
+    "runs/nexus-diagnostics-browser-n4mufk05/report.json": {
+      "sha256": "29679bf64f0adb09f52e0aa557bbfc87c53fc723e335e4a81da08d07c257c778",
+      "bytes": 1350
+    }
+  },
+  "publication_allowlist": "Only files indexed above plus this review.json; do not copy runs/**/state, keys, config/envelopes, private-logs, browser-profile residue or raw host logs.",
+  "next": "Return this early capacity/requirements result; wait for parent-relayed reproduction or explicitly supplied immutable Stage06 candidate. No polling/repeated baseline work."
+}

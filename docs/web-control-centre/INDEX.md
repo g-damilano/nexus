@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Stage06 independent baseline:** [actual tasks and cancellation gap](ux-stage06-baseline-20261203.md).
+Import/account exact-target/draft/revision mechanisms already work. Actual library
+exit retains an unsaved password in a hidden input; no leak observed. Bounded
+contextual exit repair is routed; L01–L03 candidate qualification remains pending.
+
 **First-access startup repair:** [FA-WORKER-IR-01 scoped closure](first-access-startup-integrated-20261203.md).
 Unchanged independent oracle3, property/Open/scheduled7 and additional3 expected-
 UNCERTAIN probes pass. Synthetic GUI7/shortcut retains its own older source cohort.
