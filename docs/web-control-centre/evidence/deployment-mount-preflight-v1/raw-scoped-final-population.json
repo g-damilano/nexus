@@ -1,0 +1,273 @@
+{
+  "selected_cases": [
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_positive_declaration_is_not_install_launch_health_or_persistence_proof",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_positive_binding_checks_exact_declared_identity_without_mutation",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_wrong_or_malformed_declaration_fail_closed[declaration0-explicit_state_volume_missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_wrong_or_malformed_declaration_fail_closed[declaration1-state_destination_mismatch]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_wrong_or_malformed_declaration_fail_closed[None-invalid_declaration]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_wrong_or_malformed_declaration_fail_closed[declaration3-invalid_declaration]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_wrong_or_malformed_declaration_fail_closed[declaration4-invalid_declaration]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_canonical_mount_is_not_enough_without_explicit_qualified_state[source--explicit_state_volume_missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_canonical_mount_is_not_enough_without_explicit_qualified_state[source-None-explicit_state_volume_missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_canonical_mount_is_not_enough_without_explicit_qualified_state[source-/host/private-explicit_state_volume_missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_canonical_mount_is_not_enough_without_explicit_qualified_state[type-bind-state_mount_type_not_qualified]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_canonical_mount_is_not_enough_without_explicit_qualified_state[read_only-True-state_volume_not_readwrite]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_canonical_mount_is_not_enough_without_explicit_qualified_state[read_only-0-state_volume_not_readwrite]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_unrecognized_options_cannot_bypass_capacity_scope",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_duplicate_or_shadowed_state_declaration_rejected[/var/lib/nexus]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_duplicate_or_shadowed_state_declaration_rejected[/var/lib/nexus/profiles]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_duplicate_or_shadowed_state_declaration_rejected[/var/lib]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_duplicate_or_shadowed_state_declaration_rejected[/]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_observed_mount_cannot_replace_declared_volume[Type-bind]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_observed_mount_cannot_replace_declared_volume[Name-different-or-anonymous]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_observed_mount_cannot_replace_declared_volume[RW-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_observed_mount_cannot_replace_declared_volume[RW-1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_or_malformed_observations_fail_closed[actual0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_or_malformed_observations_fail_closed[actual1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_or_malformed_observations_fail_closed[actual2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_missing_or_malformed_observations_fail_closed[actual3]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_ambiguous_or_shadowed_observed_state_rejected[/var/lib/nexus]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_ambiguous_or_shadowed_observed_state_rejected[/var/lib/nexus/profiles]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_ambiguous_or_shadowed_observed_state_rejected[/var/lib]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_ambiguous_or_shadowed_observed_state_rejected[/]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_healthy_http_cannot_substitute_for_explicit_state_declaration",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_deployment_preflight.py::test_rejection_never_echoes_untrusted_private_values",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_fresh_docker_injected_state_positive",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_wrong_destination_cannot_be_confused_with_actual_state",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_untrusted_or_prior_volume_is_never_adopted[Destination-/var/lib/nexus-wrong]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_untrusted_or_prior_volume_is_never_adopted[Type-bind]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_untrusted_or_prior_volume_is_never_adopted[Name-]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_untrusted_or_prior_volume_is_never_adopted[Name-preexisting]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_untrusted_or_prior_volume_is_never_adopted[RW-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_untrusted_or_prior_volume_is_never_adopted[RW-1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_unknown_extra_mount_rejected",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_wrong_target_case_must_use_exact_new_named_volume[Name-foreign]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_wrong_target_case_must_use_exact_new_named_volume[Destination-/var/lib/nexus]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_wrong_target_case_must_use_exact_new_named_volume[Type-bind]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_mount_qualify.py::test_wrong_target_case_must_use_exact_new_named_volume[RW-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_cli_capture_is_explicit_utf8_and_private",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[Error: No such object: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[Error: No such container: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error: no such object: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error: no such container: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error during connect: engine unreachable-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[owned]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[unowned]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[unreachable]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_registered_console_boundary_is_bootstrap_and_other_commands_unchanged",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_validation_before_server_import_or_state",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[PRIVATE_PATH_TOKEN]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[/secret/credential.key]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv0-0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv1-2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv2-2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[None]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv2]",
+      "outcome": "PASSED"
+    }
+  ],
+  "raw_private_log_sha256": "ce03d31cdff6a9eb18ea8c9e67c450a83714629264d056208862b48ed2f6c1d5",
+  "summaries": [
+    "============================= 66 passed in 1.09s ==============================",
+    "Offline guard blocked events: []"
+  ]
+}
