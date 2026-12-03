@@ -1,0 +1,137 @@
+{
+  "review": "Independent read-only exact publication custody; no test, application or browser execution",
+  "source": {
+    "commit": "c869ecf0d3c6a5e9a1ab9335967abcdba351b4ef",
+    "parent": "bc3439643eb044bc33ac81c8a30f890a4c39d90b",
+    "tree": "f9f5d7caa75a1aff4f58feaf54589b65e1e25de5",
+    "authenticated_feature_head_matches": true,
+    "github_archive_sha256": "3fa3be23b5d09fbeac4d7591bc0081b8de99bcd41e2aba3ef1250bbc9b75799b",
+    "github_archive_bytes": 20773288,
+    "archive_files_compared_to_actual_local_committed_blobs": 1062,
+    "archive_and_local_file_populations_equal": true,
+    "byte_mismatches": [],
+    "changed_paths_from_parent": 102,
+    "changed_paths_match_authenticated_GitHub_commit": true
+  },
+  "frozen_manifest": {
+    "tree": "b7d416bc2dacaf0425de2b45c4004a39046008ef",
+    "inputs": 194,
+    "verification": "Every published input matches its declared SHA-256, declared Git blob, actual frozen-tree blob and published-commit blob.",
+    "mirror_pairs": 90,
+    "mirror_verification": "Every src/nexus package file equals its historical nexus mirror in the immutable archive.",
+    "unchanged_static_bootstrap_inputs": 6,
+    "unchanged_verification": "All six declared blobs match the source parent, frozen tree and published commit.",
+    "mismatches": []
+  },
+  "final_browser_evidence": {
+    "PNG_hashes_verified": 18,
+    "PNG_population_equals_report": true,
+    "static_asset_hashes_verified": 7,
+    "declared_scenarios": 8,
+    "declared_captures": 9,
+    "recorded_guard_events": [],
+    "recorded_page_errors": 0,
+    "recorded_blocked_page_requests": 0,
+    "recorded_overflow": false,
+    "recorded_unnamed_controls": 0,
+    "recorded_small_targets": 0,
+    "mismatches": [],
+    "scope": "Actual archive bytes and report consistency verified; no independent browser execution or visual acceptance."
+  },
+  "independent_test_custody": {
+    "path": "tests/test_history_recovery_review.py",
+    "sha256": "7fc7ccbc6553354a05b616612cadb22ad511f6f4832b788c2a08977d70f064da",
+    "unchanged_from_original_negative_review": true,
+    "Python_inputs_unchanged_from_latest_independent_replay": true,
+    "only_changed_input_from_latest_independent_replay": "src/nexus/management/static/app.js",
+    "published_app_js_sha256": "f6206db417150aa7c8bff533bc26f3746be387dfdbb9110910230a9d7b77cd06",
+    "app_js_delta": "Two obsolete-feedback hide operations and singular/plural service/sample/incident labels only.",
+    "prior_replay_not_extended_to_latest_UI_by_inference": true
+  },
+  "negative_source_reconstructions": {
+    "method": "Applied each published unified reverse patch strictly in memory to actual published source bytes; checked exact removed/context bytes and hunk counts without fuzzy matching or source execution.",
+    "published_final_source_sha256": "d578d99c05ad90611bd8b9070177f8f6e9b801da6f0bafc30b42eb5bfdd63198",
+    "all_match_declared_final_source_hash": true,
+    "cases": [
+      {
+        "label": "review-before",
+        "reconstructed_sha256": "e0fe4d0f149323edb4712ad23faba577efdbcb201c995c77178691cdfc8991a8",
+        "patch_sha256": "0b4cab056b4fd64504c11971927cf6b9f569c56ea3414e34d625d042b59f35b0",
+        "matches_original_source_and_reconstruction_receipts": true,
+        "recorded_failures_not_replayed": 2
+      },
+      {
+        "label": "timing-before",
+        "reconstructed_sha256": "bdba20823e822556542064af7062454bc22670b84662881a0ca7f062a0dd9f85",
+        "patch_sha256": "4819fa996bba81b457f1fef6cb18084960a3d6df2906a20bb20e1d235cc38385",
+        "matches_original_source_and_reconstruction_receipts": true,
+        "recorded_failures_not_replayed": 1
+      },
+      {
+        "label": "installation-before",
+        "reconstructed_sha256": "0ef4cf5a3b84ac3dd2cd3cc414c0c3a44fdf526789b032fe8d439fe7fe386ff4",
+        "patch_sha256": "3da7f45f4f0941c172beb11997ad700a15635e2605a67e712bb202d4c0692f02",
+        "matches_original_source_and_reconstruction_receipts": true,
+        "recorded_failures_not_replayed": 2
+      }
+    ]
+  },
+  "recorded_outcomes_not_independently_replayed": {
+    "full_regression": {
+      "passed": 1737,
+      "failed": 1,
+      "skipped": 5,
+      "deselected": 4,
+      "selected_manifest_nodeids": 1743,
+      "exit": 1,
+      "failure": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface",
+      "guard_events": []
+    },
+    "installed": {
+      "passed": 1064,
+      "test_files": 34,
+      "exit": 0,
+      "guard_events": []
+    },
+    "scope": "Verified immutable published log summaries and population declarations only; not fresh execution."
+  },
+  "earlier_evidence_separate": {
+    "browser_initial_files": 1,
+    "browser_pre_feedback_files": 28,
+    "pre_feedback_logs_and_manifests": 5,
+    "original_negative_evidence_unchanged_by_this_review": true
+  },
+  "main_index": {
+    "commit": "9a46dc64c4ed25dfa8075bcd910362b5356bc02b",
+    "parent": "6fdb027b249d70018d4fcb1ba851b83eac8f44a1",
+    "authenticated_main_head_matches": true,
+    "changed_paths": ["README.md"],
+    "README_sha256": "7d90851bce37988a6aa2e068bfb73eccdfa38d6b2505f0801b85263024cfe074",
+    "README_git_blob": "7159132268157fd4d700597070c1a603dee1cffb",
+    "immutable_links": 8,
+    "immutable_file_links": 7,
+    "immutable_commit_links": 1,
+    "all_file_links_resolve_to_exact_published_source_archive_files": true,
+    "file_link_targets": [
+      "docs/web-control-centre/INDEX.md",
+      "docs/web-control-centre/round-19-guided-history-recovery.md",
+      "docs/web-control-centre/evidence/round19/final-regression.log",
+      "docs/web-control-centre/evidence/round19/final-installed.log",
+      "docs/web-control-centre/evidence/round19/browser-final/report.json",
+      "docs/web-control-centre/evidence/round19/browser-final/360x800-repair-preview-full.png",
+      "docs/web-control-centre/evidence/round19/review-before.log"
+    ],
+    "verification": "Authenticated immutable commit/parent metadata, untruncated recursive trees, actual raw README bytes and Git blob hash. Main commit was absent from local object database; no fetch or repository mutation used."
+  },
+  "mismatches": [],
+  "clarifications": [
+    "The request described eight file links; actual README has seven file links plus one immutable source-commit link, eight immutable links total."
+  ],
+  "limits": [
+    "Custody and consistency only; no new test, server, browser, VPN, Linux, root or live execution.",
+    "No built wheel or installed-directory bytes inspected in this pass; those execution/integrity claims remain producer evidence.",
+    "No whole-product acceptance, native-method certification or full G17 claim; existing qualification holds remain.",
+    "This new independent custody receipt is not part of the reviewed source commit and needs separate publication/readback if adopted."
+  ],
+  "private_custody": "Authenticated archive, API metadata, raw README, reconstructed sources and comparison results retained in reviewer-owned private temporary storage; no credentials, private authority source or raw logs published."
+}
