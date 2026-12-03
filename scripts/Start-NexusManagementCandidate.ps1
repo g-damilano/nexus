@@ -132,7 +132,7 @@ function Get-NexusDockerObject {
 }
 
 function Test-NexusCandidateStorage {
-    param([string]$Directory)
+    param([string]$Directory, [bool]$RequireFreeSpace = $true)
     Assert-NexusCandidate ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) 'windows_host_required'
     Assert-NexusCandidate ([IntPtr]::Size -eq 8) 'host_arch_not_qualified'
     $full = [IO.Path]::GetFullPath($Directory)
@@ -145,7 +145,9 @@ function Test-NexusCandidateStorage {
         Assert-NexusCandidate (($at.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) 'evidence_reparse_rejected'
         $at = $at.Parent
     }
-    Assert-NexusCandidate ((New-Object IO.DriveInfo('G:\')).AvailableFreeSpace -ge 10GB) 'g_storage_insufficient'
+    if ($RequireFreeSpace) {
+        Assert-NexusCandidate ((New-Object IO.DriveInfo('G:\')).AvailableFreeSpace -ge 10GB) 'g_storage_insufficient'
+    }
     $backend = @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss' -ErrorAction Stop |
         ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DistributionName -eq 'docker-desktop' })
     Assert-NexusCandidate ($backend.Count -gt 0) 'docker_storage_unverified'
@@ -182,12 +184,12 @@ function Test-NexusLoopbackPort {
 }
 
 function Assert-NexusStoppedBinding {
-    param($Info, $Plan, [string]$Nonce, [string]$ExpectedId = '')
+    param($Info, $Plan, [string]$Nonce, [string]$ExpectedId = '', [bool]$ExpectedRunning = $false)
     Assert-NexusCandidate ($null -ne $Info) 'container_absent'
     Assert-NexusCandidate ($Info.Name -ceq ('/' + $Plan.container) -and $Info.Id -cmatch '^[0-9a-f]{64}$') 'container_identity_mismatch'
     if ($ExpectedId) { Assert-NexusCandidate ($Info.Id -ceq $ExpectedId) 'container_replaced' }
     Assert-NexusCandidate ($Info.Image -ceq $Plan.image -and $Info.Config.Labels.'nexus.qualification.session' -ceq $Nonce) 'container_ownership_mismatch'
-    Assert-NexusCandidate ($Info.State.Running -is [bool] -and $Info.State.Running -eq $false) 'container_not_stopped'
+    Assert-NexusCandidate ($Info.State.Running -is [bool] -and $Info.State.Running -eq $ExpectedRunning) 'container_running_state_mismatch'
     Assert-NexusCandidate ($Info.Config.User -ceq '10001:10001') 'container_user_mismatch'
     Assert-NexusCandidate (($Info.Config.Entrypoint -join '|') -ceq 'nexus-management') 'entrypoint_mismatch'
     Assert-NexusCandidate (($Info.Config.Cmd -join '|') -ceq "--container-gateway|--port|$($Plan.port)") 'command_mismatch'
