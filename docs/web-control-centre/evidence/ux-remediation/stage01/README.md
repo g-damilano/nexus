@@ -6,10 +6,12 @@ Receipt: NEXUS-UX-20261203-S01-LOCAL. Starting owner branch
 independent review, integration, publication and stage closure pending.**
 No Git staging, commit, merge, rebase or push performed by this line.
 
-**Current review override:** independent review reproduced three new failures
-in nine contradictory-projection assertions. S01/S02 are now FAIL; stage 01 is
-HOLD. The original execution records below remain historical scoped positives,
-not aggregate acceptance. See the follow-up and retained reviewer report.
+**Review override:** independent review reproduced three new failures in nine
+contradictory-projection assertions; the failed checkpoint records S01/S02 FAIL.
+The bounded repair now passes producer replay, but S01/S02 and stage 01 remain
+HOLD pending independent repaired-artifact review. See
+[the remediation receipt](review-remediation/README.md). Original scoped
+positives below are historical execution records, not aggregate acceptance.
 
 ## Delivered candidate
 

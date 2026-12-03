@@ -8,9 +8,17 @@
       "source_manifest": "../evidence/ux-remediation/stage01/source-manifest.json",
       "artifact": "../evidence/ux-remediation/stage01/custody.json",
       "scope": "Actual isolated installed Python 3.12/Chrome UI and canonical authenticated HTTP, synthetic admission/qualification/request execution, no VPN",
-      "reviewer": "Independent review reproduced 3 contradictory-projection failures in 9 new assertions; original author positive populations independently replayed",
-      "closure": "HOLD: S01/S02 current FAIL after independent review; bounded repair and unchanged independent replay required before coordinator integration/publication",
+      "reviewer": "Independent review reproduced 3 original failures; bounded repair passes producer replay of unchanged 9 cases; independent repaired-artifact replay pending",
+      "closure": "HOLD: S01/S02 repaired-artifact independent replay and coordinator integration/publication pending; original 3 failures retained",
       "limits": "No stages 02–09 implementation, full accessibility, real 200% zoom in this line, human usability, Linux host install, live service or native-method certification"
+    },
+    "UX-01-REPAIR-LOCAL": {
+      "receipt": "../evidence/ux-remediation/stage01/review-remediation/README.md",
+      "source_manifest": "../evidence/ux-remediation/stage01/review-remediation/source-manifest-after.json",
+      "artifact": "../evidence/ux-remediation/stage01/review-remediation/custody.json",
+      "scope": "Two-condition presentation binding repair; unchanged reviewer 9 cases and author 17/29/3 cases replayed by producer on a new exact-LF installed wheel",
+      "reviewer": "Independent reviewer owns unchanged original harness/report; independent repaired-artifact rerun pending",
+      "closure": "HOLD; not stage 01 acceptance or stage 02 authorization"
     }
   },
   "statuses": [
@@ -80,13 +88,17 @@
       ],
       "scenario": "Saved-only, stopped, fresh success/incident, pending, stale, dry-run, missing status and unavailable config.",
       "oracle": "Correct separate facts; no false ready/green, no missing-as-empty/stopped or uptime claim.",
-      "status": "FAIL",
-      "execution_history": [{"status": "PASS_SCOPED", "scope": "Original author synthetic installed populations, independently replayed successfully; not the expanded contradictory-authority matrix"}],
+      "status": "HOLD",
+      "execution_history": [
+        {"status": "PASS_SCOPED", "scope": "Original author synthetic installed populations, independently replayed successfully; not the expanded contradictory-authority matrix"},
+        {"status": "FAIL", "scope": "Independent original artifact and producer exact-LF failed-checkpoint replay: missing/unconfigured runtime binding contradicted positive row"},
+        {"status": "PASS_SCOPED", "scope": "Producer replay of unchanged independent 9-case harness and unchanged author cases on repaired candidate5; independent rerun pending"}
+      ],
       "review_findings": ["UX-S01-IR2"],
       "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
-      "execution_record": "UX-00-01-LOCAL",
+      "execution_record": "UX-01-REPAIR-LOCAL",
       "evidence": ["../evidence/ux-remediation/stage01/action-after/report.json", "../evidence/ux-remediation/stage01/empty-after/report.json", "../evidence/ux-remediation/stage01/diagnostics-after.json", "../evidence/ux-remediation/stage01/history-after.json"],
-      "observed": "Original execution: saved-only, confirmed stopped, observed success/incident, pending/cleanup, stale/dry-run, missing status, confirmed empty and unavailable configuration remain distinct. Correct configured addresses and historical/storage evidence retained. Expanded independent review: missing/unconfigured runtime-binding authority still allowed a positive retained row, contradicting the unavailable-control header; current case FAIL."
+      "observed": "Original positives and expanded independent failures are retained. Minimal repair requires recognized configured runtime authority before positive event binding; unchanged 9 reviewer cases and 17/29/3 author cases pass producer replay on candidate5. History/storage, desired configured addresses and valid retained Stop remain intact. Current HOLD awaits independent repaired-artifact replay."
     },
     {
       "id": "S02",
@@ -100,13 +112,17 @@
       ],
       "scenario": "Reuse a port for another service; feed delayed mismatched identity/revision/generation and expired observation.",
       "oracle": "No other-service or stale health/address assertion; unprovable binding unknown.",
-      "status": "FAIL",
-      "execution_history": [{"status": "PASS_SCOPED", "scope": "Original author synthetic identity/revision/generation matrix, independently replayed successfully; expanded envelope/runtime-authority cases subsequently failed"}],
+      "status": "HOLD",
+      "execution_history": [
+        {"status": "PASS_SCOPED", "scope": "Original author synthetic identity/revision/generation matrix, independently replayed successfully; expanded envelope/runtime-authority cases subsequently failed"},
+        {"status": "FAIL", "scope": "Original 9-case independent matrix: conflicting optional envelope and missing/unconfigured runtime authority produced 3 failures"},
+        {"status": "PASS_SCOPED", "scope": "Producer replay of the same unchanged 9 cases on candidate5: 9 PASS; independent repaired-artifact rerun pending"}
+      ],
       "review_findings": ["UX-S01-IR1", "UX-S01-IR2"],
       "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
-      "execution_record": "UX-00-01-LOCAL",
+      "execution_record": "UX-01-REPAIR-LOCAL",
       "evidence": ["../evidence/ux-remediation/stage00/raw-projection-before/counterexamples.json", "../evidence/ux-remediation/stage01/projection-after/counterexamples.json"],
-      "observed": "Original execution: reused port, old configured address, same-ID desired revision mismatch, configuration revision mismatch, generation mismatch, historical event and elapsed freshness are fenced; address comes from actual current desired snapshot. Expanded independent review: optional conflicting envelope revision and missing/unconfigured runtime-binding authority produced 3 positive-health contradictions in 9 assertions; current case FAIL. Optional envelope input is defensive scope, not a claim about current backend emission."
+      "observed": "Original 3 failures remain retained; optional envelope input is defensive scope, not a claim about current backend emission. Minimal repair uses the already computed consistent bound plus configured runtime authority for positive availability, leaving historical identity binding separate. Candidate5 passes producer replay of all 9 unchanged review assertions, old positives and historical/archive regressions. Current HOLD awaits independent repaired-artifact rerun."
     },
     {
       "id": "S03",
