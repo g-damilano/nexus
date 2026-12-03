@@ -88,7 +88,7 @@ class ProbeBroker:
 
     def __init__(self, accounts, profiles_path, driver, *, management_uid,
                  environment_revision, authorization_provider=None, clock=time.time,
-                 max_receipts=256):
+                 max_receipts=256, custody=None):
         if type(management_uid) is not int or management_uid <= 0:
             raise ValueError("One non-root management UID is required")
         if not _text(environment_revision):
@@ -100,6 +100,7 @@ class ProbeBroker:
         self.management_uid, self.environment_revision = management_uid, environment_revision
         self.authorization_provider, self.clock = authorization_provider, clock
         self.max_receipts = max_receipts
+        self.custody = custody  # Trusted supervisor hook; never a request field.
         self._ticket = self._target = self._session = self._operation = None
         self._receipts = set()
         self._sequence = 0
@@ -113,6 +114,8 @@ class ProbeBroker:
                 or not callable(self.authorization_provider)
                 or self.authorization_provider(self.management_uid, target) is not True
                 or self.driver.scope != "live" or self.driver.isolated is not True):
+            raise ValueError
+        if self.custody is not None and self.custody.authorized() is not True:
             raise ValueError
         desired = self.store.snapshot()
         if ManagedServiceControl._intent(desired, target.intent.service_id) != target.intent:
@@ -140,6 +143,8 @@ class ProbeBroker:
             if type(peer_uid) is not int or peer_uid != self.management_uid:
                 return response
             request = _request(value)
+            if self.custody is not None and self.custody.admit(request) is not True:
+                return response | {"result": "held"}
             if self._operation is not None and not self._operation.done():
                 return response | {"result": "held"}
             # No await between admission and recording the operation task.
@@ -169,6 +174,9 @@ class ProbeBroker:
                     expected_revision=target.intent.configuration_revision).list_credentials()
                 secret = credentials[target.endpoint_id]  # No prefix/wildcard fallback.
                 self._guard(target)
+                if self.custody is not None:
+                    await self.custody.begin(ticket, target)
+                    self._guard(target)
                 self._open_attempted = True
                 session = await self.driver.open(target, (secret.username, secret.password))
                 if (not callable(getattr(session, "check", None))
@@ -187,6 +195,8 @@ class ProbeBroker:
                            else await self.driver.abort(self._target))
                 if type(cleanup) is not ProbeCleanup or cleanup.target is not self._target or cleanup.complete is not True:
                     return response | {"result": "held"}
+                if self.custody is not None:
+                    await self.custody.cleaned(ticket, self._target)
                 self._receipts.add(ticket)
                 self._ticket = self._target = self._session = None
                 self._admitted = False

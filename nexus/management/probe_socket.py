@@ -37,6 +37,11 @@ def _peer_uid(writer):
 def _socket_path(path):
     if sys.platform != "linux" or os.geteuid() == 0:
         raise ProbeBrokerError("unprivileged_linux_management_required")
+    return _protected_socket_path(path)
+
+
+def _protected_socket_path(path):
+    """Root-owned socket path validation shared with inherited-socket bootstrap."""
     if not path.is_absolute() or ".." in path.parts:
         raise ProbeBrokerError("probe_broker_socket_rejected")
     # Every ancestor is non-symlink, root-owned and not group/world writable.

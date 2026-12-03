@@ -70,7 +70,7 @@ class LinuxNamespaceProbe:
     isolated = True
 
     def __init__(self, namespace, profiles_path, destination, *, authorization_provider=None,
-                 timeout=60.0, clock=time.time):
+                 timeout=60.0, clock=time.time, work_directory=None):
         if not isinstance(namespace, str) or not re.fullmatch(r"nexus-probe-[a-z0-9-]{1,32}", namespace):
             raise ValueError("A dedicated nexus-probe namespace name is required")
         if type(destination) is not ProbeDestination:
@@ -80,6 +80,8 @@ class LinuxNamespaceProbe:
         self.namespace, self.profiles_path = namespace, Path(profiles_path).absolute()
         self.destination, self.authorization_provider = destination, authorization_provider
         self.timeout, self.clock = timeout, clock
+        # Trusted supervisor-owned scratch parent; never supplied over RPC.
+        self.work_directory = None if work_directory is None else Path(work_directory).absolute()
         self._session = None
         self._target = None
         self._inspections = set()
@@ -218,7 +220,8 @@ class _NamespaceSession:
         self.baseline = await self.driver._snapshot()
 
     async def start(self, credentials, permit):
-        self.work_dir = tempfile.TemporaryDirectory(prefix="nexus-probe-session-")
+        self.work_dir = tempfile.TemporaryDirectory(
+            prefix="nexus-probe-session-", dir=self.driver.work_directory)
         self.spawn = asyncio.create_task(asyncio.create_subprocess_exec(
             "/usr/sbin/ip", "netns", "exec", self.driver.namespace,
             sys.executable, "-I", "-m", "nexus.management.namespace_worker",

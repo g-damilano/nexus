@@ -1,0 +1,7 @@
+{
+  "scope": "first parent-only supervisor test harness; not a product/native acceptance run",
+  "observed": "progress only, no completed population or guard-event summary",
+  "cause": "synthetic listener getsockname used POSIX slashes while host Path was Windows; activation test waited indefinitely for a fake callback never reached",
+  "recovery": "terminated only owned test interpreter PIDs 74776/17284; corrected fake path normalization and bounded test Event wait; subsequent final/scoped logs provide actual results",
+  "live_operations": false
+}

@@ -1,0 +1,52 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+FFFF.F                                                                   [100%]
+================================== FAILURES ===================================
+___________ test_shutdown_while_prepare_pending_never_reports_ready ___________
+<repo>\tests\test_probe_supervisor_review.py:63: in test_shutdown_while_prepare_pending_never_reports_ready
+    assert not (stopped["state"] == "cleanup_required" and result["state"] == "ready"), (
+E   AssertionError: prepare reported ready after concurrent shutdown had begun
+E   assert not ('cleanup_required' == 'cleanup_required'
+E     
+E       cleanup_required and 'ready' == 'ready'
+E     
+E       ready)
+______ test_cleanup_namespace_rebound_during_snapshot_never_acknowledged ______
+<repo>\tests\test_probe_supervisor_review.py:81: in test_cleanup_namespace_rebound_during_snapshot_never_acknowledged
+    assert s.owner.journal.load()["clean"] is False, (
+E   AssertionError: cleanup journal acknowledged a namespace binding invalidated during snapshot
+E   assert True is False
+______________ test_failed_clean_journal_write_revokes_admission ______________
+<repo>\tests\test_probe_supervisor_review.py:96: in test_failed_clean_journal_write_revokes_admission
+    assert s.owner.authorized() is False, "journal failure left supervisor authorization enabled"
+E   AssertionError: journal failure left supervisor authorization enabled
+E   assert True is False
+E    +  where True = authorized()
+E    +    where authorized = <nexus.management.probe_supervisor.ProbeSupervisor object at 0x000001F30705B0E0>.authorized
+E    +      where <nexus.management.probe_supervisor.ProbeSupervisor object at 0x000001F30705B0E0> = namespace(owner=<nexus.management.probe_supervisor.ProbeSupervisor object at 0x000001F30705B0E0>, broker=<nexus.manage...fc6389a4626cc9e8d765029b801db9ea6646bb02ecc252262c1c', environment_revision='synthetic-environment', started_at=100.0)).owner
+________ test_cancelled_prepare_does_not_leave_unleased_driver_binding ________
+<repo>\tests\test_probe_supervisor_review.py:117: in test_cancelled_prepare_does_not_leave_unleased_driver_binding
+    assert s.driver.work_directory is None or s.leases, (
+E   AssertionError: cancelled prepare released lifetime lease but left concrete driver bound
+E   assert (WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-iebb9ts1/pytest/test_cancelled_prepare_does_no0/custody/generation-bd6e728db4c399f08ba5479bb77b515f') is None or [])
+E    +  where WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-iebb9ts1/pytest/test_cancelled_prepare_does_no0/custody/generation-bd6e728db4c399f08ba5479bb77b515f') = <nexus.management.namespace_probe.LinuxNamespaceProbe object at 0x000001F30705D6A0>.work_directory
+E    +    where <nexus.management.namespace_probe.LinuxNamespaceProbe object at 0x000001F30705D6A0> = namespace(owner=<nexus.management.probe_supervisor.ProbeSupervisor object at 0x000001F30705E6C0>, broker=<nexus.manage...f0e36287798182774ddafeb4af7bff0fdd2c21a7824e89280150', environment_revision='synthetic-environment', started_at=100.0)).driver
+E    +  and   [] = namespace(owner=<nexus.management.probe_supervisor.ProbeSupervisor object at 0x000001F30705E6C0>, broker=<nexus.manage...f0e36287798182774ddafeb4af7bff0fdd2c21a7824e89280150', environment_revision='synthetic-environment', started_at=100.0)).leases
+_______ test_overlapping_recover_cannot_clean_new_generation_operation ________
+<repo>\tests\test_probe_supervisor_review.py:168: in test_overlapping_recover_cannot_clean_new_generation_operation
+    assert s.owner.journal.load()["clean"] is False, (
+E   AssertionError: overlapping recovery marked a newly begun operation clean
+E   assert True is False
+=========================== short test summary info ===========================
+FAILED <repo>\tests\test_probe_supervisor_review.py::test_shutdown_while_prepare_pending_never_reports_ready
+FAILED <repo>\tests\test_probe_supervisor_review.py::test_cleanup_namespace_rebound_during_snapshot_never_acknowledged
+FAILED <repo>\tests\test_probe_supervisor_review.py::test_failed_clean_journal_write_revokes_admission
+FAILED <repo>\tests\test_probe_supervisor_review.py::test_cancelled_prepare_does_not_leave_unleased_driver_binding
+FAILED <repo>\tests\test_probe_supervisor_review.py::test_overlapping_recover_cannot_clean_new_generation_operation
+5 failed, 1 passed in 6.72s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

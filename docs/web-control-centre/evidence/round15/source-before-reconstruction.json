@@ -1,0 +1,21 @@
+{
+  "scope": "disposable pre-fix source reconstruction only, not execution",
+  "current_source_sha256": {
+    "src/nexus/management/probe_supervisor.py": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9",
+    "src/nexus/management/probe_custody.py": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+    "src/nexus/management/probe_broker.py": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+    "src/nexus/management/probe_socket.py": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+    "src/nexus/management/namespace_probe.py": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064"
+  },
+  "before_source_sha256": {
+    "src/nexus/management/probe_supervisor.py": "ebc24d0f43578ee0c2a44702e200d1bc5be1bc95787e34a3ad1627f4d45239ea",
+    "src/nexus/management/probe_custody.py": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+    "src/nexus/management/probe_broker.py": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+    "src/nexus/management/probe_socket.py": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+    "src/nexus/management/namespace_probe.py": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064"
+  },
+  "patch_sha256": "27f16effaa8759920c7e7b3b499db006b7f59582cee3fad4cf13d81f45f483a7",
+  "command": "git -c core.autocrlf=false -c core.eol=lf apply --unidiff-zero source-before.reverse.patch",
+  "reconstructed_original_bytes": "PASS",
+  "original_review_file_unchanged": true
+}

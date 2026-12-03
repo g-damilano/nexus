@@ -1,0 +1,73 @@
+--- a/src/nexus/management/probe_supervisor.py
++++ b/src/nexus/management/probe_supervisor.py
+@@ -70,2 +70 @@
+-        if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022
+-                or (name != __file__ and not info.st_mode & 0o111)):
++        if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+@@ -87 +85,0 @@
+-        self._preparing = False
+@@ -145,5 +142,0 @@
+-        if self.driver._namespace_identity() != self._identity:
+-            raise SupervisorError("probe_namespace_changed")
+-        root_directory(self.workspace)
+-        if any(self.workspace.iterdir()):
+-            raise SupervisorError("probe_private_state_cleanup_required")
+@@ -154 +147 @@
+-        if self._active or self._preparing or self._stopping:
++        if self._active:
+@@ -165 +157,0 @@
+-        self._preparing = True
+@@ -171,2 +162,0 @@
+-                if self._stopping:
+-                    raise SupervisorError("probe_supervisor_stopping")
+@@ -187,3 +176,0 @@
+-                self._permission()
+-                if self._stopping:
+-                    raise SupervisorError("probe_supervisor_stopping")
+@@ -201,4 +187,0 @@
+-            self._ready = False
+-            # prepare never admitted an operation; remove only our unstarted
+-            # driver's binding when releasing its lifetime lease.
+-            self.driver.work_directory = None
+@@ -208,2 +190,0 @@
+-        finally:
+-            self._preparing = False
+@@ -226 +206,0 @@
+-        expected = self._record
+@@ -229,2 +208,0 @@
+-        if self._record is not expected or not self.authorized():
+-            raise SupervisorError("probe_custody_transition_changed")
+@@ -247 +224,0 @@
+-        expected = self._record
+@@ -249,2 +225,0 @@
+-        if not self._active or self._record is not expected:
+-            raise SupervisorError("probe_custody_transition_changed")
+@@ -252,5 +227 @@
+-        try:
+-            self.journal.save(record)  # Durable BEFORE a successful cleanup reply.
+-        except BaseException:
+-            self._faulted = True
+-            raise
++        self.journal.save(record)  # Durable BEFORE a successful cleanup reply.
+@@ -265 +235,0 @@
+-        expected = self._record
+@@ -268,3 +237,0 @@
+-        if (not self._active or self._stopping or not self._restart_hold
+-                or self._record is not expected):
+-            raise SupervisorError("probe_custody_transition_changed")
+@@ -272,5 +239 @@
+-        try:
+-            self.journal.save(record)
+-        except BaseException:
+-            self._faulted = True
+-            raise
++        self.journal.save(record)
+@@ -316,2 +278,0 @@
+-        if self._preparing:
+-            return {"state": "cleanup_required", "proof_recorded": False}
+@@ -335 +296 @@
+-        self._ready = False
++        self._active = self._ready = False
+@@ -337,2 +297,0 @@
+-        self.driver.work_directory = None
+-        self._active = False
