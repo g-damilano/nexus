@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "review": "Independent read-only publication checksum review",
+  "review_time_utc": "2026-12-03T07:32:07.409319+00:00",
+  "outcome": "PASS",
+  "feature_commit": "9d5e594f4778b508a53b1593ff5c580b36d92c4a",
+  "feature_parent": "71ba9dda0655e141ebf93f9b48bb8a27143c62fd",
+  "main_index_commit": "90b0a8ef5f4200a440581dd83f2e848313be3ba9",
+  "main_index_parent": "9a46dc64c4ed25dfa8075bcd910362b5356bc02b",
+  "method": "Authenticated existing gh CLI immutable GitHub tarballs and commit/compare APIs; binary local git cat-file committed blobs; SHA-256 and Git blob SHA-1 identities; published reverse patch applied only in private owned temporary storage.",
+  "archive_sha256": {
+    "feature": "28b6a0ad43e748be1b1eb9fbef5fa1d43d324177804c959842cd1694f4acfb08",
+    "main": "7f561d5f360aa3a5224958c176223cd431e4a6db313d39da981c3a52c5f832fd"
+  },
+  "checks": {
+    "feature_parent": {"match": true},
+    "changed_paths": {"match": true, "count": 147},
+    "all_changed_archive_bytes_equal_local_committed_blobs": {"match": true, "checked": 147, "mismatches": []},
+    "final_population_git_blob_and_sha256_identities": {"match": true, "inputs": 198},
+    "src_root_mirror_pairs": {
+      "match": true,
+      "pairs": 91,
+      "scope": "Published archive and committed source/root pairs only; no fresh wheel or installed replay."
+    },
+    "browser_final_png_checksums": {"match": true, "checked": 36},
+    "browser_final_ui_asset_checksums": {"match": true, "checked": 7},
+    "six_unchanged_style_brand_bootstrap_inputs": {
+      "match": true,
+      "comparison": "Published feature bytes equal parent committed blobs.",
+      "paths": [
+        "src/nexus/management/static/components.css",
+        "src/nexus/management/static/icons.svg",
+        "src/nexus/management/static/nexus-mark.svg",
+        "src/nexus/management/static/style.css",
+        "src/nexus/management/static/tokens.css",
+        "src/nexus/management/bootstrap.py"
+      ]
+    },
+    "original_final_source_and_reverse_patch_hashes": {
+      "match": true,
+      "path": "src/nexus/management/archive_custody.py",
+      "original_sha256": "6bd263a29200cdffa25676e6b2a3b46c30285db6687584a499e7f80fb3faf3d0",
+      "final_sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0",
+      "reverse_patch_sha256": "8a0b6877310cca6048d8e8522811e49f35e08a3b7faa5354547c88bf5e9a776d",
+      "application": "git -c core.autocrlf=false apply --unidiff-zero; exact LF bytes preserved. Default Git application initially introduced CRLF; disabling conversion matched the declared original without modifying the patch."
+    },
+    "independently_authored_test_hashes": {
+      "match": true,
+      "sha256": {
+        "tests/test_history_recovery_review.py": "7fc7ccbc6553354a05b616612cadb22ad511f6f4832b788c2a08977d70f064da",
+        "tests/test_archive_custody_review.py": "27211d74a1651956d52e74e170e79373978cb579d7dbfc301d28f50b1bce293b"
+      }
+    },
+    "historical_review_source_hashes": {
+      "match": true,
+      "checked": 6,
+      "archive_custody": "Reconstructed pre-correction bytes, not final source; other five published source/harness identities match directly."
+    },
+    "main_parent_and_readme_only_diff": {"match": true, "changed_paths": ["README.md"]},
+    "main_exact_readme_bytes": {
+      "match": true,
+      "sha256": "93762fe616bb1509a61cacb6820f75e9e963df5a514855aaf79946af6a18f592",
+      "git_blob": "b44ddea2cb680058d389ed6f70b46565522fa556",
+      "bytes": 88115,
+      "comparison": "Authenticated archive versus independently fetched GitHub content blob; no local main object available."
+    },
+    "eight_immutable_index_links": {
+      "match": true,
+      "commit_links": 1,
+      "file_links": 7,
+      "resolution": "Exact feature commit resolved through authenticated GitHub commit API; all seven exact commit/path targets exist in its authenticated archive.",
+      "file_paths": [
+        "docs/web-control-centre/INDEX.md",
+        "docs/web-control-centre/round-20-archive-custody.md",
+        "docs/web-control-centre/evidence/round20/final-regression.log",
+        "docs/web-control-centre/evidence/round20/final-installed.log",
+        "docs/web-control-centre/evidence/round20/browser-final/report.json",
+        "docs/web-control-centre/evidence/round20/browser-final/360x800-archive-removal-review-full.png",
+        "docs/web-control-centre/evidence/round20/review-before.log"
+      ]
+    },
+    "published_result_record_consistency": {
+      "match": true,
+      "attribution": "Published producer/previous-review records only, not fresh execution.",
+      "prior_independent_negative": {"passed": 57, "failed": 3},
+      "producer_full": {"passed": 1819, "known_windows_failed": 1, "skipped": 5, "deselected": 4},
+      "producer_installed": {"passed": 1146, "files_declared": 36},
+      "producer_browser": {"scenarios": 15, "captures": 18, "pngs": 36}
+    }
+  },
+  "mismatches": [],
+  "unknowns_and_limits": [
+    "No tests, application, browser or system services executed by this reviewer.",
+    "Previous reviewer continuation failed after negative artifacts; no final independent functional replay is claimed.",
+    "Recorded producer results, screenshot behavior, wheel/install replay and prior private negative raw outputs are not independently re-executed or authenticated beyond the published records and file hashes checked here.",
+    "Native authority not recovered for this bounded independent checksum task; existing native/full G17/complete-product and deployment/live-operation limits remain unchanged.",
+    "No private methodology, credentials, private raw logs, conversation evidence or temporary paths included.",
+    "Only this receipt was written in the repository; no commit, push, runtime merge, release or deployment performed."
+  ]
+}
