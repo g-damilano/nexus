@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_DECISION_SUPPORTED_CONDITIONALLY; INSTALLED_REPAIR_NOT_REVIEWED_OR_EXECUTED",
+  "scope": "Independent bounded architecture review of the installed management console import boundary, not Docker execution or production certification.",
+  "source_commit": "cc26d170ad045b92fe0c01715e351edd2f48e96b",
+  "publication_context": {
+    "coordinator_reported_documentation_main": "d78a1fbf91f4f7ca82356b258d5401957e5f0660",
+    "remote_readback_by_this_reviewer": "NOT_RUN; no network authorized",
+    "checkpoint_has_production_fix": false
+  },
+  "method": {
+    "source_reads": "Immutable git show cc26:path only; no changing owner source or candidate UI read.",
+    "source_hashes": "SHA-256 over git show stdout raw bytes streamed in memory, not Windows text re-encoding or working-tree materializations.",
+    "git_access": "Command-local safe.directory after initial read refused ownership; no persistent Git configuration, index, ref or worktree change.",
+    "writes": "Only this new independent-entry-boundary-review.json.",
+    "executions": "No target Python imports, tests, browser, Docker, network, build, install or baseline replay.",
+    "review_type": "Independent source review by the stage02 reviewer, separate from Docker implementation owner; not native-method certification."
+  },
+  "sources_sha256": {
+    "pyproject.toml": "78c8446b20faa7243bd9a4854b02c871438768d4ed75b8d6df890a57dd7f0588",
+    "src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+    "src/nexus/management/server.py": "8537d268103957b1dfa506ec5cf0caa785c0d6d5ad30aac86092bd09c1cb7ad7",
+    "src/nexus/management/container_transport.py": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+    "src/nexus/logger.py": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+    "src/nexus/utilities/logger.py": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+    "src/nexus/__init__.py": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+    "src/nexus/management/__init__.py": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+    "src/nexus/utilities/profile_inventory.py": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+    "src/nexus/utilities/vpn_registry.py": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+    "src/nexus_router.egg-info/entry_points.txt": "0c008ddea7d697d2e950a0518c76dc47819af897dbabe863687027bbe9790adb",
+    "docker/management.Dockerfile": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77",
+    "docs/web-control-centre/DEPLOYMENT-SPECIFICATION.md": "3c9521632bc6e13d1791c2283860d80013ad1284e10e8f403ff24f0800d6b0e5",
+    "docs/web-control-centre/deployment-failures-v1.md": "b5b22718ca769d2751edb335933d1b3040ed8244842184a0a32db4789e97992e",
+    "docs/web-control-centre/evidence/deployment-failures-v1/actual-results.json": "df9ae8a008bbf0150e244b511ba5dd5f3606d84880a2a35519fb206648124eec",
+    "docs/web-control-centre/evidence/deployment-failures-v1/source-custody.json": "d5c2e1b233f62e441773f7422049f63f886ded12cae8472402d0643c9e5742d6"
+  },
+  "observations": [
+    {
+      "id": "E1",
+      "source": "pyproject.toml [project.scripts]; server.py module imports and main",
+      "observed": "nexus-management currently resolves to nexus.management.server:main. The server module imports ProfileInventory before main can delegate to bootstrap.main. ProfileInventory imports VPNRegistry, which imports utilities.logger. The compatibility delegate cannot protect imports that already happened."
+    },
+    {
+      "id": "E2",
+      "source": "utilities/logger.py DEFAULT_LOG_DIR, _ensure_configured and default_logger; nexus/logger.py facade",
+      "observed": "Logger defaults to the current working directory, mkdir runs at module scope, and default_logger constructs persistent debug/info sinks at import. The facade also imports this implementation. Permission or read-only filesystem OSError can precede bootstrap under the old console target."
+    },
+    {
+      "id": "E3",
+      "source": "bootstrap.py main and module imports; package __init__ files",
+      "observed": "Package initialization does not eagerly import the runtime/server/logger. Bootstrap imports cryptography but not server/logger at module scope. Its main parses the same arguments and validates port before entering try; the container branch imports serve and invokes it within the BootstrapError/OSError handlers."
+    },
+    {
+      "id": "E4",
+      "source": "container_transport.py serve, require_container and _run",
+      "observed": "serve calls require_container synchronously before asyncio.run(_run(...)). The Linux/Docker/nonroot guard has no server/logger import. _run imports server before instance_lock/prepare_state; moving the console target does not reverse that latter ordering. Errors from _run propagate through asyncio.run into bootstrap.main."
+    },
+    {
+      "id": "E5",
+      "source": "bootstrap.py exception handlers",
+      "observed": "BootstrapError prints its bounded message and returns 1. OSError prints fixed private-storage-permission/occupied-port guidance and returns 1 without raw exception text. This includes the reported logger PermissionError/read-only OSError when raised inside serve/_run. It is not a mount-specific diagnosis."
+    },
+    {
+      "id": "E6",
+      "source": "Dockerfile; immutable deployment-failures receipt and actual-results.json",
+      "observed": "Image entrypoint is nexus-management, default command --container-gateway, default UID/GID 10001, cwd /var/lib/nexus. Receipt reports F01 read-only default startup traceback and F02 root/default-cwd logger failure; root /tmp control reaches existing guard. These are producer-reported experiments, not independently replayed here. Persistence, collision isolation and recovery passes do not compensate for diagnostic holds."
+    },
+    {
+      "id": "E7",
+      "source": "src/nexus_router.egg-info/entry_points.txt versus pyproject.toml",
+      "observed": "Tracked egg-info lists the four legacy commands but no management command, while pyproject lists all five. This is evidence not to use tracked generated metadata or a 92-package-file match as proof of the installed entry point; it does not prove a new build will generate stale metadata."
+    }
+  ],
+  "decision": {
+    "recommendation": "Support the authorized single pyproject console-registration replacement, subject to frozen installed launcher/metadata and behavioral qualification.",
+    "exact_delta": "Keep command name nexus-management; change target from nexus.management.server:main to nexus.management.bootstrap:main only.",
+    "reasoning": "E1-E5 identify the fault at console import resolution. The existing bootstrap is already the canonical startup/error authority, and server.main already delegates to it. Direct registration removes the unprotected server import without introducing another control plane, changing arguments, privilege rules, credentials, storage, routing or lifecycle policy.",
+    "expected_container_root_result": "For a valid default --container-gateway invocation, require_container rejects root before server/logger import or state initialization.",
+    "expected_readonly_result": "For nonroot default container startup, the same logger OSError now occurs inside the existing exception boundary and yields bounded storage/port guidance, exit 1 and no readiness. It does not make storage writable or allow startup to continue.",
+    "protected_requirements": "Actionable recoverable startup, least privilege, protected state and one canonical bootstrap are improved without changing the engine, normal defaults, explicit exposure or persisted secrets. Compatibility delegate and expert paths remain present.",
+    "smaller_sufficient_alternative": "No smaller source change identified for the installed nexus-management command itself. A workdir/log-env override can mask the first error and change logging destinations; a Docker-only entrypoint override leaves the installed command defective. Neither is an equivalent repair. No broad logger refactor is required by this bounded evidence."
+  },
+  "semantic_security_compatibility_limits": [
+    "Root prohibition remains specifically the opt-in container transport guard, not a newly promised ban on all native CLI invocations. --help and invalid-argument handling occur before it and must not be labelled a running root service.",
+    "Direct import or python -m nexus.management.server still imports logging before its compatibility delegate. Preserving that source means this review cannot promise side-effect-free legacy imports or identical help-time import side effects.",
+    "Native bootstrap's server import also remains before state locking/preparation, but within the OSError handler. Do not claim all persistent-state validation now precedes logger initialization.",
+    "Existing generic storage/port text mentions storage permissions but not an exact read-only-mount cause or Docker-specific repair command. Sufficiency is limited to the coordinator-authorized bounded guidance; no precise mount diagnosis or ordinary-installer completion claim.",
+    "Only BootstrapError and OSError are covered by those startup handlers. Missing/broken dependencies and unrelated non-OSError import failures are not newly handled; bootstrap's own cryptography import is outside main's try.",
+    "No change to logger fallback, log location/retention, global environment, permissions, root allowance, key rotation, host publication or transport authority is justified.",
+    "Same package version with changed entry-point metadata is still a different artifact. Freeze new wheel/image/build inputs and actual installed launcher; never identify it solely by matching the 92 Nexus files.",
+    "The internal relay still listens on all container interfaces and requires host-loopback-only publication. This registration change does not validate host exposure or add a remote-management mode."
+  ],
+  "necessary_future_oracles": {
+    "status": "ALL NOT_RUN for the proposed repair; requirements for the already planned single frozen artifact lab and one raw full regression, not additional execution authorization.",
+    "artifact_and_metadata": [
+      "Freeze source commit, exact pyproject bytes, build inputs, wheel SHA-256, image digest and dependency/environment identity. Diff source to prove only the one registration value changed; every bootstrap/container/server/logger/runtime Python file and mirror remains unchanged.",
+      "Verify all 92 installed package files still match the held package. Separately read wheel .dist-info/entry_points.txt and actual installed distribution metadata: exactly one nexus-management resolves to nexus.management.bootstrap:main; all four other commands retain original targets.",
+      "Inspect or otherwise bind the actual generated launcher to that distribution/interpreter and new target, on the supported install platform. Invoke the installed command in fresh processes outside the checkout with no source PYTHONPATH/module cache shadowing; do not substitute a direct bootstrap.main test.",
+      "Retain before/after generated metadata and launcher identities. Ensure build regeneration, not the stale tracked egg-info, supplies authoritative installed metadata; do not hand-edit production generated metadata as part of this one-line source decision."
+    ],
+    "cli_negative": [
+      "Replay root with the actual default image cwd and valid default container args, without redirecting logs or changing cwd: exit 1, exact existing nonroot-Docker guard message, no traceback/logger error, no ready marker, no state initialization and no management listener. A /tmp-only control is not a substitute.",
+      "Replay nonroot preserved read-only mount with actual default cwd/entrypoint: exit 1, existing bounded storage/port guidance, no traceback/raw exception/token/secret, no ready marker/listener; identity/key/config/profiles and unconsumed token/auth bytes unchanged. A generic nonzero exit alone cannot pass.",
+      "Keep wrong-reason, success-exit, false-ready, wrong-resource and state-change negatives. Do not weaken the original root-guard oracle into acceptance of a permission failure.",
+      "Check installed --help, invalid port and invalid/unknown argument behavior remains argparse-compatible without starting service or initializing state. Non-Linux/outside-Docker container mode must still reject where existing qualification covers it."
+    ],
+    "cli_http_positive_and_recovery": [
+      "Actual installed nonroot default entrypoint with fresh writable owned state starts the same application. Readiness must follow successful binds; separately verify actual host-loopback HTTP health and browser document, not another primary responding at a reused URL.",
+      "Require unauthenticated protected API 401, protected expiring single-use initial login, no token value in output, unchanged origin/Host/forwarded-header/CSRF controls and no VPN/runtime action. Reuse the existing canonical synthetic import/desired-service checks; no new eligibility authority.",
+      "After the read-only failure, restore the same correct writable state and verify identity/key/config/profile preservation, protected first access and expected new startup-token behavior without misclassifying it as data loss.",
+      "Retain occupied-publication failure, no false ready and unaffected primary identity/auth/state checks. Preserve nonroot/cap-drop/no-new-privileges/no-TUN/no-socket/no-OpenVPN posture and loopback host publication.",
+      "Qualify native installed CLI argument/default compatibility in the planned relevant scope; server.main delegation remains unchanged by source identity, not a new promise that legacy module imports work on unwritable cwd."
+    ],
+    "regression_and_cost": [
+      "Use the planned one raw full regression with exact selected/outcome population and retained original assertions/failures/skips/deselections. Existing known test_probe_egress_identity_binds_interface failure is not erased by a scoped pass.",
+      "Preserve original seven attempts / 53 containers as cost-negative history. No new lab was run for this review, no extra convergence rounds requested, and no claim that earlier installed evidence qualifies changed launcher metadata.",
+      "All real lab execution remains under the owner's existing exact resource/storage/network/cleanup controls; this document grants no Docker, network, live routing or release authority."
+    ]
+  },
+  "holds_and_priority": {
+    "F01_F02": "Remain held on cc26; source reasoning is not repair acceptance.",
+    "ordinary_deployment": "Clean-host installation, wrong/missing/anonymous mounts, upgrade/rollback/uninstall, native deployment and full install-to-service delivery remain outside this decision.",
+    "stage02": "Independent actual candidate review remains NOT_RUN. Do not inspect changing UI; explicitly frozen stage02 artifact review takes priority when supplied.",
+    "no_method_or_human_acceptance": true
+  }
+}

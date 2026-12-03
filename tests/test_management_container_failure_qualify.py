@@ -66,6 +66,41 @@ def test_failed_start_positive():
     assert runner.failed_start(125, info(), "port is already allocated", "port")
 
 
+@pytest.mark.parametrize("root", [False, True])
+def test_bounded_startup_diagnostic_positive(root):
+    text = runner.ROOT_MESSAGE if root else runner.RECOVERY_MESSAGE
+    assert runner.startup_diagnostic(1, info(), text + "\n", root=root) == "PASS"
+
+
+@pytest.mark.parametrize("text", [
+    "", "Try again", "Read-only file system", "Permission denied",
+    "Traceback (most recent call last):\n" + runner.RECOVERY_MESSAGE,
+    runner.RECOVERY_MESSAGE + "\n[Errno 30] /secret/state",
+    runner.RECOVERY_MESSAGE + "\nLocal management: ready",
+    runner.RECOVERY_MESSAGE + "\nContainer listener ready",
+    runner.ROOT_MESSAGE,
+])
+def test_unknown_unsafe_missing_or_wrong_diagnostic_rejected(text):
+    with pytest.raises(ValueError):
+        runner.startup_diagnostic(1, info(), text)
+
+
+def test_success_exit_cannot_pass_bounded_diagnostic():
+    with pytest.raises(ValueError):
+        runner.startup_diagnostic(0, info(), runner.RECOVERY_MESSAGE)
+    with pytest.raises(ValueError):
+        runner.startup_diagnostic(1, info(), runner.RECOVERY_MESSAGE, root=True)
+
+
+@pytest.mark.parametrize("root,error", [
+    (False, "OSError: [Errno 30] Read-only file system"),
+    (True, "PermissionError: [Errno 13] Permission denied"),
+])
+def test_frozen_logger_failure_is_hold_never_pass(root, error):
+    text = "Traceback (most recent call last):\nnexus/utilities/logger.py\n" + error
+    assert runner.startup_diagnostic(1, info(), text, root=root) == "HOLD_OLD_LOGGER_TRACEBACK"
+
+
 def test_occupied_port_exact_bind_failure_positive():
     assert runner.occupied_port_failure(125, info(),
         "Bind for 127.0.0.1:18769 failed: port is already allocated", 18769)
