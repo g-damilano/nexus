@@ -1,5 +1,7 @@
 """Strict evidence controls; these do not simulate product JavaScript."""
+import json
 import pytest
+from nexus.management.configuration import ConfigurationStore, RevisionConflict
 from scripts.management_conflict_workspace_browser import strict_proof, legacy_body_projection
 
 
@@ -15,6 +17,86 @@ def test_missing_false_or_nonboolean_cannot_prove_review(bad):
 
 def test_empty_population_cannot_prove_recovery():
     assert not strict_proof({}, ())
+
+
+def test_observed_replace_race_then_restore_cannot_resurrect_identity(tmp_path, monkeypatch):
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps({"services": {}}), encoding="utf-8")
+    store = ConfigurationStore(path)
+    initial = store.snapshot()
+    store.create_service(
+        expected_revision=initial["revision"], service_id="owned",
+        port=8001, endpoint_ids=["a"], region="UK",
+    )
+    before = store.management_snapshot()
+    original = path.read_bytes()
+    token = before["services"][0]["incarnation"]
+    real_read = type(path).read_bytes
+    reads = 0
+
+    def read_bytes(candidate):
+        nonlocal reads
+        if candidate == path:
+            reads += 1
+            if reads == 2:
+                # _transact read succeeds; _replace's final CAS observes other bytes.
+                path.write_bytes(original + b" ")
+        return real_read(candidate)
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr(type(path), "read_bytes", read_bytes)
+        with pytest.raises(RevisionConflict):
+            store.edit_service(
+                expected_revision=before["revision"], service_id="owned",
+                port=8002, expected_incarnation=token,
+            )
+    assert path.read_bytes() == original + b" "
+    path.write_bytes(original)
+    after = store.management_snapshot()
+    assert after["revision"] == before["revision"]
+    assert after["services"][0]["incarnation"] != token
+
+
+@pytest.mark.parametrize("failure", ["final_read", "replace_unchanged"])
+def test_replace_failure_observation_policy_and_no_failed_token_rotation(tmp_path, monkeypatch, failure):
+    import os
+    from nexus.management.configuration import ConfigurationError, IdentityConflict
+    store = identity_store(tmp_path)
+    original, before = token(store), store.path.read_bytes()
+    revision, old_map = store.snapshot()["revision"], dict(store._incarnations)
+    real_read = type(store.path).read_bytes
+    reads = 0
+
+    def read_bytes(candidate):
+        nonlocal reads
+        if candidate == store.path:
+            reads += 1
+            if reads == 2 and failure == "final_read":
+                raise PermissionError("Synthetic final configuration read denied")
+        return real_read(candidate)
+
+    def replace_denied(*args):
+        raise PermissionError("Synthetic unchanged-file replacement denied")
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr(type(store.path), "read_bytes", read_bytes)
+        if failure == "replace_unchanged":
+            scoped.setattr(os, "replace", replace_denied)
+        with pytest.raises(ConfigurationError):
+            store.edit_service(expected_revision=revision, service_id="service-one", port=8002,
+                expected_incarnation=original)
+    assert store.path.read_bytes() == before and reads == 2
+    assert store._incarnations == old_map  # No UUID mint/rotation during the failed transaction.
+    if failure == "final_read":
+        with pytest.raises(IdentityConflict):
+            store.edit_service(expected_revision=revision, service_id="service-one", port=8002,
+                expected_incarnation=original)
+        assert token(store) != original  # Unreadable final boundary: conservative unknown.
+    else:
+        assert token(store) == original
+        store.edit_service(expected_revision=revision, service_id="service-one", port=8002,
+            expected_incarnation=original)
+        assert token(store) == original
 
 
 def test_legacy_projection_keeps_every_old_field_and_demands_correct_new_proof():

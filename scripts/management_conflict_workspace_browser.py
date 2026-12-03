@@ -195,7 +195,68 @@ async def exercise(cdp, fixture, output):
     await cdp.evaluate("window.__conflictBase=draft.base;window.__conflictDraft=draft")
     versioned = await cdp.evaluate("snapshot.identity_protocol==='incarnation-v1'")
     original_proof = await cdp.evaluate("draft.base.incarnation||null")
-    if CASE in ("incarnation", "incarnation-high", "external-identity", "rollback-identity", "missing-proof", "foreign-proof", "observed-restore", "invalid-restore"):
+    if CASE in ("replace-mismatch", "replace-unreadable", "replace-unchanged-io"):
+        from unittest.mock import patch
+        path = fixture.store.path
+        before = path.read_bytes()
+        original_replace, real_read = fixture.store._replace, type(path).read_bytes
+        old_map = dict(fixture.store._incarnations)
+        failed_map_unchanged = None
+
+        def observed_replace(content, revision):
+            nonlocal failed_map_unchanged
+            def read_bytes(candidate):
+                if candidate == path:
+                    if CASE == "replace-mismatch":
+                        path.write_bytes(before + b" ")
+                    elif CASE == "replace-unreadable":
+                        raise PermissionError("Synthetic final CAS read unavailable")
+                return real_read(candidate)
+            try:
+                with patch.object(type(path), "read_bytes", read_bytes):
+                    if CASE == "replace-unchanged-io":
+                        with patch("nexus.management.configuration.os.replace",
+                                   side_effect=PermissionError("Synthetic unchanged replacement failure")):
+                            return original_replace(content, revision)
+                    return original_replace(content, revision)
+            finally:
+                failed_map_unchanged = fixture.store._incarnations == old_map
+                path.write_bytes(before)  # Own external-writer restoration before HTTP response.
+
+        fixture.store._replace = observed_replace
+        try:
+            await activate("#save")
+        finally:
+            fixture.store._replace = original_replace
+        results["failed_actual_HTTP_replace_does_not_commit"] = path.read_bytes() == before
+        results["no_token_rotation_inside_failed_replace"] = failed_map_unchanged is True
+        await check("no_automatic_retry_after_observed_replace_failure",
+            "window.__conflictCalls.filter(r=>r.path==='/api/services').length===1")
+        await refresh()
+        if CASE == "replace-unchanged-io":
+            results["unchanged_file_replace_error_retains_proof"] = (
+                fixture.store.management_snapshot()["services"][0]["incarnation"] == original_proof)
+            await check("unchanged_file_failure_preserves_B_D_and_allows_explicit_retry",
+                "draft.base===window.__conflictBase&&document.getElementById('port').value==='8002'"
+                "&&!document.getElementById('save').disabled")
+            await activate("#save")
+            results["explicit_retry_after_unchanged_IO_persists_with_original_proof"] = (
+                fixture.store.snapshot()["services"][0]["port"] == 8002)
+        else:
+            await check("observed_replace_failure_sticky_identity_hold_preserves_B_D",
+                "draft.base===window.__conflictBase&&draft.targetLost"
+                "&&document.getElementById('port').value==='8002'&&document.getElementById('save').disabled")
+            fresh_revision = fixture.store.snapshot()["revision"]
+            body = {"service_id": "browser-service", "port": 8002, "region": "UK",
+                "endpoint_ids": ["UK:a", "UK:b"], "expected_revision": fresh_revision,
+                "expected_incarnation": original_proof}
+            rejected = json.loads(await cdp.evaluate("""(async()=>{const response=await fetch('/api/services',{method:'PUT',
+              headers:{'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf,
+                'X-Nexus-Configuration-Protocol':'incarnation-v1'},body:JSON.stringify(""" + json.dumps(body) + """)});
+              return JSON.stringify({status:response.status,reason:(await response.json()).reason});})()"""))
+            results["restored_bytes_fresh_CAS_old_proof_rejected_no_write"] = (
+                rejected == {"status": 409, "reason": "service_identity_changed"} and path.read_bytes() == before)
+    elif CASE in ("incarnation", "incarnation-high", "external-identity", "rollback-identity", "missing-proof", "foreign-proof", "observed-restore", "invalid-restore"):
         before = fixture.state.config_path.read_bytes()
         if CASE.startswith("incarnation"):
             fixture.store.remove_service(expected_revision=fixture.store.snapshot()["revision"], service_id="browser-service")
@@ -610,7 +671,7 @@ if __name__ == "__main__":
         "second-race", "deleted", "reused", "port-collision", "create-collision", "missing",
         "latest-failure", "latest-inconsistent", "auth", "cleanup", "uncertain-different", "uncertain-unknown", "uncertain-5xx", "helpers", "accepted-base",
         "incarnation", "incarnation-high", "external-identity", "rollback-identity", "missing-proof", "foreign-proof",
-        "observed-restore", "invalid-restore"), default="port")
+        "observed-restore", "invalid-restore", "replace-mismatch", "replace-unreadable", "replace-unchanged-io"), default="port")
     args = parser.parse_args()
     BASELINE, CASE = args.baseline, args.case
     print(asyncio.run(endpoint_compatible(args) if args.endpoint_compatibility else

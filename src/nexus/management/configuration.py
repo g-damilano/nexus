@@ -246,7 +246,14 @@ class ConfigurationStore:
                 handle.flush()
                 os.fsync(handle.fileno())
             os.chmod(temporary, mode)
-            self._check_revision(self.path.read_bytes(), expected_revision)
+            try:
+                observed = self.path.read_bytes()
+            except OSError:
+                self._identity_revision = None  # Final boundary unreadable: continuity unknown.
+                raise
+            if self._identity_revision is not None and self._identity_revision != _revision(observed):
+                self._identity_revision = None  # Observation only; never mint on a failed CAS.
+            self._check_revision(observed, expected_revision)
             os.replace(temporary, self.path)
             temporary = None
         except RevisionConflict:
