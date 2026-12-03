@@ -1,0 +1,490 @@
+{
+  "candidate": "a1e54f022bcb4df8aa3362ca4a7af644dccfbeb1",
+  "scope": "Independent installed synthetic eight-case subset",
+  "custody_before_sha256": "5ae4097cfee73713eeda6b7fe67eb339e18cc528cc6852316d2ac014e39db350",
+  "custody_after_sha256": "30cee31c22277cdea5b69d7ad3ebd3cbfafeb64fad69eb2ef140971a769efa99",
+  "package_manifest_declared_sha256": "bfef31c252fa93150428a55bfb99b4ed971eeb29e09628182936f76354a390c6",
+  "declared_manifest_exact_map_independently_verified": true,
+  "runs": {
+    "selection_initial": {
+      "source_sha256": "0de34bec538a7aa79c7a8c6298ee029bade2e73bc3852eb01f101d5f91128258",
+      "facts": {
+        "whole_location_native_exact": {
+          "search_only_a": true,
+          "whole_ABC": true,
+          "individual_AC": true,
+          "native_indeterminate": true,
+          "mixed_ACD": true,
+          "static_not_live": true
+        },
+        "refresh_missing_scope_exact": {
+          "new_f_no_growth": true,
+          "missing_c_retained": true,
+          "missing_problem_visible_outside_filter": true,
+          "group_deselect_keeps_invalid": true,
+          "explicit_remove_D": true,
+          "explicit_add_AD": true,
+          "exact_draft_base_port": true,
+          "no_mutation": true
+        },
+        "separate_disclosure_keyboard": {
+          "separate_native_controls": true,
+          "actual_collapse": false,
+          "hidden_member_unfocusable": false,
+          "native_focus_retained": false,
+          "actual_reopen": true,
+          "membership_base_unchanged": true
+        },
+        "selected_blocked_problem_reachable": {
+          "blocked_stays_selected": true,
+          "problem_visible_outside_filter": true,
+          "exact_remove_affordance": true,
+          "unrelated_filter_observed": true,
+          "actual_blocked_remove_exact": true,
+          "before_actual_remove": {
+            "id": "service-1",
+            "port": "19123",
+            "members": [
+              "DE:d",
+              "UK:a",
+              "UK:c"
+            ],
+            "revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+            "dirty": true
+          },
+          "after_actual_remove": {
+            "id": "service-1",
+            "port": "19123",
+            "members": [
+              "DE:d",
+              "UK:a"
+            ],
+            "revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+            "dirty": true
+          },
+          "native_restoration_exact": true
+        },
+        "canonical_POST_PUT_persisted_exact": {
+          "actual_POST": true,
+          "actual_PUT": true,
+          "exact_bodies_CAS": true,
+          "actual_saved_revision_1_2": true,
+          "persisted_mixed_AD": true,
+          "unrelated_services_unchanged": true,
+          "no_activation": true,
+          "observed_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "POST",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 200
+            }
+          ],
+          "expected_bodies": [
+            {
+              "expected_revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+              "service_id": "service-1",
+              "port": 19123,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            },
+            {
+              "expected_revision": "a4e3a396f7095ac284890d8c3ed6dd18a31793b6e4f8703c25a4e62922c6e2be",
+              "service_id": "service-1",
+              "port": 19124,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            }
+          ],
+          "observed_bodies": [
+            {
+              "expected_revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+              "service_id": "service-1",
+              "port": 19123,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            },
+            {
+              "expected_revision": "a4e3a396f7095ac284890d8c3ed6dd18a31793b6e4f8703c25a4e62922c6e2be",
+              "service_id": "service-1",
+              "port": 19124,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            }
+          ]
+        }
+      },
+      "results": {
+        "whole_location_native_exact": true,
+        "refresh_missing_scope_exact": true,
+        "separate_disclosure_keyboard": false,
+        "selected_blocked_problem_reachable": true,
+        "canonical_POST_PUT_persisted_exact": true
+      },
+      "absent_capabilities": [],
+      "expected_observed_sha256": "3b6e26a7aff8e791a937d9f4291fad4eb5beb96ed57e71cab0ac94922aa63a40",
+      "CLI_sha256": "a07ae08ddcb38735775a4d19fc40f2cfaca5f850664573414f1808d6578627f6",
+      "guard_report_sha256": null,
+      "guard_report": null
+    },
+    "selection": {
+      "source_sha256": "d8b410cdf08441d9489382f7511993c138dc53a6e129f5d191c8f426df5a261c",
+      "facts": {
+        "whole_location_native_exact": {
+          "search_only_a": true,
+          "whole_ABC": true,
+          "individual_AC": true,
+          "native_indeterminate": true,
+          "mixed_ACD": true,
+          "static_not_live": true
+        },
+        "refresh_missing_scope_exact": {
+          "new_f_no_growth": true,
+          "missing_c_retained": true,
+          "missing_problem_visible_outside_filter": true,
+          "group_deselect_keeps_invalid": true,
+          "explicit_remove_D": true,
+          "explicit_add_AD": true,
+          "exact_draft_base_port": true,
+          "no_mutation": true
+        },
+        "separate_disclosure_keyboard": {
+          "separate_native_controls": true,
+          "actual_collapse": true,
+          "hidden_member_unfocusable": true,
+          "native_focus_retained": true,
+          "actual_reopen": true,
+          "membership_base_unchanged": true
+        },
+        "selected_blocked_problem_reachable": {
+          "blocked_stays_selected": true,
+          "problem_visible_outside_filter": true,
+          "exact_remove_affordance": true,
+          "unrelated_filter_observed": true,
+          "actual_blocked_remove_exact": true,
+          "before_actual_remove": {
+            "id": "service-1",
+            "port": "19123",
+            "members": [
+              "DE:d",
+              "UK:a",
+              "UK:c"
+            ],
+            "revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+            "dirty": true
+          },
+          "after_actual_remove": {
+            "id": "service-1",
+            "port": "19123",
+            "members": [
+              "DE:d",
+              "UK:a"
+            ],
+            "revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+            "dirty": true
+          },
+          "native_UK_collapsed_before_unrelated_filter": true,
+          "native_restoration_exact": true
+        },
+        "canonical_POST_PUT_persisted_exact": {
+          "actual_POST": true,
+          "actual_PUT": true,
+          "exact_bodies_CAS": true,
+          "actual_saved_revision_1_2": true,
+          "persisted_mixed_AD": true,
+          "unrelated_services_unchanged": true,
+          "no_activation": true,
+          "observed_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "POST",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 200
+            }
+          ],
+          "expected_bodies": [
+            {
+              "expected_revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+              "service_id": "service-1",
+              "port": 19123,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            },
+            {
+              "expected_revision": "a4e3a396f7095ac284890d8c3ed6dd18a31793b6e4f8703c25a4e62922c6e2be",
+              "service_id": "service-1",
+              "port": 19124,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            }
+          ],
+          "observed_bodies": [
+            {
+              "expected_revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+              "service_id": "service-1",
+              "port": 19123,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            },
+            {
+              "expected_revision": "a4e3a396f7095ac284890d8c3ed6dd18a31793b6e4f8703c25a4e62922c6e2be",
+              "service_id": "service-1",
+              "port": 19124,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            }
+          ]
+        }
+      },
+      "results": {
+        "whole_location_native_exact": true,
+        "refresh_missing_scope_exact": true,
+        "separate_disclosure_keyboard": true,
+        "selected_blocked_problem_reachable": true,
+        "canonical_POST_PUT_persisted_exact": true
+      },
+      "absent_capabilities": [],
+      "expected_observed_sha256": "a43f6ee13fc580431cf7b52c7c1ac0a269a89c94cb67b5cb2f059ae7c6117164",
+      "CLI_sha256": "f1bcaa707b82f26f71e65c84069c89c0d8c78e4b7bac4d81d054d7532a6cf296",
+      "guard_report_sha256": "ac8a8d9538184eb6cf0511cac74a171d5c57aae62d94f0b13c5271a0069cbb94",
+      "guard_report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "whole_location_native_exact": true,
+          "refresh_missing_scope_exact": true,
+          "separate_disclosure_keyboard": true,
+          "selected_blocked_problem_reachable": true,
+          "canonical_POST_PUT_persisted_exact": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    },
+    "stale": {
+      "source_sha256": "0de34bec538a7aa79c7a8c6298ee029bade2e73bc3852eb01f101d5f91128258",
+      "facts": {
+        "stale_inventory_draft_and_retained_stop": {
+          "prior_stale_label": true,
+          "new_selection_fenced": true,
+          "save_fenced": true,
+          "exact_draft_before_after": true,
+          "back_observed": true,
+          "direct_allowed_Stop": true,
+          "hidden_Stop_rejected": true,
+          "cancel_no_action": true,
+          "exact_Stop_focus": true,
+          "resume_observed": true,
+          "exact_draft_resumed": true,
+          "no_unreviewed_mutation": true
+        }
+      },
+      "results": {
+        "stale_inventory_draft_and_retained_stop": true
+      },
+      "absent_capabilities": [],
+      "expected_observed_sha256": "2253cc0f12468d021cddb8de1a3a9377038ea274638009d23d238faa111f6a6f",
+      "CLI_sha256": "580d6d5b7065ccef99222d4d9ec3bb545500a303bbc2f0e391a96ceff4be4a54",
+      "guard_report_sha256": "b20deb23c68dde9d0b93e7583dee0542420423390020fba4e01e14dbc3bcbcb7",
+      "guard_report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "stale_inventory_draft_and_retained_stop": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    },
+    "identity": {
+      "source_sha256": "0de34bec538a7aa79c7a8c6298ee029bade2e73bc3852eb01f101d5f91128258",
+      "facts": {
+        "duplicate_basename_unknown_single_and_server_reject": {
+          "stable_IDs_not_aliases": true,
+          "unknown_unselectable": true,
+          "no_false_ready": true,
+          "actual_single_save": true,
+          "persisted_single_exact": true,
+          "forged_blocked_rejected": true,
+          "forged_write_no_change": true,
+          "no_activation": true
+        }
+      },
+      "results": {
+        "duplicate_basename_unknown_single_and_server_reject": true
+      },
+      "absent_capabilities": [],
+      "expected_observed_sha256": "da1d444110add04bdae252f8b564aa54e69d719f08cb65d59da770e048fc1f9b",
+      "CLI_sha256": "b2068fcc019fd87ce2f705f0260b966e3bbf208c8e21d11c91366ab588b48b60",
+      "guard_report_sha256": "4e4c1cbf65073b7aff51d14762013275f0a8ef446a5f453786fa58fa1ac10a2e",
+      "guard_report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "duplicate_basename_unknown_single_and_server_reject": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    },
+    "boundaries": {
+      "source_sha256": "0de34bec538a7aa79c7a8c6298ee029bade2e73bc3852eb01f101d5f91128258",
+      "facts": {
+        "selector_detours_Enter_auth_no_persistence": {
+          "status_exact": true,
+          "resume_exact": true,
+          "import_detour_exact": true,
+          "back_resume_exact": true,
+          "native_Enter_no_save": true,
+          "actual_401": true,
+          "secrets_and_selector_DOM_cleared": true,
+          "truthful_loss_notice": true,
+          "no_storage_URL_string_console_leak": true,
+          "no_restore_or_replay": true
+        }
+      },
+      "results": {
+        "selector_detours_Enter_auth_no_persistence": true
+      },
+      "absent_capabilities": [],
+      "expected_observed_sha256": "3a43e669aa1f5c092b66dccf73598c2118ceb5a98d661f1770320c9dac1f7f54",
+      "CLI_sha256": "aae2a8309c61926ba3d90900b2a40f84e40d04e42e8302b981a0a230a7c40b4c",
+      "guard_report_sha256": "b13073c8bf749f4f1cac2a372ae2e2567aa54031cad4a771d3c455deaa426b50",
+      "guard_report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "selector_detours_Enter_auth_no_persistence": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    }
+  },
+  "case_results": {
+    "whole_location_native_exact": "PASS",
+    "refresh_missing_scope_exact": "PASS",
+    "separate_disclosure_keyboard": "PASS",
+    "selected_blocked_problem_reachable": "PASS",
+    "canonical_POST_PUT_persisted_exact": "PASS",
+    "stale_inventory_draft_and_retained_stop": "PASS",
+    "duplicate_basename_unknown_single_and_server_reject": "PASS",
+    "selector_detours_Enter_auth_no_persistence": "PASS"
+  },
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "NOT_RUN": 0
+  },
+  "adaptation": "Only selection timeline changed: clear query before native disclosure; explicitly collapse UK before blocked DE-filter removal. All other functions, strict fact rules and test bytes unchanged. Initial false disclosure facts retained.",
+  "tests_sha256": "a7cb51022975a4ae9c947a006a88a4b16953409240c6422aeceb97d529d07f88",
+  "privacy": "Synthetic IDs/CAS/assertions only; raw state, browser profile and private logs stay outside repository."
+}

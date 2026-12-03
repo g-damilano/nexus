@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE1_INDEPENDENT_EIGHT_CASE_PASS_SCOPED; PRIOR_BASELINE_AND_CAPACITY_HISTORY_RETAINED",
+  "scope": "Small requirement-derived independent P01-P06 subset, not full stage04/viewport/large-inventory or producer-suite qualification.",
+  "authority_and_freeze": {
+    "baseline": "09b7d0fee0dbb645a7b744c7fe170c814234fdef",
+    "requirements": "UX plan section8, registerP01-P06, INV01-10 and mandatory design read first.",
+    "assertion_freeze": "independent-preparation.md",
+    "assertion_freeze_sha256": "7ca4c0147ca450925eaaef15d09569c98a72cde7e3778cb3509ec4260c413cd1",
+    "order": "Requirements/independent oracles frozen before application implementation inspection; then exact09 immutable app/index/shared-seam snapshots verified and read. No author rationale or changing author application assets inspected.",
+    "owned_writes_only": ["scripts/management_ux_stage04_review_browser.py", "tests/test_management_ux_stage04_review.py", "stage04/independent-*", "stage04/independent-review.json"],
+    "not_done": ["Old stage03 owner edit/rebase", "Product/register/producer/coordinator edit", "Git write/push", "Docker", "VPN", "Release", "Operator state", "External network"],
+    "method": "Independent requirement/source-grounded bounded experiments and strict counterexamples. Prior project directive/native-authority ceiling retained; no new private-source/native-method recovery or DoE/AKSA certification claimed."
+  },
+  "immutable_baseline_custody": {
+    "source_root_wheel_installed_pairs": 92,
+    "canonical_assets": 4,
+    "installed": "G:/NexusQualification/ux-stage03-runtime/candidate5-installed",
+    "wheel": "G:/NexusQualification/ux-stage03-runtime/candidate5-artifacts/nexus_router-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "5007302b6f8e91c5d9acc3af0a7c347799a2f6f265536c175b37f2dc32afbc1b",
+    "all5_entrypoints": "Wheel and installed metadata equal committed09 pyproject, including correct bootstrap:main registration.",
+    "before": "independent-baseline/custody-before.json",
+    "before_sha256": "b5a6c2b60213f8767806ad5a61c12ba1d009447d207c2badf0712b4940bf69ef",
+    "after": "All92 installed/wheel and original shared seam hashes rechecked unchanged by evidence collector.",
+    "source_access": "Read-only exact09 Git object reads; changing production assets never used as candidate.",
+    "module_selection": "Unchanged installed-only diagnostics runner validates separate installed target and inserts it before first Nexus imports; recorded app/index asset hashes checked in every completed run. No independent live sys.modules origin dump claimed."
+  },
+  "latest_capacity_freeze": {
+    "sampler_sha256": "e7acbed47795cc7181ccc61a1ceff79dad54ccc2c2e0598722e104efc8f03e81",
+    "tests_sha256": "dc4e42415232ea7af6e5c6f54daa24e4b6cbca5ee501d7d364505994cc319dad",
+    "source_snapshots": "Exact original/scoped/final capacity snapshots taken privately before their corresponding executions; source/test identities rechecked afterward.",
+    "qualified_reuse": "Reuse unchanged Fixture/installed runner/SafetyGuard/CDP and reviewed stage03 HELPERS e9e1921cf4e558bfc8ceafa0d7c6b48d934950db0d9051d70b9a9bcfaf84a6c0, enforced at import. Extend only in-memory marker list with exact synthetic endpoint IDs; no new trace implementation or network/process allowance.",
+    "attempt_trace": "Existing actual JavaScript attempt is appended before await, marks transport rejection and rethrows unchanged; path/method/status only, no authentication/account/config bodies. Runtime attempts checked as well as fixture actions.",
+    "eight_cases": [
+      "whole_location_native_exact",
+      "refresh_missing_scope_exact",
+      "separate_disclosure_keyboard",
+      "selected_blocked_problem_reachable",
+      "canonical_POST_PUT_persisted_exact",
+      "stale_inventory_draft_and_retained_stop",
+      "duplicate_basename_unknown_single_and_server_reject",
+      "selector_detours_Enter_auth_no_persistence"
+    ],
+    "oracle_gate": "Exact sets/dedup/target/port/original base/dirty state plus strict actual proof booleans. Exact nonempty case population; missing/false/nonboolean/null/NOT_RUN cannot qualify a candidate. No compensated totals or checkbox-only saved-state acceptance.",
+    "visibility_proof": "Problem text uses only actually visible text nodes, not hidden descendant textContent. Final stale/loss notices also require actual visibility. Native hidden-member focus, real disclosure activation/focus and exact server-save/persistence proof are required where capability exists.",
+    "locator_boundary": "Native region/endpoint selection keys, native expand/summary and current task IDs are initial locators, not product policy. Retain first failure and make only evidenced equal/stronger locator adaptations on a future explicitly frozen candidate."
+  },
+  "pure_evaluators": {
+    "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_ux_stage04_review.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+    "result": "27 passed in0.45s; exit0; zero audit blocked events",
+    "tested_source": "7747b734d6fcfa57dc3f0b115af21a8ee0217a14203e4b81a3fead56131656be",
+    "latest_source_relationship": "exact_members/exact_draft/assess/qualify AST-identical after scoped JavaScript repairs/visibility strengthening; test file unchanged. No redundant pure run attributed to the later whole-script hash.",
+    "positive_controls": "All8 named oracles and exact unordered membership/draft/population positive cases.",
+    "negative_controls": "Search-visible-only selection; silent f growth/c drop/duplicate member; wrong target/port/base/dirty integer; missing or nonboolean native/group/problem/save/persistence/stale/Stop/readiness/auth proofs; absent actual POST/persisted proof; missing/extra/unexecuted population.",
+    "log_sha256": "7978f873be3ac07416176ed41d8724df618ba798561e295207b8098ce49c9d11",
+    "warning": "Existing pytest-asyncio fixture-loop-scope deprecation warning",
+    "limit": "Pure fact evaluators, never a Python model claimed as JavaScript/browser execution."
+  },
+  "actual_installed_baseline": {
+    "summary": {"named_cases": 8, "pass": 6, "fail": 0, "not_run": 2},
+    "case_outcomes": {
+      "whole_location_native_exact": "PASS",
+      "refresh_missing_scope_exact": "PASS",
+      "separate_disclosure_keyboard": "NOT_RUN",
+      "selected_blocked_problem_reachable": "NOT_RUN",
+      "canonical_POST_PUT_persisted_exact": "PASS",
+      "stale_inventory_draft_and_retained_stop": "PASS",
+      "duplicate_basename_unknown_single_and_server_reject": "PASS",
+      "selector_detours_Enter_auth_no_persistence": "PASS"
+    },
+    "honest_already_correct": [
+      "Search shows UK:a only, whole-location native checkbox selects exactABC. Explicit b removal yieldsAC with checked=false/indeterminate=true; DE:d addition yieldsACD.",
+      "Actual profile refresh adds UK:f without selection growth; physical c removal retains selected c in a visible missing-member row outside unrelated filter. Explicit native group clear preserves invalid c, explicit c removal leavesD and explicit a addition yieldsAD with original base/port/dirty state.",
+      "Actual POST thenPUT /api/services200, exact mixedAD bodies/target/expected CAS revisions, desired revisions1 then2, persisted port19124/membership, unrelated services unchanged, zero activation attempts.",
+      "Failed inventory explicitly labels stale evidence, disabled new selection and Save retain exact dirty/base/AD. Back exposes allowed Stop despite config/status failures; actual hidden-enabled Stop canary rejected; native Escape returns exact Stop focus with no action; Resume retains exact draft.",
+      "Actual DE:a versus UK:a same-basename profiles retain distinct stable IDs. Unknown frontend eligibility is unselectable and not ready; one exact DE:a service is saved. Actual forged US:e edit receives400 with unchanged saved bytes and no activation.",
+      "Actual status/import-context/Back/Resume detours preserveAD/base/port. Native search Enter sends no save. Real server session revocation/401 clears credentials/protected selector DOM and shows visible loss notice; reauth restores/replays nothing; no marker leakage observed."
+    ],
+    "absent_capabilities": {
+      "separate_disclosure_keyboard": "Frozen baseline has no independent group disclosure control. Native collapse/reopen/hidden focus path is NOT_RUN, not invented as a checkbox-only pass.",
+      "selected_blocked_problem_reachable": "Selected blocked c remains in exact draft but is not visibly flagged/removable outside unrelated filter. Actual false visibility/removal facts retained; proposed general selected-problem task is absent, so full new capability NOT_RUN, never PASS. Existing missing-member path is separately genuinely PASS."
+    },
+    "command_template": "PYTHON -P scripts/management_ux_stage04_review_browser.py --installed G:/NexusQualification/ux-stage03-runtime/candidate5-installed --browser EXISTING_CHROME --case selection|stale|identity|boundaries --baseline",
+    "scope": "Real installed HTTP/DOM/persisted canonical store; synthetic profile files/admission/adapter, no VPN. Baseline CLI exit0 means completed evidence collection, never candidate acceptance.",
+    "browser": "Chrome/158.0.8127.89",
+    "interpreter": "G:/NexusQualification/ux-runtime/venv/Scripts/python.exe",
+    "completed_runs": "Zero guard events, blocked page requests and page errors. All source cohorts attributed individually in observations-final.json, not mislabelled a single unchanged-source all8 run.",
+    "unknown_projection_seam": "A browser response seam changes only an already server-blocked US:e record to unknown. Real canonical server qualification/rejection remains unchanged; no second eligibility authority or live-ready data.",
+    "identity_limit": "Same basename in different regions, not fabricated arbitrary friendly-label metadata.",
+    "import_limit": "Actual contextual import navigation and return, not another upload/account compatibility suite.",
+    "auth_limit": "Actual revocation/401, not wall-clock expiry wait or proof of same-operator continuity.",
+    "isolation": "Fresh owned numeric-loopback synthetic fixture/Chrome and private G-drive state/profile/log/temp paths; child-only LOCALAPPDATA/TEMP/TMP/PYTHONPATH, bytecode/cache disabled. Existing guards unchanged."
+  },
+  "retained_capacity_history": {
+    "original_source": "7747b734d6fcfa57dc3f0b115af21a8ee0217a14203e4b81a3fead56131656be",
+    "scoped_source": "fc0eb2ce08ba06e948ccc66f6d847fdf19bf5472b0eac405c4786a8b859d8851",
+    "original_setup_failures": "Selection failed at second port injection and stale at second fetch injection with suppressed Browser evaluation failed. Source inspection identified repeated top-level const declarations across CDP evaluations. Scoped IIFEs repair only harness lexical lifetime; original private logs/source preserved, no product failure inferred.",
+    "affected_only_replay": "Scoped selection/stale then completed. Original identity/boundaries retained under7747 source. No assertion weakened.",
+    "last_increment": "Require actually visible stale/loss labels rather than accepting hidden textContent. Replayed only stale/boundaries under finale7ac; kept selection underfc0 and identity under7747. Product oracles/test file unchanged; not convergence repetition.",
+    "initial_complete_derivative": "independent-baseline/observations.json",
+    "initial_complete_derivative_sha256": "efee84ae205e2c9a52af3ca02e8fe5bc19794bc69ede0a9801278a248005a650",
+    "final_derivative": "independent-baseline/observations-final.json",
+    "final_derivative_sha256": "be0aae05789ad1a1c77e43e05ffdebe1ea5744cf31b82137d7f15ad4f99f9534",
+    "raw_custody": "Derivative indexes original failure logs, completed expected/observed reports, guard reports and CLI hashes; only synthetic allowlisted facts published, no credentials/config/profile/raw private logs.",
+    "not_repeated": ["General1194 baseline", "Full regression", "Docker", "Genuine zoom", "Stage03 broad suites"]
+  },
+  "next_and_holds": {
+    "candidate_replay": "NOT_RUN; WAIT for explicit immutable source/wheel/installed candidate identities and independent custody verification.",
+    "readiness": "Small frozen capacity and bounded baseline ready for coordinator review; no further unchanged baseline execution planned.",
+    "source_commit": "No reviewer commit/push yet. Only eventual reviewer-owned commit after author final candidate commit, per coordinator; no broad staging under concurrency.",
+    "not_claimed": ["Stage04/P01-P06 closure", "Full group-scope wording or count UX qualification", "Large/mobile inventory matrix", "Full keyboard/screenreader/accessibility", "Human usability", "Stage05 reconciliation", "Native DoE/AKSA certification", "Normal installation/live/release/full-product acceptance"],
+    "known_failure_retained": "test_connection_executor.py::test_probe_egress_identity_binds_interface remains explicit outside this bounded suite.",
+    "parent_scope": "Final integrated source/actual candidate/genuine zoom/Docker qualification, acceptance and publication remain coordinator-owned."
+  },
+  "candidate1_independent_replay": {
+    "status": "PASS_SCOPED",
+    "candidate": "a1e54f022bcb4df8aa3362ca4a7af644dccfbeb1",
+    "parent": "09b7d0fee0dbb645a7b744c7fe170c814234fdef",
+    "read_order": "Requirement/oracle freeze read first, exact committed app/index recovered through immutable Git/raw package custody and reviewed before execution. No producer assertions used as independent test proof.",
+    "artifact_binding": {
+      "source": "G:/NexusQualification/ux-stage04-runtime/candidate1-source",
+      "installed": "G:/NexusQualification/ux-stage04-runtime/candidate1-installed",
+      "wheel": "G:/NexusQualification/ux-stage04-runtime/candidate1-artifacts/nexus_router-0.1.0-py3-none-any.whl",
+      "wheel_sha256": "6cb25fe6671035ddc48fa1ce89c5c689aed2c9f01f591527a65f20c93c55584a",
+      "declared_package_manifest_sha256": "bfef31c252fa93150428a55bfb99b4ed971eeb29e09628182936f76354a390c6",
+      "manifest_validation": "Exact committed declared92 map equals independently calculated raw package hashes; no entire-final-test-tree build-snapshot claim.",
+      "app_js_sha256": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+      "index_html_sha256": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+      "before": "independent-candidate1/custody-before.json",
+      "before_sha256": "5ae4097cfee73713eeda6b7fe67eb339e18cc528cc6852316d2ac014e39db350",
+      "after": "independent-candidate1/custody-after.json",
+      "after_sha256": "30cee31c22277cdea5b69d7ad3ebd3cbfafeb64fad69eb2ef140971a769efa99",
+      "serialization": "Evidence hashes reference canonical raw-LF committed objects. Native Windows collector initially wrote CRLF; final readback found this serialization mismatch, corrected only derivative hash references and made collectors emit explicit UTF8 bytes. No browser facts or source/test hashes changed; initial Windows custody/observation hashes are historical pre-publication serializations, not final Git blob hashes.",
+      "exact_rechecks": "All92 Git src/root, frozen build src/root, wheel/installed equal before AND after. Static asset hashes including canonical assets match served runner evidence; all5 entrypoint metadata equals committed pyproject, bootstrap:main intact. Shared runner/Fixture/SafetyGuard/stage03 helper seam hashes unchanged."
+    },
+    "results": {
+      "whole_location_native_exact": "PASS",
+      "refresh_missing_scope_exact": "PASS",
+      "separate_disclosure_keyboard": "PASS",
+      "selected_blocked_problem_reachable": "PASS",
+      "canonical_POST_PUT_persisted_exact": "PASS",
+      "stale_inventory_draft_and_retained_stop": "PASS",
+      "duplicate_basename_unknown_single_and_server_reject": "PASS",
+      "selector_detours_Enter_auth_no_persistence": "PASS"
+    },
+    "summary": {"PASS": 8, "FAIL": 0, "NOT_RUN": 0},
+    "first_experiment_retained": {
+      "source_sha256": "0de34bec538a7aa79c7a8c6298ee029bade2e73bc3852eb01f101d5f91128258",
+      "selection": "Exit1,4 PASS/1 FAIL: separate_disclosure_keyboard false because sampler focused/activated search-disabled native toggle with UK:a query still present. Native collapse/hidden-focus/focus false facts retained, not overwritten or reclassified as observed product defect.",
+      "other_scenarios": "stale/identity/boundaries each exit0 under original0de34 source and retained without repeat.",
+      "guard_limit": "Initial selection qualification raises before shared final guard report; that report is absent, not invented as zero-event evidence. Its complete independent expected/observed report and CLI failure log hashes are retained."
+    },
+    "minimal_adaptation": {
+      "final_sampler_sha256": "d8b410cdf08441d9489382f7511993c138dc53a6e129f5d191c8f426df5a261c",
+      "tests_sha256": "a7cb51022975a4ae9c947a006a88a4b16953409240c6422aeceb97d529d07f88",
+      "scope": "Only selection async function differs. All other functions, required fact rules, evaluators and tests AST/bytes unchanged. No new pure test run needed or claimed.",
+      "disclosure": "Clear visible search, open UK via actual enabled disclosure if initially collapsed; native Enter collapses, hidden endpoint cannot take focus, disclosure focus retained; native reopen restores visible member. Exact original AD/target/port/base/dirty and zero HTTP trace growth across setup/collapse/reopen.",
+      "blocked": "With selected blockedACD, clear query and collapse UK through native control, then unrelatedDE:d filter. Actual visible remove(c) yields exactAD, identical target/19123/base/dirty, no HTTP attempts or runtime requests. Restore only own valid c file, real refresh and native UK:c selection; exactACD preserved before original physical-missing timeline.",
+      "negative_boundary": "No hidden-submit navigation or auto-Resume-to-enabled-Save compensation introduced. Existing hidden Stop, Enter/auth/readiness/unknown and canonical forged400 negatives unchanged.",
+      "replay": "Only affected selection scenario repeated, exit0/all5 strict cases. Full final8 aggregate uses explicitly attributed two source cohorts, not a falsely claimed single unchanged-source all8 run."
+    },
+    "evidence": {
+      "file": "independent-candidate1/observations.json",
+      "sha256": "f14a73dccb052be529ee137cf9fd955ade713c4274e92fbf9771ce3a3263fca5",
+      "contains": "Exact synthetic facts, expected/observed POST/PUT bodies/revisions, source cohorts, first-failure facts, all case outcomes, raw CLI/report hashes and final guard reports.",
+      "guards": "All four completed final scenario runs have zero guard events, blocked requests and page errors; Chrome158, unchanged installed-only runner/numeric-loopback/CDP Fetch/SafetyGuard, private G-drive temp/state/profile and child-only environment. No activation.",
+      "qualification": "Actual installed HTTP/DOM/persistence with synthetic profiles/admission/runtime adapter. Unknown projection remains only browser-response failure seam; static_qualify/server authority unchanged and forged blocked write receives400 without changed saved bytes."
+    },
+    "preserved_history": "Original27 pure tests, affected3 pass/25 deselected, e7ac/0de34/a7cb snapshots, old baseline6PASS/2NOT_RUN and prior failure logs remain attributed unchanged. No baseline or broad capacity rerun.",
+    "limits": "Bounded independent eight-case qualification only, not all stage04/register closure. No Docker, full regression, genuine zoom, live VPN, human/native-method or installation/release claims. Stage05, ordinary installer/token retrieval and broader product holds remain separate. Known full-suite egress-interface failure remains explicit.",
+    "publication": "Reviewer-owned paths only, separate child commit after authora1e54; no push. Parent owns integration, final raw full suite, actual Docker/genuine zoom and publication."
+  },
+  "coordinator_blocked_removal_capacity_followup": {
+    "status": "PROOF_REPAIRED; ACTUAL_BLOCKED_REMOVAL_NOT_RUN; WAIT_FOR_IMMUTABLE_CANDIDATE",
+    "classification": "Evaluator proof omission, not an observed product defect.",
+    "original_preserved": {
+      "sampler_sha256": "e7acbed47795cc7181ccc61a1ceff79dad54ccc2c2e0598722e104efc8f03e81",
+      "tests_sha256": "dc4e42415232ea7af6e5c6f54daa24e4b6cbca5ee501d7d364505994cc319dad",
+      "baseline_final_observations_sha256": "be0aae05789ad1a1c77e43e05ffdebe1ea5744cf31b82137d7f15ad4f99f9534",
+      "meaning": "Original27 pure execution and actual6PASS/2NOT_RUN baseline remain their original-source evidence. Pre/post capacity source/test snapshots retained privately on G; no old outcome relabelled."
+    },
+    "gap": "exact_remove_affordance established only visible checkbox/button presence for selected blocked c. Only later missing-member removal was executed, so an inert/wrong blocked handler could evade that proof.",
+    "repair": {
+      "strict_required_fact": "actual_blocked_remove_exact",
+      "preserved_old_facts": "blocked_stays_selected, problem_visible_outside_filter and exact_remove_affordance remain individually required, not replaced.",
+      "actual_action": "While c is blocked and selectedACD, explicitly apply unrelated DE:d search and verify it, then invoke the actual visible bound explicit remove(c) through existing native control helper.",
+      "strict_outcome": "Require exact ACD before and AD after; exact original target, port19123, immutable base revision and dirty=true preserved. Trace length must not grow at all, including GET or rejected transport attempts; canonical runtime request count unchanged. Two real animation frames via existing !busy settlement precede observation.",
+      "failure_custody": "Write actual blocked before/after/fact checkpoint into the owned private runner output before attempting subsequent timeline restoration, so wrong-handler evidence survives even if restoration fails.",
+      "restoration": "Rewrite only the own synthetic c profile as valid, refresh actual inventory, searchUK:c and use its native checkbox to reselect if needed; return to DE:d filter and require exact ACD with unchanged draft. No selected-Set assignment or private renderer call.",
+      "existing_timeline": "Only after that native restoration, physically remove synthetic c, refresh and retain the original missing/group-scope/explicit removal/POST/PUT/persistence assertions.",
+      "absent_baseline_affordance": "Original baseline already observed no visible blocked-remove path under filter. New actual-removal proof remains null/NOT_RUN there; no invented product failure or extra baseline replay."
+    },
+    "latest_freeze": {
+      "sampler_sha256": "0de34bec538a7aa79c7a8c6298ee029bade2e73bc3852eb01f101d5f91128258",
+      "tests_sha256": "a7cb51022975a4ae9c947a006a88a4b16953409240c6422aeceb97d529d07f88",
+      "source_preservation": "All five original test functions/decorators AST-identical; all original27 case protections retained. Product exact-set/draft/strict assessment/population functions unchanged. One strict required fact and one small negative-control test added."
+    },
+    "affected_pure_execution": {
+      "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_ux_stage04_review.py -k selected_blocked -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "result": "3 passed,25 deselected in0.38s; exit0; zero guard blocked events",
+      "selected": "Existing blocked-case positive, existing missing-proof negative, new presence-true/removal-false negative with explicit positive control and strict missing/nonboolean checks.",
+      "log_sha256": "2c40ee119bfda5fa4c72b039be2cf53ca75a8549fe013956ada8d86606aaf675",
+      "scope_precision": "Only affected oracle tests executed; no all28 pass claim. Subsequent explicit DE-filter observation strengthens sampler precondition only; pure oracles/test bytes unchanged.",
+      "warning": "Existing pytest-asyncio loop-scope deprecation warning"
+    },
+    "actual_execution_scope": "No new browser/baseline/candidate or wrong-handler JavaScript canary executed. Pure contradictory facts are evaluator controls, not a Python simulation of JS. Actual blocked-handler success still requires future guarded Chromium execution on explicitly frozen product inputs.",
+    "next": "Remain waiting for immutable candidate. No author assets inspected, production/coordinator/register/Git edit, broad capacity round, Docker or live operation."
+  }
+}

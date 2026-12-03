@@ -1,0 +1,239 @@
+{
+  "scope": "Independent actual installed stage04 baseline only",
+  "baseline": "09b7d0fee0dbb645a7b744c7fe170c814234fdef",
+  "wheel_sha256": "5007302b6f8e91c5d9acc3af0a7c347799a2f6f265536c175b37f2dc32afbc1b",
+  "package_and_shared_seams_unchanged_after": true,
+  "frozen_source_sha256": "fc0eb2ce08ba06e948ccc66f6d847fdf19bf5472b0eac405c4786a8b859d8851",
+  "tests_sha256": "dc4e42415232ea7af6e5c6f54daa24e4b6cbca5ee501d7d364505994cc319dad",
+  "original_source_sha256": "7747b734d6fcfa57dc3f0b115af21a8ee0217a14203e4b81a3fead56131656be",
+  "product_oracles_AST_unchanged": true,
+  "case_results": {
+    "whole_location_native_exact": "PASS",
+    "refresh_missing_scope_exact": "PASS",
+    "separate_disclosure_keyboard": "NOT_RUN",
+    "selected_blocked_problem_reachable": "NOT_RUN",
+    "canonical_POST_PUT_persisted_exact": "PASS",
+    "stale_inventory_draft_and_retained_stop": "PASS",
+    "duplicate_basename_unknown_single_and_server_reject": "PASS",
+    "selector_detours_Enter_auth_no_persistence": "PASS"
+  },
+  "runs": {
+    "selection": {
+      "source_sha256": "fc0eb2ce08ba06e948ccc66f6d847fdf19bf5472b0eac405c4786a8b859d8851",
+      "facts": {
+        "whole_location_native_exact": {
+          "search_only_a": true,
+          "whole_ABC": true,
+          "individual_AC": true,
+          "native_indeterminate": true,
+          "mixed_ACD": true,
+          "static_not_live": true
+        },
+        "refresh_missing_scope_exact": {
+          "new_f_no_growth": true,
+          "missing_c_retained": true,
+          "missing_problem_visible_outside_filter": true,
+          "group_deselect_keeps_invalid": true,
+          "explicit_remove_D": true,
+          "explicit_add_AD": true,
+          "exact_draft_base_port": true,
+          "no_mutation": true
+        },
+        "separate_disclosure_keyboard": {},
+        "selected_blocked_problem_reachable": {
+          "blocked_stays_selected": true,
+          "problem_visible_outside_filter": false,
+          "exact_remove_affordance": false
+        },
+        "canonical_POST_PUT_persisted_exact": {
+          "actual_POST": true,
+          "actual_PUT": true,
+          "exact_bodies_CAS": true,
+          "actual_saved_revision_1_2": true,
+          "persisted_mixed_AD": true,
+          "unrelated_services_unchanged": true,
+          "no_activation": true,
+          "observed_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "POST",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 200
+            }
+          ],
+          "expected_bodies": [
+            {
+              "expected_revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+              "service_id": "service-1",
+              "port": 19123,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            },
+            {
+              "expected_revision": "a4e3a396f7095ac284890d8c3ed6dd18a31793b6e4f8703c25a4e62922c6e2be",
+              "service_id": "service-1",
+              "port": 19124,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            }
+          ],
+          "observed_bodies": [
+            {
+              "expected_revision": "4eebfe3d3dc969f709a5d048379bf253f7358d35e0acebe4b8d674ad5fa12980",
+              "service_id": "service-1",
+              "port": 19123,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            },
+            {
+              "expected_revision": "a4e3a396f7095ac284890d8c3ed6dd18a31793b6e4f8703c25a4e62922c6e2be",
+              "service_id": "service-1",
+              "port": 19124,
+              "endpoint_ids": [
+                "DE:d",
+                "UK:a"
+              ],
+              "region": "*"
+            }
+          ]
+        }
+      },
+      "results": {
+        "whole_location_native_exact": true,
+        "refresh_missing_scope_exact": true,
+        "separate_disclosure_keyboard": null,
+        "selected_blocked_problem_reachable": null,
+        "canonical_POST_PUT_persisted_exact": true
+      },
+      "absent_capabilities": [
+        "selected_blocked_problem_reachable",
+        "separate_disclosure_keyboard"
+      ],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "stale": {
+      "source_sha256": "fc0eb2ce08ba06e948ccc66f6d847fdf19bf5472b0eac405c4786a8b859d8851",
+      "facts": {
+        "stale_inventory_draft_and_retained_stop": {
+          "prior_stale_label": true,
+          "new_selection_fenced": true,
+          "save_fenced": true,
+          "exact_draft_before_after": true,
+          "back_observed": true,
+          "direct_allowed_Stop": true,
+          "hidden_Stop_rejected": true,
+          "cancel_no_action": true,
+          "exact_Stop_focus": true,
+          "resume_observed": true,
+          "exact_draft_resumed": true,
+          "no_unreviewed_mutation": true
+        }
+      },
+      "results": {
+        "stale_inventory_draft_and_retained_stop": true
+      },
+      "absent_capabilities": [],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "identity": {
+      "source_sha256": "7747b734d6fcfa57dc3f0b115af21a8ee0217a14203e4b81a3fead56131656be",
+      "facts": {
+        "duplicate_basename_unknown_single_and_server_reject": {
+          "stable_IDs_not_aliases": true,
+          "unknown_unselectable": true,
+          "no_false_ready": true,
+          "actual_single_save": true,
+          "persisted_single_exact": true,
+          "forged_blocked_rejected": true,
+          "forged_write_no_change": true,
+          "no_activation": true
+        }
+      },
+      "results": {
+        "duplicate_basename_unknown_single_and_server_reject": true
+      },
+      "absent_capabilities": [],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "boundaries": {
+      "source_sha256": "7747b734d6fcfa57dc3f0b115af21a8ee0217a14203e4b81a3fead56131656be",
+      "facts": {
+        "selector_detours_Enter_auth_no_persistence": {
+          "status_exact": true,
+          "resume_exact": true,
+          "import_detour_exact": true,
+          "back_resume_exact": true,
+          "native_Enter_no_save": true,
+          "actual_401": true,
+          "secrets_and_selector_DOM_cleared": true,
+          "truthful_loss_notice": true,
+          "no_storage_URL_string_console_leak": true,
+          "no_restore_or_replay": true
+        }
+      },
+      "results": {
+        "selector_detours_Enter_auth_no_persistence": true
+      },
+      "absent_capabilities": [],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    }
+  },
+  "private_hashes": {
+    "selection": {
+      "expected_observed": "f6184fd45e3652ccbf2c5b71f4f5345c577f19ddb4bf4dd89d9c267de697da0a",
+      "guard_report": "86458d6d706d23ecb80ea8e45a76edbff1a7cc5663f084ce988a1f25007d67fc",
+      "CLI": "68ee52680ab7897644feb184e5dba5ff142db203f3f747a38342998764150b61"
+    },
+    "stale": {
+      "expected_observed": "0f37884b3b1247cd1c47c2cf843077cecf391e50cc0baf1f9328508d616cc93a",
+      "guard_report": "68379292699fa05c6bdb3225ad5ab4c7a5fa326c1b2291612cb5e809062a162a",
+      "CLI": "9579e693612bd8590522cd8706c4407d0fbfda6434685b72294f8ee68077faa3"
+    },
+    "identity": {
+      "expected_observed": "c266993188b448195fa68617dc2e6633e47967019b7602a22a95c2091517ccf2",
+      "guard_report": "162b02d2279b1bbb64fd47738e5d5ad5dedf7384b3ff484895040bb5092772bb",
+      "CLI": "427c7a5405d3d838c6829313a57fdb56f229e507f6fb15958cdff1d9ede5e685"
+    },
+    "boundaries": {
+      "expected_observed": "7d8eee19455014fb7ab81736b7440ea5d1e90259930be0d251742da963d32857",
+      "guard_report": "3254c140dd74df2e3358c5341c7d95eee60132206d8a98b0503643107e42200f",
+      "CLI": "b8e5728e02abc712eb47299ffd317cf89775796de25475e83a69097abdec993c"
+    }
+  },
+  "summary": {
+    "pass": 6,
+    "fail": 0,
+    "not_run": 2
+  },
+  "retained_setup_failures": {
+    "selection": "623a221f7dc6ceb2f36fd2fd18dcf973b6eb8da5b3e3989f12b46401a7b8e1a1",
+    "stale": "c7e5208317fae8fbb7a2ce32e3925b895817ec882be0149e363ea1aaf8c7d911"
+  },
+  "pure27_log_sha256": "7978f873be3ac07416176ed41d8724df618ba798561e295207b8098ce49c9d11",
+  "privacy": "Synthetic expected/observed membership/CAS and booleans only. Raw state/profile/credential/private logs retained outside repository."
+}
