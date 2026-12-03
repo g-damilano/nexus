@@ -1,0 +1,69 @@
+{
+  "status": "PASS for declared publication/source-custody scope only",
+  "method": "Independent authenticated GitHub commit/ref/tree readback plus in-memory GitHub tar archive; compare remote bytes with raw local Git objects, recompute Git blob IDs and SHA-256. No newline conversion, archive extraction, application execution, test execution or browser execution.",
+  "feature": {
+    "commit": "b94b285e3d9d9941c756531eb2b953bd7dd8a09e",
+    "parent": "acff7e9bfa3549485b50de4968c8dc0898cf1bed",
+    "tree": "ab823c098117d80c334c642f3333eab6de5a3074",
+    "observed_feature_head": "b94b285e3d9d9941c756531eb2b953bd7dd8a09e",
+    "remote_recursive_tree_not_truncated": true,
+    "downloaded_archive_sha256": "18fe8323a0541af40d31543ee576eda8f6c2cca34f79dd05420467fbde1208e4",
+    "changed_paths_remote_bytes_equal_raw_git": 98,
+    "frozen_tree": "22f074057487d0016da8f56e4bcd4b837205e026",
+    "manifest_inputs_remote_bytes_equal_blob_id_sha256_and_frozen_git": 186,
+    "packaged_source_root_mirror_pairs_exact_remote_bytes": 88,
+    "shell_style_brand_bootstrap_inputs_unchanged_from_parent": 7
+  },
+  "negative_candidate_recovery": {
+    "reverse_patch_applied_in_memory": true,
+    "reconstructed_original_diagnostics_sha256": "926efc4b1d2c4c28e1b4f630a50da0a27e71f9da29adee9eed80a9926eafc178",
+    "reverse_patch_sha256": "7a0e969c7fd420e349251cb5cd70c477dda8f7771f4dacc3fe105fa39ca2c481",
+    "unchanged_owned_review_sha256": "d5cdec126c184bd137b8489124780f4aa87f25b0717a5da9a8d2686781c89420",
+    "published_negative_log_retains": "1 failed, 24 passed; not rerun during custody review"
+  },
+  "pre_notice_recovery": {
+    "reverse_patch_applied_in_memory": true,
+    "tree": "4ef82c3cabc10af1a18512d8baab1d09dcdc9b1c",
+    "inputs_equal_prior_manifest_blob_id_sha256_and_frozen_git": 186,
+    "reverse_patch_sha256": "f9a34f0144f132418c220b0d050c68f135050e5df000a13f48fdbe3cd0a44686",
+    "historical_locator_mapping": "pre-notice-final-package.json browser-final/report.json resolves to retained browser-pre-notice/report.json; its frozen tree matches the pre-notice population."
+  },
+  "published_browser_record_custody": {
+    "all_true_named_scenarios": 8,
+    "viewport_state_captures": 9,
+    "png_sha256_verified_against_remote_archive_bytes": 18,
+    "static_asset_sha256_verified_against_remote_source_bytes": 7,
+    "report_frozen_tree_matches_final_manifest": true,
+    "recorded_guard_events": [],
+    "recorded_blocked_page_requests": 0,
+    "recorded_page_errors": 0,
+    "recorded_capture_overflow_unnamed_controls_small_targets": 0,
+    "scope": "Custody of parent-recorded actual installed runtime observer/HTTP/UI evidence with synthetic admission/executor outcomes; not independent browser replay or live VPN qualification."
+  },
+  "published_result_record_custody": {
+    "source_log_retains": "1628 passed, 1 failed",
+    "installed_log_retains": "955 passed",
+    "installed_population_named_files": 30,
+    "scope": "Verified published record bytes; no execution in this custody pass and no adoption of the retained Windows failure as a pass."
+  },
+  "main_documentation_index": {
+    "commit": "0f4ddd579d89a0ad149f57a7fe5816e4ee661b22",
+    "parent": "94b7a91574b6a0ac162bfdab21268c6d3693e055",
+    "tree": "eb3227c0ed41498bd58c93eb2007292e98837fee",
+    "observed_main_head": "0f4ddd579d89a0ad149f57a7fe5816e4ee661b22",
+    "only_changed_path": "README.md",
+    "readme_blob": "f9b2839c5f41b4f1600b10845add52544f5b26bb",
+    "readme_sha256": "ae37f2a8a927894422f7180c5739f804e5d53e0bfa82a5d9812d1949289e19d5",
+    "remote_contents_bytes_equal_raw_git": true,
+    "immutable_feature_commit_links": 7,
+    "all_linked_feature_commit": "b94b285e3d9d9941c756531eb2b953bd7dd8a09e",
+    "actual_mobile_png_link": "https://github.com/g-damilano/nexus/blob/b94b285e3d9d9941c756531eb2b953bd7dd8a09e/docs/web-control-centre/evidence/round17/browser-final/360x800-available-full.png",
+    "runtime_merge_into_main": false
+  },
+  "limits": [
+    "This receipt is not self-published by this review; parent must publish and verify its follow-up checkpoint.",
+    "Only this owned custody receipt was added in this pass.",
+    "Native G00, full G17, product/human acceptance, Linux/platform installation and live VPN qualification remain held.",
+    "No private authority source, credentials or private raw logs are included."
+  ]
+}
