@@ -1,0 +1,25 @@
+{
+  "status": "FAIL_DIAGNOSTIC_TRUTH_ONLY",
+  "id": "A05-UNBOUND-VERIFIED-DIAGNOSTIC",
+  "source_cohort": "7f1bb6cef8744a7af7fd0737f043970fb83665e5 raw Stage06 full source; runtime sources unchanged in current Stage07",
+  "source_sha256": {
+    "src/nexus/executors/connection_executor.py": "075b6c1186bb3e659a4b6dafdb888efb206e34d3f894b835344a3b95c56d6256",
+    "src/nexus/runtime.py": "5a61d25a8a8db04b65d418b17770049740b6bf7857891bfe9d590eda51578db4",
+    "src/nexus/management/namespace_worker.py": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+    "src/nexus/management/namespace_probe.py": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064"
+  },
+  "test_sha256": "65e39c2cbc822cacc1d62f7de81066f4ae21c5402f26cf63abc9b08a44c39efe",
+  "restricted_log_sha256": "a1dc95acb72a70432828544caf8b017fe8c007a1d17ef621d0486910edaf8dc2",
+  "pytest_observation": "1 failed in13.17s",
+  "audit_guard_events": [],
+  "failed_assertion": "Unbound matching IP must not log verified tunnel egress",
+  "child_returncode": "Not retained before outer recorder print failed",
+  "additional_failures": [
+    "Safe launcher own Windows debug-log cleanup PermissionError after assertion summary",
+    "Outer cp1252 UnicodeEncodeError while printing retained log; planned execution JSON not written"
+  ],
+  "log_only_recovery_no_test_rerun": true,
+  "actual_network_dns_process_vpn_operations": 0,
+  "live_leak_or_strict_admission_failure": "NOT_OBSERVED",
+  "private_original_log": "G:\\NexusQualification\\egress-binding-observation-v1\\first-run.log"
+}

@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**A05 diagnostic-truth counterexample:** [egress binding classification](egress-binding-classification-20261203.md).
+Missing binding plus mocked matching IP still logs verified tunnel egress;
+actual guarded test fails, no live leak observed. One internal consumer is legacy
+post-warmup diagnostics, separate from strict namespace admission. Original known
+failure retained; scoped truth/branch-test correction pending, no routing change.
+
 **Latest bounded frontier:** [canonical Stage07 and CA-GUI-01 HOLD](status-custody-creation-hold-20261203.md).
 Canonical status candidate2 verifies2537 raw Git blobs/all92/all5; affected
 producer tests pass, independent/final qualification pending. Creation18 native/
