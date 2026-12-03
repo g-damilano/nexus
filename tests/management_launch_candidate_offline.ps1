@@ -64,7 +64,7 @@ function Test-NexusManagementHealth {
     param($Url)
     $script:HealthCalls++
     Check ($Url -ceq $script:Plan.url) 'health_target_changed'
-    return ($script:Mode -ne 'health_fail')
+    return ($script:Mode -ne 'health_fail' -and $script:Mode -notlike 'cleanup_*')
 }
 function Open-NexusCandidateBrowser {
     param($Url)
@@ -109,6 +109,26 @@ function Invoke-NexusDocker {
             $r=Missing $kind $Arguments[2]; $r.timed_out=$true; return $r
         }
         if ($null -eq $value) { return Missing $kind $Arguments[2] }
+        # LAUNCH-IR-01: normal40 polls see real boolean running state. Poison
+        # ONLY cleanup JSON, preserving exact identity/image/nonce and keeping
+        # the simulated daemon state separate from incomplete observations.
+        if ($kind -eq 'container' -and $script:HealthCalls -eq 40 -and $script:Mode -like 'cleanup_*') {
+            if ($script:Mode -eq 'cleanup_current_false') { $script:Container.State.Running=$false }
+            $copy=$value | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+            $prefix=if ((Count-Call 'container' 'stop') -eq 0) { 'cleanup_current_' } else { 'cleanup_after_' }
+            if ($script:Mode.StartsWith($prefix)) {
+                switch ($script:Mode.Substring($prefix.Length)) {
+                    'missing' { $copy.State.PSObject.Properties.Remove('Running') }
+                    'null' { $copy.State.Running=$null }
+                    'string_false' { $copy.State.Running='false' }
+                    'string_true' { $copy.State.Running='true' }
+                    'numeric_zero' { $copy.State.Running=0 }
+                    'numeric_one' { $copy.State.Running=1 }
+                    'object' { $copy.State.Running=[pscustomobject]@{unknown=$true} }
+                }
+            }
+            return Reply $copy
+        }
         return Reply $value
     }
     if ($verb -eq 'create') {
@@ -302,6 +322,36 @@ foreach ($mutation in $mutations) {
         Check ($script:Calls.Count -eq 0) 'validator_had_external_effect'
     }
 }
+# Original54 Run-Case bodies above are retained verbatim. The exact review
+# canary is first: missing current liveness skips no safety proof and must NOT
+# claim nonrunning custody while the simulated daemon remains running.
+foreach ($value in @('missing','null','string_false','string_true','numeric_zero','numeric_one','object')) {
+    Run-Case ("cleanup_current_liveness_requires_boolean_"+$value) {
+        $r=Invoke-Workflow
+        Check ($r.outcome -ceq 'BLOCKED' -and $r.code -ceq 'management_health_unverified' -and
+            $r.cleanup -ceq 'unknown_or_refused_requires_owned_resource_review' -and
+            $script:HealthCalls -eq 40 -and $script:Container.State.Running -eq $true -and
+            (Count-Call 'container' 'stop') -eq 0) 'LAUNCH_IR_01_false_nonrunning_custody_or_blind_stop'
+    } ("cleanup_current_"+$value)
+}
+foreach ($value in @('missing','null','string_false','string_true','numeric_zero','numeric_one','object')) {
+    Run-Case ("cleanup_after_stop_requires_strict_false_"+$value) {
+        $r=Invoke-Workflow
+        Check ($r.outcome -ceq 'BLOCKED' -and $r.cleanup -ceq 'unknown_or_refused_requires_owned_resource_review' -and
+            $script:HealthCalls -eq 40 -and (Count-Call 'container' 'stop') -eq 1 -and
+            $script:Container.State.Running -eq $false) 'post_stop_missing_proof_falsely_accepted_or_retried'
+    } ("cleanup_after_"+$value)
+}
+Run-Case 'cleanup_boolean_false_current_is_positive_nonrunning_control' {
+    $r=Invoke-Workflow
+    Check ($r.cleanup -ceq 'owned_container_nonrunning_retained' -and
+        (Count-Call 'container' 'stop') -eq 0 -and $script:Container.State.Running -eq $false) 'strict_current_false_positive_control_failed'
+} 'cleanup_current_false'
+Run-Case 'cleanup_boolean_false_after_exact_single_stop_is_positive_control' {
+    $r=Invoke-Workflow
+    Check ($r.cleanup -ceq 'owned_container_nonrunning_retained' -and
+        (Count-Call 'container' 'stop') -eq 1 -and $script:Container.State.Running -eq $false) 'strict_after_false_positive_control_failed'
+} 'health_fail'
 $summary=[pscustomobject]@{outcome='PASS';cases=$script:Results.Count;results=$script:Results.ToArray()
     docker_or_network_or_browser_executions=0;scope='Pure PowerShell mocks; not an OS sandbox'}
 $summary | ConvertTo-Json -Depth 12
