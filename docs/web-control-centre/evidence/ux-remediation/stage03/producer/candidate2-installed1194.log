@@ -1,0 +1,46 @@
+python.exe : F:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:230
++ ... TECODE='1'; & F:/GitHub/nexus/.venv/Scripts/python.exe -P -m scripts. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (F:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+.............................F.F........................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+..........................................                               [100%]
+================================== FAILURES ===================================
+_____ test_draft_membership_is_explicit_and_not_derived_from_filtered_dom _____
+..\..\..\candidate2-source\tests\test_management_visual_contract.py:169: in test_draft_membership_is_explicit_and_not_derived_from_filtered_dom
+    assert "selected: new Set(service ? (service.endpoint_ids || []) : [])" in script
+E   assert 'selected: new Set(service ? (service.endpoint_ids || []) : [])' in '"use strict";\nlet csrf = "";\nlet session = sessionStorage.getItem("nexus.management.session") || "";\nlet snapshot ...sult) => {\n  csrf = result.csrf;\n  await openWorkspace();\n}).catch((error) => { message(error.message, true); });\n'
+_____ test_import_recovery_distinguishes_unconfirmed_and_imported_intent ______
+..\..\..\candidate2-source\tests\test_management_visual_contract.py:208: in test_import_recovery_distinguishes_unconfirmed_and_imported_intent
+    assert '$("return-to-selection").hidden = true' in close
+E   assert '$("return-to-selection").hidden = true' in 'function closeEditor(force = false, serviceId = null) {\n  if (!force && draft && draft.dirty && !window.confirm(disc...clearDraft();\n  controlView = "overview";\n  if (session) showMode("control");\n  restoreEditorOrigin(previous);\n}\n'
+=========================== short test summary info ===========================
+FAILED ..\..\..\candidate2-source\tests\test_management_visual_contract.py::test_draft_membership_is_explicit_and_not_derived_from_filtered_dom
+FAILED ..\..\..\candidate2-source\tests\test_management_visual_contract.py::test_import_recovery_distinguishes_unconfirmed_and_imported_intent
+2 failed, 1192 passed in 162.38s (0:02:42)
+Offline guard blocked events: []

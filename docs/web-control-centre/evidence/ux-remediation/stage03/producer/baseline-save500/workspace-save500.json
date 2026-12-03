@@ -1,0 +1,43 @@
+{
+  "baseline": true,
+  "results": {
+    "E02_real_server500_one_attempt_no_refresh_retry": true,
+    "E02_real_server500_configuration_bytes_unchanged": true,
+    "E02_real_server500_exact_fields_members_revision_base_retained": true,
+    "E02_real_server500_uncertain_save_remains_fenced": false,
+    "E02_real_server500_no_runtime_requests": true
+  },
+  "calls": [
+    {
+      "path": "/api/services",
+      "method": "PUT",
+      "status": 500
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "scope": "Actual authenticated HTTP500; only the offline store method throws; no external effects"
+}

@@ -1,0 +1,61 @@
+{
+  "files": {
+    "src/nexus/management/static/app.js": {
+      "working_sha256": "7249d1ac9df30be1f6642628ec00d4eba579656ca2d369ac67b4b04b95048411",
+      "git_LF_sha256": "6942e23f2a27c7d99889dfcdac2fe8dc1e15a0411bfd2a2d8333a2956dfe75ad",
+      "ownership": "producer or unchanged baseline"
+    },
+    "src/nexus/management/static/index.html": {
+      "working_sha256": "003d14820ccb1913f64d2b2a1f1192acf0521d8836faed144e6e9e041deff153",
+      "git_LF_sha256": "7e9027c3c6e3f9d14c70edf3797c1476ce2064f8125139daa0d586f9c0fdeaf3",
+      "ownership": "producer or unchanged baseline"
+    },
+    "nexus/management/static/app.js": {
+      "working_sha256": "7249d1ac9df30be1f6642628ec00d4eba579656ca2d369ac67b4b04b95048411",
+      "git_LF_sha256": "6942e23f2a27c7d99889dfcdac2fe8dc1e15a0411bfd2a2d8333a2956dfe75ad",
+      "ownership": "producer or unchanged baseline"
+    },
+    "nexus/management/static/index.html": {
+      "working_sha256": "003d14820ccb1913f64d2b2a1f1192acf0521d8836faed144e6e9e041deff153",
+      "git_LF_sha256": "7e9027c3c6e3f9d14c70edf3797c1476ce2064f8125139daa0d586f9c0fdeaf3",
+      "ownership": "producer or unchanged baseline"
+    },
+    "scripts/management_workspace_browser.py": {
+      "working_sha256": "4758e16311bf9bc32fb121a2749e56f897d307fc51831e846ffb1734ddd9d9a0",
+      "git_LF_sha256": "4758e16311bf9bc32fb121a2749e56f897d307fc51831e846ffb1734ddd9d9a0",
+      "ownership": "producer or unchanged baseline"
+    },
+    "tests/test_management_workspace.py": {
+      "working_sha256": "236c11eaff42fac23597bc4d757f71c4fbcd74581ef3c74f6f1536c910f637a5",
+      "git_LF_sha256": "236c11eaff42fac23597bc4d757f71c4fbcd74581ef3c74f6f1536c910f637a5",
+      "ownership": "producer or unchanged baseline"
+    },
+    "scripts/safe_pytest.py": {
+      "working_sha256": "3c6a07c9a682505cbd1bc2229741fb2bc6569523bba6c83cba413f7553f88ed4",
+      "git_LF_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "ownership": "producer or unchanged baseline"
+    },
+    "scripts/management_ux_installed_tests.py": {
+      "working_sha256": "e75c32a0e4fbe3a1e448194b8e07f1cbd3957a11753173d890d9bd545457802b",
+      "git_LF_sha256": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+      "ownership": "producer or unchanged baseline"
+    },
+    "scripts/management_ux_stage03_review_browser.py": {
+      "working_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+      "git_LF_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+      "ownership": "independent reviewer, read-only"
+    },
+    "tests/test_management_ux_stage03_review.py": {
+      "working_sha256": "8dc9c7078d9530cf34566e3d711dd9dd4010446f25b44c42fa359dcbd7098341",
+      "git_LF_sha256": "8dc9c7078d9530cf34566e3d711dd9dd4010446f25b44c42fa359dcbd7098341",
+      "ownership": "independent reviewer, read-only"
+    },
+    "pyproject.toml": {
+      "working_sha256": "b1fd81d0829e44ea092e64f4013256ae2c5bbc954543d3842d43a6575673b41c",
+      "git_LF_sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec",
+      "ownership": "producer or unchanged baseline"
+    }
+  },
+  "register_scope": "Only E01-E04 status/evidence/observed updated; all definitions and other execution/status records unchanged.",
+  "immutable_source_snapshot_limit": "Candidate5 product bytes are final. Its initial producer script/test snapshot predates later AX/keyboard/500/smoke checks and baseline guard/adapter refinements. Final producer worktree/commit hashes here bind the actual final replay script. Untracked independent37 absent from snapshot but present in scoped394 run; parent zoom34 absent and not executed here."
+}

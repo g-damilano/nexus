@@ -1,0 +1,41 @@
+python.exe : F:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:230
++ ... TECODE='1'; & F:/GitHub/nexus/.venv/Scripts/python.exe -P -m scripts. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (F:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+.............................F.......................................... [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+..........................................                               [100%]
+================================== FAILURES ===================================
+_____ test_draft_membership_is_explicit_and_not_derived_from_filtered_dom _____
+..\..\..\candidate3-source\tests\test_management_visual_contract.py:179: in test_draft_membership_is_explicit_and_not_derived_from_filtered_dom
+    assert 'if (error.status === 409) draft.stale = true' in script
+E   assert 'if (error.status === 409) draft.stale = true' in '"use strict";\nlet csrf = "";\nlet session = sessionStorage.getItem("nexus.management.session") || "";\nlet snapshot ...sult) => {\n  csrf = result.csrf;\n  await openWorkspace();\n}).catch((error) => { message(error.message, true); });\n'
+=========================== short test summary info ===========================
+FAILED ..\..\..\candidate3-source\tests\test_management_visual_contract.py::test_draft_membership_is_explicit_and_not_derived_from_filtered_dom
+1 failed, 1193 passed in 151.21s (0:02:31)
+Offline guard blocked events: []

@@ -1,0 +1,21 @@
+{
+  "results": {
+    "E03_original_smoke_editor_assertions_complete": true,
+    "E03_original_smoke_editor_exact_persisted_mixed_members": true,
+    "E03_original_smoke_editor_no_runtime_requests": true
+  },
+  "original_assertions": {
+    "service_id": "service-1",
+    "selected_members": [
+      "east:alpha",
+      "west:beta"
+    ],
+    "port": 8001,
+    "created_revision": 1,
+    "edited_revision": 2,
+    "hidden_search_membership_preserved": true,
+    "runtime_applied": false,
+    "scope": "real DOM handlers and saved API intent; synthetic only"
+  },
+  "scope": "Original exercise_editor source/assertions unchanged; actual installed create/edit and persisted intent"
+}

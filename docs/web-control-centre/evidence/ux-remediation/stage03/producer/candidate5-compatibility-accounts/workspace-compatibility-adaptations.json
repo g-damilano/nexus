@@ -1,0 +1,13 @@
+{
+  "suite": "accounts",
+  "auth_policy_opt_in": false,
+  "adaptations": [
+    {
+      "visible_navigation": "#editor-library",
+      "configuration_unchanged": true,
+      "observed_attempted_HTTP": [],
+      "runtime_requests_unchanged": "Default adapter-free account harness; attempted HTTP proof recorded instead"
+    }
+  ],
+  "scope": "Original frozen assertions unchanged except explicitly labelled stronger auth policy result"
+}

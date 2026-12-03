@@ -36,7 +36,12 @@
       <div class="nx-row nx-between">
         <div class="nx-row"><button class="nx-btn nx-btn-quiet" id="refresh" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-refresh"></use></svg>Refresh evidence</button><button class="nx-btn nx-btn-quiet" id="logout" type="button">Sign out</button></div>
       </div>
+      <div id="draft-context" class="nx-note nx-row nx-between" hidden>
+        <p id="draft-summary" aria-live="polite"></p>
+        <button id="resume-edit" class="nx-btn" type="button">Resume editing</button>
+      </div>
       <section id="control" class="nx-stack" aria-labelledby="control-title">
+        <div id="control-overview" class="nx-stack">
         <div class="nx-row nx-between">
           <div class="nx-tight"><h1 id="control-title" tabindex="-1">Control</h1><p class="nx-muted">Your services, with explicit endpoint membership</p></div>
            <span class="nx-state nx-unknown"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-unknown"></use></svg><span id="runtime-label">Runtime control unavailable</span></span>
@@ -44,14 +49,16 @@
         <div id="runtime-summary" class="nx-note">Saved configuration is desired intent only. Loading runtime binding evidence; service availability is unknown.</div>
         <div class="nx-row nx-between"><h2>Your services</h2><div class="nx-row"><button id="library-open" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div></div>
         <div id="services" class="nx-columns"></div>
+        </div>
         <section id="editor" class="nx-panel nx-form nx-stack" aria-labelledby="editor-title" hidden>
+          <div><button id="editor-back" class="nx-btn nx-btn-quiet" type="button">Back to Control</button></div>
           <div class="nx-tight"><h2 id="editor-title" tabindex="-1">Add a service</h2><p class="nx-muted">Choose endpoints first, then review the local listener. No automatic selection or activation.</p></div>
           <form id="service-form" class="nx-stack">
             <fieldset class="nx-stack">
               <legend>1 · Choose endpoints</legend>
               <div class="nx-field"><label for="endpoint-search">Search locations or endpoints</label><input id="endpoint-search" class="nx-input" type="search" autocomplete="off" aria-describedby="selection-help"></div>
               <p id="selection-help" class="nx-muted">Location selection affects all currently statically valid members of that location, including search-hidden rows. Connectivity is unverified. Refresh never adds members to your draft.</p>
-              <div><button id="editor-import" class="nx-btn" type="button">Import a VPN profile</button></div>
+              <div class="nx-row"><button id="editor-import" class="nx-btn" type="button">Import a VPN profile</button><button id="editor-library" class="nx-btn nx-btn-quiet" type="button">VPN library &amp; accounts</button></div>
               <div id="endpoints" class="nx-tight"></div>
               <div class="nx-selected nx-tight">
                 <h3 id="selected-count" aria-live="polite">0 endpoints selected</h3>
@@ -64,7 +71,7 @@
               <div class="nx-field"><label for="port">Local proxy port</label><input class="nx-input" id="port" type="number" min="1" max="65535" required aria-describedby="port-help"><p id="port-help" class="nx-muted">Suggested from saved configuration only, not an operating-system availability check. The management port is excluded.</p></div>
             </fieldset>
             <div class="nx-tight"><h3>3 · Review and save</h3><p id="save-review" class="nx-muted"></p><p id="save-blocker" class="nx-muted"></p></div>
-            <div class="nx-row"><button type="submit" class="nx-btn nx-btn-primary" id="save">Save desired configuration</button><button type="button" class="nx-btn" id="cancel-edit">Cancel</button></div>
+            <div class="nx-row"><button type="submit" class="nx-btn nx-btn-primary" id="save">Save configuration</button><button type="button" class="nx-btn" id="cancel-edit">Cancel</button></div>
           </form>
         </section>
         <section id="library" class="nx-panel nx-tight" aria-labelledby="library-title">
