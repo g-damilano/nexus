@@ -1,0 +1,49 @@
+--- a/tests/test_diagnostic_history.py
++++ b/tests/test_diagnostic_history.py
+@@ -160,3 +160 @@
+-    unrelated = tmp_path / "unrelated-private"
+-    unrelated.mkdir()
+-    other = unrelated / "other-private"
++    other = tmp_path / "other-private"
+@@ -198,41 +195,0 @@
+-
+-
+-@pytest.mark.asyncio
+-async def test_missing_snapshot_after_previous_start_is_not_silently_initialized(durable):
+-    d = durable
+-    await request(d)
+-    path = d.adapter.diagnostics._store.path
+-    path.unlink()
+-    state, browser = restored(d)
+-    await browser.login(state)
+-    assert (await status(browser))["history_storage"] == "unavailable"
+-    assert not path.exists()
+-
+-
+-@pytest.mark.asyncio
+-async def test_interrupted_snapshot_is_held_without_accumulating_or_deleting_files(durable):
+-    d = durable
+-    await request(d)
+-    store = d.adapter.diagnostics._store
+-    pending = store.directory / ".history-interrupted"
+-    pending.write_bytes(b"synthetic uncommitted private bytes")
+-    previous = store.path.read_bytes()
+-    await request(d)
+-    await request(d)
+-    assert store.path.read_bytes() == previous
+-    assert pending.read_bytes() == b"synthetic uncommitted private bytes"
+-    assert list(store.directory.glob(".history-*")) == [pending]
+-    assert snapshot(d)["history_storage"] == "unavailable"
+-
+-
+-@pytest.mark.asyncio
+-async def test_authenticated_empty_configuration_still_retires_expired_bytes(durable):
+-    d = durable
+-    await request(d)
+-    await d.browser.login(d.state)
+-    d.state.config_path.write_text('{"port_map":{},"services":{}}')
+-    d.clock.wall += 8 * 24 * 60 * 60
+-    response = await d.browser.request("GET", "/api/status")
+-    assert response.status == 200
+-    assert json.loads(response.text)["services"] == []
+-    assert json.loads(d.adapter.diagnostics._store.path.read_bytes())["records"] == []

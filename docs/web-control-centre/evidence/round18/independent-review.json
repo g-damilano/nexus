@@ -1,0 +1,60 @@
+{
+  "review": "round18-independent-diagnostic-history",
+  "parent_head": "eac83897993c43f50f90fc05da8bac163f090589",
+  "scope": "Independent synthetic offline Windows review; no live VPN, network, browser, service, root or Linux operations.",
+  "result": "PASS_SCOPED",
+  "material_production_defects_reproduced": 0,
+  "latest_replay": {
+    "command": ".venv/Scripts/python.exe -P scripts/safe_pytest.py tests/test_diagnostic_history_review.py -o addopts= -q -ra --tb=short",
+    "python": "3.12.10",
+    "imports": "src/nexus",
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 7.62,
+    "exit_code": 0,
+    "offline_guard_blocked_events": [],
+    "files_unchanged_across_replay": true,
+    "warning": "Existing pytest-asyncio default fixture loop scope deprecation."
+  },
+  "sha256": {
+    "src/nexus/management/diagnostic_history.py": "fb1ea2cb382c82c56bbcfbfa867fd375b4ae098ff2fb18977afe2c03baee0bca",
+    "src/nexus/management/diagnostics.py": "9fed42108bcb2b5fb5fa3bdc97d2c7da3714268e7cccefbaa506f8b0a7d1cfe1",
+    "src/nexus/management/server.py": "670c6e4305fb8f34cb4cf4e04ff6fdb79ea66ba15545ccf1bf531a337de9f6fe",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "tests/test_diagnostic_history_review.py": "ec8efa9b4d8714a1fabfa873f9cf528f777ac9bf58110f092c1158d2abd0e559"
+  },
+  "coverage": [
+    "Overlapping threaded OS-lock/CAS writers and stale separate-store writers",
+    "Corrupt, unknown, malformed, duplicate-key, instance-mismatched and secret-field-injected data preservation",
+    "Clock rollback, missing snapshot, symlink, hardlink and byte-limit rejection",
+    "Interrupted private writes and replacement failures preserve old bytes; retry and temporary cleanup",
+    "Seven-day retention, bounded restart gaps, historical-only restore and coverage_lost incidents",
+    "New epoch and source/target intent/profile generation isolation",
+    "Authenticated in-process historical diagnostics without runtime adapter; unauthorized access and journal-write/static exposure denied"
+  ],
+  "prior_replays": [
+    {
+      "passed": 77,
+      "failed": 1,
+      "classification": "Outdated second-empty-writer test assumption after parent introduced fail-closed missing-snapshot protection; not a production defect."
+    },
+    {
+      "passed": 79,
+      "failed": 0,
+      "duration_seconds": 10.17,
+      "population": "45 existing diagnostics tests plus 34 independent tests, before latest parent diagnostics-only refinements."
+    }
+  ],
+  "custody": {
+    "initial_and_tested_sources_and_logs": "Private reviewer snapshots retained; parent owns publication of permitted negative-fixture, patch and log derivatives.",
+    "publication_readback": "PENDING",
+    "native_authority_holds": "UNCHANGED"
+  },
+  "limits": [
+    "No FIFO, POSIX ownership/permissions or directory-fsync execution on Windows.",
+    "Threaded overlap is not multi-process crash, power-loss or hostile filesystem race qualification.",
+    "No rendered UI, actual browser, live traffic, VPN tunnel or deployment qualification by this reviewer.",
+    "Synthetic passes do not establish human acceptance or native method certification."
+  ]
+}

@@ -117,7 +117,7 @@ async def exercise(cdp, fixture, output):
     return scenarios, captures
 
 
-async def run(args):
+async def run(args, *, fixture_class=DiagnosticFixture, exercise_case=exercise):
     import aiohttp
     candidate = installed_path(args.installed)
     if any(n == "nexus" or n.startswith("nexus.") for n in sys.modules):
@@ -136,7 +136,7 @@ async def run(args):
     sys.addaudithook(guard)
     profile = output / "owned-profile"
     try:
-        fixture = DiagnosticFixture(output / "state")
+        fixture = fixture_class(output / "state")
         async with fixture.server(guard):
             command = [str(args.browser.resolve()), "--headless=new",
                 "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0",
@@ -165,7 +165,7 @@ async def run(args):
                     await cdp.call("Page.navigate", url=fixture.base)
                     await cdp.settle("document.readyState==='complete'&&!!document.getElementById('token')")
                     await login(cdp, fixture)
-                    scenarios, captures = await exercise(cdp, fixture, output)
+                    scenarios, captures = await exercise_case(cdp, fixture, output)
                     errors = await cdp.evaluate("window.__diagnosticErrors")
                     assert errors == 0 and not guard.events and not cdp.blocked
                     assert all(not c["pageOverflow"] and not c["unnamedControls"]

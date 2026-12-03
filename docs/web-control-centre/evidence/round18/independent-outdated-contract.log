@@ -1,0 +1,29 @@
+.venv/Scripts/python.exe : <repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:408
++ ...  -Leaf)) }; .venv/Scripts/python.exe -P scripts/safe_pytest.py tests/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<repo>...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+...............................................F........................ [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+____________ test_two_initially_empty_writers_use_compare_and_swap ____________
+<repo>\tests\test_diagnostic_history_review.py:92: in test_two_initially_empty_writers_use_compare_and_swap
+    assert rig.store.load() == other.load() == []
+                               ^^^^^^^^^^^^
+<repo>\src\nexus\management\diagnostic_history.py:161: in load
+    raise HistoryError("history_snapshot_missing")
+E   nexus.management.diagnostic_history.HistoryError: history_snapshot_missing
+=========================== short test summary info ===========================
+FAILED <repo>\tests\test_diagnostic_history_review.py::test_two_initially_empty_writers_use_compare_and_swap
+1 failed, 77 passed in 9.35s
+Offline guard blocked events: []

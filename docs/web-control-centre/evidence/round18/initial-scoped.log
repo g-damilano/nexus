@@ -1,0 +1,25 @@
+Files: ['tests/test_diagnostic_history.py', 'tests/test_service_diagnostics.py', 'tests/test_service_diagnostics_review.py', 'tests/test_management_server.py', 'tests/test_management_visual_contract.py']
+Packaged imports: <repo>/src/nexus; offline guard active
+.............F.......................................................... [ 80%]
+..................                                                       [100%]
+================================== FAILURES ===================================
+_______ test_history_path_hardlink_rejected_without_modifying_original ________
+<repo>\tests\test_diagnostic_history.py:167: in test_history_path_hardlink_rejected_without_modifying_original
+    state, browser = restored(d)
+                     ^^^^^^^^^^^
+<repo>\tests\test_diagnostic_history.py:25: in restored
+    state = prepare_state(d.state.directory)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\bootstrap.py:198: in prepare_state
+    raise BootstrapError("Management state must contain ordinary, unlinked files.")
+E   nexus.management.bootstrap.BootstrapError: Management state must contain ordinary, unlinked files.
+=========================== short test summary info ===========================
+FAILED <repo>\tests\test_diagnostic_history.py::test_history_path_hardlink_rejected_without_modifying_original
+1 failed, 89 passed in 15.45s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

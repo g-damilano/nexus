@@ -1,0 +1,67 @@
+--- a/src/nexus/management/diagnostic_history.py
++++ b/src/nexus/management/diagnostic_history.py
+@@ -188,4 +187,0 @@
+-            # A crash can leave one uncommitted private snapshot. Hold rather
+-            # than accumulate more files or delete an unverified prior write.
+-            if any(self.directory.glob(".history-*")):
+-                raise HistoryError("history_pending_recovery_required")
+--- a/src/nexus/management/diagnostics.py
++++ b/src/nexus/management/diagnostics.py
+@@ -97,0 +98 @@
++        self._retention()
+@@ -99 +99,0 @@
+-            self._retention()
+@@ -235 +234,0 @@
+-        generation_current = False
+@@ -241,5 +240,3 @@
+-            generation_current = (not historical_only and binding is not None
+-                                  and intent == binding[0][0]
+-                                  and self._binding(binding[2], binding[0][1].port) == binding)
+-            valid = (generation_current and event is not None
+-                     and not record.get("invalidated", False)
++            valid = (not historical_only and binding is not None and event is not None
++                     and not record.get("invalidated", False) and intent == binding[0][0]
++                     and self._binding(binding[2], binding[0][1].port) == binding
+@@ -259 +256 @@
+-                      current_generation=self._generation(binding) if generation_current else None,
++                      current_generation=self._generation(binding) if binding is not None else None,
+--- a/src/nexus/management/server.py
++++ b/src/nexus/management/server.py
+@@ -57 +57 @@
+-        self.diagnostics = getattr(getattr(self.control, "adapter", None), "diagnostics", None) or ServiceDiagnostics(None)
++        self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+@@ -133,5 +132,0 @@
+-            try:
+-                if diagnostics._retention():
+-                    diagnostics._persist()
+-            except Exception:
+-                diagnostics.storage_state = "unavailable"
+@@ -142 +137 @@
+-                            getattr(self.control, "adapter", None), "diagnostics", None)))
++                            self.control.adapter, "diagnostics", None)))
+--- a/tests/test_diagnostic_history_review.py
++++ b/tests/test_diagnostic_history_review.py
+@@ -90 +90 @@
+-def test_second_empty_writer_cannot_reset_an_established_history_directory(rig):
++def test_two_initially_empty_writers_use_compare_and_swap(rig):
+@@ -92,3 +92 @@
+-    assert rig.store.load() == []
+-    with pytest.raises(HistoryError, match="history_snapshot_missing"):
+-        other.load()
++    assert rig.store.load() == other.load() == []
+@@ -97 +95 @@
+-    with pytest.raises(HistoryError, match="history_unverified"):
++    with pytest.raises(HistoryError, match="history_writer_changed"):
+@@ -176,12 +173,0 @@
+-def test_deleted_snapshot_is_not_reinitialized_by_restart(rig):
+-    seed(rig)
+-    rig.store.path.unlink()
+-    restored = restore(rig)
+-    assert restored.storage_state == "unavailable"
+-    assert not restored._records
+-    rig.diagnostics = restored
+-    record(rig)
+-    assert not rig.store.path.exists()
+-    assert rig.diagnostics.storage_state == "unavailable"
+-
+-

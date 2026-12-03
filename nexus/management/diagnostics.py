@@ -1,4 +1,4 @@
-"""Passive, bounded, process-local traffic observations; never an active probe.
+"""Passive, bounded traffic observations; never an active probe.
 
 Only the trusted runtime adapter installs this observer. No HTTP API accepts
 evidence. Samples describe completed requests, not continuous uptime or SLA.
@@ -7,6 +7,10 @@ from collections import OrderedDict, deque
 from copy import deepcopy
 import math
 import time
+import hashlib
+import json
+import secrets
+from dataclasses import asdict
 
 from .service_control import ServiceIntent
 
@@ -22,6 +26,86 @@ class ServiceDiagnostics:
         self.clock, self.monotonic = clock, monotonic
         self._records = OrderedDict()
         self._sequence = 0
+        self._epoch = secrets.token_hex(16)
+        self._store = None
+        self.storage_state = "memory_only"
+
+    @staticmethod
+    def _generation(binding):
+        return hashlib.sha256(json.dumps(
+            [tuple(asdict(intent) for intent in binding[0]), binding[1]],
+            sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+    def _gap(self, record, reason, now):
+        gaps = record["gaps"]
+        if len(gaps) == gaps.maxlen:
+            record["gaps_dropped"] += 1
+        gaps.append(dict(observed_at=now, reason=reason))
+
+    def attach_store(self, store):
+        """One management lifetime; restored evidence is never current authority."""
+        if self._store is not None or self._records:
+            raise ValueError("History storage must be bound before collecting observations")
+        self._store = store
+        try:
+            rows = store.load()
+            now = self.clock()
+            for row in rows:
+                incidents = deepcopy(row["incidents"])
+                for incident in incidents:
+                    if incident["state"] == "open":
+                        incident["state"] = "coverage_lost"
+                record = dict(history=deque(row["history"], maxlen=self.MAX_HISTORY),
+                    incidents=deque(incidents, maxlen=self.MAX_INCIDENTS),
+                    gaps=deque(row["gaps"], maxlen=store.MAX_GAPS),
+                    dropped=int(row["history_truncated"]),
+                    incidents_dropped=int(row["incidents_truncated"]),
+                    gaps_dropped=int(row["gaps_truncated"]),
+                    binding=None, tick=None, invalidated=True)
+                self._gap(record, "restart", now)
+                self._records[row["service_id"]] = record
+                self._sequence = max(self._sequence, *(item["sequence"]
+                    for item in row["history"]), *(item["incident_id"] for item in incidents))
+            self._persist()
+        except Exception:
+            self.storage_state = "unavailable"
+
+    def _retention(self):
+        if self._store is None:
+            return False
+        now = self.clock()
+        if type(now) not in (int, float) or not math.isfinite(now):
+            return False
+        changed = False
+        cutoff = now - self._store.RETENTION_SECONDS
+        for service_id, record in list(self._records.items()):
+            for key, stamp, flag in (("history", "observed_at", "dropped"),
+                                     ("incidents", "last_observed_at", "incidents_dropped"),
+                                     ("gaps", "observed_at", "gaps_dropped")):
+                before = record[key]
+                after = [item for item in before if item[stamp] >= cutoff]
+                record[key] = deque(after, maxlen=before.maxlen)
+                record[flag] += len(before) - len(after)
+                changed = changed or len(before) != len(after)
+            if not record["history"] and not record["incidents"]:
+                del self._records[service_id]
+                changed = True
+        return changed
+
+    def _persist(self):
+        if self._store is None:
+            return
+        try:
+            self._retention()
+            self._store.save([dict(service_id=name, history=list(record["history"]),
+                incidents=list(record["incidents"]), gaps=list(record["gaps"]),
+                history_truncated=bool(record["dropped"]),
+                incidents_truncated=bool(record["incidents_dropped"]),
+                gaps_truncated=bool(record["gaps_dropped"]))
+                for name, record in self._records.items()])
+            self.storage_state = "durable"
+        except Exception:
+            self.storage_state = "unavailable"
 
     def _binding(self, proxy, route):
         runtime = self.adapter.runtime
@@ -83,19 +167,24 @@ class ServiceDiagnostics:
         return complete
 
     def _record(self, service_id, binding, outcome, now, tick):
+        self._retention()
         record = self._records.get(service_id)
         if record is None:
             if len(self._records) >= self.MAX_SERVICES:
                 self._records.popitem(last=False)
             record = dict(history=deque(maxlen=self.MAX_HISTORY), incidents_dropped=0,
                           incidents=deque(maxlen=self.MAX_INCIDENTS), dropped=0,
-                          binding=None, tick=None)
+                          binding=None, tick=None, gaps=deque(maxlen=16), gaps_dropped=0)
             self._records[service_id] = record
         self._records.move_to_end(service_id)
         continuous = (not record.get("invalidated", False)
                       and record["binding"] == binding and record["tick"] is not None
                       and 0 <= tick - record["tick"] < self.TTL)
         incidents = record["incidents"]
+        generation = self._generation(binding)
+        if record["history"] and not continuous:
+            self._gap(record, "configuration_generation_changed"
+                if record["history"][-1]["generation"] != generation else "observation_gap", now)
         active = incidents[-1] if incidents and incidents[-1]["state"] == "open" else None
         if active and not continuous:
             active["state"] = "coverage_lost"
@@ -104,15 +193,16 @@ class ServiceDiagnostics:
         event = dict(sequence=self._sequence, observed_at=now, availability=outcome,
                      desired_revision=binding[0][0].desired_revision,
                      configuration_revision=binding[0][0].configuration_revision,
-                     evidence="passive_runtime_request")
+                     evidence="passive_runtime_request", generation=generation, epoch=self._epoch)
         if len(record["history"]) == self.MAX_HISTORY:
             record["dropped"] += 1
         record["history"].append(event)
         if outcome == "degraded":
             if active is None:
                 active = dict(incident_id=self._sequence, started_at=now,
-                              last_observed_at=now, resolved_at=None, state="open",
-                              reason="request_failed_or_upstream_error")
+                               last_observed_at=now, resolved_at=None, state="open",
+                               reason="request_failed_or_upstream_error",
+                               generation=generation, epoch=self._epoch)
                 if len(incidents) == self.MAX_INCIDENTS:
                     record["incidents_dropped"] += 1
                 incidents.append(active)
@@ -121,28 +211,38 @@ class ServiceDiagnostics:
         elif active is not None:
             active.update(state="resolved", resolved_at=now)
         record.update(binding=binding, tick=tick, invalidated=False)
+        self._persist()
 
-    def snapshot(self, row, configuration_revision):
+    def snapshot(self, row, configuration_revision, *, historical_only=False):
+        if self._retention():
+            self._persist()  # Lazily retire expired bytes on authenticated projection.
         result = dict(availability="unknown", last_observation=None, history=[], incidents=[],
                       observation_coverage="not_collected", fresh_for_seconds=0,
                       history_truncated=False,
                       incidents_truncated=False,
+                      gaps=[], gaps_truncated=False, current_generation=None,
+                      history_storage=self.storage_state,
+                      retention_seconds=self._store.RETENTION_SECONDS if self._store else None,
                       reason="No retained bound live runtime request observations are available.")
         record = self._records.get(row["service_id"])
         if record is None:
             return result
         tick = self.monotonic()
-        age = tick - record["tick"]
-        event = record["history"][-1]
+        age = tick - record["tick"] if record["tick"] is not None else None
+        event = record["history"][-1] if record["history"] else None
         binding = record["binding"]
         valid = False
+        generation_current = False
         try:
             wall = self.clock()
             intent = ServiceIntent(row["service_id"], configuration_revision,
                                    row["desired_revision"], row["port"],
                                    tuple(row["endpoint_ids"] or ()), row["region"])
-            valid = (not record.get("invalidated", False) and intent == binding[0][0]
-                     and self._binding(binding[2], binding[0][1].port) == binding
+            generation_current = (not historical_only and binding is not None
+                                  and intent == binding[0][0]
+                                  and self._binding(binding[2], binding[0][1].port) == binding)
+            valid = (generation_current and event is not None
+                     and not record.get("invalidated", False)
                      and type(age) in (int, float) and math.isfinite(age)
                      and 0 <= age < self.TTL
                      and type(wall) in (int, float) and math.isfinite(wall)
@@ -151,16 +251,24 @@ class ServiceDiagnostics:
             pass
         result.update(last_observation=deepcopy(event), history=deepcopy(list(record["history"])),
                       incidents=deepcopy(list(record["incidents"])),
-                      observation_coverage="bounded_process_lifetime_samples",
+                      observation_coverage="bounded_retained_request_samples",
                       history_truncated=record["dropped"] > 0,
                       incidents_truncated=record["incidents_dropped"] > 0,
+                      gaps=deepcopy(list(record["gaps"])),
+                      gaps_truncated=record["gaps_dropped"] > 0,
+                      current_generation=self._generation(binding) if generation_current else None,
                       reason="Observations are stale or no longer bound to current runtime intent.")
         if valid:
             result.update(availability=event["availability"], fresh_for_seconds=self.TTL - age,
                           reason="Last completed live runtime request; not continuous monitoring or uptime.")
         else:
             record["invalidated"] = True
+            for incident in record["incidents"]:
+                if incident["state"] == "open":
+                    incident["state"] = "coverage_lost"
             for incident in result["incidents"]:
                 if incident["state"] == "open":
                     incident["state"] = "coverage_lost"
+        for item in result["history"] + result["incidents"]:
+            item["before_restart"] = item["epoch"] != self._epoch
         return result

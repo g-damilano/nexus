@@ -1,0 +1,16 @@
+{
+  "wheel_filename": "nexus_router-0.1.0-py3-none-any.whl",
+  "asset_names": [
+    "nexus-management.service",
+    "nexus-probe.service",
+    "nexus-probe.socket",
+    "nexus.sysusers",
+    "probe-policy.disabled.json",
+    "service-contract.json"
+  ],
+  "integrity": "full member CRC/RECORD/SHA-256 PASS",
+  "candidate_stage_verify_select": "PASS",
+  "applied": false,
+  "source_commit_label": "parent checkpoint label; exact tested inputs identified by frozen_tree manifest",
+  "scope": "real built wheel validated and candidate staged/selected; no host install/service invocation"
+}

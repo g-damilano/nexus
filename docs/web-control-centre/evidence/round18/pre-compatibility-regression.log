@@ -1,0 +1,2193 @@
+Frozen raw-Git tree: 6d294ec3625a9e6f45c9598164bfa897a4e233cf
+Packaged imports: <repo>/src/nexus; offline guard active
+....................................F................................... [  4%]
+................................................................sss..... [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+.............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF............... [ 25%]
+..FFF.....s............................................................. [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+............................................FFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 42%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.... [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+......................s................................................. [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 85%]
+........................................................................ [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+_________________ test_probe_egress_identity_binds_interface __________________
+..\nexus-round18-final-tyg4dngs\tests\test_connection_executor.py:1100: in test_probe_egress_identity_binds_interface
+    assert connectors and getattr(connectors[0], "socket_factory") is not None
+E   assert ([])
+___________ test_security_before_body_or_mutation[headers0-401-GET] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_security_before_body_or_mutation[headers0-401-PUT] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_security_before_body_or_mutation[headers1-403-GET] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_security_before_body_or_mutation[headers1-403-PUT] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_security_before_body_or_mutation[headers2-403-GET] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_security_before_body_or_mutation[headers2-403-PUT] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_security_before_body_or_mutation[headers3-403-GET] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_security_before_body_or_mutation[headers3-403-PUT] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:53: in test_security_before_body_or_mutation
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________________ test_put_requires_origin_and_csrf[headers0] _________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:68: in test_put_requires_origin_and_csrf
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________________ test_put_requires_origin_and_csrf[headers1] _________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:68: in test_put_requires_origin_and_csrf
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_save_blocked_explicit_target_restart_cas_no_runtime_side_effect _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:87: in test_save_blocked_explicit_target_restart_cas_no_runtime_side_effect
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields0] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields1] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields2] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields3] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields4] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields5] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields6] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields7] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields8] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields9] ____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields10] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields11] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields12] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields13] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields14] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields15] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields16] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_invalid_targets_and_fields_preserve_disk[fields17] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:127: in test_invalid_targets_and_fields_preserve_disk
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__________________ test_bounded_unique_json[[]-400-headers0] __________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:148: in test_bounded_unique_json
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________________ test_bounded_unique_json[null-400-headers1] _________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:148: in test_bounded_unique_json
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__________________ test_bounded_unique_json[{-400-headers2] ___________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:148: in test_bounded_unique_json
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________________ test_bounded_unique_json[\xff-400-headers3] _________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:148: in test_bounded_unique_json
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_bounded_unique_json[{"username":"a","username":"b"}-400-headers4] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:148: in test_bounded_unique_json
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________________ test_bounded_unique_json[raw5-413-headers5] _________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:148: in test_bounded_unique_json
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__________________ test_bounded_unique_json[{}-415-headers6] __________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:148: in test_bounded_unique_json
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_______ test_legacy_readonly_malformed_safe[section0-legacy_unmanaged] ________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:169: in test_legacy_readonly_malformed_safe
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____________ test_legacy_readonly_malformed_safe[malformed-None] _____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:169: in test_legacy_readonly_malformed_safe
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+________ test_save_holds_shared_control_lock_and_allowlists_projection ________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:190: in test_save_holds_shared_control_lock_and_allowlists_projection
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+______________ test_all_save_fields_required[expected_revision] _______________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:214: in test_all_save_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________________ test_all_save_fields_required[endpoint_ids] _________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:214: in test_all_save_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________________ test_all_save_fields_required[username] ___________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:214: in test_all_save_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________________ test_all_save_fields_required[password] ___________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:214: in test_all_save_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__________ test_get_projection_and_no_credential_or_delete_http_api ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py:228: in test_get_projection_and_no_credential_or_delete_http_api
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_______ test_account_http_cannot_introduce_execution_authority[extra0] ________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_review.py:297: in test_account_http_cannot_introduce_execution_authority
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_______ test_account_http_cannot_introduce_execution_authority[extra1] ________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_review.py:297: in test_account_http_cannot_introduce_execution_authority
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_______ test_account_http_cannot_introduce_execution_authority[extra2] ________
+..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_review.py:297: in test_account_http_cannot_introduce_execution_authority
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers0-401-/api/service-control/plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers0-401-/api/service-control/action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers1-403-/api/service-control/plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers1-403-/api/service-control/action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers2-403-/api/service-control/plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers2-403-/api/service-control/action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers3-403-/api/service-control/plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers3-403-/api/service-control/action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers4-403-/api/service-control/plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers4-403-/api/service-control/action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers5-403-/api/service-control/plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_security_precedes_control_body_read[headers5-403-/api/service-control/action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:88: in test_security_precedes_control_body_read
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+________ test_snapshot_requires_auth_and_status_contract_is_unchanged _________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:102: in test_snapshot_requires_auth_and_status_contract_is_unchanged
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__________ test_exact_arguments_and_response_projection[plan-start] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:124: in test_exact_arguments_and_response_projection
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___________ test_exact_arguments_and_response_projection[plan-stop] ___________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:124: in test_exact_arguments_and_response_projection
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+________ test_exact_arguments_and_response_projection[plan-reconnect] _________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:124: in test_exact_arguments_and_response_projection
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________ test_exact_arguments_and_response_projection[action-start] __________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:124: in test_exact_arguments_and_response_projection
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__________ test_exact_arguments_and_response_projection[action-stop] __________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:124: in test_exact_arguments_and_response_projection
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_______ test_exact_arguments_and_response_projection[action-reconnect] ________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:124: in test_exact_arguments_and_response_projection
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+______ test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan] ______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____ test_untrusted_fields_and_wrong_types_rejected[proof-value0-action] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_untrusted_fields_and_wrong_types_rejected[authorization-True-action] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____ test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan] ______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_untrusted_fields_and_wrong_types_rejected[service_id-None-action] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+______ test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan] ______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____ test_untrusted_fields_and_wrong_types_rejected[service_id-1-action] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____ test_untrusted_fields_and_wrong_types_rejected[action-value9-plan] ______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_untrusted_fields_and_wrong_types_rejected[action-value9-action] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____ test_untrusted_fields_and_wrong_types_rejected[action-restart-plan] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_untrusted_fields_and_wrong_types_rejected[action-restart-action] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+______ test_untrusted_fields_and_wrong_types_rejected[action-None-plan] _______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____ test_untrusted_fields_and_wrong_types_rejected[action-None-action] ______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_____ test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:155: in test_untrusted_fields_and_wrong_types_rejected
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_______ test_all_revision_and_identity_fields_required[service_id-plan] _______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+______ test_all_revision_and_identity_fields_required[service_id-action] ______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________ test_all_revision_and_identity_fields_required[action-plan] _________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+________ test_all_revision_and_identity_fields_required[action-action] ________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_all_revision_and_identity_fields_required[expected_configuration_revision-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_all_revision_and_identity_fields_required[expected_configuration_revision-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_all_revision_and_identity_fields_required[expected_control_revision-plan] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_ test_all_revision_and_identity_fields_required[expected_control_revision-action] _
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:172: in test_all_revision_and_identity_fields_required
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_real_parser_duplicates_media_type_and_size[null-400-headers1-action] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____ test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan] _____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_real_parser_duplicates_media_type_and_size[{-400-headers2-action] ____
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_real_parser_duplicates_media_type_and_size[\xff-400-headers3-plan] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_real_parser_duplicates_media_type_and_size[\xff-400-headers3-action] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action] __
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:194: in test_real_parser_duplicates_media_type_and_size
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________ test_impact_token_only_accepted_for_action_and_is_optional __________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:209: in test_impact_token_only_accepted_for_action_and_is_optional
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+________________ test_unexpected_exceptions_are_redacted[plan] ________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:227: in test_unexpected_exceptions_are_redacted
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_______________ test_unexpected_exceptions_are_redacted[action] _______________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:227: in test_unexpected_exceptions_are_redacted
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________________________ test_control_error_protocol _________________________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:244: in test_control_error_protocol
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+______ test_factory_receives_canonical_store_and_rejects_different_store ______
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:268: in test_factory_receives_canonical_store_and_rejects_different_store
+    manager = Management(state, 8765, factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________ test_default_application_has_no_runtime_binding_or_startup __________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:285: in test_default_application_has_no_runtime_binding_or_startup
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+____________ test_default_http_control_cannot_start_saved_service _____________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:310: in test_default_http_control_cannot_start_saved_service
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+_________ test_cleanup_awaits_shutdown_and_propagates_failure[False] __________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:340: in test_cleanup_awaits_shutdown_and_propagates_failure
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__________ test_cleanup_awaits_shutdown_and_propagates_failure[True] __________
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:340: in test_cleanup_awaits_shutdown_and_propagates_failure
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+__ test_configuration_inventory_and_store_mutation_share_control_lock[POST] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:357: in test_configuration_inventory_and_store_mutation_share_control_lock
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+___ test_configuration_inventory_and_store_mutation_share_control_lock[PUT] ___
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:357: in test_configuration_inventory_and_store_mutation_share_control_lock
+    browser = Requests(state)
+              ^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py:45: in __init__
+    self.app = create_app(state, control_factory=factory or capture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:156: in create_app
+    manager = Management(state, port, control_factory)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\nexus-round18-final-tyg4dngs\src\nexus\management\server.py:57: in __init__
+    self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+                               ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StubControl' object has no attribute 'adapter'
+============================== warnings summary ===============================
+tests/test_connection_executor.py::test_execute_connection_uses_connection_dns
+tests/test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers
+tests/test_connection_executor.py::test_execute_connection_handles_resolver_failure
+tests/test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails
+tests/test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing
+  <frozen-repo>\src\nexus\executors\connection_executor.py:793: DeprecationWarning: BasicAuth is deprecated and will be removed in aiohttp 4.0; use aiohttp.encode_basic_auth() with headers={'Authorization': ...} instead
+    auth = BasicAuth(*creds) if creds else None
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [3] ..\nexus-round18-final-tyg4dngs\tests\test_failure_simulation.py: Failure simulation scenarios executed in later stages
+SKIPPED [1] ..\nexus-round18-final-tyg4dngs\tests\test_management_bootstrap.py:74: POSIX mode bits do not prove Windows DACL protection
+SKIPPED [1] ..\nexus-round18-final-tyg4dngs\tests\test_profile_library.py:360: POSIX permission semantics only
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_connection_executor.py::test_probe_egress_identity_binds_interface
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers0-401-GET]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers0-401-PUT]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers1-403-GET]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers1-403-PUT]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers2-403-GET]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers2-403-PUT]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers3-403-GET]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_security_before_body_or_mutation[headers3-403-PUT]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_put_requires_origin_and_csrf[headers0]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_put_requires_origin_and_csrf[headers1]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_save_blocked_explicit_target_restart_cas_no_runtime_side_effect
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields0]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields1]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields2]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields3]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields4]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields5]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields6]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields7]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields8]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields9]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields10]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields11]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields12]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields13]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields14]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields15]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields16]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_invalid_targets_and_fields_preserve_disk[fields17]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_bounded_unique_json[[]-400-headers0]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_bounded_unique_json[null-400-headers1]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_bounded_unique_json[{-400-headers2]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_bounded_unique_json[\xff-400-headers3]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_bounded_unique_json[{"username":"a","username":"b"}-400-headers4]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_bounded_unique_json[raw5-413-headers5]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_bounded_unique_json[{}-415-headers6]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_legacy_readonly_malformed_safe[section0-legacy_unmanaged]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_legacy_readonly_malformed_safe[malformed-None]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_save_holds_shared_control_lock_and_allowlists_projection
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_all_save_fields_required[expected_revision]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_all_save_fields_required[endpoint_ids]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_all_save_fields_required[username]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_all_save_fields_required[password]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_http.py::test_get_projection_and_no_credential_or_delete_http_api
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_review.py::test_account_http_cannot_introduce_execution_authority[extra0]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_review.py::test_account_http_cannot_introduce_execution_authority[extra1]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_accounts_review.py::test_account_http_cannot_introduce_execution_authority[extra2]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_snapshot_requires_auth_and_status_contract_is_unchanged
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\xff-400-headers3-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\xff-400-headers3-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_control_error_protocol
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_factory_receives_canonical_store_and_rejects_different_store
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_default_application_has_no_runtime_binding_or_startup
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[False]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[True]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]
+FAILED ..\nexus-round18-final-tyg4dngs\tests\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]
+144 failed, 1537 passed, 5 skipped, 4 deselected, 5 warnings in 41.01s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

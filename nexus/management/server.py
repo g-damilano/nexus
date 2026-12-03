@@ -20,6 +20,8 @@ from .accounts import AccountStore
 from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict
 from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
 from .service_control import ControlError, ManagedServiceControl
+from .diagnostics import ServiceDiagnostics
+from .diagnostic_history import DiagnosticHistoryStore
 
 
 COOKIE = "nexus_management_session"
@@ -52,6 +54,12 @@ class Management:
         )
         if self.control.store is not self.store:
             raise ValueError("Service control must use the canonical configuration store.")
+        self.diagnostics = getattr(getattr(self.control, "adapter", None), "diagnostics", None) or ServiceDiagnostics(None)
+        try:
+            self.diagnostics.attach_store(DiagnosticHistoryStore(
+                state, clock=lambda: self.diagnostics.clock()))
+        except Exception:
+            self.diagnostics.storage_state = "unavailable"
         self.sessions: dict[str, tuple[float, str]] = {}
         self.login_failures = 0
         self.login_blocked_until = 0.0
@@ -120,14 +128,24 @@ class Management:
                 "reason": "No runtime availability observations have been collected.",
             } for service in snapshot["services"]],
         }
-        diagnostics = getattr(getattr(self.control, "adapter", None), "diagnostics", None)
+        diagnostics = self.diagnostics
         if diagnostics is not None:
+            try:
+                if diagnostics._retention():
+                    diagnostics._persist()
+            except Exception:
+                diagnostics.storage_state = "unavailable"
             for row, service in zip(projection["services"], snapshot["services"]):
                 try:
-                    row.update(diagnostics.snapshot(service, snapshot["revision"]))
+                    row.update(diagnostics.snapshot(service, snapshot["revision"],
+                        historical_only=diagnostics is not getattr(
+                            getattr(self.control, "adapter", None), "diagnostics", None)))
                 except Exception:
                     row["reason"] = "Runtime diagnostics unavailable; availability unknown."
-            projection["runtime_observation"] = "passive_runtime_requests"
+            projection["runtime_observation"] = (
+                "retained_passive_request_history"
+                if any(row["history"] or row["incidents"] for row in projection["services"])
+                else "not_collected")
         return projection
 
 

@@ -1,0 +1,50 @@
+diff --git a/nexus/management/server.py b/nexus/management/server.py
+index 97ed499d..6f82547d 100644
+--- a/nexus/management/server.py
++++ b/nexus/management/server.py
+@@ -57 +57 @@ class Management:
+-        self.diagnostics = getattr(getattr(self.control, "adapter", None), "diagnostics", None) or ServiceDiagnostics(None)
++        self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+@@ -133,5 +132,0 @@ class Management:
+-            try:
+-                if diagnostics._retention():
+-                    diagnostics._persist()
+-            except Exception:
+-                diagnostics.storage_state = "unavailable"
+@@ -142 +137 @@ class Management:
+-                            getattr(self.control, "adapter", None), "diagnostics", None)))
++                            self.control.adapter, "diagnostics", None)))
+diff --git a/src/nexus/management/server.py b/src/nexus/management/server.py
+index 97ed499d..6f82547d 100644
+--- a/src/nexus/management/server.py
++++ b/src/nexus/management/server.py
+@@ -57 +57 @@ class Management:
+-        self.diagnostics = getattr(getattr(self.control, "adapter", None), "diagnostics", None) or ServiceDiagnostics(None)
++        self.diagnostics = getattr(self.control.adapter, "diagnostics", None) or ServiceDiagnostics(None)
+@@ -133,5 +132,0 @@ class Management:
+-            try:
+-                if diagnostics._retention():
+-                    diagnostics._persist()
+-            except Exception:
+-                diagnostics.storage_state = "unavailable"
+@@ -142 +137 @@ class Management:
+-                            getattr(self.control, "adapter", None), "diagnostics", None)))
++                            self.control.adapter, "diagnostics", None)))
+diff --git a/tests/test_diagnostic_history.py b/tests/test_diagnostic_history.py
+index e1f5adc0..d94b0116 100644
+--- a/tests/test_diagnostic_history.py
++++ b/tests/test_diagnostic_history.py
+@@ -226,13 +225,0 @@ async def test_interrupted_snapshot_is_held_without_accumulating_or_deleting_fil
+-
+-
+-@pytest.mark.asyncio
+-async def test_authenticated_empty_configuration_still_retires_expired_bytes(durable):
+-    d = durable
+-    await request(d)
+-    await d.browser.login(d.state)
+-    d.state.config_path.write_text('{"port_map":{},"services":{}}')
+-    d.clock.wall += 8 * 24 * 60 * 60
+-    response = await d.browser.request("GET", "/api/status")
+-    assert response.status == 200
+-    assert json.loads(response.text)["services"] == []
+-    assert json.loads(d.adapter.diagnostics._store.path.read_bytes())["records"] == []

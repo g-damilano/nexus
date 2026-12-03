@@ -539,6 +539,9 @@ function renderStatus() {
       healthBadge(service));
     const control = controlProjection?.services?.find((row) => row.service_id === service.service_id);
     if (control) appendControlState(card, control);
+    const storage = {durable: "Private retained history", unavailable: "History storage unavailable · retained file was not reset",
+      memory_only: "Process-local history only"}[service.history_storage] || "History storage not reported";
+    card.append(element("p", `${storage}${service.retention_seconds ? " · seven-day eligibility, bounded samples" : ""}`, service.history_storage === "unavailable" ? "nx-note nx-note-warn" : "nx-muted"));
     const history = Array.isArray(service.history) ? service.history : [];
     if (!history.length) card.append(element("p", "History unavailable — no observed interval", "nx-history-empty"));
     else {
@@ -546,7 +549,7 @@ function renderStatus() {
       const list = element("ol", undefined, "nx-tight");
       list.setAttribute("aria-label", "Recent request observations");
       for (const item of history.slice(-12)) list.append(element("li",
-        `${observationTime(item.observed_at)} · ${item.availability === "available" ? "Request completed" : "Request incident"} · saved revision ${item.desired_revision}`));
+        `${observationTime(item.observed_at)} · ${item.availability === "available" ? "Request completed" : "Request incident"} · saved revision ${item.desired_revision}${item.before_restart ? " · before restart" : ""}${service.current_generation && item.generation !== service.current_generation ? " · prior configuration/route generation" : !service.current_generation && !item.before_restart ? " · historical binding" : ""}`));
       card.append(list, element("p", `Showing ${Math.min(history.length, 12)} of ${history.length} retained samples${service.history_truncated ? " · earlier samples discarded" : ""}. Gaps are unknown, not healthy intervals.`, "nx-muted"));
     }
     const incidents = Array.isArray(service.incidents) ? service.incidents : [];
@@ -556,11 +559,22 @@ function renderStatus() {
       for (const item of incidents.slice(-8)) {
         const incidentState = item.state === "open" && availabilityState(service) === "unknown" ? "coverage_lost" : item.state;
         const state = {open: "Open at last observation", resolved: "Resolved by a completed request", coverage_lost: "Coverage lost · recovery unknown"}[incidentState] || "State unknown";
-        list.append(element("li", `${observationTime(item.started_at)} · ${state}${item.resolved_at ? ` · ${observationTime(item.resolved_at)}` : ""}`));
+        list.append(element("li", `${observationTime(item.started_at)} · ${state}${item.resolved_at ? ` · ${observationTime(item.resolved_at)}` : ""}${item.before_restart ? " · before restart" : ""}${service.current_generation && item.generation !== service.current_generation ? " · prior configuration/route generation" : ""}`));
       }
       card.append(list);
       if (service.incidents_truncated || incidents.length > 8) card.append(element("p",
         "Only recent incidents shown; earlier incidents are outside this view.", "nx-muted"));
+    }
+    if (service.gaps?.length) {
+      const details = element("details");
+      details.append(element("summary", `Recorded coverage gaps (${service.gaps.length}${service.gaps_truncated ? " · older gaps discarded" : ""})`));
+      const list = element("ul", undefined, "nx-tight");
+      for (const gap of service.gaps) list.append(element("li",
+        `${observationTime(gap.observed_at)} · ${{restart: "Restart · no continuity or recovery inferred",
+          configuration_generation_changed: "Configuration/route generation changed",
+          observation_gap: "Observation gap · recovery unknown"}[gap.reason] || "Coverage unknown"}`));
+      details.append(list);
+      card.append(details);
     }
     if (collected && service.reason) card.append(element("p", service.reason, "nx-muted"));
     card.append(element("p", "Saved intent is not evidence of availability, an outage, or an intentionally stopped service.", "nx-muted"));
@@ -568,7 +582,7 @@ function renderStatus() {
   }
   $("history-summary").textContent = collected
     ? services.some((service) => service.history?.length)
-      ? "Bounded process-lifetime request samples only. Restart, stale evidence and configuration changes leave unknown gaps; no uptime percentage is inferred."
+      ? "Bounded retained request samples only. Restart, stale evidence and configuration changes leave unknown gaps; no uptime percentage is inferred."
       : "History and incident coverage: not collected. Empty records do not establish an incident-free or available service."
     : "Status projection unavailable. No runtime history or incident observations can be shown.";
 }

@@ -1,0 +1,7 @@
+{
+  "path": "tests/test_diagnostic_history.py",
+  "original_sha256": "a8ba3afe86d3679c94754d0cce912de8334048fec68f27f67742d955357782f5",
+  "current_sha256": "e3fdc79e737d86275cdbb3bde01c1c69cab310c1cea750db39d272df5b985609",
+  "reverse_patch_sha256": "2cf299af7e6634ff567ef120ee8620a552415387517f02f1b76a34abe11506af",
+  "classification": "initial hardlink fixture placed its target as a linked root state file; existing bootstrap correctly refused it before API dispatch; fixture target now independent private child directory"
+}

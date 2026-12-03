@@ -1,0 +1,31 @@
+{
+  "current_sha256": {
+    "src/nexus/management/diagnostic_history.py": "e9b5730367038a1e2d318c90726449cccb74953afe6534651f0f6f1a8af56011",
+    "src/nexus/management/diagnostics.py": "9fed42108bcb2b5fb5fa3bdc97d2c7da3714268e7cccefbaa506f8b0a7d1cfe1",
+    "src/nexus/management/server.py": "670c6e4305fb8f34cb4cf4e04ff6fdb79ea66ba15545ccf1bf531a337de9f6fe",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "tests/test_diagnostic_history_review.py": "ec8efa9b4d8714a1fabfa873f9cf528f777ac9bf58110f092c1158d2abd0e559"
+  },
+  "original_sha256": {
+    "src/nexus/management/diagnostic_history.py": "fb1ea2cb382c82c56bbcfbfa867fd375b4ae098ff2fb18977afe2c03baee0bca",
+    "src/nexus/management/diagnostics.py": "89667a3660723d51c57d2dfb70b7be3141fa63405b04cc010d33eea90c921ce4",
+    "src/nexus/management/server.py": "670c6e4305fb8f34cb4cf4e04ff6fdb79ea66ba15545ccf1bf531a337de9f6fe",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "tests/test_diagnostic_history_review.py": "fcef8b75469bfa696262a6a33383cf218ae93df6c55554aff2334bd628411c12"
+  },
+  "reverse_patch_sha256": "89c289d4499831b80e1982a49bac821467795cf46fe4f7acf04d89d3ca3d023d",
+  "reconstruction": "PASS",
+  "negative_classification": "outdated independent test expectation after parent added missing-snapshot fencing, not a production defect",
+  "logs": {
+    "final-combined.log": {
+      "private_original_sha256": "1dd52008480831cac5b221380734c3403c4e7e1f61ebc71175fde1972e17825d",
+      "public_derivative": "independent-outdated-contract.log",
+      "scope": "owned synthetic offline test output; UTF decoding and local path redaction only"
+    },
+    "final-revised.log": {
+      "private_original_sha256": "b33e07bc0aad820f26613ed83c72f9437eef76d065f2c4bd3fa1007fedd10fd0",
+      "public_derivative": "independent-combined.log",
+      "scope": "owned synthetic offline test output; UTF decoding and local path redaction only"
+    }
+  }
+}
