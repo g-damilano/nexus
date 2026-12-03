@@ -1,0 +1,8 @@
+{
+  "scope": "Read-only custody verifier setup, not UI or package failure",
+  "attempt": "Verifier validated the immutable loose commit/tree objects but initially assumed every committed blob was loose.",
+  "observed": "FileNotFoundError for immutable blob 086472a3ddeccc6f5af20285fea25b9ece78c43a; exited1 before browser execution or custody-report write.",
+  "second_attempt": "Same loose-only assumption also affected unchanged package subtree 0e84031b6acb171eddc7f616e444e133b1b868b7; FileNotFoundError before browser execution/report write.",
+  "repair": "For non-loose blobs, compare materialized bytes using Git-format blob SHA-1 against the exact immutable tree entry. Reconstruct all regular-file package subtree bytes in memory from the92-file population for both snapshots and require their exact IDs when traversing the immutable commit tree. No Git command, unpacking, object write or ref/index operation.",
+  "sampler_or_product_changed": false
+}

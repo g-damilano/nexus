@@ -1,0 +1,946 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "work/ux-stage02-v1",
+  "base": "2745eeb5b0cb149206b4197d05cf77e202639eca",
+  "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+  "commits": [
+    "96d46e83d53169b6dd3ce602a66800034837be66",
+    "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78"
+  ],
+  "changed_paths": [
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+      "blob": "4b19155796000853321b2ccaf2783cd9e0da0297",
+      "sha256": "32f95dc3d8d719f1dc175212dafbe519955b000217c659f42379504210394df5",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/baseline-custody.json",
+      "blob": "cc78a948075e04b89c74d7dd697fed6a44826546",
+      "sha256": "dd309ad21601d1b75c903ee47323babf0afe7000040275ac9c737dc5a0add31a",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/preparation.md",
+      "blob": "5720fcff451e56f77f5b25783c232d63f537bbb5",
+      "sha256": "0994bd2996c95496c858dcdf38944169759564edd38921bf380d0102a18d8383",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer-custody.json",
+      "blob": "a7ce1f61411be7a7ee1d2e82f26c26c190146574",
+      "sha256": "67a2e76c08961268abf15eb9d7de5f50e0573b7bd4368607d656edb15e1d6b4e",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer-receipt.md",
+      "blob": "f57039f932a442575eae7f28603856d72877e6e4",
+      "sha256": "1e83895d660535e27e1711edabe7c4c58be1c618b5c164cb42047818773de70d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer-source-manifest.json",
+      "blob": "d9a374682a660b99d4fb44b8475f1ec7fdfc3156",
+      "sha256": "ab7574916b361819ad22f93f870da96a98bf7d04eee14560a1fb745935184fc3",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-1-frozen/1440x900-normal-1-full.png",
+      "blob": "daf50da64784412f5bb956d53d54563e46383576",
+      "sha256": "a7cb2413f86f6d3dc06c31591f699b6217d8203fbd01990af3e50e744fd4bcae",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-1-frozen/1440x900-normal-1.png",
+      "blob": "44b055d3d45eee95a6ef79882dbee2d35ecfedf3",
+      "sha256": "ca341d5ba2a6cc56eb68f2e90d0803206243c9aa0478947a566e5551469fdeb8",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-1-frozen/320x800-normal-1-full.png",
+      "blob": "48e4110bd4f35efd81b49c75160d12b3f8ddc3f5",
+      "sha256": "091f109b94c6629f3ceb5da58c783cc1b5cb100f154fa54b9a0a65f6af22a0e0",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-1-frozen/320x800-normal-1.png",
+      "blob": "d4080f647fec82349608bede690e0e952473a961",
+      "sha256": "77db3552f3ec958f611e23cd5c119feb70c906ff06cc6fc50bc0c461c72a261e",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-1-frozen/composition.json",
+      "blob": "e415254843c1ab248ddb85ec3add4a1c4694da00",
+      "sha256": "a358072eafe3002f8699fe922bb857cb0676f63251983b8a2a09dbe6bff02bdf",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-1-frozen/report.json",
+      "blob": "2f3ef6fc09cf974ef2dfc8014dc981cc17bd6cc7",
+      "sha256": "b853e1ad66370c874d08b9da13fcdc153810bebe40180e6b866bf57d0947f773",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-25-frozen/1440x900-normal-25-full.png",
+      "blob": "02f9bbb07eb6a86786f67a5fbaffcd0a10503eee",
+      "sha256": "d931dccaff09b52011fb023ae4ee118f79df7060cf326ee04a08f3e27cfdc20d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-25-frozen/1440x900-normal-25.png",
+      "blob": "e567a48aa9b249748168a97a79402194e06d89ac",
+      "sha256": "9d5e39565ba91990be32625b30b43f69bf88674cbaeafd3ebc2f8e8a9796cf06",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-25-frozen/320x800-normal-25-full.png",
+      "blob": "33a389312c0b12292d78fe786f8ed6d760128436",
+      "sha256": "ca1aa3170e721967b7dc35d24a530a181355c41c3d08f2a06217ad45ec203ca8",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-25-frozen/320x800-normal-25.png",
+      "blob": "d3a4a99b883000f5fc1b9ce1235e621a7a984d4b",
+      "sha256": "d436fd2825baf06fa7cfbc51b656facaae0826adefada7c2d5a84f3cab213a30",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-25-frozen/composition.json",
+      "blob": "7a354cd43088806526c528eb318ad13a304f68af",
+      "sha256": "f56719f6c08b742b6e38ba8fd17e5ca412a5a4f26105632de87b4224ece61f88",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-25-frozen/report.json",
+      "blob": "0eb342435a059a5605af2827a9da9c91d02e3260",
+      "sha256": "b62366de3be0e7bb28ed2a7430e85f638b884a67e5c9155b30838345c18b4118",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/1440x900-normal-5-full.png",
+      "blob": "7a030443fcb6a045c947a3f3f215b9258e8470a6",
+      "sha256": "cf107b993b2c1bbd2f5c2625597dfbed3cc85244d987fcb7be6303b8c8f6e7d4",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/1440x900-normal-5.png",
+      "blob": "74f2994729ecf25fba5ad1bc74dae3b1072b16ff",
+      "sha256": "a986362798da60a27fde10fa55cc4bdd30d973b2ff8bfc54bf0f245ffa9cdfab",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/1920x1080-normal-5-full.png",
+      "blob": "05dd39f5819d841899fa82f1b36cdec348282a67",
+      "sha256": "7dce8ccc387859d0dfffef8410006be2d5d817a05f6621763a0027c3c66d8c20",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/1920x1080-normal-5.png",
+      "blob": "1cb13bdd0f5e6bff96f013bd0fa686105063b2b0",
+      "sha256": "2cb2abc9ace81ea82f4675a93746f3b3fd03e4fda6bd7607f82d3ac132896618",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/320x800-normal-5-full.png",
+      "blob": "d0bccd778f94399bc79e18a1e84f239f83111dfb",
+      "sha256": "c4f02bd748475739b9c55674b0890173529952486ded2c4c050e1b96a6619e02",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/320x800-normal-5.png",
+      "blob": "b024d44ff4198d81d4067f7586c16f47075e38e3",
+      "sha256": "0b79b022fe4a0d182e23202953ac3423399a922b96f3dad80731cd699bda9a42",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/360x800-normal-5-full.png",
+      "blob": "882934523425a74e3145aad2e68fdaf41f0cc652",
+      "sha256": "44e03136efce8ec213bf5cccfcb1325e77473056c7852ced5627a61d514e8aec",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/360x800-normal-5.png",
+      "blob": "f74911cce82c86cc341ce5ad8d4c74eae181a3c5",
+      "sha256": "053d98040f4b2ca1c31fd9f88cf72c05f9b87c1f68e09145c1bd9aa192e76742",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/768x1024-normal-5-full.png",
+      "blob": "0c4264c18644c96b3f9fcf939c61dff628aa5523",
+      "sha256": "0a066d71c2dd72a1bc95bd90f8b1a910d5a957a8d9649231868f83758b276084",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/768x1024-normal-5.png",
+      "blob": "b7e1a2c7445d9e795ce2b93f61b2a60ea82c57ca",
+      "sha256": "507e4c58d99fffd31e196d2a50d1fce1726c205765dbd080b8e6bd067d2fe731",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/composition.json",
+      "blob": "c034b343af08c03c2c6970b0dcfa4b44a6e1c36f",
+      "sha256": "e16ec0671a7f92926ee0c8298a1eb9c83d986f998f62df8871e4bdff653c4738",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-composition-5-frozen/report.json",
+      "blob": "aa3d16fb29196745e938d2689f2d3ee84b0bb2f8",
+      "sha256": "fd0d955ae6d2b3e458836e71a234cd192df0f39f4b510b647c24bcf55da10141",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/baseline-targeted.log",
+      "blob": "dc834f02073dfe85dcd71ec03b3ca98eeaba40e8",
+      "sha256": "f546ac071fdd8a8f3b6df369f446f58af1b15f7157673a79b0ae86b784ab2693",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate1-management_ux_action_browser.log",
+      "blob": "8b00f480dcb7663d8f474a73f15272c4beb2bbd0",
+      "sha256": "ec6e60861fe30fa97509ddc3b24fa8fffb0f078b6cf2d4b0c02665479dfb202e",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate1-targeted-final-attempt2.log",
+      "blob": "e57dcd4d4414f4c1b485509a1daec6e2782a6914",
+      "sha256": "d8b65db1c94e35df9c7049373b50d27fb07d284a69f741071c27d6d0821a944a",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate1-targeted-final.log",
+      "blob": "645d887e05407ab57268ee0e796f1b583bdcf5aa",
+      "sha256": "081be30e6fb5fdb9bce603ef9ecb9c7a5a605a6e952562712af1545781bdc98a",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-accounts/report.json",
+      "blob": "584fc934a7f51bf2f1ebf0a1d009ec5616d18475",
+      "sha256": "34a675ececefd1a166d7664ef6aa8c49e604f9c6fa8e43d1d2790939cbace99c",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-1/1440x900-normal-1-full.png",
+      "blob": "2a63bdc3bc70b0dbe40fea761c41cd8f1684769d",
+      "sha256": "1d19ec9c2189382f260849a9d074ed071a96e8a4495eb6de3450d12d49012bab",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-1/1440x900-normal-1.png",
+      "blob": "7237ce8d0fc3aab4d64223947ba260f94308404b",
+      "sha256": "8ac41419beb98716b249053c2111621cca01a9264e540cb71c44088686c05a92",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-1/320x800-normal-1-full.png",
+      "blob": "b8b11970709868a2d3684c35c17e3acf4dff1a36",
+      "sha256": "c9cfe9e072e26b4a9c042ea2c8b361a03b88559e00b183d1dcc5c6ebfb39c136",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-1/320x800-normal-1.png",
+      "blob": "ca3ec5625ff0beda84df3ed08f51c98e5bc9e506",
+      "sha256": "b64544f59678533f6fdbbd66bb12a81280478063a9ec2fac966c728366503a6c",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-1/composition.json",
+      "blob": "5c0322a00acd476aea597659da2e84b4f2fa2f04",
+      "sha256": "f15a1c58ae3502952473b85932fd31d2ed84a9c04de81c86c9238f0173338212",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-1/report.json",
+      "blob": "0d130936d2405f200d2e9c53882f94d19904c6cf",
+      "sha256": "947137755a052f34c0a177b0e632b838d4d9a81a487fafdd29381ea08674588e",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-25/1440x900-normal-25-full.png",
+      "blob": "cd0a0f4319c6bce204df2ea6855357389a355294",
+      "sha256": "4285aed9a213cc93d4d38602bb140e308ef41cf9a4851515bec250e0710539a1",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-25/1440x900-normal-25.png",
+      "blob": "58b52be50727715f7ec300984184cdae4f8492c2",
+      "sha256": "8b2704cd773516a98d78b4c502266db5bd61335fea1accd9460eb2728aa6ad3e",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-25/320x800-normal-25-full.png",
+      "blob": "eb05155c7a1721e2e3bdf43c6fc30209e297ac7a",
+      "sha256": "c70a02cc044b1412f3ac9502358eacba413a6e5cd7636eb689509d011e774f70",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-25/320x800-normal-25.png",
+      "blob": "82cb02d6ab27df5e52c16cb4785897daef60ae17",
+      "sha256": "67d64d5e2c186cacf31b1bd0b261a880d1a48104ee1113ddc642155d100a01ce",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-25/composition.json",
+      "blob": "1aa1cad305bcb8e20f0fb079f6e75ce44fd800a5",
+      "sha256": "85b384d3a399893cabd88b66f0cdb22fba65484990047e05456f873c77c1f4f8",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-25/report.json",
+      "blob": "1a5f4e3ff71e5255dabfa4886e9d5392a57009b5",
+      "sha256": "0b2feaddfe3464ccb2519dd04538a6b20f3332ce9c394a9a0f4f737c0e4a7980",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/1440x900-normal-5-full.png",
+      "blob": "2d9f4aa3ad03abeebdc413c675c6d0f7d4fc036e",
+      "sha256": "15cbe52a12ea68652ba0883a3cf2df1122b158e351d2eb8edf8c3aa9fb05b4a7",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/1440x900-normal-5.png",
+      "blob": "d413a5065cded82b4a3a6df17c0cb4ff24679a19",
+      "sha256": "d6c2e2d1c739bee0f51fe91cd9a5fc32045202855876ef7ec4adf603f813fe58",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/1920x1080-normal-5-full.png",
+      "blob": "363baa848899736adc13b509908ca04889289a19",
+      "sha256": "eb09b1f8c3bc560f052cc33243f1b430f04d86e84c584dbd060deb3fa2c73404",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/1920x1080-normal-5.png",
+      "blob": "8b0ebb2fe2467dc01e7b78b004bf40f29c5760ac",
+      "sha256": "3988b39fc410903dae94924265a32429a8abdb52b7c01b960842368198f1d427",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/320x800-normal-5-full.png",
+      "blob": "f09f38400b643e63fdb70e62f1eeeb46ee15fbce",
+      "sha256": "66b0ffa05cf0a3e4643ccc07144a0e066c0e2c7fbd29c6e67fb3417bd0de000b",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/320x800-normal-5.png",
+      "blob": "dd33579ac7a0ccab5ff0278ebbf27644e43c88ad",
+      "sha256": "5f45914ded8e31d13484ca6bfd6de0720400e123a2aeb523c4da13ae9157ae2e",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/360x800-normal-5-full.png",
+      "blob": "1c1c92c5840970e0966bc305c0464621f3ba9c07",
+      "sha256": "d20787aa928addbe7e5349031a8bf0045c0efc50b94e979d9dbcf98df3229a56",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/360x800-normal-5.png",
+      "blob": "4dca6e3ec2acbd7d3e9b2a38c29d40becdb2fa76",
+      "sha256": "96bf120df17cdb35254fbcdd932161ff288d0ab0b0e295f00781a79ce3873704",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/768x1024-normal-5-full.png",
+      "blob": "653168f31e31f8882e9db0bfd83d0f4398541e92",
+      "sha256": "9593c64354f97f4c5eb60d51a36e048efbbb7ca730339f32b8c3ef54fe465b82",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/768x1024-normal-5.png",
+      "blob": "738752648fac8ada35a847d27f6ca06ec57d4825",
+      "sha256": "5c209c62f314c184da65eba3ccc26db15e68555ad71b9cc19e782eb6d5bf87b7",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/composition.json",
+      "blob": "b22a3b4f617193747021a5380e295c6e3a0a49f5",
+      "sha256": "d9907be555e4c444bfacbe3e333131a5cc141fb9ba78401a3a2657b3de0e39c9",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-composition-5/report.json",
+      "blob": "2cc9168d5559b89f05fa5834e9df838f2bd2b0b0",
+      "sha256": "6b6e9c4a0c9bcb760836cd097239f386907fc00986110cfde61bd59b5c8e4bee",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-installed1194.log",
+      "blob": "fab13a1ec37be031502bbd10ea8d2a5a42997dea",
+      "sha256": "5a96962deb08c93726ed122c505513f49ff8301c5a7416493ad45bb09b058cb7",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_archive_custody_browser-attempt2/report.json",
+      "blob": "536171d2b3cf42a95a1121b08e9857d4439d775c",
+      "sha256": "80fe869c8983037645fbc19347fa10147a260eda4b85dd8f0c6f336d7b2d9a08",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_archive_custody_browser.log",
+      "blob": "e21b05f29f65d44a991ab3485fefc030e7c9a92f",
+      "sha256": "1f90f6630dba9e385b1a069133e977fae71ef7cb16638cc9fea94d8728c9810a",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_control_browser/report.json",
+      "blob": "9af0f61c5eb44e7d27d322a5798863f8068cf890",
+      "sha256": "5483d963f677be2a09937ea37d45c56a9f6a65ab743f2447284c15e262741479",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_diagnostics_browser/report.json",
+      "blob": "1099b28c6df405131257cdc90ecf6967629e54c2",
+      "sha256": "ff889035cfef6ed077cc8d77c58c7a9c8e3f7d8e00de1dbc18bc286a9ffc888a",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_history_browser/report.json",
+      "blob": "ca2fb41389abb46ed310c516a8f194efc2536cba",
+      "sha256": "09f5ad2a49c2ffea912f4ef9cbed6fc9e9c390074da416ed67efc627580e5c04",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_history_recovery_browser/report.json",
+      "blob": "d73f37ea9a98342afc884fc06ce65ddf5be47991",
+      "sha256": "fb8e8dca0305056c265aa3f0c072ea685c3c1585f2892106f9aef00809d9136d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_action_browser/action-counterexamples.json",
+      "blob": "3df9d9dd99901f5e99dd198d68d9705f9012a9cb",
+      "sha256": "da79ee44c36f3d2616e90bb05ab4e989098f552eb4940707bdb84ce03e3b3cf6",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_action_browser/report.json",
+      "blob": "d9f740598972208dae83e8384f8d3dcf25a6c8fb",
+      "sha256": "8d2e4f927f3c8760e9659a5e3ae117b7ef3b353d71403514a0157f62c2fa74d2",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_empty_browser/report.json",
+      "blob": "887ef7ea087bb98cec6fd1718d12af680cba02a9",
+      "sha256": "c1868b14eca42a5a228dd9e06efd26a697f829d2cd10dd0dd7218365ab4d7569",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_narrow_browser/narrow-counterexamples.json",
+      "blob": "bea0157540e3da50128b8d3b16e11b1c403ea306",
+      "sha256": "950767ff09873ca1c0ca86a61184180001b14da3e07c89ed4962a35c583de623",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_narrow_browser/report.json",
+      "blob": "459ebe1f6021f4e6399b661490224b077d3c1151",
+      "sha256": "797e6b5a60d6de63b5a7e4f12ed6d84ae78ed435b11ecdd1539adf79fb5e3670",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_projection_browser/counterexamples.json",
+      "blob": "71083318af1d4639907b0f2b2fef5ab463984a2f",
+      "sha256": "9bcf305be16e4ef608259c189427758fc9e490e0d3b137433422ea163dc62404",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_projection_browser/report.json",
+      "blob": "3fbd07295684f0842d6765eda8c1d3af3d8ad6b6",
+      "sha256": "7d7c7d0b59ecf120277811399fe11017297433323b22f3187e55a4fafd385b78",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_stage01_review_browser/independent-counterexamples.json",
+      "blob": "9dddbc53c194f8e77933775706198a632ef023f5",
+      "sha256": "5ca1fc8dca573ce6efcd255cb910d8b44766c5a2b1a9ffa3c64ca13cca41a739",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-management_ux_stage01_review_browser/report.json",
+      "blob": "4ef575b4e047b25715bf4c4962d4c4fb77627ba7",
+      "sha256": "b9f591fc4405cc02049b8539fde360165707aad9700642ed0a21d78f644d6101",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/candidate2-onboarding/report.json",
+      "blob": "1c99eacc8916681149c21ce1d8324b6b9eb06959",
+      "sha256": "547e5dba22f74f49582d79a5ab7c9f058b47954dd61baa70938fe692c6567f89",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/producer/validation.json",
+      "blob": "c357c5ce910935fd9d86e28a3658507835048e4b",
+      "sha256": "1d9a3e5f16a94771a190a3417be9a8667008eef5ac7bf3f4e247b4297875726b",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "nexus/management/static/app.js",
+      "blob": "f2798cb1ccf56c825e23d6c15b745705bf8c6e79",
+      "sha256": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "nexus/management/static/index.html",
+      "blob": "5cd0f9dc6e9118fefe27f1c065e60bf9ddfa3188",
+      "sha256": "5df55d1ad29b94127762daf7508b367c896d4f41fbfdadd9ed42f09b582f3901",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "scripts/management_composition_browser.py",
+      "blob": "c9e23ff409c53d0a4c4f64ddade2fd63cbaee454",
+      "sha256": "7ba5c50202a7fedbe851a5aa476f02781a270362fdaf2b643b89c06944f71fb8",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "scripts/management_composition_compatibility.py",
+      "blob": "d0bb41c8d16484a5e186bc25f3b624d3b11fdbcb",
+      "sha256": "c8bbfd38a0d9b4b875c6c71f861e92e200a475d3f7f2f94ce5eaa36d499d5ffb",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "src/nexus/management/static/app.js",
+      "blob": "f2798cb1ccf56c825e23d6c15b745705bf8c6e79",
+      "sha256": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "src/nexus/management/static/index.html",
+      "blob": "5cd0f9dc6e9118fefe27f1c065e60bf9ddfa3188",
+      "sha256": "5df55d1ad29b94127762daf7508b367c896d4f41fbfdadd9ed42f09b582f3901",
+      "readback": "PASS"
+    },
+    {
+      "commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "path": "tests/test_management_composition.py",
+      "blob": "171fbe974dd36ac2e1b9144ed9ae9f26c34e3be7",
+      "sha256": "6f7e13237379b4e354b392670b476fcb8cf2a84c56d0187d5dc2be94be710ba5",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-custody.json",
+      "blob": "71dd73498a12c2f6a2bc98577831737a01b4ca78",
+      "sha256": "89b9e95ff2052368a364dfce1aa4c98f87c772a1095f2bc15bd648bf7b6514cd",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-accounts/report.json",
+      "blob": "fbc6fa6f51e7d6cd070e1809a3c231354f18fee8",
+      "sha256": "4bdbfdf8fea0dd3b6ab2e45b758e3631e1f2f5639e6dd950d9b013b2075cf7eb",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-1/1440x900-normal-1-full.png",
+      "blob": "fc27772d98588abe2aa2d1ee34dd01cb8421a117",
+      "sha256": "60945f74c036d0d43a87a399da57f36984c2482773e213bf20820c25e1e1cba9",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-1/1440x900-normal-1.png",
+      "blob": "356d098c054980d53d5c0b96e9f1f12f7c72be31",
+      "sha256": "6c0b77a06cf7df0ae4de5fe2fea73fc2909f331a824c00bb7011e7742facdb5d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-1/320x800-normal-1-full.png",
+      "blob": "83ad099378b0dada24388253dfd648c8969575a8",
+      "sha256": "90d49a1592fa2289daa0aa82498426576f7d431dc1b62fcf9de4b39ab5d7464d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-1/320x800-normal-1.png",
+      "blob": "31e283e451ea032d96cfe450bd6e76b8c08ff7ad",
+      "sha256": "634b232c6ed8f5e84d134eed875d0b8a2ec5781945a1e35f94f1ad9645d85bc1",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-1/composition.json",
+      "blob": "5c0322a00acd476aea597659da2e84b4f2fa2f04",
+      "sha256": "f15a1c58ae3502952473b85932fd31d2ed84a9c04de81c86c9238f0173338212",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-1/report.json",
+      "blob": "4b9b9f93afe6909b01a7d9f16e4fbe85acdb0646",
+      "sha256": "cee5a18726c1c564146057495ed0e538a35618f4155eedba4499ea735682b0a6",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-25/1440x900-normal-25-full.png",
+      "blob": "034db2bcf509698c6e7dc05c0e6bfe1b6f0e0101",
+      "sha256": "de40dc3f114459dc71646d65778ffeb7f8fe0e4dd6f479701a77269dd6a4c67d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-25/1440x900-normal-25.png",
+      "blob": "d065d5cade8f1c88606bb2279149a038f4075e1b",
+      "sha256": "dfc5b70864b4460f430a9e7730b21a6b0ff66399702553655c4c27f8b521d6c3",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-25/320x800-normal-25-full.png",
+      "blob": "70e305caa7bb5fa213cabae7d9ca18351c1f8a01",
+      "sha256": "58d080a0383b13776e1d05821572611061b14ccde32d3f13f0992beacd543249",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-25/320x800-normal-25.png",
+      "blob": "0be0536b260b4b076445378d45d712e3eaab7612",
+      "sha256": "15af7323014735cda9354d7ebbd401bdb1e602f93a62a9dcef6cb7eaf396f401",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-25/composition.json",
+      "blob": "1aa1cad305bcb8e20f0fb079f6e75ce44fd800a5",
+      "sha256": "85b384d3a399893cabd88b66f0cdb22fba65484990047e05456f873c77c1f4f8",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-25/report.json",
+      "blob": "0a89920e700d1c6fe799935c1136f1cc6852cd79",
+      "sha256": "1649c8e437342482c3bbe51db96ca8ef3347fd34146db4ed309efd64e8cb51f8",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/1440x900-normal-5-full.png",
+      "blob": "9bda7b595678feca88b60e0d55cbd66b8028a20a",
+      "sha256": "15246ffd4e30325553537c243b913ff25ad6740ffee6dd44f07f96d95cc082f6",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/1440x900-normal-5.png",
+      "blob": "d12278813d9991cffcf5dcaf54bce0302c0311e1",
+      "sha256": "9b6018796f50e680f40ffb30a575ab6541e2b5eefb780ca6d068eea9fdb1559e",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/1920x1080-normal-5-full.png",
+      "blob": "61303efde67c546757f277d31337698290127fb5",
+      "sha256": "faab049ca1e2bbc74abd4c2b294e1b24b97b107541fb5fe5292ec4718d613451",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/1920x1080-normal-5.png",
+      "blob": "0022022805efa67de76864546fb34ebd2fe3e793",
+      "sha256": "169e4470353be5b286b61b7b9161ddacc2a706c0602a43599eb2854ef340280d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/320x800-normal-5-full.png",
+      "blob": "f5c6917ea1f12c0e4dc95b12dac9c71528955b25",
+      "sha256": "2e0d048768f2d981168561d804b08254764164ed6e6fdc83b9a857b0a530f62d",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/320x800-normal-5.png",
+      "blob": "418b45aa7d0d151557f2dded2b1cbe73823237b5",
+      "sha256": "ae7456ddec56b66ec68cfad5ed21ea22d52c574f2df307f91e9334cc7a9a84e2",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/360x800-normal-5-full.png",
+      "blob": "68dd7d517d5a738aad68eb0042b6238cf98e131a",
+      "sha256": "dde013e4d8b7adcfe872cc12e0b5912b89788b0d678e1425596da6e4b8bb82ec",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/360x800-normal-5.png",
+      "blob": "fd7df553570f369b8604f0695d29f68080a1bc65",
+      "sha256": "d2f20a7d92663458ba1047b178e4f5cfe869dbeb8cb8185e885ae305d269bb41",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/768x1024-normal-5-full.png",
+      "blob": "9d6f4cb1b69697a917d3545721174b881fa5ff59",
+      "sha256": "3438989389a82f87e09100998612b9c3248867783470056173252a2d05f35461",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/768x1024-normal-5.png",
+      "blob": "151f3c2bd13b5201573273f77676a24411d152cc",
+      "sha256": "c7391e7fdf86a3f6d093595879035412acdf6a4894e38cd90b3a8853a9500f91",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/composition.json",
+      "blob": "b22a3b4f617193747021a5380e295c6e3a0a49f5",
+      "sha256": "d9907be555e4c444bfacbe3e333131a5cc141fb9ba78401a3a2657b3de0e39c9",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-composition-5/report.json",
+      "blob": "6590c431050d550e73c262e8476956809edcb232",
+      "sha256": "4dbb4b246291b0c6e591013c233353dfbc6e019d75aa73abe54079b3c2f36e8c",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-installed1194.log",
+      "blob": "3c466e3ae823d24d3c3a60df2fe877bc89631830",
+      "sha256": "46eff2c3771aa8edd95b7cc8f1e361185eee9394de05871d9c4bdd9d0bffa713",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_archive_custody_browser/report.json",
+      "blob": "0af4f0505473874ddd40b5dd46a8daca669cbfb0",
+      "sha256": "3456bc3a08509cb252a20d696ba32759416d95a9641c3e053c65747b10861757",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_control_browser/report.json",
+      "blob": "1e59e62648b524fbedc6b9396a91708ce556d8a9",
+      "sha256": "ff25734b9ab5f57181c338bc8831f4c44f1414ba6e73e40d71cb4b18e8eb2803",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_diagnostics_browser/report.json",
+      "blob": "663eb007578697426731d20027994fdbc4931865",
+      "sha256": "49f1848f9ab9644f2788fc9499473b64fefcfe7fb0693edd2a9f9c202bfccb83",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_history_browser/report.json",
+      "blob": "5a1335672cba19fbf2ee2b5e77e30a3f24e00966",
+      "sha256": "2400aebb8bf28213f5bd1b0ac97be9c85ab47ff44bc748939568dd0861055f71",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_history_recovery_browser/report.json",
+      "blob": "80bce7c606998d04058a48e65752cd0cd3ba7ba3",
+      "sha256": "747082e0748214ae274c2af1cf9d03928f0452323633e368b41fdf17f4f27550",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_action_browser/action-counterexamples.json",
+      "blob": "3df9d9dd99901f5e99dd198d68d9705f9012a9cb",
+      "sha256": "da79ee44c36f3d2616e90bb05ab4e989098f552eb4940707bdb84ce03e3b3cf6",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_action_browser/report.json",
+      "blob": "2a291fa039dbcee4a8e940f5e962250ce3f106bf",
+      "sha256": "0d94b0b910c59f3c2da4e5a41c97cc0d72964cd34967e0814e141ef27938958f",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_empty_browser/report.json",
+      "blob": "f6c257eac1bab3fdbe0765144bc2da37f67bd314",
+      "sha256": "6381de8252cd06822e3702cb9d84b2bd7750b4b11309a3049580408205aaeed0",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_narrow_browser/narrow-counterexamples.json",
+      "blob": "bea0157540e3da50128b8d3b16e11b1c403ea306",
+      "sha256": "950767ff09873ca1c0ca86a61184180001b14da3e07c89ed4962a35c583de623",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_narrow_browser/report.json",
+      "blob": "22608ac7b8dda1f22399e0053bb23cc916300610",
+      "sha256": "c39b50bda2183432478a07518c6cb2b5ec070696dfbb0cad15a8e0dc1f4508d3",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_projection_browser/counterexamples.json",
+      "blob": "8e110f3bfeec41ce3cdfd53fb80a366256c53df9",
+      "sha256": "266cad07fc4280457c011970844386fb1983a744ecf98da97139d0aee42fe2c6",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_projection_browser/report.json",
+      "blob": "a9c492db80bacb58cf659e4aa6731e3df8c95158",
+      "sha256": "45823fc1fe21f4f05bdd59b647d0364c90807e815b7fca471f1c7f2ec0194851",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_stage01_review_browser/independent-counterexamples.json",
+      "blob": "72c98376979808dff659c702ee8a759058ceb621",
+      "sha256": "ff5905e3331d0f9ea7fdca2450ec844eb76ee67c21ed61a4b5e2804f9181dd2b",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-management_ux_stage01_review_browser/report.json",
+      "blob": "5a0964d95d18d0156704e575a903119e17db3eef",
+      "sha256": "a07950dcb3cf61d7a2a210d288dbd4c671abf41a59d8ba17a4d353ec8c2a1839",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-onboarding/report.json",
+      "blob": "425e525b9e8a25cdb6c846cb62ee7d621e39ba8a",
+      "sha256": "7f40e88c061cfa145788d6163bb730c6e1b723bd0b26c1422dfbb49044838eea",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/candidate3-targeted.log",
+      "blob": "33e231f5f228ac163df5160a693e5fe8044013de",
+      "sha256": "b154fd679653e1158da0d0777774897f41b9279317fdd20972fda3dbc624b128",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-evidence/validation.json",
+      "blob": "a11629f4d5f72070c6aface332fc80602964629c",
+      "sha256": "50d5bbbce53fab148786dc4803a02eb6ad598228219a2774a3932bac13756089",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-receipt.md",
+      "blob": "a21bbab7abfb5a03856720940024c093398cb014",
+      "sha256": "2bd29a3942ea9f35dab181eb7a82206e619c9e3dd95e65d97bb25dce1fb85f21",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "docs/web-control-centre/evidence/ux-remediation/stage02/candidate3-source-manifest.json",
+      "blob": "78b501a0251a285fc77dc4ea912b17b2a72093ea",
+      "sha256": "717af79c8690ef76fcf1ecabc773c54193b3e4a698a3657d522c09d86a5c3f0b",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "nexus/management/static/index.html",
+      "blob": "d197b1c658261a4769df479ef7d6c6a9dba5eb20",
+      "sha256": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "src/nexus/management/static/index.html",
+      "blob": "d197b1c658261a4769df479ef7d6c6a9dba5eb20",
+      "sha256": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688",
+      "readback": "PASS"
+    },
+    {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "path": "tests/test_management_composition.py",
+      "blob": "9c57270a9ceb47970a593396590d8e84e0ad496b",
+      "sha256": "c24834945bceee09ca57e6d7d0459d089a0a3f811f85c1589e0ab178a4b37076",
+      "readback": "PASS"
+    }
+  ],
+  "unique_remote_blobs": 125,
+  "outcome": "VERIFIED_REMOTE",
+  "scope": "Exact owner source custody only, not stage02 acceptance or new execution"
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Custody verifier setup, not a product failure or browser execution",
+  "first_attempt": "All package/manifest/canonical assertions completed, then verifier incorrectly tried to read the independent sampler from producer commit 96d46.",
+  "observed": "git show exited 128: scripts/management_ux_stage02_review_browser.py exists on disk but not in producer commit; verifier exited 1 before report write or candidate execution.",
+  "correction": "Independent sampler/tests/counterexamples are checked against their separately frozen exact hashes, not assumed included in producer commit. Shared producer-era fixture/guard modules still compare to immutable producer commit after LF normalization.",
+  "sampler_or_assertion_changed": false,
+  "candidate_executed_in_this_attempt": false
+}

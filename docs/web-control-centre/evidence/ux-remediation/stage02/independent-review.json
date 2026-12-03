@@ -217,5 +217,185 @@
       "No new real-200%/viewport matrix or full accessibility/human usability claim; author/parent own that execution",
       "No normal deployment, VPN/live operation, native-method certification or whole-product convergence"
     ]
+  },
+  "candidate2_independent_actual_replay": {
+    "status": "PASS_SCOPED_9_OF_9",
+    "chronology": "This appended actual candidate2 execution supersedes the earlier waiting/NOT_RUN statements for this nine-case subset only. Earlier baseline failures, missing-proof counterexamples and pure-capacity history are retained verbatim, not relabelled.",
+    "authorization": "Coordinator explicitly authorized frozen candidate2 at local producer commit 96d46; candidate1 remains superseded. No changing author UI was read or executed.",
+    "identities": {
+      "producer_commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "producer_parent_reported": "2745eeb5b0cb149206b4197d05cf77e202639eca",
+      "artifact_source": "G:/NexusQualification/ux-stage02-runtime/candidate2-source",
+      "installed": "G:/NexusQualification/ux-stage02-runtime/candidate2-installed",
+      "wheel": "G:/NexusQualification/ux-stage02-runtime/candidate2-artifacts/nexus_router-0.1.0-py3-none-any.whl",
+      "wheel_sha256": "f38e6601575b73cc9ba8be593591d9b4e0035faf4990086eaa91d1f83814daff",
+      "sorted_compact_package_manifest_sha256": "fe65493a57998ca4dfec39ae2ffd1f5cccb6581c735356dc623555eb12da13ab",
+      "sampler_before_after_sha256": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+      "owned_pure_test_before_after_sha256": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9",
+      "coordinator_counterexamples_before_after_sha256": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+      "app_js": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+      "index_html": "5df55d1ad29b94127762daf7508b367c896d4f41fbfdadd9ed42f09b582f3901",
+      "browser": "Chrome/158.0.8127.89",
+      "interpreter": "Existing G:/NexusQualification/ux-runtime/venv/Scripts/python.exe"
+    },
+    "independent_custody": {
+      "result": "PASS before and after execution; both reports byte-identical",
+      "checks": "All92 immutable committed src/root, artifact src/root, wheel and installed package bytes; wheel CRC and exact manifest; all four canonical design assets; unchanged frozen sampler/tests/coordinator counterexamples and shared fixture/CDP/guard source identities.",
+      "snapshot_scope": "The earlier artifact source is 2745 archive plus two LF-normalized assets, not the full 96d46 source/tests/receipt snapshot. Actual packaged bytes independently match 96d46. Producer custody/receipt read from immutable 96d46, not inferred from that earlier source snapshot.",
+      "shared_seams": "Shared management_diagnostics_browser, management_control_browser and management_browser_smoke working bytes pinned before/after; LF-normalized bytes equal immutable producer commit. No guard or module-selection change.",
+      "module_selection": "Unchanged diagnostics runner rejects any preloaded nexus module, validates a separate installed target, prepends that exact target before constructing Fixture/importing Nexus, and selects actual installed static assets. All92 module/package file identities verified before/after. Frozen run report does not separately dump sys.modules.__file__ origins; no additional runtime-origin trace is claimed.",
+      "entry_metadata": "Wheel/installed entry_points.txt checked equal and still nexus.management.server:main. Separate Docker bootstrap registration repair is not in this artifact.",
+      "before": "independent-candidate2/custody-before.json",
+      "after": "independent-candidate2/custody-after.json",
+      "both_sha256": "093aca6f9815c1a7f66fc3340562975df85132867778810e88cbc23be2067311",
+      "setup_failure_retained": "independent-candidate2/custody-setup-failure.json records the verifier's mistaken attempt to read the separately owned sampler from producer commit. Corrected only that custody assumption before execution; no sampler/assertion changed. This was not a candidate UI failure."
+    },
+    "executed": {
+      "command_template": "PYTHON -P scripts/management_ux_stage02_review_browser.py --installed G:/NexusQualification/ux-stage02-runtime/candidate2-installed --browser EXISTING_CHROME --case projection|cleanup",
+      "baseline_flag": false,
+      "projection_attempts": 1,
+      "cleanup_attempts": 1,
+      "both_exit_codes": 0,
+      "cases": {
+        "normal_ledger_disclosed_exact_details": "PASS",
+        "expiry_refresh_keeps_details_and_focus": "PASS",
+        "configured_copy_is_not_live_evidence": "PASS",
+        "normal_library_roundtrip_keeps_draft": "PASS",
+        "auth_boundary_clears_details_and_secrets": "PASS",
+        "no_incidental_intent_or_runtime_mutations": "PASS",
+        "retained_stop_direct_under_read_failures": "PASS",
+        "hidden_stop_negative_control_rejected": "PASS",
+        "stop_cancel_keeps_exact_focus_and_sends_no_action": "PASS"
+      },
+      "summary": {"passed": 9, "failed": 0, "not_run": 0},
+      "both_runs": {"guard_events": [], "blocked_page_requests": 0, "page_errors": 0},
+      "pure93_repeated": false,
+      "locator_or_assertion_corrections": "NONE; exact repaired frozen sampler succeeded on first browser attempts.",
+      "production_or_other_owner_edits": "NONE",
+      "network_and_storage": "Owned fresh numeric-loopback synthetic fixture/Chrome only under unchanged SafetyGuard and Fetch CDP guards. Child-only G-drive LOCALAPPDATA/TEMP/TMP, explicit harness PYTHONPATH and disabled bytecode. Raw state/profiles/logs/credential material remain in existing private G-drive custody outside repository; public writes limited to new independent-candidate2 artifacts and this appended report.",
+      "git": "Only read-only git show of explicitly authorized immutable commit objects for custody; no checkout/status/index/ref/write/push/fetch operation.",
+      "no_execution": ["Docker", "VPN", "operator state", "true200% zoom", "full source regression", "broad producer compatibility population"]
+    },
+    "material_observations": {
+      "technical_ledger": "Ordinary card technical_visible=false; Details opens. Expected/observed revision1, admission active and execution scope live match exactly. These fixture facts are not real VPN health claims.",
+      "expiry_and_refresh": "Proven initial bound available plus visible positive observation, then original connected card actually disconnected and was replaced by connected current card via real expiry timer; visible availability unknown. expiry_rerender_observed=true, refresh_rerender_observed=true, open state preserved and exact_configure_focus_after_expiry/refresh=true with browser-service identity. No manual renderServices call.",
+      "library": "Explicit entry found; forms hidden and fields unfocusable initially. Account form and import entry reached. Actual named Close library affordance used, exact entry focus restored, forms_hidden_after_return=true and hidden_fields_focusable_after_return=false. Exact dirty endpoint membership and port preserved.",
+      "auth": "Synthetic account secret inserted, explicit signout/discard, protected workspace hidden and secret fields cleared; same instance reauthenticated, details capability exists but is closed.",
+      "configured_copy": "Expected and observed http://127.0.0.1:19080 identical at clipboard API sink. Configured-only label and non-probe feedback true, positive live/verified listener claim false.",
+      "cleanup": "Visible enabled exact-target Stop independent of technical disclosure while configuration/inventory/status reads fail. Actual DOM-hidden enabled Stop rejected by extractor/oracle. Native Escape closes dialog, restores exact Stop focus and issues no additional runtime action.",
+      "incidental_mutations": "No non-auth mutation fetch, no projection runtime action, original desired configuration bytes unchanged.",
+      "findings": "No material production failure in this bounded nine-case population."
+    },
+    "evidence": {
+      "public_expected_observed": "independent-candidate2/observations.json",
+      "public_expected_observed_sha256": "c964d737ffa5aabe092c412c3994e7a4c3aa58f36e036c3afdcf91e2628d540b",
+      "private_raw_expected_observed_projection_sha256": "e96f017c10141b98f12a850bc5402fc29966a462178b52865b9611f44b106ff1",
+      "private_raw_expected_observed_cleanup_sha256": "f2808c81ff1fb262acb1e3bfda08e298370d614aab35d8d621498b8e52008997",
+      "private_guard_report_projection_sha256": "c0887b396b09aec53f353cdf1744f87484dfd3e0a03dcd6203dff49cc76d5782",
+      "private_guard_report_cleanup_sha256": "db050b895c3a4fe7464c080f8a77a5fa7cb6c1b147b044994da1ced1419b639d",
+      "private_CLI_projection_sha256": "0ccfaa4179023d88ac3b1a5d8cdc2e6616f590fea746ad71e2e79c6bb101c4c3",
+      "private_CLI_cleanup_sha256": "ff38d357926df8c327a20caef62bfae5337ca647b1138af3b88415265befa62f",
+      "custody_verifier_sha256": "512ba7fb3fe34ab1f9eb1ca175aa8d5ed6f1be908931bf5ff286772171b001f8",
+      "allowlisted_derivative_collector_sha256": "f7508a518e611b6827eceff76f00991f90f4d3f2d3ceca57170a7923f269eb9d"
+    },
+    "limits_and_handoff": [
+      "Actual repaired extractor proof obtained on this installed candidate; this is independent execution, not producer-narrative endorsement or pure-boolean substitution.",
+      "Original baseline projection2PASS/2FAIL/2NOT_RUN and cleanup3PASS remain original-artifact evidence. Original three coordinator capacity failures and unchanged assertions/hash remain preserved.",
+      "No screenshot, real200%, physical-pointer/full keyboard-flow audit, full accessibility, human usability, native-method or stage02/C01-C03 closure claim.",
+      "Clipboard sink and synthetic admission/adapter seams retain their stated limits. No live VPN availability, external traffic, deployment or release qualification.",
+      "Coordinator retains true200% and combined full-source integration, original known Windows full-regression failure, acceptance-register and publication decisions.",
+      "Candidate2 source/test/receipt custody is distinct from independent capacity publication and this appended replay. No runtime merge or default-index update performed."
+    ]
+  },
+  "candidate3_final_UI_independent_actual_replay": {
+    "status": "PASS_SCOPED_9_OF_9",
+    "meaning": "Fresh independent execution on the final frozen UI candidate3. Supersedes candidate2 as the latest UI-artifact review, without relabelling or overwriting candidate2 nine passes, original baseline failures or coordinator capacity counterexamples. C01-C03/stage closure remain HOLD.",
+    "identities": {
+      "commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+      "parent_verified_from_immutable_commit": "96d46e83d53169b6dd3ce602a66800034837be66",
+      "source": "G:/NexusQualification/ux-stage02-runtime/candidate3-source",
+      "installed": "G:/NexusQualification/ux-stage02-runtime/candidate3-installed",
+      "wheel": "G:/NexusQualification/ux-stage02-runtime/candidate3-artifacts/nexus_router-0.1.0-py3-none-any.whl",
+      "wheel_sha256": "24809ada002b61c7c064ce682ac778c38cb4a52562eeb26d31ffc72d3d637fd4",
+      "sorted_compact_package_manifest_sha256": "a00d485472a5b81590a5911b21432decaa96a3a4de5f946bad0bc066de915f69",
+      "app_js_unchanged": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+      "index_html": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688",
+      "unchanged_sampler_before_after": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+      "unchanged_owned_pure_tests_before_after": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9",
+      "unchanged_parent_counterexamples_before_after": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+      "browser": "Chrome/158.0.8127.89"
+    },
+    "custody_and_source_review": {
+      "before_after": "PASS, byte-identical custody reports",
+      "all92": "Exact committed src/root and artifact src/root/wheel/installed bytes match. All92 package hashes, wheel CRC, full sorted-compact manifest and four canonical assets independently checked before execution and again after.",
+      "immutable_reads_without_Git_operations": "No Git command or repository mutation. Read immutable loose commit/tree objects via zlib and verify Git-format SHA-1. For packed blobs, hash materialized bytes against immutable tree entries; reconstruct regular-file package subtree bytes in memory and require their exact tree IDs. Verification source is retained for review.",
+      "snapshot_scope": "Historical product source/tests plus replacement HTML, not a complete later combined producer/reviewer test tree. Actual packaged bytes match16ffc; separately frozen independent capacity is not falsely attributed to that producer snapshot.",
+      "delta_vs_candidate2": "Complete wheel member names equal; exactly index.html and generated dist-info/RECORD differ. The only committed packaged source delta versus parent is index.html. JS/CSS/all Python and entry metadata remain unchanged.",
+      "paragraph": "Exact single paragraph text moved from normal workspace into initially hidden advanced-panel; no other HTML lines added/removed. Unified delta retained in custody/observations.",
+      "message_boundary": "Unique #message remains outside workspace, role=status and aria-live=polite unchanged. It is not hidden by workspace/mode ancestry; its existing own hidden flag remains controlled by unchanged JS.",
+      "shared_controls": "Refresh and Sign out remain under shared workspace and outside Control, Service status and Advanced. No live message/action/runtime warning moved into Advanced.",
+      "source_review_limit": "HTML ancestry, exact delta and unchanged handler/source identities only; not actual full accessibility, mode-wide keyboard or human usability qualification.",
+      "module_selection": "Same installed-only validation/prepend-before-first-Nexus-import diagnostics runner and shared fixture/CDP/guard modules as candidate2, source hashes pinned before/after. All92 installed module/package files rechecked. Frozen runner does not separately dump live sys.modules origins; no such trace is claimed.",
+      "metadata": "Still nexus.management.server:main, wheel and installed entry metadata equal. Separate Docker cec9007 bootstrap-registration repair is not included.",
+      "custody_setup": "Two pre-browser verifier setup failures retained in independent-candidate3/custody-setup-failure.json: initially assumed loose blobs, then loose package trees. Corrected read-only object-identity reconstruction, not sampler/product/assertions. No browser attempt failed."
+    },
+    "actual_execution": {
+      "command_template": "PYTHON -P scripts/management_ux_stage02_review_browser.py --installed G:/NexusQualification/ux-stage02-runtime/candidate3-installed --browser EXISTING_CHROME --case projection|cleanup",
+      "interpreter": "G:/NexusQualification/ux-runtime/venv/Scripts/python.exe",
+      "projection_attempts": 1,
+      "cleanup_attempts": 1,
+      "both_exit_codes": 0,
+      "sampler_or_locator_change": "NONE",
+      "summary": {"passed": 9, "failed": 0, "not_run": 0},
+      "case_outcomes": {
+        "normal_ledger_disclosed_exact_details": "PASS",
+        "expiry_refresh_keeps_details_and_focus": "PASS",
+        "configured_copy_is_not_live_evidence": "PASS",
+        "normal_library_roundtrip_keeps_draft": "PASS",
+        "auth_boundary_clears_details_and_secrets": "PASS",
+        "no_incidental_intent_or_runtime_mutations": "PASS",
+        "retained_stop_direct_under_read_failures": "PASS",
+        "hidden_stop_negative_control_rejected": "PASS",
+        "stop_cancel_keeps_exact_focus_and_sends_no_action": "PASS"
+      },
+      "both_runs": {"guard_events": [], "blocked_page_requests": 0, "page_errors": 0},
+      "actual_proof": [
+        "Normal ledger hidden; exact Details revision1/admission active/scope live match synthetic backend.",
+        "Initial bound available observed status proven; actual original card disconnected/replaced by connected card through real expiry timer; visible unknown observed. expiry_rerender_observed and refresh_rerender_observed true.",
+        "Exact Configure tag/type/action/service/current-card focus preserved after expiry and refresh; open Details preserved. No manual renderServices invocation.",
+        "Explicit library entry reaches account/import tasks; actual Close library returns focus, hides forms and leaves hidden fields unfocusable. Exact dirty endpoint/port retained.",
+        "Signout hides workspace, clears inserted synthetic secret and reauthentication does not restore open Details.",
+        "Configured address copied exactly at API sink, configured-only/non-probe qualification retained, no affirmative live-listener claim.",
+        "Under configuration/inventory/status read failures, retained Stop remains visible, enabled and direct; hiding exact allowed Stop in DOM is rejected. Native Escape restores exact Stop focus and sends no additional runtime action.",
+        "Projection emits no incidental non-auth mutation/runtime action and preserves original configuration bytes."
+      ],
+      "material_findings": "No material failure in the nine-case final UI subset.",
+      "isolation": "Existing exact-owned Chrome and numeric-loopback synthetic fixtures; unchanged audit and Fetch CDP guards. Child-only G-drive temp/profile/log/state paths and disabled bytecode. No Docker, VPN, operator state or external network.",
+      "not_repeated": ["pure93", "broad producer suite", "true200% zoom", "combined full raw source"]
+    },
+    "evidence": {
+      "observations": "independent-candidate3/observations.json",
+      "observations_sha256": "46437d221ee7a5efda328be082305a34507fb001eb0f5269bd1e8b28be89f850",
+      "custody_before": "independent-candidate3/custody-before.json",
+      "custody_after": "independent-candidate3/custody-after.json",
+      "both_custody_sha256": "103b2905fb163062c1f14f0afeb57fc6b3e63fbf5984af4898dfde577230d69c",
+      "custody_verifier_sha256": "a3fd05a8b56ed0c03f9121caad3c58fa91f7cc02e73bb96f31cdbc558544f3e9",
+      "allowlisted_collector_sha256": "94bcbe3599f45e35d880624320a96661801c636d218b1a87099d713fdec3505e",
+      "private_projection_expected_observed_sha256": "811333c89a436dd43e4b0bf334c2b7453b95134870672b7a49f4fc9721130c30",
+      "private_cleanup_expected_observed_sha256": "f2808c81ff1fb262acb1e3bfda08e298370d614aab35d8d621498b8e52008997",
+      "private_projection_guard_report_sha256": "8a5ee8ed0d4f5115157adf3672670ef37b508c3bb9bdeca8688279ee9fc0caa9",
+      "private_cleanup_guard_report_sha256": "6bd5665b2053bce63170bc2c9d2d23cf31a01d6140a98609d452197f0d58bcfb",
+      "private_projection_CLI_log_sha256": "269fdd9fd7f50a31ffd9c3a6936cac3401de9669d0c6cf2c20a39b94b5c27a1d",
+      "private_cleanup_CLI_log_sha256": "050cf46cd27052a1dd4968804463276bd6584993949aa87d7dd11ef12d615d87",
+      "identical_cleanup_fact_hash_explanation": "Fresh candidate2/candidate3 cleanup runs yield identical deterministic expected/observed facts. Their different guard-report asset hashes and CLI-run locators bind the fresh executions to each artifact; no result was copied or relabelled.",
+      "privacy": "Only allowlisted semantic facts, source delta and hashes published; raw credential/state/profile/time-bearing DOM/log evidence stays in private G-drive custody outside repository."
+    },
+    "remaining_holds": [
+      "C01-C03 and stage closure await parent combined UI+bootstrap-entry Docker create/edit/persistedHTTP, true200%, full raw-source regression and publication/readback.",
+      "This final UI wheel does not qualify the separately integrated Docker entry repair or any combined artifact.",
+      "No full accessibility, human usability, native-method, normal installation, live VPN/service, deployment or release claim.",
+      "Existing baseline2PASS/2FAIL/2NOT_RUN, candidate2ninePASS, originalthreecapacityFAIL and known Windows full-regression failure remain retained with their original meaning.",
+      "No producer source/tests/register/receipt, parent counterexample, index or Git state changed. Only new owned candidate3 evidence and this report append."
+    ]
   }
 }

@@ -1,0 +1,81 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "work/docker-deployment-failures-v1",
+  "commit": "cec9007def9af1e2714a6adc0220ec5e84e73d1a",
+  "parent": "cc26d170ad045b92fe0c01715e351edd2f48e96b",
+  "changed_paths": [
+    {
+      "path": "docs/web-control-centre/deployment-entry-boundary-v1.md",
+      "blob": "8cba1762178c7705a7f5afca1b66d73446879d59",
+      "sha256": "ae6e814e803dfc9ccb97aeca85cbe8b4ffd82c4e3eecf2c08b2ed2f5f67ebde1",
+      "bytes": 13616,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/deployment-entry-boundary-v1/population-continuity.json",
+      "blob": "343a2a3622269c7539087460c11c3a5fc441312e",
+      "sha256": "258457513af5218fbb05a8a57ae5b31a14cef0f6f2e684a70434ec08271eb29e",
+      "bytes": 4391,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/deployment-entry-boundary-v1/qualification.json",
+      "blob": "51e2a2301386a9fac354a9c56a32468806f25dcc",
+      "sha256": "9030c935e04fc4e4d11fbf9756416f407b7a662adc1fdc0d67f370cd4d89e81b",
+      "bytes": 15573,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/deployment-entry-boundary-v1/raw-full-final-population.json",
+      "blob": "3a1a5ad5f6b1b4217d24c6afeab7b4fe29b949fd",
+      "sha256": "36149ea61647e8ef68af541a974740204684a55e0bd8c5c9aadd812392ebc98e",
+      "bytes": 323726,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/deployment-entry-boundary-v1/scoped-initial-population.json",
+      "blob": "e39acc6101f2fcb3978e4f358ed37a5ccefc54fb",
+      "sha256": "9d4f6ac0520a303cad5775ebed90ece54be3806d05cdb0d0e9701fc97aaa85c4",
+      "bytes": 22970,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/deployment-failures-v1/independent-entry-boundary-review.json",
+      "blob": "61936c00ec20b538f3bd8c6a465f57a071a5f597",
+      "sha256": "c99b32714b91efc043ffb1cd8100039f569fb6e4e39e52535a4f4177beba8e4e",
+      "bytes": 15177,
+      "readback": "PASS"
+    },
+    {
+      "path": "pyproject.toml",
+      "blob": "14c4a8fa7e41127987fccd59d0a3f1c5b593173e",
+      "sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec",
+      "bytes": 1835,
+      "readback": "PASS"
+    },
+    {
+      "path": "scripts/management_container_failure_qualify.py",
+      "blob": "b62be42488297c99ebea10bcc29e1f325657bff0",
+      "sha256": "9dfdf1e70497a6fb0cf3ba295743c8e22ee0816a98c738bd16b42381a461a90b",
+      "bytes": 22303,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_container_failure_qualify.py",
+      "blob": "2101ee57ea4b72f491314220b0ccae610b90b839",
+      "sha256": "b2c949dc967e2b4b08058effc919db40e2feba2e2847d82118baf24f22734ad2",
+      "bytes": 7017,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_entry_boundary.py",
+      "blob": "18ab48ff6c900b665d1ea264eed4f323bb8d6a21",
+      "sha256": "b96250ba98f39a2298ed2ed3b6a28c1f3f7f5ef2755b6867f33932a21a583ada",
+      "bytes": 4393,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "b8e8b648f70f50065890033aebdcad2d224ee0bd",
+  "unique_remote_blobs": 10,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}

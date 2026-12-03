@@ -1,0 +1,18 @@
+{
+  "stage": "<owned-combined-stage>",
+  "source": "<owned-combined-stage>\\source",
+  "phase": "ready-for-ui",
+  "source_commit": "a2bb3e0bcd0f14125311c14c2470cdd247d1583a",
+  "docker": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+  "context": "desktop-linux",
+  "tag": "nexus-qualification:stage02-combined-2efc2a6093b7",
+  "base_image": "sha256:0ffe213f7b337edc40c490acece455d5efe87f70fc93db2a74c52510dfbdebfa",
+  "offline_derivative_build": true,
+  "wheel_sha256": "0a8ec94320f6f95557b71d11d8ad1f5d2769a3c509b615912db74e8d7b116f4b",
+  "source_pyproject_sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec",
+  "build_recipe": "FROM nexus-entry-base:stage02-combined-2efc2a6093b7\nUSER 0:0\nCOPY nexus_router-0.1.0-py3-none-any.whl /tmp/nexus_router-0.1.0-py3-none-any.whl\nRUN python -m pip install --no-index --no-deps --force-reinstall /tmp/nexus_router-0.1.0-py3-none-any.whl\nUSER 10001:10001\n",
+  "image": "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f",
+  "qualification_result": "<owned-http-lab>",
+  "outcome": "PASS",
+  "installed_package_file_count": 92
+}

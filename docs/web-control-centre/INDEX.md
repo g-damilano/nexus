@@ -71,6 +71,17 @@ Actual repaired-extractor replay awaits an explicit frozen candidate; C01–C03
 are not closed by these tests. The separate UX author and Docker startup
 diagnostic owner retain independent source scopes.
 
+**Final executive composition + startup integration:**
+[stage-02 integration receipt](ux-stage02-integration-20261203.md).
+Final UI has independent9, producer32/32 at1/5/25 and1194 installed passes.
+Combined raw-LF source:2136 passed, sole unchanged known failure, five skips/
+four deselections; all2071 preceding cases plus71 retained. Actual same-image
+Docker create/edit/persistence, all92 package files, all5 console registrations
+and genuine200% zoom pass. C01–C03 execution PASS_SCOPED; promotion awaits exact
+feature/default-index publication. Stages03–09, full accessibility/human,
+ordinary installation/update/rollback, native authority and live delivery remain
+pending. No runtime merge or release.
+
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |
 | Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |

@@ -1,0 +1,186 @@
+{
+  "scope": "Independent actual installed final UI candidate3 nine-case subset",
+  "source_commit": "16ffc0a1d13ccde1c93ee2de3e51f6b787bd0a78",
+  "source_parent": "96d46e83d53169b6dd3ce602a66800034837be66",
+  "wheel_sha256": "24809ada002b61c7c064ce682ac778c38cb4a52562eeb26d31ffc72d3d637fd4",
+  "package_manifest_sha256": "a00d485472a5b81590a5911b21432decaa96a3a4de5f946bad0bc066de915f69",
+  "harness_sha256": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+  "before_after_custody_identical": true,
+  "bounded_HTML_source_review": {
+    "exact_paragraph_only_relocated": true,
+    "single_occurrence_under_initially_hidden_advanced": true,
+    "message_outside_workspace_role_status_live_polite": true,
+    "refresh_logout_shared_outside_control_status_advanced": true,
+    "other_HTML_lines_unchanged": true,
+    "source_not_accessibility_execution": true,
+    "unified_delta": "--- candidate2/index.html\n+++ candidate3/index.html\n@@ -34,7 +34,6 @@\n     </section>\n     <div id=\"workspace\" class=\"nx-stack\" hidden>\n       <div class=\"nx-row nx-between\">\n-        <p class=\"nx-muted\">Saved intent, runtime lifecycle and service availability are separate evidence.</p>\n         <div class=\"nx-row\"><button class=\"nx-btn nx-btn-quiet\" id=\"refresh\" type=\"button\"><svg class=\"nx-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/icons.svg#nx-refresh\"></use></svg>Refresh evidence</button><button class=\"nx-btn nx-btn-quiet\" id=\"logout\" type=\"button\">Sign out</button></div>\n       </div>\n       <section id=\"control\" class=\"nx-stack\" aria-labelledby=\"control-title\">\n@@ -147,6 +146,7 @@\n       </section>\n       <section id=\"advanced-panel\" class=\"nx-panel nx-stack\" aria-labelledby=\"advanced-title\" hidden>\n         <h2 id=\"advanced-title\">Advanced \u00b7 saved revisions</h2>\n+        <p class=\"nx-muted\">Saved intent, runtime lifecycle and service availability are separate evidence.</p>\n         <p class=\"nx-muted\">Explicit local display preference, not an additional privilege level. Recorded applied revisions are saved claims, not runtime observations.</p>\n         <div id=\"advanced-services\" class=\"nx-tight\"></div>\n         <p class=\"nx-muted\">Runtime logs, traces and diagnostic export are not available here. Applied records are process-local history, not continuous health evidence.</p>\n"
+  },
+  "HTML_source_review_is_not_full_accessibility": true,
+  "case_results": {
+    "normal_ledger_disclosed_exact_details": "PASS",
+    "expiry_refresh_keeps_details_and_focus": "PASS",
+    "configured_copy_is_not_live_evidence": "PASS",
+    "normal_library_roundtrip_keeps_draft": "PASS",
+    "auth_boundary_clears_details_and_secrets": "PASS",
+    "no_incidental_intent_or_runtime_mutations": "PASS",
+    "retained_stop_direct_under_read_failures": "PASS",
+    "hidden_stop_negative_control_rejected": "PASS",
+    "stop_cancel_keeps_exact_focus_and_sends_no_action": "PASS"
+  },
+  "runs": {
+    "projection": {
+      "outcome": "PASS_SCOPED",
+      "results": {
+        "normal_ledger_disclosed_exact_details": true,
+        "expiry_refresh_keeps_details_and_focus": true,
+        "configured_copy_is_not_live_evidence": true,
+        "normal_library_roundtrip_keeps_draft": true,
+        "auth_boundary_clears_details_and_secrets": true,
+        "no_incidental_intent_or_runtime_mutations": true
+      },
+      "facts": {
+        "card": {
+          "found": true,
+          "technical_visible": false,
+          "details_found": true,
+          "details_opened": true,
+          "expected_revision": 1,
+          "expected_admission": "active",
+          "expected_scope": "live",
+          "detail_revision": 1,
+          "detail_admission": "active",
+          "detail_scope": "live"
+        },
+        "continuity": {
+          "expected_service": "browser-service",
+          "opened_before": true,
+          "before_bound_available": true,
+          "open_after_expiry": true,
+          "focus_after_expiry": "browser-service",
+          "expiry_dom_replaced": true,
+          "expiry_visible_unknown": true,
+          "exact_configure_focus_after_expiry": true,
+          "expiry_rerender_observed": true,
+          "open_after_refresh": true,
+          "focus_after_refresh": "browser-service",
+          "refresh_rerender_observed": true,
+          "exact_configure_focus_after_refresh": true
+        },
+        "copy": {
+          "expected": "http://127.0.0.1:19080",
+          "copied": "http://127.0.0.1:19080",
+          "configured_label": true,
+          "positive_live_claim": false,
+          "feedback_disclaims_probe": true
+        },
+        "library": {
+          "explicit_entry": true,
+          "default_forms_hidden": true,
+          "hidden_fields_focusable": false,
+          "account_form_reached": true,
+          "import_entry_reached": true,
+          "return_affordance": {
+            "found": true,
+            "kind": "explicit-return",
+            "name": "Close library"
+          },
+          "returned_to_entry": true,
+          "forms_hidden_after_return": true,
+          "hidden_fields_focusable_after_return": false,
+          "exact_dirty_draft_retained": true
+        },
+        "auth": {
+          "workspace_hidden_signed_out": true,
+          "secret_fields_cleared": true,
+          "details_found_after_reauth": true,
+          "details_open_after_reauth": false,
+          "details_existed_before": true
+        },
+        "mutations": []
+      },
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "asset_sha256": {
+        "app.js": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "cleanup": {
+      "outcome": "PASS_SCOPED",
+      "results": {
+        "retained_stop_direct_under_read_failures": true,
+        "hidden_stop_negative_control_rejected": true,
+        "stop_cancel_keeps_exact_focus_and_sends_no_action": true
+      },
+      "facts": {
+        "direct": {
+          "service_id": "browser-service",
+          "action": "stop",
+          "visible": true,
+          "disabled": false,
+          "technical_disclosure_needed": false
+        },
+        "hidden_negative": {
+          "service_id": "browser-service",
+          "action": "stop",
+          "visible": false,
+          "disabled": false,
+          "technical_disclosure_needed": false
+        },
+        "cancel": {
+          "service": "browser-service",
+          "action": "stop",
+          "dialog_closed": true,
+          "runtime_action_count_unchanged": true
+        }
+      },
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "asset_sha256": {
+        "app.js": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    }
+  },
+  "private_artifact_hashes": {
+    "projection": {
+      "expected_observed": "811333c89a436dd43e4b0bf334c2b7453b95134870672b7a49f4fc9721130c30",
+      "guard_report": "8a5ee8ed0d4f5115157adf3672670ef37b508c3bb9bdeca8688279ee9fc0caa9",
+      "CLI_log": "269fdd9fd7f50a31ffd9c3a6936cac3401de9669d0c6cf2c20a39b94b5c27a1d"
+    },
+    "cleanup": {
+      "expected_observed": "f2808c81ff1fb262acb1e3bfda08e298370d614aab35d8d621498b8e52008997",
+      "guard_report": "6bd5665b2053bce63170bc2c9d2d23cf31a01d6140a98609d452197f0d58bcfb",
+      "CLI_log": "050cf46cd27052a1dd4968804463276bd6584993949aa87d7dd11ef12d615d87"
+    }
+  },
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "not_run": 0
+  },
+  "limits": [
+    "Fresh candidate3 runs, not relabelled candidate2 results; previous artifact evidence remains untouched.",
+    "DOM handlers/native Escape and clipboard API sink, not host clipboard/full accessibility/human acceptance.",
+    "Synthetic admission/adapter; real diagnostic observer/canonical HTTP; no live VPN or operator state.",
+    "No pure93, broad producer suite, Docker, true200% or combined full-source replay repeated here.",
+    "Raw state, profiles, secrets and time-bearing DOM/logs remain in private G-drive custody outside repository.",
+    "C01-C03/stage closure held for coordinator combined-artifact qualification and publication."
+  ]
+}

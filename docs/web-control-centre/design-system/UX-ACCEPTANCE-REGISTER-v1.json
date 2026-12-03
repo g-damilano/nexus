@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
-  "scope": "Acceptance obligations with scoped stage 00/01 execution records. PASS_SCOPED identifies only the named actual installed-app/test evidence, not human acceptance, publication or full-product closure. Historical independent failures remain recorded. Stage-01 promotion requires combined qualification, independent evidence review and verified source/default-index publication. All later cases remain NOT_RUN/HOLD. All cases critical to their stated scope.",
+  "scope": "Acceptance obligations with scoped stage00/01/02 execution records. PASS_SCOPED identifies only named actual installed/test evidence, not human acceptance, publication or full-product closure. Historical failures/HOLDs remain recorded. Promotion requires applicable critical cases, independent review, combined qualification and exact source/default-index publication. Stages03–09 remain NOT_RUN/HOLD. All cases critical to their stated scope.",
   "execution_records": {
     "UX-00-01-LOCAL": {
       "receipt": "../evidence/ux-remediation/stage01/README.md",
@@ -28,6 +28,16 @@
       "source_readback": "../evidence/ux-remediation/stage01/publication/source-readback.json",
       "scope": "Exact feature cumulative4 commits/387 path records/315 unique remote blobs plus separate README-only main readback and owner custody; no new execution",
       "disposition": "G16 PASS for named stage01 increment; S01-S07 PASS_SCOPED in recorded synthetic installed scope. Coordinator permits bounded stage02 baseline/comparison/implementation/validation. No full native/G17/product/human acceptance."
+    },
+    "UX-02-INTEGRATED-20261203": {
+      "receipt": "../ux-stage02-integration-20261203.md",
+      "source_checkpoint": "a2bb3e0bcd0f14125311c14c2470cdd247d1583a",
+      "source_manifest": "../evidence/ux-remediation/stage02/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage02/integration-container/installed-package-proof.json",
+      "independent_execution": "../evidence/ux-remediation/stage02/independent-review.json",
+      "scope": "FinalUI candidate3 paired32/32 at1/5/25, independent final9, installed1194 and compatibility populations; actual combined Docker desired create/edit, persisted exact intent, HTTP/lifecycle and genuine200% zoom. Synthetic fixtures; no VPN.",
+      "closure": "Execution PASS_SCOPED; promotion pending combined feature readback and README-only default index. Native/full-product/human gates remain held.",
+      "limits": "Combined2136 passed/one unchanged known failure/5 skipped/4 deselected, zero guard events; all2071 prior cases plus71 retained. Independent final9 execution differs from static combined evidence review. No full accessibility, host clipboard, normal installation/update/rollback, live service or native-method certification."
     },
     "UX-01-REPAIR-LOCAL": {
       "receipt": "../evidence/ux-remediation/stage01/review-remediation/README.md",
@@ -243,9 +253,14 @@
       ],
       "scenario": "Control one/many services, normal/advanced toggle.",
       "oracle": "Action-led cards; technical ledger disclosed not default; important state and configured-address qualification preserved.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_history": [
+        {"status": "HOLD", "scope": "Producer candidate2 installed32/32 at1/5/25, independent/true200% pending. Later coordinator identified redundant conceptual notice despite passing task count."},
+        {"status": "PASS_SCOPED", "scope": "Candidate3 moves only conceptual notice to Advanced; actual producer32/32 each, independent final9, combined genuine200% and raw full regression pass within recorded limits; publication separately gated."}
+      ],
       "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer-custody.json", "../evidence/ux-remediation/stage02/producer/validation.json"],
-      "observed": "Producer candidate2 installed 1/5/25-service paired composition replay passes 32 cases each, including normal/Advanced/mode continuity, exact membership and real expiry rerender. Stage01 populations retained. Mandatory independent candidate review and true200% replay pending; no stage promotion or human acceptance."
+      "observed": "Final candidate3 producer32/32 at1/5/25 and independent9 pass; normal/details/Advanced, exact membership, qualified facts and actual expiry focus/rerender preserved. Combined same-image100/200% actual Chromium passes. Redundant concept paragraph now Advanced-only, real warning/live-message/shared-control boundaries preserved. Exact publication and human/native/full-product gates remain separate."
     },
     {
       "id": "C02",
@@ -259,9 +274,14 @@
       ],
       "scenario": "Open Control, then open library/account task and return.",
       "oracle": "No full unrelated account form by default; real library/account functionality reachable.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_history": [
+        {"status": "HOLD", "scope": "Candidate2 producer library/Close/import/return plus account7/onboarding5 pass; independent final artifact/zoom/publication pending."},
+        {"status": "PASS_SCOPED", "scope": "Candidate3 actual producer and independent task replay verifies closed/unfocusable normal forms, real task/return, exact draft and auth clearing; compatibility rerun and combined image pass in recorded scope."}
+      ],
       "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer/validation.json"],
-      "observed": "Producer candidate2 installed library disclosure/Close/import/return tasks pass at 1/5/25; original account7/onboarding5 assertions pass after explicit actual library entry, preserving dirty draft and secrets protections. Mandatory independent candidate review and true200% replay pending; no stage promotion."
+      "observed": "Final installed producer1/5/25 and independent9 verify concise normal entry, actual account/import reachability, named Close, hidden/unfocusable fields, exact dirty membership/port and authorization clearing. Original account7/onboarding5 assertions pass after explicit library entry. No cloned forms, new privilege, secret persistence or automatic mutation."
     },
     {
       "id": "C03",
@@ -276,9 +296,14 @@
       ],
       "scenario": "Copy/configure and allowed retained cleanup after rerender; desktop/mobile.",
       "oracle": "Exact address copied without live claim; focus returns; no overflow and critical control reachable.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_history": [
+        {"status": "HOLD", "scope": "Candidate2 producer Copy/configure/focus/retained Stop and responsive matrix pass; true200%/independent final artifact/publication pending."},
+        {"status": "PASS_SCOPED", "scope": "Candidate3 independent exact copy/expiry-refresh action-focus/direct retained Stop and producer responsive/keyboard cases pass; combined actual100/200% passes. Full accessibility and host clipboard remain separate."}
+      ],
       "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer/validation.json"],
-      "observed": "Producer candidate2 installed exact-target Copy API boundary, Configure/cancel, summary/action focus across actual expiry, retained Stop cancel/confirm under read failures and 320/360/768/1440/1920 layout tasks pass. Host clipboard deliberately isolated; true200%, independent candidate review and full accessibility remain unqualified."
+      "observed": "Final producer matrix covers320/360/768/1440/1920 and long identities, Configure/cancel, actual summary/action focus and retained Stop cancel/confirm with read failures. Independent final9 proves exact Configure after observed expiry/refresh DOM replacement and direct enabled exact-target Stop, including hidden-Stop negative. Copy handler API argument exact and configured-only/non-probe caveat preserved; host clipboard isolated. Genuine200% final combined image passes; full assistive/physical-pointer/human acceptance remains unqualified."
     },
     {
       "id": "E01",

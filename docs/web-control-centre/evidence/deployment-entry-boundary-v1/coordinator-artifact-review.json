@@ -1,0 +1,29 @@
+{
+  "scope": "Coordinator read-only wheel and immutable Git consistency review; no target import, CLI, browser or Docker workload in this check",
+  "commit": "cec9007def9af1e2714a6adc0220ec5e84e73d1a",
+  "parent": "cc26d170ad045b92fe0c01715e351edd2f48e96b",
+  "wheel_sha256": "3acf2d264394f452262c2011c2b51aacf26385174a568d495225c82dd0c1499e",
+  "checks": {
+    "wheel_sha256_matches": true,
+    "all_92_wheel_package_files_equal_immutable_packaged_source": true,
+    "all_92_root_mirror_pairs_equal": true,
+    "no_packaged_module_or_asset_change_in_entry_repair": true,
+    "exactly_one_entry_points_metadata_member": true,
+    "all_five_console_entries_equal_source_pyproject": true,
+    "only_management_registration_changed": true
+  },
+  "console_entries": {
+    "nexus-runtime": "nexus.runtime_service:main",
+    "nexus-config": "nexus.utilities.config_tools:main",
+    "nexus-secrets": "nexus.utilities.secret_tools:main",
+    "nexus-diagnostics": "nexus.testing_cli:main",
+    "nexus-management": "nexus.management.bootstrap:main"
+  },
+  "separate_actual_combined_execution": {
+    "record": "../ux-remediation/stage02/integration-container/installed-package-proof.json",
+    "linux_launcher_sha256_matches_entry_owner": "c32f6cf70a955467e296ca84b6e7674b07b6ccd7684cb93278bf5ca9c90989f3",
+    "meaning": "Actual combined image file/entry/script readback is a separate coordinator execution, not an independent replay of the owner's failure lab."
+  },
+  "outcome": "PASS_SCOPED for source/wheel/metadata consistency only",
+  "holds": ["ordinary installation", "live routing", "native-method applicability", "human acceptance", "whole-product sufficiency"]
+}
