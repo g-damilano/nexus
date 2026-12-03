@@ -1,0 +1,501 @@
+{
+  "scope": "Independent actual installed A0 baseline only",
+  "baseline": "a80bb1a9eadd86748e3d51d9a7d0fc5a88a05eca",
+  "cohorts": {
+    "initial": "423f17b01da435788fe33a09d897f887064a6f140f0d126b8ee1bf609df8f426",
+    "scoped": "48a3ce925cd554fca31b9264f1a7e153b883128e88d94c472ef9d2aacd9c5f75",
+    "final": "7562b4bb409d1c80c8a0e68d85e06d44ac0d62014d7e8aa04eb20888795529fd"
+  },
+  "runs": {
+    "conflict": {
+      "source_sha256": "7562b4bb409d1c80c8a0e68d85e06d44ac0d62014d7e8aa04eb20888795529fd",
+      "evidence": {
+        "case": "conflict",
+        "results": {
+          "conflict_fence": true,
+          "explicit_review_CAS": null,
+          "cleanup_focus": true
+        },
+        "facts": {
+          "conflict_fence": {
+            "real409": true,
+            "exact_body": true,
+            "base_D_preserved": true,
+            "failed_latest_locked": true,
+            "no_retry": true,
+            "latest_bytes_preserved": true
+          },
+          "explicit_review_CAS": {
+            "visible_B_D_L": null,
+            "explicit_choice": null,
+            "exact_reviewed_CAS": null,
+            "actual_persisted": null,
+            "unrelated_envelopes_preserved": null
+          },
+          "cleanup_focus": {
+            "back": true,
+            "retained_Stop": true,
+            "hidden_Stop_rejected": true,
+            "cancel_no_action": true,
+            "exact_Stop_focus": true,
+            "resume_exact": true
+          }
+        },
+        "absent_capabilities": [
+          "explicit_review_CAS"
+        ],
+        "scope": "Actual installed synthetic baseline only; missing recovery tasks NOT_RUN",
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "revision": "6f0013706dba93a567be1fadc4e047a28961499221319c3071c7eb02351b76db"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "6f0013706dba93a567be1fadc4e047a28961499221319c3071c7eb02351b76db",
+          "dirty": true
+        },
+        "service_attempts": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          }
+        ],
+        "synthetic_setup_requests": 2,
+        "synthetic_setup_actions": 1,
+        "no_runtime_activation": true
+      },
+      "evidence_sha256": "923c373ec473d45dc62b1118c6987ae51a347e51e68c038d9df5aea1af0474b7",
+      "guard_sha256": "669215cf951b5ada9e5beeef9d8fa420156e762e3c81188304e1f95b2bf4c96b",
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "conflict_fence": true,
+          "explicit_review_CAS": null,
+          "cleanup_focus": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    },
+    "identity": {
+      "source_sha256": "423f17b01da435788fe33a09d897f887064a6f140f0d126b8ee1bf609df8f426",
+      "evidence": {
+        "case": "identity",
+        "results": {
+          "identity_second_race": null
+        },
+        "facts": {
+          "identity_second_race": {
+            "no_recreate": true,
+            "collision_rejected": true,
+            "fresh_missing_rejected": true,
+            "second_race409": null,
+            "explicit_identity_resolution": null
+          }
+        },
+        "absent_capabilities": [
+          "identity_second_race"
+        ],
+        "scope": "Actual installed synthetic baseline only; missing recovery tasks NOT_RUN",
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "revision": "80f89bc7f7bda892557359d7727a113ae81308e760e9dcba6fd24944c77e9270"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "80f89bc7f7bda892557359d7727a113ae81308e760e9dcba6fd24944c77e9270",
+          "dirty": true
+        },
+        "service_attempts": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 400
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 400
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 400
+          }
+        ],
+        "no_runtime_activation": true
+      },
+      "evidence_sha256": "ff576dd9919b57f1fa3279834cb3b6d56352e037ec7a64e012c671b80bd97cc7",
+      "guard_sha256": "2b3389ee4219c858ee97369b63cb0f5da230852de39a8804a55656e1f4916ed8",
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "identity_second_race": null
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    },
+    "lost": {
+      "source_sha256": "48a3ce925cd554fca31b9264f1a7e153b883128e88d94c472ef9d2aacd9c5f75",
+      "evidence": {
+        "case": "lost",
+        "results": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": null
+        },
+        "facts": {
+          "lost_response_fence": {
+            "actual_commit": true,
+            "transport_rejected": true,
+            "one_exact_attempt": true,
+            "base_D_preserved": true,
+            "duplicate_fenced": true,
+            "truthful_uncertain": true
+          },
+          "uncertain_reconciliation": {
+            "actual_fresh_read": true,
+            "observed_exact_target": null,
+            "truthful_no_causality": null,
+            "explicit_new_intent": null,
+            "no_duplicate": true
+          }
+        },
+        "absent_capabilities": [
+          "uncertain_reconciliation"
+        ],
+        "scope": "Actual installed synthetic baseline only; missing recovery tasks NOT_RUN",
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "revision": "f23eaddb24f6e643f1f77a304adba57661a78536a121f7a90150b9c2b3d05845"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "f23eaddb24f6e643f1f77a304adba57661a78536a121f7a90150b9c2b3d05845",
+          "dirty": true
+        },
+        "service_attempts": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "transport_rejected": true
+          }
+        ],
+        "synthetic_setup_requests": 0,
+        "no_runtime_activation": true
+      },
+      "evidence_sha256": "a450bd453391fa30c8669cf30cffd758a9ca121a547622ae28d2741d19c344d5",
+      "guard_sha256": "c3ee996a96f25c2a1f71a987e1db89096243b288b790d44da5b15d1e3944af9f",
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": null
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    },
+    "confirmed": {
+      "source_sha256": "48a3ce925cd554fca31b9264f1a7e153b883128e88d94c472ef9d2aacd9c5f75",
+      "evidence": {
+        "case": "confirmed",
+        "results": {
+          "confirmed_refresh_failure": true
+        },
+        "facts": {
+          "confirmed_refresh_failure": {
+            "actual200": true,
+            "actual_persisted": true,
+            "saved_truth": true,
+            "failed_GET_stale": true,
+            "no_second_save": true,
+            "no_activation": true,
+            "unrelated_envelopes_and_account_revision_preserved": true,
+            "exact_service_HTTP": [
+              {
+                "path": "/api/services",
+                "method": "PUT",
+                "status": 200
+              }
+            ]
+          }
+        },
+        "absent_capabilities": [],
+        "scope": "Actual installed synthetic baseline only; missing recovery tasks NOT_RUN",
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "revision": "6b4242b9305ff601510353c23af4b6bc7c5f05c60e8d4105e99385a61af75f5c"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "6b4242b9305ff601510353c23af4b6bc7c5f05c60e8d4105e99385a61af75f5c",
+          "dirty": true
+        },
+        "service_attempts": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200
+          }
+        ],
+        "synthetic_setup_requests": 0,
+        "no_runtime_activation": true
+      },
+      "evidence_sha256": "5e72230fc1ca026a70581da128666707fb48fd7375ee53f8e50ec50b4d367c79",
+      "guard_sha256": "7ef02e5187b255db5b555805a933b605e794fc448fe9be7da4ea4c3a5054e754",
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "confirmed_refresh_failure": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    },
+    "auth": {
+      "source_sha256": "7562b4bb409d1c80c8a0e68d85e06d44ac0d62014d7e8aa04eb20888795529fd",
+      "evidence": {
+        "case": "auth",
+        "results": {
+          "auth_boundary": true
+        },
+        "facts": {
+          "auth_boundary": {
+            "actual401": true,
+            "DOM_secrets_cleared": true,
+            "truthful_loss": true,
+            "no_leak": true,
+            "no_restore_replay": true
+          }
+        },
+        "absent_capabilities": [],
+        "scope": "Actual installed synthetic baseline only; missing recovery tasks NOT_RUN",
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "revision": "f82e73c6522d43249337ec19d0dc101541fb3c799c8130ebedd32d39be7cca0e"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "f82e73c6522d43249337ec19d0dc101541fb3c799c8130ebedd32d39be7cca0e",
+          "dirty": true
+        },
+        "service_attempts": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          }
+        ],
+        "synthetic_setup_requests": 0,
+        "synthetic_setup_actions": 0,
+        "no_runtime_activation": true
+      },
+      "evidence_sha256": "c47525e7f7ee4736119477eb000c611a98928760bc487d436d3652a14a6795f2",
+      "guard_sha256": "d791b67c2b89de01860be9f98146fa5ea027a7a0cfda1fd04030daf39999574b",
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "auth_boundary": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "19f4073ac111676c79543c95aef477adab415097d84c76ff8ef877f14c779c69",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "84f1d22f607e128ae4f8e3f44b2ab7f691960ba2507448fe923d856ab04a4bb4",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      }
+    }
+  },
+  "results": {
+    "conflict_fence": "PASS",
+    "explicit_review_CAS": "NOT_RUN",
+    "cleanup_focus": "PASS",
+    "identity_second_race": "NOT_RUN",
+    "lost_response_fence": "PASS",
+    "uncertain_reconciliation": "NOT_RUN",
+    "confirmed_refresh_failure": "PASS",
+    "auth_boundary": "PASS"
+  },
+  "custody_before_sha256": "0a91caefc2ae569ecaccc79fbafd55b618cebcee34c0c589d954e2da4486c36f",
+  "custody_after_sha256": "0a91caefc2ae569ecaccc79fbafd55b618cebcee34c0c589d954e2da4486c36f",
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "NOT_RUN": 3
+  },
+  "retained_private_logs": {
+    "baseline-auth-private.log": "b5bfa16aceffa43940835c09e1eeef1850331ced7eb399da1def9dcde35e4c8a",
+    "baseline-confirmed-private.log": "bc8b58702cde99336cb7d9b885ed55d6c8014ad902f9acd564a9b89346a0e63c",
+    "baseline-conflict-private.log": "e0b4ed4cf38dad2c197fe7aa30dfe2b76c7ce32f040423d10e2cfb1237af6050",
+    "baseline-final-auth-private.log": "30af6dbe83955e46aed3a721df632eb18b4be33066347f3d9dca0f1b54e1850b",
+    "baseline-final-conflict-private.log": "c8adb1c4d649a5b4d7eb9dcb8fdf18cb77b474084c3df00e3ca771a98769c5ec",
+    "baseline-identity-private.log": "8615c18eeccfa66e21436b9fce365fe4e61df411c53f3330e36f39b846b51ba3",
+    "baseline-lost-private.log": "2cf6aecb79057b56f54f6388350f4aaf4c31ebabbcdded1ff256e4995b490dd7",
+    "baseline-scoped-auth-private.log": "94b5f87b6ec09b6f61fc9e831e59773c2158d5a6e18054e270bef7fb8ffbca6f",
+    "baseline-scoped-confirmed-private.log": "b2581434a61f7c409913348ca5fd9d00bf71ddc293c46a974a466a2a093151d0",
+    "baseline-scoped-conflict-private.log": "9164e327294390237a947e77758d707f186e8ceea2ef91ca65e4ebcd4c715583",
+    "baseline-scoped-lost-private.log": "7b10c648860cf37ef6d8bbc29a4d2e95b4fe07e2bb5cc4d5a69526dd01f9a03d",
+    "pure-private.log": "797a70dcae0aaa1fdc50a30704d2a7e5fda55d5bde5d9fe4d0260fc78265606a",
+    "pure-ready-private.log": "ed4c58edf6ea870a9e16e91078f0255488347f58e319ea41f9c3f2bc5be1267f"
+  },
+  "pure_oracle_functions_AST_unchanged": true,
+  "tests_sha256": "3e0acceb55858c388c9679923bfe570e340ff755bb083c1dc58b06ba2d26c487"
+}

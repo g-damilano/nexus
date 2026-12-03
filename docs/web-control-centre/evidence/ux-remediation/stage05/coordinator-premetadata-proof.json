@@ -1,0 +1,22 @@
+{
+  "source_commit": "bb957d51d9fddadd8b6abfa7adba580d219f7a78",
+  "stage": "G:\\NexusQualification\\stage05-candidate2-integration-c863b696ac88",
+  "raw_files_verified": 2290,
+  "source_root_wheel_installed_pairs": 92,
+  "all_five_entries_match": true,
+  "wheel_sha256": "4d8e8b7a5d2963bff02321276a9d0662bfbb7ae61c6245ae385a1322bc8f6031",
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests/test_management_conflict_workspace.py",
+    "-o",
+    "addopts=",
+    "-q",
+    "-ra",
+    "--tb=short"
+  ],
+  "exit": 0,
+  "log_sha256": "58cfe68b816ab89bad0d8a7050483fecabb84221e54b7c710d359b1229737be1",
+  "scope": "Pre-metadata candidate2 capacity/custody only; R01-R07 HOLD; no full regression, Docker or new browser replay"
+}

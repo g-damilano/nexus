@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Stage05 partial functional checkpoint:** [pre-metadata recovery](ux-stage05-premetadata-20261203.md).
+Native B/D/L choices and explicit reviewed CAS save are implemented; independent
+single actual comparison and coordinator nine contracts pass. R01–R07 remain
+HOLD pending canonical incarnation fencing, second-race semantics and final replay.
+
 Owner repository: `g-damilano/nexus`. Runtime owner branch:
 `feature/web-control-centre-v01`. Main receives documentation index changes
 only. Never infer deployment or release from remote source custody.

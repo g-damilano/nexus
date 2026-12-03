@@ -1,0 +1,130 @@
+{
+  "scope": "NONFINAL/PRE_METADATA; one explicit comparison experiment, not full eight/R01-R07",
+  "candidate": "db6c3a89aff000a2b1485217bd43d6e40cab40d9",
+  "wheel_sha256": "4d8e8b7a5d2963bff02321276a9d0662bfbb7ae61c6245ae385a1322bc8f6031",
+  "declared_package_manifest_sha256": "09622f3e368dec26529611213623f3653b55ad85cba5e567dd10fceea92dd062",
+  "declared92_map_independently_matches": true,
+  "custody_before_after_sha256": "88842ae4b40323c4e7ac36a3bc362e3f7b4c6e396a4b6c8b84526cf6d3ce1462",
+  "latest_sampler_sha256": "41dbad4d41b2b2eae48271d734d01cb9751054bafbd17b7c80fb0d490b093ba5",
+  "original7562_oracles_rules_fixtures_and_tests_preserved": true,
+  "tests_sha256": "3e0acceb55858c388c9679923bfe570e340ff755bb083c1dc58b06ba2d26c487",
+  "experiment": {
+    "scope": "NONFINAL/PRE_METADATA candidate2 explicit compare/CAS only",
+    "facts": {
+      "initial_exact409": true,
+      "comparison_already_open_after409": true,
+      "visible_B_D_L": true,
+      "cancel_preserves_B_D_and_no_HTTP": true,
+      "explicit_choice": true,
+      "accept_is_not_Save_and_B_immutable": true,
+      "exact_reviewed_CAS": true,
+      "actual_persisted": true,
+      "unrelated_envelopes_preserved": true,
+      "no_activation": true
+    },
+    "base": {
+      "service_id": "browser-service",
+      "port": 8001,
+      "region": "UK",
+      "endpoint_ids": [
+        "UK:a",
+        "UK:b"
+      ],
+      "desired_revision": 1,
+      "revision": "ce21d7885de35cd1fc8a6b6d86166a16c56868c5e1247caf01b930880932833b"
+    },
+    "intended": {
+      "id": "browser-service",
+      "port": "8002",
+      "members": [
+        "UK:a",
+        "UK:c"
+      ],
+      "revision": "ce21d7885de35cd1fc8a6b6d86166a16c56868c5e1247caf01b930880932833b",
+      "dirty": true
+    },
+    "reviewed_revision": "4f92577d3e2e463e9b441303d4d9a1e0e5d2678ecbad6c1376e48a59b57b9e09",
+    "actual_body": {
+      "expected_revision": "4f92577d3e2e463e9b441303d4d9a1e0e5d2678ecbad6c1376e48a59b57b9e09",
+      "service_id": "browser-service",
+      "port": 8002,
+      "endpoint_ids": [
+        "UK:a",
+        "UK:c"
+      ],
+      "region": "UK"
+    },
+    "actual_HTTP": [
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "status": 409
+      },
+      {
+        "path": "/api/services",
+        "method": "PUT",
+        "status": 200
+      }
+    ],
+    "persisted_service": {
+      "port": 8002,
+      "region": "UK",
+      "service_id": "browser-service",
+      "endpoint_ids": [
+        "UK:a",
+        "UK:c"
+      ],
+      "desired_revision": 3,
+      "recorded_applied_revision": null,
+      "configured_address": "http://127.0.0.1:8002"
+    },
+    "result": "PASS_SCOPED_NONFINAL_PRE_METADATA"
+  },
+  "guard": {
+    "synthetic_only": true,
+    "scenarios": {
+      "premetadata_explicit_compare_CAS": true
+    },
+    "captures": [],
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.89",
+      "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "guard_events": [],
+    "blocked_page_requests": 0,
+    "page_errors": 0,
+    "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+    "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+    "asset_sha256": {
+      "app.js": "eaa7189d1de82af3cb63762330e7ed5b8f64d3c3d1d6da5471a23c57d5da9ced",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    }
+  },
+  "evidence_sha256": "1734b51fd98044259763360bcf7c82e8928c1cc45225a5725669d4f62b8e9df1",
+  "guard_sha256": "0ffa6f031981d4af5358a5a6bb143da921a3c0d53e3e01d6b5e938dee5d8d677",
+  "first_failure": {
+    "source_sha256": "6410e1ee3566c7199611219c54d02071f750f38c84c778011d5b170640ec1052",
+    "evidence": {
+      "scope": "NONFINAL/PRE_METADATA candidate2 explicit compare/CAS only",
+      "facts": {
+        "initial_exact409": true
+      }
+    },
+    "evidence_sha256": "19ba6ea2660d41281b6dd51f45accd94501290bf247826c6dc99798709f35530",
+    "guard_report": "Absent: shared runner raised at disabled Review locator before final guard report"
+  },
+  "private_log_hashes": {
+    "premetadata-compare-private.log": "47d33d6ef3331b84778fc2daf2cb08dcc47ae8bcd60c5ee99322330384f3367b",
+    "premetadata-visible-compare-private.log": "52ce534c9c1403cd5c9a60afd1726d06a25315f33496d183c538335d584f41be"
+  },
+  "residuals": "No candidate2 lost-response replay or second-race semantic probe. Incarnation/identity hold intact; wait final artifact.",
+  "privacy": "Synthetic body/CAS/status/persisted allowlist only. No raw account/config/key/token/private logs."
+}
