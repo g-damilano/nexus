@@ -65,6 +65,12 @@ Owner original54 and extended70 native mocks plus5 static Python cases pass;
 old source fails the added assertion. Independent replay/LAUNCH-IR-01 closure
 remain pending; no new Docker or lifecycle qualification is claimed.
 
+**Launcher strict-cleanup repair independently qualified:** [scoped result](management-launch-cleanup-qualified-20261203.md).
+Independent70 native mocks and5 separate assertions pass; original canary
+correctly exits1/not-reproduced, not relabelled PASS. LAUNCH-IR-01 closes only for
+the exact repaired native branch. Real daemon faults/installer/first-access/
+lifecycle/latest-image holds remain; owned-instance lifecycle work resumes.
+
 **Reusable actual-zoom validation:** [capacity and retained counterexamples](browser-zoom-qualification-20261203.md),
 `scripts/management_browser_zoom.py`. Exact reviewed helper, 43 passing offline
 cases and actual authenticated installed Control/Status at 100%/200%; no CSS,

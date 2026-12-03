@@ -1,0 +1,78 @@
+{
+  "finding": "LAUNCH-IR-01",
+  "disposition": "PASS_SCOPED_STRICT_NATIVE_CLEANUP_BRANCH",
+  "commit": "ec75cd7cd0f1f31cf6b2a4af09049c741ebd2c4d",
+  "parent": "d1b4565e46e0d68b5de11f040c386fc8529f2f88",
+  "source_binding": {
+    "adapter_sha256": "4261079dab4791bc6ff0d77828a395441196aef53df4753ab70f0fee9fbe4279",
+    "native_test_sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+    "original_canary_sha256": "07a04f4fb963c9a708b13742b7611b0ff814e32020614f1ef1caaac21bd78284",
+    "source_manifest": "source-manifest.json",
+    "source_manifest_sha256": "d40a3ade03a5c6e8f6f590c4a4306be21668932ed525aeb411f06a0d33aa1013",
+    "method": "Exact immutable Git objects; repaired script/test byte-equal authorized launch-cleanup-repair-v1/after snapshots. Parent verified. Only adapter, native test and repair receipt/evidence changed in commit. No changing application/worktree source used."
+  },
+  "source_review": {
+    "current": "Adapter363 requires strict boolean liveness before deciding to stop. Proven true invokes one exact-owned-ID Stop; proven false skips Stop.",
+    "after": "Adapter368-369 requires exact same ID and strict boolean false before nonrunning custody. Missing/null/wrong type fails into unknown_or_refused_requires_owned_resource_review.",
+    "invariants": "Existing name/image/nonce/current-ID ownership fences, no retry/deletion/adoption, health/persistence distinction and token-free behavior unchanged.",
+    "original54": "Exact byte comparison confirms complete original54 Run-Case assertion region retained. Full70 execution includes those54 and16 new controls.",
+    "receipt": "Read exact repair receipt and qualification snapshot; owner reported results kept distinct from independent executions below."
+  },
+  "original_oracle_replay": {
+    "source": "frozen/cleanup-proof-canary.ps1",
+    "unchanged": true,
+    "invocation": "Native PowerShell -NoProfile -NonInteractive -File run-original-canary.ps1",
+    "path_rebinding": "Wrapper overrides Join-Path only for original three hardcoded fixture paths, mapping to fresh reviewer G root, exact original54 definitions and frozen repaired adapter. Original canary bytes, injection, observed facts and terminal defect-reproduction assertion unchanged.",
+    "expected": "Counterexample not reproduced; original defect-reproduction oracle exits1, not same-test PASS.",
+    "observed": {
+      "exit": 1,
+      "error": "counterexample_not_reproduced",
+      "cleanup": "unknown_or_refused_requires_owned_resource_review",
+      "outcome": "BLOCKED",
+      "code": "management_health_unverified",
+      "simulated_container_still_running": true,
+      "stop_calls": 0,
+      "false_nonrunning_custody_reproduced": false
+    },
+    "interpretation": "EXPECTED_NOT_REPRODUCED. Preserves original defect oracle; does not silently invert it into a PASS.",
+    "log_sha256": "3c4e24d03dca4d6610199e18ae1faa9db63a66c05d28db6742e9bd002a27cb65"
+  },
+  "separate_repaired_artifact_oracle": {
+    "source": "repair-oracles.ps1",
+    "source_sha256": "db0ec444d6f61829f935471d7f133d5104a16634bcdbadf22a40f44507777b29",
+    "result": "5/5 PASS, exit0",
+    "expected_equals_observed": [
+      "Missing current boolean: UNKNOWN/refused, zero Stop, simulated still running.",
+      "Missing post-Stop boolean: UNKNOWN/refused, exactly one Stop, simulated stopped but not claimed proven.",
+      "String false post-Stop: UNKNOWN/refused, exactly one Stop, simulated stopped but not claimed proven.",
+      "Strict boolean false current: owned_container_nonrunning_retained, zero Stop, simulated stopped.",
+      "Strict boolean false after health-failure cleanup: owned_container_nonrunning_retained, exactly one Stop, simulated stopped."
+    ],
+    "common_assertions": "Every case remains BLOCKED/management_health_unverified, exactly one mocked start,40 health calls, zero browser calls, strict simulated boolean state. Assertions inspect expected/observed cleanup and counts, not just total PASS.",
+    "log_sha256": "20b392b8cdbac926c85fd7bdf3e41664b1ccbf84aa473a321fffc228a3a54e3c"
+  },
+  "native_regression": {
+    "command": "Windows System32 PowerShell -NoProfile -NonInteractive -File frozen/management_launch_candidate_offline.ps1 -Adapter frozen/Start-NexusManagementCandidate.ps1 -Root fresh G native70",
+    "result": "70/70 PASS, exit0",
+    "population": "Original54 plus7 malformed current,7 malformed post-Stop and2 strict-false positive controls; all exact named results retained.",
+    "log_sha256": "81366760dcd28b9d9c7892ebf92f640e41fa6623ea937b9a21ce27820fa42a08",
+    "no_duplicate_original54_run": true,
+    "no_Python5_or_fullsuite_repeat": true
+  },
+  "execution_and_custody": {
+    "runtime": "Actual Windows64 native Windows PowerShell5.1; fresh reviewer-owned G-drive roots and child-only G TEMP/TMP/LOCALAPPDATA. No execution-policy/global setting change.",
+    "external_seams": "Before workflow invocation, frozen mock definitions replace Docker child process, storage/registry/native compilation, socket port probe, HTTP health, browser and sleep. Dot-source only defines functions. Native mocks are not an OS sandbox.",
+    "real_Docker_socket_browser_clipboard_nativecompile_executions": 0,
+    "effects": "Only own snapshot/helper/manifest/log files and synthetic event directories under launch-cleanup-independent-v1. Existing resources and preview ports never inspected, probed or changed.",
+    "validation": "verify.py checks source/canary hashes, original54 body bytes, all70/all5 populations, exit codes and expected original-canary rejection. execution-manifest.json binds exact helper/log/exit bytes.",
+    "collector_only_errors": "An initial inline Python verifier hit shell quote loss; file-based verifier then needed UTF16 decoding for native Tee-Object logs. Both occurred after native executions and affected no product oracle, test result or log; corrected verifier succeeds without native reruns.",
+    "preserved": "Original launch-adapter-review-v1 report/canary/logs untouched. Stage04 capacity0de34bec/a7cb5102 untouched; no changing product candidate inspected.",
+    "not_done": ["Git writes/push", "Owner source/test or production/register edits", "Real Docker/fresh launch", "Browser/clipboard", "Image pull/build", "Live VPN", "Broad tests", "Token retrieval"]
+  },
+  "limits_and_handoff": {
+    "finding": "LAUNCH-IR-01 may PASS_SCOPED for these exact repaired bytes and strict native counterexamples. Original d1 defect reproduction remains valid immutable evidence.",
+    "remaining_holds": ["Normal installation", "Protected token retrieval/handoff", "Whole lifecycle/persistence", "Actual browser", "Real daemon fault/timeout", "Stage02 image UI lineage, not stage03 launcher acceptance", "Native method certification", "Human/live/release/whole-product acceptance"],
+    "authority": "No independent real-Docker qualification or broader lifecycle approval inferred. Parent owns publication/integration and separate lifecycle authorization.",
+    "next": "Return bounded result and wait for explicit immutable inputs; no progress polling or extra unchanged execution."
+  }
+}

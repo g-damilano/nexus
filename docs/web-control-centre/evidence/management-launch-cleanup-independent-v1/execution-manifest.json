@@ -1,0 +1,49 @@
+{
+  "original54_assertion_body_bytes_preserved": true,
+  "native70_pass": 70,
+  "separate_repair_oracles_pass": 5,
+  "original_reproduction_exit": 1,
+  "reproduction_exit_meaning": "EXPECTED_NOT_REPRODUCED; not same-test PASS",
+  "files": {
+    "source-manifest.json": {
+      "sha256": "d40a3ade03a5c6e8f6f590c4a4306be21668932ed525aeb411f06a0d33aa1013",
+      "bytes": 1114
+    },
+    "run-original-canary.ps1": {
+      "sha256": "e5cd575c325048bc399c09a9060aeb2d061f11ecab43c52e21929858c89d32d5",
+      "bytes": 1162
+    },
+    "repair-oracles.ps1": {
+      "sha256": "db0ec444d6f61829f935471d7f133d5104a16634bcdbadf22a40f44507777b29",
+      "bytes": 2828
+    },
+    "original-canary-on-repair.log": {
+      "sha256": "3c4e24d03dca4d6610199e18ae1faa9db63a66c05d28db6742e9bd002a27cb65",
+      "bytes": 2650
+    },
+    "original-canary.exit.txt": {
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    "repair-oracles.log": {
+      "sha256": "20b392b8cdbac926c85fd7bdf3e41664b1ccbf84aa473a321fffc228a3a54e3c",
+      "bytes": 7056
+    },
+    "repair-oracles.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "native70.log": {
+      "sha256": "81366760dcd28b9d9c7892ebf92f640e41fa6623ea937b9a21ce27820fa42a08",
+      "bytes": 61572
+    },
+    "native70.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "verify.py": {
+      "sha256": "778fbb6863afa80dbd4fd7a36916d30e95b83cd8fa7fe4c1ed5e877f54a0df26",
+      "bytes": 2223
+    }
+  }
+}

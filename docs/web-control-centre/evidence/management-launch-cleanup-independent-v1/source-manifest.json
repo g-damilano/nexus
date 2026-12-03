@@ -1,0 +1,25 @@
+{
+  "commit": "ec75cd7cd0f1f31cf6b2a4af09049c741ebd2c4d",
+  "parent": "d1b4565e46e0d68b5de11f040c386fc8529f2f88",
+  "files": {
+    "scripts/Start-NexusManagementCandidate.ps1": {
+      "sha256": "4261079dab4791bc6ff0d77828a395441196aef53df4753ab70f0fee9fbe4279",
+      "bytes": 23583
+    },
+    "tests/management_launch_candidate_offline.ps1": {
+      "sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+      "bytes": 21042
+    },
+    "docs/web-control-centre/management-launch-cleanup-repair-v1.md": {
+      "sha256": "cc883e7e49cd1eede7c6e40fe005cb2a045a543340d755c0da95bff799bd702a",
+      "bytes": 5516
+    },
+    "docs/web-control-centre/evidence/management-launch-cleanup-repair-v1/qualification.json": {
+      "sha256": "9a6c967e72e2dbb2f2d65e9d004dfb39fe9aadf22b014afbaff751d6067d8dec",
+      "bytes": 11583
+    }
+  },
+  "original_canary_sha256": "07a04f4fb963c9a708b13742b7611b0ff814e32020614f1ef1caaac21bd78284",
+  "original54_sha256": "20df5fc161adb7125450c537e21bf68ec6c9c1ad1f1618cabd8f8df88a88c450",
+  "mode": "Immutable object/frozen-snapshot bytes only; no Git writes"
+}
