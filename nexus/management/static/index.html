@@ -71,7 +71,20 @@
         <section id="library" class="nx-panel nx-tight" aria-labelledby="library-title">
           <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-folder"></use></svg><h2 id="library-title">VPN library &amp; account setup</h2></div>
           <p id="library-summary" class="nx-muted">Loading profile inventory…</p>
-          <p class="nx-muted">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Account editing and authentication, tunnel, DNS and traffic verification are not available here.</p>
+          <p class="nx-muted">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>
+          <form id="account-form" class="nx-form nx-stack" autocomplete="off">
+            <fieldset id="account-fields" class="nx-stack" disabled>
+              <legend>Configure endpoint accounts</legend>
+              <p id="account-summary" class="nx-muted">Loading account metadata…</p>
+              <p id="account-help" class="nx-muted">Account editing saves desired credentials only. Choose individual existing endpoints, including blocked profiles. Both blank fields must be replaced for every save; old usernames and passwords are never displayed. Accounts are encrypted with this installation's key.</p>
+              <div id="account-endpoints" class="nx-tight" role="group" aria-label="Account endpoint selection" aria-describedby="account-help"></div>
+              <div class="nx-field"><label for="account-username">New VPN account username</label><input id="account-username" class="nx-input" type="text" autocomplete="off" maxlength="1024" required></div>
+              <div class="nx-field"><label for="account-password">New VPN account password</label><input id="account-password" class="nx-input" type="password" autocomplete="new-password" maxlength="1024" required></div>
+              <p class="nx-muted">Save desired accounts only. An active runtime retains its old credentials until stopped, rebound through trusted integration and freshly qualified. No automatic start or live verification.</p>
+              <div><button id="account-save" class="nx-btn nx-btn-primary" type="submit">Save desired accounts</button></div>
+            </fieldset>
+            <p id="account-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          </form>
           <details id="profile-import">
             <summary id="import-toggle">Import a VPN profile</summary>
             <form id="import-form" class="nx-form nx-stack">
@@ -79,7 +92,7 @@
                 <legend>Add to the profile library</legend>
                 <div class="nx-field"><label for="import-region">Location label</label><input id="import-region" class="nx-input" required maxlength="80" autocomplete="off" aria-describedby="import-help"></div>
                 <div class="nx-field"><label for="import-file">VPN profile (.ovpn)</label><input id="import-file" class="nx-input" type="file" accept=".ovpn" required aria-describedby="import-help"></div>
-                <p id="import-help" class="nx-muted">Choose a location label to group this profile. One file, up to 1 MiB. No archives, scripts or automatic selection. Existing files are never overwritten. Profiles needing separate credentials or missing dependencies require further setup and are not retained.</p>
+                <p id="import-help" class="nx-muted">Choose a location label to group this profile. One file, up to 1 MiB. No archives, scripts or automatic selection. Existing files are never overwritten. Profiles needing separate credentials or missing dependencies remain blocked by import policy and are not retained, even after account setup.</p>
                 <div><button id="import-submit" class="nx-btn nx-btn-primary" type="submit">Inspect and import profile</button></div>
               </fieldset>
               <p id="import-result" class="nx-note" role="status" aria-live="polite" hidden></p>

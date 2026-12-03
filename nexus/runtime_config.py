@@ -297,7 +297,11 @@ class RuntimeConfig:
         path = Path(path)
         with path.open("r", encoding="utf-8") as handle:
             data = json.load(handle)
+        return cls.from_dict(data)
 
+    @classmethod
+    def from_dict(cls, data: dict) -> "RuntimeConfig":
+        """Parse an already-read document using the canonical legacy rules."""
         raw_port_map = data.get("port_map") or data.get("ports") or {}
         port_map: Dict[int, str] = {}
         for key, value in raw_port_map.items():

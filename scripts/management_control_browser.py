@@ -391,6 +391,18 @@ async def exercise(cdp, fixture):
     text = await cdp.evaluate("document.getElementById('services').textContent")
     assert "Availability unknown" in text and "currently runtime-applied: yes" in text
     results["start_plan_action_unknown_availability"] = True
+    # Account metadata is not cleanup authority: its outage cannot hide Stop.
+    await cdp.evaluate("""window.__accountOutageFetch=window.fetch;
+      window.fetch=(url,options)=>url==='/api/accounts'
+        ? Promise.resolve(new Response('synthetic metadata outage',{status:500}))
+        : window.__accountOutageFetch(url,options);""")
+    await refresh()
+    assert await cdp.evaluate(f"""controlFresh
+      && !document.querySelector({json.dumps(selector('stop'))}).disabled
+      && document.getElementById('account-fields').disabled""")
+    await cdp.evaluate("window.fetch=window.__accountOutageFetch")
+    await refresh()
+    results["account_metadata_failure_retained_stop_reachable"] = True
 
     before = len(fixture.actions())
     await begin("stop")

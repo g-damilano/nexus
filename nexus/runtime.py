@@ -58,6 +58,8 @@ class NexusRuntime:
         prometheus_collector: Optional[PrometheusCollector] = None,
         vpn_dns_fallback: Optional[Iterable[str]] = None,
         vpn_dns_region_fallback: Optional[Dict[str, Iterable[str]]] = None,
+        vpn_registry: Optional[VPNRegistry] = None,
+        dns_state_path: Optional[Path] = None,
     ) -> None:
         self.host = host
         self.port_map = dict(port_map or PROXY_PORTS)
@@ -82,7 +84,7 @@ class NexusRuntime:
             PrometheusCollector() if enable_metrics_server else None
         )
 
-        self.vpn_registry = VPNRegistry(
+        self.vpn_registry = vpn_registry if vpn_registry is not None else VPNRegistry(
             port_region_map=self.port_map,
             dry_run=dry_run,
         )
@@ -94,6 +96,7 @@ class NexusRuntime:
         )
         self.connection_executor = ConnectionExecutor(
             credentials_store=self.credentials_store,
+            state_path=dns_state_path,
             dry_run=dry_run,
             fallback_dns_servers=vpn_dns_fallback,
             region_fallback_dns=vpn_dns_region_fallback,

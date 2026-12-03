@@ -16,6 +16,7 @@ from aiohttp import web
 from nexus.utilities.profile_inventory import ProfileInventory
 from nexus.utilities.vpn_registry import VPNRegistry
 from .bootstrap import BootstrapState
+from .accounts import AccountStore
 from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict
 from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
 from .service_control import ControlError, ManagedServiceControl
@@ -43,6 +44,7 @@ class Management:
         self.origin = f"http://127.0.0.1:{port}"
         self.host = f"127.0.0.1:{port}"
         self.store = ConfigurationStore(state.config_path)
+        self.accounts = AccountStore(self.store, state.key_path)
         self.control = (
             ManagedServiceControl(self.store, state.profiles_path)
             if control_factory is None
@@ -263,6 +265,42 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     async def configuration(request):
         return web.json_response(manager.store.snapshot())
 
+    def account_metadata(snapshot):
+        # Explicit projection: trusted credential loading is never an HTTP API.
+        return {
+            "configuration_revision": snapshot["configuration_revision"],
+            "account_revision": snapshot["account_revision"],
+            "accounts": [
+                {"endpoint_id": row["endpoint_id"], "configured": row["configured"] is True}
+                for row in snapshot["accounts"]
+            ],
+            "state": snapshot["state"],
+            "live_verification": "not_run",
+            "runtime_applied": False,
+        }
+
+    async def accounts(request):
+        return web.json_response(account_metadata(manager.accounts.snapshot()))
+
+    async def save_accounts(request):
+        body = await _json(request)
+        if set(body) != {"expected_revision", "endpoint_ids", "username", "password"}:
+            raise ValueError
+        members = body["endpoint_ids"]
+        if (
+            not isinstance(body["expected_revision"], str)
+            or not isinstance(members, list) or not 1 <= len(members) <= 128
+            or not all(isinstance(member, str) for member in members)
+            or len(set(members)) != len(members)
+        ):
+            raise ConfigurationError("Select one to 128 unique explicit endpoints.")
+        async with manager.control.lock:
+            current = {record["endpoint_id"] for record in manager.inventory()}
+            if any(member not in current for member in members):
+                raise ConfigurationError("Selected account endpoints are missing. Refresh inventory before saving.")
+            result = manager.accounts.save(**body)
+        return web.json_response(account_metadata(result))
+
     async def service_status(request):
         return web.json_response(manager.service_status())
 
@@ -333,6 +371,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     app.router.add_get("/api/inventory", inventory)
     app.router.add_post("/api/profiles", upload_profile)
     app.router.add_get("/api/configuration", configuration)
+    app.router.add_get("/api/accounts", accounts)
+    app.router.add_put("/api/accounts", save_accounts)
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/service-control", service_control)
     app.router.add_post("/api/service-control/plan", plan_control)

@@ -1,0 +1,52 @@
+{
+  "synthetic_only": true,
+  "scenarios": {
+    "failure_clears_secrets_preserves_dirty_draft": true,
+    "save_stales_but_preserves_service_draft_default_runtime_disabled": true,
+    "fresh_manager_persisted_metadata": true,
+    "no_secrets_in_webstorage": true,
+    "keyboard_account_field_order": true,
+    "metadata_outage_independent_control": true,
+    "signout_clears_fields": true
+  },
+  "scope": "Real installed UI and account HTTP/storage; synthetic credentials; no runtime binding",
+  "import_path": "installed/nexus/__init__.py",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "captures": [
+    {
+      "name": "360x800-accounts",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-accounts",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-accounts",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "actual_browser_zoom_200": "NOT_RUN; viewport checks are not browser zoom",
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "asset_sha256": {
+    "app.js": "d8d6f992d24e4c2752cdf99cc3b68eb32c7e7ddd18be5ffdc4cb72d3f9f1285d",
+    "index.html": "fa7028b379ce3f35245579c0591d894ba345810046de160b94648318978f2bb7",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01"
+  },
+  "frozen_tree": "4e9a2c06a3ca842df5f3e4f209d6cf248320307a",
+  "wheel_sha256": "915988b522838f77392fa3aea5d17e8f95aa40b20be29e191944fea4dcda435b",
+  "replay_command": "python -m scripts.management_accounts_browser --installed <isolated-wheel-install> --browser <Chromium-family-executable>"
+}

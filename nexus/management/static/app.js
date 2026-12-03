@@ -3,6 +3,9 @@ let csrf = "";
 let session = sessionStorage.getItem("nexus.management.session") || "";
 let snapshot = null;
 let endpoints = [];
+let accountProjection = null;
+let accountInventoryFresh = false;
+const accountSelected = new Set();
 let statusProjection = null;
 let controlProjection = null;
 let controlFresh = false;
@@ -59,6 +62,11 @@ function signedOut() {
   mode = "control";
   sessionStorage.removeItem("nexus.management.session");
   $("import-form").reset();
+  $("account-form").reset();
+  accountProjection = null;
+  accountSelected.clear();
+  $("account-endpoints").replaceChildren();
+  $("account-fields").disabled = true;
   $("login").hidden = false;
   for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = true;
 }
@@ -492,7 +500,7 @@ function renderStatus() {
 }
 async function refresh() {
   invalidateControl();
-  const [inventory, configuration, status, control] = await Promise.all([
+  const [inventory, configuration, status, control, accounts] = await Promise.all([
     api("/api/inventory").catch((error) => {
       if (error.status === 401) throw error;
       return {endpoints, unavailable: true};
@@ -507,9 +515,16 @@ async function refresh() {
     api("/api/service-control").catch((error) => {
       if (error.status === 401) throw error;
       return null;
+    }),
+    api("/api/accounts").catch((error) => {
+      if (error.status === 401) throw error;
+      return null;
     })
   ]);
   endpoints = inventory.endpoints;
+  accountProjection = accounts;
+  accountInventoryFresh = !inventory.unavailable;
+  renderAccounts();
   snapshot = configuration;
   statusProjection = status;
   controlProjection = control;
@@ -546,6 +561,9 @@ function setBusy(value) {
   $("workspace").setAttribute("aria-busy", String(value));
   for (const fieldset of $("service-form").querySelectorAll("fieldset")) fieldset.disabled = value || Boolean(snapshot?.unavailable || configurationConflict);
   $("import-fields").disabled = value;
+  $("account-fields").disabled = value || !accountEditable();
+  $("account-form").setAttribute("aria-busy", String(value));
+  updateAccountSave();
   $("import-form").setAttribute("aria-busy", String(value));
   $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
   for (const node of $("services").querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
@@ -573,7 +591,7 @@ function importFailure(error) {
     invalid_region: "Use a location label starting with a letter or digit, with simple letters, digits, spaces, dots, parentheses, underscores or hyphens. Do not end with a space or dot.",
     invalid_filename: "Use a simple filename ending in lowercase .ovpn. Archives and paths are not accepted.",
     unsafe_directive: "This profile contains a script or unsafe directive. Nexus did not retain it.",
-    credential_prerequisite_unverified: "This profile needs credential setup, which is not supported here yet. Nexus did not retain it.",
+    credential_prerequisite_unverified: "This profile needs separate credentials and remains blocked by import policy, even after account setup. Nexus did not retain it.",
     dependency_missing: "This profile references a missing companion file. Single-file import cannot provide that dependency.",
     unsafe_dependency_path: "This profile references an unsafe companion-file path. Nexus did not retain it.",
     unsupported_directive: "This profile uses an option outside the supported static-validation subset. Nexus did not retain it."
@@ -588,6 +606,101 @@ $("editor-import").addEventListener("click", () => {
 });
 $("return-to-selection").addEventListener("click", () => {
   if (!busy && draft) $("endpoint-search").focus();
+});
+function accountEditable() {
+  return Boolean(accountProjection && accountInventoryFresh
+    && ["managed", "unconfigured"].includes(accountProjection.state));
+}
+function updateAccountSave() {
+  $("account-save").disabled = busy || !accountEditable() || !accountSelected.size
+    || [...accountSelected].some((id) => !endpoints.some((row) => row.endpoint_id === id));
+}
+function renderAccounts() {
+  $("account-summary").textContent = !accountProjection
+    ? "Account metadata unavailable. Refresh evidence before saving; runtime cleanup remains separate."
+    : accountProjection.state === "legacy_unmanaged"
+      ? "Existing legacy accounts are read-only. Explicit migration is not supported here."
+      : `${accountProjection.accounts.length} endpoint accounts configured · credentials never displayed · connectivity unverified`;
+  if (!accountInventoryFresh) $("account-summary").textContent += " Current inventory unavailable; saving is disabled.";
+  const root = $("account-endpoints");
+  const focused = root.contains(document.activeElement) ? document.activeElement.dataset.endpointId : null;
+  root.replaceChildren();
+  const configured = new Set((accountProjection?.accounts || []).filter((row) => row.configured === true).map((row) => row.endpoint_id));
+  // No location/wildcard assignment, no automatic selection or refresh widening.
+  for (const row of endpoints) {
+    const label = element("label", undefined, "nx-check nx-endpoint");
+    const input = element("input");
+    input.type = "checkbox";
+    input.dataset.endpointId = row.endpoint_id;
+    input.checked = accountSelected.has(row.endpoint_id);
+    input.addEventListener("change", () => {
+      if (input.checked) accountSelected.add(row.endpoint_id);
+      else accountSelected.delete(row.endpoint_id);
+      updateAccountSave();
+    });
+    const text = element("span", undefined, "nx-grow nx-tight");
+    text.append(element("span", row.endpoint_id), element("span", `${configured.has(row.endpoint_id) ? "Account configured" : "No managed account"} · ${qualification(row)}`, "nx-muted"));
+    label.append(input, text);
+    root.append(label);
+  }
+  for (const id of accountSelected) {
+    if (endpoints.some((row) => row.endpoint_id === id)) continue;
+    const label = element("label", undefined, "nx-check");
+    const input = element("input");
+    input.type = "checkbox";
+    input.checked = true;
+    input.addEventListener("change", () => { accountSelected.delete(id); renderAccounts(); });
+    label.append(input, document.createTextNode(`${id} · missing selected endpoint; remove explicitly before saving`));
+    root.append(label);
+  }
+  if (!endpoints.length) root.append(element("p", "No existing endpoints. Import an eligible profile before assigning an account.", "nx-muted"));
+  $("account-fields").disabled = busy || !accountEditable();
+  updateAccountSave();
+  if (focused) [...root.querySelectorAll("input")].find((node) => node.dataset.endpointId === focused)?.focus();
+}
+function accountResult(text, error = false) {
+  $("account-result").textContent = text;
+  $("account-result").hidden = !text;
+  $("account-result").classList.toggle("nx-note-error", error);
+}
+$("account-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy || $("account-save").disabled) return;
+  const body = {
+    expected_revision: accountProjection.configuration_revision,
+    endpoint_ids: [...accountSelected],
+    username: $("account-username").value,
+    password: $("account-password").value
+  };
+  // Capture only for this request; clear immediately, including on errors.
+  $("account-username").value = "";
+  $("account-password").value = "";
+  setBusy(true);
+  accountResult("Saving desired accounts…");
+  let saved = false;
+  try {
+    accountProjection = await api("/api/accounts", "PUT", body);
+    saved = true;
+    if (draft) draft.stale = draft.revision !== accountProjection.configuration_revision;
+    invalidateControl();
+    await refresh();
+    accountResult("Desired accounts saved. No runtime credentials were changed or verified. Existing service drafts and endpoint selections are preserved; changed revisions require reopening stale service drafts.");
+  } catch (error) {
+    // Never render server text from a secret-bearing operation, or retry it.
+    accountProjection = null;
+    renderAccounts();
+    accountResult(saved
+      ? "Accounts saved, but evidence refresh failed. Do not repeat the save. Refresh evidence; service drafts are preserved."
+      : error.status === 409
+        ? "Configuration changed. Save was rejected; selection preserved. Refresh evidence and enter both account fields again."
+        : "Account save could not be confirmed. No automatic retry. Refresh evidence and enter both fields again only after reviewing the outcome.", true);
+  } finally {
+    delete body.username;
+    delete body.password;
+    $("account-username").value = "";
+    $("account-password").value = "";
+    setBusy(false);
+  }
 });
 $("import-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -694,7 +807,11 @@ $("refresh").addEventListener("click", async () => {
   finally { setBusy(false); }
 });
 $("logout").addEventListener("click", async () => {
+  if (busy) return;
   if (draft && draft.dirty && !window.confirm("Sign out and discard the unsaved draft?")) return;
+  $("account-username").value = "";
+  $("account-password").value = "";
+  setBusy(true);
   try {
     await api("/api/logout", "POST", {});
     signedOut();
@@ -706,6 +823,7 @@ $("logout").addEventListener("click", async () => {
     message("Signed out. Restart management to issue a new local one-time token.");
     $("token").focus();
   } catch (error) { message(error.message, true); }
+  finally { setBusy(false); }
 });
 window.addEventListener("beforeunload", (event) => {
   if (draft && draft.dirty) { event.preventDefault(); event.returnValue = ""; }
