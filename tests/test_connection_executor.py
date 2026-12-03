@@ -1036,6 +1036,23 @@ async def test_probe_egress_identity_binds_interface(
     executor._egress_probe_urls = ("https://probe.test/ip",)
 
     connectors: list[object] = []
+    # Explicit simulated supported capability; never a claim about this host.
+    bind_option = 0x7F01
+    monkeypatch.setattr(connection_executor_module.socket, "SO_BINDTODEVICE", bind_option, raising=False)
+    bound_sockets = []
+
+    class FakeSocket:
+        def __init__(self, **kwargs):
+            self.options = []
+            bound_sockets.append(self)
+
+        def setsockopt(self, level, option, value):
+            self.options.append((level, option, value))
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(connection_executor_module.socket, "socket", FakeSocket)
 
     class DummyConnector:
         def __init__(self, *, socket_factory=None, **_: object) -> None:
@@ -1082,6 +1099,8 @@ async def test_probe_egress_identity_binds_interface(
             return None
 
         def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            assert self.connector is not None
+            self.connector.socket_factory((socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP))
             return DummyRequestContext(DummyResponse("198.51.100.10"))
 
     monkeypatch.setattr(
@@ -1098,6 +1117,9 @@ async def test_probe_egress_identity_binds_interface(
     assert observed_ip == "198.51.100.10"
     assert diagnostics and diagnostics[0]["success"] is True
     assert connectors and getattr(connectors[0], "socket_factory") is not None
+    assert bound_sockets[0].options == [(socket.SOL_SOCKET, bind_option, b"tun0\0")]
+    assert diagnostics[0]["binding_status"] == "bound"
+    assert diagnostics[0]["binding_attempts"][0]["bound_sockets"] == 1
 
 
 @pytest.mark.asyncio

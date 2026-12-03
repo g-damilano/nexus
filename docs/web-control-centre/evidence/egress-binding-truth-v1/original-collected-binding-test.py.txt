@@ -1,0 +1,72 @@
+@pytest.mark.asyncio
+async def test_probe_egress_identity_binds_interface(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    executor = ConnectionExecutor(dry_run=False)
+    endpoint = _create_endpoint(tmp_path, "198.51.100.10")
+    connection = _stub_connection(tmp_path, interface_name="tun0")
+    executor._egress_probe_urls = ("https://probe.test/ip",)
+
+    connectors: list[object] = []
+
+    class DummyConnector:
+        def __init__(self, *, socket_factory=None, **_: object) -> None:
+            self.socket_factory = socket_factory
+            connectors.append(self)
+
+        async def close(self) -> None:
+            return None
+
+    class DummyResponse:
+        def __init__(self, body: str) -> None:
+            self._body = body
+            self.status = 200
+            self.reason = "OK"
+            self.headers = {"Content-Type": "text/plain"}
+
+        async def text(self) -> str:
+            return self._body
+
+    class DummyRequestContext:
+        def __init__(self, response: DummyResponse) -> None:
+            self._response = response
+
+        async def __aenter__(self) -> DummyResponse:
+            return self._response
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+    class DummySession:
+        def __init__(
+            self, *, timeout: ClientTimeout, connector: object | None = None
+        ) -> None:
+            self.timeout = timeout
+            self.connector = connector
+
+        async def __aenter__(self) -> "DummySession":
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb) -> bool:
+            return False
+
+        async def close(self) -> None:
+            return None
+
+        def get(self, url: str, *, allow_redirects: bool = False) -> DummyRequestContext:
+            return DummyRequestContext(DummyResponse("198.51.100.10"))
+
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.TCPConnector",
+        DummyConnector,
+    )
+    monkeypatch.setattr(
+        "nexus.executors.connection_executor.aiohttp.ClientSession",
+        DummySession,
+    )
+
+    observed_ip, diagnostics = await executor._probe_egress_identity(endpoint, connection)
+
+    assert observed_ip == "198.51.100.10"
+    assert diagnostics and diagnostics[0]["success"] is True
+    assert connectors and getattr(connectors[0], "socket_factory") is not None
