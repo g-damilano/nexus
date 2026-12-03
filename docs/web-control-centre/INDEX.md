@@ -57,8 +57,10 @@ Actual raw-LF Docker image, all 92 installed package bytes, host HTTP security/
 persistence, mixed-location DOM create/edit with exact real save trace and
 persisted intent, and real 200% zoom pass in management-only synthetic scope.
 Stage-01 independent negative evidence and original failures remain retained.
-Stage 02 promotion awaits this checkpoint's exact feature/owner readback and
-README-only default index; no human/native/deployment/live acceptance inferred.
+The [publication receipt](ux-stage01-publication-20261203.md) resolves the
+feature/owner readback and README-only main index: stage 01 PASS_SCOPED within
+the named synthetic installed scope; bounded stage 02 may proceed.
+No human/native/deployment/live acceptance inferred.
 
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |

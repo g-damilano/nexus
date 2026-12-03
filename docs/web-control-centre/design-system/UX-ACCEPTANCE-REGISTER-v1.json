@@ -18,8 +18,16 @@
       "artifact": "../evidence/ux-remediation/stage01/integration-container/installed-package-proof.json",
       "scope": "Combined Windows installed projection/control/history/archive/narrow replay and actual installed Docker mixed-location desired create/edit, persisted intent, HTTP security/lifecycle and real 200% Chromium zoom; no VPN",
       "reviewer": "Independent candidate5 repaired-artifact replay passes unchanged 9 cases; combined Windows replay passes 17/29/3/9, diagnostics8/history7/archives15/narrow4. Guarded actual trace capacity independently reviewed:66 passing offline cases. Combined artifact evidence review recorded separately, not independent Docker reexecution.",
-      "closure": "Execution PASS_SCOPED; promotion pending exact owner/feature source readback and README-only main index. Later publication receipt resolves custody; native/full-product gates remain held.",
+      "closure": "PASS_SCOPED for the named stage01 execution; publication dependency resolved by UX-01-PUBLICATION-20261203. Historical pending/FAIL records retained; native/full-product gates remain held.",
       "limits": "Full Windows:1972 passed/one unchanged known failure/5 skipped/4 deselected, zero guard events. Windows installed1194 passed. Linux installed1908 passed/4 existing skips/4 unchanged deselections before new host-side trace cases. No full accessibility, human acceptance, normal installation/update/rollback, live service or native-method certification."
+    },
+    "UX-01-PUBLICATION-20261203": {
+      "receipt": "../ux-stage01-publication-20261203.md",
+      "checkpoint": "b94e57a583e079c74d98f474236e5df64d2a2ff2",
+      "main_readme_only_index": "73d28293a17d9161897768756fb7de790974922f",
+      "source_readback": "../evidence/ux-remediation/stage01/publication/source-readback.json",
+      "scope": "Exact feature cumulative4 commits/387 path records/315 unique remote blobs plus separate README-only main readback and owner custody; no new execution",
+      "disposition": "G16 PASS for named stage01 increment; S01-S07 PASS_SCOPED in recorded synthetic installed scope. Coordinator permits bounded stage02 baseline/comparison/implementation/validation. No full native/G17/product/human acceptance."
     },
     "UX-01-REPAIR-LOCAL": {
       "receipt": "../evidence/ux-remediation/stage01/review-remediation/README.md",
