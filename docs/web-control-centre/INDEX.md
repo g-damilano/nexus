@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Stage06 candidate1 functional increment:** [contextual library/account handoff](ux-stage06-candidate1-20261203.md).
+Separate tasks, explicit reviewed account target and secret-clearing return are
+implemented; producer776 source/1194 installed and affected tasks pass.
+Independent critical branches/full/Docker/zoom pending; L01–L03 remain HOLD.
+
 **Stage06 independent baseline:** [actual tasks and cancellation gap](ux-stage06-baseline-20261203.md).
 Import/account exact-target/draft/revision mechanisms already work. Actual library
 exit retains an unsaved password in a hidden input; no leak observed. Bounded
