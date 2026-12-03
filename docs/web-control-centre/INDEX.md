@@ -45,6 +45,14 @@ recreation selects new state while retaining the old volume. No deletion claim.
 Owner scoped 71 and fresh integrated 50 cases pass; preflight is not yet an
 ordinary installer or enforcement. A fresh-state launch adapter is next.
 
+**Fresh-state launch adapter:** [bounded integration](management-launch-integration-20261203.md)
+and [standalone Windows candidate](management-launch-candidate-v1.md).
+Consent and exact named-state/security checks now precede an actual management
+start. Owner actual protected HTTP,54 native mocked cases and46 Python cases
+pass; integrated new5 contract cases pass. Fixed image is stage02 lineage,
+not the stage03 image. Ordinary installation, simplified first access, actual
+browser, lifecycle/persistence and live/release qualification remain held.
+
 **Reusable actual-zoom validation:** [capacity and retained counterexamples](browser-zoom-qualification-20261203.md),
 `scripts/management_browser_zoom.py`. Exact reviewed helper, 43 passing offline
 cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
