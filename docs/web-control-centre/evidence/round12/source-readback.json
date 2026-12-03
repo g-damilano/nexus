@@ -1,0 +1,557 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "commit": "cff45d819d70e4a0fe4017ce1216eed74b9ceb14",
+  "parent": "15cc6102de90dc57b9043448e2ad8871ea10376e",
+  "changed_paths": [
+    {
+      "path": "docs/web-control-centre/INDEX.md",
+      "blob": "c8ac3d28202c773ea8ff7309e6b1da1379eec834",
+      "sha256": "466fe1ed74008a2e5c9149404264f0a13da3fab619272688fd6236e82487a222",
+      "bytes": 7861,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/accounts-1440x900-accounts.json",
+      "blob": "904bd371d8c63b066fe4cebe62e4d046f6ff9586",
+      "sha256": "c1df448a20a9659991d72268c322150d6c0defbc9034be7daf89964c1f03d135",
+      "bytes": 7693,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/accounts-1440x900-accounts.png",
+      "blob": "fe77445b15499515a3422f5201c928e3769f4616",
+      "sha256": "9fa6ed42cca2deaf175b32e37d26f8150e1d9916490c7c49262d4d8316a4a4a4",
+      "bytes": 67059,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/accounts-360x800-accounts.json",
+      "blob": "91756c3737123a3a78cf771a4ceefee71f5ee4f6",
+      "sha256": "26cac2d955c5d71c34004afd88615ba2ed8d5b2d6078775153a7fb5907c1ce13",
+      "bytes": 7682,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/accounts-360x800-accounts.png",
+      "blob": "8a3d10922382426f1606a33f1beceb578493dcff",
+      "sha256": "d92666511b89f57c20a6fa047b810b7adbf962b538152727684b19b660fc5bb6",
+      "bytes": 39051,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/accounts-768x1024-accounts.json",
+      "blob": "53faf043569b10a663eb97910c9fe9ca959e6fc8",
+      "sha256": "7be89f2cee59d0df735c555b143669a55a1201cfe04c6d20f67014757b1e6d6b",
+      "bytes": 7692,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/accounts-768x1024-accounts.png",
+      "blob": "1ed907e408ec963eb22b5432bad65aa982bf868a",
+      "sha256": "1e5e2d2724e68f371508b0deb1c22ee9277ccf9201ea0890d65b85cc12fb57ea",
+      "bytes": 71935,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/accounts-browser.json",
+      "blob": "b6846b58ee0a82ffed21da28d6885852516b020c",
+      "sha256": "2b647ee5a471b993b0431cc50b39d40bb0b3a4d7cb85bbb17adaabc23b2ee528",
+      "bytes": 1979,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/baseline.log",
+      "blob": "59745c8af2b2787d741fbcc2778a5158e156050c",
+      "sha256": "eaa7d221059709b95e967ab271db707d7a4c14a638fc500c6523f3dbd0840792",
+      "bytes": 1700,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/browser-artifacts.json",
+      "blob": "c2056400a46fcbfc7f9e4ae6db39d9fbafd619a6",
+      "sha256": "64942944d18de3292d3d8480b277ab2916c316e555a562e4e08281cf29eb3e1c",
+      "bytes": 4805,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/compatibility-1440x900-viewport-import.png",
+      "blob": "dc1da311b80c5290f5f9f70d54828926c1738ca8",
+      "sha256": "b6d044af0d8bb081736c39a2bf87baab11671b836235086a9bf5ba59b6c79610",
+      "bytes": 59673,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/compatibility-360x800-viewport-import.png",
+      "blob": "5df4d865ac4bf6f63348d289e84a6659ad9219b8",
+      "sha256": "c0444fd981f97b5ff8d6b5e880067173f7797801a9f0369b8a63d7230d714dfe",
+      "bytes": 38592,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/compatibility-browser.json",
+      "blob": "5c8ae6cd1769b062475edea505a94d473d43382b",
+      "sha256": "793bda4dcbccbf1d2cedd9d6de0846240d02526cd1d645de074a6dc817730435",
+      "bytes": 5494,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-1440x900-control-full.png",
+      "blob": "a091b279067e5eda91e40fdeec2505a034f0b3db",
+      "sha256": "7177b46ba30129260bcc5bdbe34b4d54b311d7bd0f50cabbf7694a87ed1b128d",
+      "bytes": 189567,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-1440x900-control.json",
+      "blob": "8c3e502afd7c00233189807ba39e6d727435bd22",
+      "sha256": "f99f0efb17f619550a2014c6e360221304cbdb309371c5147d13698d130a9315",
+      "bytes": 8980,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-1440x900-control.png",
+      "blob": "a9add7b3a3a9bc5f4ee77de43c47d3d8c19208a1",
+      "sha256": "07be4fd02422b88f401eba2224854505f59a61c37dd203a0ebf382eec3d3628f",
+      "bytes": 68738,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-1440x900-stop-review-full.png",
+      "blob": "76205f48cb7659f4bbdc4af10828c018da3dbda0",
+      "sha256": "94773b03194eda00ead70e2daae616c243ba61d8cc967e6963a794d986eae667",
+      "bytes": 213535,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-1440x900-stop-review.json",
+      "blob": "ba6c48c9063d6b2ecf8887c0d63498affc5f5ecc",
+      "sha256": "f0039a299694a95ce42a9fb5d3791fad1d324e2df5b3f10a68b9d02aaf533361",
+      "bytes": 9492,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-1440x900-stop-review.png",
+      "blob": "08362bc7ca8c776b017b5ee844c9498904dd8139",
+      "sha256": "699e0a6b85d32afc3cf823d8d6225f4a765ce1e97eb5b5334dbd1c4dfa8ffbac",
+      "bytes": 94587,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-360x800-control-full.png",
+      "blob": "4bcf7064b246f952d3cc628f061c15dcbb0b18bd",
+      "sha256": "cd2e42dc29896b2ccb80a740598fe6f45bafde0059c642c516f82a88a08dc8f3",
+      "bytes": 172089,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-360x800-control.json",
+      "blob": "dcf0481841c460e1b98a666e5381c24480883e09",
+      "sha256": "5cc1ace3b354cdb0a262cc01018364326175911af46bbce9b7e275d59ee17199",
+      "bytes": 8969,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-360x800-control.png",
+      "blob": "bb1086203d3ae46f7a176cb12505836f9d8d39c0",
+      "sha256": "bc1be01da3cf153ce58fa5b0ceef0bf841e10b615d49ebb8df6a15e100ac8239",
+      "bytes": 34502,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-360x800-stop-review-full.png",
+      "blob": "6018f2c3cde3d24f49a8afd32c508641013aa24b",
+      "sha256": "7b4e798722d7bf51ffeb5ecc44b7ab3df12b3b6b2d069afcd1277b66a8207d20",
+      "bytes": 176557,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-360x800-stop-review.json",
+      "blob": "9158e108ff84d46793a14217d16a14fd3ed2616d",
+      "sha256": "90597b412a8725653f4e2bd81d044dd9ae7d31216ed2d2143453c5144f333e35",
+      "bytes": 9481,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-360x800-stop-review.png",
+      "blob": "ce41e1deb21d785365f80507fac3d7bbe0e33e9f",
+      "sha256": "ee78fe25c3ce0506910b01d71e1e2c003d6ba81880f076f6961bb37b479c862b",
+      "bytes": 43896,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-768x1024-control-full.png",
+      "blob": "ebe619abbe58963b0b7c5d3d689ea248db8f6890",
+      "sha256": "0ffcbe64bf350afd0924a6afa8b80b8e7d6f1f4d3696718d7571f7332d6fb1e6",
+      "bytes": 182938,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-768x1024-control.json",
+      "blob": "4e5e1b87deab66e9d2ce47bee7d8a9fbc975ccb0",
+      "sha256": "0eec5050e6eeaa1fff51cde0833db7a14ee00e95bd8ba207a49b176dc82b844d",
+      "bytes": 8979,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-768x1024-control.png",
+      "blob": "e33d38ec7cc890fca35d075a1a880ac189b5a86d",
+      "sha256": "392d9853ac9afe57cd9e71f2048e097e569439218e327eaa2e64b51311c4f45b",
+      "bytes": 66253,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-768x1024-stop-review-full.png",
+      "blob": "2d03c8119256a3c16c5ad2bd69e89bee28bcb2eb",
+      "sha256": "ad943d7659a00af962cc557e9aa837238ef55248e3f20d7d54947bfa50ae258d",
+      "bytes": 183350,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-768x1024-stop-review.json",
+      "blob": "6f5e427d504cb495273891eee64d20e356e9e16b",
+      "sha256": "3c9a234c1fe0e50f519c4318cca389d165fad4a6e9ca1e715636d2c080db7229",
+      "bytes": 9491,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-768x1024-stop-review.png",
+      "blob": "85270ac2b6cb25af497ae036b8570712e493ce75",
+      "sha256": "c788d4bcc4be2bc1a8b21f9fe632754cdd6982f85791584d06bb9d504a9c639d",
+      "bytes": 65627,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/control-browser.json",
+      "blob": "72e74d5660929b313ea0a0fa94fd5bc0d044d8ff",
+      "sha256": "7ea425a9fe7f5230d9422a097ee1ee3ff40bc26e5b2f81c19579065906edb449",
+      "bytes": 9361,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/final-installed.log",
+      "blob": "bc4274efcf342e17d5ba0810738bc96246b71308",
+      "sha256": "49f96d607adfc4695ac51c9096b659e2d0ea865b283ec1c1eed0aff1d41f6b4b",
+      "bytes": 2396,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/final-package.json",
+      "blob": "209bcd1ceb74fa1ecefa03132ce8f5c8decfca7e",
+      "sha256": "1ad4fe64413af008fd162d12a9c7162cec52b4bddef760d840ff4195a76f5192",
+      "bytes": 1242,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/final-population.json",
+      "blob": "5a304d7a8ea2b5f6c564a73666bf9548cf32ee18",
+      "sha256": "26fc8e03ae31a61dd5c03b18eecbbe2c453c8ae9bdc1b28da2917c9e084c5688",
+      "bytes": 171593,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/final-regression.log",
+      "blob": "e66863c78be7f42ace633cb90cf7fdcb07315656",
+      "sha256": "fcc09b714670c601a831fddb8eb82513c8fc6d10daeee9cd4e7fb14b12937c68",
+      "bytes": 4203,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-1440x900-accounts.json",
+      "blob": "48796d8d28e7f46b2a982973f190d3c7b0d747fb",
+      "sha256": "1a1fb0da21612c8f9d26761b32984701e89aaeba33f9b20b7c1604b8e83a51f1",
+      "bytes": 6460,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-1440x900-accounts.png",
+      "blob": "b34252c278e1e9332b2b905ce7037b5ce51072c5",
+      "sha256": "4896ba7c95d9c3839945efdf0e0ae10f4517827b5337b751fdaaf66acc1061c8",
+      "bytes": 58196,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-360x800-accounts.json",
+      "blob": "e2f794dc5495bbaf019f1dc4ca9a7ac45a52b924",
+      "sha256": "464c6f976d270ceced19d3222fc500fed7d4a1437248d1f04b5962efaddda7ad",
+      "bytes": 6451,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-360x800-accounts.png",
+      "blob": "f715ed2d0ad2cfbdd414d6278505eab72fb9c040",
+      "sha256": "6a6a026c28a7e535ffe8e9192411849480524da5d00e508a2735a1a0630f0281",
+      "bytes": 35391,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-768x1024-accounts.json",
+      "blob": "3644ec89a560e41b5c9d747aa04757ab5f787640",
+      "sha256": "c4240f40b4267ec7c65b05a793834cfc2a7fbf1fb836a7da78f60c43ca3d0fff",
+      "bytes": 6459,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-768x1024-accounts.png",
+      "blob": "c19883beab2b500c0ad45d25f38cc46c6705942c",
+      "sha256": "8faf0120f9b5bb3668afaf3c6705792ff240d502c3a807d831fc248192043659",
+      "bytes": 67711,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-browser.json",
+      "blob": "ac89812c1db1b11cf462d4223dee56a2b93f2ca5",
+      "sha256": "0f9f325bc85bbf54a185093bd611c59b22ffcdd16b81bf5b914564f8d7b50d3e",
+      "bytes": 2147,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-pilot.json",
+      "blob": "7792604eea15720ac2497cda7ab8703ccd836a53",
+      "sha256": "ebec0158baa0a26a44b92c48735c3e9dfba87e9133c151f8201c2616763db7eb",
+      "bytes": 2121,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/onboarding-scoped.log",
+      "blob": "78b8de7d970fd65660598e664188e8a9a67c61fa",
+      "sha256": "013cd1055fdc019c68e8d1cfc509489a1984a6e857ee6c21832e5e9ee9798da2",
+      "bytes": 1148,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/outer-harness-timeout.json",
+      "blob": "4f29dfca83d35dde1116df0b5b1b698cc012096a",
+      "sha256": "5048c2e2c7aea2cbf5fdd5e5d429c2c2349c3740f4413a6fc8f72dd351d685e9",
+      "bytes": 545,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/quarantine-after.log",
+      "blob": "c818bd474f479049eed6711907223391e377a831",
+      "sha256": "af68daafe7e55d03b1e0b56bc777ce3ec8202404a4e96c438403c4f95f0eff54",
+      "bytes": 1039,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/quarantine-before.log",
+      "blob": "e08fc3aba19a5a4b40b68efcc28a2dc4e79d0120",
+      "sha256": "b621e085e22c6fdc7fe701a27d7b95eec8a228b42bf4dfd37546fca7aca956d5",
+      "bytes": 2358,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/quarantine-manager-reverse.patch",
+      "blob": "736726680fa97c722684dc91581c71cc014d5218",
+      "sha256": "c756e0af185c0e52d3dab0c5ae72db88f62cb857f0aceb5e032340723d1b1204",
+      "bytes": 1864,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/quarantine-selection-error.log",
+      "blob": "aac47919f0e43bb763a284f31fbea09e05182527",
+      "sha256": "0c2951f7887902eda6caa0a08f32aa26a7a8e19d9837e893f5c2f2a90bd4ed18",
+      "bytes": 1164,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/quarantine-source.json",
+      "blob": "75a8d5ebddd1031089ba4a9308bb91d7ee35f8cd",
+      "sha256": "8105ccfd728b584919ce4fcd93a5b3a2e4fec14dbb9aadf3ea29603233f7da58",
+      "bytes": 923,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round12/reviewed-integration.log",
+      "blob": "3867447d38193f07a0582ee06f84b76aaf3e4268",
+      "sha256": "84aa76ccfcca00e556a7794a890c5947a1a3ff1673779d9ae49f9c419203962f",
+      "bytes": 1318,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-12-onboarding-acquisition.md",
+      "blob": "c36a149e0ddcba42d9a7b43ce70bccda27ee1930",
+      "sha256": "9e1dc456e76409c92ec70b6916dfae191ee53911ef12a81ddadceddde3f106f7",
+      "bytes": 15694,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/integration.py",
+      "blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+      "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+      "bytes": 11273,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/profile_library.py",
+      "blob": "41ee6f5a1bd0beb3619e876291a68d1945fce8d7",
+      "sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+      "bytes": 11795,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/qualification.py",
+      "blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+      "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+      "bytes": 17300,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/runtime_adapter.py",
+      "blob": "aacf6f7b76f7eed864794b42f54631c26ec0435b",
+      "sha256": "fa8d3718a8546bef5dcdbfdc21517b4bfd17e5663996ae71227a338cdd384338",
+      "bytes": 7578,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/server.py",
+      "blob": "7a530ce4380c7d306b80d7b0bbae504a70f81b07",
+      "sha256": "e5e9c498aca68fdedc128c91a87133e16d6ee381d2fa421258ba72032c58738f",
+      "bytes": 20648,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_control.py",
+      "blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+      "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+      "bytes": 19282,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/static/app.js",
+      "blob": "a5c4095e7efbe3d884fa3f532a7094a0f8a22cb3",
+      "sha256": "869a78560d6584389b67774958b2c645c06f753823b5b231468227253ef1f740",
+      "bytes": 47173,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/static/index.html",
+      "blob": "c6d24ff77818aa666e5a579f0416701a488c0542",
+      "sha256": "da9a8b24dcb4c9eaeabd4dc39dccabe0e954657b93212671cceec80f2f4a6018",
+      "bytes": 12823,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/utilities/profile_inventory.py",
+      "blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "bytes": 15277,
+      "readback": "PASS"
+    },
+    {
+      "path": "scripts/management_onboarding_browser.py",
+      "blob": "58c2bb797d92e0db604d9e43cc78a8f8dd48327b",
+      "sha256": "408979ed574185cb871e6c830d8ab39968fd91fcef502f0f57f881aa7cffc4c2",
+      "bytes": 6971,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/integration.py",
+      "blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+      "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+      "bytes": 11273,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/profile_library.py",
+      "blob": "41ee6f5a1bd0beb3619e876291a68d1945fce8d7",
+      "sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+      "bytes": 11795,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/qualification.py",
+      "blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+      "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+      "bytes": 17300,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/runtime_adapter.py",
+      "blob": "aacf6f7b76f7eed864794b42f54631c26ec0435b",
+      "sha256": "fa8d3718a8546bef5dcdbfdc21517b4bfd17e5663996ae71227a338cdd384338",
+      "bytes": 7578,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/server.py",
+      "blob": "7a530ce4380c7d306b80d7b0bbae504a70f81b07",
+      "sha256": "e5e9c498aca68fdedc128c91a87133e16d6ee381d2fa421258ba72032c58738f",
+      "bytes": 20648,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_control.py",
+      "blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+      "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+      "bytes": 19282,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/static/app.js",
+      "blob": "a5c4095e7efbe3d884fa3f532a7094a0f8a22cb3",
+      "sha256": "869a78560d6584389b67774958b2c645c06f753823b5b231468227253ef1f740",
+      "bytes": 47173,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/static/index.html",
+      "blob": "c6d24ff77818aa666e5a579f0416701a488c0542",
+      "sha256": "da9a8b24dcb4c9eaeabd4dc39dccabe0e954657b93212671cceec80f2f4a6018",
+      "bytes": 12823,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/utilities/profile_inventory.py",
+      "blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "bytes": 15277,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_credential_qualification_integration.py",
+      "blob": "f5ea5dfb99f94d4597c690f2fec6ad4f6d4e2f1d",
+      "sha256": "c847dc52dc86ccd7f285b1fa1ab1f860404fe8a0832c2310f8c1758271f86968",
+      "bytes": 8088,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_managed_credential_profiles.py",
+      "blob": "08b467e5b2a4f82e0452b4f4d42e6ee9583d8d82",
+      "sha256": "d0c510f8768ee1374d21c6fe6a5999a8199cb12f9484607f86b1277fb9724559",
+      "bytes": 10512,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_credential_onboarding_http.py",
+      "blob": "010f6b65e81db14edfc620fa29993df1eb33f437",
+      "sha256": "adf4824886760a537885a54b096592327fbf15b2fc237183eb6ef252d885171f",
+      "bytes": 8276,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_integration.py",
+      "blob": "236da3e956beee9706d97e333f4a4b0aee1b5b97",
+      "sha256": "b479a60f46f8d05e800c0d202da19fa82297003a38bdd534536f6c6ee5fd38b1",
+      "bytes": 18465,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_qualification_acquisition.py",
+      "blob": "891b6c8b7c658119eab453de4e0ef5236b54693e",
+      "sha256": "50e0b54573b938b3b4f9147c811ed780acf67c0a253b0933f5e5a256c1677b71",
+      "bytes": 24412,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_qualification_review.py",
+      "blob": "bed9974e25ea7559a8f8fd2ea6b7d73b069f8231",
+      "sha256": "dff84a5e91ae1e6b0f66e87b8700b0ec25b176b358aa68ed687a8abd80825498",
+      "bytes": 14113,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "c497d8804b265b26c729549ecd054fe87429b9a2",
+  "unique_remote_blobs": 69,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}
