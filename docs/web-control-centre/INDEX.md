@@ -1,5 +1,18 @@
 # Recoverable development index
 
+**A07 candidate2 repair handoff:** [original counterexample now producer-passing](events-config-read-repair-handoff-20261204.md).
+Unfiltered event history/export no longer reads configuration; service context
+unavailable is fixed503. Original2 predicates pass first source/installed;
+227 own cases preserve205 plus22. Independent core review pending;93-file
+backend remains on its owner branch, not integrated. Full D02/A07 still HOLD.
+
+**Emergency custody producer PASS:** [complete repaired-test cohort, independent gate](creation-emergency-producer-pass-20261204.md).
+Only the fixture event-read line changes, with exact original reverse parity;
+production13 payloads unchanged. Pending child/visible responsive emergency/
+deferred Close/Escape/historical UNKNOWN and clean host+stream exit pass.
+Original hangs/cleanup retained; independent affected review pending.
+Broader GUI/WSH and actual creation remain CLOSED.
+
 **A01 scoped qualification:** [expanded blocker composition with full preservation](a01-qualified-20261204.md).
 Independent210 critical/42 composition/six controls and parent actual installed
 mixed intent/real200% pass; final2534P/5S/4D retains every2539 prior outcome.
