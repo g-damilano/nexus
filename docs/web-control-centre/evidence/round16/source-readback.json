@@ -1,0 +1,452 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "commit": "e0c280e2d9acce221be492f27bf6af42ed4fba7e",
+  "parent": "7c4344428e551535e062b02940fa3831775f955b",
+  "changed_paths": [
+    {
+      "path": "docker/management.Dockerfile.dockerignore",
+      "blob": "d6abeeb35e61263c440d3d069a00f4d49e17c412",
+      "sha256": "6ef7d64a0fee5b8b73dc9e74eeadad4fd59f698bd876433a25a1d63a05aafdfe",
+      "bytes": 918,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/INDEX.md",
+      "blob": "eee28ac753d91a512a52cc8f335e2bcbcc505939",
+      "sha256": "c6e617e1e24dbb25279a08134d4953ea3062f6927b636c79edb46bb74c8fdd0e",
+      "bytes": 10508,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/baseline.log",
+      "blob": "adcc24a0a4d50d8f72464d53d24b04c234ef35fc",
+      "sha256": "8fccd0f12a78e5466936e02ed5efd42cc56c112c7992ea55e3f03e2e7617ba29",
+      "bytes": 1221,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/final-installed.log",
+      "blob": "7859f9d237ee1aeda001407c3daf468d7bdb4137",
+      "sha256": "cd4882957535a93c5920dbfd6261f4fbaddd5082025d92303e08c0bfa9b28d15",
+      "bytes": 1933,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/final-package.json",
+      "blob": "2ac683eebff8f7d0ae6b4415da82484994549ccf",
+      "sha256": "d16a8d8de4a0aa9022811b52688225b16e41b4a73e19e8ca9a95e6e0e149a179",
+      "bytes": 3418,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/final-population.json",
+      "blob": "3a5e871d5c74781022d5e1bef748d44fe97db853",
+      "sha256": "2c56aa16c255e2376156c256d67715afa9c257a43f754bd4cfb865af896199e0",
+      "bytes": 208100,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/final-regression.log",
+      "blob": "35fd5a32742e9fe4e0b9dd39a431cff18d635fb8",
+      "sha256": "73bdbf615d109a79e3597baee5f1b86586f57ac75850f9e1e2816bca269d92bd",
+      "bytes": 4525,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/final-reviewed-scoped.log",
+      "blob": "94a0a1fb0b7be2860ef5aa6c089a35f01060e67f",
+      "sha256": "2520444cd902aed2c85cc3d3f52402afacb506f89e6549c4a80ac93639de9cb8",
+      "bytes": 1175,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/final-scoped.log",
+      "blob": "8055d063694ac4ec9deffc036f750956ae02fce5",
+      "sha256": "1c5c0c7074173709df7c53c0432e47491db06280ccfcde0edce1f85b7b5e3407",
+      "bytes": 1175,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/integrated-scoped.log",
+      "blob": "55ac2436f6ffcaf1d44ba7d10f8c64b8d7ccd284",
+      "sha256": "cbfaa65f7cd57b1e072d986c76681f7d7a8ed1d4f4d1aed85d8a339a83a40e49",
+      "bytes": 1175,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/parent-scoped.log",
+      "blob": "c4869efbbcd5b03b6531a657f94e72a1512267ca",
+      "sha256": "c0c13a50353593f5a9f29f81922e92efc585713893afa597f377c8bc9a7e630a",
+      "bytes": 996,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-metadata-installed.log",
+      "blob": "abeb671810b24d27ebc3e4d4f764cbf447dd5f7e",
+      "sha256": "124b816056550cc0882d68ceb6001bc4524c0606d64b76c453c60d39b65ba2ce",
+      "bytes": 1933,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-metadata-population.json",
+      "blob": "36a27cfb05c54af007de9618b6e9eb10570f0257",
+      "sha256": "078ef2639920e3cd1f76a8fe708f561db3cd3ce8010528a3c2e70edf117d7293",
+      "bytes": 208043,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-metadata-reconstruction.json",
+      "blob": "ce9877782aa168649843ae63379e19cac190629a",
+      "sha256": "02ed226daa6067d5f6af147d1aeca55d671ecb361466a0e688108b24ad575f15",
+      "bytes": 363,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-metadata-regression.log",
+      "blob": "1b488de348f506756747361d6d6051b0236a50f8",
+      "sha256": "d56fc089e1318455506747c5eebcf82cbccd93553601d2a957dbc9403e73ca8e",
+      "bytes": 4540,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-metadata.reverse.patch",
+      "blob": "3f37691c51637a35e4e5997e47c31a2cdb5d1567",
+      "sha256": "647482a9b5d329be4cf29f8f2e351a08c3ccebdb3129590b463a32404f743699",
+      "bytes": 3463,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-repair-reconstruction.json",
+      "blob": "d9249033d668a0c15ec419e6c75a93a8b1fb68d0",
+      "sha256": "53d4d231c3dbced34ac56b00ed3bd347dfc5eaf0f791c8a9bbd5c4cdc8b59104",
+      "bytes": 363,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-repair-regression.log",
+      "blob": "d771427dba9aa4f23bfefd7664dd6015cce008aa",
+      "sha256": "69a781ecf52023ead80442a7626e7c3dfce5340f08bf50e6c500ae8335a2b63e",
+      "bytes": 5372,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-repair-source.json",
+      "blob": "d44dc6b4faa7e2487c6e81b91a24abebae112a2d",
+      "sha256": "8a1f49ea47a7fefbc861b12930381ab73b82ebde13b05ec1223226b95b9388c5",
+      "bytes": 15867,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-repair.initial-reconstruction.json",
+      "blob": "17ed02e018c10933756de6cd7bb6ebeb08507711",
+      "sha256": "e419c627f56e8a6c5eb2b3749edb8e4c4f27dea10d51a9a1903bc58b877eed6e",
+      "bytes": 371,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-repair.initial.reverse.patch",
+      "blob": "640b6d3f58151ede9f62e0945077ef7384f233c7",
+      "sha256": "5d621cf581b55a83566ec9223427dfa7d4ee23e4fda270bf9c98b5f11fa9a1b9",
+      "bytes": 5185,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/pre-repair.reverse.patch",
+      "blob": "0a63adbdb04dc084c60e5e0d512807e515abbbdc",
+      "sha256": "e7e7c050f7bd4ff1d6f20e139b7bd88d50578ddbe5777dbf6556a55b69be0798",
+      "bytes": 7490,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/real-wheel-before.json",
+      "blob": "e59f5b2b30dedaace5509fd96e9e6b468f8a0443",
+      "sha256": "a48192bca33b35d1d23448d8f8151c5d85923ed50fd19bb77477f01bcae962d9",
+      "bytes": 633,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/real-wheel-repair.json",
+      "blob": "7246061554e798dfa322146f679603d0d22ecc37",
+      "sha256": "461115869e56b1c9c433f8d1c9224289faa69196ad66258f816cbbac8d00ee52",
+      "bytes": 466,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/real-wheel-validation.json",
+      "blob": "69328c20f86d28636996befc4a7e3952cd1357bf",
+      "sha256": "82b0a5c257c040a8a067f1faf9760b22cebfa29396ddad9cafb6eee423de8e8b",
+      "bytes": 587,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/repaired-integration.log",
+      "blob": "94d1cdc37a2b317adcc03501d1ba4f3a34416389",
+      "sha256": "4ec20304cfc70f915a56d8ae9655cc310f56e33c326102b5597738c74bdd6347",
+      "bytes": 1210,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/review-before-source.json",
+      "blob": "7ef38ce334b36ba56666a8ad1c288da7ee264fe8",
+      "sha256": "12d45f7f5772089b97a24e9a2c47cd8781b4c548d703a99aec4c3c70082e91c4",
+      "bytes": 341,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/review-before.log",
+      "blob": "0a80537eb15881d48207a92b7710a149525bacd0",
+      "sha256": "b6c14d6fa632c2fcd6b1c7b4811fb82fe77af47f81344499420e0da1843c1110",
+      "bytes": 3725,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/review-before.reverse.patch",
+      "blob": "a9e69e663b1fce4080c072d900e851b80fecfd20",
+      "sha256": "8e9dae82933438087ddfd6e7f115faca5ec7d38748274e9b1214abf9df0f8952",
+      "bytes": 2740,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/review-fixture-revision.json",
+      "blob": "b76c2b3984142e4cca394b24b6e282d5aa6bf570",
+      "sha256": "307a493ffc97c2e34d14276e1b0a89c0814ef26d09fcda086dc9c0e3a245f64b",
+      "bytes": 1090,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/source-before-reconstruction.json",
+      "blob": "3f979b47a239fb0304568060cf8232a555226756",
+      "sha256": "1c30ffbfc3e931523576917d7dc8b3099a11cfde85feaa45691d79af38eb9dac",
+      "bytes": 750,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/source-before.initial-reconstruction.json",
+      "blob": "b13047120b8f18b3c6701098adea1122b6e5babd",
+      "sha256": "0f19be972a86fb4ed4be0e21b8def2619811ef3a0b65bbaf097db9c65f4cca67",
+      "bytes": 730,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/source-before.initial.reverse.patch",
+      "blob": "fb47334ee8b2854950e17b929fee5e0da253827a",
+      "sha256": "dfa3b0747f82101c8213341297c357cfdd717e4bc30c677c942ee8dab70f3d91",
+      "bytes": 8725,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/source-before.pre-metadata-reconstruction.json",
+      "blob": "421742e431ef143c16030918726e3692df41a5e1",
+      "sha256": "30d44ca4ad2cafdf9d8d9843e093df9f718b496e78cf0ca202b24439b36e306f",
+      "bytes": 775,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/source-before.pre-metadata.reverse.patch",
+      "blob": "4d893e8fe75088121dedc2aea040fbf790ec952f",
+      "sha256": "99ca49eb2e76aab083778d8636f5d852b364c982d10af214e3cc4596f6f7c079",
+      "bytes": 10012,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/source-before.reverse.patch",
+      "blob": "96a43d5d5f211026a93686b31ddf13784d15b29f",
+      "sha256": "9922eb1d454d004dea0b5f2cf267172b321a6beb1f725231bc721fea6a320305",
+      "bytes": 10788,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/version-before-reconstruction.json",
+      "blob": "4a228aef634b1c50e65b6a71a37a22775f7efbda",
+      "sha256": "5dbf444c71606791dca9e15270340598be95c57df2bf757c9c76f3a939a75c7f",
+      "bytes": 524,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/version-before-source.json",
+      "blob": "915c67c9549fceb3eddaeef3d144a1da9a108c3e",
+      "sha256": "19934ebf224d05c684c580c69247e00abdedea5cbbcd2582f2cdc9acf8b57849",
+      "bytes": 138,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/version-before.log",
+      "blob": "a20895bd7cc77f9112c1ed0fb0ae49f6fe55138d",
+      "sha256": "bd2ab2f945748fbace9384ca6f1d1274b855f3af088ab67c631fb12c10044dce",
+      "bytes": 2539,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/version-before.pre-metadata.reverse.patch",
+      "blob": "145fdaaee6721b1264fdada63ad8afef5d731351",
+      "sha256": "6ff76ac600dcabcbccdf6d3f4f729d2813aff779c2fc2984bf12275fabc102ee",
+      "bytes": 974,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round16/version-before.reverse.patch",
+      "blob": "a27a7b5170f321faf06730cd910fd033d2c81097",
+      "sha256": "58aae87be42b0f643b2f43e6f53dbb88dcd53df2fa4e917aa56a25d30a42f32d",
+      "bytes": 1710,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-16-service-packaging.md",
+      "blob": "93a5e3381645517353b8baeb4de826cb713d35e3",
+      "sha256": "10f3e10831e9cbfed689dc639e46ec8014b1fd4c53a07bc9fa8c5676492500b4",
+      "bytes": 15241,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/probe_service.py",
+      "blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+      "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+      "bytes": 11297,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_assets/nexus-management.service",
+      "blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+      "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783",
+      "bytes": 822,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_assets/nexus-probe.service",
+      "blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+      "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c",
+      "bytes": 1174,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_assets/nexus-probe.socket",
+      "blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+      "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59",
+      "bytes": 305,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_assets/nexus.sysusers",
+      "blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+      "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+      "bytes": 72,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_assets/probe-policy.disabled.json",
+      "blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+      "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f",
+      "bytes": 30,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_assets/service-contract.json",
+      "blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+      "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd",
+      "bytes": 117,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/service_packaging.py",
+      "blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+      "bytes": 16454,
+      "readback": "PASS"
+    },
+    {
+      "path": "pyproject.toml",
+      "blob": "a1c1fa2bab2acab28a065297ac639ad37ba6fa27",
+      "sha256": "78c8446b20faa7243bd9a4854b02c871438768d4ed75b8d6df890a57dd7f0588",
+      "bytes": 1832,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/probe_service.py",
+      "blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+      "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+      "bytes": 11297,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus-management.service",
+      "blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+      "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783",
+      "bytes": 822,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus-probe.service",
+      "blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+      "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c",
+      "bytes": 1174,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus-probe.socket",
+      "blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+      "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59",
+      "bytes": 305,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_assets/nexus.sysusers",
+      "blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+      "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+      "bytes": 72,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_assets/probe-policy.disabled.json",
+      "blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+      "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f",
+      "bytes": 30,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_assets/service-contract.json",
+      "blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+      "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd",
+      "bytes": 117,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/service_packaging.py",
+      "blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+      "bytes": 16454,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_packaging.py",
+      "blob": "980217f840c328c8a8203c95af30cc80aa754ae3",
+      "sha256": "9c872c43df7788afdc46e03d48a379ace2548d685c311572b56d1cf27c9d28eb",
+      "bytes": 2237,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_probe_service.py",
+      "blob": "236af81cf33401f993df01247ec7a9479c3addb9",
+      "sha256": "68af0a3c9d3656ce95d5c1a12775130be74e70941a272f6f392e5dfcd7049688",
+      "bytes": 10197,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_service_packaging.py",
+      "blob": "af9e57da0100e262c7c31c6fc42102830d011aa6",
+      "sha256": "8c2f1b2b9df835785a0fdb2d376821ace39b8af590b9915b06c5bc83d148c090",
+      "bytes": 14526,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_service_packaging_review.py",
+      "blob": "2535adcf1bc95c6e4b3510ef48e6e414bf743346",
+      "sha256": "9ec68ed28a92dd2b57f024309775c42ae9f11e4bf1353ef139cc80e0518b4416",
+      "bytes": 7431,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "eea8258ed5e3d3ef576a065b95f860d3c427caae",
+  "unique_remote_blobs": 55,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}

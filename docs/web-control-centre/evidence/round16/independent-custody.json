@@ -1,0 +1,96 @@
+{
+  "scope": "Independent read-only Git/GitHub custody; no application or test execution",
+  "checked_at_utc": "2026-12-03T05:26:39.490781+00:00",
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "source_commit": "e0c280e2d9acce221be492f27bf6af42ed4fba7e",
+  "source_parent": "7c4344428e551535e062b02940fa3831775f955b",
+  "source_tree": "eea8258ed5e3d3ef576a065b95f860d3c427caae",
+  "remote_source_head_match": true,
+  "remote_local_tree_blob_entries_matched": 806,
+  "changed_paths_exact_remote_blob_bytes_matched": 63,
+  "changed_path_categories": {
+    "source_test_packaging": 22,
+    "docs_evidence": 41
+  },
+  "comparison_basis": "GitHub base64-decoded Git blobs versus local Git object bytes, not working-tree line endings",
+  "final_population_git_blob_and_sha256_matches": 182,
+  "root_src_mirror_pairs_matched": 87,
+  "unchanged_from_source_parent": {
+    "static_assets": 7,
+    "bootstrap": 1,
+    "server": 1
+  },
+  "in_memory_exact_reverse_patch_reconstructions": {
+    "source-before.reverse.patch": {
+      "source_files_sha256_matched": 2
+    },
+    "review-before.reverse.patch": {
+      "review_files_sha256_matched": 1,
+      "original_review_sha256": "15474ee9bd84bcbce5792d5874f5367d286f66aada3738e26a02318d739bf4fd"
+    },
+    "version-before.reverse.patch": {
+      "source_files_sha256_matched": 1
+    },
+    "pre-repair.reverse.patch": {
+      "changed_files": 5,
+      "failed_population_git_blob_matches": 182
+    },
+    "pre-metadata.reverse.patch": {
+      "changed_files": 3,
+      "failed_population_git_blob_matches": 182
+    }
+  },
+  "published_results_readback_only": {
+    "final_regression": {
+      "passed": 1583,
+      "failed": 1,
+      "retained_failure": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface",
+      "skipped": 5,
+      "deselected": 4,
+      "selected": 1589,
+      "guard_blocked_events": []
+    },
+    "final_installed": {
+      "passed": 910,
+      "guard_blocked_events": []
+    },
+    "original_review": {
+      "failed": 5,
+      "passed": 1,
+      "guard_blocked_events": []
+    },
+    "version_negative": {
+      "failing_cases_read": ["1..0", "1.0..1", "1.0.0+"],
+      "guard_blocked_events": []
+    },
+    "real_wheel_validation": {
+      "filename": "nexus_router-0.1.0-py3-none-any.whl",
+      "candidate_stage_verify_select": "PASS",
+      "applied": false,
+      "artifact_execution_or_host_install_verified_by_this_review": false
+    }
+  },
+  "default_branch_index": {
+    "commit": "94b7a91574b6a0ac162bfdab21268c6d3693e055",
+    "parent": "0ac29a8d80ac3f68c43165ef7a5d7d3647ca113e",
+    "remote_main_head_match": true,
+    "changed_paths": ["README.md"],
+    "remote_readme_bytes_match_local_git": true,
+    "readme_sha256": "95dc9cabe5c3f5897711e47bae9758a726ce88e3ef14058d262025664a69768f",
+    "immutable_source_checkpoint_link_targets_verified": [
+      "docs/web-control-centre/INDEX.md",
+      "docs/web-control-centre/round-16-service-packaging.md",
+      "docs/web-control-centre/evidence/round16/final-regression.log",
+      "docs/web-control-centre/evidence/round16/final-installed.log",
+      "docs/web-control-centre/evidence/round16/real-wheel-validation.json",
+      "docs/web-control-centre/evidence/round16/review-before.log"
+    ]
+  },
+  "limits": [
+    "This receipt is LOCAL_ONLY until separately committed and read back; it is not part of the source checkpoint it verifies.",
+    "Custody is not independent execution, publisher signing, human acceptance or complete product convergence.",
+    "Whole-project G00/G17 remain held.",
+    "No Linux, systemd, root, host installation, Docker build, network probe or live-operation qualification."
+  ]
+}
