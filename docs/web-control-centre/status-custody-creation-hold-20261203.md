@@ -48,3 +48,23 @@ README-only index custody, not product qualification. Native/full G00/G17,
 ordinary installation/human/whole-product/live/release holds remain. No runtime
 main merge. Next: frozen minimal repair and unchanged discriminating GUI replay;
 independent Stage07 canonical replay continues without unrelated repetition.
+
+## Concurrent audit preserved
+
+Feature branch advanced independently at
+`8ce023481e83b3cf6a7c324f2f4d7e7a65be2004` with the
+[verification/rectification audit](design-system/UX-VERIFICATION-AUDIT-20261203.md).
+The first feature push was rejected; integration/owner refs had succeeded.
+Parent fetched/read both remote-only files and retained the audit byte-for-byte,
+then merged only this feature documentation lineage, resolving the index by
+keeping both entries. No force push, rebase, discarded work or runtime main merge.
+
+The audit is single-assistant source/render review, not new independent execution
+of historical tests. Preserve its A01 repeated-blocker finding and A02 workspace
+decision-economy hypothesis for the next bounded composition slice, after current
+Stage07 qualification. A03 canonical custody is now repaired but independent/
+combined tests are still pending. A04 operational/live proof and A05 egress
+binding safety require explicit classification/authorization, not new live
+permission. A06 installation, A07 actual logs, A08 batch, A09 append-only current
+case disposition and A10 human/end-to-end gates remain tracked; no unavailable
+message or documentation index is whole-product delivery.
