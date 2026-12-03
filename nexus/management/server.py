@@ -1,6 +1,7 @@
 """Same-origin, authenticated loopback management, independent of VPN runtime."""
 from __future__ import annotations
 
+import asyncio
 import base64
 import binascii
 import hashlib
@@ -23,6 +24,7 @@ from .service_control import ControlError, ManagedServiceControl
 from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
 from .history_recovery import HistoryRecovery
+from .events import EventRequestError, ManagementEvents, safe_service
 
 
 COOKIE = "nexus_management_session"
@@ -64,6 +66,56 @@ class Management:
         self.sessions: dict[str, tuple[float, str]] = {}
         self.login_failures = 0
         self.login_blocked_until = 0.0
+        self.events = ManagementEvents()
+
+    def event_service(self, value, snapshot=None):
+        """Only a canonical authorized identity, never a requested-name fallback."""
+        try:
+            if not safe_service(value):
+                return None
+            rows = (snapshot if snapshot is not None else self.store.snapshot())["services"]
+            return next((row["service_id"] for row in rows
+                         if row["service_id"] == value and safe_service(row["service_id"])), None)
+        except Exception:
+            return None
+
+    def record_event(self, context, status):
+        # Local evidence failure cannot change an HTTP result or invoke control.
+        try:
+            outcome = context.get("outcome", "uncertain")
+            if status is not None and status >= 400:
+                outcome = "failed" if status >= 500 else "rejected"
+            elif status is None:
+                outcome = "uncertain"
+            self.events.record(context["operation"], outcome, status,
+                service_id=context.get("service_id"), action=context.get("action"))
+        except Exception:
+            self.events.delivery_failures += 1
+
+    @staticmethod
+    def control_event_result(event, result, execute):
+        """Observation must not reject or reshape an existing control response."""
+        try:
+            if not execute:
+                event["outcome"] = ("allowed" if result.get("allowed") is True else
+                                    "blocked" if result.get("allowed") is False else "uncertain")
+                return
+            row = next((row for row in result.get("services", [])
+                        if row.get("service_id") == event["service_id"]), {})
+            observed = row.get("observed") or {}
+            applied = (event["service_id"] is not None
+                and result.get("outcome") == "completed"
+                and observed.get("execution_scope") == "live"
+                and ((event["action"] in {"start", "reconnect"}
+                      and row.get("runtime_applied") is True
+                      and observed.get("lifecycle") == "active"
+                      and observed.get("current_admission") == "active")
+                     or (event["action"] == "stop"
+                         and observed.get("lifecycle") == "stopped"
+                         and observed.get("current_admission") == "inactive")))
+            event["outcome"] = "applied" if applied else "uncertain"
+        except Exception:
+            event["outcome"] = "uncertain"
 
     def session(self, request: web.Request) -> tuple[float, str] | None:
         # Cookies are shared across ports on a loopback host. Accept an explicit
@@ -163,6 +215,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
 
     @web.middleware
     async def protect(request: web.Request, handler):
+        event = None
         try:
             if request.remote is not None and not ipaddress.ip_address(request.remote).is_loopback:
                 raise web.HTTPForbidden(text="Remote management is not supported.")
@@ -192,7 +245,22 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
                     csrf = request.headers.get("X-Nexus-CSRF", "")
                     if session is None or not hmac.compare_digest(csrf, session[1]):
                         raise web.HTTPForbidden(text="Reload the page before saving.")
+            # Only these real authenticated operation boundaries are instrumented.
+            # No auth/CSRF failure, GET, export or arbitrary route enters the ring.
+            operation = {
+                ("POST", "/api/services"): "create",
+                ("PUT", "/api/services"): "edit",
+                ("POST", "/api/service-control/plan"): "plan",
+                ("POST", "/api/service-control/action"): "action",
+            }.get((request.method, request.path))
+            if operation is not None:
+                event = {"operation": operation}
+                request["management_event"] = event
             response = await handler(request)
+        except asyncio.CancelledError:
+            if event is not None:
+                manager.record_event(event, None)
+            raise
         except web.HTTPException as exc:
             response = exc
         except ControlError as exc:
@@ -211,6 +279,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
         except Exception:
             # Never echo raw exceptions, request bodies, paths or secret-bearing config.
             response = web.json_response({"error": "Management could not complete the operation."}, status=500)
+        if event is not None:
+            manager.record_event(event, response.status)
         response.headers.update({
             "Cache-Control": "no-store",
             "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -373,6 +443,27 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     async def service_status(request):
         return web.json_response(manager.service_status())
 
+    async def events(request):
+        try:
+            filters = {}
+            prefix = "x-nexus-events-"
+            for name in request.headers:
+                if name.lower().startswith(prefix):
+                    key = name.lower()[len(prefix):]
+                    if key in filters or len(request.headers.getall(name)) != 1:
+                        raise EventRequestError
+                    filters[key] = request.headers[name]
+            # No raw configuration projection is returned/echoed by this API.
+            services = {row["service_id"] for row in manager.store.snapshot()["services"]
+                        if safe_service(row["service_id"])}
+            page = manager.events.page(filters, services=services)
+        except EventRequestError:
+            raise web.HTTPBadRequest(text="Invalid management event filters.") from None
+        headers = {}
+        if request.path == "/api/events/export":
+            headers["Content-Disposition"] = 'attachment; filename="nexus-management-events.json"'
+        return web.json_response(page, headers=headers)
+
     def recovery():
         if not hasattr(manager, "history_recovery"):
             manager.history_recovery = HistoryRecovery(state, manager.diagnostics, manager.store)
@@ -452,8 +543,13 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
             or ("impact_token" in body and not isinstance(body["impact_token"], str))
         ):
             raise ValueError
+        event = request["management_event"]
+        event["service_id"] = manager.event_service(body["service_id"])
+        event["action"] = body["action"]
         operation = manager.control.act if execute else manager.control.plan
-        return web.json_response(await operation(**body))
+        result = await operation(**body)
+        manager.control_event_result(event, result, execute)
+        return web.json_response(result)
 
     async def plan_control(request):
         return await control_request(request, execute=False)
@@ -463,6 +559,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
 
     async def save_service(request):
         body = await _json(request)
+        event = request["management_event"]
+        event["service_id"] = manager.event_service(body.get("service_id"))
         fenced = identity_protocol(request)
         allowed = {"expected_revision", "service_id", "port", "endpoint_ids", "region"}
         if fenced:
@@ -491,6 +589,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
                 else:
                     result = manager.store.edit_service(**body)
                 projection = manager.store.management_snapshot() if fenced else result["snapshot"]
+                event["service_id"] = manager.event_service(body["service_id"], result["snapshot"])
+                event["outcome"] = "saved"
         # Browser does not expose store-local rollback capabilities in this slice.
         return web.json_response(projection)
 
@@ -511,6 +611,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     app.router.add_get("/api/accounts", accounts)
     app.router.add_put("/api/accounts", save_accounts)
     app.router.add_get("/api/status", service_status)
+    app.router.add_get("/api/events", events)
+    app.router.add_get("/api/events/export", events)
     app.router.add_post("/api/history/backup", history_backup)
     app.router.add_post("/api/history/preview", history_preview)
     app.router.add_post("/api/history/confirm", history_confirm)
