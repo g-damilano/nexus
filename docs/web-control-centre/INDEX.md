@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**First-access startup repair:** [FA-WORKER-IR-01 scoped closure](first-access-startup-integrated-20261203.md).
+Unchanged independent oracle3, property/Open/scheduled7 and additional3 expected-
+UNCERTAIN probes pass. Synthetic GUI7/shortcut retains its own older source cohort.
+Only one fresh exact-owned real-IO experiment is authorized next; no ordinary
+installation/browser/clipboard/live acceptance or broad cleanup guarantee.
+
 **First-access worker startup HOLD:** [FA-WORKER-IR-01](first-access-worker-hold-20261203.md).
 Cancellation subset passes, but two allocation-fault probes expose lost permit/
 runspace custody before startup catch. Minimal repair underway; actual-token

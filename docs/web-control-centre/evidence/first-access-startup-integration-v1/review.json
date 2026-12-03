@@ -1,0 +1,80 @@
+{
+  "status": "PASS_SCOPED_FA-WORKER-IR-01_CLOSED_IN_AFFECTED_SCOPE; ACTUAL_TOKEN_LAB_STILL_CLOSED",
+  "candidate": "d3d8708705aecf8cf7a5df238b737c33cd9c0d45",
+  "parent": "18ccf34854d9a663810f9de0b1d4ced21e4e592b",
+  "requirements_and_custody": {
+    "order": "Original independent653 fault oracle, requirement freeze and FA-WORKER-IR-01 finding read first; exact committed diff/helper/tests/receipt/qualification after. No changing owner source or Stage05/06 inspection.",
+    "requirements_sha256": "85f042f51a13fd07a446fa85e3cd278cd91c8df58de8998ec1db8c904068045a",
+    "helper_sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f",
+    "native_unchanged_sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+    "source_manifest": "source-manifest.json",
+    "source_manifest_sha256": "6a58b2d991ec5561e596816abe9e3ebd19abef151ca3bd8a5833a2e460eac4b5",
+    "source_scope": "Selected native source/test bundle only, not a full application tree. Recovered exact changed source/tests plus required native/core/manager/worker test; all present supplied-snapshot bytes matched Git. Two later docs absent from supplied selected snapshot recovered directly from exact commit.",
+    "integrity": "Declared source SHA256/Git blob and unchanged native/core/manager/creator/VBS/canonical asset identities independently checked. Frozen source/test files and original oracle rechecked after replay.",
+    "method": "Bounded independent source/security/native fault review; prior private/native-method and human/product qualification ceilings unchanged."
+  },
+  "source_review": {
+    "all_returned_allocations_owned": "Operation/runspace/PowerShell/async slots start null. Permit, runspace allocation, apartment/thread properties, PS allocation, Open/assignment, script/arguments and BeginInvoke are inside the try. Failure cancels captured permit before examining state.",
+    "clean_unstarted_failure": "Only known unstarted/terminal SDK state, qualified runspace state and zero active children permit Finish/CleanupConfirmed/disposal. Each PS/runspace disposal failure independently lowers safe status; no lost earlier allocation or raw exception return.",
+    "partial_start": "Running/unknown pipeline, partially Opening runspace, child uncertainty or disposal failure returns explicit StartupUncertain references to every captured object, including when scheduling throws before async handle assignment. No unproved Stop/Dispose of unfinished work.",
+    "missing_handle_not_done": "Close polls actual owned SDK pipeline and runspace terminal states under3000ms cap when Async is null; it never treats a missing handle as completion. It checks active children before finishing/disposal and never upgrades historical uncertainty.",
+    "UI_custody": "Form retains StartupUncertain job, disables pending actions and shows fixed UNCERTAIN status. Completion timer skips uncertain startup even after SDK completion; generation invalidation/Cancel/clear precede final join. Historical uncertainty propagates to outer guidance.",
+    "unchanged_security": "Native opaque permit/secret holder, UI-thread-only Present, same-process/SID, deadline/expiry/cancel, own-child accounting and all clipboard guards unchanged. Authority/source/capsule checks, fixed exact-ID nonroot read, bounded private streams and local worker wrappers unchanged. No token transport/reissue/restart/auth migration."
+  },
+  "original_independent_oracle": {
+    "file": "original-startup-allocation-fault.ps1",
+    "sha256": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a",
+    "unchanged_before_after": true,
+    "command": "System32 Windows PowerShell -NoProfile -NonInteractive -STA -File original-startup-allocation-fault.ps1 -Helper exact frozen repaired FirstAccess.ps1",
+    "actual": "3/3 expected controls PASS, exit0; all original fields and positive control independently checked, not only exit0.",
+    "assertions": "Both originally failing allocation cases now cancel/finish permits; Check refused, no job returned, earlier runspace not openable. Existing BeginInvoke unscheduled-failure positive control still reclaims runspace and PS, including disposed AddScript refusal. No new counterexample condition replaces original653.",
+    "historical": "Old4f two failures/one good control and initial reviewer parser failure remain in original review root unchanged, credited as independent finding; not relabelled repair passes."
+  },
+  "affected_replay": {
+    "environment": "Actual Windows64/System32 PowerShell5.1 -NoProfile -NonInteractive -STA; fresh reviewer G temp/module/compiler/cache/fixture roots, child-only environment. No global execution-policy/config/privilege or framework change.",
+    "inspected_before_execution": true,
+    "property_open_scheduled": {
+      "script_sha256": "5286046b7b0472c0b6cb51023672833ec943b2d293d756181e078b0a954a85e5",
+      "command": "frozen/tests/first_access_startup_owned.ps1 -Helper exact frozen helper -Root fresh owned7",
+      "result": "7/7 PASS, exit0",
+      "controls": "Apartment/thread property faults, before/after actual Open and after assignment reclaim real allocations. Actual nonsecret400ms and4200ms pipelines start then throw without returning async handle: explicit exact-object custody, cancelled permit, prompt factory return, first join not clean, no blocking unfinished disposal. Later test drain/disposal never erases uncertainty."
+    },
+    "actual_uncertain_form": {
+      "script_sha256": "fbdd8a6861873a7202a2386a28dbcca64fc0db446518365d5a5e28fb2023068b",
+      "command": "frozen/tests/first_access_startup_ui.ps1 -Helper exact frozen helper -Root fresh startup-ui",
+      "result": "PASS_EXPECTED_UNCERTAIN, exit0",
+      "observed": "One attempt, all pending actions disabled, fixed visible startup UNCERTAIN, repeated own button activation creates no retry/browser action. Late SDK completion does not present/re-enable. Close clears/remasks/disposes and retains uncertainty."
+    },
+    "additional_independent_disposal_opening": {
+      "script": "disposal-opening-faults.ps1",
+      "sha256": "fbc3ba85b5fe4c02aa12532e25220e023e289f78caea6867e2d39e2133af2e8b",
+      "actual": "3/3 PASS_EXPECTED_UNCERTAIN, exit0",
+      "disposal": "Separate exact PS.Dispose and Runspace.Dispose expression faults retain the same captured Operation/PowerShell/Runspace under StartupUncertain. Permit cancelled; first and subsequent Close both refuse clean claim; no late Present/private result.",
+      "partial_opening": "Own native provider initializer holds a REAL SDK Opening runspace for4.2s. OpenAsync then injected throw returns every object in uncertain custody. First Close returns false after3010ms while SDK still Opening, rather than block to end or Dispose unfinished initialization. After bounded fixture completion, second Close remains false historically, no presentation.",
+      "seam_scope": "Only allocation/Open/BeginInvoke/disposal expressions replaced in cloned exact factory. Real SDK objects, original production catch/custody/Close control flow, fixed timing assertion and native permit unchanged. No worker/private reader invoked. Provider is confined to own runspace; no OS resource exhaustion/failure induced.",
+      "fixture_cleanup": "Reviewer releases only its captured, non-running allocations after observations; no successful early product cleanup claimed from reviewer cleanup.",
+      "first_attempt_retained": "First additional test used StartupScripts to try holding Opening and failed partial_open_join_not_bounded, exit1. Its source/log/exit remain. Raw state/time were not saved in that first attempt, so no product defect was inferred. Replaced only the fixture with provider initialization that demonstrably holds SDK Opening; same Opening/2800–4000ms/false-clean assertions retained, added state/time diagnostics. No production change or oracle weakening."
+    },
+    "secrecy": "All cases use own controls, SDK allocations and nonsecret bounded pipelines/initializer only. No app code/profile/key, actual token, Docker, browser, clipboard API, global key input, old resources or live service access. No Stop on an unfinished pipeline or broad process termination.",
+    "postprocess_scan": "29 own files PASS/zero synthetic sentinel findings; unreadable files fail. Reused unchanged scanner4e87baf...; not proof of arbitrary secret absence or forensic zeroization."
+  },
+  "cohorts_and_limits": {
+    "not_replayed": ["Old12pipe/15sync/10capsule/25contract", "Native114/full suite", "Busy/idle60-second worker replay", "Old seven-case complete GUI/shortcut", "Unchanged cancellation5/normal UI smoke"],
+    "GUI_lineage": "18cc seven-case/shortcut evidence is producer-reported exact4f-helper cohort, including busy131ms/close21ms/idle60.08s. It is NOT a new repaired-helper seven-case replay. Current independent repaired source has only named affected proofs above.",
+    "owner_other_results": "Producer cancellation5/current-helper nominal smoke are separately reported; not relabelled independent executions. Factory's pre-existing work text/arguments/scheduling sequence remains; normal return adds StartupUncertain=false. Normal async Close also has an explicit active-child/Finish gate; source-reviewed, not falsely called byte-unchanged or a new nominal GUI replay.",
+    "actual_IO": "Real Linux reader, token/consumption/restart, actual Docker/health/browser IO/stalls not run. Source/partial SDK proof does not establish external IO cleanup or human usability.",
+    "no_new_material_gap": "No remaining observed defect established for FA-WORKER-IR-01 in tested allocation/property/Open/scheduled/disposal/partial-opening/UI custody scope. No global cleanup guarantee, handle-exhaustion model or protection against arbitrary same-user code claimed."
+  },
+  "evidence": {
+    "file": "observations.json",
+    "sha256": "159c9215c851aad5fed12b29910a4949fefe62e9944ef4065c801ef786424a6b",
+    "contents": "Unchanged original oracle fields/positive control, all7/3 extra native outcomes, actual UNCERTAIN form, Opening state/time, source/log/exit hashes, retained first additional failure and source before/after checks. Allowlisted synthetic booleans/hashes/code only; no private host logs or secret payloads."
+  },
+  "disposition": {
+    "finding": "FA-WORKER-IR-01 CLOSED_PASS_SCOPED on exact d3d87087.",
+    "actual_token_lab": "STILL CLOSED. This review grants no token/IO/lab authority; parent must separately satisfy minimum IO and authorization gate.",
+    "next": "Parent review/integration/readback and minimum real IO gate; require explicit immutable/authorized next inputs. No further unchanged reviewer tests planned.",
+    "remaining_holds": ["Actual IO/stall/token/consume/restart", "Full repaired-source GUI/shortcut as parent requires", "DPI/human accessibility/manual43-character burden", "Ordinary installer", "Native-method/full-product/live/release"],
+    "writes": "Only G:/NexusQualification/first-access-startup-independent-v1; no owner/register/Git writes/push, Stage05/06 work or changing owner progress/source inspection."
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "candidate": "d3d8708705aecf8cf7a5df238b737c33cd9c0d45",
+  "status": "PASS_SCOPED_FA_WORKER_IR_01_REPAIR",
+  "original_unchanged_oracle": {
+    "scope": "Exact frozen factory control flow with only allocation-expression fault seams",
+    "results": [
+      {
+        "case": "runspace_create",
+        "startup_threw": true,
+        "returned_job": false,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_still_checkable_after_failure": false,
+        "created_runspace_still_openable_after_failure": false,
+        "captured_powershell_disposed": null,
+        "expected_all_created_resources_cancelled_disposed": true,
+        "startup_cleanup_defect_reproduced": false,
+        "covered_catch_positive_control": false
+      },
+      {
+        "case": "powershell_create",
+        "startup_threw": true,
+        "returned_job": false,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_still_checkable_after_failure": false,
+        "created_runspace_still_openable_after_failure": false,
+        "captured_powershell_disposed": null,
+        "expected_all_created_resources_cancelled_disposed": true,
+        "startup_cleanup_defect_reproduced": false,
+        "covered_catch_positive_control": false
+      },
+      {
+        "case": "begininvoke",
+        "startup_threw": true,
+        "returned_job": false,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_still_checkable_after_failure": false,
+        "created_runspace_still_openable_after_failure": false,
+        "captured_powershell_disposed": true,
+        "expected_all_created_resources_cancelled_disposed": true,
+        "startup_cleanup_defect_reproduced": false,
+        "covered_catch_positive_control": true
+      }
+    ],
+    "worker_pipeline_child_or_secret_reads": 0,
+    "reviewer_cleanup_after_observation": true
+  },
+  "original_all_assertions_and_positive_control_verified": true,
+  "property_open_and_scheduled": {
+    "outcome": "PASS",
+    "cases": 7,
+    "results": [
+      {
+        "case": "apartment_property",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 64,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": null,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "thread_property",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 15,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": null,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "open_before",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 42,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "open_after",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 28,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "runspace_assignment",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 24,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "scheduled_then_throw",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": false,
+        "explicit_partial_custody": true,
+        "returned_ms": 47,
+        "first_join_claimed_clean": false,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "scheduled_uncooperative",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": false,
+        "explicit_partial_custody": true,
+        "returned_ms": 29,
+        "first_join_claimed_clean": false,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      }
+    ],
+    "actual_docker_private_child_token_browser_clipboard_calls": 0,
+    "scope": "Real captured permit/Runspace/PowerShell; observing property/Open/start seams; two controlled nonsecret pipelines only"
+  },
+  "actual_owned_uncertain_form": {
+    "outcome": "PASS_EXPECTED_UNCERTAIN",
+    "one_attempt": true,
+    "startup_custody_visible": true,
+    "pending_actions_disabled": true,
+    "late_completion_never_presented_or_reenabled": true,
+    "clear_remask_dispose": true,
+    "historical_uncertainty_not_cleared": true,
+    "worker_terminal": true,
+    "actual_docker_private_child_token_browser_clipboard_calls": 0,
+    "scope": "Actual owned Form and scheduled nonsecret400ms runspace; no secret/authority operation"
+  },
+  "independent_disposal_and_opening": {
+    "outcome": "PASS_EXPECTED_UNCERTAIN",
+    "cases": 3,
+    "results": [
+      {
+        "case": "powershell_dispose",
+        "pass": true,
+        "explicit_allocation_custody": true,
+        "cancelled": true,
+        "first_close_clean": false,
+        "second_close_clean": false,
+        "first_close_ms": 8,
+        "first_sdk_runspace_state": "Closed",
+        "no_late_presentation": true,
+        "private_children_or_payload": 0,
+        "injected_disposal_faults": 1
+      },
+      {
+        "case": "runspace_dispose",
+        "pass": true,
+        "explicit_allocation_custody": true,
+        "cancelled": true,
+        "first_close_clean": false,
+        "second_close_clean": false,
+        "first_close_ms": 1,
+        "first_sdk_runspace_state": "Closed",
+        "no_late_presentation": true,
+        "private_children_or_payload": 0,
+        "injected_disposal_faults": 1
+      },
+      {
+        "case": "opening",
+        "pass": true,
+        "explicit_allocation_custody": true,
+        "cancelled": true,
+        "first_close_clean": false,
+        "second_close_clean": false,
+        "first_close_ms": 3010,
+        "first_sdk_runspace_state": "Opening",
+        "no_late_presentation": true,
+        "private_children_or_payload": 0,
+        "injected_disposal_faults": 0
+      }
+    ],
+    "scope": "Actual owned SDK allocations; disposal expression faults and real asynchronous Opening initializer",
+    "worker_private_child_Docker_token_browser_clipboard_calls": 0
+  },
+  "actual_opening_join": {
+    "phase": "first_opening_join_observed",
+    "sdk_state": "Opening",
+    "join_ms": 3010,
+    "provider_started": true
+  },
+  "sentinel_scan": {
+    "outcome": "PASS",
+    "files_scanned": 29,
+    "findings": 0
+  },
+  "files": {
+    "source-manifest.json": {
+      "sha256": "6a58b2d991ec5561e596816abe9e3ebd19abef151ca3bd8a5833a2e460eac4b5",
+      "bytes": 2053
+    },
+    "requirements-freeze.md": {
+      "sha256": "85f042f51a13fd07a446fa85e3cd278cd91c8df58de8998ec1db8c904068045a",
+      "bytes": 4493
+    },
+    "original-startup-allocation-fault.ps1": {
+      "sha256": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a",
+      "bytes": 4832
+    },
+    "original653.log": {
+      "sha256": "6a6ff536bff4312377d86f10bdff0611f04e6b85bdac8d2381f67888b7b4acb4",
+      "bytes": 4956
+    },
+    "original653.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "owned7.log": {
+      "sha256": "cd13045c36e639e81cf9dabef7d4d9e8a21d571f299b6f989fdb97955796c146",
+      "bytes": 10400
+    },
+    "owned7/result.json": {
+      "sha256": "ecfa99f65d6e8a15566b0f99ed1e0c7fd53cd3314bb0d2d8a9815bfb91dd22bc",
+      "bytes": 5199
+    },
+    "owned7.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "startup-ui.log": {
+      "sha256": "00c1afd09b76ae2d9456ae9f115be94cfab7eb982e87aff460216367b51cee34",
+      "bytes": 1016
+    },
+    "startup-ui/result.json": {
+      "sha256": "2dfb4eef2e4db5174c7b3915609d2620eeee875cb28bbc3a82444fb2eb28ef5c",
+      "bytes": 507
+    },
+    "startup-ui.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "disposal-opening-faults.ps1": {
+      "sha256": "fbc3ba85b5fe4c02aa12532e25220e023e289f78caea6867e2d39e2133af2e8b",
+      "bytes": 7079
+    },
+    "disposal-opening-faults-first.ps1": {
+      "sha256": "4373d096c98ffe736c53b284df926001a2670a6422bfd50ee80b631031ddd75f",
+      "bytes": 6318
+    },
+    "extra3.log": {
+      "sha256": "89c7bd9a12340173ee82a26cbba29d303304a4469221f52cace3d76f6c77c414",
+      "bytes": 1622
+    },
+    "extra3.exit.txt": {
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    "extra3-ready.log": {
+      "sha256": "5d088bcd78d08e739069fa640c304705756103129200e9bee3a855d7f2b6ffa7",
+      "bytes": 4630
+    },
+    "extra3-ready.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "sentinel-scan.json": {
+      "sha256": "f6c60e652fc1a5c4579c652a9a1d1288b1bed5a7b50544354552a66359af8d8c",
+      "bytes": 116
+    }
+  },
+  "source_and_declared_blob_hashes_rechecked": true,
+  "preserved_first_extra_failure": "Original StartupScripts-based Opening fixture failed bound assertion; no saved state/time, no product defect inferred. Same bound retained with actual provider initialization holding SDK Opening.",
+  "limits": "Startup repair only. No full repaired GUI7/shortcut, busy60/114/full or real token/Docker/browser/clipboard/HTTP IO qualification; lab CLOSED."
+}

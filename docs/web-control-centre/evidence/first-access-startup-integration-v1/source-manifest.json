@@ -1,0 +1,51 @@
+{
+  "commit": "d3d8708705aecf8cf7a5df238b737c33cd9c0d45",
+  "files": {
+    "docs/web-control-centre/evidence/first-access-startup-repair-v1/qualification.json": {
+      "sha256": "b090019d17ffb5b600ee50b1c9a1a2833a9cc9175ea72fb64fbddcf43b0ad19a",
+      "bytes": 13894,
+      "supplied_snapshot_present": false
+    },
+    "docs/web-control-centre/first-access-startup-repair-v1.md": {
+      "sha256": "f14f3d7491287e6ef909344ad75c9c982ceb5b22a5d04009b3223374c039dc69",
+      "bytes": 7196,
+      "supplied_snapshot_present": false
+    },
+    "scripts/first-access-v1/FirstAccess.ps1": {
+      "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f",
+      "bytes": 25772,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_startup_owned.ps1": {
+      "sha256": "5286046b7b0472c0b6cb51023672833ec943b2d293d756181e078b0a954a85e5",
+      "bytes": 7728,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_startup_ui.ps1": {
+      "sha256": "fbdd8a6861873a7202a2386a28dbcca64fc0db446518365d5a5e28fb2023068b",
+      "bytes": 4836,
+      "supplied_snapshot_present": true
+    },
+    "scripts/first-access-v1/NativeFirstAccess.cs": {
+      "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+      "bytes": 16418,
+      "supplied_snapshot_present": true
+    },
+    "scripts/Manage-NexusManagementCandidate.ps1": {
+      "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+      "bytes": 24668,
+      "supplied_snapshot_present": true
+    },
+    "scripts/Start-NexusManagementCandidate.ps1": {
+      "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+      "bytes": 23709,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_worker.ps1": {
+      "sha256": "2564077a5285e7e23b745e3de44a88b48fe81c023d3c4844cec00850ecc6acd7",
+      "bytes": 11431,
+      "supplied_snapshot_present": true
+    }
+  },
+  "unchanged_original_oracle_sha256": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a"
+}
