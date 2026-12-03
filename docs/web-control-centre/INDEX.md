@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**Stage07 producer remaining branches:** [final affected handoff](evidence/ux-remediation/stage07/producer-final-affected-receipt.md),
+owner `21317bcc` integrated unchanged in source/tests as `a033942a` while
+preserving append-only acceptance currentness. Retained Stop corrupt/missing8
+each, revoked Stop8, foreign/expired/reused/auth repair12, contextual capacity11
+and fixed process recovery10 checkpoints pass;47 workers/nine deliberate fixture
+terminations, no live VPN. Interrupted/setup failures retained. Independent and
+parent final qualification remain pending; no full logging/ordinary-install claim.
+
 **Acceptance currentness (A09):** [append-only per-case/cohort disposition](acceptance-currentness-20261203.md).
 All41 original cases/statuses/oracles remain unchanged. Stage05/06 exact
 publication pointers resolve old pending custody wording; no historical pass is
