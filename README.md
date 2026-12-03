@@ -71,6 +71,8 @@ The [endpoint selection specification v0.3](https://github.com/g-damilano/nexus/
 
 **Endpoint selector component:** [source](https://github.com/g-damilano/nexus/blob/be054d78870d87c085d7ef8a9e22d1e01c6508d8/docs/web-control-centre/design-system/endpoint-picker.js), [integration contract](https://github.com/g-damilano/nexus/blob/be054d78870d87c085d7ef8a9e22d1e01c6508d8/docs/web-control-centre/design-system/endpoint-picker-qualification.md), and [browser test evidence](https://github.com/g-damilano/nexus/blob/be054d78870d87c085d7ef8a9e22d1e01c6508d8/docs/web-control-centre/design-system/evidence/picker-report.json). Scoped synthetic browser interactions: 76/76 checks passed at four widths; server integration and live qualification remain open.
 
+**Task-centred UX/UI improvement review v1:** [actual interface analysis, ranked improvements and paired task validation](https://github.com/g-damilano/nexus/blob/feca1d7fc4af062230985352da5a5e91cdf94431/docs/web-control-centre/design-system/UX-IMPROVEMENT-REVIEW-v1.md), [current component index](https://github.com/g-damilano/nexus/blob/feca1d7fc4af062230985352da5a5e91cdf94431/docs/web-control-centre/INDEX.md). Review grounded in current interface source and actual historical installed-browser screenshots through round 21; all seven UI asset blobs unchanged at round 22. Prioritize concise service/action projection, focused guided editor, expandable exact endpoint selection, contextual library and safe draft conflict recovery without removing backend protections. Proposed improvements are not implemented or human-qualified. Documentation only.
+
 
 ---
 
