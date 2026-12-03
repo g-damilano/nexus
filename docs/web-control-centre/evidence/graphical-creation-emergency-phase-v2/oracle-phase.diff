@@ -1,0 +1,107 @@
+--- original/oracle-phase.diff
++++ instrumented-v2/oracle-phase.diff
+@@ -67,6 +67,34 @@
+     }
+     function New-CreationAttempt {param($InputData) $global:CreationGuiProbe.Attempts++}
+ $original=[IO.File]::ReadAllText((Join-Path $Bundle 'CreateNexus.ps1'))
++$original=$original.Replace('if([NexusCreationV1.Child]::CustodyCount -eq 0){$poll.Stop();$poll.Dispose();$fallback.Dispose()}','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_FINALLY_ENTER''+[Environment]::NewLine)
++                [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_BEFORE_CUSTODY_CONDITION''+[Environment]::NewLine)
++                if([NexusCreationV1.Child]::CustodyCount -eq 0){[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_CUSTODY_CONDITION_TRUE''+[Environment]::NewLine);
++[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_BEFORE_POLL_STOP''+[Environment]::NewLine);$poll.Stop();[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_AFTER_POLL_STOP''+[Environment]::NewLine);
++[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_BEFORE_POLL_DISPOSE''+[Environment]::NewLine);$poll.Dispose();[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_AFTER_POLL_DISPOSE''+[Environment]::NewLine);
++[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_BEFORE_FALLBACK_DISPOSE''+[Environment]::NewLine);$fallback.Dispose();[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_AFTER_FALLBACK_DISPOSE''+[Environment]::NewLine)}
++[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_AFTER_CUSTODY_CONDITION''+[Environment]::NewLine)
++[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''EMERGENCY_FINALLY_EXIT''+[Environment]::NewLine)')
++$original=$original.Replace('        exit 1
++','        [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'',''WRAPPER_CATCH_TAIL_BEFORE_ORIGINAL_EXIT_SITE''+[Environment]::NewLine)
++        exit 1
++')
++$original=$original.Replace('[void]$form.ShowDialog()','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''PRIMARY_BEFORE_MODAL''+[Environment]::NewLine); [void]$form.ShowDialog(); [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''PRIMARY_MODAL_RETURN''+[Environment]::NewLine)')
++$original=$original.Replace('}finally{
++        # A failing modal','}finally{
++        [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''PRIMARY_FINALLY_ENTER''+[Environment]::NewLine)
++        # A failing modal')
++$original=$original.Replace('if($timer){$timer.Stop();$timer.Dispose()}','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''PRIMARY_BEFORE_CALLBACK_STOP''+[Environment]::NewLine)
++        if($timer){$timer.Stop();$timer.Dispose()}
++        [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''PRIMARY_AFTER_CALLBACK_STOP''+[Environment]::NewLine)')
++$original=$original.Replace('catch{
++        # No raw payload/exception/console fallback.','catch{
++        [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''WRAPPER_CATCH_ENTER''+[Environment]::NewLine)
++        # No raw payload/exception/console fallback.')
++$original=$original.Replace('$fallback=New-Object Windows.Forms.Form','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''EMERGENCY_BEFORE_FORM_CREATE''+[Environment]::NewLine)
++            $fallback=New-Object Windows.Forms.Form
++            [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''EMERGENCY_FORM_CREATED''+[Environment]::NewLine)')
++$original=$original.Replace('[void]$fallback.ShowDialog()','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''EMERGENCY_BEFORE_MODAL''+[Environment]::NewLine); [void]$fallback.ShowDialog(); [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt'', ''EMERGENCY_MODAL_RETURN''+[Environment]::NewLine)')
+ $gateFailure=$false
+ $modes=if($Cohort -ceq 'Emergency'){@('emergency')}else{@('preconsent_cancel','preflight_cancel','failure_cleanup','pending_warning')}
+ foreach($mode in $modes){
+@@ -150,7 +178,7 @@
+                         $probe.ForcedModal=$true
+                         # Dispose only the owned fixture UI, never any process.
+                         # The original exceptional wrapper must retain registry.
+-                        $form.Dispose();$probe.Phase=2;return
++                        [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt', 'TEST_BEFORE_ORIGINAL_DISPOSE'+[Environment]::NewLine); $form.Dispose(); [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt', 'TEST_AFTER_ORIGINAL_DISPOSE'+[Environment]::NewLine);$probe.Phase=2;return
+                     }
+                     $w=[Diagnostics.Stopwatch]::StartNew()
+                     $method=[Windows.Forms.Form].GetMethod('ProcessDialogKey',[Reflection.BindingFlags]'Instance,NonPublic')
+@@ -216,23 +244,38 @@
+             $tail="        exit 1`n"
+             if(($entry.Split(@($tail),[StringSplitOptions]::None)).Count -ne 2){throw 'terminal_exit_observer_not_unique'}
+             $entry=$entry.Replace($tail,'        $global:CreationGuiProbe.Phase=9'+"`n")
++            [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_BEFORE_ENTRY'+[Environment]::NewLine)
+             . ([scriptblock]::Create($entry))
++            [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_AFTER_ENTRY'+[Environment]::NewLine)
+             # Emergency is its own first cohort; no CLI/source reimport here.
+         }else{Show-CreationCandidate}
+     }catch{
++        [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_OUTER_CATCH_ENTER'+[Environment]::NewLine)
+         # A real gate failure stops this GUI branch; never retry/bypass it.
+         if($_.Exception.Message -ceq 'interactive_sta_desktop_required'){$gateFailure=$true}
+         else{$probe.Failure='synthetic_gui_invocation_failed'}
+-    }finally{$driver.Stop();$driver.Dispose()}
++    }finally{[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_DRIVER_FINALLY_ENTER'+[Environment]::NewLine);
++[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_BEFORE_DRIVER_STOP'+[Environment]::NewLine);$driver.Stop();[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_AFTER_DRIVER_STOP'+[Environment]::NewLine);
++[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_BEFORE_DRIVER_DISPOSE'+[Environment]::NewLine);$driver.Dispose();[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_AFTER_DRIVER_DISPOSE'+[Environment]::NewLine);
++[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_DRIVER_FINALLY_EXIT'+[Environment]::NewLine)}
+     if($gateFailure){break}
+-    if($probe.Failure -or $probe.Phase -ne 9 -or [NexusCreationV1.Child]::CustodyCount -ne 0){throw 'gui_broader_case_failed'}
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_CRITICAL_CUSTODY_ASSERT_BEFORE'+[Environment]::NewLine)
++    if($probe.Failure -or $probe.Phase -ne 9 -or [NexusCreationV1.Child]::CustodyCount -ne 0){[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_CRITICAL_CUSTODY_ASSERT_FAILURE_TRUE'+[Environment]::NewLine);throw 'gui_broader_case_failed'}
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_CRITICAL_CUSTODY_ASSERT_AFTER'+[Environment]::NewLine)
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_BEFORE_EVENTS_READ'+[Environment]::NewLine)
+     $events=@(Get-Content -LiteralPath (Join-Path $fixture 'events.txt')|Where-Object {$_})
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_AFTER_EVENTS_READ'+[Environment]::NewLine)
+     $expected=if($mode -in @('preconsent_cancel','preflight_cancel')){''}elseif($mode -eq 'failure_cleanup'){
+         'volume_create|bridge_create|container_create|start|exact_new_owned_stop'
+     }else{'volume_create|bridge_create|container_create|start'}
+-    if(($events -join '|') -cne $expected){throw 'fixture_event_population_wrong'}
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_EVENT_POPULATION_ASSERT_BEFORE'+[Environment]::NewLine)
++    if(($events -join '|') -cne $expected){[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_EVENT_POPULATION_ASSERT_FAILURE_TRUE'+[Environment]::NewLine);throw 'fixture_event_population_wrong'}
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_EVENT_POPULATION_ASSERT_AFTER'+[Environment]::NewLine)
+     $expectedAttempts=if($mode -in @('preconsent_cancel','preflight_cancel')){0}else{1}
+-    if($probe.Attempts -ne $expectedAttempts -or @($probe.FactoryCalls|Where-Object {$_ -eq 'CREATE'}).Count -ne $expectedAttempts){throw 'duplicate_fixture_creation'}
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_ATTEMPT_POPULATION_ASSERT_BEFORE'+[Environment]::NewLine)
++    if($probe.Attempts -ne $expectedAttempts -or @($probe.FactoryCalls|Where-Object {$_ -eq 'CREATE'}).Count -ne $expectedAttempts){[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_ATTEMPT_POPULATION_ASSERT_FAILURE_TRUE'+[Environment]::NewLine);throw 'duplicate_fixture_creation'}
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_ATTEMPT_POPULATION_ASSERT_AFTER'+[Environment]::NewLine)
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_BEFORE_RECORD_ADD'+[Environment]::NewLine)
+     $records.Add(@{case=$mode;pass=$true;fixture_stages=$probe.FactoryCalls.ToArray()
+         fixture_events=$events;actual_Docker_events='NOT_RUN';fixture_attempts=$probe.Attempts
+         close_deferred=$probe.CloseDeferred;escape_dispatch_ms=$probe.CloseMs;sixty_second_warning=$probe.Warning
+@@ -241,12 +284,17 @@
+         emergency_close_max_ms=$probe.EmergencyCloseMs;emergency_escape_dispatch_max_ms=$probe.EmergencyEscapeMs
+         historical_UNKNOWN_after_release=$probe.UnknownAfterRelease
+         timer_deliveries=$probe.Ticks;zero_Read_login_browser_token_clipboard=$true})
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_AFTER_RECORD_ADD'+[Environment]::NewLine)
+     # Persist partial proof; a later failure must not erase earlier case facts.
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_BEFORE_PARTIAL_RESULT_WRITE'+[Environment]::NewLine)
+     @{outcome='PARTIAL_SYNTHETIC_GUI';results=$records.ToArray()}|ConvertTo-Json -Depth 10|
+         Set-Content -LiteralPath (Join-Path $Root 'partial-result.json')
++    [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_AFTER_PARTIAL_RESULT_WRITE'+[Environment]::NewLine)
+ }
++[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_BEFORE_FINAL_RESULT_WRITE'+[Environment]::NewLine)
+ @{outcome=if($gateFailure){'HOLD_GATE_CHANGED_STOPPED'}else{'PASS_SCOPED_SYNTHETIC_GUI'}
+     results=$records.ToArray();copied8_sha256=$map;fixture_source_sha256=$hashes
+     desktop_predicate_bypassed=$false;production_source_changed=$false
+     WSH_entry='NOT_RUN; independent branch required before executing a modified bundle'
+ }|ConvertTo-Json -Depth 10|Set-Content -LiteralPath (Join-Path $Root 'result.json')
++[IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-v2-private-v1\probe-v1\phases.txt','ORACLE_AFTER_FINAL_RESULT_WRITE'+[Environment]::NewLine)
