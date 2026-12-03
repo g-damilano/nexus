@@ -1,0 +1,3050 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_EARLY_CORE_BEFORE_BROAD_REGRESSION",
+  "parent": "7ec1d787f461b6544750b001ac1c639f6335f762",
+  "branch": "work/management-events-core-v1",
+  "package_population": 93,
+  "previous_population": 92,
+  "new_paths": [
+    "nexus/management/events.py"
+  ],
+  "changed_old_paths": [
+    "nexus/management/server.py"
+  ],
+  "unchanged_old_paths": 91,
+  "all_binary_mirrors_equal": true,
+  "raw_LF_package_sha256": {
+    "nexus/cli.py": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2",
+    "nexus/config.py": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+    "nexus/connection_pool.py": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450",
+    "nexus/logger.py": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+    "nexus/log_compat.py": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659",
+    "nexus/nexus_config.sample.json": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed",
+    "nexus/runtime.py": "b4ef92a4daac29f0d6cbc19cbbbcbb677cfdaa3a5d0f0ee2693860a011747f92",
+    "nexus/runtime_config.py": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+    "nexus/runtime_service.py": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a",
+    "nexus/testing_cli.py": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee",
+    "nexus/vpn_loader.py": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0",
+    "nexus/__init__.py": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+    "nexus/controllers/base_controller.py": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805",
+    "nexus/controllers/connection_controller.py": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a",
+    "nexus/controllers/transaction_controller.py": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757",
+    "nexus/controllers/__init__.py": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561",
+    "nexus/database/db_handler.py": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545",
+    "nexus/debug/connection_flow_tracer.py": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85",
+    "nexus/debug/__init__.py": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a",
+    "nexus/executors/base_executor.py": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+    "nexus/executors/connection_executor.py": "ee85d3b11421b46176532ba47d1555b6028ab48466bb46d7b9c9632416e20019",
+    "nexus/executors/transaction_executor.py": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e",
+    "nexus/executors/__init__.py": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f",
+    "nexus/management/accounts.py": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+    "nexus/management/archive_custody.py": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0",
+    "nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+    "nexus/management/configuration.py": "6c6d7041189dfff07275abf81829887fec2cb521945cda4b83b163cee4dff5b2",
+    "nexus/management/container_transport.py": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+    "nexus/management/diagnostics.py": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+    "nexus/management/diagnostic_history.py": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+    "nexus/management/events.py": "6164e6fd14e96419f670b844d6a03ebe9819d2db59591236fc63d28ab0247d23",
+    "nexus/management/history_recovery.py": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+    "nexus/management/integration.py": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+    "nexus/management/namespace_probe.py": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064",
+    "nexus/management/namespace_worker.py": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+    "nexus/management/probe_broker.py": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+    "nexus/management/probe_custody.py": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+    "nexus/management/probe_service.py": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+    "nexus/management/probe_socket.py": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+    "nexus/management/probe_supervisor.py": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9",
+    "nexus/management/profile_library.py": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+    "nexus/management/qualification.py": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+    "nexus/management/runtime_adapter.py": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f",
+    "nexus/management/server.py": "c6fdca994b44e504e9ac9e0a64115493801aa3c52917cd37d33f297c8725a32f",
+    "nexus/management/service_control.py": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+    "nexus/management/service_packaging.py": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+    "nexus/management/__init__.py": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+    "nexus/observability/metrics_server.py": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c",
+    "nexus/observability/prometheus.py": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532",
+    "nexus/observability/__init__.py": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906",
+    "nexus/proxy/proxy_controller.py": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208",
+    "nexus/proxy/proxy_executor.py": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea",
+    "nexus/proxy/proxy_listener.py": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3",
+    "nexus/proxy/__init__.py": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf",
+    "nexus/tracers/base_tracer.py": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457",
+    "nexus/tracers/connection_tracer.py": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f",
+    "nexus/tracers/transaction_tracer.py": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988",
+    "nexus/tracers/__init__.py": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2",
+    "nexus/utilities/config_tools.py": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306",
+    "nexus/utilities/credentials_store.py": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2",
+    "nexus/utilities/endpoint_selection.py": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c",
+    "nexus/utilities/logger.py": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+    "nexus/utilities/profile_inventory.py": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+    "nexus/utilities/secrets.py": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb",
+    "nexus/utilities/secret_tools.py": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8",
+    "nexus/utilities/vpn_populator.py": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2",
+    "nexus/utilities/vpn_registry.py": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+    "nexus/utilities/__init__.py": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e",
+    "nexus/utils/async_tools.py": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278",
+    "nexus/utils/credentials_store.py": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a",
+    "nexus/utils/policies.py": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e",
+    "nexus/utils/structured_error.py": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a",
+    "nexus/utils/vpn_populator.py": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f",
+    "nexus/utils/vpn_registry.py": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259",
+    "nexus/utils/vpn_scoring.py": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab",
+    "nexus/utils/__init__.py": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69",
+    "nexus/wrappers/base_wrapper.py": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad",
+    "nexus/wrappers/https_wrapper.py": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584",
+    "nexus/wrappers/http_wrapper.py": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30",
+    "nexus/wrappers/__init__.py": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1",
+    "nexus/management/service_assets/nexus-management.service": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783",
+    "nexus/management/service_assets/nexus-probe.service": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c",
+    "nexus/management/service_assets/nexus-probe.socket": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59",
+    "nexus/management/service_assets/nexus.sysusers": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+    "nexus/management/service_assets/probe-policy.disabled.json": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f",
+    "nexus/management/service_assets/service-contract.json": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd",
+    "nexus/management/static/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "nexus/management/static/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "nexus/management/static/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "nexus/management/static/index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "nexus/management/static/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "nexus/management/static/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "nexus/management/static/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "all5_console_entries": {
+    "nexus-runtime": "nexus.runtime_service:main",
+    "nexus-config": "nexus.utilities.config_tools:main",
+    "nexus-secrets": "nexus.utilities.secret_tools:main",
+    "nexus-diagnostics": "nexus.testing_cli:main",
+    "nexus-management": "nexus.management.bootstrap:main"
+  },
+  "core_files": [
+    "tests/test_management_events.py",
+    "tests/test_management_events_http.py",
+    "tests/test_management_server.py",
+    "tests/test_management_service_control_http.py"
+  ],
+  "core_population": {
+    "new": 93,
+    "unchanged_protection_control": 112,
+    "total": 205
+  },
+  "source_files_sha256": {
+    "tests/test_management_events.py": "8e7018899d14c6a871d6715eead148380f078e640d7ef45da489c2e54a47bbcc",
+    "tests/test_management_events_http.py": "c9b46def11e24dbaaac2cc00d79e40a50451352c2166197c66670c67003d7f96",
+    "tests/test_management_server.py": "df88bd9f55334fb81966c642dddeb60c3d2108568c755fb2cf600c5c1bd4a515",
+    "tests/test_management_service_control_http.py": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+    "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "scripts/egress_diagnostic_test_cleanup.py": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+    "scripts/management_events_installed_core.py": "c3a47587cf6aaeed0ee17d892113ee6fafaa1e6a652e24bb62cd3767d51fb02c"
+  },
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -P scripts/safe_pytest.py tests/test_management_events.py tests/test_management_events_http.py tests/test_management_server.py tests/test_management_service_control_http.py -p scripts.egress_diagnostic_test_cleanup -o cache_dir=G:/NexusQualification/management-events-core-runtime/cache/core -o addopts= -v -ra --tb=short",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "versions": {
+      "aiohttp": "3.14.5",
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0",
+      "setuptools": "NOT_INSTALLED_IN_TEST_INTERPRETER"
+    },
+    "PYTHONPATH": "G:\\NexusQualification\\management-events-core-v1",
+    "LOCALAPPDATA": "G:\\NexusQualification\\management-events-core-runtime",
+    "TEMP": "G:\\NexusQualification\\management-events-core-runtime\\tmp",
+    "TMP": "G:\\NexusQualification\\management-events-core-runtime\\tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "attempts": [
+    {
+      "name": "baseline",
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\baseline.log",
+      "sha256": "9f1e64342701a2839ed655d221fada205d0cdea220492a114268b7950cc10112",
+      "summary": "112 passed in 17.24s",
+      "exit": 0,
+      "guard_events": [],
+      "nodes": [
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_minimal_public_health_and_shell_protected_apis",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_login_cookie_empty_state_inventory_and_logout",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[attacker.test:8765-http://127.0.0.1:8765-headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[localhost:8765-http://127.0.0.1:8765-headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-https://evil.example-headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-null-headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_real_inventory_and_guided_create_edit_revision_conflict",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_auth_expiry_rate_limit_restart_and_redacted_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_security_headers_and_generic_unexpected_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_console_entrypoint_delegates_without_launching",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_service_identity_pattern_escapes_literal_hyphen",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_status_never_infers_availability_from_saved_applied_revision",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_canonical_visual_assets_are_public_but_no_private_files_are_served",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_snapshot_requires_auth_and_status_contract_is_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_control_error_protocol",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_factory_receives_canonical_store_and_rejects_different_store",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_application_has_no_runtime_binding_or_startup",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[True]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]",
+          "outcome": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "core-attempt1",
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\core-attempt1.log",
+      "sha256": "42c85d49147c09f2ae01cd971ff54b0577a30cc14d3a15e6c55c695111f76f83",
+      "summary": "191 passed, 1 warning in 19.61s",
+      "exit": 0,
+      "guard_events": [],
+      "nodes": [
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_exact_schema_UTC_monotonic_sequence_and_defensive_copy",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_512_retention_page_limit_eviction_and_current_cursor",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_restart_new_generation_discloses_gap_even_empty",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_combined_canonical_service_severity_time_pagination_no_loss",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters9]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters10]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters11]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters12]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters13]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters14]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters15]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters16]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters17]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters18]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters19]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters20]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters21]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters22]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters23]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters24]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters25]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters26]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_future_current_generation_cursor_is_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[../secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[https://secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[SECRET]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_append_failure_is_delivery_loss_not_operation_failure",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[secret-saved-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-secret-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-True-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-600-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[action-applied-200-secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_no_query_credentials_no_mutation_CSRF_regression_no_poll_feedback",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_delivery_failure_preserves_exact_result_no_operation_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[allowed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[denied]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[failed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_minimal_public_health_and_shell_protected_apis",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_login_cookie_empty_state_inventory_and_logout",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[attacker.test:8765-http://127.0.0.1:8765-headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[localhost:8765-http://127.0.0.1:8765-headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-https://evil.example-headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-null-headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_real_inventory_and_guided_create_edit_revision_conflict",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_auth_expiry_rate_limit_restart_and_redacted_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_security_headers_and_generic_unexpected_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_console_entrypoint_delegates_without_launching",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_service_identity_pattern_escapes_literal_hyphen",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_status_never_infers_availability_from_saved_applied_revision",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_canonical_visual_assets_are_public_but_no_private_files_are_served",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_snapshot_requires_auth_and_status_contract_is_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_control_error_protocol",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_factory_receives_canonical_store_and_rejects_different_store",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_application_has_no_runtime_binding_or_startup",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[True]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]",
+          "outcome": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "core-attempt2",
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\core-attempt2.log",
+      "sha256": "4473a1bd6dce88035ecf12150dcb1e68019a65630532f0ec7bd050da4461361b",
+      "summary": "201 passed, 1 warning in 20.48s",
+      "exit": 0,
+      "guard_events": [],
+      "nodes": [
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_exact_schema_UTC_monotonic_sequence_and_defensive_copy",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_512_retention_page_limit_eviction_and_current_cursor",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_restart_new_generation_discloses_gap_even_empty",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_combined_canonical_service_severity_time_pagination_no_loss",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters9]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters10]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters11]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters12]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters13]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters14]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters15]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters16]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters17]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters18]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters19]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters20]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters21]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters22]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters23]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters24]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters25]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters26]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_future_current_generation_cursor_is_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[../secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[https://secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[SECRET]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_append_failure_is_delivery_loss_not_operation_failure",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[secret-saved-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-secret-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-True-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-600-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[action-applied-200-secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_no_query_credentials_no_mutation_CSRF_regression_no_poll_feedback",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_delivery_failure_preserves_exact_result_no_operation_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_record_wrapper_failure_also_cannot_change_operation_response",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_cancellation_is_uncertain_no_invented_HTTP_result_or_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_duplicate_filter_headers_and_authenticated_empty_origin_still_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[error_details]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[raw_duplicate]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[oversize_body]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[malicious_id]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[secret_alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[body_fields]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[allowed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[denied]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[failed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_minimal_public_health_and_shell_protected_apis",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_login_cookie_empty_state_inventory_and_logout",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[attacker.test:8765-http://127.0.0.1:8765-headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[localhost:8765-http://127.0.0.1:8765-headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-https://evil.example-headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-null-headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_real_inventory_and_guided_create_edit_revision_conflict",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_auth_expiry_rate_limit_restart_and_redacted_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_security_headers_and_generic_unexpected_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_console_entrypoint_delegates_without_launching",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_service_identity_pattern_escapes_literal_hyphen",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_status_never_infers_availability_from_saved_applied_revision",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_canonical_visual_assets_are_public_but_no_private_files_are_served",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_snapshot_requires_auth_and_status_contract_is_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_control_error_protocol",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_factory_receives_canonical_store_and_rejects_different_store",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_application_has_no_runtime_binding_or_startup",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[True]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]",
+          "outcome": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "core-final",
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\core-final.log",
+      "sha256": "6f8aeaddb488de1fcc59882a6df2c7e509872eb657e02d0fc93699347a7e8f75",
+      "summary": "205 passed, 1 warning in 28.50s",
+      "exit": 0,
+      "guard_events": [],
+      "nodes": [
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_exact_schema_UTC_monotonic_sequence_and_defensive_copy",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_512_retention_page_limit_eviction_and_current_cursor",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_restart_new_generation_discloses_gap_even_empty",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_combined_canonical_service_severity_time_pagination_no_loss",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters9]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters10]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters11]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters12]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters13]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters14]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters15]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters16]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters17]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters18]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters19]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters20]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters21]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters22]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters23]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters24]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters25]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters26]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_future_current_generation_cursor_is_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[../secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[https://secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[SECRET]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_append_failure_is_delivery_loss_not_operation_failure",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[secret-saved-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-secret-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-True-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-600-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[action-applied-200-secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_no_query_credentials_no_mutation_CSRF_regression_no_poll_feedback",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_delivery_failure_preserves_exact_result_no_operation_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_record_wrapper_failure_also_cannot_change_operation_response",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_cancellation_is_uncertain_no_invented_HTTP_result_or_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_duplicate_filter_headers_and_authenticated_empty_origin_still_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[error_details]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[raw_duplicate]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[oversize_body]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[malicious_id]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[secret_alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[body_fields]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_bounded_export_eviction_filters_and_GET_do_not_touch_state_or_control",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[SECRET_ALIAS_CANARY]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[../private-secret-alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[private-secret-aliasprivate-secret-aliasprivate-secret-aliasprivate-secret-alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[allowed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[denied]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[failed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_minimal_public_health_and_shell_protected_apis",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_login_cookie_empty_state_inventory_and_logout",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[attacker.test:8765-http://127.0.0.1:8765-headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[localhost:8765-http://127.0.0.1:8765-headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-https://evil.example-headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-null-headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_real_inventory_and_guided_create_edit_revision_conflict",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_auth_expiry_rate_limit_restart_and_redacted_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_security_headers_and_generic_unexpected_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_console_entrypoint_delegates_without_launching",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_service_identity_pattern_escapes_literal_hyphen",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_status_never_infers_availability_from_saved_applied_revision",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_server.py::test_canonical_visual_assets_are_public_but_no_private_files_are_served",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_snapshot_requires_auth_and_status_contract_is_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_control_error_protocol",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_factory_receives_canonical_store_and_rejects_different_store",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_application_has_no_runtime_binding_or_startup",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[True]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-core-v1\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]",
+          "outcome": "PASSED"
+        }
+      ]
+    }
+  ],
+  "retained_warning": "aiohttp NotAppKeyWarning for request-local context; no event payload; no suppression/minimum-dependency API change",
+  "capacity_failure": "First metadata receipt generation stopped on absent setuptools in F: test interpreter; no file written/test result changed. Recovered missing metadata explicitly; use already existing isolated G: build environment, no new dependency installation.",
+  "method_custody": {
+    "CALR_ROUTE.txt": "83d9410b32d72007ebfbebbfc4a6c2522b4e7a8668571167f543f5ede375e356",
+    "directive.md": "8e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7",
+    "INTERPRET_candidate.txt": "7a17022fc58c7fe5799780ffd40a8b089f927862d22ce5d858d437c5af3caa79",
+    "KICE_candidate.txt": "1ac44a1d874a4498b2f81fdfcd6cd7a11fa82c2d57aa0798eee3deb3740a391d",
+    "RVR_CALR.txt": "5bcc07269c9c5b47d654d14c553de8ad4ceae1fd7f4e93b0b5086a828e3172eb"
+  },
+  "limitations": [
+    "Backend management operation events only; full D02/A07 UI/runtime event scope HOLD",
+    "Safe canonical service IDs are authorized configuration data; secrets intentionally used as otherwise valid canonical names cannot be identified semantically; unsafe/unknown/private aliases omitted",
+    "No actual VPN/process/network/listener; real aiohttp dispatch and synthetic trusted adapter/proof only",
+    "No frontend/runtime/egress/configuration/control/namespace/account/logger/history policy changes",
+    "No broad/full2539/1194/native114/browser/Docker replay; parent review/integration/publication pending",
+    "G00/native/full product/human/ordinary installation/live/G16 remote/G17 full assurance holds separate"
+  ]
+}
