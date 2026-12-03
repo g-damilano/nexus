@@ -1,0 +1,69 @@
+{
+  "source_commit": "94a0bebbda070130f2d5ab4a26207615059c7e62",
+  "image": "sha256:608e51c96151e1a9745ddde6dbf5e5e0faf774551fcd2eef15b5a61b7007847d",
+  "base_image": "sha256:0ffe213f7b337edc40c490acece455d5efe87f70fc93db2a74c52510dfbdebfa",
+  "wheel_sha256": "0dd079f2efb96ed9d17ba24a1e97898f4354acbd0501f6ff5e80a8e10476e703",
+  "source_pyproject_sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec",
+  "offline_derivative_build": true,
+  "installed_package_file_count": 92,
+  "all_92_after_ui_equal": true,
+  "all_five_after_ui_equal": true,
+  "port": 18772,
+  "actual_create_edit": {
+    "scope": "Stage03 installed Docker GUI desired intent; synthetic only",
+    "source_commit": "94a0bebbda070130f2d5ab4a26207615059c7e62",
+    "image": "sha256:608e51c96151e1a9745ddde6dbf5e5e0faf774551fcd2eef15b5a61b7007847d",
+    "outcome": "PASS",
+    "phase": "complete",
+    "runtime_applied": false,
+    "protected_state_and_old_services_preserved": true,
+    "persisted_service": {
+      "service_id": "service-1",
+      "port": 8001,
+      "endpoint_ids": [
+        "Qualification:endpoint",
+        "Secondary:secondary"
+      ],
+      "desired_revision": 2
+    },
+    "actual_http_mutations": [
+      {
+        "method": "POST",
+        "path": "/api/services",
+        "status": 200,
+        "body": {
+          "expected_revision": "68fe2ac5837eccbf10bccad34d59ec27edaa908fb5fc9a04ce40c27c1108d6db",
+          "service_id": "service-1",
+          "port": 8000,
+          "endpoint_ids": [
+            "Qualification:endpoint",
+            "Secondary:secondary"
+          ],
+          "region": "*"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/api/services",
+        "status": 200,
+        "body": {
+          "expected_revision": "c293db9e6914aa2ffba3c37d3097c621237a57ab6b184852c06f41cf749f6270",
+          "service_id": "service-1",
+          "port": 8001,
+          "endpoint_ids": [
+            "Qualification:endpoint",
+            "Secondary:secondary"
+          ],
+          "region": "*"
+        }
+      }
+    ],
+    "actual_browser_zoom_200": "PASS_SCOPED",
+    "report": "G:\\NexusQualification\\stage02-combined-ba6c58aca5b0\\AppData\\Temp\\opencode\\stage03-create-edit\\ui-report.json"
+  },
+  "actual_focused_zoom": "PASS_SCOPED",
+  "build_script_sha256": "1d3d43122b3a81b50696ee36f945d0888539e64b8c8fd6558b54014b46b76da2",
+  "actual_ui_driver_sha256": "c8e4ad72529fc57e4dabd00732310c983564e067f21bc08c4cc16b332469ed10",
+  "scope": "Actual stage03 installed management-only Docker; no VPN",
+  "private_stage": "G:\\NexusQualification\\stage02-combined-ba6c58aca5b0"
+}

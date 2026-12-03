@@ -1,0 +1,8 @@
+{
+  "scope": "Actual installed stage02 + repaired-entry Docker UI; synthetic desired intent; no VPN",
+  "image": "sha256:608e51c96151e1a9745ddde6dbf5e5e0faf774551fcd2eef15b5a61b7007847d",
+  "source_commit": "94a0bebbda070130f2d5ab4a26207615059c7e62",
+  "outcome": "FAIL",
+  "phase": "second-synthetic-location",
+  "failure_type": "HTTPError"
+}

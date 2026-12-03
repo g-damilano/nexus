@@ -57,6 +57,14 @@ The wrapper reuses the same guarded
 genuine-zoom runner; installed candidate execution remains NOT_RUN. This is
 neither E01–E04 acceptance nor focused-editor completion.
 
+**Stage-03 implemented candidate:** [combined artifact checkpoint](ux-stage03-integration-checkpoint-20261203.md).
+Focused overview/editor/library, protected Back/Resume draft and central
+authorization-loss clearing are implemented. Producer1194 installed/394 scoped
+tests and actual combined Docker mixed-location create/edit, persisted intent
+and genuine editor/library200% zoom pass in bounded synthetic scope.
+Independent final11 pass. E01–E04 remain HOLD pending full integrated
+regression; stage05 reconciliation is not delivered.
+
 **Combined stage-01 frontier:** [projection/control integration](ux-stage01-integration-20261203.md).
 The repaired UX owner source, Docker management transport and Linux fixture
 correction are integrated at `c74c543ee9200582b2ff2d1b6a5c1245f13f3a55`
