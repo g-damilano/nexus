@@ -1,0 +1,287 @@
+{
+  "outcome": "PASS_SCOPED_EARLY_ONLY_NOT_CREATION_READINESS",
+  "base": "2dd0bb1b5f50020f0d2fc79211bcb4192676f1f1",
+  "package": {
+    "base": "2dd0bb1b5f50020f0d2fc79211bcb4192676f1f1",
+    "directory": "G:\\NexusQualification\\creation-candidate-private-v1\\frozen-package-v2\\Create Nexus",
+    "archive": "G:\\NexusQualification\\creation-candidate-private-v1\\frozen-package-v2\\Create Nexus source.zip",
+    "zip_sha256": "d54e020376292328525f2916a1b421ec4503aace325fff96fc091098b654d37a",
+    "manifest_sha256": "dc2a2b8274ad1dad5e750d1ed1f9f303cdf7d78979a69cad64a32987fb87d2be",
+    "source": {
+      "CreateNexus.ps1": {
+        "path": "scripts/creation-v1/CreateNexus.ps1",
+        "blob": "644701b28e82a8d56a6e98b2d5fc5791add4c709",
+        "sha256": "c136a24a4503e4ca5cd089bf518deae25169fa2681ecca7ce143e182224891ff"
+      },
+      "CreationLibrary.ps1": {
+        "path": "scripts/creation-v1/CreationLibrary.ps1",
+        "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+        "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+      },
+      "CreationNative.cs": {
+        "path": "scripts/creation-v1/CreationNative.cs",
+        "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+        "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+      },
+      "CreationChecks.ps1": {
+        "path": "scripts/creation-v1/CreationChecks.ps1",
+        "blob": "ca73cf57c948299c50a7b877087823eb156711c9",
+        "sha256": "3047ba6b631695d33d84df9c208b6e4b2146e1f3e70656953c54ad3c08fc4591"
+      },
+      "LaunchCreate.vbs": {
+        "path": "scripts/creation-v1/LaunchCreate.vbs",
+        "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+        "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+      },
+      "FirstAccess.ps1": {
+        "path": "scripts/first-access-v1/FirstAccess.ps1",
+        "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+        "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+      },
+      "NativeFirstAccess.cs": {
+        "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+        "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+        "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+      },
+      "New-FirstAccessCandidate.ps1": {
+        "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+        "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+        "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+      },
+      "LaunchFirstAccess.vbs": {
+        "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+        "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+        "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+      },
+      "Manage-NexusManagementCandidate.ps1": {
+        "path": "scripts/Manage-NexusManagementCandidate.ps1",
+        "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+        "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+      },
+      "Start-NexusManagementCandidate.ps1": {
+        "path": "scripts/Start-NexusManagementCandidate.ps1",
+        "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+        "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+      },
+      "tokens.css": {
+        "path": "docs/web-control-centre/design-system/tokens.css",
+        "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+        "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "nexus-mark.svg": {
+        "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+        "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+        "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    }
+  },
+  "source_tests": {
+    "scripts/creation-v1/CreateNexus.ps1": {
+      "sha256": "c136a24a4503e4ca5cd089bf518deae25169fa2681ecca7ce143e182224891ff",
+      "blob": "644701b28e82a8d56a6e98b2d5fc5791add4c709"
+    },
+    "scripts/creation-v1/CreationChecks.ps1": {
+      "sha256": "3047ba6b631695d33d84df9c208b6e4b2146e1f3e70656953c54ad3c08fc4591",
+      "blob": "ca73cf57c948299c50a7b877087823eb156711c9"
+    },
+    "scripts/creation-v1/CreationLibrary.ps1": {
+      "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a",
+      "blob": "3a5da78352fd5e114634a7217cbb80405a93417f"
+    },
+    "scripts/creation-v1/CreationNative.cs": {
+      "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5",
+      "blob": "fb022e99d7642182d81950da999e59b8c423327f"
+    },
+    "scripts/creation-v1/LaunchCreate.vbs": {
+      "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6",
+      "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c"
+    },
+    "scripts/package_creation_candidate.py": {
+      "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+      "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+    },
+    "tests/creation_candidate_early.ps1": {
+      "sha256": "6547b268a28f5f77a0252eb7ef8c8118e0b367688e88fc199d6c2cfa1097c8be",
+      "blob": "13b209be2b5624ce8e25452d50872b0cd09a42d8"
+    }
+  },
+  "prior_frozen_package": {
+    "base": "2dd0bb1b5f50020f0d2fc79211bcb4192676f1f1",
+    "directory": "G:\\NexusQualification\\creation-candidate-private-v1\\frozen-package-v1\\Create Nexus",
+    "archive": "G:\\NexusQualification\\creation-candidate-private-v1\\frozen-package-v1\\Create Nexus source.zip",
+    "zip_sha256": "e52e4479f6b7f7625108184563af7f26c597b7bc8e1f657fe1a57dc71c2d20a3",
+    "manifest_sha256": "18ae2c1c302480abadc556247c6f637abb5b4c16fcc3d31645f94ef641578f18",
+    "source": {
+      "CreateNexus.ps1": {
+        "path": "scripts/creation-v1/CreateNexus.ps1",
+        "blob": "ff9c4851769f99b768ef482d8942173adf005324",
+        "sha256": "84c3b0ba7c12993c201adf6250749247c09be529922ccb6db15a37e248379b5a"
+      },
+      "CreationLibrary.ps1": {
+        "path": "scripts/creation-v1/CreationLibrary.ps1",
+        "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+        "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+      },
+      "CreationNative.cs": {
+        "path": "scripts/creation-v1/CreationNative.cs",
+        "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+        "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+      },
+      "CreationChecks.ps1": {
+        "path": "scripts/creation-v1/CreationChecks.ps1",
+        "blob": "ca73cf57c948299c50a7b877087823eb156711c9",
+        "sha256": "3047ba6b631695d33d84df9c208b6e4b2146e1f3e70656953c54ad3c08fc4591"
+      },
+      "LaunchCreate.vbs": {
+        "path": "scripts/creation-v1/LaunchCreate.vbs",
+        "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+        "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+      },
+      "FirstAccess.ps1": {
+        "path": "scripts/first-access-v1/FirstAccess.ps1",
+        "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+        "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+      },
+      "NativeFirstAccess.cs": {
+        "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+        "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+        "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+      },
+      "New-FirstAccessCandidate.ps1": {
+        "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+        "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+        "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+      },
+      "LaunchFirstAccess.vbs": {
+        "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+        "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+        "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+      },
+      "Manage-NexusManagementCandidate.ps1": {
+        "path": "scripts/Manage-NexusManagementCandidate.ps1",
+        "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+        "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+      },
+      "Start-NexusManagementCandidate.ps1": {
+        "path": "scripts/Start-NexusManagementCandidate.ps1",
+        "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+        "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+      },
+      "tokens.css": {
+        "path": "docs/web-control-centre/design-system/tokens.css",
+        "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+        "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "nexus-mark.svg": {
+        "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+        "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+        "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    }
+  },
+  "first_freeze_state": "FROZEN_UNEXECUTED",
+  "final_freeze_state": "FROZEN_UNEXECUTED",
+  "prerequisites_before_execution": {
+    "native_compile": true,
+    "actual_docker_calls": 0,
+    "desktop_sta": true,
+    "ps_version": "5.1.26100.9818",
+    "actual_port_bindings": 0,
+    "outcome": "PREREQUISITES_PASS",
+    "no_state_or_token_operations": true,
+    "parse_errors": 0
+  },
+  "first_failure": {
+    "type": "DRIVER_SETUP",
+    "code": "fresh_g_test_root_required",
+    "cause": "Driver passed G:/ spelling to strict native G:\\ gate",
+    "test_cases_or_children_executed": 0,
+    "source_changed": false,
+    "private_log": "G:\\NexusQualification\\creation-candidate-private-v1\\early-v1.log"
+  },
+  "first_completed_small_cohort": {
+    "broad_gui_custody_fault_matrix": "HELD_FOR_INDEPENDENT_REVIEW",
+    "actual_docker_calls": 0,
+    "outcome": "PASS_SCOPED_EARLY_ONLY",
+    "production_preflight_creation_handoff": "NOT_RUN",
+    "token_browser_clipboard_calls": 0,
+    "results": [
+      {
+        "negative_controls": 5,
+        "case": "input",
+        "pass": true
+      },
+      {
+        "pass": true,
+        "case": "manifest_mismatch"
+      },
+      {
+        "case": "native_valid_and_dual_pipe_overflow_negative",
+        "pass": true,
+        "actual_owned_fixture_children": 2
+      },
+      {
+        "automatic_handoff_or_read": 0,
+        "fixture_attempt_writes": 1,
+        "fixture_creator_invocations": 1,
+        "case": "actual_form_synthetic_late_creation",
+        "pass": true,
+        "actual_docker_event_counts": "NOT_RUN",
+        "pending_close_deferred": true,
+        "pending_close_ms": 24,
+        "ui_timer_deliveries": 12
+      }
+    ]
+  },
+  "single_agent_source_review_delta": "Single-agent source review: stop UI polling timer on exceptional modal exit, retain native child registry",
+  "final_completed_small_cohort": {
+    "broad_gui_custody_fault_matrix": "HELD_FOR_INDEPENDENT_REVIEW",
+    "actual_docker_calls": 0,
+    "outcome": "PASS_SCOPED_EARLY_ONLY",
+    "production_preflight_creation_handoff": "NOT_RUN",
+    "token_browser_clipboard_calls": 0,
+    "results": [
+      {
+        "negative_controls": 5,
+        "case": "input",
+        "pass": true
+      },
+      {
+        "pass": true,
+        "case": "manifest_mismatch"
+      },
+      {
+        "case": "native_valid_and_dual_pipe_overflow_negative",
+        "pass": true,
+        "actual_owned_fixture_children": 2
+      },
+      {
+        "automatic_handoff_or_read": 0,
+        "fixture_attempt_writes": 1,
+        "fixture_creator_invocations": 1,
+        "case": "actual_form_synthetic_late_creation",
+        "pass": true,
+        "actual_docker_event_counts": "NOT_RUN",
+        "pending_close_deferred": true,
+        "pending_close_ms": 16,
+        "ui_timer_deliveries": 12
+      }
+    ]
+  },
+  "expected_healthy_docker_population_NOT_EXECUTED": {
+    "volume_create": 1,
+    "bridge_create": 1,
+    "container_create": 1,
+    "start": 1
+  },
+  "actual_docker_http_port_binding_calls": 0,
+  "actual_native_fixture_processes_per_completed_cohort": 2,
+  "production_creator_preflight_handoff_WSH_entry": "NOT_RUN",
+  "private_root": "G:\\NexusQualification\\creation-candidate-private-v1",
+  "independent_review": "REQUESTED_NOT_PERFORMED",
+  "fault_matrix_keyboard_accessibility_DPI_resize": "HELD",
+  "policy": "No new actual lab/state calls or token/browser/clipboard. Core unchanged, including existing exact-owned failure Stop and CLI timeout policy.",
+  "source_of_trust": "Locally Git-byte-verified frozen source ZIP/directory; unsigned manifest is not publisher authentication",
+  "release_installer_distribution_live_native_method_full_product": "HELD",
+  "raw_private_logs_or_app_secrets_published": false
+}
