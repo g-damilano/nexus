@@ -1,0 +1,74 @@
+{
+  "source_commit": "3ae89c1c359fb23774a217fbe3be4b08424a55fd",
+  "application": "f182380e8bbc2a5b67b06ae48e0d2207a0ed6be9",
+  "scope": "Parent actual installed management-only Docker create/edit/persisted intent/genuine zoom; synthetic fixtures, no VPN",
+  "image": "sha256:a99d451d26296c521a6d7395c8d513201864cd8a093518b7be854a5e8e5a29c5",
+  "wheel_sha256": "fb386371674f2038b8218fc5dda188987dbb2d60aa19be995b0dce09d7d41940",
+  "base_image": "sha256:0ffe213f7b337edc40c490acece455d5efe87f70fc93db2a74c52510dfbdebfa",
+  "port": 18795,
+  "all92_files_all5_entries_exact_before_after": true,
+  "runtime_applied": false,
+  "canonical_app_sha256": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+  "files": [
+    {
+      "path": "installed-package-proof.json",
+      "sha256": "1f6ffff016553cb6369c03292b69d8d91ce20fcc6bd14b6da885621551441d4d",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "installed-package-proof-after.json",
+      "sha256": "97e901b5365b47f4399df64ea73a6f448035a1d0deba2b7c32190fab60f5323e",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "actual-ui-100-percent-control.png",
+      "sha256": "1e09f44a8e19a682e52f37bce468b2608dc805abc3bd897d11bbaba46275c24e",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "actual-ui-100-percent-status.png",
+      "sha256": "058f63e27697a15632d22863dcbcedddc71efb98f64202a29f574693b7d1a0ea",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "actual-ui-200-percent-control.png",
+      "sha256": "08d24e27f6d37e07af26d458fa9cf0a000adf19c6d6a949b2f71f43eb28a5627",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "actual-ui-200-percent-status.png",
+      "sha256": "ab6e68befd25f41f0d9982c46bff4364d29bc712e1b8aa0924e690a9876706e5",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "actual-ui.json",
+      "sha256": "19683e577fd0fed69e50d5c96d6fbbf417464b3ca574aecf0e6e5620ced5b85d",
+      "exact_original_bytes": false,
+      "restricted_original_sha256": "fdc8af04a55a221505eb6931b381ba1237bb7d05ec1b330aff5e9692d9949ff1",
+      "only_withheld_fields": {
+        "config_revision_fingerprints": 2,
+        "incarnation": 1
+      },
+      "preserved": "All original proof-match/HTTP/membership/persistence/zoom/guard predicates unchanged"
+    },
+    {
+      "path": "persisted-ui-state.json",
+      "sha256": "f0c7a1233080fb1c78a3df55a4c5672f0bdb52201917ae568b77935d841368ff",
+      "exact_original_bytes": false,
+      "restricted_original_sha256": "35fa141c50a67181b0863f0ae8e5ea986afa70c1b1db07222a479f36250a59da",
+      "only_withheld_fields": {
+        "config_revision_fingerprints": 2,
+        "incarnation": 1
+      },
+      "preserved": "All original proof-match/HTTP/membership/persistence/zoom/guard predicates unchanged"
+    },
+    {
+      "path": "qualify-a01-combined-ui.py",
+      "sha256": "07c65cb7b20d0640202ccd37b3bd294ea222778db0fed85330c606f3a4e36c50",
+      "exact_original_bytes": true
+    }
+  ],
+  "inherited_exact_driver_dependencies": "../ux-remediation/stage07/integration-container/{qualify-stage03-combined-ui.py,qualify-stage06-combined-ui.py,build-stage02-combined.py}; original proof-aware Stage05 helper is unchanged/pinned by those drivers",
+  "first_failure": "Pre-Docker assertion used working hash0710; explicit correction saved in ../a01-candidate-v1/hash-annotation-correction.json; zero Docker operations before corrected call",
+  "privacy": "Only synthetic labels and declared redacted derivatives; no raw token/session/config/key/instance/history fingerprints/private Docker or browser logs/profile"
+}

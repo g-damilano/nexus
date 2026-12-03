@@ -1,0 +1,35 @@
+--- c340/nexus/runtime.py
++++ f182/nexus/runtime.py
+@@ -632,10 +632,20 @@
+                 if codes:
+                     dns_summary += f" [{', '.join(codes)}]"
+ 
+-            leak_summary = "clear"
++            verification = ConnectionExecutor._egress_verification(
++                leak_result.get("expected_ip"), leak_result.get("observed_ip"),
++                leak_result.get("probe_results") or [],
++            )
++            verified = (verification["identity_verified"] is True
++                        and leak_result.get("identity_verified") is True
++                        and all(key in leak_result and leak_result[key] == value
++                                for key, value in verification.items())
++                        and leak_result.get("leak_detected") is False
++                        and not leak_result.get("skipped"))
++            leak_summary = "identity_verified" if verified else "unverified"
+             if leak_result.get("leak_detected"):
+                 indicators = leak_result.get("indicators") or []
+-                leak_summary = (
++                leak_summary += ":" + (
+                     "indicators:" + ",".join(indicators)
+                     if indicators
+                     else "indicators_detected"
+@@ -663,6 +673,9 @@
+                 dns_used_fallback=dns_result.get("used_fallback"),
+                 leak_detected=leak_result.get("leak_detected"),
+                 leak_indicators=leak_result.get("indicators"),
++                egress_identity_verified=verified,
++                egress_binding_status=verification["binding_status"],
++                egress_verification_scope=verification["verification_scope"] if verified else "unverified_diagnostic",
+                 latency_ms=latency_result.get("latency_ms"),
+                 latency_success=latency_result.get("success"),
+                 latency_error=latency_result.get("error"),

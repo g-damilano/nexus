@@ -1,0 +1,24 @@
+{
+  "source": "prepare.py",
+  "source_sha256": "cde559c198536e58645e29fe7a37a078c073e7eb7c1daf005411967662b8ed73",
+  "line": 143,
+  "exception": "AssertionError",
+  "classification": "candidate identity pin mismatch",
+  "expected_app_sha256": "0710ba6ea91eda4e219d7e7e6f18a045b4500b7d28c11e3b691121e75d0beb5c",
+  "actual_app_sha256": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+  "Git_source_commit": "f182380e8bbc2a5b67b06ae48e0d2207a0ed6be9",
+  "Git_app_blob": "28ffa8fa34b2624860bf859ec8cce00f2b100fcc",
+  "expected_pin_not_relaxed": true,
+  "browser_backend_canary_execution": false,
+  "artifacts_before_failure": [
+    "custody-before.json",
+    "baseline/*",
+    "qualified/scripts/*",
+    "sampler.py",
+    "run-case.ps1",
+    "evaluate.py",
+    "test_oracles.py",
+    "adapter.diff"
+  ],
+  "no_semantic_product_counterexample_observed": true
+}

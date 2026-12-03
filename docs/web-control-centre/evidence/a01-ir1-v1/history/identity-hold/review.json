@@ -1,0 +1,74 @@
+{
+  "outcome": "HOLD_IDENTITY_MISMATCH__CANDIDATE_DOM_NOT_RUN",
+  "application": "f182380e8bbc2a5b67b06ae48e0d2207a0ed6be9",
+  "wheel_sha256": "7e84af630c8e7846d683e91b2c9ee0225424daabe36865123465f6c295331519",
+  "expected_app_sha256": "0710ba6ea91eda4e219d7e7e6f18a045b4500b7d28c11e3b691121e75d0beb5c",
+  "actual_app_sha256": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+  "Git_app_blob": "28ffa8fa34b2624860bf859ec8cce00f2b100fcc",
+  "actual_app_matches": [
+    "f182 Git src blob",
+    "f182 Git root blob via verified tree/raw proof",
+    "raw src/nexus",
+    "raw nexus historical mirror",
+    "wheel",
+    "installed",
+    "disposable build/src"
+  ],
+  "no_source_or_artifact_mutation": true,
+  "identity_evidence": "identity-failure.json",
+  "custody": {
+    "before_sha256": "8240e55595ee9a312bbee1834ed912b689170a495bbe074854a62b9abb73b8a1",
+    "after_sha256": "8240e55595ee9a312bbee1834ed912b689170a495bbe074854a62b9abb73b8a1",
+    "equal": true,
+    "raw2819_Git_blobs_verified": true,
+    "all92_source_root_wheel_install_build_src": true,
+    "entrypoints": 5,
+    "source_blob_proof_sha256": "3940b163f6a6fbf6c53b2349794cfeae396a6248deaaad5b9f20c8befb34b0c3",
+    "source_blob_proof_locator": "G:/NexusQualification/a01-runtime/source-blob-proof.json"
+  },
+  "baseline": {
+    "review_sha256": "8efc6699abff3d819a6ed83ec6462e21f1030d1c3ed382daab51e1aa2a903d74",
+    "oracle_sha256": "cd61ab6be09a6569ec5edc285d3ba4cdd14c7017902824a76f47bf9d221e3c43",
+    "frozen_population": "210 critical entries /42 composition entries /6 strict controls unchanged",
+    "no_new_interpretation": true
+  },
+  "candidate_population": {
+    "planned_paired_tasks": 6,
+    "completed_tasks": 0,
+    "critical_executed": 0,
+    "critical_not_run": 210,
+    "composition_executed": 0,
+    "composition_not_run": 42,
+    "strict_controls_executed": 0,
+    "strict_controls_not_run": 6,
+    "native_workflows": "NOT_RUN",
+    "served7_assets": "NOT_RUN",
+    "genuine_zoom": "NOT_RUN"
+  },
+  "staged_sources": {
+    "manifest": "staged-source-freeze.json",
+    "manifest_sha256": "2bd29742fe4658cd21b32952e32d69c020e83236058f1d9a4e5ddd05145da8e9",
+    "sampler_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+    "driver_sha256": "8920753c7031a866410634a0b049c47af0317bcc43db0cff02e7aefa0bce3512",
+    "unchanged_tests_sha256": "84e5b1fa88038cc773ff7cf174c89eab1907999d35753de37b66c641ddf6304f",
+    "unchanged_evaluator_sha256": "65bd7a602d11462ab5a9c455664372fa34b790edae85c28346e1922341cadcfc"
+  },
+  "preserved_failures": [
+    "preparation-first-failure.json: reviewer build-layout assumption, zero runtime/tests",
+    "identity-failure.json: immutable supplied AppSHA contradicts f182/wheel/raw/install bytes"
+  ],
+  "semantic_counterexample": "NONE OBSERVED; prerequisite custody pin mismatch, not a rendered product failure",
+  "source_review": {
+    "renderServices": "NOT_REVIEWED; stopped at exact app identity assertion",
+    "unchanged_policy_functions": "NOT_YET_VERIFIED",
+    "A05_runtime_executor_consumer_impact": "NOT_YET_ANALYZED; not assumed unchanged from c340"
+  },
+  "privacy": "Public source/package/Git hashes and fixed artifact paths only. No actual state, token/capability, protected fingerprints, browser profiles/downloads, encrypted bodies or private logs.",
+  "limits": [
+    "No production/test/oracle/guard edits",
+    "No other owner worktree/progress inspection",
+    "No broad suites/Docker/old labs/creation/VPN/live/global dependencies",
+    "No candidate pass claim; A01 and existing separate Q/H/native/live/logging holds remain"
+  ],
+  "next": "Confirm/correct the expected app SHA for this exact immutable f182/wheel tuple, or provide a new immutable artifact. No test execution, artifact substitution, polling or push while blocked."
+}

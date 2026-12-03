@@ -59,6 +59,27 @@
   },
   "scope": "Acceptance obligations with scoped stage00–06 execution records. PASS_SCOPED identifies named actual installed/test evidence, not human acceptance or full-product closure. Historical producer observations/failures/HOLDs remain recorded; current disposition is the linked execution_record. Promotion requires exact source/default-index publication. Stage06 L03 and stages07–09 remain NOT_RUN/HOLD. All cases critical to their stated scope.",
   "execution_records": {
+    "A01-INTEGRATED-20261204": {
+      "receipt": "../a01-qualified-20261204.md",
+      "paired_receipt": "../a01-paired-installed-20261204.md",
+      "application": "f182380e8bbc2a5b67b06ae48e0d2207a0ed6be9",
+      "artifact": "../evidence/a01-candidate-v1/candidate1-custody.json",
+      "canonical_app_sha256": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+      "parent_full_source": "b985f7c62a295e870d9133d38ade587fbee6496d",
+      "current_case_dispositions": {
+        "C01": "PASS_SCOPED expanded A01 explanation/unknown composition; original functional evidence/history retained",
+        "C03": "PASS_SCOPED distinct reasons, retained valid Stop, plan/cancel/confirm and peer scope preserved",
+        "S07": "PASS_SCOPED canonical action blockers/permissions unchanged, shared native visible explanations"
+      },
+      "independent": "Same six1/5/25 pairs:210 critical/42 composition/six strict controls pass;39 baseline composition failures corrected, all previous passes retained",
+      "independent_replay": "../evidence/a01-ir1-v1/REPLAY.md",
+      "parent_installed": "../evidence/a01-container-v1/qualification.json",
+      "full": "../evidence/a01-final-v1/execution.json",
+      "population": "../evidence/a01-final-v1/population-comparison.json",
+      "result": "2534 passed,5 skipped,4 deselected;all2539 previous selected semantic outcomes retained;zero guard events;raw2830 source paths/hashes unchanged postflight",
+      "publication": "Pending exact feature/default-index readback of this qualification packet; candidate source/artifact already verified at b985f7c6 and README-only main d30603d3",
+      "limits": "A02 and full D02/logging, human/Q, installation/live/native/full-product holds unchanged. Earlier currentness_record is a historical snapshot; only the named expanded A01 scopes close here."
+    },
     "UX-07-INTEGRATED-20261203": {
       "receipt": "../ux-stage07-qualified-20261203.md",
       "evidence_receipt": "../ux-stage07-integrated-20261203.md",

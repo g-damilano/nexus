@@ -1,0 +1,9 @@
+{
+  "scope": "Parent own cache contamination and exact source recovery, not untouched-source claim",
+  "cause": "Parent omitted explicit outside-source pytest cache_dir; pytest added .pytest_cache to frozen source",
+  "ownership": "Retained nodeids contains only the two parent original config-failure counterexamples",
+  "operation": "Moved only that owned .pytest_cache directory to parent observation source-cache-retained, preserving every cache byte; no delete/reset/other-owner source edit",
+  "all2756_original_files_and_hashes_match": true,
+  "extra_source_paths_after_recovery": [],
+  "future_requirement": "Every source replay must set -o cache_dir=<fresh G outside immutable source> before running"
+}

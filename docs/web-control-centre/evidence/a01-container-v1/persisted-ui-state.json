@@ -1,0 +1,74 @@
+{
+  "scope": "A01 installed Docker GUI desired intent; synthetic only",
+  "source_commit": "3ae89c1c359fb23774a217fbe3be4b08424a55fd",
+  "image": "sha256:a99d451d26296c521a6d7395c8d513201864cd8a093518b7be854a5e8e5a29c5",
+  "outcome": "PASS",
+  "phase": "complete",
+  "runtime_applied": false,
+  "protected_state_and_old_services_preserved": true,
+  "persisted_service": {
+    "service_id": "service-1",
+    "port": 8001,
+    "endpoint_ids": [
+      "Qualification:endpoint",
+      "Secondary:secondary"
+    ],
+    "desired_revision": 2
+  },
+  "actual_http_mutations": [
+    {
+      "method": "POST",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "<WITHHELD_CONCURRENCY_VALUE>",
+        "service_id": "service-1",
+        "port": 8000,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*",
+        "expected_incarnation": null
+      },
+      "raw_keys": [
+        "endpoint_ids",
+        "expected_incarnation",
+        "expected_revision",
+        "port",
+        "region",
+        "service_id"
+      ],
+      "protocol": "incarnation-v1",
+      "original_proof_matches": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "<WITHHELD_CONCURRENCY_VALUE>",
+        "service_id": "service-1",
+        "port": 8001,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*",
+        "expected_incarnation": "<WITHHELD_CONCURRENCY_VALUE>"
+      },
+      "raw_keys": [
+        "endpoint_ids",
+        "expected_incarnation",
+        "expected_revision",
+        "port",
+        "region",
+        "service_id"
+      ],
+      "protocol": "incarnation-v1",
+      "original_proof_matches": true
+    }
+  ],
+  "actual_browser_zoom_200": "PASS_SCOPED",
+  "report": "G:\\NexusQualification\\stage02-combined-d229ad1c045b\\AppData\\Temp\\opencode\\a01-create-edit\\ui-report.json"
+}

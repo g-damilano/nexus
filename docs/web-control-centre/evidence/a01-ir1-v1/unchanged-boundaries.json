@@ -1,0 +1,46 @@
+{
+  "servicePresentations": {
+    "unchanged": true,
+    "sha256": "9d0c314b2cc36ee601aa6d58946cfb064527c8c1e1548f352ff11582bad393c1"
+  },
+  "controlBlocker": {
+    "unchanged": true,
+    "sha256": "e87ab7132570d82a56b3aa4ced3833d0cd72b9bf9d1181c1a918fe1fa9326978"
+  },
+  "requestControl": {
+    "unchanged": true,
+    "sha256": "72c3de18bb46cc9880b6e3eab363cd6f1a821cffe95897c9565f051bc9319fb0"
+  },
+  "healthBadge": {
+    "unchanged": true,
+    "sha256": "df9fb5d0a54a3ad99867bae2792cc027213b1e3336b7e5136cccaf2ae5f141d7"
+  },
+  "scheduleDiagnosticsExpiry": {
+    "unchanged": true,
+    "sha256": "608efa4f11f025dc69dcfa447c0c53ff76a087d6d17dc3c449d0f3fe50353c1d"
+  },
+  "nexus/management/server.py": {
+    "unchanged": true,
+    "sha256": "e93b3ea1332df0a6a44d39d57bf9f17e67460d0a7b34de97852d1f537f106746"
+  },
+  "nexus/management/service_control.py": {
+    "unchanged": true,
+    "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0"
+  },
+  "nexus/management/runtime_adapter.py": {
+    "unchanged": true,
+    "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f"
+  },
+  "nexus/management/diagnostics.py": {
+    "unchanged": true,
+    "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba"
+  },
+  "nexus/proxy/proxy_controller.py": {
+    "unchanged": true,
+    "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208"
+  },
+  "nexus/proxy/proxy_executor.py": {
+    "unchanged": true,
+    "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea"
+  }
+}

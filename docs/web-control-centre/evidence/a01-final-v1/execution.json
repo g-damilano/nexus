@@ -1,0 +1,23 @@
+{
+  "source_commit": "b985f7c62a295e870d9133d38ade587fbee6496d",
+  "stage": "G:\\NexusQualification\\a01-raw-full-4ba03480f0bc",
+  "raw_files_verified": 2830,
+  "package_pairs": 92,
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests",
+    "-o",
+    "addopts=",
+    "-v",
+    "-ra",
+    "--tb=short",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\a01-raw-full-4ba03480f0bc\\pytest-cache"
+  ],
+  "status": "COMPLETED",
+  "exit": 0,
+  "wall_seconds": 119.24,
+  "log_sha256": "0214f3bc71141de21590dc5f20a78bbc39e32252a79794ce351f1cef09973c6a"
+}

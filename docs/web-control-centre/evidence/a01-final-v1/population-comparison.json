@@ -1,0 +1,26 @@
+{
+  "status": "PASS_ALL_PRIOR_SELECTED_OUTCOMES_RETAINED",
+  "prior_source": "baa0ca7a28a3bdb841dbac5df32a0bef8a3e939f",
+  "current_source": "b985f7c62a295e870d9133d38ade587fbee6496d",
+  "unchanged_semantic_outcomes": 2539,
+  "added_nodes": [],
+  "removed_nodes": [],
+  "changed_outcomes": [],
+  "summary": "2534 passed,5 skipped,4 deselected;2539 selected/2543 collected;zero guard events",
+  "normalization": {
+    "pattern": "^(tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked\\[(?:checked_at|expires_at))-\\d+\\.\\d+(-qualification_stale\\])$",
+    "exact_labels_by_cohort": [
+      {
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796339238.113046-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-<COLLECTION_TIME_OFFSET>-qualification_stale]",
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796337238.113046-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-<COLLECTION_TIME_OFFSET>-qualification_stale]"
+      },
+      {
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796341172.4792435-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-<COLLECTION_TIME_OFFSET>-qualification_stale]",
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796339172.4792435-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-<COLLECTION_TIME_OFFSET>-qualification_stale]"
+      }
+    ],
+    "unchanged_test_source_sha256": "b479a60f46f8d05e800c0d202da19fa82297003a38bdd534536f6c6ee5fd38b1"
+  },
+  "postflight_all2830_raw_Git_paths_and_hashes_equal_preflight": true,
+  "cache_outside_frozen_source": true
+}

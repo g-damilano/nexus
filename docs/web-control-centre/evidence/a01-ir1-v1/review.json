@@ -1,0 +1,3718 @@
+{
+  "outcome": "PASS_SCOPED_FROZEN_A01_PAIRS",
+  "application": "f182380e8bbc2a5b67b06ae48e0d2207a0ed6be9",
+  "wheel_sha256": "7e84af630c8e7846d683e91b2c9ee0225424daabe36865123465f6c295331519",
+  "app_sha256": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+  "baseline_review_sha256": "8efc6699abff3d819a6ed83ec6462e21f1030d1c3ed382daab51e1aa2a903d74",
+  "oracle_sha256": "cd61ab6be09a6569ec5edc285d3ba4cdd14c7017902824a76f47bf9d221e3c43",
+  "prereq_source_freeze_sha256": "8e8e93d61132b7c9be4d92513e15caa8241bc09caffe7a21d42c240323a2a0b1",
+  "sampler_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+  "test_source_sha256": "84e5b1fa88038cc773ff7cf174c89eab1907999d35753de37b66c641ddf6304f",
+  "evaluator_sha256": "65bd7a602d11462ab5a9c455664372fa34b790edae85c28346e1922341cadcfc",
+  "adapter_diff_sha256": "3175eb7ce562203b8d8efe711f27bf9fc0200912a6416dd8f9e0186eac85ebb3",
+  "population": {
+    "tasks": 6,
+    "populations": [
+      1,
+      5,
+      25
+    ],
+    "critical_PASS": 210,
+    "critical_FAIL": 0,
+    "new_composition_PASS": 42,
+    "new_composition_FAIL": 0,
+    "baseline39FAIL_to_PASS": 39,
+    "baseline3PASS_retained": 3,
+    "unchanged_strict_controls_PASS": 6,
+    "no_extra_pair_gates_counted_as_old_facts": true,
+    "counting": "Case-scoped entries, not unique user-task coverage; no broad suite execution"
+  },
+  "cases": {
+    "unbound-1-first": {
+      "baseline_selected_cohort": "unbound-1-first",
+      "population": 1,
+      "mode": "unbound",
+      "critical": {
+        "unbound.ids_actions": true,
+        "unbound.native_explanations": true,
+        "unbound.disabled_matches_canonical_blocker": true,
+        "unbound.details_ledger": true,
+        "unbound.44px_overflow": true,
+        "configure_exact_target": true,
+        "native_details_reached": true,
+        "sequential_keyboard_exact_focus": true,
+        "narrow_unbound.ids_actions": true,
+        "narrow_unbound.native_explanations": true,
+        "narrow_unbound.disabled_matches_canonical_blocker": true,
+        "narrow_unbound.details_ledger": true,
+        "narrow_unbound.44px_overflow": true,
+        "exact_dirty_base_and_draft_preserved": true,
+        "no_unexpected_API_writes_exact_generation": true,
+        "no_unexpected_API_paths": true,
+        "no_config_key_identity_mutation": true,
+        "native_task_focus_onscreen": true,
+        "served_assets_unchanged": true,
+        "exact_HTTP_read_and_write_population": true,
+        "original_guard_page_and_process_checks": true
+      },
+      "composition": {
+        "unbound.equal_reason_once_per_scope": true,
+        "unbound.unknown_once_per_card": true,
+        "narrow_unbound.equal_reason_once_per_scope": true,
+        "narrow_unbound.unknown_once_per_card": true
+      },
+      "critical_passes": 21,
+      "composition_passes": 4,
+      "baseline_new_failures_to_candidate_PASS": [
+        "unbound.equal_reason_once_per_scope",
+        "unbound.unknown_once_per_card",
+        "narrow_unbound.equal_reason_once_per_scope",
+        "narrow_unbound.unknown_once_per_card"
+      ],
+      "baseline_new_PASS_retained": [],
+      "paired_contract_checks": {
+        "same_critical_entries_and_results": true,
+        "same_new_oracle_entries": true,
+        "same_native_decision_and_activation_selectors": true,
+        "same_exact_HTTP_read_write_actions": true,
+        "same_native_focus_and_onscreen_results": true,
+        "same_exact_native_cancel_confirm_server_requests": true,
+        "same_action_ID_permission_full_reason_scope_truth_detail_contract": true
+      },
+      "states": {
+        "unbound": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              4
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1
+          ]
+        },
+        "narrow_unbound": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              4
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1
+          ]
+        }
+      },
+      "native_trace_locator": "evidence/unbound-1-first/a01.json#trace",
+      "native_trace_before": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 339,
+          "selector": "button[data-service-id=\"service-01\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 423,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 531,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "native_trace_after": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 96,
+          "selector": "button[data-service-id=\"service-01\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 180,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 309,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "HTTP_counts": {
+        "total": 5,
+        "GETs": {
+          "/api/inventory": 1,
+          "/api/configuration": 1,
+          "/api/status": 1,
+          "/api/service-control": 1,
+          "/api/accounts": 1
+        }
+      },
+      "served_assets_before_after": {
+        "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "bound-1-first": {
+      "baseline_selected_cohort": "bound-1-scope-tightened",
+      "population": 1,
+      "mode": "bound",
+      "critical": {
+        "actual_stopped_setup": true,
+        "stopped.ids_actions": true,
+        "stopped.native_explanations": true,
+        "stopped.disabled_matches_canonical_blocker": true,
+        "stopped.details_ledger": true,
+        "stopped.44px_overflow": true,
+        "configure_exact_target": true,
+        "native_details_reached": true,
+        "sequential_keyboard_exact_focus": true,
+        "narrow_stopped.ids_actions": true,
+        "narrow_stopped.native_explanations": true,
+        "narrow_stopped.disabled_matches_canonical_blocker": true,
+        "narrow_stopped.details_ledger": true,
+        "narrow_stopped.44px_overflow": true,
+        "pending.ids_actions": true,
+        "pending.native_explanations": true,
+        "pending.disabled_matches_canonical_blocker": true,
+        "pending.details_ledger": true,
+        "pending.44px_overflow": true,
+        "pending_canonical_operation": true,
+        "partial_mixed.ids_actions": true,
+        "partial_mixed.native_explanations": true,
+        "partial_mixed.disabled_matches_canonical_blocker": true,
+        "partial_mixed.details_ledger": true,
+        "partial_mixed.44px_overflow": true,
+        "partial_actual_observer_not_runtime_started": true,
+        "mixed_distinct_reasons_explained": true,
+        "actual_cleanup_failure_retains_intent": true,
+        "retained_config_failure.ids_actions": true,
+        "retained_config_failure.native_explanations": true,
+        "retained_config_failure.disabled_matches_canonical_blocker": true,
+        "retained_config_failure.details_ledger": true,
+        "retained_config_failure.44px_overflow": true,
+        "retained_stop_enabled_and_server_allowed": true,
+        "exact_plan_dialog_members_target": true,
+        "cancel_one_plan_no_action_exact_focus": true,
+        "confirm_exactly_once_two_plans_one_action": true,
+        "stop_preserves_peers_and_releases_only_target": true,
+        "stop_confirm_focus_restored": true,
+        "exact_dirty_base_and_draft_preserved": true,
+        "no_unexpected_API_writes_exact_generation": true,
+        "exact_HTTP_plan_target_members_and_permission": true,
+        "action_exact_shape_and_server_required_ack": true,
+        "no_unexpected_API_paths": true,
+        "no_config_key_identity_mutation": true,
+        "native_task_focus_onscreen": true,
+        "served_assets_unchanged": true,
+        "exact_HTTP_read_and_write_population": true,
+        "original_guard_page_and_process_checks": true
+      },
+      "composition": {
+        "stopped.equal_reason_once_per_scope": true,
+        "stopped.unknown_once_per_card": true,
+        "narrow_stopped.equal_reason_once_per_scope": true,
+        "narrow_stopped.unknown_once_per_card": true,
+        "pending.equal_reason_once_per_scope": true,
+        "pending.unknown_once_per_card": true,
+        "partial_mixed.equal_reason_once_per_scope": true,
+        "partial_mixed.unknown_once_per_card": true,
+        "retained_config_failure.equal_reason_once_per_scope": true,
+        "retained_config_failure.unknown_once_per_card": true
+      },
+      "critical_passes": 49,
+      "composition_passes": 10,
+      "baseline_new_failures_to_candidate_PASS": [
+        "stopped.equal_reason_once_per_scope",
+        "stopped.unknown_once_per_card",
+        "narrow_stopped.equal_reason_once_per_scope",
+        "narrow_stopped.unknown_once_per_card",
+        "pending.equal_reason_once_per_scope",
+        "pending.unknown_once_per_card",
+        "retained_config_failure.equal_reason_once_per_scope"
+      ],
+      "baseline_new_PASS_retained": [
+        "partial_mixed.equal_reason_once_per_scope",
+        "partial_mixed.unknown_once_per_card",
+        "retained_config_failure.unknown_once_per_card"
+      ],
+      "paired_contract_checks": {
+        "same_critical_entries_and_results": true,
+        "same_new_oracle_entries": true,
+        "same_native_decision_and_activation_selectors": true,
+        "same_exact_HTTP_read_write_actions": true,
+        "same_native_focus_and_onscreen_results": true,
+        "same_exact_native_cancel_confirm_server_requests": true,
+        "same_action_ID_permission_full_reason_scope_truth_detail_contract": true
+      },
+      "states": {
+        "stopped": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1
+          ]
+        },
+        "narrow_stopped": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1
+          ]
+        },
+        "pending": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "A server operation is pending. Refresh evidence after it settles.",
+              4
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "A server operation is pending. Refresh evidence after it settles.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            1
+          ]
+        },
+        "partial_mixed": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [],
+          "canonical_reason_counts_after": [],
+          "unknown_phrase_counts_before": [
+            0
+          ],
+          "unknown_phrase_counts_after": [
+            0
+          ]
+        },
+        "retained_config_failure": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              3
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            1
+          ],
+          "unknown_phrase_counts_after": [
+            1
+          ]
+        }
+      },
+      "native_trace_locator": "evidence/bound-1-first/a01.json#trace",
+      "native_trace_before": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 264,
+          "selector": "button[data-service-id=\"service-01\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 348,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 522,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 527,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 527,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 527,
+          "selector": "#control-confirm"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "native_trace_after": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 144,
+          "selector": "button[data-service-id=\"service-01\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 228,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 423,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 290,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 290,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 290,
+          "selector": "#control-confirm"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "HTTP_counts": {
+        "total": 28,
+        "GETs": {
+          "/api/inventory": 5,
+          "/api/configuration": 5,
+          "/api/status": 5,
+          "/api/service-control": 5,
+          "/api/accounts": 5
+        }
+      },
+      "served_assets_before_after": {
+        "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "unbound-5-first": {
+      "baseline_selected_cohort": "unbound-5-first",
+      "population": 5,
+      "mode": "unbound",
+      "critical": {
+        "unbound.ids_actions": true,
+        "unbound.native_explanations": true,
+        "unbound.disabled_matches_canonical_blocker": true,
+        "unbound.details_ledger": true,
+        "unbound.44px_overflow": true,
+        "configure_exact_target": true,
+        "native_details_reached": true,
+        "sequential_keyboard_exact_focus": true,
+        "narrow_unbound.ids_actions": true,
+        "narrow_unbound.native_explanations": true,
+        "narrow_unbound.disabled_matches_canonical_blocker": true,
+        "narrow_unbound.details_ledger": true,
+        "narrow_unbound.44px_overflow": true,
+        "exact_dirty_base_and_draft_preserved": true,
+        "no_unexpected_API_writes_exact_generation": true,
+        "no_unexpected_API_paths": true,
+        "no_config_key_identity_mutation": true,
+        "native_task_focus_onscreen": true,
+        "served_assets_unchanged": true,
+        "exact_HTTP_read_and_write_population": true,
+        "original_guard_page_and_process_checks": true
+      },
+      "composition": {
+        "unbound.equal_reason_once_per_scope": true,
+        "unbound.unknown_once_per_card": true,
+        "narrow_unbound.equal_reason_once_per_scope": true,
+        "narrow_unbound.unknown_once_per_card": true
+      },
+      "critical_passes": 21,
+      "composition_passes": 4,
+      "baseline_new_failures_to_candidate_PASS": [
+        "unbound.equal_reason_once_per_scope",
+        "unbound.unknown_once_per_card",
+        "narrow_unbound.equal_reason_once_per_scope",
+        "narrow_unbound.unknown_once_per_card"
+      ],
+      "baseline_new_PASS_retained": [],
+      "paired_contract_checks": {
+        "same_critical_entries_and_results": true,
+        "same_new_oracle_entries": true,
+        "same_native_decision_and_activation_selectors": true,
+        "same_exact_HTTP_read_write_actions": true,
+        "same_native_focus_and_onscreen_results": true,
+        "same_exact_native_cancel_confirm_server_requests": true,
+        "same_action_ID_permission_full_reason_scope_truth_detail_contract": true
+      },
+      "states": {
+        "unbound": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              20
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "narrow_unbound": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              20
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "native_trace_locator": "evidence/unbound-5-first/a01.json#trace",
+      "native_trace_before": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1630,
+          "selector": "button[data-service-id=\"service-05\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1714,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1822,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "native_trace_after": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 859,
+          "selector": "button[data-service-id=\"service-05\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 943,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1072,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "HTTP_counts": {
+        "total": 5,
+        "GETs": {
+          "/api/inventory": 1,
+          "/api/configuration": 1,
+          "/api/status": 1,
+          "/api/service-control": 1,
+          "/api/accounts": 1
+        }
+      },
+      "served_assets_before_after": {
+        "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "bound-5-first": {
+      "baseline_selected_cohort": "bound-5-first",
+      "population": 5,
+      "mode": "bound",
+      "critical": {
+        "actual_stopped_setup": true,
+        "stopped.ids_actions": true,
+        "stopped.native_explanations": true,
+        "stopped.disabled_matches_canonical_blocker": true,
+        "stopped.details_ledger": true,
+        "stopped.44px_overflow": true,
+        "configure_exact_target": true,
+        "native_details_reached": true,
+        "sequential_keyboard_exact_focus": true,
+        "narrow_stopped.ids_actions": true,
+        "narrow_stopped.native_explanations": true,
+        "narrow_stopped.disabled_matches_canonical_blocker": true,
+        "narrow_stopped.details_ledger": true,
+        "narrow_stopped.44px_overflow": true,
+        "pending.ids_actions": true,
+        "pending.native_explanations": true,
+        "pending.disabled_matches_canonical_blocker": true,
+        "pending.details_ledger": true,
+        "pending.44px_overflow": true,
+        "pending_canonical_operation": true,
+        "partial_mixed.ids_actions": true,
+        "partial_mixed.native_explanations": true,
+        "partial_mixed.disabled_matches_canonical_blocker": true,
+        "partial_mixed.details_ledger": true,
+        "partial_mixed.44px_overflow": true,
+        "partial_actual_observer_not_runtime_started": true,
+        "mixed_distinct_reasons_explained": true,
+        "actual_cleanup_failure_retains_intent": true,
+        "retained_config_failure.ids_actions": true,
+        "retained_config_failure.native_explanations": true,
+        "retained_config_failure.disabled_matches_canonical_blocker": true,
+        "retained_config_failure.details_ledger": true,
+        "retained_config_failure.44px_overflow": true,
+        "retained_stop_enabled_and_server_allowed": true,
+        "exact_plan_dialog_members_target": true,
+        "cancel_one_plan_no_action_exact_focus": true,
+        "confirm_exactly_once_two_plans_one_action": true,
+        "stop_preserves_peers_and_releases_only_target": true,
+        "stop_confirm_focus_restored": true,
+        "exact_dirty_base_and_draft_preserved": true,
+        "no_unexpected_API_writes_exact_generation": true,
+        "exact_HTTP_plan_target_members_and_permission": true,
+        "action_exact_shape_and_server_required_ack": true,
+        "no_unexpected_API_paths": true,
+        "no_config_key_identity_mutation": true,
+        "native_task_focus_onscreen": true,
+        "served_assets_unchanged": true,
+        "exact_HTTP_read_and_write_population": true,
+        "original_guard_page_and_process_checks": true
+      },
+      "composition": {
+        "stopped.equal_reason_once_per_scope": true,
+        "stopped.unknown_once_per_card": true,
+        "narrow_stopped.equal_reason_once_per_scope": true,
+        "narrow_stopped.unknown_once_per_card": true,
+        "pending.equal_reason_once_per_scope": true,
+        "pending.unknown_once_per_card": true,
+        "partial_mixed.equal_reason_once_per_scope": true,
+        "partial_mixed.unknown_once_per_card": true,
+        "retained_config_failure.equal_reason_once_per_scope": true,
+        "retained_config_failure.unknown_once_per_card": true
+      },
+      "critical_passes": 49,
+      "composition_passes": 10,
+      "baseline_new_failures_to_candidate_PASS": [
+        "stopped.equal_reason_once_per_scope",
+        "stopped.unknown_once_per_card",
+        "narrow_stopped.equal_reason_once_per_scope",
+        "narrow_stopped.unknown_once_per_card",
+        "pending.equal_reason_once_per_scope",
+        "pending.unknown_once_per_card",
+        "partial_mixed.equal_reason_once_per_scope",
+        "partial_mixed.unknown_once_per_card",
+        "retained_config_failure.equal_reason_once_per_scope",
+        "retained_config_failure.unknown_once_per_card"
+      ],
+      "baseline_new_PASS_retained": [],
+      "paired_contract_checks": {
+        "same_critical_entries_and_results": true,
+        "same_new_oracle_entries": true,
+        "same_native_decision_and_activation_selectors": true,
+        "same_exact_HTTP_read_write_actions": true,
+        "same_native_focus_and_onscreen_results": true,
+        "same_exact_native_cancel_confirm_server_requests": true,
+        "same_action_ID_permission_full_reason_scope_truth_detail_contract": true
+      },
+      "states": {
+        "stopped": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "narrow_stopped": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "pending": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "A server operation is pending. Refresh evidence after it settles.",
+              4
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "A server operation is pending. Refresh evidence after it settles.",
+              1
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "partial_mixed": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "retained_config_failure": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              15
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "native_trace_locator": "evidence/bound-5-first/a01.json#trace",
+      "native_trace_before": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1405,
+          "selector": "button[data-service-id=\"service-05\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1489,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1597,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 641,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 641,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 641,
+          "selector": "#control-confirm"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "native_trace_after": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1045,
+          "selector": "button[data-service-id=\"service-05\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1129,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 1258,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 458,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 458,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 458,
+          "selector": "#control-confirm"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "HTTP_counts": {
+        "total": 28,
+        "GETs": {
+          "/api/inventory": 5,
+          "/api/configuration": 5,
+          "/api/status": 5,
+          "/api/service-control": 5,
+          "/api/accounts": 5
+        }
+      },
+      "served_assets_before_after": {
+        "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "unbound-25-first": {
+      "baseline_selected_cohort": "unbound-25-first",
+      "population": 25,
+      "mode": "unbound",
+      "critical": {
+        "unbound.ids_actions": true,
+        "unbound.native_explanations": true,
+        "unbound.disabled_matches_canonical_blocker": true,
+        "unbound.details_ledger": true,
+        "unbound.44px_overflow": true,
+        "configure_exact_target": true,
+        "native_details_reached": true,
+        "sequential_keyboard_exact_focus": true,
+        "narrow_unbound.ids_actions": true,
+        "narrow_unbound.native_explanations": true,
+        "narrow_unbound.disabled_matches_canonical_blocker": true,
+        "narrow_unbound.details_ledger": true,
+        "narrow_unbound.44px_overflow": true,
+        "exact_dirty_base_and_draft_preserved": true,
+        "no_unexpected_API_writes_exact_generation": true,
+        "no_unexpected_API_paths": true,
+        "no_config_key_identity_mutation": true,
+        "native_task_focus_onscreen": true,
+        "served_assets_unchanged": true,
+        "exact_HTTP_read_and_write_population": true,
+        "original_guard_page_and_process_checks": true
+      },
+      "composition": {
+        "unbound.equal_reason_once_per_scope": true,
+        "unbound.unknown_once_per_card": true,
+        "narrow_unbound.equal_reason_once_per_scope": true,
+        "narrow_unbound.unknown_once_per_card": true
+      },
+      "critical_passes": 21,
+      "composition_passes": 4,
+      "baseline_new_failures_to_candidate_PASS": [
+        "unbound.equal_reason_once_per_scope",
+        "unbound.unknown_once_per_card",
+        "narrow_unbound.equal_reason_once_per_scope",
+        "narrow_unbound.unknown_once_per_card"
+      ],
+      "baseline_new_PASS_retained": [],
+      "paired_contract_checks": {
+        "same_critical_entries_and_results": true,
+        "same_new_oracle_entries": true,
+        "same_native_decision_and_activation_selectors": true,
+        "same_exact_HTTP_read_write_actions": true,
+        "same_native_focus_and_onscreen_results": true,
+        "same_exact_native_cancel_confirm_server_requests": true,
+        "same_action_ID_permission_full_reason_scope_truth_detail_contract": true
+      },
+      "states": {
+        "unbound": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              100
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "narrow_unbound": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              100
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "native_trace_locator": "evidence/unbound-25-first/a01.json#trace",
+      "native_trace_before": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 8110,
+          "selector": "button[data-service-id=\"service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 8194,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 8302,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "native_trace_after": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 4699,
+          "selector": "button[data-service-id=\"service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 4783,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 4912,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "HTTP_counts": {
+        "total": 5,
+        "GETs": {
+          "/api/inventory": 1,
+          "/api/configuration": 1,
+          "/api/status": 1,
+          "/api/service-control": 1,
+          "/api/accounts": 1
+        }
+      },
+      "served_assets_before_after": {
+        "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "bound-25-first": {
+      "baseline_selected_cohort": "bound-25-first",
+      "population": 25,
+      "mode": "bound",
+      "critical": {
+        "actual_stopped_setup": true,
+        "stopped.ids_actions": true,
+        "stopped.native_explanations": true,
+        "stopped.disabled_matches_canonical_blocker": true,
+        "stopped.details_ledger": true,
+        "stopped.44px_overflow": true,
+        "configure_exact_target": true,
+        "native_details_reached": true,
+        "sequential_keyboard_exact_focus": true,
+        "narrow_stopped.ids_actions": true,
+        "narrow_stopped.native_explanations": true,
+        "narrow_stopped.disabled_matches_canonical_blocker": true,
+        "narrow_stopped.details_ledger": true,
+        "narrow_stopped.44px_overflow": true,
+        "pending.ids_actions": true,
+        "pending.native_explanations": true,
+        "pending.disabled_matches_canonical_blocker": true,
+        "pending.details_ledger": true,
+        "pending.44px_overflow": true,
+        "pending_canonical_operation": true,
+        "partial_mixed.ids_actions": true,
+        "partial_mixed.native_explanations": true,
+        "partial_mixed.disabled_matches_canonical_blocker": true,
+        "partial_mixed.details_ledger": true,
+        "partial_mixed.44px_overflow": true,
+        "partial_actual_observer_not_runtime_started": true,
+        "mixed_distinct_reasons_explained": true,
+        "actual_cleanup_failure_retains_intent": true,
+        "retained_config_failure.ids_actions": true,
+        "retained_config_failure.native_explanations": true,
+        "retained_config_failure.disabled_matches_canonical_blocker": true,
+        "retained_config_failure.details_ledger": true,
+        "retained_config_failure.44px_overflow": true,
+        "retained_stop_enabled_and_server_allowed": true,
+        "exact_plan_dialog_members_target": true,
+        "cancel_one_plan_no_action_exact_focus": true,
+        "confirm_exactly_once_two_plans_one_action": true,
+        "stop_preserves_peers_and_releases_only_target": true,
+        "stop_confirm_focus_restored": true,
+        "exact_dirty_base_and_draft_preserved": true,
+        "no_unexpected_API_writes_exact_generation": true,
+        "exact_HTTP_plan_target_members_and_permission": true,
+        "action_exact_shape_and_server_required_ack": true,
+        "no_unexpected_API_paths": true,
+        "no_config_key_identity_mutation": true,
+        "native_task_focus_onscreen": true,
+        "served_assets_unchanged": true,
+        "exact_HTTP_read_and_write_population": true,
+        "original_guard_page_and_process_checks": true
+      },
+      "composition": {
+        "stopped.equal_reason_once_per_scope": true,
+        "stopped.unknown_once_per_card": true,
+        "narrow_stopped.equal_reason_once_per_scope": true,
+        "narrow_stopped.unknown_once_per_card": true,
+        "pending.equal_reason_once_per_scope": true,
+        "pending.unknown_once_per_card": true,
+        "partial_mixed.equal_reason_once_per_scope": true,
+        "partial_mixed.unknown_once_per_card": true,
+        "retained_config_failure.equal_reason_once_per_scope": true,
+        "retained_config_failure.unknown_once_per_card": true
+      },
+      "critical_passes": 49,
+      "composition_passes": 10,
+      "baseline_new_failures_to_candidate_PASS": [
+        "stopped.equal_reason_once_per_scope",
+        "stopped.unknown_once_per_card",
+        "narrow_stopped.equal_reason_once_per_scope",
+        "narrow_stopped.unknown_once_per_card",
+        "pending.equal_reason_once_per_scope",
+        "pending.unknown_once_per_card",
+        "partial_mixed.equal_reason_once_per_scope",
+        "partial_mixed.unknown_once_per_card",
+        "retained_config_failure.equal_reason_once_per_scope",
+        "retained_config_failure.unknown_once_per_card"
+      ],
+      "baseline_new_PASS_retained": [],
+      "paired_contract_checks": {
+        "same_critical_entries_and_results": true,
+        "same_new_oracle_entries": true,
+        "same_native_decision_and_activation_selectors": true,
+        "same_exact_HTTP_read_write_actions": true,
+        "same_native_focus_and_onscreen_results": true,
+        "same_exact_native_cancel_confirm_server_requests": true,
+        "same_action_ID_permission_full_reason_scope_truth_detail_contract": true
+      },
+      "states": {
+        "stopped": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "narrow_stopped": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "pending": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-01",
+              "A server operation is pending. Refresh evidence after it settles.",
+              4
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-01",
+              "A server operation is pending. Refresh evidence after it settles.",
+              1
+            ],
+            [
+              "service-02",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "partial_mixed": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              2
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            0,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "unknown_phrase_counts_after": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "retained_config_failure": {
+          "action_ID_permission_full_reason_scope_truth_detail_contract_equal": true,
+          "canonical_reason_counts_before": [
+            [
+              "global",
+              "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              75
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "canonical_reason_counts_after": [
+            [
+              "global",
+              "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              1
+            ],
+            [
+              "service-03",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-04",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-05",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-06",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-07",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-08",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-09",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-10",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-11",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-12",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-13",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-14",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-15",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-16",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-17",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-18",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-19",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-20",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-21",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-22",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-23",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-24",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ],
+            [
+              "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "No retained runtime intent to stop or reconnect.",
+              1
+            ]
+          ],
+          "unknown_phrase_counts_before": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "unknown_phrase_counts_after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "native_trace_locator": "evidence/bound-25-first/a01.json#trace",
+      "native_trace_before": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 7135,
+          "selector": "button[data-service-id=\"service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 7219,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 7327,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 641,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 641,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 641,
+          "selector": "#control-confirm"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "native_trace_after": [
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 5575,
+          "selector": "button[data-service-id=\"service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 5659,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 5788,
+          "selector": "#services > article:last-child summary"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#refresh"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 458,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 458,
+          "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 458,
+          "selector": "#control-confirm"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#resume-edit"
+        },
+        {
+          "exact_focus": true,
+          "onscreen": true,
+          "scrollY": 0,
+          "selector": "#editor-back"
+        }
+      ],
+      "HTTP_counts": {
+        "total": 28,
+        "GETs": {
+          "/api/inventory": 5,
+          "/api/configuration": 5,
+          "/api/status": 5,
+          "/api/service-control": 5,
+          "/api/accounts": 5
+        }
+      },
+      "served_assets_before_after": {
+        "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    }
+  },
+  "source_execution_cohorts": {
+    "unbound-1-first": {
+      "source": "sampler.py",
+      "source_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+      "baseline_cohort": "unbound-1-first",
+      "baseline_source_sha256": "8f331c0c0e9154f6bcffda8fd11039b7743f2723f8b577da7c51cc6c4445ecf0",
+      "observations_sha256": "5238cd3f97cab66cd4f7a6dcbcad8c8f190d3ea856a3df522b507d2ff4464c64",
+      "report_sha256": "a69d103767c3a6fcd81c783c52a3f7e6db3514152063025e758f2ce4face814b",
+      "launcher_log_locator": "unbound-1-first.log",
+      "launcher_log_sha256": "226fb22e8a3ffa6be873945a8985057b666017b6ce36e85b5f0d8b8996e4c383",
+      "raw_log_published": false
+    },
+    "bound-1-first": {
+      "source": "sampler.py",
+      "source_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+      "baseline_cohort": "bound-1-scope-tightened",
+      "baseline_source_sha256": "5c67b445483aedd72a59808e6f7bb1047c897693bc729cd45b17ae1c0586d2b6",
+      "observations_sha256": "3a09740b142c0dc917f83279b03da5b92f8b37b7f689f1f1270ed543cc54ac87",
+      "report_sha256": "2f99b6ce31f4911877d3d7b55bb69ebe6140b883feda4a2c69eb10d0a70f2fa2",
+      "launcher_log_locator": "bound-1-first.log",
+      "launcher_log_sha256": "4a7907f230187eabc0c26bb2db5043c173157e96b51c547dbb658701252b5cb2",
+      "raw_log_published": false
+    },
+    "unbound-5-first": {
+      "source": "sampler.py",
+      "source_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+      "baseline_cohort": "unbound-5-first",
+      "baseline_source_sha256": "5c67b445483aedd72a59808e6f7bb1047c897693bc729cd45b17ae1c0586d2b6",
+      "observations_sha256": "d924ac6ac30dd723549af5ac15f9c6c6d5fbf771de9f054a6192e4c88d47d14b",
+      "report_sha256": "a69d103767c3a6fcd81c783c52a3f7e6db3514152063025e758f2ce4face814b",
+      "launcher_log_locator": "unbound-5-first.log",
+      "launcher_log_sha256": "9249ce59a0fb56814cc1310acfc0af85c5480adb19b97a054bfacb350ee7d25e",
+      "raw_log_published": false
+    },
+    "bound-5-first": {
+      "source": "sampler.py",
+      "source_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+      "baseline_cohort": "bound-5-first",
+      "baseline_source_sha256": "5c67b445483aedd72a59808e6f7bb1047c897693bc729cd45b17ae1c0586d2b6",
+      "observations_sha256": "20c9d935c97756115404a16f2e39a59a9d5fa227c26cb1ed464ee6dfc4eab30f",
+      "report_sha256": "2f99b6ce31f4911877d3d7b55bb69ebe6140b883feda4a2c69eb10d0a70f2fa2",
+      "launcher_log_locator": "bound-5-first.log",
+      "launcher_log_sha256": "610c1d1eb39e72ed533313bd628dccffa8b935aa2870453727fd19622e34eec0",
+      "raw_log_published": false
+    },
+    "unbound-25-first": {
+      "source": "sampler.py",
+      "source_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+      "baseline_cohort": "unbound-25-first",
+      "baseline_source_sha256": "5c67b445483aedd72a59808e6f7bb1047c897693bc729cd45b17ae1c0586d2b6",
+      "observations_sha256": "ff7e5b494d31e3f7b64ed982dc0df58baae8155988dfbc89b0e3699e6318888e",
+      "report_sha256": "a69d103767c3a6fcd81c783c52a3f7e6db3514152063025e758f2ce4face814b",
+      "launcher_log_locator": "unbound-25-first.log",
+      "launcher_log_sha256": "9904c4a3c4a23a741d42688138cd7257ccf92e1d85dcc8aba02f177d59f27b45",
+      "raw_log_published": false
+    },
+    "bound-25-first": {
+      "source": "sampler.py",
+      "source_sha256": "8b04afa30df36d0104e3f1fbf50c9c34a6ac367294e4d0e6f7efc3fee6b2d0a0",
+      "baseline_cohort": "bound-25-first",
+      "baseline_source_sha256": "5c67b445483aedd72a59808e6f7bb1047c897693bc729cd45b17ae1c0586d2b6",
+      "observations_sha256": "3634766ef4107f819055b4cff62181b561a40e8e14a7dca1960bd3364dc94758",
+      "report_sha256": "2f99b6ce31f4911877d3d7b55bb69ebe6140b883feda4a2c69eb10d0a70f2fa2",
+      "launcher_log_locator": "bound-25-first.log",
+      "launcher_log_sha256": "ae3b143e64b67997e964cc0b4aa10c49ba75db21ae5141b6860d829da2322e52",
+      "raw_log_published": false
+    }
+  },
+  "strict_controls": {
+    "names": [
+      "test_disabled_stop_strictly_rejected",
+      "test_enabled_stop_positive",
+      "test_false_cannot_pass",
+      "test_missing_not_run_integer_rejected",
+      "test_shared_visible_full_reasons_allowed",
+      "test_two_distinct_reasons_cannot_overmerge"
+    ],
+    "source_unchanged": true,
+    "raw_test_log_locator": "oracle-tests.log",
+    "log_sha256": "6576bc3fe484806d1a647223a6c9e6a19804abf6b67bd9bb2465ba7a9e30a175",
+    "test_exit": 0,
+    "tests_executed": 6,
+    "raw_log_published": false
+  },
+  "same_frozen_policy_action_scope_pairs": true,
+  "source_review": {
+    "only_renderServices_changes_in_app": true,
+    "pinned_unchanged_functions": {
+      "servicePresentations": {
+        "unchanged": true,
+        "sha256": "9d0c314b2cc36ee601aa6d58946cfb064527c8c1e1548f352ff11582bad393c1"
+      },
+      "controlBlocker": {
+        "unchanged": true,
+        "sha256": "e87ab7132570d82a56b3aa4ced3833d0cd72b9bf9d1181c1a918fe1fa9326978"
+      },
+      "requestControl": {
+        "unchanged": true,
+        "sha256": "72c3de18bb46cc9880b6e3eab363cd6f1a821cffe95897c9565f051bc9319fb0"
+      },
+      "healthBadge": {
+        "unchanged": true,
+        "sha256": "df9fb5d0a54a3ad99867bae2792cc027213b1e3336b7e5136cccaf2ae5f141d7"
+      },
+      "scheduleDiagnosticsExpiry": {
+        "unchanged": true,
+        "sha256": "608efa4f11f025dc69dcfa447c0c53ff76a087d6d17dc3c449d0f3fe50353c1d"
+      },
+      "nexus/management/server.py": {
+        "unchanged": true,
+        "sha256": "e93b3ea1332df0a6a44d39d57bf9f17e67460d0a7b34de97852d1f537f106746"
+      },
+      "nexus/management/service_control.py": {
+        "unchanged": true,
+        "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0"
+      },
+      "nexus/management/runtime_adapter.py": {
+        "unchanged": true,
+        "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f"
+      },
+      "nexus/management/diagnostics.py": {
+        "unchanged": true,
+        "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba"
+      },
+      "nexus/proxy/proxy_controller.py": {
+        "unchanged": true,
+        "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208"
+      },
+      "nexus/proxy/proxy_executor.py": {
+        "unchanged": true,
+        "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea"
+      }
+    },
+    "A05_context": "runtime diff is egress diagnostic summary, executor diff is binding/identity diagnostic verification. Fixture never starts runtime or calls egress probing; it uses unchanged SimulatedAdapter and passive request observer with synthetic executor200/503. No real egress/admission qualification or blanket backend equality inferred."
+  },
+  "custody": {
+    "before_sha256": "8240e55595ee9a312bbee1834ed912b689170a495bbe074854a62b9abb73b8a1",
+    "after_sha256": "8240e55595ee9a312bbee1834ed912b689170a495bbe074854a62b9abb73b8a1",
+    "exact_before_after": true,
+    "raw2819_all_blobs": true,
+    "all92_all5": true,
+    "seven_actually_served_assets_each_task_before_after": true,
+    "source_proof_sha256": "3940b163f6a6fbf6c53b2349794cfeae396a6248deaaad5b9f20c8befb34b0c3",
+    "source_proof_locator": "G:/NexusQualification/a01-runtime/source-blob-proof.json"
+  },
+  "first_failures": {
+    "preserved_prior_identity_hold_review_sha256": "a37c10a9ddf9d0fd5db97b2ff071856d8126f311c88a3581a0a46d89e4184fb0",
+    "preserved_prior_packet_sha256": "97c1a8bbaf642f8b5fe308dd9721953afb615d7967e3c41ff10dfdfe92d4a9f4",
+    "correction": {
+      "authority": "Explicit parent annotation correction: same immutable f182/raw2819/wheel7e84/sourceproof3940; expected app pin corrected to existing canonical manifest",
+      "prior_hold_review_sha256": "a37c10a9ddf9d0fd5db97b2ff071856d8126f311c88a3581a0a46d89e4184fb0",
+      "prior_hold_packet_preserved": true,
+      "prior_product_or_test_execution": 0,
+      "previous_prepare_sha256": "cde559c198536e58645e29fe7a37a078c073e7eb7c1daf005411967662b8ed73",
+      "corrected_prepare_sha256": "20a6292a80cab4140c4f42c630a2fc5f7dccd3ff6db008e95716a3ded9805318",
+      "change_only": {
+        "expected_app_pin_before": "0710ba6ea91eda4e219d7e7e6f18a045b4500b7d28c11e3b691121e75d0beb5c",
+        "expected_app_pin_after": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c"
+      },
+      "no_candidate_rebuild_normalization_or_oracle_change": true
+    },
+    "candidate_DOM_failures": [],
+    "note": "Previous wrong working-CRLF app pin was explicitly corrected by parent; existing f182/wheel/raw/install were not rebuilt, normalized or relabelled. Parent working230/Docker preflight reports not independently replayed here."
+  },
+  "privacy": "Public source/package/static hashes, synthetic IDs, canonical reason text, boolean equality/counts and actual native/HTTP request/scroll traces only. Protected state fingerprints, keys, capabilities/tokens, encrypted state, downloads/browser profiles and raw private/host logs omitted.",
+  "scope": "Existing installed real server/coordinator and passive observer; synthetic trusted admission/adapter/request executor results only; runtime never started, no VPN/route/real egress proof.",
+  "remaining_holds": [
+    "Genuine browser100/200zoom NOT_RUN in this review; normal1440/narrow320 viewport is NOT zoom",
+    "Parent combined Docker/persisted-intent/zoom/compatibility and final A01 qualification remain separate",
+    "No human usability/accessibility certification or timing/click-quota grade",
+    "A02/native/G00/G17/Q/H/live/full-product and full loggingA07 unchanged",
+    "No broad2534/1194/status/archive/creation/native114/old-lab replay"
+  ],
+  "authority": "Independent candidate reviewer source/DOM scoped result, not author acceptance or full A01 closure. No prod/guard/test/oracle changes, Git writes/push/index or owner progress inspection."
+}

@@ -1,0 +1,13 @@
+{
+  "authority": "Explicit parent annotation correction: same immutable f182/raw2819/wheel7e84/sourceproof3940; expected app pin corrected to existing canonical manifest",
+  "prior_hold_review_sha256": "a37c10a9ddf9d0fd5db97b2ff071856d8126f311c88a3581a0a46d89e4184fb0",
+  "prior_hold_packet_preserved": true,
+  "prior_product_or_test_execution": 0,
+  "previous_prepare_sha256": "cde559c198536e58645e29fe7a37a078c073e7eb7c1daf005411967662b8ed73",
+  "corrected_prepare_sha256": "20a6292a80cab4140c4f42c630a2fc5f7dccd3ff6db008e95716a3ded9805318",
+  "change_only": {
+    "expected_app_pin_before": "0710ba6ea91eda4e219d7e7e6f18a045b4500b7d28c11e3b691121e75d0beb5c",
+    "expected_app_pin_after": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c"
+  },
+  "no_candidate_rebuild_normalization_or_oracle_change": true
+}

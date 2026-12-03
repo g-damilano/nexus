@@ -1,5 +1,20 @@
 # Recoverable development index
 
+**A01 scoped qualification:** [expanded blocker composition with full preservation](a01-qualified-20261204.md).
+Independent210 critical/42 composition/six controls and parent actual installed
+mixed intent/real200% pass; final2534P/5S/4D retains every2539 prior outcome.
+All2830 raw source paths/hashes unchanged after replay. C01/C03/S07 expanded
+composition scope passes; A02, full logs/install/live/human/native holds remain.
+
+**A01 paired/installed evidence:** [six frozen pairs and actual Docker/genuine zoom](a01-paired-installed-20261204.md).
+210 critical/42 composition/six strict controls pass; all39 baseline composition
+failures corrected with prior passes retained. Parent mixed POST/PUT/persistence/
+real200% and installed92/5 equality pass. Final full/publication pending.
+**A07 core review FAIL:** [unfiltered history/export under corrupt configuration](events-config-read-finding-20261204.md).
+Two actual guarded400-vs-200 failures retained; bounded dependency repair in
+progress. Core remains on its owner branch, not integrated. Parent-created cache
+retained and exact2756 source population/hashes recovered; contamination disclosed.
+
 **A01 canonical installed candidate1:** [raw2819/all92/all5 custody and review boundary](a01-blocker-artifact-v1.md).
 Wheel7e84af63 is bound to sourcef182380e; only app.js differs from the preceding
 A05 package. Independent paired review pending, no A01 acceptance yet.

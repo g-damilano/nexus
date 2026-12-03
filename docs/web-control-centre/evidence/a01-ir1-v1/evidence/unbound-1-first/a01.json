@@ -1,0 +1,250 @@
+{
+  "population": 1,
+  "mode": "unbound",
+  "states": {
+    "unbound": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 1
+            }
+          ],
+          "unknownPhrases": 1,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 0,
+      "globalScope": true
+    },
+    "narrow_unbound": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 1
+            }
+          ],
+          "unknownPhrases": 1,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 180,
+      "globalScope": true
+    }
+  },
+  "trace": [
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#refresh"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 96,
+      "selector": "button[data-service-id=\"service-01\"]"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#editor-back"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 180,
+      "selector": "#services > article:last-child summary"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 309,
+      "selector": "#services > article:last-child summary"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#resume-edit"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#editor-back"
+    }
+  ],
+  "critical": {
+    "unbound.ids_actions": true,
+    "unbound.native_explanations": true,
+    "unbound.disabled_matches_canonical_blocker": true,
+    "unbound.details_ledger": true,
+    "unbound.44px_overflow": true,
+    "configure_exact_target": true,
+    "native_details_reached": true,
+    "sequential_keyboard_exact_focus": true,
+    "narrow_unbound.ids_actions": true,
+    "narrow_unbound.native_explanations": true,
+    "narrow_unbound.disabled_matches_canonical_blocker": true,
+    "narrow_unbound.details_ledger": true,
+    "narrow_unbound.44px_overflow": true,
+    "exact_dirty_base_and_draft_preserved": true,
+    "no_unexpected_API_writes_exact_generation": true,
+    "no_unexpected_API_paths": true,
+    "no_config_key_identity_mutation": true,
+    "native_task_focus_onscreen": true,
+    "served_assets_unchanged": true
+  },
+  "composition": {
+    "unbound.equal_reason_once_per_scope": true,
+    "unbound.unknown_once_per_card": true,
+    "narrow_unbound.equal_reason_once_per_scope": true,
+    "narrow_unbound.unknown_once_per_card": true
+  },
+  "scope": "Paired candidate1 installed f182380e; actual server/coordinator/UI; synthetic trusted adapter only",
+  "served_assets_before": {
+    "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "http_trace": [
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "served_assets_after": {
+    "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "assessment": {
+    "critical_pass": true,
+    "composition_pass": true,
+    "critical_failures": [],
+    "composition_failures": []
+  },
+  "outcome": "PAIRED_CANDIDATE_OBSERVATIONS_NOT_ACCEPTANCE"
+}

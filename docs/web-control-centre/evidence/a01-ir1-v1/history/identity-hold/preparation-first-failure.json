@@ -1,0 +1,8 @@
+{
+  "source": "prepare-first.py",
+  "classification": "reviewer custody layout assumption, before any product/test execution",
+  "exception": "FileNotFoundError",
+  "path": "candidate1-build/nexus/__init__.py",
+  "correction": "Disposable packaged build uses src/nexus, not a historical root mirror. Verify build/src all92, and both raw source/root mirrors plus wheel/install. Do not mutate or rebuild any artifact.",
+  "outputs_created_before_failure": []
+}

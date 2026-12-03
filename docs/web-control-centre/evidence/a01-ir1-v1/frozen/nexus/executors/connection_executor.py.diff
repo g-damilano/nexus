@@ -1,0 +1,229 @@
+--- c340/nexus/executors/connection_executor.py
++++ f182/nexus/executors/connection_executor.py
+@@ -1387,7 +1387,9 @@
+ 
+         return None
+ 
+-    def _create_interface_bound_connector(self, interface_name: str) -> aiohttp.BaseConnector:
++    def _create_interface_bound_connector(
++        self, interface_name: str, *, binding_evidence: Optional[Dict[str, int]] = None
++    ) -> aiohttp.BaseConnector:
+         if not interface_name:
+             raise ValueError("Interface name must be a non-empty string")
+         bind_option = getattr(socket, "SO_BINDTODEVICE", None)
+@@ -1408,8 +1410,12 @@
+             try:
+                 sock.setsockopt(socket.SOL_SOCKET, bind_option, encoded)
+             except OSError as exc:
++                if binding_evidence is not None:
++                    binding_evidence["failed_sockets"] += 1
+                 sock.close()
+                 raise InterfaceBindingError(interface_name, exc) from exc
++            if binding_evidence is not None:
++                binding_evidence["bound_sockets"] += 1
+             return sock
+ 
+         return aiohttp.TCPConnector(socket_factory=socket_factory, force_close=True)
+@@ -1435,6 +1441,7 @@
+         timeout = ClientTimeout(total=self._egress_probe_timeout)
+         interface_name = connection.interface_name
+         binding_enabled = bool(interface_name) and hasattr(socket, "SO_BINDTODEVICE")
++        unbound_reason = "missing_interface" if not interface_name else "binding_option_unavailable"
+         binding_warning_emitted = False
+         if not interface_name:
+             self.logger.warning(
+@@ -1455,14 +1462,21 @@
+                 break
+ 
+             url_obj = URL(url)
++            binding_attempts: List[Dict[str, Any]] = []
+             while True:
+                 connector: Optional[aiohttp.BaseConnector] = None
++                binding_evidence = {"bound_sockets": 0, "failed_sockets": 0}
+                 session_kwargs: Dict[str, Any] = {"timeout": timeout}
+                 if binding_enabled and interface_name:
+                     try:
+-                        connector = self._create_interface_bound_connector(interface_name)
++                        connector = self._create_interface_bound_connector(
++                            interface_name, binding_evidence=binding_evidence
++                        )
+                     except InterfaceBindingError as exc:
+                         binding_enabled = False
++                        unbound_reason = "interface_binding_failed"
++                        binding_attempts.append({"binding_status": "failed", "reason": unbound_reason,
++                                                 **binding_evidence})
+                         if not binding_warning_emitted:
+                             self.logger.warning(
+                                 "Failed to bind leak probe to interface; falling back to default routing",
+@@ -1474,6 +1488,9 @@
+                         continue
+                     except _InterfaceBindingUnsupported as exc:
+                         binding_enabled = False
++                        unbound_reason = "binding_unsupported"
++                        binding_attempts.append({"binding_status": "unbound", "reason": unbound_reason,
++                                                 **binding_evidence})
+                         if not binding_warning_emitted:
+                             self.logger.warning(
+                                 "Interface binding unsupported; leak probes will use default routing",
+@@ -1488,11 +1505,25 @@
+ 
+                 start = time.perf_counter()
+                 probe_result: Dict[str, Any] = {"url": url}
++                def record_binding(*, failed: bool = False) -> None:
++                    # Connector creation and interface presence are not evidence
++                    # that its socket factory actually bound this request.
++                    status = ("failed" if failed or binding_evidence["failed_sockets"]
++                              else "bound" if connector is not None and binding_evidence["bound_sockets"]
++                              else "unknown" if connector is not None else "unbound")
++                    reason = ("interface_binding_failed" if status == "failed"
++                              else "binding_not_observed" if status == "unknown"
++                              else unbound_reason if status == "unbound" else None)
++                    binding_attempts.append({"binding_status": status, "reason": reason, **binding_evidence})
++                    probe_result.update(binding_status=status, binding_attempts=list(binding_attempts))
++
+                 session = aiohttp.ClientSession(**session_kwargs)
+                 try:
+                     async with session.get(url, allow_redirects=False) as response:
+                         body = await response.text()
+                         probe_result["status"] = getattr(response, "status", None)
++                        status = probe_result["status"]
++                        probe_result["http_success"] = type(status) is int and 200 <= status < 300
+                         reason = getattr(response, "reason", None)
+                         if reason:
+                             probe_result["reason"] = reason
+@@ -1518,8 +1549,10 @@
+                             "latency_ms": elapsed_ms,
+                         }
+                     )
++                    record_binding(failed=self._is_interface_binding_error(exc))
+                     if binding_enabled and connector and self._is_interface_binding_error(exc):
+                         binding_enabled = False
++                        unbound_reason = "interface_binding_failed"
+                         if not binding_warning_emitted:
+                             self.logger.warning(
+                                 "Encountered interface binding error; leak probes will use default routing",
+@@ -1537,6 +1570,7 @@
+                         await connector.close()
+                     break
+ 
++                record_binding()
+                 candidate = self._extract_ip_from_payload(body)
+                 if candidate:
+                     probe_result["success"] = True
+@@ -1567,6 +1601,44 @@
+ 
+         return observed_ip, diagnostics
+ 
++    @staticmethod
++    def _egress_verification(
++        expected_ip: Optional[str], observed_ip: Optional[str], probes: List[Dict[str, Any]]
++    ) -> Dict[str, Any]:
++        """Diagnostic evidence only, never runtime admission or routing policy."""
++        attempts = [attempt for probe in probes
++                    for attempt in (probe.get("binding_attempts") or [])]
++        statuses = [attempt.get("binding_status") for attempt in attempts]
++        complete_binding = bool(probes) and all(
++            probe.get("binding_attempts") and probe.get("binding_status") == "bound"
++            and all(attempt.get("binding_status") == "bound"
++                    and type(attempt.get("bound_sockets")) is int and attempt["bound_sockets"] > 0
++                    and type(attempt.get("failed_sockets")) is int and attempt["failed_sockets"] == 0
++                    for attempt in probe["binding_attempts"]) for probe in probes)
++        binding = ("not_attempted" if not probes else "unknown" if not statuses
++                   else "unbound" if "unbound" in statuses else "failed" if "failed" in statuses
++                   else "bound" if complete_binding else "unknown")
++        if not isinstance(expected_ip, str) or not expected_ip:
++            reason = "expected_ip_unknown"
++        elif observed_ip is None:
++            reason = "egress_unverified"
++        elif observed_ip != expected_ip:
++            reason = "ip_mismatch"
++        elif any(probe.get("ip") and probe["ip"] != observed_ip for probe in probes):
++            reason = "conflicting_observations"
++        elif binding != "bound":
++            reason = next((attempt["reason"] for attempt in attempts if attempt.get("reason")),
++                          "binding_not_observed")
++        elif not any(probe.get("ip") == observed_ip and probe.get("success") is True
++                     and probe.get("http_success") is True and type(probe.get("status")) is int
++                     and 200 <= probe["status"] < 300 for probe in probes):
++            reason = "http_success_unverified"
++        else:
++            reason = None
++        return {"identity_verified": reason is None, "binding_status": binding,
++                "verification_scope": "interface_bound_identity" if reason is None else "unverified_diagnostic",
++                "unverified_reason": reason}
++
+     async def _close_session(self, session: aiohttp.ClientSession) -> None:
+         closer = getattr(session, "close", None)
+         if closer is None:
+@@ -1642,6 +1714,10 @@
+                 "detected_ip": None,
+                 "skipped": True,
+                 "reason": "dry_run",
++                "identity_verified": False,
++                "binding_status": "not_attempted",
++                "verification_scope": "unverified_diagnostic",
++                "unverified_reason": "dry_run",
+             }
+ 
+         connection_state = self._connections.get(endpoint.endpoint_id)
+@@ -1662,6 +1738,10 @@
+                 "probe_results": [],
+                 "observed_ip_candidates": [],
+                 "skipped": False,
++                "identity_verified": False,
++                "binding_status": "not_attempted",
++                "verification_scope": "unverified_diagnostic",
++                "unverified_reason": "no_active_connection",
+             }
+ 
+         self._hydrate_connection_state(endpoint, connection_state)
+@@ -1704,6 +1784,10 @@
+                     "observed_ip_candidates": [],
+                     "skipped": False,
+                     "error": str(exc),
++                    "identity_verified": False,
++                    "binding_status": "unknown",
++                    "verification_scope": "unverified_diagnostic",
++                    "unverified_reason": "probe_error",
+                 }
+ 
+         observed_ip_candidates = [
+@@ -1721,6 +1805,7 @@
+             leak_detected = True
+             leak_indicators.append("ip_mismatch")
+ 
++        verification = self._egress_verification(expected_ip, observed_ip, probe_results)
+         log_payload = {
+             "endpoint": endpoint.endpoint_id,
+             "leak_detected": leak_detected,
+@@ -1733,16 +1818,19 @@
+             "probe_results": probe_results or None,
+             "dns_servers": connection_state.dns_servers or None,
+             "interface": connection_state.interface_name,
++            **verification,
+         }
+ 
+-        if leak_detected:
++        if verification["identity_verified"]:
++            self.logger.info("VPN leak test verified tunnel egress", **log_payload)
++        elif leak_detected:
+             summary = self._summarize_leak_failure(log_payload)
+             self.logger.error(
+-                f"VPN leak test failed – details: {summary}",
++                f"VPN egress diagnostic unverified – details: {summary}",
+                 **log_payload,
+             )
+         else:
+-            self.logger.info("VPN leak test verified tunnel egress", **log_payload)
++            self.logger.warning("VPN egress diagnostic unverified; IP observation is best effort", **log_payload)
+ 
+         return {
+             "leak_detected": leak_detected,
+@@ -1756,6 +1844,7 @@
+             "observed_ip_candidates": observed_ip_candidates,
+             "probe_results": probe_results,
+             "skipped": False,
++            **verification,
+         }
+ 
+     @staticmethod

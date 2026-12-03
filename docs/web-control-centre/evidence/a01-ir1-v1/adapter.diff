@@ -1,0 +1,46 @@
+--- baseline/sampler.py
++++ candidate1/sampler.py
+@@ -1,4 +1,4 @@
+-"""A01 NO_CHANGE composition; canonical installed HTTP/UI, synthetic adapter."""
++"""A01 candidate1 composition; canonical installed HTTP/UI, synthetic adapter."""
+ import argparse
+ import asyncio
+ import hashlib
+@@ -114,7 +114,7 @@
+ 
+ async def assets(fixture):
+     import aiohttp
+-    folder = Path("G:/NexusQualification/ux-stage07-runtime/candidate2-installed/nexus/management/static")
++    folder = Path("G:/NexusQualification/a01-runtime/candidate1-installed/nexus/management/static")
+     result = {}
+     async with aiohttp.ClientSession(trust_env=False) as http:
+         for path in sorted(folder.iterdir()):
+@@ -132,7 +132,7 @@
+     critical, new, states, trace = {}, {}, {}, []
+     report = dict(population=COUNT, mode=MODE, states=states, trace=trace,
+                   critical=critical, composition=new,
+-                  scope="NO_CHANGE installed canonical2; actual server/coordinator/UI; synthetic trusted adapter only")
++                  scope="Paired candidate1 installed f182380e; actual server/coordinator/UI; synthetic trusted adapter only")
+     def save():
+         (output / "a01.json").write_text(json.dumps(report, indent=2) + "\n")
+     async def sample(label):
+@@ -322,7 +322,7 @@
+         report["served_assets_after"] = await assets(fixture)
+         critical["served_assets_unchanged"] = report["served_assets_before"] == report["served_assets_after"]
+         report["assessment"] = assess(critical, new)
+-        report["outcome"] = "NO_CHANGE_BASELINE_NOT_CANDIDATE_ACCEPTANCE"
++        report["outcome"] = "PAIRED_CANDIDATE_OBSERVATIONS_NOT_ACCEPTANCE"
+         save()
+         # Runner checks still enforce every original process/page guard.
+         return critical, []
+--- baseline/run-case.ps1
++++ candidate1/run-case.ps1
+@@ -12,7 +12,7 @@
+ $env:PYTHONDONTWRITEBYTECODE='1'
+ New-Item -ItemType Directory -Force -Path "$root\Temp\opencode" | Out-Null
+ & 'G:\NexusQualification\ux-runtime\venv\Scripts\python.exe' -P "$root\sampler.py" `
+- --installed 'G:\NexusQualification\ux-stage07-runtime\candidate2-installed' `
++ --installed 'G:\NexusQualification\a01-runtime\candidate1-installed' `
+  --browser 'C:\Program Files\Google\Chrome\Application\chrome.exe' `
+  --count $Count --mode $Mode > "$root\$name.log" 2>&1
+ $code=$LASTEXITCODE

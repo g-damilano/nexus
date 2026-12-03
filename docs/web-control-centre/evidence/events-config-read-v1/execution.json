@@ -1,0 +1,20 @@
+{
+  "source_commit": "ca232ca3b3ac746d3326d710ff2cffcd95047755",
+  "scope": "Coordinator original requirement diagnostic-read counterexample; actual aiohttp parser/middleware, synthetic files, no socket/runtime action",
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\events-config-failure-observation-v1\\test_events_during_configuration_failure.py",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup",
+    "-o",
+    "addopts=",
+    "-v",
+    "-ra",
+    "--tb=short"
+  ],
+  "exit": 1,
+  "log_sha256": "22e1d48e26ee906f97996207a294ecc32366894ec16068bccf81c14c0783dee9",
+  "test_sha256": "3648c06ebc9f1b0951a082093a38a9c629f0a054b3fd26c8a0d2c797cb1e7525"
+}
