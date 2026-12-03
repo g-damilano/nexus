@@ -1,0 +1,47 @@
+{
+  "old_selected": 2014,
+  "new_selected": 2040,
+  "removed_logical_cases": [],
+  "all_previous_outcomes_preserved": true,
+  "unchanged_collection_time_aliases": [
+    {
+      "logical": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-<COLLECTION_TIME>-qualification_stale]",
+      "old": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796305313.9798028-qualification_stale]",
+      "new": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796306756.4782987-qualification_stale]"
+    },
+    {
+      "logical": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-<COLLECTION_TIME>-qualification_stale]",
+      "old": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796303313.9798028-qualification_stale]",
+      "new": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796304756.4782987-qualification_stale]"
+    }
+  ],
+  "added_cases": [
+    "tests/test_management_container_failure_qualify.py::test_bounded_startup_diagnostic_positive[False]",
+    "tests/test_management_container_failure_qualify.py::test_bounded_startup_diagnostic_positive[True]",
+    "tests/test_management_container_failure_qualify.py::test_frozen_logger_failure_is_hold_never_pass[False-OSError: [Errno 30] Read-only file system]",
+    "tests/test_management_container_failure_qualify.py::test_frozen_logger_failure_is_hold_never_pass[True-PermissionError: [Errno 13] Permission denied]",
+    "tests/test_management_container_failure_qualify.py::test_success_exit_cannot_pass_bounded_diagnostic",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Container transport requires a non-root Docker Linux container.]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Permission denied]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Read-only file system]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Try again]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text4]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text5]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text6]",
+    "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text7]",
+    "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv0]",
+    "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv1]",
+    "tests/test_management_entry_boundary.py::test_container_validation_before_server_import_or_state",
+    "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[None]",
+    "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv1]",
+    "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv2]",
+    "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[/secret/credential.key]",
+    "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[PRIVATE_PATH_TOKEN]",
+    "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv0-0]",
+    "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv1-2]",
+    "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv2-2]",
+    "tests/test_management_entry_boundary.py::test_registered_console_boundary_is_bootstrap_and_other_commands_unchanged"
+  ],
+  "normalization_scope": "Only these two unchanged freshness-test parameter IDs; no assertion uses aliasing."
+}

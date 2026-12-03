@@ -1,0 +1,553 @@
+{
+  "raw_private_log_sha256": "73d0729abfb91053ae12edb4e6ffd3f812da1a20e7b67367a4c4359e310f6b84",
+  "summaries": [
+    "======================= 135 passed, 1 skipped in 6.26s ========================",
+    "Offline guard blocked events: []"
+  ],
+  "selected_cases": [
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_registered_console_boundary_is_bootstrap_and_other_commands_unchanged",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_validation_before_server_import_or_state",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[PRIVATE_PATH_TOKEN]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[/secret/credential.key]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv0-0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv1-2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv2-2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[None]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_container_and_volume_names_cannot_alias_generic_docker_inspection",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_plaintext_unauthorized_is_not_json_or_ready",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_root_guard_case_has_no_publication_collision_with_primary",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_owned_exact_positive",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Name-/primary]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Id-]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Image-foreign]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Config-value3]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Mounts-value4]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Mounts-value5]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Mounts-value6]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Mounts-value7]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_identity_and_state_boundary_fail_closed[Mounts-value8]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_absent_not_owned",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_readonly_boundary_positive",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_failed_start_positive",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_bounded_startup_diagnostic_positive[False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_bounded_startup_diagnostic_positive[True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Try again]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Read-only file system]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Permission denied]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text4]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text5]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text6]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[text7]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unknown_unsafe_missing_or_wrong_diagnostic_rejected[Container transport requires a non-root Docker Linux container.]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_success_exit_cannot_pass_bounded_diagnostic",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_frozen_logger_failure_is_hold_never_pass[False-OSError: [Errno 30] Read-only file system]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_frozen_logger_failure_is_hold_never_pass[True-PermissionError: [Errno 13] Permission denied]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_occupied_port_exact_bind_failure_positive",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unrelated_port_error_cannot_satisfy_collision_oracle[invalid port 18769]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unrelated_port_error_cannot_satisfy_collision_oracle[Bind for 127.0.0.1:18770 failed: port is already allocated]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unrelated_port_error_cannot_satisfy_collision_oracle[Bind for 0.0.0.0:18769 failed: port is already allocated]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_unrelated_port_error_cannot_satisfy_collision_oracle[port is already allocated]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_no_false_ready_from_primary_or_unknown_failure[0-False-port-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_no_false_ready_from_primary_or_unknown_failure[125-True-port-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_no_false_ready_from_primary_or_unknown_failure[125-False-unknown error-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_no_false_ready_from_primary_or_unknown_failure[125-False-port/nLocal management: http://127.0.0.1:18769-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_no_false_ready_from_primary_or_unknown_failure[125-False-port/nContainer listener ready; requires host publication-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_no_false_ready_from_primary_or_unknown_failure[125-False-port-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_cleanup_preserves_primary_and_all_volumes[False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_cleanup_preserves_primary_and_all_volumes[True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_cleanup_never_modifies_unowned_or_unknown[label]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_cleanup_never_modifies_unowned_or_unknown[name]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_cleanup_never_modifies_unowned_or_unknown[image]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_cleanup_never_modifies_unowned_or_unknown[unreachable]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_failure_qualify.py::test_cleanup_absent_is_not_unknown",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_cli_capture_is_explicit_utf8_and_private",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[Error: No such object: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[Error: No such container: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error: no such object: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error: no such container: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error during connect: engine unreachable-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[owned]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[unowned]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[unreachable]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_relay_preserves_host_origin_and_bytes_without_forwarded_authority",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_closed_or_full_gateway_does_not_open_backend[closing]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_closed_or_full_gateway_does_not_open_backend[capacity]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_failed_fixed_backend_connection_closes_client[error0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_failed_fixed_backend_connection_closes_client[error1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_shutdown_cancels_owned_active_connections_and_closes_streams",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_slow_connection_expires_without_unbounded_buffering",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_gateway_never_selected_by_normal_management_startup",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_gateway_rejects_native_windows_before_touching_state",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container.py::test_supplied_compose_matches_advertised_loopback_port_and_least_authority",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_duplex_bytes_are_not_http_rewritten",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_connect_failure_closes_client_without_bytes[error0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_connect_failure_closes_client_without_bytes[error1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_capacity_rejects_before_backend_connect",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_closing_rejects_new_connections",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_idle_failure_cancels_other_direction",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_drain_failure_is_bounded_and_cleans_both_sides",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_pump_applies_chunk_and_backpressure_limits",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_close_cancels_established_connection_and_pumps",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_gateway_rejected_outside_nonroot_linux_container[win32-True-10001]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_gateway_rejected_outside_nonroot_linux_container[darwin-True-10001]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_gateway_rejected_outside_nonroot_linux_container[linux-False-10001]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_gateway_rejected_outside_nonroot_linux_container[linux-True-0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_gateway_accepts_only_explicit_container_preconditions",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_explicit_flag_delegates_advertised_port",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_default_keeps_loopback_application_without_gateway",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_compose_loopback_and_advertised_port_are_same",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_signal_shutdown_preserves_listener_order_and_cleanup",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_container_review.py::test_review_setup_failure_removes_signal_handlers",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_empty_start_and_restart_preserve_identity_key_configuration",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_per_instance_keys_are_not_fixed",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_login_one_time_expiry_and_constant_time_verifier",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_lost_instance_key_fails_without_rotation",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_existing_configuration_is_never_overwritten",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_posix_private_modes",
+      "outcome": "SKIPPED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_windows_private_dacl",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_symlink_rejected_without_touching_target",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_cli_contract_loopback_environment_and_no_secrets",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_cli_port_conflict_is_friendly_no_socket_opened",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_bootstrap.py::test_running_instance_lock_prevents_token_rotation",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_packaging.py::test_package_data_is_exact_public_asset_allowlist",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_packaging.py::test_container_context_does_not_wildcard_static_private_files",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_packaging.py::test_management_image_retains_no_vpn_or_container_control_authority",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_minimal_public_health_and_shell_protected_apis",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_login_cookie_empty_state_inventory_and_logout",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[attacker.test:8765-http://127.0.0.1:8765-headers0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[localhost:8765-http://127.0.0.1:8765-headers1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-https://evil.example-headers2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-null-headers3]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers4]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers5]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_real_inventory_and_guided_create_edit_revision_conflict",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_auth_expiry_rate_limit_restart_and_redacted_errors",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_security_headers_and_generic_unexpected_errors",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_console_entrypoint_delegates_without_launching",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_service_identity_pattern_escapes_literal_hyphen",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_status_never_infers_availability_from_saved_applied_revision",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_server.py::test_canonical_visual_assets_are_public_but_no_private_files_are_served",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_duplicate_login_token_is_rejected_without_consuming_capability",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_duplicate_membership_is_rejected_without_persisting_last_value",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_concurrent_key_creation_never_overwrites_winning_key",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_existing_hardlinked_state_rejected_before_target_modification[credential.key]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_existing_hardlinked_state_rejected_before_target_modification[bootstrap-token]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_existing_hardlinked_state_rejected_before_target_modification[configuration.json]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_wrong_csrf_rejects_logout_and_preserves_valid_session",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_security_review.py::test_session_capability_is_not_exposed_to_another_loopback_port",
+      "outcome": "PASSED"
+    }
+  ]
+}

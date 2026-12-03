@@ -6,6 +6,7 @@ All containers finish stopped; volumes and evidence are retained for review.
 """
 import argparse
 import base64
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ import re
 import socket
 import subprocess
 import time
+import tomllib
 import urllib.error
 import urllib.request
 import uuid
@@ -26,6 +28,11 @@ Docker, NoRedirect, storage_preflight = _helper.Docker, _helper.NoRedirect, _hel
 
 LABEL = "nexus.qualification.session"
 STATE = "/var/lib/nexus"
+RECOVERY_MESSAGE = (
+    "Cannot start local management. Check private storage permissions and whether "
+    "the port is occupied; retry with --port <unused-port>."
+)
+ROOT_MESSAGE = "Container transport requires a non-root Docker Linux container."
 
 
 def require(condition, reason):
@@ -88,6 +95,21 @@ def occupied_port_failure(returncode, info, text, port):
     return True
 
 
+def startup_diagnostic(returncode, info, text, *, root=False):
+    """Accept only bounded canonical diagnostics; old logger failures stay HOLD."""
+    reason = ROOT_MESSAGE if root else RECOVERY_MESSAGE
+    failed_start(returncode, info, text, reason if text.strip() == reason else "")
+    if text.strip() == reason:
+        return "PASS"
+    # Recognize only the frozen logger failure, never arbitrary traceback text.
+    if ("Traceback (most recent call last):" in text
+            and "nexus/utilities/logger.py" in text
+            and (("PermissionError: [Errno 13]" in text and root)
+                 or ("OSError: [Errno 30]" in text and not root))):
+        return "HOLD_OLD_LOGGER_TRACEBACK"
+    raise ValueError("Unknown or unsafe startup diagnostic.")
+
+
 def cleanup_container(docker, name, nonce, image):
     """Stop only the exact owned object. Never delete any persistent volume."""
     info = docker.inspect_optional(name)
@@ -142,7 +164,7 @@ def qualify(args):
         volumes.append(name)
         return name
 
-    def launch(suffix, state, *, readonly=False, root=False, code=None, workdir=None):
+    def launch(suffix, state, *, readonly=False, root=False, code=None):
         name = resource_name(nonce, suffix, "container")
         require(docker.inspect_optional(name) is None, "Fresh resource name already exists.")
         names.append(name)  # Record attempt before an ambiguous daemon result.
@@ -153,9 +175,6 @@ def qualify(args):
                 "--pids-limit", "128", "--memory", "512m", "--cpus", "1",
                 "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m", "--mount",
                 f"type=volume,source={state},target={STATE}" + (",readonly" if readonly else "")]
-        if workdir is not None:
-            require(workdir == "/tmp", "Only owned tmpfs workdir is authorized.")
-            argv += ["--workdir", workdir]
         if code is None:
             argv += ["--detach"] + publication_args(args.port, root)
         else:
@@ -267,6 +286,19 @@ def qualify(args):
                 and proof["files"] == expected and len(expected) == 92,
                 "Installed source identity mismatch.")
         (directory / "installed-proof-private.json").write_text(json.dumps(proof))
+        metadata = json.loads(docker.call(["exec", primary, "python", "-c",
+            "from importlib.metadata import distribution;from pathlib import Path;import json,hashlib;"
+            "d=distribution('nexus-router');p=Path('/usr/local/bin/nexus-management');"
+            "print(json.dumps({'entrypoints':{e.name:e.value for e in d.entry_points if e.group=='console_scripts'},"
+            "'launcher_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'launcher':p.read_text()}))"]))
+        source_pyproject = (args.source / "pyproject.toml").read_bytes()
+        require(metadata["entrypoints"] == tomllib.loads(source_pyproject.decode())["project"]["scripts"]
+                and metadata["entrypoints"]["nexus-management"] == "nexus.management.bootstrap:main"
+                and "from nexus.management.bootstrap import main" in metadata["launcher"]
+                and "nexus.management.server" not in metadata["launcher"],
+                "Installed console metadata/launcher boundary mismatch.")
+        report["packaging"] = {key: value for key, value in metadata.items() if key != "launcher"}
+        report["packaging"]["source_pyproject_sha256"] = hashlib.sha256(source_pyproject).hexdigest()
         require(http("/api/configuration", authenticated=False)[0] == 401, "API not protected.")
         login(primary)
         profile = b"client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHETIC CA\n</ca>\n<cert>\nSYNTHETIC CERT\n</cert>\n<key>\nPRIVATE SYNTHETIC KEY\n</key>\n"
@@ -303,11 +335,9 @@ def qualify(args):
         # Docker logs can write application stderr to the CLI's stderr.
         logs_result = capture(["logs", readonly])
         text = logs_result.stdout + logs_result.stderr
-        failed_start(info["State"]["ExitCode"], info, text, "Read-only file system")
-        report["findings"] = [{
-            "id": "F01", "scope": "readonly-default-entrypoint",
-            "observation": "Startup rejects in import-time file logger with an errno traceback, before bootstrap.",
-            "hold": "Actionable operator-facing read-only-state recovery diagnostic not established."}]
+        diagnostic = startup_diagnostic(info["State"]["ExitCode"], info, text)
+        report["checks"]["readonly_bounded_recovery_diagnostic"] = diagnostic == "PASS"
+        report["findings"] = [] if diagnostic == "PASS" else [{"id": "F01", "outcome": diagnostic}]
         require(fingerprint(primary_state) == before_readonly,
                 "Read-only failure changed protected bytes.")
         report["checks"]["readonly_state_rejected_all_protected_bytes_unchanged"] = True
@@ -333,18 +363,10 @@ def qualify(args):
         info = exited(root)
         result = capture(["logs", root])
         text = result.stdout + result.stderr
-        guard_reason = "requires a non-root Docker Linux container"
-        if guard_reason not in text:
-            # Retain the missed original oracle; this is NOT a guard pass.
-            failed_start(info["State"]["ExitCode"], info, text, "Permission denied")
-            report["checks"]["default_root_reaches_explicit_guard"] = False
-            report["findings"].append({
-                "id": "F02", "scope": "root-default-entrypoint",
-                "observation": "Import-time logger permission failure masks the explicit non-root guard.",
-                "hold": "Default root actionable guard requirement fails; production review required."})
-        else:
-            failed_start(info["State"]["ExitCode"], info, text, guard_reason)
-            report["checks"]["default_root_reaches_explicit_guard"] = True
+        diagnostic = startup_diagnostic(info["State"]["ExitCode"], info, text, root=True)
+        report["checks"]["default_root_reaches_explicit_guard"] = diagnostic == "PASS"
+        if diagnostic != "PASS":
+            report["findings"].append({"id": "F02", "outcome": diagnostic})
         require(fingerprint(root_state) == empty and all(v is None for v in empty.values()),
                 "Root rejection changed fresh protected state.")
         _, root_tree, _ = launch("root-tree-after", root_state, readonly=True,
@@ -352,15 +374,6 @@ def qualify(args):
         require(root_tree.returncode == 0 and json.loads(root_tree.stdout) == [],
                 "Root rejection wrote unexpected state.")
         report["checks"]["default_root_failure_preserves_empty_state"] = True
-        # Discriminate guard correctness from import-time logger failure without
-        # changing permissions, capabilities, image, source or persistent state.
-        root_tmp, result, _ = launch("root-tmpfs-workdir", root_state, root=True, workdir="/tmp")
-        require(result.returncode == 0, "Daemon failed instead of tmpfs root guard case.")
-        info = exited(root_tmp)
-        result = capture(["logs", root_tmp])
-        failed_start(info["State"]["ExitCode"], info, result.stdout + result.stderr, guard_reason)
-        require(fingerprint(root_state) == empty, "Tmpfs root guard changed protected state.")
-        report["checks"]["explicit_root_guard_with_tmpfs_workdir"] = True
         safety = json.loads(docker.call(["exec", primary, "python", "-c",
             "import pathlib,shutil,json;print(json.dumps({'tun':pathlib.Path('/dev/net/tun').exists(),"
             "'openvpn':shutil.which('openvpn') is not None,"

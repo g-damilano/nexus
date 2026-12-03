@@ -42,7 +42,7 @@ nexus-runtime = "nexus.runtime_service:main"
 nexus-config = "nexus.utilities.config_tools:main"
 nexus-secrets = "nexus.utilities.secret_tools:main"
 nexus-diagnostics = "nexus.testing_cli:main"
-nexus-management = "nexus.management.server:main"
+nexus-management = "nexus.management.bootstrap:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
