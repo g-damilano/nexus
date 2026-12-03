@@ -217,6 +217,11 @@ function clearDraft() {
   $("save-review").textContent = "";
   $("save-blocker").textContent = "";
   $("selected-count").textContent = "0 endpoints selected";
+  $("conflict-fields").replaceChildren();
+  $("conflict-review").hidden = true;
+  $("save-observation").textContent = "";
+  $("save-observation").hidden = true;
+  $("review-updated").hidden = true;
   updateDraftContext();
 }
 function proposedSettings() {
@@ -242,15 +247,16 @@ function openEditor(service = null) {
     port: service ? service.port : proposed.port, region: service ? service.region : "*",
     endpoint_ids: Object.freeze([...(service?.endpoint_ids || [])])
   };
-  const base = Object.freeze({...initial, revision: snapshot.revision});
+  const base = Object.freeze({...initial, desired_revision: service?.desired_revision ?? null, revision: snapshot.revision});
   draft = {
     selected: new Set(service ? (service.endpoint_ids || []) : []), dirty: false,
-    values: {service_id: initial.service_id, port: String(initial.port)}
+    values: {service_id: initial.service_id, port: String(initial.port), region: initial.region}
   };
+  const editing = draft;
   Object.defineProperties(draft, {
     base: {value: base, enumerable: true},
     service: {value: service ? Object.freeze({...initial}) : null, enumerable: true},
-    revision: {value: snapshot.revision, enumerable: true}
+    revision: {get: () => editing.accepted?.revision || base.revision, enumerable: true}
   });
   $("service-form").reset();
   $("service-id").value = initial.service_id;
@@ -283,6 +289,162 @@ function qualification(record) {
     return "Profile valid — connectivity unverified";
   }
   return `${record.status === "missing" ? "Missing" : "Blocked"} — ${(record.reasons || []).join(", ") || "profile qualification required"}`;
+}
+// Only these nonsecret fields enter ephemeral comparison state.
+const intentFields = ["service_id", "port", "region", "endpoint_ids"];
+function serviceIntent(value) {
+  return Object.freeze({
+    service_id: value.service_id, port: Number(value.port), region: value.region,
+    endpoint_ids: Object.freeze([...(value.endpoint_ids || [])])
+  });
+}
+function sameIntentField(field, left, right) {
+  if (field !== "endpoint_ids") return left === right;
+  return Array.isArray(left) && Array.isArray(right) && left.length === right.length
+    && new Set(left).size === left.length && new Set(right).size === right.length
+    && left.every((id) => right.includes(id));
+}
+function compareIntent(base, current, latest) {
+  return intentFields.map((field) => {
+    const draftChanged = !sameIntentField(field, base[field], current[field]);
+    const latestChanged = !sameIntentField(field, base[field], latest[field]);
+    const agrees = sameIntentField(field, current[field], latest[field]);
+    return {field, conflict: draftChanged && latestChanged && !agrees,
+      proposal: !draftChanged ? latest[field] : current[field],
+      state: agrees ? "Agreement" : !draftChanged ? "Latest saved change" : !latestChanged ? "Your change" : "Choose explicitly"};
+  });
+}
+function currentIntent() {
+  captureDraftFields();
+  return serviceIntent({...draft.values, endpoint_ids: [...draft.selected]});
+}
+function latestConfigurationReadable() {
+  if (!snapshot || snapshot.unavailable || configurationConflict || typeof snapshot.revision !== "string"
+    || !snapshot.revision || !Array.isArray(snapshot.services)) return false;
+  const ids = new Set(), ports = new Set();
+  return snapshot.services.every((row) => {
+    if (!row || !Number.isInteger(row.port) || row.port < 1 || row.port > 65535 || ports.has(row.port)) return false;
+    ports.add(row.port);
+    if (row.service_id === null) return true; // Legacy listener still owns its port.
+    if (typeof row.service_id !== "string" || !row.service_id || ids.has(row.service_id)
+      || typeof row.region !== "string" || !Array.isArray(row.endpoint_ids)
+      || !row.endpoint_ids.every((id) => typeof id === "string" && id)
+      || new Set(row.endpoint_ids).size !== row.endpoint_ids.length
+      || !Number.isInteger(row.desired_revision) || row.desired_revision < 1) return false;
+    ids.add(row.service_id);
+    return true;
+  });
+}
+function recoveryHold() {
+  if (draft.saveUncertain && draft.reconcileReadRequired) return "Save outcome not confirmed. A fresh authoritative read after this attempt is required before review or another mutation. Your draft is retained; use Refresh evidence.";
+  if (!latestConfigurationReadable()) return "Latest saved settings are unavailable or inconsistent. Your draft is retained and locked. Refresh evidence; Back to Control keeps independent cleanup reachable.";
+  if (draft.targetLost) return "The original target was observed deleted or its revision regressed. Identity continuity cannot be established. This draft cannot overwrite or recreate that target. Explicitly discard and choose a new service.";
+  if (draft.service && !snapshot.services.some((row) => row.service_id === draft.service.service_id)) return "The original service was deleted. This draft cannot silently recreate it. Explicitly discard and choose a new service.";
+  return "";
+}
+function candidateProblem(value) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9_.:\-]*$/.test(value.service_id) || value.service_id.length > 128) return "Choose a valid unique service identity.";
+  if (!Number.isInteger(value.port) || value.port < 1 || value.port > 65535
+    || value.port === Number(location.port || (location.protocol === "https:" ? 443 : 80))) return "Choose a valid port other than management's port.";
+  if (snapshot.services.some((row) => (row.port === value.port || (!draft.service && row.service_id === value.service_id))
+    && (!draft.service || row.service_id !== draft.service.service_id))) return "Service identity or port is already configured. Cancel comparison and choose an unused value; an existing target is never silently replaced.";
+  if (!accountInventoryFresh) return "Refresh current profile evidence before accepting or saving.";
+  if (!value.endpoint_ids.length || value.endpoint_ids.some((id) =>
+    !endpoints.some((row) => row.endpoint_id === id && row.status === "static_valid"))) return "Exact selection contains missing or blocked members, or is empty. Cancel comparison and explicitly resolve selection; no replacement is automatic.";
+  return "";
+}
+function comparisonCandidate() {
+  const review = draft.comparison;
+  const candidate = {};
+  for (const row of review.rows) {
+    if (row.conflict && !review.choices.has(row.field)) return null;
+    candidate[row.field] = row.conflict
+      ? (review.choices.get(row.field) === "draft" ? review.current : review.latest)[row.field]
+      : row.proposal;
+  }
+  return serviceIntent(candidate);
+}
+function renderComparison() {
+  const review = draft.comparison, root = $("conflict-fields");
+  root.replaceChildren();
+  const label = {service_id: "Service identity", port: "Local port", region: "Location scope", endpoint_ids: "Exact endpoint membership"};
+  const describe = (field, value) => field === "endpoint_ids" ? (value.join(", ") || "(none)") : String(value);
+  for (const row of review.rows) {
+    const section = element("fieldset", undefined, "nx-stack");
+    section.append(element("legend", label[row.field]));
+    for (const [name, value] of [["Original base", draft.base], ["Your draft", review.current], ["Latest saved", review.latest]]) {
+      section.append(element("p", `${name}: ${describe(row.field, value[row.field])}`));
+    }
+    if (row.field === "endpoint_ids") {
+      for (const [name, value] of [["Draft", review.current], ["Latest", review.latest]]) {
+        const added = value.endpoint_ids.filter((id) => !review.base.endpoint_ids.includes(id));
+        const removed = review.base.endpoint_ids.filter((id) => !value.endpoint_ids.includes(id));
+        section.append(element("p", `${name} additions: ${added.join(", ") || "(none)"} · removals: ${removed.join(", ") || "(none)"}`, "nx-muted"));
+      }
+    }
+    section.append(element("p", row.state, "nx-muted"));
+    if (row.conflict) {
+      for (const [choice, text] of [["draft", "Use my draft"], ["latest", "Use latest saved"]]) {
+        const control = element("input");
+        control.type = "radio";
+        control.name = `conflict-${row.field}`;
+        control.value = choice;
+        control.dataset.conflictField = row.field;
+        control.checked = review.choices.get(row.field) === choice;
+        control.addEventListener("change", () => {
+          if (busy || draft?.comparison !== review) return;
+          review.choices.set(row.field, choice);
+          updateReview();
+        });
+        const wrapper = element("label", undefined, "nx-check");
+        wrapper.append(control, document.createTextNode(text));
+        section.append(wrapper);
+      }
+    } else section.append(element("p", `Proposed: ${describe(row.field, row.proposal)}`));
+    root.append(section);
+  }
+}
+function beginComparison() {
+  if (busy || !draft || !session || recoveryHold()) return;
+  const current = currentIntent();
+  const row = snapshot.services.find((item) => item.service_id === draft.service?.service_id);
+  const latest = row ? serviceIntent(row) : current; // Create collisions remain blockers, never adopted targets.
+  const base = draft.accepted?.latest || draft.base;
+  draft.comparison = {
+    revision: snapshot.revision, base, current, latest,
+    rows: compareIntent(base, current, latest), choices: new Map()
+  };
+  renderComparison();
+  updateReview();
+  $("conflict-title").focus();
+}
+function updateRecovery() {
+  const hold = recoveryHold();
+  const needed = draft.stale || draft.saveUncertain || draft.targetLost;
+  $("review-updated").hidden = !needed;
+  $("review-updated").disabled = busy || Boolean(hold) || Boolean(draft.comparison);
+  $("conflict-review").hidden = !draft.comparison;
+  $("save-observation").hidden = !draft.saveUncertain;
+  if (draft.saveUncertain) {
+    let observed = "unknown: refresh readable, consistent saved settings";
+    if (!draft.reconcileReadRequired && latestConfigurationReadable()) {
+      const row = snapshot.services.find((item) => item.service_id === draft.values.service_id);
+      observed = row && intentFields.every((field) => sameIntentField(field, serviceIntent(row)[field], draft.attempt[field]))
+        ? "matching the attempted fields" : "different from the attempted fields (or target absent)";
+    }
+    $("save-observation").textContent = `Save outcome not confirmed. Observed current state: ${observed}. A matching observation does not prove which request caused it. No retry was sent. Review explicitly before a new intent; discarding does not undo a possible save.`;
+  }
+  if (draft.comparison) {
+    const value = comparisonCandidate();
+    const problem = hold || (draft.comparison.revision !== snapshot.revision ? "Saved settings changed again. Cancel comparison and review fresh evidence." : !value ? "Choose every conflicting field explicitly." : candidateProblem(value));
+    $("conflict-blocker").textContent = problem || "Review all proposed fields and exact membership, then accept. Save remains a separate explicit action.";
+    $("conflict-accept").disabled = busy || Boolean(problem);
+    $("conflict-cancel").disabled = busy;
+    for (const node of $("conflict-fields").querySelectorAll("input")) node.disabled = busy;
+  }
+  for (const fieldset of $("service-form").querySelectorAll("fieldset")) fieldset.disabled =
+    busy || Boolean(draft.comparison) || Boolean(hold);
+  return hold;
 }
 function endpointQualification(record) {
   if (!accountInventoryFresh) return "Stale profile evidence — current eligibility unknown; refresh before new selection or saving. Connectivity unverified.";
@@ -342,13 +504,16 @@ function updateReview() {
   }
   const port = $("port").value;
   $("save-review").textContent = `${$("service-id").value || "Unnamed service"} · local port ${port || "not chosen"} · ${selected.length} explicit members. Save only; no runtime apply or verification.`;
-  let blocker = "";
-  if (snapshot?.unavailable || configurationConflict) blocker = "Saved configuration is unavailable or inconsistent with control evidence. Draft preserved; refresh evidence before editing or saving.";
+  let blocker = updateRecovery();
+  if (blocker) { /* Keep the precise readable recovery hold. */ }
+  else if (snapshot?.unavailable || configurationConflict) blocker = "Saved configuration is unavailable or inconsistent with control evidence. Draft preserved; refresh evidence before editing or saving.";
   else if (!accountInventoryFresh) blocker = "Inventory evidence is stale or unavailable. Draft preserved; refresh inventory before selecting or saving.";
   else if (!selected.length) blocker = "Select at least one statically valid profile. Nothing is automatically selected.";
   else if (invalid.length) blocker = "Saved blocked or missing members remain selected. Explicitly remove or replace them before saving.";
-  else if (draft.stale) blocker = "Saved configuration changed. Your draft is preserved. Cancel and reopen it against the latest saved revision before saving.";
-  else if (draft.saveUncertain) blocker = "Save outcome not confirmed. Your draft is preserved, but duplicate saving is blocked. Refresh evidence to inspect saved intent; conflict and uncertain-save reconciliation are not available in this stage.";
+  else if (draft.saveUncertain) blocker = "Save outcome not confirmed. Duplicate saving is blocked. Refresh and review the observed saved intent before explicitly accepting a new intent.";
+  else if (draft.stale) blocker = "Saved configuration changed. Your draft is preserved. Review updated settings and explicitly accept the exact result before saving.";
+  else if (draft.comparison) blocker = "Finish or cancel comparison. Acceptance changes the draft only, not saved settings.";
+  else blocker = candidateProblem(currentIntent());
   $("save-blocker").textContent = blocker;
   $("save").disabled = busy || Boolean(blocker);
 }
@@ -901,7 +1066,17 @@ async function refresh() {
   if (inventory.unavailable) $("library-summary").textContent = "Inventory refresh unavailable. Previous profile evidence may be stale; no new qualification is established. Retained runtime cleanup remains separate.";
   if (draft) {
     draft.stale = draft.revision !== snapshot.revision;
-    renderEndpoints();
+    if (draft.saveUncertain && latestConfigurationReadable()) draft.reconcileReadRequired = false;
+    if (latestConfigurationReadable() && draft.service) {
+      const latest = snapshot.services.find((row) => row.service_id === draft.service.service_id);
+      if (!latest || latest.desired_revision < (draft.observedDesiredRevision || draft.base.desired_revision)) draft.targetLost = true;
+      if (latest) draft.observedDesiredRevision = Math.max(draft.observedDesiredRevision || 0, latest.desired_revision);
+    }
+    if (draft.comparison && (draft.comparison.revision !== snapshot.revision || !latestConfigurationReadable())) {
+      draft.comparison = null;
+      $("conflict-fields").replaceChildren();
+    }
+    renderEndpoints(); // Refresh evidence, never replace draft membership.
   }
   renderServices();
   renderStatus();
@@ -909,7 +1084,7 @@ async function refresh() {
     showImportResult("Inventory refreshed. Imported profiles remain unselected unless you chose them. Connectivity is unverified.");
     importRefreshPending = false;
   }
-  return {inventoryAvailable: !inventory.unavailable};
+  return {inventoryAvailable: !inventory.unavailable, configurationAvailable: latestConfigurationReadable()};
 }
 async function openWorkspace() {
   $("login").hidden = true;
@@ -1331,6 +1506,36 @@ for (const id of ["service-id", "port"]) $(id).addEventListener("input", () => {
   captureDraftFields();
   updateReview();
 });
+$("review-updated").addEventListener("click", beginComparison);
+$("conflict-cancel").addEventListener("click", () => {
+  if (busy || !draft || !session) return;
+  draft.comparison = null;
+  $("conflict-fields").replaceChildren();
+  updateReview();
+  $("review-updated").focus();
+});
+$("conflict-accept").addEventListener("click", () => {
+  if (busy || !draft?.comparison || !session || $("conflict-accept").disabled) return;
+  const review = draft.comparison, value = comparisonCandidate();
+  if (recoveryHold() || review.revision !== snapshot.revision || !value || candidateProblem(value)) {
+    updateReview();
+    return;
+  }
+  draft.accepted = Object.freeze({revision: review.revision, latest: review.latest});
+  draft.values = {service_id: value.service_id, port: String(value.port), region: value.region};
+  draft.selected = new Set(value.endpoint_ids);
+  draft.stale = false;
+  draft.saveUncertain = false;
+  draft.dirty = true;
+  draft.comparison = null;
+  delete draft.attempt;
+  $("conflict-fields").replaceChildren();
+  $("service-id").value = value.service_id;
+  $("port").value = value.port;
+  renderEndpoints();
+  $("save").focus();
+  message("Reviewed settings accepted into your draft only. Choose Save configuration explicitly; nothing was saved or activated.");
+});
 $("service-form").addEventListener("keydown", (event) => {
   if (event.key === "Enter" && event.target.tagName !== "BUTTON") event.preventDefault();
 });
@@ -1359,11 +1564,12 @@ $("service-form").addEventListener("submit", async (event) => {
   const body = {
     expected_revision: draft.revision, service_id: draft.values.service_id,
     port: Number(draft.values.port), endpoint_ids: [...draft.selected],
-    region: draft.service ? draft.service.region : "*"
+    region: draft.values.region
   };
-  const method = draft.service ? "PUT" : "POST";
-  let savedServiceId = null;
+  const method = draft.service ? "PUT" : "POST"; // One canonical writer.
+  let savedServiceId = null; // Success remains distinct from evidence refresh.
   setBusy(true);
+  draft.attempt = serviceIntent({...body});
   try {
     snapshot = await api("/api/services", method, body);
     controlFresh = false;
@@ -1375,18 +1581,29 @@ $("service-form").addEventListener("submit", async (event) => {
     renderServices();
     renderStatus();
     message("Desired configuration saved. No runtime apply or connectivity verification has occurred.");
-    try { await refresh(); } catch (_) { message("Desired configuration saved; refreshing evidence failed. Refresh evidence before another edit.", true); }
+    try {
+      const refreshed = await refresh();
+      if (!refreshed.configurationAvailable || !refreshed.inventoryAvailable) message("Desired configuration saved; refresh required because current evidence is unavailable or inconsistent. No second save was sent. Nothing was applied.", true);
+    } catch (_) { message("Desired configuration saved; refreshing evidence failed. Refresh evidence before another edit. No second save was sent.", true); }
   } catch (error) {
     if (draft) {
       if (error.status === 409) draft.stale = true;
-      else if (!error.status || error.status >= 500) draft.saveUncertain = true;
+      else if (!error.status || error.status >= 500) {
+        draft.saveUncertain = true;
+        draft.reconcileReadRequired = true;
+      }
     }
     invalidateControl();
     if (!session) { message(authorizationNotice, true); $("token").focus(); }
     else message(error.message + (draft ? " Your draft selection is preserved." : ""), true);
+    if (session && draft && error.status === 409) {
+      draft.comparison = null;
+      try { await refresh(); } catch (_) { /* Retain the draft and readable hold. */ }
+    }
   } finally {
     setBusy(false);
     if (savedServiceId) closeEditor(true, savedServiceId);
+    else if (draft?.stale && !draft.saveUncertain && !recoveryHold()) beginComparison();
   }
 });
 $("refresh").addEventListener("click", async () => {
@@ -1394,7 +1611,7 @@ $("refresh").addEventListener("click", async () => {
   setBusy(true);
   try {
     await refresh();
-    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; this refresh triggered no traffic or qualification.");
+    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; review updated settings before saving." : "Evidence refreshed. Draft membership is unchanged; this refresh triggered no traffic or qualification.");
   } catch (error) { invalidateControl(); message("Evidence refresh failed. Runtime control is locked until a successful refresh.", true); }
   finally { setBusy(false); }
 });

@@ -520,7 +520,9 @@
       ],
       "scenario": "B.port=8001, D=8002, L=8003; compare and choose.",
       "oracle": "Explicit field choice, latest reviewed CAS only; no cancel/reopen loss or implicit overwrite.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage05/producer-receipt.md", "../evidence/ux-remediation/stage05/candidate2-custody.json", "../evidence/ux-remediation/stage05/producer/validation.json"],
+      "observed": "Producer actual installed candidate2 port task11 passes: real409 preserves original B/D; visible field comparison, required explicit choice, Cancel retains B/D/revision, acceptance captures reviewed CAS without saving, explicit PUT/persisted8002 exact. Existing safe direct edit remains unscreened. Independent candidate/integration/publication and identity-proof limits remain held."
     },
     {
       "id": "R02",
@@ -535,7 +537,9 @@
       ],
       "scenario": "B={a,b}, D={a,c}, L={a,d}; compare exact set.",
       "oracle": "No automatic union, final reviewed explicit set; missing/blocked requires explicit resolution.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage05/producer-receipt.md", "../evidence/ux-remediation/stage05/producer/validation.json"],
+      "observed": "Actual native draft-choice and latest-choice tasks11/11 pass: original AB/current AC/latest AD shown with exact additions/removals, no union or pre-acceptance replacement; separate acceptance then exact CAS PUT and persisted AC or AD. Real missing-member server400 preserves bytes and selected missing ID; fresh inventory blocks save/review. Independent/combined scope pending."
     },
     {
       "id": "R03",
@@ -549,7 +553,9 @@
       ],
       "scenario": "Unrelated account/config change modifies whole-document revision.",
       "oracle": "Review then save expected latest; unrelated fields and credential envelopes preserved; no raw write.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage05/producer-receipt.md", "../evidence/ux-remediation/stage05/producer/validation.json"],
+      "observed": "Producer unrelated task12 passes after actual AccountStore encrypted save changes whole revision: review/accept without mutation, explicit latest-CAS service PUT preserves opaque unrelated field and actual encrypted username/password bytes. No envelope/plaintext in comparison. Unchanged target fields are not treated as proof of monotonic service history or incarnation. Independent and combined/publication pending."
     },
     {
       "id": "R04",
@@ -563,7 +569,9 @@
       ],
       "scenario": "Latest target deleted/reused, duplicate create ID, port collision, second race.",
       "oracle": "Precise hold/explicit resolution; 409 preserves draft; no silent recreate or retry.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage05/producer-receipt.md", "../evidence/ux-remediation/stage05/producer-identity-boundary.md", "../evidence/ux-remediation/stage05/producer/validation.json"],
+      "observed": "Observed deletion/reuse tasks3/3 retain locked B/D, no recreate; native create-ID/port collision tasks4/4 require explicit new value and reviewed CAS while preserving competing target. Second-race14 passes actual409, unchanged bytes/current D, reopened explicit comparison and separately accepted latest CAS. CRITICAL unobserved delete/recreate ABA cannot be proven from content digest/stable ID/desired revision; smallest separately qualified metadata proposal returned to parent, no backend/schema/auth change. Full identity obligation remains held."
     },
     {
       "id": "R05",
@@ -577,7 +585,9 @@
       ],
       "scenario": "Lose transport response after server committed save.",
       "oracle": "No second mutation; reconcile observed current values/revision, do not claim causal certainty.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage05/producer-receipt.md", "../evidence/ux-remediation/stage05/producer/validation.json"],
+      "observed": "Actual commit then lost-response, differing latest, unreadable latest and delivered502 tasks8/8/9/8 pass: exactly one mutation, persisted intent, B/D retained; post-attempt authoritative read required before review, matching/different/unknown observations disclaim causality; Cancel remains fenced, explicit acceptance captures fresh CAS without replay. Candidate1 early-review gap retained and superseded. Independent/combined qualification pending."
     },
     {
       "id": "R06",
@@ -591,7 +601,9 @@
       ],
       "scenario": "Confirmed save followed by failed refresh.",
       "oracle": "Saved-not-applied result preserved; no duplicate save and state stale until refresh.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage05/producer-receipt.md", "../evidence/ux-remediation/stage05/producer/validation.json"],
+      "observed": "Producer actual PUT200/store commit followed by configuration GET500 task4 passes: saved/no apply truth retained with explicit refresh-required notice, no second mutation, draft cleared and unavailable latest fences new edit. Independent A0 already passes core saved/no-retry semantics; not claimed as a new server safety repair. Independent candidate and parent integration/publication pending."
     },
     {
       "id": "R07",
@@ -605,7 +617,9 @@
       ],
       "scenario": "Latest config unavailable, session expires during comparison.",
       "oracle": "No save against absent/stale revision, safe authorized draft handling, no credential/preview replay.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage05/producer-receipt.md", "../evidence/ux-remediation/stage05/producer/validation.json"],
+      "observed": "Unreadable and deliberately inconsistent latest retain readable locked B/D and Back/Resume; actual comparison-to401 clears B/D/protected fields/previews. Prior six auth-operation matrices6 each pass unchanged. New comparison/failed-read cleanup8 passes actual retained Stop plan/cancel, zero action, exact focus and Resume B/D; explicit synthetic setup start recorded separately. Native full accessibility/operator continuity and independent/combined/publication remain held."
     },
     {
       "id": "L01",
