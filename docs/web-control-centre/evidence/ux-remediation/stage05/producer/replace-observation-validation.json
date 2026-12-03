@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_AFFECTED_PRODUCER_SCOPE; INDEPENDENT_AND_PARENT_PENDING",
+  "parent": "73ec6d5974832dcd9fd9c31f40b375db53c7c707",
+  "application": "candidate5-custody.json",
+  "coordinator_counterexample": {
+    "source": "G:\\NexusQualification\\stage05-replace-observation-v1\\test_replace_observation.py",
+    "source_sha256": "6aa1704f8bf250986bfc21ac1d9bad427d297a52a66b4a5917a43325d3d50ba9",
+    "first_log": "G:/NexusQualification/stage05-replace-observation-v1/first-run.log",
+    "first_log_sha256": "5e86d9ae514a10372ba5df8dfd56f4f0e996b0df5f6a23c1026cad49fdaddcb3",
+    "copied_function_AST_and_assertion": "Exact original function AST/decorators including final unequal-token assertion preserved.",
+    "actual_original_result": "1 failed in1.06s, zero audit events; later Windows debug-log cleanup PermissionError separate, not the assertion cause."
+  },
+  "preservation": "All candidate4 producer functions/decorators AST-identical; all old622 selected source cases retained plus3 new cases. Only R04 execution metadata updated; old evidence/artifacts untouched.",
+  "capacity": {
+    "scripts/management_conflict_workspace_browser.py": {
+      "working_sha256": "46b098b8228ec10ffc6cbc74d7273311bcdc935fd5e565a7cf30346c93165715",
+      "normalized_LF_sha256": "46b098b8228ec10ffc6cbc74d7273311bcdc935fd5e565a7cf30346c93165715",
+      "snapshot_sha256": "46b098b8228ec10ffc6cbc74d7273311bcdc935fd5e565a7cf30346c93165715"
+    },
+    "tests/test_management_conflict_workspace.py": {
+      "working_sha256": "cd3ae9f335ecdefff9d549c5e37eb181294baed35616dab544ce9babf08d2837",
+      "normalized_LF_sha256": "cd3ae9f335ecdefff9d549c5e37eb181294baed35616dab544ce9babf08d2837",
+      "snapshot_sha256": "cd3ae9f335ecdefff9d549c5e37eb181294baed35616dab544ce9babf08d2837"
+    }
+  },
+  "custody_recheck": "All92 exact source/root/wheel/installed; binary working mirrors; normalized working package; all5 entries. Only configuration.py differs from candidate4.",
+  "environment": {
+    "python": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "build_python": "G:/NexusQualification/ux-runtime/venv/Scripts/python.exe",
+    "PYTHONPATH": "G:/NexusQualification/ux-stage05-v1",
+    "LOCALAPPDATA": "G:/NexusQualification/ux-stage05-runtime",
+    "TEMP": "G:/NexusQualification/ux-stage05-runtime/tmp",
+    "TMP": "G:/NexusQualification/ux-stage05-runtime/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "source_command": "PYTHON -P scripts/safe_pytest.py tests/test_management_visual_contract.py tests/test_management_server.py tests/test_management_service_control_http.py tests/test_service_diagnostics.py tests/test_service_diagnostics_review.py tests/test_management_ux_projection.py tests/test_management_composition.py tests/test_management_ux_stage02_review.py tests/test_management_ux_stage02_capacity_counterexamples.py tests/test_management_workspace.py tests/test_management_ux_stage03_review.py tests/test_management_endpoint_workspace.py tests/test_management_ux_stage04_review.py tests/test_management_configuration.py tests/test_management_configuration_review.py tests/test_management_accounts.py tests/test_management_conflict_workspace.py tests/test_management_ux_stage05_review.py -o addopts= -q -ra --tb=short",
+  "browser_command": "PYTHON -P -m scripts.management_conflict_workspace_browser --installed G:/NexusQualification/ux-stage05-runtime/candidate5-installed --browser CHROME --case replace-mismatch|replace-unreadable|replace-unchanged-io|port",
+  "attempts": [
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate4-replace-observation-counterexamples.log",
+      "sha256": "0bd0bec0670fd7d1bbc1fb7438f98d9c085ae6cae8a1c1923b1e67d0328fb349",
+      "result_lines": [
+        "E   AssertionError: assert '4249a743d9aa4985bb583db39dc02102' != '4249a743d9aa4985bb583db39dc02102'",
+        "E   Failed: DID NOT RAISE IdentityConflict",
+        "2 failed, 1 passed, 29 deselected in 4.57s",
+        "Offline guard blocked events: []"
+      ]
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate5-build.log",
+      "sha256": "60522b6d1c578e020940a4b1203bf1085c774ad8e0bad9c17706d2907d9ba34a",
+      "result_lines": []
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate5-install.log",
+      "sha256": "3cf70e2e58ff818a0dd67f66fa4ed2149f9ed8f6818f717c0bcaa3eb8afb9081",
+      "result_lines": []
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate5-port.log",
+      "sha256": "06523f5d862e025a6d2a947f39d443e99dcbb8944537e4639b2559b1ddb8f755",
+      "output": "G:\\NexusQualification\\ux-stage05-runtime\\Temp\\opencode\\nexus-diagnostics-browser-dzbngwdl",
+      "report_sha256": "44550f019ce15bd74fa9cfbe969bbcd15bd7809cd0e38074d434e602b9107c42",
+      "scenarios": {
+        "definite409_preserves_original_base_draft_and_port": true,
+        "definite409_does_not_write": true,
+        "stale_save_fenced_no_hidden_retry": true,
+        "explicit_in_editor_comparison_available": true,
+        "comparison_has_B_D_L_and_exact_sets": true,
+        "comparison_cancel_preserves_B_D_no_revision_capture": true,
+        "conflicting_port_requires_explicit_choice": true,
+        "acceptance_captures_reviewed_CAS_but_does_not_save": true,
+        "explicit_save_uses_latest_reviewed_revision": true,
+        "unrelated_fields_preserved": true,
+        "no_runtime_plan_or_action": true,
+        "mandatory_versioned_original_proof_on_all_actual_writes": true
+      },
+      "captures": [
+        {
+          "name": "360x800-comparison-port",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "768x1024-comparison-port",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "1440x900-comparison-port",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        }
+      ],
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "case_population": 12,
+      "task_sha256": "60778972ee9a85c72a8751ac11814389f53ea109b2c29c2e95c743225628f677",
+      "actual_task": {
+        "case": "port",
+        "baseline": false,
+        "results": {
+          "definite409_preserves_original_base_draft_and_port": true,
+          "definite409_does_not_write": true,
+          "stale_save_fenced_no_hidden_retry": true,
+          "explicit_in_editor_comparison_available": true,
+          "comparison_has_B_D_L_and_exact_sets": true,
+          "comparison_cancel_preserves_B_D_no_revision_capture": true,
+          "conflicting_port_requires_explicit_choice": true,
+          "acceptance_captures_reviewed_CAS_but_does_not_save": true,
+          "explicit_save_uses_latest_reviewed_revision": true,
+          "unrelated_fields_preserved": true,
+          "no_runtime_plan_or_action": true,
+          "mandatory_versioned_original_proof_on_all_actual_writes": true
+        },
+        "evidence": {
+          "writes": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 409
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "6b11d5552f9636db54685cea5daafd2d94117baf25ba75240a3ba2daa914d628",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 200
+            }
+          ],
+          "calls": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 409
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "6b11d5552f9636db54685cea5daafd2d94117baf25ba75240a3ba2daa914d628",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ]
+        }
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate5-replace-mismatch.log",
+      "sha256": "2a288e15d432282711c5e5da7415e0165baf0bdfbf12cf20b6f3efacee70fb77",
+      "output": "G:\\NexusQualification\\ux-stage05-runtime\\Temp\\opencode\\nexus-diagnostics-browser-w30cdo0j",
+      "report_sha256": "05efecad3eaec1a14f53aeb5d0b8b2a535e977a67197958487f627c57d23e8ec",
+      "scenarios": {
+        "failed_actual_HTTP_replace_does_not_commit": true,
+        "no_token_rotation_inside_failed_replace": true,
+        "no_automatic_retry_after_observed_replace_failure": true,
+        "observed_replace_failure_sticky_identity_hold_preserves_B_D": true,
+        "restored_bytes_fresh_CAS_old_proof_rejected_no_write": true,
+        "no_runtime_plan_or_action": true,
+        "mandatory_versioned_original_proof_on_all_actual_writes": true
+      },
+      "captures": [],
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "case_population": 7,
+      "task_sha256": "4cb21c7d4afc54417b4e5399ebc63a47838374809547281422c0db556b77a98c",
+      "actual_task": {
+        "case": "replace-mismatch",
+        "baseline": false,
+        "results": {
+          "failed_actual_HTTP_replace_does_not_commit": true,
+          "no_token_rotation_inside_failed_replace": true,
+          "no_automatic_retry_after_observed_replace_failure": true,
+          "observed_replace_failure_sticky_identity_hold_preserves_B_D": true,
+          "restored_bytes_fresh_CAS_old_proof_rejected_no_write": true,
+          "no_runtime_plan_or_action": true,
+          "mandatory_versioned_original_proof_on_all_actual_writes": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 409
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "service_id": "browser-service",
+                "port": 8002,
+                "region": "UK",
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "expected_incarnation": "<opaque-proof-present>"
+              },
+              "status": 409
+            }
+          ]
+        }
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate5-replace-unchanged-io.log",
+      "sha256": "aa531685180051abeee34bb167615f8c3f1762ed3ddd79e2f5696b484943a7c9",
+      "output": "G:\\NexusQualification\\ux-stage05-runtime\\Temp\\opencode\\nexus-diagnostics-browser-u_cz1x1t",
+      "report_sha256": "7f87bd2f4ebeff6eee1edb7215b5eaba62e538a5af5c373cc72cdb39cb8170a0",
+      "scenarios": {
+        "failed_actual_HTTP_replace_does_not_commit": true,
+        "no_token_rotation_inside_failed_replace": true,
+        "no_automatic_retry_after_observed_replace_failure": true,
+        "unchanged_file_replace_error_retains_proof": true,
+        "unchanged_file_failure_preserves_B_D_and_allows_explicit_retry": true,
+        "explicit_retry_after_unchanged_IO_persists_with_original_proof": true,
+        "no_runtime_plan_or_action": true,
+        "mandatory_versioned_original_proof_on_all_actual_writes": true
+      },
+      "captures": [],
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "case_population": 8,
+      "task_sha256": "22c695c8e4d764437e5cc73e18faec4be6d6104449d77254e6af14111e53247b",
+      "actual_task": {
+        "case": "replace-unchanged-io",
+        "baseline": false,
+        "results": {
+          "failed_actual_HTTP_replace_does_not_commit": true,
+          "no_token_rotation_inside_failed_replace": true,
+          "no_automatic_retry_after_observed_replace_failure": true,
+          "unchanged_file_replace_error_retains_proof": true,
+          "unchanged_file_failure_preserves_B_D_and_allows_explicit_retry": true,
+          "explicit_retry_after_unchanged_IO_persists_with_original_proof": true,
+          "no_runtime_plan_or_action": true,
+          "mandatory_versioned_original_proof_on_all_actual_writes": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 400
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ]
+        }
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate5-replace-unreadable.log",
+      "sha256": "a6b48af624a3c7192d0a938083ddc6a3995652d90484ea634627ef0703aebe4a",
+      "output": "G:\\NexusQualification\\ux-stage05-runtime\\Temp\\opencode\\nexus-diagnostics-browser-2f2esc0e",
+      "report_sha256": "05efecad3eaec1a14f53aeb5d0b8b2a535e977a67197958487f627c57d23e8ec",
+      "scenarios": {
+        "failed_actual_HTTP_replace_does_not_commit": true,
+        "no_token_rotation_inside_failed_replace": true,
+        "no_automatic_retry_after_observed_replace_failure": true,
+        "observed_replace_failure_sticky_identity_hold_preserves_B_D": true,
+        "restored_bytes_fresh_CAS_old_proof_rejected_no_write": true,
+        "no_runtime_plan_or_action": true,
+        "mandatory_versioned_original_proof_on_all_actual_writes": true
+      },
+      "captures": [],
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "case_population": 7,
+      "task_sha256": "00049fc366263aca6d113b1ca9d47c638046d1d107117b9b8fab97107dee2d97",
+      "actual_task": {
+        "case": "replace-unreadable",
+        "baseline": false,
+        "results": {
+          "failed_actual_HTTP_replace_does_not_commit": true,
+          "no_token_rotation_inside_failed_replace": true,
+          "no_automatic_retry_after_observed_replace_failure": true,
+          "observed_replace_failure_sticky_identity_hold_preserves_B_D": true,
+          "restored_bytes_fresh_CAS_old_proof_rejected_no_write": true,
+          "no_runtime_plan_or_action": true,
+          "mandatory_versioned_original_proof_on_all_actual_writes": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "service_id": "browser-service",
+                "expected_incarnation": "<opaque-proof-present>",
+                "port": 8002,
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "region": "UK"
+              },
+              "status": 400
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "protocol": "incarnation-v1",
+              "originalProof": "<opaque-proof-present>",
+              "body": {
+                "service_id": "browser-service",
+                "port": 8002,
+                "region": "UK",
+                "endpoint_ids": [
+                  "UK:a",
+                  "UK:b"
+                ],
+                "expected_revision": "4f8392ebee1a8ee81454ab224a9537719470156ea55f0c628df3b4b49a0334fe",
+                "expected_incarnation": "<opaque-proof-present>"
+              },
+              "status": 409
+            }
+          ]
+        }
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage05-runtime\\candidate5-source-scoped.log",
+      "sha256": "c6d8a37e67116383f594124f518b482ff3220e69112b43a91ac2c6678500bd34",
+      "result_lines": [
+        "625 passed in 91.64s (0:01:31)",
+        "Offline guard blocked events: []"
+      ]
+    }
+  ],
+  "not_run": [
+    "Candidate5 broad UI",
+    "Candidate5 installed1194",
+    "Full source/Docker/genuine zoom; parent-owned"
+  ],
+  "limits": [
+    "Prior candidate4 source622/installed1194/broad compatibility retained as historical cohorts only.",
+    "Unreadable final CAS boundary conservatively loses trust; unchanged observed file plus later os.replace error retains proof.",
+    "No mint/rotation inside failed transaction; subsequent projection mints when continuity unknown.",
+    "No schema/protocol/auth/UI/engine/locking expansion.",
+    "No global/unobserved external ABA/operator/instance/causal ownership/native/human/live/release closure.",
+    "Opaque non-authentication proofs redacted; private raw logs/state remain in exact approved G locations."
+  ]
+}
