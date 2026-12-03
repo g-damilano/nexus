@@ -92,7 +92,9 @@
                 <legend>Add to the profile library</legend>
                 <div class="nx-field"><label for="import-region">Location label</label><input id="import-region" class="nx-input" required maxlength="80" autocomplete="off" aria-describedby="import-help"></div>
                 <div class="nx-field"><label for="import-file">VPN profile (.ovpn)</label><input id="import-file" class="nx-input" type="file" accept=".ovpn" required aria-describedby="import-help"></div>
-                <p id="import-help" class="nx-muted">Choose a location label to group this profile. One file, up to 1 MiB. No archives, scripts or automatic selection. Existing files are never overwritten. Profiles needing separate credentials or missing dependencies remain blocked by import policy and are not retained, even after account setup.</p>
+                <p id="import-help" class="nx-muted">Choose a location label to group this profile. One file, up to 1 MiB. No archives, scripts or automatic selection. Existing files are never overwritten. Profiles needing separate credentials remain blocked unless you explicitly choose managed account setup below. Missing dependencies remain blocked and are not retained.</p>
+                <label class="nx-check"><input id="import-managed-account" type="checkbox" aria-describedby="import-managed-help">Import for managed account setup</label>
+                <p id="import-managed-help" class="nx-muted">Allows only a bare auth-user-pass directive, without a filename or arguments. No credential files, key passphrases or scripts. After import, choose the endpoint in Configure endpoint accounts above and save its account. Import does not assign an account, select service members, start routing or verify authentication or connectivity.</p>
                 <div><button id="import-submit" class="nx-btn nx-btn-primary" type="submit">Inspect and import profile</button></div>
               </fieldset>
               <p id="import-result" class="nx-note" role="status" aria-live="polite" hidden></p>

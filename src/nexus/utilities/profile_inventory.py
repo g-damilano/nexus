@@ -4,7 +4,8 @@ This deliberately accepts only a small OpenVPN client subset. ``static_valid``
 means that subset passed the checks below, NOT OpenVPN/crypto compatibility,
 credential availability, tunnel establishment, DNS or traffic verification.
 Inline certificate/key data is opaque and is never returned or logged. Credential
-directives are blocked without opening credential files. No cached live evidence
+files are never opened; trusted opt-in permits bare managed-account syntax only.
+No cached live evidence
 is accepted. Reinspect before use; this is not an execution sandbox or protection
 against a privileged actor concurrently replacing the library.
 """
@@ -41,6 +42,7 @@ class ProfileQualification:
     reasons: tuple[str, ...]
     checked_at: datetime
     connectivity: Literal["unverified"] = "unverified"
+    credential_requirement: Literal["none", "managed_account"] = "none"
 
 
 class _Blocked(Exception):
@@ -65,6 +67,7 @@ _DANGEROUS = {
 }
 _TOKEN = re.compile(r"[A-Za-z0-9_.:+-]+\Z")
 _POLICY = "nexus-static-profile-v1"
+_MANAGED_AUTH_POLICY = "nexus-static-profile-managed-auth-v1"
 
 
 class ProfileInventory:
@@ -76,13 +79,19 @@ class ProfileInventory:
     and dependency content hashes, not just mtimes. No profile contents escape.
     """
 
-    def __init__(self, registry: VPNRegistry, *, max_file_bytes: int = 1024 * 1024):
+    def __init__(
+        self, registry: VPNRegistry, *, max_file_bytes: int = 1024 * 1024,
+        allow_managed_auth: bool = False,
+    ):
+        if type(allow_managed_auth) is not bool:
+            raise TypeError("allow_managed_auth must be a boolean")
         if isinstance(max_file_bytes, bool) or not isinstance(max_file_bytes, int):
             raise TypeError("max_file_bytes must be an integer")
         if max_file_bytes <= 0:
             raise ValueError("max_file_bytes must be positive")
         self.registry = registry
         self.max_file_bytes = max_file_bytes
+        self.allow_managed_auth = allow_managed_auth
         self._root = registry.regions_dir.absolute()
 
     def snapshot(
@@ -117,11 +126,12 @@ class ProfileInventory:
 
     def inspect(self, endpoint: EndpointInfo) -> ProfileQualification:
         digest = None
+        credential_requirement = "none"
         dependencies: list[DependencyFingerprint] = []
         try:
             data = self._read(endpoint.ovpn_path)
             digest = sha256(data).hexdigest()
-            self._parse(data, endpoint.ovpn_path, dependencies)
+            credential_requirement = self._parse(data, endpoint.ovpn_path, dependencies)
         except FileNotFoundError:
             status, reasons = "missing", ("profile_missing",)
         except _Blocked as exc:
@@ -133,17 +143,23 @@ class ProfileInventory:
         return self._result(
             endpoint.endpoint_id, endpoint.region, status, digest,
             tuple(sorted(set(dependencies), key=lambda dep: dep.relative_path)), reasons,
+            credential_requirement,
         )
 
-    def _result(self, endpoint_id, region, status, digest, dependencies, reasons):
+    def _result(
+        self, endpoint_id, region, status, digest, dependencies, reasons,
+        credential_requirement="none",
+    ):
+        policy = _MANAGED_AUTH_POLICY if credential_requirement == "managed_account" else _POLICY
         evidence = json.dumps(
-            [_POLICY, self.max_file_bytes, endpoint_id, region, status, digest,
+            [policy, self.max_file_bytes, endpoint_id, region, status, digest,
              [(dep.relative_path, dep.sha256) for dep in dependencies], reasons],
             separators=(",", ":"), ensure_ascii=True,
         ).encode("ascii")
         return ProfileQualification(
             endpoint_id, region, status, digest, sha256(evidence).hexdigest(),
             dependencies, reasons, datetime.now(timezone.utc),
+            credential_requirement=credential_requirement,
         )
 
     def _read(self, path: Path) -> bytes:
@@ -208,7 +224,9 @@ class ProfileInventory:
             path.absolute().relative_to(self._root).as_posix(), sha256(data).hexdigest(),
         )
 
-    def _parse(self, data: bytes, profile: Path, dependencies: list) -> None:
+    def _parse(
+        self, data: bytes, profile: Path, dependencies: list,
+    ) -> Literal["none", "managed_account"]:
         try:
             text = data.decode("utf-8")
         except UnicodeDecodeError:
@@ -254,8 +272,12 @@ class ProfileInventory:
             if option in _DANGEROUS or option.startswith("management"):
                 raise _Blocked("unsafe_directive")
             if option in {"auth-user-pass", "askpass"}:
-                raise _Blocked("credential_prerequisite_unverified")
-            if option in _FILES:
+                if not self.allow_managed_auth or option != "auth-user-pass" or args:
+                    raise _Blocked("credential_prerequisite_unverified")
+                if option in seen:
+                    raise _Blocked("duplicate_credential_directive")
+                # Continue parsing: managed syntax cannot bypass later safety checks.
+            elif option in _FILES:
                 count_ok = len(args) == 1 or (
                     option == "tls-auth" and len(args) == 2 and args[1] in {"0", "1"}
                 )
@@ -316,6 +338,7 @@ class ProfileInventory:
             raise _Blocked("required_client_directive_missing")
         if ("cert" in seen) != ("key" in seen):
             raise _Blocked("certificate_key_pair_incomplete")
+        return "managed_account" if "auth-user-pass" in seen else "none"
 
     @staticmethod
     def _port(value: str) -> bool:

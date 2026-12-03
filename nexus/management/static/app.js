@@ -144,7 +144,15 @@ function closeEditor(force = false, serviceId = null) {
 }
 function qualification(record) {
   if (!record) return "Missing profile — explicitly remove or replace this member";
-  if (record.status === "static_valid") return "Profile valid — connectivity unverified";
+  if (record.status === "static_valid") {
+    if (record.credential_requirement === "managed_account") {
+      const account = record.account_state === "configured"
+        ? "account configured (encrypted), not authenticated"
+        : record.account_state === "required" ? "account setup required" : "account state unknown";
+      return `Profile valid — ${account} — connectivity unverified`;
+    }
+    return "Profile valid — connectivity unverified";
+  }
   return `${record.status === "missing" ? "Missing" : "Blocked"} — ${(record.reasons || []).join(", ") || "profile qualification required"}`;
 }
 function updateReview() {
@@ -337,6 +345,7 @@ function appendControlState(card, row) {
 function controlBlocker(row, action) {
   if (!controlFresh) return "Refresh evidence before runtime control. No action will be replayed.";
   if (controlProjection.runtime_binding !== "configured") return "Runtime integration is not bound. Start, stop and reconnect are unavailable.";
+  if (action !== "stop" && controlProjection.qualification_acquisition === "resources_pending") return "Qualification probe resources require cleanup before activation.";
   if (!row) return "No managed control record. Legacy listeners require explicit membership before control.";
   if (row.operation_pending) return "A server operation is pending. Refresh evidence after it settles.";
   if (action !== "stop" && (snapshot.unavailable || configurationConflict)) return "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.";
@@ -346,6 +355,7 @@ function controlBlocker(row, action) {
 }
 function controlReason(reason) {
   const reasons = {
+    qualification_cleanup_required: "Qualification probe cleanup is not confirmed. Runtime activation remains blocked until trusted cleanup succeeds.",
     live_runtime_unavailable: "A live runtime integration is unavailable; dry-run or unverified execution cannot start service.",
     qualification_unavailable: "Current authentication, tunnel, DNS and traffic qualification is unavailable.",
     qualification_stale: "Live qualification expired. Refreshing this page does not create qualification.",
@@ -532,7 +542,7 @@ async function refresh() {
   configurationConflict = Boolean(control && control.configuration_revision !== configuration.revision);
   $("add-service").dataset.blocked = String(Boolean(configuration.unavailable || configurationConflict));
   $("add-service").disabled = busy || $("add-service").dataset.blocked === "true";
-  $("library-summary").textContent = `${endpoints.length} existing profile${endpoints.length === 1 ? "" : "s"} inspected · ${endpoints.filter((item) => item.status !== "static_valid").length} blocked or missing · all connectivity unverified`;
+  $("library-summary").textContent = `${endpoints.length} existing profile${endpoints.length === 1 ? "" : "s"} inspected · ${endpoints.filter((item) => item.status !== "static_valid").length} blocked or missing · ${endpoints.filter((item) => item.credential_requirement === "managed_account" && item.account_state === "required").length} account setup required · all connectivity unverified`;
   if (inventory.unavailable) $("library-summary").textContent = "Inventory refresh unavailable. Previous profile evidence may be stale; no new qualification is established. Retained runtime cleanup remains separate.";
   if (draft) {
     draft.stale = draft.revision !== snapshot.revision;
@@ -591,7 +601,7 @@ function importFailure(error) {
     invalid_region: "Use a location label starting with a letter or digit, with simple letters, digits, spaces, dots, parentheses, underscores or hyphens. Do not end with a space or dot.",
     invalid_filename: "Use a simple filename ending in lowercase .ovpn. Archives and paths are not accepted.",
     unsafe_directive: "This profile contains a script or unsafe directive. Nexus did not retain it.",
-    credential_prerequisite_unverified: "This profile needs separate credentials and remains blocked by import policy, even after account setup. Nexus did not retain it.",
+    credential_prerequisite_unverified: "This profile needs separate credentials and remains blocked by import policy, even after account setup. Nexus did not retain it. For a bare auth-user-pass directive only, explicitly choose Import for managed account setup. Credential files and key passphrases remain unsupported.",
     dependency_missing: "This profile references a missing companion file. Single-file import cannot provide that dependency.",
     unsafe_dependency_path: "This profile references an unsafe companion-file path. Nexus did not retain it.",
     unsupported_directive: "This profile uses an option outside the supported static-validation subset. Nexus did not retain it."
@@ -719,11 +729,15 @@ $("import-form").addEventListener("submit", async (event) => {
     let binary = "";
     for (let offset = 0; offset < bytes.length; offset += 8192)
       binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
-    await api("/api/profiles", "POST", {
+    const body = {
       region: $("import-region").value, filename: file.name, content_base64: btoa(binary)
-    });
+    };
+    if ($("import-managed-account").checked) body.credential_mode = "managed";
+    const imported = await api("/api/profiles", "POST", body);
     $("import-file").value = "";
-    showImportResult("Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.");
+    showImportResult(imported.profile?.credential_requirement === "managed_account"
+      ? "Profile imported — account setup required. Choose the endpoint in Configure endpoint accounts above and save its account. No account was assigned; your service selection is unchanged. Authentication and connectivity are unverified."
+      : "Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.");
     try {
       const refreshed = await refresh();
       if (!refreshed.inventoryAvailable) {

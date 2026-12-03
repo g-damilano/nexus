@@ -61,6 +61,11 @@ class QualificationRegistry:
                 return None
             return proof
 
+    def discard(self, intent: ServiceIntent) -> None:
+        """Revoke this exact scope before a new trusted acquisition attempt."""
+        with self._lock:
+            self._proofs.pop(self._key(intent), None)
+
 
 def _freeze(value):
     """An immutable, type-sensitive comparison snapshot; never serialized."""
@@ -122,7 +127,7 @@ class _BoundRuntimeServiceAdapter(RuntimeServiceAdapter):
         self._registry = registry
         self._executor = runtime.connection_executor
         self._settings = _settings(runtime)
-        super().__init__(runtime, revision)
+        super().__init__(runtime, revision, allow_managed_auth=True)
 
     def validate(self, intent):
         try:

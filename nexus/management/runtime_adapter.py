@@ -16,13 +16,19 @@ if TYPE_CHECKING:
 
 
 class RuntimeServiceAdapter:
-    def __init__(self, runtime: NexusRuntime, configuration_revision: str) -> None:
+    def __init__(
+        self, runtime: NexusRuntime, configuration_revision: str, *,
+        allow_managed_auth: bool = False,
+    ) -> None:
+        if type(allow_managed_auth) is not bool:
+            raise TypeError("allow_managed_auth must be a boolean")
         if not isinstance(configuration_revision, str) or not configuration_revision:
             raise ValueError("A nonempty configuration revision binding is required")
         self._authority = object()
         runtime.bind_service_control(self._authority)
         self.runtime = runtime
         self.configuration_revision = configuration_revision
+        self.allow_managed_auth = allow_managed_auth
 
     @property
     def scope(self) -> str:
@@ -72,7 +78,7 @@ class RuntimeServiceAdapter:
                 or {endpoint.endpoint_id for endpoint in endpoints} != set(intent.endpoint_ids)
             ):
                 return None
-            inventory = ProfileInventory(registry)
+            inventory = ProfileInventory(registry, allow_managed_auth=self.allow_managed_auth)
             records = [inventory.inspect(endpoint) for endpoint in endpoints]
             if any(record.status != "static_valid" for record in records):
                 return None

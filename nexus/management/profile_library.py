@@ -1,6 +1,8 @@
 """Single-profile browser import; no archive extraction or runtime activation.
 
-Only the existing conservative static-valid subset is saved. A validation hold
+Only the conservative static-valid subset is saved; trusted managed-auth opt-in
+also permits bare account syntax, without requiring or configuring an account.
+A validation hold
 does not retain the upload. Files containing inline secrets stay private and are
 never included in results. Static validity is not live eligibility.
 
@@ -69,9 +71,12 @@ class ProfileLibrary:
     ProfileLibraryError codes rather than exposing paths or exception text.
     """
 
-    def __init__(self, root: Path | str):
+    def __init__(self, root: Path | str, *, allow_managed_auth: bool = False):
+        if type(allow_managed_auth) is not bool:
+            raise TypeError("allow_managed_auth must be a boolean")
         # Normalize lexically, not via resolve(), so link checks remain possible.
         self.root = Path(os.path.abspath(os.fspath(root)))
+        self.allow_managed_auth = allow_managed_auth
 
     def snapshot(self) -> list[dict]:
         with _LOCK:
@@ -198,7 +203,10 @@ class ProfileLibrary:
                         pass
 
     def _inventory(self) -> ProfileInventory:
-        return ProfileInventory(VPNRegistry(regions_dir=self.root, dry_run=True))
+        return ProfileInventory(
+            VPNRegistry(regions_dir=self.root, dry_run=True),
+            allow_managed_auth=self.allow_managed_auth,
+        )
 
     def _conflict(self, inventory, endpoint, expected) -> str | None:
         path = endpoint.ovpn_path

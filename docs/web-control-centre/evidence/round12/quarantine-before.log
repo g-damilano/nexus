@@ -1,0 +1,26 @@
+Pre-guard manager Git blob: 8776293742897bcbdd525ca6615d356f13c99799
+Command: python -P scripts/safe_pytest.py tests/test_qualification_review.py -k quarantined_failed_open_must_block_peer_activation -o addopts= -q -ra --tb=short
+Packaged imports: <repo>/src/nexus; offline guard active
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_review_quarantined_failed_open_must_block_peer_activation[allocated_open] _
+<repo>\tests\test_qualification_review.py:258: in test_review_quarantined_failed_open_must_block_peer_activation
+    assert plan["allowed"] is False, "Peer cached proof admits runtime while probe cleanup is quarantined"
+E   AssertionError: Peer cached proof admits runtime while probe cleanup is quarantined
+E   assert True is False
+_ test_review_quarantined_failed_open_must_block_peer_activation[stubborn_check] _
+<repo>\tests\test_qualification_review.py:258: in test_review_quarantined_failed_open_must_block_peer_activation
+    assert plan["allowed"] is False, "Peer cached proof admits runtime while probe cleanup is quarantined"
+E   AssertionError: Peer cached proof admits runtime while probe cleanup is quarantined
+E   assert True is False
+=========================== short test summary info ===========================
+FAILED <repo>\tests\test_qualification_review.py::test_review_quarantined_failed_open_must_block_peer_activation[allocated_open]
+FAILED <repo>\tests\test_qualification_review.py::test_review_quarantined_failed_open_must_block_peer_activation[stubborn_check]
+2 failed, 31 deselected in 6.08s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

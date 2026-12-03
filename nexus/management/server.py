@@ -69,12 +69,33 @@ class Management:
 
     def inventory(self) -> list[dict]:
         # Fresh registry and fresh static evidence; never trusts cached live state.
-        inventory = ProfileInventory(VPNRegistry(regions_dir=self.state.profiles_path, dry_run=True))
+        inventory = ProfileInventory(
+            VPNRegistry(regions_dir=self.state.profiles_path, dry_run=True),
+            allow_managed_auth=True,
+        )
+        # Metadata only: account availability must never gate inventory or Stop.
+        configured = set()
+        account_known = False
+        try:
+            metadata = self.accounts.snapshot()
+            account_known = metadata["state"] in {"managed", "unconfigured"}
+            configured = {
+                row["endpoint_id"] for row in metadata["accounts"]
+                if row["configured"] is True
+            }
+        except Exception:
+            pass
         return [{
             "endpoint_id": record.endpoint_id,
             "region": record.region,
             "status": record.status,
             "connectivity": record.connectivity,
+            "credential_requirement": record.credential_requirement,
+            "account_state": (
+                "configured" if record.endpoint_id in configured and account_known
+                else "required" if account_known and record.credential_requirement == "managed_account"
+                else "unknown"
+            ),
             "reasons": list(record.reasons),
             "checked_at": record.checked_at.isoformat(),
         } for record in inventory.snapshot()]
@@ -226,6 +247,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
                 key: profile[key] for key in
                 ("endpoint_id", "region", "status", "connectivity")
             }
+            if safe_profile is not None and profile.get("credential_requirement") == "managed_account":
+                safe_profile["credential_requirement"] = "managed_account"
             return web.json_response({
                 "outcome": outcome, "reasons": list(reasons),
                 "profile": safe_profile, "live_verification": "not_run",
@@ -240,9 +263,12 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
             return response("rejected", ("profile_too_large",), status=413)
         except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType) as exc:
             return response("rejected", ("invalid_request_body",), status=exc.status)
-        if set(body) != {"region", "filename", "content_base64"} or not all(
+        required = {"region", "filename", "content_base64"}
+        if not required <= set(body) or set(body) - (required | {"credential_mode"}) or not all(
             isinstance(body[key], str) for key in ("region", "filename", "content_base64")
         ):
+            return response("rejected", ("invalid_upload_fields",))
+        if "credential_mode" in body and body["credential_mode"] != "managed":
             return response("rejected", ("invalid_upload_fields",))
         encoded = body["content_base64"]
         if len(encoded) > MAX_PROFILE_BASE64:
@@ -253,7 +279,9 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
             return response("rejected", ("invalid_base64",))
         if len(content) > MAX_PROFILE_BYTES:
             return response("rejected", ("profile_too_large",), status=413)
-        result = ProfileLibrary(state.profiles_path).import_profile(
+        result = ProfileLibrary(
+            state.profiles_path, allow_managed_auth="credential_mode" in body,
+        ).import_profile(
             body["region"], body["filename"], content,
         )
         status = {"imported": 201, "conflict": 409, "validation_hold": 422, "rejected": 400}

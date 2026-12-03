@@ -1,0 +1,50 @@
+--- a/src/nexus/management/service_control.py
++++ b/src/nexus/management/service_control.py
+@@ -154,5 +153,0 @@
+-            "qualification_acquisition": (
+-                "resources_pending" if self._qualification_cleanup_pending()
+-                else "idle" if getattr(self, "_qualification_acquirer", None) is not None
+-                else "unavailable"
+-            ),
+@@ -161,9 +155,0 @@
+-
+-    def _qualification_cleanup_pending(self):
+-        acquisition = getattr(self, "_qualification_acquirer", None)
+-        if acquisition is None:
+-            return False
+-        try:
+-            return acquisition.cleanup_pending is not False
+-        except Exception:
+-            return True
+@@ -237,5 +223 @@
+-        blocker = (
+-            "qualification_cleanup_required"
+-            if action in {"start", "reconnect"} and self._qualification_cleanup_pending()
+-            else None
+-        )
++        blocker = None
+--- a/nexus/management/service_control.py
++++ b/nexus/management/service_control.py
+@@ -154,5 +153,0 @@
+-            "qualification_acquisition": (
+-                "resources_pending" if self._qualification_cleanup_pending()
+-                else "idle" if getattr(self, "_qualification_acquirer", None) is not None
+-                else "unavailable"
+-            ),
+@@ -161,9 +155,0 @@
+-
+-    def _qualification_cleanup_pending(self):
+-        acquisition = getattr(self, "_qualification_acquirer", None)
+-        if acquisition is None:
+-            return False
+-        try:
+-            return acquisition.cleanup_pending is not False
+-        except Exception:
+-            return True
+@@ -237,5 +223 @@
+-        blocker = (
+-            "qualification_cleanup_required"
+-            if action in {"start", "reconnect"} and self._qualification_cleanup_pending()
+-            else None
+-        )
++        blocker = None

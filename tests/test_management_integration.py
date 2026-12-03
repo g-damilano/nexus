@@ -80,6 +80,22 @@ def failure(control):
     return control._qualification_failure(intent(control))
 
 
+def test_registry_discards_only_the_exact_attempted_scope(saved):
+    registry = QualificationRegistry()
+    control = build(saved)
+    target = intent(control)
+    current = proof(control)
+    peer = replace(current, service_id="peer")
+    newer = replace(current, desired_revision=target.desired_revision + 1)
+    for item in (current, peer, newer):
+        registry.record(item)
+    registry.discard(target)
+    registry.discard(target)  # Repeated revocation is harmless, never a retry.
+    assert registry.lookup(target) is None
+    assert registry.lookup(replace(target, service_id="peer")) is peer
+    assert registry.lookup(replace(target, desired_revision=target.desired_revision + 1)) is newer
+
+
 def test_factory_propagates_actual_canonical_inputs_without_start(saved, monkeypatch):
     for name in ("start", "start_service"):
         monkeypatch.setattr(NexusRuntime, name, AsyncMock(side_effect=AssertionError("no start")))

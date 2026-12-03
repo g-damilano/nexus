@@ -1,0 +1,26 @@
+{
+  "frozen_tree": "8f5e1c7742f972fb2d5c72259719e740002de0a9",
+  "wheel_sha256": "93b4401f66f56c80f6514400688332af2ee011fe49fcbc58dadea79df7766f07",
+  "package_files": 73,
+  "raw_Git_frozen_wheel_installed_bytes": "PASS; exact, no newline conversion",
+  "installed_test_population": [
+    "tests/test_managed_credential_profiles.py",
+    "tests/test_management_credential_onboarding_http.py",
+    "tests/test_qualification_acquisition.py",
+    "tests/test_qualification_review.py",
+    "tests/test_credential_qualification_integration.py",
+    "tests/test_management_integration.py",
+    "tests/test_management_accounts.py",
+    "tests/test_management_accounts_http.py",
+    "tests/test_management_accounts_integration.py",
+    "tests/test_managed_service_control.py",
+    "tests/test_managed_service_control_integration.py",
+    "tests/test_managed_runtime_adapter.py",
+    "tests/test_management_service_control_http.py",
+    "tests/test_management_server.py",
+    "tests/test_management_security_review.py",
+    "tests/test_management_visual_contract.py"
+  ],
+  "installed_test_exit": 0,
+  "scope": "developer candidate; fake observations and VPN/listener I/O; no concrete live driver, OS isolation qualification, VPN use or deployment"
+}

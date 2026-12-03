@@ -1,0 +1,194 @@
+{
+  "synthetic_only": true,
+  "origin": "http://127.0.0.1:19765",
+  "captures": [
+    {
+      "name": "360x800-viewport-control",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-viewport-status",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-viewport-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-viewport-advanced",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-viewport-import",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-viewport-control",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-viewport-status",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-viewport-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-viewport-advanced",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-viewport-import",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-viewport-control",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-viewport-status",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-viewport-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-viewport-advanced",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-viewport-import",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "720x450-200pct-css-equivalent-control",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "720x450-200pct-css-equivalent-status",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "720x450-200pct-css-equivalent-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "720x450-200pct-css-equivalent-advanced",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "720x450-200pct-css-equivalent-import",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "actual_browser_zoom_200": "NOT_RUN; CSS-equivalent is not browser zoom",
+  "functional_upload": {
+    "statuses": [
+      201,
+      201,
+      201,
+      422,
+      409,
+      201
+    ],
+    "imported_profiles": 4,
+    "selected_members": [
+      "East:alpha",
+      "West:gamma"
+    ],
+    "group_did_not_widen": true,
+    "search_hidden_members_preserved": true,
+    "configuration_unchanged": true,
+    "corrected_retry_imported": true,
+    "refresh_failure_disclosed": true,
+    "dirty_fields_preserved": true,
+    "runtime_applied": false,
+    "scope": "synthetic File objects; actual DOM handlers and HTTP; no pointer/file-picker UX qualification",
+    "cancel_hides_return_control": true
+  },
+  "functional_editor": {
+    "service_id": "service-1",
+    "selected_members": [
+      "East:alpha",
+      "West:gamma"
+    ],
+    "port": 8001,
+    "created_revision": 1,
+    "edited_revision": 2,
+    "hidden_search_membership_preserved": true,
+    "runtime_applied": false,
+    "scope": "real DOM handlers and saved API intent; synthetic only"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "asset_sha256": {
+    "/": "da9a8b24dcb4c9eaeabd4dc39dccabe0e954657b93212671cceec80f2f4a6018",
+    "/app.js": "869a78560d6584389b67774958b2c645c06f753823b5b231468227253ef1f740",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "blocked_page_requests": 0,
+  "expired_upload": {
+    "upload_status": 401,
+    "visible_explanation": true,
+    "login_focus": true,
+    "capability_and_file_input_cleared": true
+  },
+  "frozen_tree": "8f5e1c7742f972fb2d5c72259719e740002de0a9",
+  "wheel_sha256": "93b4401f66f56c80f6514400688332af2ee011fe49fcbc58dadea79df7766f07",
+  "preserved_identity_and_key": {
+    "instance-id": true,
+    "credential.key": true
+  },
+  "replay_command": "python scripts/replay_management_candidate.py --stage <frozen-wheel-stage> --state <new-private-synthetic-state> --browser <Edge> --port 19765 --exercise-upload"
+}

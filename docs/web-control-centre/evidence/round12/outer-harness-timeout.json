@@ -1,0 +1,14 @@
+{
+  "limit_seconds": 120,
+  "exit": 143,
+  "completed_evidence": [
+    "final-regression.log",
+    "final-installed.log",
+    "onboarding-browser.json",
+    "accounts-browser.json",
+    "control-browser.json"
+  ],
+  "remaining": "compatibility replay and reverse-patch check",
+  "classification": "outer orchestration deadline; no target assertion failure observed; stage-owned Python process inspection found none running",
+  "recovery": "repeat only remaining compatibility replay with larger deadline; do not count repeats as new coverage"
+}

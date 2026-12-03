@@ -1,0 +1,51 @@
+{
+  "synthetic_only": true,
+  "scenarios": {
+    "unchecked_legacy_hold_no_retention": true,
+    "unsafe_optin_hold": true,
+    "positive_import_preserves_explicit_drafts_no_auto_assignment": true,
+    "explicit_account_encrypted_not_authenticated_stales_draft": true,
+    "desired_service_exact_membership_start_disabled_no_secret_storage": true
+  },
+  "scope": "Installed DOM managed-profile upload opt-in/negative holds, explicit encrypted account setup and exact desired service membership; default Start disabled; synthetic inputs only, no runtime binding or live qualification",
+  "import_path": "installed/nexus/__init__.py",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "captures": [
+    {
+      "name": "360x800-accounts",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-accounts",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-accounts",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "actual_browser_zoom_200": "NOT_RUN; viewport checks are not browser zoom",
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "asset_sha256": {
+    "app.js": "869a78560d6584389b67774958b2c645c06f753823b5b231468227253ef1f740",
+    "index.html": "da9a8b24dcb4c9eaeabd4dc39dccabe0e954657b93212671cceec80f2f4a6018",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01"
+  },
+  "file_picker_usability": "NOT_RUN; DOM File/DataTransfer handler replay",
+  "frozen_tree": "8f5e1c7742f972fb2d5c72259719e740002de0a9",
+  "wheel_sha256": "93b4401f66f56c80f6514400688332af2ee011fe49fcbc58dadea79df7766f07",
+  "replay_command": "python -m scripts.management_onboarding_browser --installed <isolated-wheel-install> --browser <Chromium-family-executable>"
+}

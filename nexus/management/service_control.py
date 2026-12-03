@@ -151,8 +151,22 @@ class ManagedServiceControl:
             "configuration_revision": desired["revision"] if desired else None,
             "configuration_state": "available" if desired else "unavailable",
             "runtime_binding": "configured" if self.adapter is not None else "unavailable",
+            "qualification_acquisition": (
+                "resources_pending" if self._qualification_cleanup_pending()
+                else "idle" if getattr(self, "_qualification_acquirer", None) is not None
+                else "unavailable"
+            ),
             "services": services,
         }
+
+    def _qualification_cleanup_pending(self):
+        acquisition = getattr(self, "_qualification_acquirer", None)
+        if acquisition is None:
+            return False
+        try:
+            return acquisition.cleanup_pending is not False
+        except Exception:
+            return True
 
     def _qualification_failure(self, intent):
         desired = self._desired()
@@ -171,7 +185,10 @@ class ManagedServiceControl:
             if not all(isinstance(v, str) and v for v in
                        (context.account_revision, context.environment_revision)):
                 return "execution_context_unavailable"
-            inventory = ProfileInventory(VPNRegistry(regions_dir=self.profiles_path, dry_run=True))
+            inventory = ProfileInventory(
+                VPNRegistry(regions_dir=self.profiles_path, dry_run=True),
+                allow_managed_auth=True,
+            )
             records = {r.endpoint_id: r for r in inventory.snapshot()}
             if any(e not in records or records[e].status != "static_valid" for e in intent.endpoint_ids):
                 return "selected_profiles_unqualified"
@@ -217,7 +234,11 @@ class ManagedServiceControl:
             raise ControlError(409, "control_revision_changed")
         record = self._records.get(service_id, _Record())
         desired = self._desired()
-        blocker = None
+        blocker = (
+            "qualification_cleanup_required"
+            if action in {"start", "reconnect"} and self._qualification_cleanup_pending()
+            else None
+        )
         if action == "start":
             if desired is None:
                 raise ControlError(409, "configuration_unavailable")
