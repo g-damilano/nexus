@@ -1,0 +1,93 @@
+{
+  "selected_cases": [
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_cli_capture_is_explicit_utf8_and_private",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[Error: No such object: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[Error: No such container: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error: no such object: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error: no such container: owned-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_optional_inspection_does_not_confuse_engine_failure_with_absence[error during connect: engine unreachable-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[owned]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[unowned]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_docker_qualification_runner.py::test_ambiguous_run_failure_checks_ownership_before_cleanup[unreachable]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_registered_console_boundary_is_bootstrap_and_other_commands_unchanged",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_validation_before_server_import_or_state",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[PRIVATE_PATH_TOKEN]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_oserror_caught_before_server_import_without_disclosure[/secret/credential.key]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_container_arguments_forwarded_exactly[argv1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv0-0]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv1-2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_parser_precedes_server_import_or_state[argv2-2]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[None]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv1]",
+      "outcome": "PASSED"
+    },
+    {
+      "nodeid": "tests/test_management_entry_boundary.py::test_legacy_server_main_delegates_same_argument_object[argv2]",
+      "outcome": "PASSED"
+    }
+  ],
+  "raw_private_log_sha256": "2f0a89eb61ebeb4ffcb5b9c9e5764b26d9074d3b245f293d04ed3f312fad41b1",
+  "summaries": [
+    "============================= 21 passed in 1.15s ==============================",
+    "Offline guard blocked events: []"
+  ]
+}
