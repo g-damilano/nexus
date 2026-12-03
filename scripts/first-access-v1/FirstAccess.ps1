@@ -107,8 +107,151 @@ except BaseException: sys.exit(21)
         $Authority.data.container_id,'python','-I','-B','-c',$program)
     $encoded=(($arguments | ForEach-Object { ConvertTo-NexusNativeArgument $_ }) -join ' ')
     # Never call Invoke-NexusDocker/Write-NexusCandidateEvent here.
-    return [NexusFirstAccessV1.PrivatePipe]::Run(
-        'C:\Program Files\Docker\Docker\resources\bin\docker.exe',$encoded,10000)
+    if ($global:NexusFirstAccessOperation) {
+        $global:NexusFirstAccessOperation.Check()
+        return [NexusFirstAccessV1.PrivatePipe]::Run(
+            'C:\Program Files\Docker\Docker\resources\bin\docker.exe',$encoded,10000,$global:NexusFirstAccessOperation)
+    }
+    return [NexusFirstAccessV1.PrivatePipe]::Run('C:\Program Files\Docker\Docker\resources\bin\docker.exe',$encoded,10000)
+}
+
+function Install-NexusFirstAccessWorkerBoundary {
+    param($Operation)
+    # Only this nested runspace's global scope, not environment/process globals.
+    $global:NexusFirstAccessOperation=$Operation
+    $global:NexusFirstAccessArtifactReader=${function:Read-NexusOwnedArtifact}
+    function global:Read-NexusOwnedArtifact {
+        param($Path,$Maximum)
+        $global:NexusFirstAccessOperation.Check()
+        $value=& $global:NexusFirstAccessArtifactReader $Path $Maximum
+        $global:NexusFirstAccessOperation.Check()
+        return $value
+    }
+    function global:Invoke-NexusDocker {
+        param([string[]]$Arguments)
+        $global:NexusFirstAccessOperation.Check()
+        # Existing identity/binding code may only inspect these objects here.
+        $allowed=($Arguments.Count -ge 2 -and (
+            ($Arguments[0] -cin @('container','volume','network','image','context') -and $Arguments[1] -ceq 'inspect') -or
+            ($Arguments[0] -ceq 'version' -and $Arguments[1] -ceq '--format')))
+        Assert-NexusCandidate $allowed 'worker_docker_action_rejected'
+        $all=@('--context','desktop-linux')+$Arguments
+        $encoded=(($all | ForEach-Object {ConvertTo-NexusNativeArgument $_}) -join ' ')
+        $value=[NexusFirstAccessV1.PrivatePipe]::Observe(
+            'C:\Program Files\Docker\Docker\resources\bin\docker.exe',$encoded,$global:NexusFirstAccessOperation)
+        $global:NexusFirstAccessOperation.Check()
+        return $value # Observational only; no event logging or token exec here.
+    }
+    function global:Test-NexusManagementHealth {
+        param([string]$Url)
+        $global:NexusFirstAccessOperation.Check()
+        $request=[Net.HttpWebRequest]::Create($Url+'/health')
+        $request.Proxy=$null;$request.AllowAutoRedirect=$false
+        $request.Timeout=2000;$request.ReadWriteTimeout=100
+        $request.Headers['Origin']=$Url
+        $response=$null;$bytes=New-Object byte[] 2049
+        $clock=[Diagnostics.Stopwatch]::StartNew()
+        try {
+            $response=$request.GetResponse()
+            $global:NexusFirstAccessOperation.Check()
+            $stream=$response.GetResponseStream();$stream.ReadTimeout=100
+            $count=0
+            while($count -lt $bytes.Length) {
+                $global:NexusFirstAccessOperation.Check()
+                if($clock.ElapsedMilliseconds -ge 2000){return $false}
+                $n=$stream.Read($bytes,$count,$bytes.Length-$count)
+                $global:NexusFirstAccessOperation.Check()
+                if($n -eq 0){break};$count+=$n
+            }
+            if($count -gt 2048 -or [int]$response.StatusCode -ne 200){return $false}
+            $value=[Text.Encoding]::UTF8.GetString($bytes,0,$count)|ConvertFrom-Json
+            return (@($value.PSObject.Properties).Count -eq 1 -and $value.management -ceq 'available')
+        } catch {return $false}
+        finally {
+            $request.Abort()
+            if($response){$response.Dispose()}
+            [Array]::Clear($bytes,0,$bytes.Length)
+        }
+    }
+}
+
+function Invoke-NexusFirstAccessWorker {
+    param([string]$Path,[string]$Action,$Operation)
+    $secret=$null
+    try {
+        # UI authority was granted on its original interactive STA thread.
+        # This same-process/current-user MTA worker must NOT re-run UI preflight.
+        $Operation.Check()
+        Assert-NexusCandidate ($Action -cin @('Read','Browser')) 'worker_action_rejected'
+        $authority=Get-NexusFirstAccessAuthority $Path
+        $Operation.Check()
+        $before=Get-NexusFirstAccessBoot $authority
+        $Operation.Check()
+        $fresh=Get-NexusFirstAccessAuthority $Path
+        $Operation.Check()
+        Assert-NexusCandidate ((Get-NexusFirstAccessBoot $fresh) -ceq $before) 'first_access_boot_changed'
+        $Operation.Check()
+        if($Action -ceq 'Read') {
+            $secret=Read-NexusFirstAccessPrivate $fresh
+            $Operation.Check()
+            Assert-NexusCandidate ($secret.Code -ceq 'code_read_private') $secret.Code
+        }
+        $after=Get-NexusFirstAccessAuthority $Path
+        $Operation.Check()
+        Assert-NexusCandidate ((Get-NexusFirstAccessBoot $after) -ceq $before) 'first_access_boot_changed'
+        $Operation.Check()
+        if($Action -ceq 'Read') {$Operation.Complete($secret,$after.data.url);$secret=$null}
+        else {$Operation.CompleteBrowser($after.data.url)}
+    } catch {$Operation.Fail()}
+    finally {if($secret){$secret.Dispose()};$Operation.Finish()}
+}
+
+function Start-NexusFirstAccessWorker {
+    param([string]$Path,[string]$Action,[int]$Milliseconds=60000)
+    $operation=[NexusFirstAccessV1.Operation]::FromUi($Milliseconds)
+    $runspace=[RunspaceFactory]::CreateRunspace([Management.Automation.Runspaces.InitialSessionState]::CreateDefault2())
+    $runspace.ApartmentState='MTA';$runspace.ThreadOptions='ReuseThread'
+    $powershell=[PowerShell]::Create()
+    try {
+        $runspace.Open();$powershell.Runspace=$runspace
+        $work=@'
+param($Helper,$Path,$Action,$Operation)
+$ErrorActionPreference='Stop'
+$workerRequest=@{Context=$Operation;Path=$Path;Action=$Action}
+try {
+ . $Helper
+ $Operation=$workerRequest.Context;$Path=$workerRequest.Path;$Action=$workerRequest.Action
+ Install-NexusFirstAccessWorkerBoundary $Operation
+ Invoke-NexusFirstAccessWorker $Path $Action $Operation | Out-Null
+} catch { $workerRequest.Context.Fail();$workerRequest.Context.Finish() }
+'@
+        [void]$powershell.AddScript($work).AddArgument((Join-Path $script:FirstAccessRoot 'FirstAccess.ps1')).
+            AddArgument($Path).AddArgument($Action).AddArgument($operation)
+        $async=$powershell.BeginInvoke()
+        return [pscustomobject]@{Operation=$operation;PowerShell=$powershell;Runspace=$runspace;Async=$async;Action=$Action}
+    } catch {
+        $operation.Cancel();$operation.Finish()
+        $powershell.Dispose();$runspace.Dispose();$operation.Dispose()
+        throw 'worker_start_unavailable'
+    }
+}
+
+function Close-NexusFirstAccessWorker {
+    param($Job)
+    if(-not $Job){return $true}
+    try {
+    $Job.Operation.Cancel()
+    # Never a blocking Stop()/Dispose() on an unfinished pipeline. All production
+    # native/health waits are bounded and cancellation-aware. Truthful hold if
+    # termination/drain cannot be proved within this join budget.
+    $done=$Job.Async.AsyncWaitHandle.WaitOne(3000)
+    if(-not $done){$Job.Operation.Uncertain();return $false}
+    try {[void]$Job.PowerShell.EndInvoke($Job.Async)}catch{}
+    $clean=$Job.Operation.CleanupConfirmed
+    $Job.PowerShell.Streams.Error.Clear()
+    $Job.PowerShell.Dispose();$Job.Runspace.Dispose();$Job.Operation.Dispose()
+    return $clean
+    } catch {$Job.Operation.Uncertain();return $false}
 }
 
 function Invoke-NexusFirstAccessRead {
@@ -142,8 +285,6 @@ function Open-NexusFirstAccessBrowser {
 function Show-NexusFirstAccess {
     param([string]$Path)
     Initialize-NexusFirstAccess
-    $authority=Get-NexusFirstAccessAuthority $Path
-    [void](Get-NexusFirstAccessBoot $authority)
     $form=New-Object Windows.Forms.Form
     $form.Text='Nexus - protected first access'
     $form.StartPosition='CenterScreen'
@@ -162,7 +303,7 @@ function Show-NexusFirstAccess {
     $mark.AccessibleName='Nexus network mark';$mark.TabStop=$false
     $layout.Controls.Add($mark)
     $heading=New-Object Windows.Forms.Label
-    $heading.Text="Nexus | Protected first access`n$($authority.data.url)"
+    $heading.Text="Nexus | Protected first access`nOwnership record: $([IO.Path]::GetFileName((Split-Path $Path -Parent))) (checked on Read)"
     $heading.Size=New-Object Drawing.Size(570,60)
     $layout.Controls.Add($heading)
     $instruction=New-Object Windows.Forms.Label
@@ -191,29 +332,72 @@ function Show-NexusFirstAccess {
         $layout.Controls.Add($control)
     }
     $form.CancelButton=$close
-    $read.Add_Click({
-        $read.Enabled=$false # One shot even on failure/cancellation; no reread.
+    $state=[pscustomobject]@{Job=$null;Generation=0;ReadRequested=$false;Closing=$false}
+    $start={
+        param($action)
+        if($state.Closing -or $state.Job){return}
+        if($action -ceq 'Read'){
+            if($state.ReadRequested){return};$state.ReadRequested=$true
+        }
+        $state.Generation++
+        $box.ClearCode();$read.Enabled=$false;$reveal.Enabled=$false;$browser.Enabled=$false
+        $status.Text='Checking this owned instance. Close cancels; no automatic login or restart.'
         try {
-            $result=Invoke-NexusFirstAccessRead $Path $true $box
-            $status.Text='Code presented, not signed in. Type it into management. It may be used or expired.'
-            $reveal.Enabled=$true
-        } catch { $box.ClearCode();$status.Text='Code unavailable or possibly stale. No login or restart attempted. Expert private-file fallback remains available.' }
+            $state.Job=Start-NexusFirstAccessWorker $Path $action
+            $state.Job | Add-Member NoteProperty Generation $state.Generation
+        } catch {
+            $status.Text='First access unavailable. No login or restart attempted.'
+            $browser.Enabled=$true;$read.Enabled=-not $state.ReadRequested
+        }
+    }.GetNewClosure()
+    $read.Add_Click({ & $start 'Read' }.GetNewClosure())
+    $reveal.Add_Click({
+        if(-not $state.Job -and -not $state.Closing){$box.UseSystemPasswordChar=-not $box.UseSystemPasswordChar}
     }.GetNewClosure())
-    $reveal.Add_Click({ $box.UseSystemPasswordChar=-not $box.UseSystemPasswordChar }.GetNewClosure())
-    $browser.Add_Click({
-        try { $status.Text=Open-NexusFirstAccessBrowser $Path }
-        catch { $status.Text='Browser unavailable or authority/health unknown. No login attempted.' }
+    $browser.Add_Click({ & $start 'Browser' }.GetNewClosure())
+    $close.Add_Click({$form.Close()}.GetNewClosure())
+    $form.Add_FormClosing({
+        $state.Closing=$true;$state.Generation++
+        if($state.Job){$state.Job.Operation.Cancel()}
+        $box.ClearCode()
     }.GetNewClosure())
-    $close.Add_Click({ $box.ClearCode();$form.Close() }.GetNewClosure())
+    $completion=New-Object Windows.Forms.Timer
+    $completion.Interval=50
+    $completion.Add_Tick({
+        $job=$state.Job
+        if(-not $job -or -not $job.Async.IsCompleted){return}
+        if(-not $state.Closing -and $job.Generation -eq $state.Generation){
+            try {
+                if($job.Action -ceq 'Read' -and $job.Operation.Present($box)){
+                    $heading.Text="Nexus | Protected first access`n$($job.Operation.BrowserUrl)"
+                    $reveal.Enabled=$true
+                    $status.Text='Code presented, not signed in. Type it into management. It may be used or expired.'
+                } elseif($job.Action -ceq 'Browser' -and $job.Operation.Code -ceq 'browser_verified'){
+                    Open-NexusCandidateBrowser $job.Operation.BrowserUrl
+                    $status.Text='Browser requested without a code in its address. Not signed in.'
+                } else {$box.ClearCode();$status.Text='Code unavailable or possibly stale. No login or restart attempted.'}
+            } catch {$box.ClearCode();$status.Text='First access unavailable. No login or restart attempted.'}
+        }
+        $clean=Close-NexusFirstAccessWorker $job
+        $state.Job=$null
+        if(-not $clean){$status.Text='UNCERTAIN worker cleanup. No retry or restart attempted.'}
+        $browser.Enabled=$clean;$read.Enabled=($clean -and -not $state.ReadRequested)
+    }.GetNewClosure())
     $timer=New-Object Windows.Forms.Timer
     $timer.Interval=60000
     $timer.Add_Tick({ $box.ClearCode();$form.Close() }.GetNewClosure())
-    $form.Add_Shown({ [void]$read.Focus();$timer.Start() }.GetNewClosure())
+    $form.Add_Shown({ [void]$read.Focus();$timer.Start();$completion.Start() }.GetNewClosure())
     try { [void]$form.ShowDialog() }
-    finally { $timer.Stop();$box.ClearCode();$timer.Dispose();$form.Dispose() }
+    finally {
+        $timer.Stop();$completion.Stop();$box.ClearCode()
+        $clean=Close-NexusFirstAccessWorker $state.Job
+        $timer.Dispose();$completion.Dispose();$form.Dispose()
+        if(-not $clean){throw 'worker_cleanup_uncertain'}
+    }
 }
 
 function Show-NexusFirstAccessGuidance {
+    param([bool]$CleanupUncertain=$false)
     # An available interactive desktop can display failure even when STA
     # preflight failed. Never emit a code or a console fallback. A genuinely
     # absent desktop cannot display anything: return failure to the launcher.
@@ -232,6 +416,9 @@ function Show-NexusFirstAccessGuidance {
     $form.StartPosition='CenterScreen'
     $label=New-Object Windows.Forms.Label
     $label.Text='Protected first access unavailable. Use an interactive current-user desktop and the matching fresh candidate bundle. No automatic sign-in or restart requested; expert private-file fallback retained.'
+    if($CleanupUncertain){
+        $label.Text='UNCERTAIN worker cleanup. Cancelled work did not prove bounded cleanup. Do not retry or restart. Close this dialog and use the expert recovery path.'
+    }
     $label.SetBounds(24,24,592,130)
     $label.AccessibleName='First access failure guidance'
     $close=New-Object Windows.Forms.Button
@@ -250,7 +437,8 @@ if ($MyInvocation.InvocationName -ne '.') {
     catch {
         # Fixed owned GUI guidance only when a desktop exists. No raw error,
         # console/code reveal, persisted status/secret, or hidden restart.
-        try { [void](Show-NexusFirstAccessGuidance) } catch {}
+        $cleanupUncertain=($_.Exception.Message -ceq 'worker_cleanup_uncertain')
+        try { [void](Show-NexusFirstAccessGuidance $cleanupUncertain) } catch {}
         exit 1
     }
 }

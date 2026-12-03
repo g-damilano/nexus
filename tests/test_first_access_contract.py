@@ -47,7 +47,7 @@ def test_sentinel_scanner_negative_canaries():
 
 def test_private_command_fixed_nonroot_exact_id_and_no_logging_wrapper():
     private = HELPER.split("function Read-NexusFirstAccessPrivate {", 1)[1].split(
-        "function Invoke-NexusFirstAccessRead", 1)[0]
+        "function Install-NexusFirstAccessWorkerBoundary", 1)[0]
     executable_code = "\n".join(line for line in private.splitlines()
                                 if not line.strip().startswith("#"))
     assert "Invoke-NexusDocker" not in executable_code
@@ -72,10 +72,33 @@ def test_no_backend_login_reissue_or_lifecycle_in_helper():
 def test_native_guards_precede_base_and_bound_both_streams():
     assert NATIVE.index("if (IsTransfer(m.Msg))") < NATIVE.index("base.WndProc")
     assert "ShortcutsEnabled=false" in NATIVE and "ContextMenuStrip=new" in NATIVE
-    assert "Read(p.StandardOutput.BaseStream,256)" in NATIVE
-    assert "Read(p.StandardError.BaseStream,256)" in NATIVE
+    assert "Execute(executable,arguments,milliseconds,256,256,operation)" in NATIVE
+    assert "Read(p.StandardOutput.BaseStream,outputLimit)" in NATIVE
+    assert "Read(p.StandardError.BaseStream,errorLimit)" in NATIVE
     assert "new UTF8Encoding(false,true)" in NATIVE
     assert "public string Token" not in NATIVE
+
+
+def test_worker_does_not_rerun_interactive_preflight_or_touch_controls():
+    worker = HELPER.split("function Invoke-NexusFirstAccessWorker {", 1)[1].split(
+        "function Start-NexusFirstAccessWorker", 1)[0]
+    assert "Initialize-NexusFirstAccess" not in worker
+    assert "$Operation.Check()" in worker and "$Operation.Complete($secret,$after.data.url)" in worker
+    assert ".Present(" not in worker and "$Box" not in worker
+    assert "$secret.Dispose()" in worker
+    assert "$runspace.ApartmentState='MTA'" in HELPER
+    assert "workerRequest.Context" in HELPER
+
+
+def test_opaque_ui_handoff_and_bounded_shutdown():
+    assert "private SecretResult secret;" in NATIVE
+    assert "box.InvokeRequired" in NATIVE and "presentation_thread_rejected" in NATIVE
+    assert "Cancel()" in NATIVE and "HasPrivateResult" in NATIVE
+    assert "WaitOne(3000)" in HELPER and "worker_cleanup_uncertain" in HELPER
+    assert "$job.Generation -eq $state.Generation" in HELPER
+    assert "$state.Job.Operation.Cancel()" in HELPER
+    assert "DoEvents" not in HELPER
+    assert "ReadWriteTimeout=100" in HELPER
 
 
 def test_fresh_capsule_and_bundle_only_no_old_manifest_parameter():

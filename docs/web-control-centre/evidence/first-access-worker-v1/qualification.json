@@ -1,0 +1,475 @@
+{
+  "base": "39282ebd9653736d8d3790200cc75e1b66de4ad0",
+  "status": "PASS_SCOPED_EARLY_WORKER_REPAIR_NOT_ACTUAL_TOKEN_LAB_AUTHORITY",
+  "frozen_source": "G:\\NexusQualification\\first-access-worker-private-v1\\raw-worker-source-v2",
+  "preceding_worker_snapshot": "G:\\NexusQualification\\first-access-worker-private-v1\\raw-worker-source-v1",
+  "raw_git_and_overlay_files": 2063,
+  "source": {
+    "scripts/first-access-v1/FirstAccess.ps1": {
+      "sha256": "f0452651f612873cb7c2643a190f85ed5d8f1daa36857e8f2696d3c6302882d2",
+      "git_blob": "2c652f46aac28cc75968126fd58cce665eb0a4e4"
+    },
+    "scripts/first-access-v1/NativeFirstAccess.cs": {
+      "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+      "git_blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6"
+    },
+    "tests/first_access_preflight.ps1": {
+      "sha256": "3f51715e8704628653bafc58ef593a76c2d5775e402768b2bd8230b865cab5d7",
+      "git_blob": "99f154f0db81401ffe03bdca059f0c0a93cae0c9"
+    },
+    "tests/first_access_worker.ps1": {
+      "sha256": "2564077a5285e7e23b745e3de44a88b48fe81c023d3c4844cec00850ecc6acd7",
+      "git_blob": "c8a1bfedd385919c2eacb2eaa5f8f966677704cb"
+    },
+    "tests/test_first_access_contract.py": {
+      "sha256": "aa06fa2ac8adb88235a322c6f263fa95e6d049587d361f4b29a765dfd1000098",
+      "git_blob": "5e9143a0910573b06378a576a65c0ea6e701a301"
+    }
+  },
+  "unchanged": {
+    "scripts/Manage-NexusManagementCandidate.ps1": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "scripts/Start-NexusManagementCandidate.ps1": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+    "scripts/first-access-v1/New-FirstAccessCandidate.ps1": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+    "scripts/first-access-v1/LaunchFirstAccess.vbs": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+    "docs/web-control-centre/design-system/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "docs/web-control-centre/design-system/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "original1c_and392_snapshots_preserved": true,
+  "same_worker_native_bytes_v1_v2": true,
+  "same_function_bodies_v1_v2_except_guidance": {
+    "Test-NexusFirstAccessDesktop": "756da95b0c4dda6f02182a6389cabd14ae7e077ac001cfd9069e05d81b6ab294",
+    "Initialize-NexusFirstAccess": "0bbf8c7adebba9fc8c3430c51ecb561b81598aff1a67f1d5e569e32ca8bef4a9",
+    "Get-NexusFirstAccessAuthority": "48848f6a25495233ce87349853b72012d25d81cd1bd24782a666e6d507f32135",
+    "Get-NexusFirstAccessBoot": "f054514b9dec25c8a9204e0c7040d71f8457a27d97aba7b55710030a84ddd491",
+    "Read-NexusFirstAccessPrivate": "5a3c5086fe5052da5d8db15cc6c64c3c8ab095bffbcb693de0c954562762f77b",
+    "Install-NexusFirstAccessWorkerBoundary": "b538058d1ea06a3aad586cb97ab4f5e41610baa7b16f2c68091c6441ba754fff",
+    "Invoke-NexusFirstAccessWorker": "b6424d2c9e8cdb792553e9c82d41d670be0ec1fd8942c874d9b1b1ed8cd0844b",
+    "Start-NexusFirstAccessWorker": "42b8c82161f96ed1e9cdc6fa39429d494efa37b69672f256b85b70ac93947f22",
+    "Close-NexusFirstAccessWorker": "d848334e6eb28b958db713ce16f3be58cbecadba83292cc6c4b5c63414f97807",
+    "Invoke-NexusFirstAccessRead": "54ac12b029615804f63fca0bae128a6ff30a1100a576d0caf713b4d33bece59d",
+    "Open-NexusFirstAccessBrowser": "950e2958a62d0705ac0fc9999c9a683b65ffc4a178d5f7f018a470ee4f8a47dc",
+    "Show-NexusFirstAccess": "43fcf1608f56670099ccccaed7ee1e2989e1fe85bc7a0453e7066b5bc59a4514"
+  },
+  "native12_replay_source": "G:\\NexusQualification\\first-access-worker-private-v1\\raw-worker-source-v1",
+  "orchestration15_and_authority10_replay_source": "G:\\NexusQualification\\first-access-worker-private-v1\\raw-worker-source-v1",
+  "reuse_reason": "Final v2 changes only explicit UNCERTAIN guidance/top-level catch. Native bytes and every tested non-guidance function body equal v1; not falsely labelled full-helper v2 replay.",
+  "worker9_on_final_v2": {
+    "outcome": "PASS",
+    "cases": 9,
+    "results": [
+      {
+        "case": "success",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": true,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 91,
+        "elapsed_seconds": 0.88
+      },
+      {
+        "case": "preauthority",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 27,
+        "elapsed_seconds": 0.22
+      },
+      {
+        "case": "health",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 25,
+        "elapsed_seconds": 0.21
+      },
+      {
+        "case": "private",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 32,
+        "elapsed_seconds": 0.22
+      },
+      {
+        "case": "postread",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 24,
+        "elapsed_seconds": 0.22
+      },
+      {
+        "case": "browser",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 23,
+        "elapsed_seconds": 0.18
+      },
+      {
+        "case": "late",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 22,
+        "elapsed_seconds": 0.29
+      },
+      {
+        "case": "deadline",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": null,
+        "elapsed_seconds": 60.09
+      },
+      {
+        "case": "join_uncertain",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": false,
+        "cleanup_uncertain_truthfully_reported": true,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 4207,
+        "elapsed_seconds": 4.41
+      }
+    ],
+    "actual_docker_token_browser_clipboard_calls": 0,
+    "scope": "Actual own Form, nested MTA runspace, opaque handoff and synthetic bounded private child; authority/health seams synthetic"
+  },
+  "affected_native12": {
+    "outcome": "PASS",
+    "cases": 12,
+    "results": [
+      {
+        "case": "valid",
+        "code": "code_read_private",
+        "pass": true
+      },
+      {
+        "case": "expired",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      },
+      {
+        "case": "future",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      },
+      {
+        "case": "stdout_overflow",
+        "code": "private_reader_uncertain",
+        "pass": true
+      },
+      {
+        "case": "stderr_overflow",
+        "code": "private_reader_uncertain",
+        "pass": true
+      },
+      {
+        "case": "bad_utf8",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "empty",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "wrong_length",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "bad_character",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "timeout",
+        "code": "private_reader_uncertain",
+        "pass": true
+      },
+      {
+        "case": "stderr",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      },
+      {
+        "case": "exit",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      }
+    ],
+    "docker_token_browser_clipboard_calls": 0,
+    "scope": "Real isolated synthetic anonymous child pipes; not app authentication"
+  },
+  "legacy_sync_orchestration15": {
+    "outcome": "PASS",
+    "cases": 15,
+    "results": [
+      {
+        "case": "valid",
+        "secret_reads": 1,
+        "presented": 1,
+        "pass": true
+      },
+      {
+        "case": "no_consent",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "headless",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "bad_authority",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "stopped",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "unhealthy",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "before_race",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "after_race",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "changed_authority",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "missing",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "consumed",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "expired",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "timeout",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "overflow",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "invalid",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      }
+    ],
+    "actual_token_docker_gui_browser_clipboard_calls": 0,
+    "scope": "Orchestration mocks only"
+  },
+  "capsule10": {
+    "outcome": "PASS",
+    "cases": 10,
+    "results": [
+      {
+        "case": "valid",
+        "refused": false,
+        "pass": true
+      },
+      {
+        "case": "missing_capsule",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "bad_mac",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "foreign_id",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "foreign_nonce",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "manifest_digest",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "extra_field",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "missing_file",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "extra_file",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "source_tamper",
+        "refused": true,
+        "pass": true
+      }
+    ],
+    "actual_docker_token_browser_clipboard_calls": 0,
+    "scope": "New capsule MAC/source gate; original owned authority mocked, not an adoption test"
+  },
+  "final_v2_actual_failure_guidance": {
+    "outcome": "PASS",
+    "actual_mta_refused_before_authority_or_secret": true,
+    "actual_owned_failure_guidance_visible": true,
+    "actual_guidance_focus": true,
+    "actual_uncertain_cleanup_guidance_visible": true,
+    "mocked_absent_desktop_no_form": true,
+    "authority_secret_browser_clipboard_docker_calls": 0,
+    "no_console_or_persisted_status": true,
+    "actual_headless_session": "NOT_RUN; no desktop means visible GUI guidance is impossible; nonzero exit only"
+  },
+  "guarded_python": {
+    "passed": 25,
+    "seconds": 0.15,
+    "blocked_events": []
+  },
+  "post_process_synthetic_sentinel_scan": {
+    "outcome": "PASS",
+    "files_scanned": 4212,
+    "findings": 0
+  },
+  "cleanup_unknown_interpretation": "join_uncertain case passes only because unproved3000ms join returns fixed UNCERTAIN; test subsequently drains its nonsecret4200ms fixture. Not a successful cleanup claim.",
+  "real_health_io": "NOT_RUN; synthetic health wait seam. Production response2000/body100/whole2000 caps source-reviewed.",
+  "native_observation_runner": "New worker inspect/version-only route uses shared bounded cancellable process engine; actual Docker IO NOT_RUN.",
+  "actual_new_docker_instances": 0,
+  "actual_token_reads": 0,
+  "actual_browser_clipboard_calls": 0,
+  "new_screenshots": 0,
+  "application_root_pairs_unchanged": 92,
+  "unchanged_test_scope_error": "One mistaken unchanged owned44 mock replay;44/44 PASS, zero external/native compilation calls; no repair/convergence credit, retained tool output and G do-not-use artifacts.",
+  "not_run": [
+    "native114 as full population",
+    "full suite",
+    "old Docker labs",
+    "actual token/Linux read/consume/restart",
+    "actual browser/login/clipboard",
+    "new async adaptation of original seven-case dialog harness/shortcut",
+    "actual DPI/human43-character entry/usability/ordinary installer",
+    "runspace startup/allocation fault injection"
+  ],
+  "private_evidence": "G:\\NexusQualification\\first-access-worker-private-v1",
+  "image033_old_stage02_unchanged": true,
+  "independent_new_worker_review": "PENDING_PARENT; owner producer execution only"
+}
