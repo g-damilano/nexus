@@ -1,0 +1,165 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "commit": "e2862a888dbcb0318fd9afac804e600ece663b11",
+  "parent": "84780f6b778dba3e081ef71961f145ece151a262",
+  "changed_paths": [
+    {
+      "path": "docs/web-control-centre/INDEX.md",
+      "blob": "a61901e3054d18d60085f75e85c156b337111ac0",
+      "sha256": "7a35214be0e1e3caea164dda61fc794a5d33da10f355c7a63d8a9aba547adaaf",
+      "bytes": 9168,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/baseline.log",
+      "blob": "ca02d30606b8d54531b4bc75947712d4b4fe1df7",
+      "sha256": "197f90b985de58bc51571182e7bc4541c0327249203e0a83b5bbd5156c3402a3",
+      "bytes": 1344,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/final-installed.log",
+      "blob": "b113eed441c62cae60f872e1d8155abc155d0f41",
+      "sha256": "b22a077ff0e35a5f40a2b519cbd86f453886d91a8903e978d3f69ec4af94d16d",
+      "bytes": 1773,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/final-package.json",
+      "blob": "6845b60f7fb3bdede37b21eeedd869ecdf59233c",
+      "sha256": "5d67f746c858224f1fbdf3f1db312e1618142b1a7151a08f5204a6db1845fd3a",
+      "bytes": 2495,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/final-population.json",
+      "blob": "34c571102f8ae3d4c2d8e43b011562080428e8cb",
+      "sha256": "c070d3ffaa55daf9090f037ba2ca9dcb2c2b1370eb8aaab8221156eafc17692e",
+      "bytes": 190683,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/final-regression.log",
+      "blob": "b87b6e2da30e34a93cf6783ceae6873ab1026f25",
+      "sha256": "1aba5b01c54349dd6e0328189aea67047fc17327934fd667a6fdc996d075170c",
+      "bytes": 4365,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/parent-integration.log",
+      "blob": "3dc94aaaa38e3a9d9c8f81364514c818eb8f2758",
+      "sha256": "17ddbe99a4852e4a2097ed8306b8f168f89f770200b371f215e3ba849d2869ed",
+      "bytes": 1425,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/parent-scoped.log",
+      "blob": "a1780dd18e1a687ed83fbb1c134d0501c71314ab",
+      "sha256": "c4893e622d9bf074f2a55b670dd654f2668273d0a3e5fa42c1fd9129bbe13b67",
+      "bytes": 1070,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/review-before-source.json",
+      "blob": "6bc3efbb5696fdee68ee583c7defa9fb06ec37ad",
+      "sha256": "112bc8c2923bec1664b055fbed08fdb530cd11efca7e50b1571bbd27897a31ee",
+      "bytes": 330,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/review-before.log",
+      "blob": "7840d9d33649d38a66a9f73db508a7106f069316",
+      "sha256": "320473afcaee45bcffc5c2e80b218900cbb0907e363746e24587a5a0314feede",
+      "bytes": 1672,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/review-before.reverse.json",
+      "blob": "ba822f74c68badd9830e6810399cccbf98d289f5",
+      "sha256": "9cca5e88015baa68ad4c5be6f539783ea5c6392a9d14861589ca4f8c13320589",
+      "bytes": 1409,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/review-before.reverse.patch",
+      "blob": "b97c4d7b4a7c2483e5bde7b89b9598c31d399496",
+      "sha256": "485f8b5ff3522405ee77c5ac7beeaaa07c468a5fff920fd2f2cb6c290138a789",
+      "bytes": 2959,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/source-before-reconstruction.json",
+      "blob": "e6e3827d3e783e11082a81ce0f35db3a195753c7",
+      "sha256": "b52ada7104dce40cb18d179a6fdc37505714a7498dcea1692c569392d5f47f8a",
+      "bytes": 854,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round14/source-before.reverse.patch",
+      "blob": "51508b39f0090f09a71c1aeff0da440f0e0bef29",
+      "sha256": "5bfb292ae309a302e31b8915ca5f8738370e1f7e2e1bc7e2ec13e4b29f81b14d",
+      "bytes": 2068,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-14-probe-boundary.md",
+      "blob": "a4a45f92c533ac3eb9c149efee897793306e9fb7",
+      "sha256": "a4144ab609c6a10270d5caa94b7e1335dde7ae3638bc1569262ede4c737245c5",
+      "bytes": 15761,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/probe_broker.py",
+      "blob": "d0ed3dddef55692f8ac51f7552babc76e017e5e9",
+      "sha256": "48db84d04fec8db45756bb8b24d0568ba295a3808308028191d37c73da8ffd50",
+      "bytes": 14975,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/probe_socket.py",
+      "blob": "e06f56c2121c3c74e76c7169a3edb6a5a92e7d6c",
+      "sha256": "0f8f1b82162f89afe247b855a3abd62c2427bd7eeb4f604c71fe80f96bb4ba10",
+      "bytes": 6133,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/probe_broker.py",
+      "blob": "d0ed3dddef55692f8ac51f7552babc76e017e5e9",
+      "sha256": "48db84d04fec8db45756bb8b24d0568ba295a3808308028191d37c73da8ffd50",
+      "bytes": 14975,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/probe_socket.py",
+      "blob": "e06f56c2121c3c74e76c7169a3edb6a5a92e7d6c",
+      "sha256": "0f8f1b82162f89afe247b855a3abd62c2427bd7eeb4f604c71fe80f96bb4ba10",
+      "bytes": 6133,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_probe_broker.py",
+      "blob": "4012a03c1a21988bc9764c7193c521d5aaa08baa",
+      "sha256": "fa2583622d9e63629fc79bd8fbbce64ca2e45eb06ec2b5e6c2935fc08bfe48a6",
+      "bytes": 12198,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_probe_broker_review.py",
+      "blob": "f4fb18a2a353194464f1eb6a1f411fdf43c69da0",
+      "sha256": "ad2b8757742158abcae5039cff5dee35e74d73be728f1f67ee80c0cc02b9341b",
+      "bytes": 7600,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_probe_socket.py",
+      "blob": "6df9ed6ff557faeeabe57c826dd5ab42680544b9",
+      "sha256": "6220e529e651474bec6ca45bb7edff15ff1d5eaabd75430785ffd03ffebae908",
+      "bytes": 10949,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "dadf0589b7067b90787fd1e39a9e9852dd2ba009",
+  "unique_remote_blobs": 20,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}
