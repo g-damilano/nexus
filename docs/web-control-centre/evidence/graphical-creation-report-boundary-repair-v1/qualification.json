@@ -1,0 +1,288 @@
+{
+  "outcome": "PASS_SCOPED_EARLY_REPAIRED_TEST_EMERGENCY_CASE_AWAITING_INDEPENDENT_REVIEW",
+  "candidate": "a2dfdec08e00cc3e03d33a57239cf522e7a9e8f1",
+  "package": {
+    "base": "a2dfdec08e00cc3e03d33a57239cf522e7a9e8f1",
+    "directory": "G:\\NexusQualification\\creation-report-boundary-private-v1\\package-v1\\Create Nexus",
+    "archive": "G:\\NexusQualification\\creation-report-boundary-private-v1\\package-v1\\Create Nexus source.zip",
+    "zip_sha256": "f5a9960c55f84a046df7cd492319c2da5987be7b5a136885bba140a4365a2001",
+    "manifest_sha256": "ee37ec47cc30ab498b4847d92027ffa3304212e4ead226a552a4814add4f0bab",
+    "source": {
+      "CreateNexus.ps1": {
+        "path": "scripts/creation-v1/CreateNexus.ps1",
+        "blob": "f881978aed36deebef4024b86fba63853e497f91",
+        "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+      },
+      "CreationLibrary.ps1": {
+        "path": "scripts/creation-v1/CreationLibrary.ps1",
+        "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+        "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+      },
+      "CreationNative.cs": {
+        "path": "scripts/creation-v1/CreationNative.cs",
+        "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+        "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+      },
+      "CreationChecks.ps1": {
+        "path": "scripts/creation-v1/CreationChecks.ps1",
+        "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+        "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+      },
+      "LaunchCreate.vbs": {
+        "path": "scripts/creation-v1/LaunchCreate.vbs",
+        "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+        "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+      },
+      "FirstAccess.ps1": {
+        "path": "scripts/first-access-v1/FirstAccess.ps1",
+        "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+        "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+      },
+      "NativeFirstAccess.cs": {
+        "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+        "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+        "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+      },
+      "New-FirstAccessCandidate.ps1": {
+        "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+        "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+        "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+      },
+      "LaunchFirstAccess.vbs": {
+        "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+        "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+        "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+      },
+      "Manage-NexusManagementCandidate.ps1": {
+        "path": "scripts/Manage-NexusManagementCandidate.ps1",
+        "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+        "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+      },
+      "Start-NexusManagementCandidate.ps1": {
+        "path": "scripts/Start-NexusManagementCandidate.ps1",
+        "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+        "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+      },
+      "tokens.css": {
+        "path": "docs/web-control-centre/design-system/tokens.css",
+        "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+        "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "nexus-mark.svg": {
+        "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+        "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+        "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    }
+  },
+  "source_tests": {
+    "tests/creation_candidate_gui_broader_events_v2.ps1": {
+      "sha256": "e83f899d92fd1290c5ab9474129ea71ea53f92dc58e2135ded2850a3a2722b0c",
+      "blob": "5391d3645ad1b605c86b9f13afb781b94b87e013"
+    },
+    "tests/creation_candidate_gui_broader.ps1": {
+      "sha256": "ad2537439101f986556fd36396967b2e01b49d69e2e8ace9c57197f3c92d0671",
+      "blob": "90dba5dbcece9283d0fdf360a7a73f6d31fdcaf8"
+    },
+    "tests/creation_emergency_replay.ps1": {
+      "sha256": "7d05ac0376c47e56345afa7b5a32d9f224c82357668a150704eeac9a6f8bf7fe",
+      "blob": "02c7928c2cd86a087cc365dc6f79c940ea25a380"
+    },
+    "tests/creation_report_boundary_diagnostic.ps1": {
+      "sha256": "a8da1bf6681c974d18a0d79049d589ad4c43137c3eea74c16d21caa11ad11dbe",
+      "blob": "cf2a4beb83170b6445417e9d859191386abb3a9e"
+    }
+  },
+  "pure_freeze_source_tests": {
+    "tests/creation_report_boundary_diagnostic.ps1": {
+      "sha256": "a8da1bf6681c974d18a0d79049d589ad4c43137c3eea74c16d21caa11ad11dbe",
+      "blob": "cf2a4beb83170b6445417e9d859191386abb3a9e"
+    },
+    "tests/creation_candidate_gui_broader.ps1": {
+      "sha256": "ad2537439101f986556fd36396967b2e01b49d69e2e8ace9c57197f3c92d0671",
+      "blob": "90dba5dbcece9283d0fdf360a7a73f6d31fdcaf8"
+    },
+    "tests/creation_emergency_replay.ps1": {
+      "sha256": "7d05ac0376c47e56345afa7b5a32d9f224c82357668a150704eeac9a6f8bf7fe",
+      "blob": "02c7928c2cd86a087cc365dc6f79c940ea25a380"
+    },
+    "scripts/package_creation_candidate.py": {
+      "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+      "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+    }
+  },
+  "freeze_states_before_execution": [
+    "FROZEN_UNEXECUTED_PURE",
+    "FROZEN_UNEXECUTED_GUI"
+  ],
+  "LF_flags": [
+    "core.autocrlf=false",
+    "core.eol=lf"
+  ],
+  "pure_diagnostic": {
+    "outcome": "PASS_CONDITIONAL_TEST_BOUNDARY_REPAIR_PREREQUISITES",
+    "powershell_version": "5.1.26100.9818",
+    "literal_event_count": 4,
+    "get_content_CLR_types": [
+      "System.String"
+    ],
+    "ReadAllLines_CLR_types": [
+      "System.String"
+    ],
+    "get_content_PROPERTY_NAMES_only": [
+      "Length",
+      "PSChildName",
+      "PSDrive",
+      "PSParentPath",
+      "PSPath",
+      "PSProvider",
+      "ReadCount"
+    ],
+    "ReadAllLines_PROPERTY_NAMES_only": [
+      "Length"
+    ],
+    "provider_annotations_present": true,
+    "direct_strings_without_provider_annotations": true,
+    "scalar_types_match": true,
+    "value_and_order_parity": true,
+    "original_record_keys": [
+      "actual_Docker_events",
+      "case",
+      "close_deferred",
+      "emergency_close_max_ms",
+      "emergency_escape_dispatch_max_ms",
+      "emergency_visible",
+      "escape_dispatch_ms",
+      "fixture_attempts",
+      "fixture_events",
+      "fixture_stages",
+      "forced_owned_modal",
+      "historical_UNKNOWN_after_release",
+      "pass",
+      "primary_timer_stop_observed",
+      "real_child_pending_at_modal",
+      "sixty_second_warning",
+      "timer_deliveries",
+      "zero_Read_login_browser_token_clipboard"
+    ],
+    "original_root_keys": [
+      "copied8_sha256",
+      "desktop_predicate_bypassed",
+      "fixture_source_sha256",
+      "outcome",
+      "production_source_changed",
+      "results",
+      "WSH_entry"
+    ],
+    "primitive_record_CLR_types": {
+      "case": "System.String",
+      "pass": "System.Boolean",
+      "fixture_stages": "System.String[]",
+      "fixture_events": "System.String[]",
+      "actual_Docker_events": "System.String",
+      "fixture_attempts": "System.Int32",
+      "close_deferred": "System.Boolean",
+      "escape_dispatch_ms": "null",
+      "sixty_second_warning": "System.Boolean",
+      "primary_timer_stop_observed": "System.Boolean",
+      "forced_owned_modal": "System.Boolean",
+      "real_child_pending_at_modal": "System.Boolean",
+      "emergency_visible": "System.Boolean",
+      "emergency_close_max_ms": "System.Int64",
+      "emergency_escape_dispatch_max_ms": "System.Int64",
+      "historical_UNKNOWN_after_release": "System.Boolean",
+      "timer_deliveries": "System.Int32",
+      "zero_Read_login_browser_token_clipboard": "System.Boolean"
+    },
+    "original_key_parity": true,
+    "primitive_types_only": true,
+    "JSON_depth": 10,
+    "fresh_write_and_readback": true,
+    "conditional_repair_prerequisites": true,
+    "annotated_serialization_attempts": 0,
+    "provider_PROPERTY_VALUES_read_or_exported": false,
+    "raw_object_dump_or_recursive_getters": false,
+    "test_output_fingerprints_exported": false,
+    "primitive_record": "Secret-free literal data only; NOT an actual GUI result",
+    "actual_UI_child_Docker_socket_port_token_browser_clipboard_calls": 0
+  },
+  "conditional_repair_prerequisites_met_before_edit": true,
+  "repair_exact_one_line": "Exactly one Get-Content -> IO.File.ReadAllLines fixture event-read line; original filter/oracles/Depth10/keys unchanged",
+  "original_oracle_sha256": "ad2537439101f986556fd36396967b2e01b49d69e2e8ace9c57197f3c92d0671",
+  "repaired_oracle_sha256": "e83f899d92fd1290c5ab9474129ea71ea53f92dc58e2135ded2850a3a2722b0c",
+  "source_diff_sha256": "40e6cebb1d792fe1c57b6a58211ea17e165000129bf93ff472465bb17abbbfd0",
+  "source_reverse_recovery_original_exact": true,
+  "oracle_alias_byte_identical_to_versioned_source": true,
+  "production_markers_or_changes": 0,
+  "new_oracle_predicate_depth_key_exit_close_changes": 0,
+  "attempts": {
+    "pure": 1,
+    "Emergency": 1,
+    "annotated_serialization": 0,
+    "broader_GUI_WSH": 0
+  },
+  "gui": {
+    "observer_outcome": "PASS_SCOPED_ONE_ORIGINAL_EMERGENCY_ORACLE",
+    "result_outcome": "PASS_SCOPED_SYNTHETIC_GUI",
+    "observer_label_note": "Historical helper label; actual input is explicitly repaired-version e83 source, not original ad253 bytes",
+    "host_exit_code": 0,
+    "owned_host_exit_observed": true,
+    "observer_streams_ended": true,
+    "final_and_partial_JSON_parsed": true,
+    "original_root_and_result_schema_match": true,
+    "case": {
+      "fixture_attempts": 1,
+      "case": "emergency",
+      "pass": true,
+      "fixture_stages": [
+        "PREFLIGHT",
+        "CREATE"
+      ],
+      "emergency_escape_dispatch_max_ms": 8,
+      "historical_UNKNOWN_after_release": true,
+      "forced_owned_modal": true,
+      "fixture_events": [
+        "volume_create",
+        "bridge_create",
+        "container_create",
+        "start"
+      ],
+      "actual_Docker_events": "NOT_RUN",
+      "emergency_close_max_ms": 3,
+      "emergency_visible": true,
+      "escape_dispatch_ms": null,
+      "timer_deliveries": 69,
+      "sixty_second_warning": false,
+      "zero_Read_login_browser_token_clipboard": true,
+      "primary_timer_stop_observed": true,
+      "close_deferred": true,
+      "real_child_pending_at_modal": true
+    },
+    "copied8_source_byte_map_verified": true,
+    "both_fixture_sources_unchanged": true,
+    "output_source_digest_maps": "Retained private; not published as test-output fingerprints",
+    "stdout_characters": 0,
+    "stderr_characters": 0
+  },
+  "terminal": {
+    "read_only_private_evidence": true,
+    "exact_test_host_absent": true,
+    "retained_direct_children": 0,
+    "forced_cleanup": 0,
+    "process_mutations": 0
+  },
+  "prior_parent_cleanup": {
+    "parent_absent": true,
+    "console_helper_absent": true,
+    "scope": "Exact v2 instrumented synthetic qualifier host cleanup only; not product custody release",
+    "action": "ONE parent-only Stop-Process; no tree or child termination",
+    "product_release_qualified": false
+  },
+  "scope": "Producer single original-disposal/assertion case with conditional fixture event-read API repair; no full/independent closure inferred",
+  "causal_limit": "Observed annotations/value parity, primitive JSON/write and corrected-line replay success; no deep annotated traversal or universal serializer diagnosis",
+  "historical_blocked_admission": "Unresolved; old cohorts/failures/cleanup evidence preserved",
+  "actual_Docker_HTTP_socket_port_token_login_browser_clipboard_VPN_calls": 0,
+  "test_output_fingerprints_or_raw_host_logs_provider_values_exported": false,
+  "private_root": "G:\\NexusQualification\\creation-report-boundary-private-v1",
+  "independent_review_broader_GUI_WSH_actual_creation_shipping_human_native_full_product": "HELD"
+}
