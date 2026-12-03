@@ -18,6 +18,18 @@ Date: 2026-12-03. Source custody and scoped offline execution, not live acceptan
 This completes the source increment's G16 custody obligation. Native-method
 authority, complete G17 and whole-product gates are not upgraded.
 
+Independent remote custody review verified **28 critical paths / 21 unique
+blobs**, including implementation/mirrors, five tests, browser runners, receipt
+and six manifests. **150/150** manifest Git identities matched the source commit;
+**13 served-asset hashes** across three browser reports matched raw-LF Git bytes.
+The reviewer independently confirmed the main README-only commit and its
+immutable source link. This custody pass did not execute application tests.
+
+Current checkout caveat: ten reviewed worktree files use CRLF while Git stores
+LF; the reviewer verified newline-only differences. Do not claim every current
+worktree file is raw-byte identical to Git. The separate exact raw-LF frozen
+source, wheel and installed replay assertion above remains valid.
+
 Delivered: guided browser account configuration, encrypted exact-endpoint
 credentials in the existing canonical configuration using the instance key,
 metadata-only HTTP responses, trusted canonical runtime construction, actual
