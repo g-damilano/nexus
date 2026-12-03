@@ -1,0 +1,521 @@
+{
+  "file_count": 85,
+  "files": {
+    "COHORTS.json": {
+      "bytes": 5776,
+      "origin": "derived from exact approved public review",
+      "role": "append-only revision/execution/log-coverage map",
+      "sha256": "9d7cc298e5ff48b127de1a2b76b4644eba39e4d860a6a98fe13262a96829d904"
+    },
+    "FREEZE-PROVENANCE.json": {
+      "bytes": 565,
+      "origin": "local source-custody handoff",
+      "role": "v1/v2 preservation/currentness map",
+      "sha256": "a3747a739b35b26114dd7917843e27f8603adea88d6a53c01e73f5a73829b3f2"
+    },
+    "REPLAY.md": {
+      "bytes": 8131,
+      "origin": "v1 REPLAY.md with documentation-only clarification",
+      "role": "final v2 recipe; explicit fresh child TEMP precondition",
+      "sha256": "08cd92f8aef453d2adc032d127901a637f171569cefa23f67e4731c418823884"
+    },
+    "evidence/review.json": {
+      "bytes": 95787,
+      "origin": "candidate2/review.json",
+      "role": "exact approved public final review; not a new test result",
+      "sha256": "62b5f5e0e580c91446a7e945728accbf0b14d348b59803d0e0f527a290d8a734"
+    },
+    "evidence/runs/age-gap/nexus-diagnostics-browser-hdpvv8e3/observations.json": {
+      "bytes": 2466,
+      "origin": "candidate2/runs/age-gap/nexus-diagnostics-browser-hdpvv8e3/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "474308a8a1b2d6cf43594399e0ccc1c30037cb663f4da6dfb1b4428f53118522"
+    },
+    "evidence/runs/age-gap/nexus-diagnostics-browser-hdpvv8e3/report.json": {
+      "bytes": 1341,
+      "origin": "candidate2/runs/age-gap/nexus-diagnostics-browser-hdpvv8e3/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "c69fc2d6349180e156f97b932489d41ddbf23f3e509302141acbe9bd8ff96a72"
+    },
+    "evidence/runs/boundaries/nexus-diagnostics-browser-4iqu8smh/observations.json": {
+      "bytes": 2898,
+      "origin": "candidate2/runs/boundaries/nexus-diagnostics-browser-4iqu8smh/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "c9c7205b6bb75cf8fe9996c22806f6c146debfd316e621afecaa58e86d22aece"
+    },
+    "evidence/runs/boundaries/nexus-diagnostics-browser-4iqu8smh/report.json": {
+      "bytes": 1344,
+      "origin": "candidate2/runs/boundaries/nexus-diagnostics-browser-4iqu8smh/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "f68d88e082d5f7a40cf9b53ee538708ab6b1f0df858769f0164b34f3f96e0b5c"
+    },
+    "evidence/runs/boundaries/nexus-diagnostics-browser-bul1yuai/observations.json": {
+      "bytes": 1522,
+      "origin": "candidate2/runs/boundaries/nexus-diagnostics-browser-bul1yuai/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "18a137eb89cfefd8de3878f03d70ba8e2e8ab942aaad6ca9599d2f795d3187ea"
+    },
+    "evidence/runs/boundaries/nexus-diagnostics-browser-e2dvwuak/observations.json": {
+      "bytes": 1942,
+      "origin": "candidate2/runs/boundaries/nexus-diagnostics-browser-e2dvwuak/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "a0f945cbc557022656d32095369b8e1c992905dd0cdf1251e218dea731ac2aab"
+    },
+    "evidence/runs/capacity/nexus-diagnostics-browser-3o9ualbk/observations.json": {
+      "bytes": 3804,
+      "origin": "candidate2/runs/capacity/nexus-diagnostics-browser-3o9ualbk/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "d6a0fd6e5268a5bffd1dc240eb2215d25ef72ec1967504a4758fd841c5f1c1c0"
+    },
+    "evidence/runs/capacity/nexus-diagnostics-browser-3o9ualbk/report.json": {
+      "bytes": 1342,
+      "origin": "candidate2/runs/capacity/nexus-diagnostics-browser-3o9ualbk/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "f16126871f296d2010143c0dd62afb38c45b5a74fcc3f0fc9074b6f57f46a072"
+    },
+    "evidence/runs/capacity/nexus-diagnostics-browser-fy5cjjnq/observations.json": {
+      "bytes": 1640,
+      "origin": "candidate2/runs/capacity/nexus-diagnostics-browser-fy5cjjnq/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "2f760419a0c8da7753d83628f79c428f680affbf525b9fa877fba11dbc736193"
+    },
+    "evidence/runs/capacity/nexus-diagnostics-browser-iu8yb_6q/observations.json": {
+      "bytes": 3039,
+      "origin": "candidate2/runs/capacity/nexus-diagnostics-browser-iu8yb_6q/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "25c092067cf0d2efc360c79bd5dc8fa525c120ddb328b58ab4e669547079b4c2"
+    },
+    "evidence/runs/capacity/nexus-diagnostics-browser-rcvav06n/observations.json": {
+      "bytes": 5174,
+      "origin": "candidate2/runs/capacity/nexus-diagnostics-browser-rcvav06n/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "74b59d7449fe60c2e2497cc5e84fd0e6dad92d8eefc43c6d6caaa188b23528a7"
+    },
+    "evidence/runs/capacity/nexus-diagnostics-browser-rcvav06n/report.json": {
+      "bytes": 1342,
+      "origin": "candidate2/runs/capacity/nexus-diagnostics-browser-rcvav06n/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "f16126871f296d2010143c0dd62afb38c45b5a74fcc3f0fc9074b6f57f46a072"
+    },
+    "evidence/runs/cleanup/nexus-diagnostics-browser-xrwxxksn/observations.json": {
+      "bytes": 2080,
+      "origin": "candidate2/runs/cleanup/nexus-diagnostics-browser-xrwxxksn/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "f41ea02048a017a5f91381ba233da5e8299d49cd81b437f15a44bafafe982167"
+    },
+    "evidence/runs/cleanup/nexus-diagnostics-browser-xrwxxksn/report.json": {
+      "bytes": 1341,
+      "origin": "candidate2/runs/cleanup/nexus-diagnostics-browser-xrwxxksn/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "76461631a900346867cac33e8a70df1cc14a55fe25b4ac2514855129cebbe8df"
+    },
+    "evidence/runs/expiry/nexus-diagnostics-browser-6gfugrs3/observations.json": {
+      "bytes": 2065,
+      "origin": "candidate2/runs/expiry/nexus-diagnostics-browser-6gfugrs3/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "b405909064558aaa5747aa8def5017e18e9edb8ab4e64bc491411012bb530c27"
+    },
+    "evidence/runs/expiry/nexus-diagnostics-browser-6gfugrs3/report.json": {
+      "bytes": 1340,
+      "origin": "candidate2/runs/expiry/nexus-diagnostics-browser-6gfugrs3/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "b8e13247267cfd2f8d02716a86aac56a91c90bfa3ddd47ab599b6ab26c872def"
+    },
+    "evidence/runs/foreign-restart/nexus-diagnostics-browser-k92xph8s/observations.json": {
+      "bytes": 2729,
+      "origin": "candidate2/runs/foreign-restart/nexus-diagnostics-browser-k92xph8s/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "576801cddd90756436221742287b1a55106f86faa5f81f505ce466e798996ee4"
+    },
+    "evidence/runs/foreign-restart/nexus-diagnostics-browser-k92xph8s/report.json": {
+      "bytes": 1349,
+      "origin": "candidate2/runs/foreign-restart/nexus-diagnostics-browser-k92xph8s/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "40ddfac0f1ec508ffe527362715d87a58feaa9d92e4778be4e298b222d8e2a09"
+    },
+    "evidence/runs/status/nexus-diagnostics-browser-n569iyts/observations.json": {
+      "bytes": 3289,
+      "origin": "candidate2/runs/status/nexus-diagnostics-browser-n569iyts/observations.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "9c27987a4fc815f8b64e72a4eefaf711b4a242748514b49b7f644a237ca1ba8a"
+    },
+    "evidence/runs/status/nexus-diagnostics-browser-n569iyts/report.json": {
+      "bytes": 1340,
+      "origin": "candidate2/runs/status/nexus-diagnostics-browser-n569iyts/report.json",
+      "role": "allowlisted historical observed boolean/count/source-asset facts",
+      "sha256": "629a9c8dbc649b47b1c4a179923d23f2c420c97bb7400957efdddb8c6ea2fe66"
+    },
+    "historical/baseline/test_capacity.py": {
+      "bytes": 2190,
+      "origin": "test_capacity.py",
+      "role": "unchanged original four baseline controls; retained, not rerun",
+      "sha256": "cdd2907b8bc968c73601de12de32021183329feff4b4496cabb58bb67aefe81a"
+    },
+    "historical/candidate2/build_mismatch.py": {
+      "bytes": 1385,
+      "origin": "candidate2/build_mismatch.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "2c1db602b9c6689a349bfb5a4631ffc05ce5176013e43b788b00e72733e06431"
+    },
+    "historical/candidate2/evaluate-first.py": {
+      "bytes": 4778,
+      "origin": "candidate2/evaluate-first.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "8d821e18b24cb7e8ffb25288f1fbe7b126aeafa13cd7b5e9f887befb957f7062"
+    },
+    "historical/candidate2/finalize.py": {
+      "bytes": 14919,
+      "origin": "candidate2/finalize.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "e5e6835b5331e794b178ac8a67afc37ab59ce5a62321871aa6d2cc77698af728"
+    },
+    "historical/candidate2/first-custody-failure.md": {
+      "bytes": 1012,
+      "origin": "candidate2/first-custody-failure.md",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "f66134ab412a863cdd9b932ca6a91900c1dc11a98711a29135ee5ac8e259d0fd"
+    },
+    "historical/candidate2/full_custody-first.py": {
+      "bytes": 2585,
+      "origin": "candidate2/full_custody-first.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "b351771989b876b1d0046137881e6a25721cdea9f281537cbc187e34f2c00926"
+    },
+    "historical/candidate2/sampler-first.py": {
+      "bytes": 28399,
+      "origin": "candidate2/sampler-first.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05"
+    },
+    "historical/candidate2/sampler-v2.py": {
+      "bytes": 28992,
+      "origin": "candidate2/sampler-v2.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "158e83b4840ef2b2edc897be11cf63577b2f303633f9b9bcd17c2483cc6bbd3c"
+    },
+    "historical/candidate2/sampler-v3.py": {
+      "bytes": 29069,
+      "origin": "candidate2/sampler-v3.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "1984bc547243c2f64dc675702ab8b3518f4c4115cedd7256d88930a70289668f"
+    },
+    "historical/candidate2/sampler-v4.py": {
+      "bytes": 29513,
+      "origin": "candidate2/sampler-v4.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "6a15e17e81b6b1fc27aef2fd82f797ed21f8a4ae9624c496f7173184f53ca8be"
+    },
+    "historical/candidate2/sampler-v5.py": {
+      "bytes": 29380,
+      "origin": "candidate2/sampler-v5.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "9ab6ff5a234c0bbd9b0334263ce1249739190d4ba966ee3469119d3ec95f761e"
+    },
+    "historical/candidate2/sampler-v6.py": {
+      "bytes": 31820,
+      "origin": "candidate2/sampler-v6.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "d786b3685df8e6f408783d894ff3b23a5a32e4323917ac9a9117b0b780827458"
+    },
+    "historical/candidate2/sampler-v7.py": {
+      "bytes": 32165,
+      "origin": "candidate2/sampler-v7.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "dbb131927e3ddeaab193a4f56618224de98faeff6bc6602ef38e35eb97cca5fe"
+    },
+    "historical/candidate2/sampler-v8.py": {
+      "bytes": 32326,
+      "origin": "candidate2/sampler-v8.py",
+      "role": "historical executing source/first-failure reconstruction; not final replay entrypoint",
+      "sha256": "e8dc2258e0949362a06783768e091b2f4bdbdc0a377246dafb4bd73f0eeedbfb"
+    },
+    "references/candidate2/build-mismatch.json": {
+      "bytes": 1215,
+      "origin": "candidate2/build-mismatch.json",
+      "role": "public source/package custody or labelled inherited scope",
+      "sha256": "bcbc2708943a9f1fbc888cc1aa0ff939b540ba51e4794b158506e79295d097e0"
+    },
+    "references/candidate2/custody-after-final.json": {
+      "bytes": 11856,
+      "origin": "candidate2/custody-after-final.json",
+      "role": "public source/package custody or labelled inherited scope",
+      "sha256": "44f83ed548638fc0bc9f310909a34f99a90b0ee860b6ebbaeffccdc3dc9b0bec"
+    },
+    "references/candidate2/custody-before.json": {
+      "bytes": 11856,
+      "origin": "candidate2/custody-before.json",
+      "role": "public source/package custody or labelled inherited scope",
+      "sha256": "44f83ed548638fc0bc9f310909a34f99a90b0ee860b6ebbaeffccdc3dc9b0bec"
+    },
+    "references/candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/candidate2-custody.json": {
+      "bytes": 11754,
+      "origin": "candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/candidate2-custody.json",
+      "role": "pinned public source/contract/proof snapshot",
+      "sha256": "685150a50289c061bf7f716621639d0ed6f21924b29ed4342f90140d6e7f03a3"
+    },
+    "references/candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer-affected-receipt-v1.md": {
+      "bytes": 6413,
+      "origin": "candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer-affected-receipt-v1.md",
+      "role": "pinned public source/contract/proof snapshot",
+      "sha256": "ec991b801f445fcdf2a933e57323cd4988ac599e59abb5caa2aafa22c036463c"
+    },
+    "references/candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer-candidate2-receipt.md": {
+      "bytes": 6870,
+      "origin": "candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer-candidate2-receipt.md",
+      "role": "pinned public source/contract/proof snapshot",
+      "sha256": "071ba4a10dc71e4c9feb26359d2a62b99a6d6e689413bb00300ece20c82603d8"
+    },
+    "references/candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer-core-receipt.md": {
+      "bytes": 8031,
+      "origin": "candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer-core-receipt.md",
+      "role": "pinned public source/contract/proof snapshot",
+      "sha256": "6f60aeda8a3a8a45d7ba04eda4d9297bd4362e78b111541361b47356bea01f6f"
+    },
+    "references/candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer/candidate2-source-blob-proof.json": {
+      "bytes": 731708,
+      "origin": "candidate2/frozen/docs/web-control-centre/evidence/ux-remediation/stage07/producer/candidate2-source-blob-proof.json",
+      "role": "pinned public source/contract/proof snapshot",
+      "sha256": "98a586b79f76d4416211baf41923b5e8e1228a3213ac600333a46458a1c82786"
+    },
+    "references/candidate2/frozen/src/nexus/management/static/app.js": {
+      "bytes": 107055,
+      "origin": "candidate2/frozen/src/nexus/management/static/app.js",
+      "role": "pinned public source/contract/proof snapshot",
+      "sha256": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda"
+    },
+    "references/candidate2/frozen/src/nexus/management/static/index.html": {
+      "bytes": 22553,
+      "origin": "candidate2/frozen/src/nexus/management/static/index.html",
+      "role": "pinned public source/contract/proof snapshot",
+      "sha256": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c"
+    },
+    "references/candidate2/full-custody-after-final.json": {
+      "bytes": 841,
+      "origin": "candidate2/full-custody-after-final.json",
+      "role": "public source/package custody or labelled inherited scope",
+      "sha256": "450370bacb71d9e5b0ad984b95539e0d4c7fd65dc07455aba15762855b5e07db"
+    },
+    "references/candidate2/full-custody-before.json": {
+      "bytes": 841,
+      "origin": "candidate2/full-custody-before.json",
+      "role": "public source/package custody or labelled inherited scope",
+      "sha256": "450370bacb71d9e5b0ad984b95539e0d4c7fd65dc07455aba15762855b5e07db"
+    },
+    "references/candidate2/inherited-boundaries.json": {
+      "bytes": 2267,
+      "origin": "candidate2/inherited-boundaries.json",
+      "role": "public source/package custody or labelled inherited scope",
+      "sha256": "105bc9b2cbca37f8cd0f15824baf44ce8539df090115414f7c2058a48829371e"
+    },
+    "references/requirements-manifest.json": {
+      "bytes": 1474,
+      "origin": "requirements-manifest.json",
+      "role": "original pinned requirements identities",
+      "sha256": "3802b2a2a0fa8c6239d7f3c5393cc919dca6ac8569e7deb4553b20ad140e9a97"
+    },
+    "references/requirements/AGENTS.md": {
+      "bytes": 4970,
+      "origin": "frozen/AGENTS.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "d73a5ded374191aa930b8ee39288bf281d8ffc31da5a79c5d36f3c9ed49ab0d6"
+    },
+    "references/requirements/docs/web-control-centre/OPENCODE-GOAL.txt": {
+      "bytes": 4360,
+      "origin": "frozen/docs/web-control-centre/OPENCODE-GOAL.txt",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "e3a248679604234dfcfe3f7675fd80ac089312c7b06c4edef748542808c3f6a3"
+    },
+    "references/requirements/docs/web-control-centre/OPENCODE-HANDOFF.md": {
+      "bytes": 11265,
+      "origin": "frozen/docs/web-control-centre/OPENCODE-HANDOFF.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "6a790bd01f23a47d124586490458eec48bbcd2122cb68fbac68507bcd7f326d9"
+    },
+    "references/requirements/docs/web-control-centre/design-system/README.md": {
+      "bytes": 14062,
+      "origin": "frozen/docs/web-control-centre/design-system/README.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "d0eb7057129b57becda66a862445bfe4674a2553c5fa84a35927b3152adeed45"
+    },
+    "references/requirements/docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json": {
+      "bytes": 57678,
+      "origin": "frozen/docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "8fb9a21e9c5d2ef3486afdca515a8ebbe818866cd4e51031a3180684439ca7b2"
+    },
+    "references/requirements/docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md": {
+      "bytes": 39384,
+      "origin": "frozen/docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "8eb3256f41ad3b318ad4a0d9d738a0bbf43e2e39eee70be285784bf4bc2e85b6"
+    },
+    "references/requirements/docs/web-control-centre/round-17-runtime-diagnostics.md": {
+      "bytes": 12995,
+      "origin": "frozen/docs/web-control-centre/round-17-runtime-diagnostics.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "87a6fe731eb70d2f7f57f3ed7492a4426b9de08e333abed2ab558640616db7fe"
+    },
+    "references/requirements/docs/web-control-centre/round-18-durable-history.md": {
+      "bytes": 11729,
+      "origin": "frozen/docs/web-control-centre/round-18-durable-history.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "f41998a2f0e9f9ebee393c8be4bed7bedd9a7751f4774a8fe490bf8a4e402bc8"
+    },
+    "references/requirements/docs/web-control-centre/round-19-guided-history-recovery.md": {
+      "bytes": 12595,
+      "origin": "frozen/docs/web-control-centre/round-19-guided-history-recovery.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "df7c2c3e1eec7acfc3ecf1485bc06d17ebba8cb17d175e22880cbfd2739e05ec"
+    },
+    "references/requirements/docs/web-control-centre/round-20-archive-custody.md": {
+      "bytes": 12535,
+      "origin": "frozen/docs/web-control-centre/round-20-archive-custody.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "5dc668a493946f21451ec735f7cbb10339b29b54a51cf60a23b28155ae97f7fa"
+    },
+    "references/requirements/docs/web-control-centre/ux-stage06-qualified-20261203.md": {
+      "bytes": 7968,
+      "origin": "frozen/docs/web-control-centre/ux-stage06-qualified-20261203.md",
+      "role": "immutable requirements/qualified-contract source read before candidate inspection",
+      "sha256": "5516e809286d7e37a8bfbb9ad548b10225e50cfd2cd00440533ef07a70c4b3a9"
+    },
+    "sources/candidate2/audit-delta.md": {
+      "bytes": 1398,
+      "origin": "candidate2/audit-delta.md",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "c45e233264558e2b9a07b5f7db74dcb203a175529ca2ad67418a65394f8daec8"
+    },
+    "sources/candidate2/custody.py": {
+      "bytes": 5122,
+      "origin": "candidate2/custody.py",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "5c42720e72931eacbd2de78cf2028274bcac812899ce930feaef691f7161fd96"
+    },
+    "sources/candidate2/evaluate.py": {
+      "bytes": 5071,
+      "origin": "candidate2/evaluate.py",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "366761e8bad3031f43eb1d80a75b0a2ddf3523ba72abd3d338336b18b1bd9542"
+    },
+    "sources/candidate2/full_custody.py": {
+      "bytes": 3474,
+      "origin": "candidate2/full_custody.py",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "915f38a78255abe01a6a68bc5edc4808a0eb0e6523cd36959d3beb6d331b81ce"
+    },
+    "sources/candidate2/inheritance.py": {
+      "bytes": 2124,
+      "origin": "candidate2/inheritance.py",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "f29f859cc5a14d88e4cbb143f766a090e4a5f0a6a3f1d75ecda2a9f324d40db4"
+    },
+    "sources/candidate2/plan.md": {
+      "bytes": 2407,
+      "origin": "candidate2/plan.md",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "176222bb9c3d0807ade3ffa086045509a73b0463a27c409bb5f1cd0eff300787"
+    },
+    "sources/candidate2/run-case.ps1": {
+      "bytes": 774,
+      "origin": "candidate2/run-case.ps1",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "ef2049de64836be771364aec660f8f0e45b5b46ec207470b1a9c3d9f16aba203"
+    },
+    "sources/candidate2/sampler.py": {
+      "bytes": 34217,
+      "origin": "candidate2/sampler.py",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "3b31c4493694e9d4d33cd606de068a0fce4843542a6dbc269e19b18d164250f5"
+    },
+    "sources/candidate2/test_capacity.py": {
+      "bytes": 2397,
+      "origin": "candidate2/test_capacity.py",
+      "role": "exact final permitted replay/checker/custody source",
+      "sha256": "79801fcef5eb7f98146e5ca29b65560261c731ebd7361dbfdfc32689becca3c4"
+    },
+    "sources/custody-before.json": {
+      "bytes": 11351,
+      "origin": "custody-before.json",
+      "role": "baseline public source-hash/oracle dependency; no private result copied",
+      "sha256": "09574191847933f15509c9d8604d51f7a7f281577985d0dd8c2a11e244eaa39c"
+    },
+    "sources/oracle-freeze.md": {
+      "bytes": 5216,
+      "origin": "oracle-freeze.md",
+      "role": "baseline public source-hash/oracle dependency; no private result copied",
+      "sha256": "dd4c7e472fe322397e2480ad2bf8f0f180fdd8c657b360f536b7cdae76704579"
+    },
+    "sources/qualified/scripts/management_archive_custody_browser.py": {
+      "bytes": 6980,
+      "origin": "qualified/scripts/management_archive_custody_browser.py",
+      "role": "unchanged qualified runner/fixture/guard dependency",
+      "sha256": "5dc2fb64810d2e922ec193c9a35df262632a70d8ddddf48861ac10355d6b2ad7"
+    },
+    "sources/qualified/scripts/management_browser_smoke.py": {
+      "bytes": 25368,
+      "origin": "qualified/scripts/management_browser_smoke.py",
+      "role": "unchanged qualified runner/fixture/guard dependency",
+      "sha256": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a"
+    },
+    "sources/qualified/scripts/management_control_browser.py": {
+      "bytes": 26213,
+      "origin": "qualified/scripts/management_control_browser.py",
+      "role": "unchanged qualified runner/fixture/guard dependency",
+      "sha256": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2"
+    },
+    "sources/qualified/scripts/management_diagnostics_browser.py": {
+      "bytes": 10575,
+      "origin": "qualified/scripts/management_diagnostics_browser.py",
+      "role": "unchanged qualified runner/fixture/guard dependency",
+      "sha256": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e"
+    },
+    "sources/qualified/scripts/management_history_browser.py": {
+      "bytes": 6188,
+      "origin": "qualified/scripts/management_history_browser.py",
+      "role": "unchanged qualified runner/fixture/guard dependency",
+      "sha256": "c08941bae2c7d6f71a76e7ef0bf4517dd8a40407b9477d5f0803725b68b932ec"
+    },
+    "sources/qualified/scripts/management_history_recovery_browser.py": {
+      "bytes": 8734,
+      "origin": "qualified/scripts/management_history_recovery_browser.py",
+      "role": "unchanged qualified runner/fixture/guard dependency",
+      "sha256": "6cae0e9562380992e57d6e459475b4a17e316e12dfeb627a52682eab8cf77084"
+    },
+    "sources/qualified/scripts/management_ux_stage03_review_browser.py": {
+      "bytes": 32375,
+      "origin": "qualified/scripts/management_ux_stage03_review_browser.py",
+      "role": "unchanged native visibility/trace helper dependency",
+      "sha256": "27c2656ed72be7410e04eb70f2201ebab0538fa653fea4dbd094888943b3668a"
+    },
+    "sources/sampler.py": {
+      "bytes": 16931,
+      "origin": "sampler.py",
+      "role": "imported baseline common module; never invoke its baseline CLI",
+      "sha256": "feb09084130fc36b9d4ba3ae07299af60f80974351ab889c5a341ccf69bcc856"
+    },
+    "sources/supplemental-harness.json": {
+      "bytes": 197,
+      "origin": "supplemental-harness.json",
+      "role": "baseline public source-hash/oracle dependency; no private result copied",
+      "sha256": "cd813e693d7df7fa2ee6b20721b7a6cbc8bf3ef6ca5051277caed206c6aa0ff6"
+    },
+    "tools/freeze_replay_v1.py": {
+      "bytes": 16804,
+      "origin": "freeze_replay_v1.py",
+      "role": "this deterministic allowlist freezer; no application/test execution",
+      "sha256": "4d06dc4deb474c8e7148ce594a42c2b2b942ebb48e8a953b78d7ace300cfbef5"
+    },
+    "tools/freeze_replay_v2.py": {
+      "bytes": 5402,
+      "origin": "local source-custody handoff",
+      "role": "this non-executing append-only source-custody freezer",
+      "sha256": "a14b0b73ce79605a7dbfadf80fd06c65b70a6116d69b2cd2b62fa361d96197aa"
+    }
+  },
+  "git_repository_at_reviewer_root": false,
+  "new_product_or_test_execution": false,
+  "prior_freeze_manifest_sha256": "6a250c434d7d49e851bc89483afbc5959e47aea63cbb75ee5dabcafa525590d2",
+  "privacy": "Explicit public source/fact allowlist; original private state fingerprints and raw logs omitted",
+  "purpose": "stage07-independent-canonical2-permitted-replay-source-freeze-v2",
+  "source_review_sha256": "62b5f5e0e580c91446a7e945728accbf0b14d348b59803d0e0f527a290d8a734"
+}

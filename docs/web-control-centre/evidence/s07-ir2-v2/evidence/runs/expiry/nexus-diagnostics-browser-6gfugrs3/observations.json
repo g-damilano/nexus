@@ -1,0 +1,51 @@
+{
+  "case": "expiry",
+  "application": "c340b54c",
+  "artifact": "canonical2",
+  "facts": {
+    "fresh_bound_summary_before_timer": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "timer_only_expiry_summary_and_badges_unknown": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "timer_retains_visible_focus_key_open_detail_scroll": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "timer_no_API_probe_history_mutation_or_B_D_loss": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_storage_URL_console_disclosure": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    }
+  },
+  "status": "PASS",
+  "served_before": {
+    "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  },
+  "served_after": {
+    "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Parent cleanup of the retained synthetic qualifier host only",
+  "host_pid": 47480,
+  "host_creation_unix_ms": 1796337009843,
+  "exact_executable_and_full_command_line_verified": true,
+  "direct_child_count_before": 1,
+  "direct_child_pid": 38032,
+  "direct_child_kind": "Windows console helper conhost.exe",
+  "direct_child_creation_unix_ms": 1796337009864,
+  "fixture_powershell_direct_children_before": 0,
+  "operation": "One parent-only Stop-Process after identity verification",
+  "tree_or_child_termination": false,
+  "wait_and_fresh_process_readback": true,
+  "parent_absence_verified": true,
+  "console_helper_absence_verified": true,
+  "product_release_or_rollback_proved": false,
+  "observer_exit": 1,
+  "observer_exit_cause": "Known parent qualifier cleanup; not product success",
+  "original_fault_qualified": false,
+  "private_original": "G:/NexusQualification/creation-emergency-final-private-v1/parent-cleanup-private.json",
+  "privacy": "Allowlisted facts only; full CLI and process/UI readback remain private."
+}

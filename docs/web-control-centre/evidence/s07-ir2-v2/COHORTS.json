@@ -1,0 +1,105 @@
+{
+  "application": "c340b54c5ea18a89bcdcc7ca1692c30cd63e2ac4",
+  "artifact": "CANONICAL_CANDIDATE2_ONLY",
+  "custody_commit": "62ac9dd0ca4f1592d4c81f39f87004e248ba83cb",
+  "evidence_commit": "12ce3e89b28d4df3687388fe1bed7c3845852523",
+  "review_sha256": "62b5f5e0e580c91446a7e945728accbf0b14d348b59803d0e0f527a290d8a734",
+  "exact_historical_cohorts": {
+    "runs/status/nexus-diagnostics-browser-n569iyts": {
+      "source": "historical/candidate2/sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": true,
+      "observations": "evidence/runs/status/nexus-diagnostics-browser-n569iyts/observations.json"
+    },
+    "runs/expiry/nexus-diagnostics-browser-6gfugrs3": {
+      "source": "historical/candidate2/sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": true,
+      "observations": "evidence/runs/expiry/nexus-diagnostics-browser-6gfugrs3/observations.json"
+    },
+    "runs/cleanup/nexus-diagnostics-browser-xrwxxksn": {
+      "source": "historical/candidate2/sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": true,
+      "observations": "evidence/runs/cleanup/nexus-diagnostics-browser-xrwxxksn/observations.json"
+    },
+    "runs/boundaries/nexus-diagnostics-browser-bul1yuai": {
+      "source": "historical/candidate2/sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": false,
+      "observations": "evidence/runs/boundaries/nexus-diagnostics-browser-bul1yuai/observations.json"
+    },
+    "runs/boundaries/nexus-diagnostics-browser-e2dvwuak": {
+      "source": "historical/candidate2/sampler-v2.py",
+      "source_sha256": "158e83b4840ef2b2edc897be11cf63577b2f303633f9b9bcd17c2483cc6bbd3c",
+      "completed": false,
+      "observations": "evidence/runs/boundaries/nexus-diagnostics-browser-e2dvwuak/observations.json"
+    },
+    "runs/boundaries/nexus-diagnostics-browser-4iqu8smh": {
+      "source": "historical/candidate2/sampler-v3.py",
+      "source_sha256": "1984bc547243c2f64dc675702ab8b3518f4c4115cedd7256d88930a70289668f",
+      "completed": true,
+      "observations": "evidence/runs/boundaries/nexus-diagnostics-browser-4iqu8smh/observations.json"
+    },
+    "runs/capacity/nexus-diagnostics-browser-iu8yb_6q": {
+      "source": "historical/candidate2/sampler-v3.py",
+      "source_sha256": "1984bc547243c2f64dc675702ab8b3518f4c4115cedd7256d88930a70289668f",
+      "completed": false,
+      "observations": "evidence/runs/capacity/nexus-diagnostics-browser-iu8yb_6q/observations.json"
+    },
+    "runs/capacity/nexus-diagnostics-browser-fy5cjjnq": {
+      "source": "historical/candidate2/sampler-v4.py",
+      "source_sha256": "6a15e17e81b6b1fc27aef2fd82f797ed21f8a4ae9624c496f7173184f53ca8be",
+      "completed": false,
+      "observations": "evidence/runs/capacity/nexus-diagnostics-browser-fy5cjjnq/observations.json"
+    },
+    "runs/capacity/nexus-diagnostics-browser-3o9ualbk": {
+      "source": "historical/candidate2/sampler-v5.py",
+      "source_sha256": "9ab6ff5a234c0bbd9b0334263ce1249739190d4ba966ee3469119d3ec95f761e",
+      "completed": true,
+      "observations": "evidence/runs/capacity/nexus-diagnostics-browser-3o9ualbk/observations.json"
+    },
+    "runs/foreign-restart/nexus-diagnostics-browser-k92xph8s": {
+      "source": "historical/candidate2/sampler-v7.py",
+      "source_sha256": "dbb131927e3ddeaab193a4f56618224de98faeff6bc6602ef38e35eb97cca5fe",
+      "completed": true,
+      "observations": "evidence/runs/foreign-restart/nexus-diagnostics-browser-k92xph8s/observations.json"
+    },
+    "runs/capacity/nexus-diagnostics-browser-rcvav06n": {
+      "source": "historical/candidate2/sampler-v8.py",
+      "source_sha256": "e8dc2258e0949362a06783768e091b2f4bdbdc0a377246dafb4bd73f0eeedbfb",
+      "completed": true,
+      "observations": "evidence/runs/capacity/nexus-diagnostics-browser-rcvav06n/observations.json"
+    },
+    "runs/age-gap/nexus-diagnostics-browser-hdpvv8e3": {
+      "source": "sources/candidate2/sampler.py",
+      "source_sha256": "3b31c4493694e9d4d33cd606de068a0fce4843542a6dbc269e19b18d164250f5",
+      "completed": true,
+      "observations": "evidence/runs/age-gap/nexus-diagnostics-browser-hdpvv8e3/observations.json"
+    }
+  },
+  "preexercise_failure": {
+    "case": "foreign-restart-first",
+    "executing_source": "sampler-v6.py",
+    "source_sha256": "d786b3685df8e6f408783d894ff3b23a5a32e4323917ac9a9117b0b780827458",
+    "exception": "PermissionError",
+    "observations": "NOT_RUN_before_exercise",
+    "logs": "foreign-restart-first.log / .exit.txt / -source.sha256.txt"
+  },
+  "selected_replay_labels": {
+    "status": "first",
+    "expiry": "first",
+    "cleanup": "first",
+    "boundaries": "class-contract",
+    "capacity": "append-only",
+    "foreign-restart": "startup-diagnostic",
+    "age-gap": "first"
+  },
+  "counts": "Seven selected tasks /60 case-scoped entries /6 final strict controls. Repeated contexts are not unique coverage; prior/superseded attempts remain separate.",
+  "baseline": {
+    "restricted_original_sha256": "c4f6300ec96d883eacb5afd5428d4c79d1c076698c1c84e01d98e8b0169256a4",
+    "locator": "G:/NexusQualification/ux-stage07-independent-v1/review.json (restricted original; contains prior protected-state fingerprints, NOT included here)",
+    "original_content_in_packet": false
+  },
+  "log_coverage": "Raw logs intentionally omitted. Original approved review preserves exact original log SHA/size locators. Archived observations, executing source versions and public source manifests retained here; omitted logs are not claimed replayed or copied."
+}

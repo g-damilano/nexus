@@ -1,0 +1,39 @@
+{
+  "unchanged_boundaries": {
+    "scripts/management_diagnostics_browser.py": {
+      "sha256": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+      "git_blob": "80d60f914187120dd08e3413df88ce424e37c4d3"
+    },
+    "scripts/management_history_browser.py": {
+      "sha256": "c08941bae2c7d6f71a76e7ef0bf4517dd8a40407b9477d5f0803725b68b932ec",
+      "git_blob": "4ed6682b060603e9a1b6d2f70186b55e6b8755c6"
+    },
+    "scripts/management_history_recovery_browser.py": {
+      "sha256": "6cae0e9562380992e57d6e459475b4a17e316e12dfeb627a52682eab8cf77084",
+      "git_blob": "51bfb0d4a3168596d633fc9dc7a5b5675f580ba4"
+    },
+    "scripts/management_archive_custody_browser.py": {
+      "sha256": "5dc2fb64810d2e922ec193c9a35df262632a70d8ddddf48861ac10355d6b2ad7",
+      "git_blob": "55e3b73f425d8c35f3e7458816fe41188eaa9c29"
+    },
+    "scripts/management_history_process.py": {
+      "sha256": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+      "git_blob": "8aa1a4f540c27cda335115ba8140939ba36f2ce2"
+    },
+    "tests/test_history_process.py": {
+      "sha256": "a5b7a67a2aec78e50a8d6a22b39a30f2dd5b53df219d490fe82e1f6114ae41e9",
+      "git_blob": "5ec8eba10a506b86553b84e3143ca13017f59476"
+    },
+    "tests/test_history_process_review.py": {
+      "sha256": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d",
+      "git_blob": "e94eac81292e1ddb0363a186d29bd7a97550c4ab"
+    },
+    "docs/web-control-centre/round-21-process-custody.md": {
+      "sha256": "49d7a918a32346a51182fd666a4330b1e4399c10e96920cb4f09cc0317922e84",
+      "git_blob": "85a66d6962aff350e61591dfc2041985d52f4dc1"
+    }
+  },
+  "execution": "NOT newly executed. Original6 process and original15 archive/recovery scopes retain their original authorship/cohorts; producer canonical2 affected15 is reported separately from independent small matrix.",
+  "actual_restart": "Current independent foreign-restart task is fresh server/runtime objects in one Python process, not an OS-process crash.",
+  "inherited_coverage": "Raw-identical backend and original script protocol assertions preserve unmodified inode/custody/uncertain-removal/process boundaries; not a new claim of independent full15/6 replay."
+}

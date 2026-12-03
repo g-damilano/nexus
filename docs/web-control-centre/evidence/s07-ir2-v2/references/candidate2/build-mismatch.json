@@ -1,0 +1,30 @@
+{
+  "source_file_count_verified": 2537,
+  "mismatches": [
+    {
+      "path": "src/nexus_router.egg-info/PKG-INFO",
+      "kind": "RAW_DIFFERENCE",
+      "source_sha256": "d5c27eafa9e25f3afb6e51d464065ead190da395f40b140f29495f2e0ede6e5b",
+      "build_sha256": "3fcbfa7495d73eadc93a230d98320cd7d42fa71d65ac26921676f04f98ac9de1",
+      "source_bytes": 32866,
+      "build_bytes": 57232
+    },
+    {
+      "path": "src/nexus_router.egg-info/SOURCES.txt",
+      "kind": "RAW_DIFFERENCE",
+      "source_sha256": "bb0aad8f4d628b6efefd92d7b9c91f9201db346d0c5d52b6985b5a748869620e",
+      "build_sha256": "9560ce807fa2f3863923249539a5a6193824ff5d54e4c842d19e7665aa37b761",
+      "source_bytes": 2425,
+      "build_bytes": 7666
+    },
+    {
+      "path": "src/nexus_router.egg-info/entry_points.txt",
+      "kind": "RAW_DIFFERENCE",
+      "source_sha256": "0c008ddea7d697d2e950a0518c76dc47819af897dbabe863687027bbe9790adb",
+      "build_sha256": "2b726e14c4e63014a01fac62e3f8cd88e543144236d92727b34602c8d249a4f4",
+      "source_bytes": 203,
+      "build_bytes": 254
+    }
+  ],
+  "first_failure": "full_custody-first.py line37 raw source==build assertion; before browser/candidate execution"
+}

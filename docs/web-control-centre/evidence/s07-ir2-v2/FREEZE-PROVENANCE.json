@@ -1,0 +1,10 @@
+{
+  "purpose": "append-only recipe clarification, not new test execution",
+  "prior_v1_zip_sha256": "3ef87aff2bbd0429a78278ef0b46df619b8a260bf5119e485ff060aec70f65c0",
+  "prior_v1_file_manifest_sha256": "6a250c434d7d49e851bc89483afbc5959e47aea63cbb75ee5dabcafa525590d2",
+  "prior_v1_preserved": true,
+  "approved_review_unchanged": true,
+  "exact_sampler_checker_test_and_oracle_sources_unchanged": true,
+  "change": "REPLAY.md explicitly creates the fresh G child TEMP expected by the unchanged driver.",
+  "new_browser_backend_test_or_product_execution": false
+}

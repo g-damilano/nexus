@@ -1,5 +1,17 @@
 # Recoverable development index
 
+**Stage07 scoped qualification:** [D01/D03/D04 and exact independent source packet](ux-stage07-qualified-20261203.md).
+Canonical2 status/history core has composite producer/independent/parent evidence;
+D02 full logs stay HOLD. All41 case IDs/oracles/history preserved:34 scoped
+passes,2 holds,5 not run—not product completion. Original failures retained.
+85 hash-bound replay files plus manifest published without private state/logs.
+
+**Exceptional creation replay remains HOLD:** [original fault and parent cleanup](creation-emergency-parent-cleanup-20261203.md).
+One unchanged-oracle attempt reached synthetic CREATE then nonreturned without
+a visible custody Form. Exact-owned parent47480 and its sole console helper
+are absent after one parent-only qualifier cleanup; no tree/child kill or
+product-release claim. Phase-only diagnosis authorized; actual creation CLOSED.
+
 **Stage07 integrated evidence:** [exact source/full/Docker/independent scopes](ux-stage07-integrated-20261203.md).
 Full2505P/one unchangedF/5S/4D preserves all2499 prior outcomes plus12; actual
 mixed POST/PUT/persistence/genuine100/200% zoom and installed92/5 equality pass.

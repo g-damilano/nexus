@@ -1,0 +1,164 @@
+{
+  "case": "capacity",
+  "application": "c340b54c",
+  "artifact": "canonical2",
+  "facts": {
+    "installation_wide_context_overview_neither_form_visible": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "encrypted_download_no_plain_service_or_key_export": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "chosen_repair_only_and_visible_preview_focus": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "three_explicit_canonical_repairs_create_three_preserved_archives": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "capacity_hold_no_rotation_or_history_mutation": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "capacity_to_specific_archives_only_not_repair": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "encrypted_selected_export_not_durable_saved_claim": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "missing_saved_copy_ack_never_previews": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "actual_exact_selected_digest_safe_focus_and_disclosure": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "archive_preview_expiry_consumed_no_deletion": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "only_explicit_selected_archive_deleted_other_bytes_unchanged": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "explicit_return_original_repair_focus_no_automatic_retry": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "actual_repair_commit_lost_delivery_uncertain_no_false_success": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "uncertain_no_blind_replay_after_hidden_negative_and_refresh": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "recovery_Close_returns_visible_exact_status_origin": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_storage_URL_console_disclosure": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    }
+  },
+  "status": "PASS",
+  "served_before": {
+    "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  },
+  "fact_observations": {
+    "installation_wide_context_overview_neither_form_visible": [
+      true
+    ],
+    "encrypted_download_no_plain_service_or_key_export": [
+      true
+    ],
+    "chosen_repair_only_and_visible_preview_focus": [
+      true
+    ],
+    "three_explicit_canonical_repairs_create_three_preserved_archives": [
+      true
+    ],
+    "capacity_hold_no_rotation_or_history_mutation": [
+      true
+    ],
+    "capacity_to_specific_archives_only_not_repair": [
+      true
+    ],
+    "encrypted_selected_export_not_durable_saved_claim": [
+      true,
+      true
+    ],
+    "missing_saved_copy_ack_never_previews": [
+      true,
+      true
+    ],
+    "actual_exact_selected_digest_safe_focus_and_disclosure": [
+      true,
+      true
+    ],
+    "archive_preview_expiry_consumed_no_deletion": [
+      true
+    ],
+    "only_explicit_selected_archive_deleted_other_bytes_unchanged": [
+      true
+    ],
+    "explicit_return_original_repair_focus_no_automatic_retry": [
+      true
+    ],
+    "actual_repair_commit_lost_delivery_uncertain_no_false_success": [
+      true
+    ],
+    "uncertain_no_blind_replay_after_hidden_negative_and_refresh": [
+      true
+    ],
+    "recovery_Close_returns_visible_exact_status_origin": [
+      true
+    ],
+    "no_storage_URL_console_disclosure": [
+      true
+    ]
+  },
+  "fixture_native_seed_confirmations": 3,
+  "actual_confirm_counts": {
+    "history": 4,
+    "archive": 2
+  },
+  "served_after": {
+    "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  }
+}

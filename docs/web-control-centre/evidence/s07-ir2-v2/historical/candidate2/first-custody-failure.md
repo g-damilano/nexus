@@ -1,0 +1,5 @@
+# Retained first full-custody assertion
+
+Initial `full_custody-first.py` failed at line37, `assert data == (build / name).read_bytes()`, before any browser/task execution. Exact source retained. Read-only `build_mismatch.py` independently verified all2537 frozen source hashes and located only three post-build regenerated egg-info files: PKG-INFO, SOURCES.txt, entry_points.txt. Their public source/build hashes and sizes are in build-mismatch.json.
+
+The invalid assumption was that a disposable build copy's tracked generated packaging metadata remains raw Git *after* packaging. Corrected current-build check retains exact full source2537/path/blob proof, all2534 other build-copy Git bytes, and explicitly records those three generated artifacts; PKG-INFO/entrypoints must match actual wheel metadata. It never normalizes/rebuilds/changes candidate files or exempts application bytes. Historical pre-build-copy2537 verification remains producer evidence, not falsely called a newly executed pre-build event.

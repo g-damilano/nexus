@@ -1,0 +1,874 @@
+{
+  "schema_version": 1,
+  "baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
+  "scope": "Acceptance obligations with scoped stage00–06 execution records. PASS_SCOPED identifies named actual installed/test evidence, not human acceptance or full-product closure. Historical producer observations/failures/HOLDs remain recorded; current disposition is the linked execution_record. Promotion requires exact source/default-index publication. Stage06 L03 and stages07–09 remain NOT_RUN/HOLD. All cases critical to their stated scope.",
+  "execution_records": {
+    "UX-00-01-LOCAL": {
+      "receipt": "../evidence/ux-remediation/stage01/README.md",
+      "source_manifest": "../evidence/ux-remediation/stage01/source-manifest.json",
+      "artifact": "../evidence/ux-remediation/stage01/custody.json",
+      "scope": "Actual isolated installed Python 3.12/Chrome UI and canonical authenticated HTTP, synthetic admission/qualification/request execution, no VPN",
+      "reviewer": "Independent review reproduced 3 original failures; bounded repair passes producer replay of unchanged 9 cases; independent repaired-artifact replay pending",
+      "closure": "HOLD: S01/S02 repaired-artifact independent replay and coordinator integration/publication pending; original 3 failures retained",
+      "limits": "No stages 02–09 implementation, full accessibility, real 200% zoom in this line, human usability, Linux host install, live service or native-method certification"
+    },
+    "UX-01-INTEGRATED-20261203": {
+      "receipt": "../ux-stage01-integration-20261203.md",
+      "source_manifest": "../evidence/ux-remediation/stage01/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage01/integration-container/installed-package-proof.json",
+      "scope": "Combined Windows installed projection/control/history/archive/narrow replay and actual installed Docker mixed-location desired create/edit, persisted intent, HTTP security/lifecycle and real 200% Chromium zoom; no VPN",
+      "reviewer": "Independent candidate5 repaired-artifact replay passes unchanged 9 cases; combined Windows replay passes 17/29/3/9, diagnostics8/history7/archives15/narrow4. Guarded actual trace capacity independently reviewed:66 passing offline cases. Combined artifact evidence review recorded separately, not independent Docker reexecution.",
+      "closure": "PASS_SCOPED for the named stage01 execution; publication dependency resolved by UX-01-PUBLICATION-20261203. Historical pending/FAIL records retained; native/full-product gates remain held.",
+      "limits": "Full Windows:1972 passed/one unchanged known failure/5 skipped/4 deselected, zero guard events. Windows installed1194 passed. Linux installed1908 passed/4 existing skips/4 unchanged deselections before new host-side trace cases. No full accessibility, human acceptance, normal installation/update/rollback, live service or native-method certification."
+    },
+    "UX-01-PUBLICATION-20261203": {
+      "receipt": "../ux-stage01-publication-20261203.md",
+      "checkpoint": "b94e57a583e079c74d98f474236e5df64d2a2ff2",
+      "main_readme_only_index": "73d28293a17d9161897768756fb7de790974922f",
+      "source_readback": "../evidence/ux-remediation/stage01/publication/source-readback.json",
+      "scope": "Exact feature cumulative4 commits/387 path records/315 unique remote blobs plus separate README-only main readback and owner custody; no new execution",
+      "disposition": "G16 PASS for named stage01 increment; S01-S07 PASS_SCOPED in recorded synthetic installed scope. Coordinator permits bounded stage02 baseline/comparison/implementation/validation. No full native/G17/product/human acceptance."
+    },
+    "UX-02-INTEGRATED-20261203": {
+      "receipt": "../ux-stage02-integration-20261203.md",
+      "source_checkpoint": "a2bb3e0bcd0f14125311c14c2470cdd247d1583a",
+      "source_manifest": "../evidence/ux-remediation/stage02/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage02/integration-container/installed-package-proof.json",
+      "independent_execution": "../evidence/ux-remediation/stage02/independent-review.json",
+      "scope": "FinalUI candidate3 paired32/32 at1/5/25, independent final9, installed1194 and compatibility populations; actual combined Docker desired create/edit, persisted exact intent, HTTP/lifecycle and genuine200% zoom. Synthetic fixtures; no VPN.",
+      "closure": "Execution PASS_SCOPED; promotion pending combined feature readback and README-only default index. Native/full-product/human gates remain held.",
+      "limits": "Combined2136 passed/one unchanged known failure/5 skipped/4 deselected, zero guard events; all2071 prior cases plus71 retained. Independent final9 execution differs from static combined evidence review. No full accessibility, host clipboard, normal installation/update/rollback, live service or native-method certification."
+    },
+    "UX-03-INTEGRATED-20261203": {
+      "receipt": "../ux-stage03-qualified-20261203.md",
+      "source_checkpoint": "04dd99d8d702e71376c9239fac75f25aa0060173",
+      "source_manifest": "../evidence/ux-remediation/stage03/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage03/integration-container/qualification.json",
+      "independent_execution": "../evidence/ux-remediation/stage03/independent-review.json",
+      "scope": "Focused single draft, Back/Resume/library, explicit save/discard, auth-loss clearing and cleanup; producer48+36+5, independent final11, installed1194, combined actual Docker mixed desired create/edit and genuine100/200% editor/library. Synthetic fixtures; no VPN.",
+      "closure": "Execution PASS_SCOPED; final source/default-index readback required before promotion. Stage05 conflict reconciliation remains mandatory; native/full-product/human gates remain held.",
+      "limits": "Combined2335 passed/one unchanged known failure/5 skips/4 deselections;2341 selected retain2142 prior semantic cases plus199. Original failures and recorder repairs retained, no full test rerun. No full accessibility, normal installation/update/rollback, live service or native-method certification."
+    },
+    "UX-04-INTEGRATED-20261203": {
+      "receipt": "../ux-stage04-qualified-20261203.md",
+      "source_checkpoint": "839642739e0160d926ac09ce71938f2c775b69d4",
+      "source_manifest": "../evidence/ux-remediation/stage04/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage04/integration-container/qualification.json",
+      "independent_execution": "../evidence/ux-remediation/stage04/independent-review.json",
+      "scope": "Exact selector/disclosure/selected-problem removal and preserved stale/Stop/auth authority; producer35 mixed,0/1/72,456 scoped/1194 installed; independent8; actual combined Docker visible mixed create/edit/persisted intent and genuine100/200% editor/library. Synthetic fixtures, no VPN.",
+      "closure": "Execution PASS_SCOPED; final source/default-index readback required before promotion. Stage05 conflict/uncertain-save reconciliation remains mandatory; native/full-product/human gates held.",
+      "limits": "Combined2402 pass/one unchanged known failure/5 skips/4 deselections;2408 selected retain2341 prior semantic cases/outcomes plus67. Original failures, source cohorts and one pre-UI zoom failure retained. No full assistive/physical-pointer/human, ordinary installation/update/rollback, live service or native-method certification."
+    },
+    "UX-01-REPAIR-LOCAL": {
+      "receipt": "../evidence/ux-remediation/stage01/review-remediation/README.md",
+      "source_manifest": "../evidence/ux-remediation/stage01/review-remediation/source-manifest-after.json",
+      "artifact": "../evidence/ux-remediation/stage01/review-remediation/custody.json",
+      "scope": "Two-condition presentation binding repair; unchanged reviewer 9 cases and author 17/29/3 cases replayed by producer on a new exact-LF installed wheel",
+      "reviewer": "Independent reviewer owns unchanged original harness/report; independent repaired-artifact rerun pending",
+      "closure": "HOLD; not stage 01 acceptance or stage 02 authorization"
+    },
+    "UX-06-INTEGRATED-20261203": {
+      "receipt": "../ux-stage06-qualified-20261203.md",
+      "source_checkpoint": "7f1bb6cef8744a7af7fd0737f043970fb83665e5",
+      "source_manifest": "../evidence/ux-remediation/stage06/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage06/integration-container/qualification.json",
+      "independent_execution": "../evidence/ux-remediation/stage06/independent-candidate1/review-v2.json",
+      "scope": "L01/L02 single-file import, exact account handoff, encrypted preservation, Stage05 review, secret-clearing exits, faults/auth/cleanup and stale-row safety. Fresh enabled managed problem-row assumption corrected as canonically unreachable, not fabricated or removed. Actual Docker proof-aware create/edit and genuine100/200% editor/Import/Accounts pass.",
+      "closure": "PASS_SCOPED execution pending exact final source/default-index readback; L03 unimplemented remains HOLD/NOT_RUN. Prior observed fields remain historical producer checkpoints.",
+      "limits": "2493 pass/one unchanged known failure/5 skips/4 deselections; all2481 prior outcomes retained plus18. Evaluator/fixture/driver failures and cohorts retained. Batch/archive/optional refinements, full assistive/human, ordinary installation/native/live/full product remain held."
+    },
+    "UX-05-INTEGRATED-20261203": {
+      "receipt": "../ux-stage05-qualified-20261203.md",
+      "source_checkpoint": "67b5f5058bf2cf9ec41d20abe05012e50a4bcbd8",
+      "source_manifest": "../evidence/ux-remediation/stage05/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage05/integration-container/qualification.json",
+      "independent_execution": "../evidence/ux-remediation/stage05/independent-review.json",
+      "scope": "R01-R07 explicit B/D/L/native choices, reviewed CAS, canonical same-store/process incarnation, second-race semantics, uncertain/confirmed-save distinction, auth clearing and cleanup. Independent candidate4 nine scenarios plus candidate5 three affected repair runs; no relabelled all-candidate5 cohort. Actual Docker mixed desired create/edit/proof/persistence and genuine100/200% focused editor/library pass.",
+      "closure": "PASS_SCOPED execution; exact final source/default-index publication required. Historical observed fields record producer checkpoints, superseded only within this named executed scope.",
+      "limits": "2475 pass/one unchanged known failure/5 skips/4 deselections; all2408 prior semantic outcomes retained plus73. External unobserved byte-identical ABA, full interprocess locking, durable operator/instance continuity, causal attribution, human/full accessibility, ordinary installer/live/native methods remain held."
+    }
+  },
+  "statuses": [
+    "NOT_RUN",
+    "PASS_SCOPED",
+    "FAIL",
+    "HOLD",
+    "NOT_APPLICABLE"
+  ],
+  "requirements": [
+    {
+      "id": "B00",
+      "stage": "00",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05"
+      ],
+      "invariants": [
+        "INV09"
+      ],
+      "scenario": "Recover exact head, frozen source/import/mirror/dependency/test population; run reviewed baseline and record known failure.",
+      "oracle": "No undocumented drift, exclusions or failed custody; exact environment and baseline results recorded.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage00/custody-raw-lf.json", "../evidence/ux-remediation/stage00/README.md"],
+      "observed": "Coordinator exact raw-LF baseline: 1866 passed, sole retained Windows failure, 5 skipped, 4 deselected, zero guard events; 201 historical source hashes match. UX line verifies 91 source/root-mirror/wheel/installed pairs and actual installed baseline."
+    },
+    {
+      "id": "B01",
+      "stage": "00",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05",
+        "UX06",
+        "UX07",
+        "UX08",
+        "UX09",
+        "UX10",
+        "UX11"
+      ],
+      "invariants": [
+        "INV10"
+      ],
+      "scenario": "Reproduce affected baseline screens/tasks on installed synthetic app.",
+      "oracle": "Each finding classified with actual source/render or explicit not-reproduced/hold, no invented baseline.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage00/README.md", "../evidence/ux-remediation/stage00/raw-projection-before/report.json", "../evidence/ux-remediation/stage00/raw-action-before/report.json", "../evidence/ux-remediation/stage00/raw-empty-before/report.json"],
+      "observed": "UX01–UX11 individually classified from current source and actual affected installed screens; unexecuted later workflow/human/platform scopes explicitly held. Negative baseline assertions retained, not waived."
+    },
+    {
+      "id": "S01",
+      "stage": "01",
+      "findings": [
+        "UX01",
+        "UX07"
+      ],
+      "invariants": [
+        "INV03",
+        "INV04"
+      ],
+      "scenario": "Saved-only, stopped, fresh success/incident, pending, stale, dry-run, missing status and unavailable config.",
+      "oracle": "Correct separate facts; no false ready/green, no missing-as-empty/stopped or uptime claim.",
+      "status": "PASS_SCOPED",
+      "execution_history": [
+        {"status": "PASS_SCOPED", "scope": "Original author synthetic installed populations, independently replayed successfully; not the expanded contradictory-authority matrix"},
+        {"status": "FAIL", "scope": "Independent original artifact and producer exact-LF failed-checkpoint replay: missing/unconfigured runtime binding contradicted positive row"},
+        {"status": "PASS_SCOPED", "scope": "Producer replay of unchanged independent 9-case harness and unchanged author cases on repaired candidate5; independent rerun pending"},
+        {"status": "PASS_SCOPED", "scope": "Later independent candidate5 replay passes unchanged9; combined Windows installed17/29/3/9 and diagnostics8 pass. Exact paired raw Docker artifact and saved intent/HTTP/real200% zoom pass. Native/product/publication limits remain separate."}
+      ],
+      "review_findings": ["UX-S01-IR2"],
+      "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
+      "execution_record": "UX-01-INTEGRATED-20261203",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/report.json", "../evidence/ux-remediation/stage01/empty-after/report.json", "../evidence/ux-remediation/stage01/diagnostics-after.json", "../evidence/ux-remediation/stage01/history-after.json"],
+      "observed": "Original positives and expanded independent failures are retained. Minimal repair requires recognized configured runtime authority before positive event binding. Independent repaired-artifact9 and combined Windows17/29/3/9 pass; history/storage, desired configured addresses and valid retained Stop remain intact. See integrated execution record for exact combined artifact/installed regression and publication limits."
+    },
+    {
+      "id": "S02",
+      "stage": "01",
+      "findings": [
+        "UX01"
+      ],
+      "invariants": [
+        "INV03",
+        "INV04"
+      ],
+      "scenario": "Reuse a port for another service; feed delayed mismatched identity/revision/generation and expired observation.",
+      "oracle": "No other-service or stale health/address assertion; unprovable binding unknown.",
+      "status": "PASS_SCOPED",
+      "execution_history": [
+        {"status": "PASS_SCOPED", "scope": "Original author synthetic identity/revision/generation matrix, independently replayed successfully; expanded envelope/runtime-authority cases subsequently failed"},
+        {"status": "FAIL", "scope": "Original 9-case independent matrix: conflicting optional envelope and missing/unconfigured runtime authority produced 3 failures"},
+        {"status": "PASS_SCOPED", "scope": "Producer replay of the same unchanged 9 cases on candidate5: 9 PASS; independent repaired-artifact rerun pending"},
+        {"status": "PASS_SCOPED", "scope": "Later independent replay of candidate5 and combined installed Windows replay each pass the same unchanged9; false-availability counterexamples remain retained with before/after source custody."}
+      ],
+      "review_findings": ["UX-S01-IR1", "UX-S01-IR2"],
+      "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
+      "execution_record": "UX-01-INTEGRATED-20261203",
+      "evidence": ["../evidence/ux-remediation/stage00/raw-projection-before/counterexamples.json", "../evidence/ux-remediation/stage01/projection-after/counterexamples.json"],
+      "observed": "Original3 failures retained; optional envelope input is defensive scope, not a claim about current backend emission. Repair uses consistent bound plus configured runtime authority for positive availability, leaving historical identity binding separate. Candidate5 independent9 and combined Windows9 pass unchanged assertions, alongside old positives and history/archive regressions. Source/default-index publication remains a separate gate."
+    },
+    {
+      "id": "S03",
+      "stage": "01",
+      "findings": [
+        "UX05"
+      ],
+      "invariants": [
+        "INV05",
+        "INV06"
+      ],
+      "scenario": "Plan blocked, plan target mismatch, stop/reconnect peer impact, cancellation, revision/token expiration.",
+      "oracle": "No unauthorized action; exactly matching reviewed plan; cancel sends no mutation.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/action-counterexamples.json", "../evidence/ux-remediation/stage01/installed-tests.log"],
+      "observed": "Existing plan/action authority unchanged; blocked qualification, target/service/action/control-revision mismatch, cancellation, stale revisions and changed-impact token invalidation cause no unauthorized runtime execution. Existing impact token is context-bound, not wall-clock-expiring; no new TTL policy inferred."
+    },
+    {
+      "id": "S04",
+      "stage": "01",
+      "findings": [
+        "UX01",
+        "UX05"
+      ],
+      "invariants": [
+        "INV07"
+      ],
+      "scenario": "Retained service with failed/corrupt config, inventory or status but fresh allowed control.",
+      "oracle": "Stop visible/reachable with valid authority, start/reconnect fenced as required; no unsafe cleanup.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/action-counterexamples.json"],
+      "observed": "Real canonical retained Stop survives corrupt/unavailable desired configuration and simultaneous configuration/inventory/status read failures with fresh control. Start/Reconnect stay fenced; cancel and exact reviewed Stop operate normally."
+    },
+    {
+      "id": "S05",
+      "stage": "01",
+      "findings": [
+        "UX05"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Pending action and transport loss after action; refresh and session expiry.",
+      "oracle": "No duplicate/automatic replay; precise uncertain outcome; stale authorization invalidated.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/action-counterexamples.json"],
+      "observed": "Pending operations/reviews exclude duplicates. Both HTTP failure and actual synthetic transport rejection after completed server mutation produce uncertainty and no replay on refresh. Session expiry/re-authentication sends no automatic action."
+    },
+    {
+      "id": "S06",
+      "stage": "01",
+      "findings": [
+        "UX03",
+        "UX05"
+      ],
+      "invariants": [
+        "INV01",
+        "INV04",
+        "INV07"
+      ],
+      "scenario": "Inventory refresh fails while old rows remain; fresh control allows retained Stop.",
+      "oracle": "Old inventory identified as stale; no new selection/save based on stale evidence; draft and allowed Stop retained.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/projection-after/counterexamples.json", "../evidence/ux-remediation/stage01/action-after/action-counterexamples.json"],
+      "observed": "Actual failed inventory refresh retains exact selected ID/dirty port, labels stale evidence, disables selection and Save, recovers without widening, and leaves independently authorized retained Stop reachable. Projection tasks send zero HTTP mutations and preserve exact configuration bytes."
+    },
+    {
+      "id": "S07",
+      "stage": "01",
+      "findings": [
+        "UX01",
+        "UX05"
+      ],
+      "invariants": [
+        "INV10"
+      ],
+      "scenario": "Keyboard/touch on blocked actions; check reason and next action without hover.",
+      "oracle": "Relevant explanation accessible; no fake enabled control, no critical action hidden.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/projection-after/counterexamples.json", "../evidence/ux-remediation/stage01/action-after/report.json"],
+      "observed": "Every disabled runtime action has visible inline reason with exact aria-describedby binding. Keyboard cancellation restores Stop focus; expiry preserves Configure focus. Actual 360/768/1440 renders have no reported overflow, unnamed controls or sub-44px targets. Full accessibility/narrow/zoom qualification remains separate."
+    },
+    {
+      "id": "C01",
+      "stage": "02",
+      "findings": [
+        "UX01"
+      ],
+      "invariants": [
+        "INV03",
+        "INV09",
+        "INV10"
+      ],
+      "scenario": "Control one/many services, normal/advanced toggle.",
+      "oracle": "Action-led cards; technical ledger disclosed not default; important state and configured-address qualification preserved.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_history": [
+        {"status": "HOLD", "scope": "Producer candidate2 installed32/32 at1/5/25, independent/true200% pending. Later coordinator identified redundant conceptual notice despite passing task count."},
+        {"status": "PASS_SCOPED", "scope": "Candidate3 moves only conceptual notice to Advanced; actual producer32/32 each, independent final9, combined genuine200% and raw full regression pass within recorded limits; publication separately gated."}
+      ],
+      "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer-custody.json", "../evidence/ux-remediation/stage02/producer/validation.json"],
+      "observed": "Final candidate3 producer32/32 at1/5/25 and independent9 pass; normal/details/Advanced, exact membership, qualified facts and actual expiry focus/rerender preserved. Combined same-image100/200% actual Chromium passes. Redundant concept paragraph now Advanced-only, real warning/live-message/shared-control boundaries preserved. Exact publication and human/native/full-product gates remain separate."
+    },
+    {
+      "id": "C02",
+      "stage": "02",
+      "findings": [
+        "UX06"
+      ],
+      "invariants": [
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Open Control, then open library/account task and return.",
+      "oracle": "No full unrelated account form by default; real library/account functionality reachable.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_history": [
+        {"status": "HOLD", "scope": "Candidate2 producer library/Close/import/return plus account7/onboarding5 pass; independent final artifact/zoom/publication pending."},
+        {"status": "PASS_SCOPED", "scope": "Candidate3 actual producer and independent task replay verifies closed/unfocusable normal forms, real task/return, exact draft and auth clearing; compatibility rerun and combined image pass in recorded scope."}
+      ],
+      "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer/validation.json"],
+      "observed": "Final installed producer1/5/25 and independent9 verify concise normal entry, actual account/import reachability, named Close, hidden/unfocusable fields, exact dirty membership/port and authorization clearing. Original account7/onboarding5 assertions pass after explicit library entry. No cloned forms, new privilege, secret persistence or automatic mutation."
+    },
+    {
+      "id": "C03",
+      "stage": "02",
+      "findings": [
+        "UX01",
+        "UX05"
+      ],
+      "invariants": [
+        "INV07",
+        "INV09"
+      ],
+      "scenario": "Copy/configure and allowed retained cleanup after rerender; desktop/mobile.",
+      "oracle": "Exact address copied without live claim; focus returns; no overflow and critical control reachable.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_history": [
+        {"status": "HOLD", "scope": "Candidate2 producer Copy/configure/focus/retained Stop and responsive matrix pass; true200%/independent final artifact/publication pending."},
+        {"status": "PASS_SCOPED", "scope": "Candidate3 independent exact copy/expiry-refresh action-focus/direct retained Stop and producer responsive/keyboard cases pass; combined actual100/200% passes. Full accessibility and host clipboard remain separate."}
+      ],
+      "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer/validation.json"],
+      "observed": "Final producer matrix covers320/360/768/1440/1920 and long identities, Configure/cancel, actual summary/action focus and retained Stop cancel/confirm with read failures. Independent final9 proves exact Configure after observed expiry/refresh DOM replacement and direct enabled exact-target Stop, including hidden-Stop negative. Copy handler API argument exact and configured-only/non-probe caveat preserved; host clipboard isolated. Genuine200% final combined image passes; full assistive/physical-pointer/human acceptance remains unqualified."
+    },
+    {
+      "id": "E01",
+      "stage": "03",
+      "findings": [
+        "UX02"
+      ],
+      "invariants": [
+        "INV02",
+        "INV10"
+      ],
+      "scenario": "Open editor from specific service, edit port, navigate status and resume.",
+      "oracle": "One draft and target preserved, irrelevant forms hidden, no mutation on navigation.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer candidate5 passes48; independent final, combined genuine200%, integrated regression/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/candidate5-custody.json", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Producer48 and independent final11 confirm same draft/target/fields/exact members/base revision through Status, Back/Resume/library, hidden overview/forms and zero navigation mutations. Actual combined editor/library100/200% preserves draft/focus and unchanged authoritative config on discard. Raw integrated2335 pass/one unchanged known failure. Final source/default-index readback required; no full focused-editor or stage05 closure."
+    },
+    {
+      "id": "E02",
+      "stage": "03",
+      "findings": [
+        "UX02",
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV08"
+      ],
+      "scenario": "Dirty draft, Back, Cancel, another editor, session expiry/sign-out.",
+      "oracle": "No silent discard; explicit choice and safe authorized scope; secret/previews cleared, no replay.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer auth36/server5005 and discard/read/conflict checks pass; independent/integration/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Producer auth36/server5005 and independent actual discard/500/409/auth401/read-failure cleanup cases pass: exact authorized draft/base survives failures without hidden retry; explicit discard decisions honored; auth loss clears protected draft/secrets/previews with generic visible loss notice and no unproved restoration/replay. Original unsafe-retention failure and stronger policy adaptation retained. Full integrated population preserved; final publication required. Stage05 reconciliation remains mandatory."
+    },
+    {
+      "id": "E03",
+      "stage": "03",
+      "findings": [
+        "UX02",
+        "UX11"
+      ],
+      "invariants": [
+        "INV03",
+        "INV05"
+      ],
+      "scenario": "Simple edit and guided new service; inspect save and HTTP calls.",
+      "oracle": "No redundant required steps; review exact intent; no runtime action on save; port suggestion not false OS claim.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer actual POST/PUT/CAS/mixed persisted intent and1194 pass; independent/combined/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Producer and combined actual Docker DOM create/edit use exact POST then PUT /api/services bodies/CAS, persist the exact mixed-location selection and changed port, preserve unrelated services/keys/profiles and send no runtime action. Simple edits stay on one form with explicit Save; suggestions remain saved-config only. All92 package files and all5 registrations independently bound before/after;1194 installed and final integrated populations pass in named scope apart from unchanged known failure. Final publication required."
+    },
+    {
+      "id": "E04",
+      "stage": "03",
+      "findings": [
+        "UX02"
+      ],
+      "invariants": [
+        "INV09"
+      ],
+      "scenario": "Keyboard and mobile editor with contextual import/recovery.",
+      "oracle": "Focus logical, hidden forms not focusable, Save/Cancel reachable, exact origin/fallback return.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer320/360/768/1440, Tab/AX/Enter/hidden-submit/return checks pass; genuine200% and full source parent-owned."}],
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "observed": "Producer installed320/360/768/1440 short/long renders, actual Tab/AX exclusion/field Enter/hidden-submit/Back/Resume/import-return/Save/Cancel checks pass; independent final cases retain exact origin and hidden-control/retained-Stop protections. Combined real100/200% editor/library tasks pass focus containment, named44px targets and no overflow with exact draft return. Full source2335 pass/one unchanged known failure, final publication required. Full assistive/physical-pointer/human acceptance remains unqualified."
+    },
+    {
+      "id": "P01",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01"
+      ],
+      "scenario": "UK a,b,c valid; filter a; group select; deselect b; add DE d.",
+      "oracle": "Sets {a,b,c}, {a,c}, {a,c,d}; correct indeterminate and clear group scope.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-04-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer35/456/1194 and exact92/all5 pass; independent/combined/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/candidate1-custody.json", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Producer35 and independent8 preserve exact ABC/AC/ACD, native indeterminate and full-location scope across search; separate disclosure and explicit counts pass. Combined actual visible group expansion/mixed POST/PUT/persisted intent and genuine100/200% pass; all92/all5 bound before/after. Full2402 pass/one unchanged known failure. Final publication required; no live-ready inference."
+    },
+    {
+      "id": "P02",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02"
+      ],
+      "scenario": "Refresh adds f, removes c, search hides selected rows, collapse.",
+      "oracle": "Membership unchanged; selected missing/blocked visible and removable; no silent expansion/replacement.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-04-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer exact refresh/missing/blocked removal and focus pass; independent/integration/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Actual producer and independent refresh additions/deletions retain exact set; blocked and missing problems remain visible/removable outside unrelated filter/collapse. Actual blocked removal yields exact AD with identical target/port/base/dirty and zero HTTP/runtime attempts; no private selected-Set restoration. Explicit valid-profile refresh/native reselection preserves the missing-case timeline. Disclosure/focus and no-growth/no-drop checks pass. Final publication required."
+    },
+    {
+      "id": "P03",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV04"
+      ],
+      "scenario": "Static_valid but unverified, blocked/missing/unknown records, group with zero eligible.",
+      "oracle": "Saved-intent-only wording, no live-ready inference; no new ineligible selection; correct disabled/indeterminate.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-04-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer canonical eligibility, unknown/blocked/zero-group/freshness checks pass; independent/combined/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Producer and independent static/unverified, actual blocked/zero-eligible and unknown-status boundary checks pass with no new eligibility authority. Ineligible selection remains disabled, native indeterminate correct, stale facts labelled and fenced. Disclosure changes no membership/base or HTTP. Server rejects forged blocked intent independently. Canonical assets/policies unchanged; final publication required."
+    },
+    {
+      "id": "P04",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV05"
+      ],
+      "scenario": "Explicit remove c; save; forge blocked endpoint through HTTP; stale revision.",
+      "oracle": "Exact {a,d} sent and persisted for valid save, blocked/invalid server reject; no activation.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-04-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer actual exact POST/PUT/CAS/persisted AD and forged400/stale409 pass; independent/combined/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Producer and independent actual explicit removal/POST/PUT/CAS persist exact AD with correct port/revisions and unrelated fields/services intact; forged400/stale409 preserve bytes and send no activation. Same-image Docker visible disclosure/review/create/edit uses unchanged HTTP oracle, exact mixed IDs and persisted desired_revision2/runtime_applied=false. Old service/key/identity/profile bytes unchanged. Final publication required."
+    },
+    {
+      "id": "P05",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV09"
+      ],
+      "scenario": "0/1/large inventory, duplicate labels, long IDs, keyboard, filter/collapse.",
+      "oracle": "Stable exact ID selection, focus and no overflow; no HTML injection or geographic guess.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-04-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer0/1/72, long labels, keyboard/AX/focus and source456/installed1194 pass; genuinezoom/full source pending."}],
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Producer installed0/1/72 pass7/8/9, exact72 IDs, actual single save, distinct same-basename/mixed-case IDs,320/360/768/1440 long-label geometry/names/44px and native keyboard/AX checks. Independent actual collapse/hidden focus/native reopen preserves exact draft, after an evidenced search-clear setup adaptation. Combined genuine100/200% tasks and full2402 pass/known failure; full assistive/physical-pointer/human acceptance remains unqualified. Final publication required."
+    },
+    {
+      "id": "P06",
+      "stage": "04",
+      "findings": [
+        "UX03",
+        "UX05"
+      ],
+      "invariants": [
+        "INV01",
+        "INV04",
+        "INV07"
+      ],
+      "scenario": "Refresh fails during selection then succeeds.",
+      "oracle": "Draft unchanged; stale selection/save prevented, explicit valid recovery; retained cleanup unaffected.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-04-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Already-correct stale/Save/Stop/draft/fresh-recovery checks preserved; independent and combined/publication pending."}],
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Already-correct stale/new-selection/Save fences remain; producer actual failure then successful refresh restores freshness without new members or draft loss. Independent failed-read/Back/retained-Stop/hidden-Stop canary/native Escape/exact focus/Resume checks pass with identical draft/base/fields and no action. Combined source preserves every prior outcome, genuinezoom and exact custody pass. Final publication required; stage05 reconciliation not delivered."
+    },
+    {
+      "id": "R01",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "B.port=8001, D=8002, L=8003; compare and choose.",
+      "oracle": "Explicit field choice, latest reviewed CAS only; no cancel/reopen loss or implicit overwrite.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-05-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "source": "db6c3a89aff000a2b1485217bd43d6e40cab40d9", "scope": "Candidate2 original execution metadata and producer-receipt.md retained unchanged at that checkpoint."}],
+      "evidence": ["../evidence/ux-remediation/stage05/producer-metadata-receipt.md", "../evidence/ux-remediation/stage05/candidate4-custody.json", "../evidence/ux-remediation/stage05/producer/metadata-validation.json"],
+      "observed": "Candidate4 port12 passes: exact original B/current D, explicit choice/reviewed CAS and separate Save with mandatory original-incarnation proof. Effective accepted-base second-race7 passes original-context versus actual comparison-base labels/states/proposals and real persistence; immutable B retained. Independent/combined/publication pending; no global identity claim."
+    },
+    {
+      "id": "R02",
+      "stage": "05",
+      "findings": [
+        "UX04",
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02"
+      ],
+      "scenario": "B={a,b}, D={a,c}, L={a,d}; compare exact set.",
+      "oracle": "No automatic union, final reviewed explicit set; missing/blocked requires explicit resolution.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-05-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "source": "db6c3a89aff000a2b1485217bd43d6e40cab40d9", "scope": "Candidate2 original membership execution retained."}],
+      "evidence": ["../evidence/ux-remediation/stage05/producer-metadata-receipt.md", "../evidence/ux-remediation/stage05/producer/metadata-validation.json"],
+      "observed": "Candidate4 native draft/latest choice12 each pass exact AB/AC/AD sets/additions/removals, no union, acceptance without save then exact PUT/persistence with current CAS and immutable B incarnation. Missing-member fresh server400/no-write5 passes; stage04 original35 plus separate protocol proof passes. Independent/combined/publication pending."
+    },
+    {
+      "id": "R03",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Unrelated account/config change modifies whole-document revision.",
+      "oracle": "Review then save expected latest; unrelated fields and credential envelopes preserved; no raw write.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-05-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "source": "db6c3a89aff000a2b1485217bd43d6e40cab40d9", "scope": "Candidate2 original account/revision evidence retained; no original-incarnation claim."}],
+      "evidence": ["../evidence/ux-remediation/stage05/producer-metadata-receipt.md", "../evidence/ux-remediation/stage05/producer/metadata-validation.json"],
+      "observed": "Candidate4 known same-store AccountStore change13 passes: canonical encrypted update retains server incarnation despite whole revision change; explicit review/accept/new CAS preserves unrelated fields and actual encrypted bytes, no envelope/plaintext in comparison. Earlier raw-external-plus-account fixture hold retained; unknown writes are not relabelled known continuity. Independent/combined/publication pending."
+    },
+    {
+      "id": "R04",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV05"
+      ],
+      "scenario": "Latest target deleted/reused, duplicate create ID, port collision, second race.",
+      "oracle": "Precise hold/explicit resolution; 409 preserves draft; no silent recreate or retry.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-05-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "source": "db6c3a89aff000a2b1485217bd43d6e40cab40d9", "scope": "Candidate2 identity-proof HOLD/proposal retained; parent subsequently authorized only the bounded same-store/process contract."}, {"status": "HOLD", "source": "73ec6d5974832dcd9fd9c31f40b375db53c7c707", "scope": "Candidate4 original scoped results/622/1194 retained. Later actual coordinator final-replacement CAS observation counterexample failed; cleanup error is separate."}],
+      "evidence": ["../evidence/ux-remediation/stage05/producer-replace-observation-receipt.md", "../evidence/ux-remediation/stage05/candidate5-custody.json", "../evidence/ux-remediation/stage05/producer/replace-observation-validation.json", "../evidence/ux-remediation/stage05/producer-metadata-receipt.md"],
+      "observed": "Candidate5 narrow final-replacement observation repair: source625 preserves old622 plus3; actual installed mismatch7/unreadable7/unchanged-I/O8/normal-port12 pass. Changed or unreadable final CAS invalidates trust without mint/rotation inside failed transaction; restored bytes cannot resurrect proof; unchanged-file os.replace failure retains proof and allows explicit retry. Actual fresh-CAS/old-proof identity409 preserves bytes/B/D, no automatic retry/action. Original coordinator and producer candidate4 failures retained. Candidate5 broad UI/1194 NOT_RUN pending affected independent review; parent integration/publication and unobserved external ABA/global continuity holds remain."
+    },
+    {
+      "id": "R05",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV05"
+      ],
+      "scenario": "Lose transport response after server committed save.",
+      "oracle": "No second mutation; reconcile observed current values/revision, do not claim causal certainty.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-05-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "source": "db6c3a89aff000a2b1485217bd43d6e40cab40d9", "scope": "Candidate1 early-review failure and candidate2 repaired uncertainty evidence retained."}],
+      "evidence": ["../evidence/ux-remediation/stage05/producer-metadata-receipt.md", "../evidence/ux-remediation/stage05/producer/metadata-validation.json"],
+      "observed": "Candidate4 lost-response matching/different/unreadable/delivered502 tasks9/9/10/9 pass actual one PUT/store commit, original proof, post-attempt read, truthful observed states, no causality claim, Cancel still fenced and explicit acceptance without replay. Original B token never rebound to L. Independent/combined/publication pending."
+    },
+    {
+      "id": "R06",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV03",
+        "INV05"
+      ],
+      "scenario": "Confirmed save followed by failed refresh.",
+      "oracle": "Saved-not-applied result preserved; no duplicate save and state stale until refresh.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-05-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "source": "db6c3a89aff000a2b1485217bd43d6e40cab40d9", "scope": "Candidate2 confirmed-save evidence and already-correct A0 truth/no retry preserved."}],
+      "evidence": ["../evidence/ux-remediation/stage05/producer-metadata-receipt.md", "../evidence/ux-remediation/stage05/producer/metadata-validation.json"],
+      "observed": "Candidate4 confirmed PUT200 then GET500 task5 passes saved/refresh-required/not-applied truth, actual persistence, original proof and no second mutation. Existing success/auth policy unchanged. Exact installed1194 and scoped source622 pass; independent/combined/publication pending."
+    },
+    {
+      "id": "R07",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV08"
+      ],
+      "scenario": "Latest config unavailable, session expires during comparison.",
+      "oracle": "No save against absent/stale revision, safe authorized draft handling, no credential/preview replay.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-05-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "source": "db6c3a89aff000a2b1485217bd43d6e40cab40d9", "scope": "Candidate2 failed-latest/auth/cleanup evidence preserved."}],
+      "evidence": ["../evidence/ux-remediation/stage05/producer-metadata-receipt.md", "../evidence/ux-remediation/stage05/producer/metadata-validation.json"],
+      "observed": "Candidate4 unreadable/inconsistent latest6 each, missing/foreign metadata4 each lock readable B/D with no unfenced fallback. Comparison401 clears B/D/protected fields/previews; original six auth tasks6 each and restart401/no replay tests pass. Cleanup9 records explicit synthetic setup start then retained Stop plan/cancel, zero action/exact focus/Resume. No auth restoration or operator-continuity change. Independent/combined/publication and full accessibility/native/human remain held."
+    },
+    {
+      "id": "L01",
+      "stage": "06",
+      "findings": [
+        "UX06"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02",
+        "INV08"
+      ],
+      "scenario": "Import accepted, duplicate/invalid/blocked; configure required account; return.",
+      "oracle": "Exact original draft, no auto-select, no overwrite or secret leakage, no live readiness claim.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-06-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer candidate1 and original independent ad9 review retained; fresh enabled managed problem-row fixture was unreachable."}, {"status": "PASS_SCOPED", "scope": "Independent v2 source-grounded stale boundary14/14 plus existing critical ledger, final full/combined/genuinezoom pass in recorded scope."}],
+      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/candidate1-custody.json", "../evidence/ux-remediation/stage06/producer/core-validation.json", "../evidence/ux-remediation/stage06/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage06/producer/affected-validation-v1.json"],
+      "observed": "Unchanged immutable candidate1: final core16, import outcomes11 with actual201/409/422/400, inventory-delivery500 recovery8, import lost-response8, selector-origin16 and empty-draft17 pass. Exact import bytes/no overwrite/no auto-select, reviewed exact account target, original B/D/proof and explicit CAS review then separate Save. Pending-target320/360/768/1440 captures and one Tab-order proof pass; not full accessibility/zoom. Original compatibility failures and disclosed native navigation/oracle adaptation retained. Source776 and installed1194 pass, no new exclusions; independent final/parent full/Docker/zoom remain HOLD. Baseline search focus and valid not-verified copy were not defects; independent baseline regex false retained."
+    },
+    {
+      "id": "L02",
+      "stage": "06",
+      "findings": [
+        "UX06"
+      ],
+      "invariants": [
+        "INV01",
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Exact selected account endpoints, failure/expiry, refresh and retry.",
+      "oracle": "No group/wildcard credential widening, no replay, encrypted canonical store and clear secret inputs.",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-06-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Baseline hidden unsaved input retention and producer/independent first failures retained."}, {"status": "PASS_SCOPED", "scope": "Independent exact target/CAS/encryption/faults/import-submit401/exit clearing/disappearance/cleanup and canonical stale boundary pass; full and combined scope recorded separately."}],
+      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/producer/core-validation.json", "../evidence/ux-remediation/stage06/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage06/producer/affected-validation-v1.json"],
+      "observed": "Unchanged candidate1: cancel7, Status exit7, Control-origin9, hidden valid account/import submissions6, actual revoked-session contextual account Refresh401 cleanup12 and actual committed account lost-response17 pass. Prior checkbox scope changes only on explicit Use-only action; exact encrypted target/canonical request/revision and subsequent original-proof service Save, no replay or widening. Source776/installed1194 and disclosed compatibility pass. Independent baseline confirms new-password Close retention gap, not encryption/CAS/leak defect. Import-submit expiry, target-removal/fallback/problem-origin and exhaustive account failures remain unqualified; final independent/integration acceptance HOLD. No server/credential/protocol policy change."
+    },
+    {
+      "id": "L03",
+      "stage": "06",
+      "findings": [
+        "UX06",
+        "UX11"
+      ],
+      "invariants": [
+        "INV01",
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Candidate batch import mixed valid/invalid/duplicate; optional name/port refinement if implemented.",
+      "oracle": "Per-file outcomes, no blind overwrite/auto-select; stable ID and honest port suggestion. Hold unimplemented candidates.",
+      "status": "HOLD",
+      "execution_record": "UX-06-INTEGRATED-20261203",
+      "evidence": ["../evidence/ux-remediation/stage06/producer-preparation.md", "../evidence/ux-remediation/stage06/producer-core-receipt.md"],
+      "observed": "Explicitly unimplemented/out of this bounded single-file slice: batch/archive import, friendly labels and new schema/account-target contracts. No batch fan-out, unsupported capability or human acceptance claimed. NOT_RUN for those operations; held for a separate evidence-grounded proposal."
+    },
+    {
+      "id": "D01",
+      "stage": "07",
+      "findings": [
+        "UX07"
+      ],
+      "invariants": [
+        "INV03",
+        "INV04"
+      ],
+      "scenario": "Fresh/stale request samples, prior generation, restart, unknown gaps/dry run.",
+      "oracle": "Faithful discrete observations/age/incident and unknown coverage; no fabricated continuous uptime.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D02",
+      "stage": "07",
+      "findings": [
+        "UX07",
+        "UX08"
+      ],
+      "invariants": [
+        "INV04",
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Normal status/advanced toggle; log availability/filter/export where backend qualified.",
+      "oracle": "Relevant concise normal status, full details reachable; no fake stream or secret leaks; logs hold if absent.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D03",
+      "stage": "07",
+      "findings": [
+        "UX10"
+      ],
+      "invariants": [
+        "INV08"
+      ],
+      "scenario": "Encrypted history repair, archive export/acknowledge/preview/cancel/expiry/stale confirmation.",
+      "oracle": "Preserve original exact protections and selected archive, no auto-delete, secret exposure or unauthorized repair.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D04",
+      "stage": "07",
+      "findings": [
+        "UX10"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Capacity blocked and freed, uncertain repair/removal, return to original task.",
+      "oracle": "No auto retry/deletion, correct recovery and focus; canonical bytes and runtime unchanged.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "H01",
+      "stage": "08",
+      "findings": [
+        "UX09"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Actual supported clean-host install, protected access, expired/reused/foreign token and reissue/restart.",
+      "oracle": "Actual usable authenticated management without unsafe exposure, no runtime start or token leakage. Hold unavailable platform.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "H02",
+      "stage": "08",
+      "findings": [
+        "UX09"
+      ],
+      "invariants": [
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Empty volume, denied permission, occupied port, existing state, interrupted upgrade/rollback/uninstall.",
+      "oracle": "Actual qualified target and recovery/persistence, no unintended user-data loss or unsupported platform claim.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "Q01",
+      "stage": "09",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05",
+        "UX06",
+        "UX07",
+        "UX08",
+        "UX09",
+        "UX10",
+        "UX11"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02",
+        "INV03",
+        "INV04",
+        "INV05",
+        "INV06",
+        "INV07",
+        "INV08",
+        "INV09",
+        "INV10"
+      ],
+      "scenario": "Frozen full and installed regression plus all affected browser and negative controls.",
+      "oracle": "All applicable critical cases pass, no new regression/exclusion, known failures/holds disclosed; exact package and evidence.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "Q02",
+      "stage": "09",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX05",
+        "UX07",
+        "UX10"
+      ],
+      "invariants": [
+        "INV09",
+        "INV10"
+      ],
+      "scenario": "Real rendered app 320–1920 px, actual 200% zoom, full keyboard and accessibility checks.",
+      "oracle": "No page overflow, meaningful focus/labels/contrast/reflow, no unavailable action masquerading as working.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "Q03",
+      "stage": "09",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05",
+        "UX06",
+        "UX07",
+        "UX09",
+        "UX10"
+      ],
+      "invariants": [
+        "INV10"
+      ],
+      "scenario": "Paired NO_CHANGE vs candidate on identical operator tasks; human review of actual UI.",
+      "oracle": "Observed task completion, decisions, time/actions, recovery and no harmful outcomes; no synthetic human acceptance claim.",
+      "status": "NOT_RUN"
+    }
+  ]
+}
