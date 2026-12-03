@@ -1,0 +1,88 @@
+{
+  "round": 19,
+  "review": "Independent reviewer replay after custody-identity corrections",
+  "checkpoint_parent": "bc3439643eb044bc33ac81c8a30f890a4c39d90b",
+  "command": ".venv/Scripts/python.exe -P scripts/safe_pytest.py tests/test_history_recovery_review.py -o addopts= -q -ra --tb=short",
+  "result": {
+    "exit_code": 0,
+    "collected": 36,
+    "passed": 36,
+    "failed": 0,
+    "duration_seconds": 7.81,
+    "offline_guard_blocked_events": [],
+    "source_changes_during_replay": [],
+    "test_file_unchanged_from_failing_review": true
+  },
+  "findings": {
+    "R19-IR-1": "Original pending same-byte inode-replacement counterexample now passes: replacement pending file is not deleted.",
+    "R19-IR-2": "Original main same-byte inode-replacement counterexample now passes: confirmation rejects replacement main identity."
+  },
+  "scope": [
+    "Owned 36 offline Python assertions only; packaged src/nexus imports.",
+    "Session, expiry, clock rollback, retention, file/configuration/memory/epoch staleness.",
+    "Cryptographic instance/key/purpose separation, malformed schema and transfer bounds.",
+    "Exact corrupt main/pending preservation, historical-only restoration, archive bounds and partial-write failures.",
+    "Late pre-repair callback fencing and no resolution of historical incidents by a new callback.",
+    "Same-byte main/pending inode replacement injected between snapshot and commit.",
+    "No source or test edits in this replay; evidence file only."
+  ],
+  "limits": [
+    "Synthetic local filesystem fault injection is not general race-freedom proof against arbitrary out-of-band writers.",
+    "No application launch, installed-browser workflow, live service, VPN, network, root, Linux or deployment qualification.",
+    "Native G00 and full G17 remain HOLD; no whole-product acceptance claim.",
+    "pytest_asyncio emitted an unset fixture-loop-scope deprecation warning; replay process exited zero."
+  ],
+  "sha256": {
+    "src/nexus/management/history_recovery.py": "bdba20823e822556542064af7062454bc22670b84662881a0ca7f062a0dd9f85",
+    "src/nexus/management/diagnostic_history.py": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+    "src/nexus/management/diagnostics.py": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+    "src/nexus/management/server.py": "dc35dd83df06f5f6fdab1df460b99c0fce768a3bb650043b3021c3401788bd86",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "src/nexus/management/static/app.js": "1c4907677ef9204d6fd807d93c27cc10edfc3265a9669e55879f217f9854d547",
+    "src/nexus/management/static/index.html": "f48823b706c7e8f2202336d9677c9ee71ff4a8ee80f4d4dd946f96f9cdd0353b",
+    "tests/test_history_recovery_review.py": "7fc7ccbc6553354a05b616612cadb22ad511f6f4832b788c2a08977d70f064da",
+    "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "private_replay_stdout": "0c500e96ee95eca52d169a648c1411a2611ff39def02e484e6c6395674743a58",
+    "private_replay_stderr": "c55c8d01730b826054039acc85c6b5109df404886f6cfab8b95d3cb743039496"
+  },
+  "follow_up": {
+    "review": "Bounded static review of single preparation timestamp, installation identity/key custody, and immediate precommit installation check; unchanged owned 36-case replay.",
+    "earlier_result_scope": "The top-level 36-pass result and hashes remain the earlier custody-identity correction checkpoint, not the later timestamp/installation refinements.",
+    "result": {
+      "exit_code": 0,
+      "collected": 36,
+      "passed": 36,
+      "failed": 0,
+      "duration_seconds": 7.91,
+      "offline_guard_blocked_events": [],
+      "source_changes_during_replay": [],
+      "test_file_unchanged": true
+    },
+    "static_observations": [
+      "scratch.clock captures the preparation timestamp used as saved_at, preventing a later restore gap timestamp from exceeding saved_at.",
+      "Constructor checks bounded private canonical identity/key reads against the bytes used to derive instance/purpose-separated ciphers.",
+      "Backup, snapshot and immediate precommit installation checks reject fingerprint changes before returning backup data or replacing history.",
+      "No additional material security or semantic finding established by this bounded static pass."
+    ],
+    "coverage_limits": [
+      "The unchanged owned 36 cases do not independently reproduce the parent's new advancing-wall-clock and canonical-key/identity-change counterexamples.",
+      "Parent-reported additional tests and browser results are not adopted as independent reviewer execution.",
+      "Only static Python inspection and the owned offline tests ran; no application launch, browser, network, root, Linux, deployment or live VPN operation.",
+      "Existing native G00/full G17 holds and arbitrary out-of-band race limitations remain unchanged."
+    ],
+    "sha256": {
+      "src/nexus/management/history_recovery.py": "d578d99c05ad90611bd8b9070177f8f6e9b801da6f0bafc30b42eb5bfdd63198",
+      "src/nexus/management/diagnostic_history.py": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+      "src/nexus/management/diagnostics.py": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+      "src/nexus/management/server.py": "dc35dd83df06f5f6fdab1df460b99c0fce768a3bb650043b3021c3401788bd86",
+      "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+      "src/nexus/management/static/app.js": "6f6014648c2293e42f610f67869f2526d1ba0290757c64eedfe028a56e0f4a6c",
+      "src/nexus/management/static/index.html": "f48823b706c7e8f2202336d9677c9ee71ff4a8ee80f4d4dd946f96f9cdd0353b",
+      "tests/test_history_recovery_review.py": "7fc7ccbc6553354a05b616612cadb22ad511f6f4832b788c2a08977d70f064da",
+      "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "private_replay_stdout": "961e53d6407369f9967769ec27fe6654d9a866e98c7ea8af9e071d929994e5a8",
+      "private_replay_stderr": "c55c8d01730b826054039acc85c6b5109df404886f6cfab8b95d3cb743039496"
+    }
+  },
+  "custody": "Exact pre-replay source bytes, manifests and raw replay logs for both checkpoints retained separately in reviewer-owned private temporary storage; prior negative evidence unchanged; no private paths or raw logs published here."
+}

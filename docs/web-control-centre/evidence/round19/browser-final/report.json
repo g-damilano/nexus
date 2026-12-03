@@ -1,0 +1,111 @@
+{
+  "synthetic_only": true,
+  "scenarios": {
+    "actual_encrypted_browser_download": true,
+    "invalid_upload_rejected_no_repair": true,
+    "keyboard_cancel_no_confirmation_focus_restored": true,
+    "stale_configuration_preview_rejected": true,
+    "corrupt_evidence_preserved_and_only_historical_state_restored": true,
+    "lost_success_response_no_automatic_retry": true,
+    "expired_session_reauth_clears_upload_and_never_replays": true,
+    "no_runtime_activation_or_configuration_restore": true
+  },
+  "captures": [
+    {
+      "name": "360x800-repair-preview",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-repair-preview",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-repair-preview",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-historical-repair-complete",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-historical-repair-complete",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-historical-repair-complete",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-uncertain-repair-response",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-uncertain-repair-response",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-uncertain-repair-response",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.38",
+    "revision": "@bd978cc8489e498e709a40f55b1037e521b5a22d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+  "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+  "asset_sha256": {
+    "app.js": "f6206db417150aa7c8bff533bc26f3746be387dfdbb9110910230a9d7b77cd06",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "f48823b706c7e8f2202336d9677c9ee71ff4a8ee80f4d4dd946f96f9cdd0353b",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "frozen_tree": "b7d416bc2dacaf0425de2b45c4004a39046008ef",
+  "captures_sha256": {
+    "1440x900-historical-repair-complete-full.png": "87f6b350177a3d9c1d5d116731902e82fd1b579569d1719716ea0787015a9412",
+    "1440x900-historical-repair-complete.png": "1f5ff3734e441580619cb3165803e72c1af113164c504542d4875f50d428563c",
+    "1440x900-repair-preview-full.png": "66626a46f12e0f5170766893d1d03c46f76a54df5082325e686fda56acf59eb2",
+    "1440x900-repair-preview.png": "56a594a31c1578e3be86a23c956b95506b266a2760e31be4ee484e23f5efc40c",
+    "1440x900-uncertain-repair-response-full.png": "9ea04ed725d144f0fe40b150f843e2ace33aade1ee0c065babe46628ba981e0d",
+    "1440x900-uncertain-repair-response.png": "1f5ff3734e441580619cb3165803e72c1af113164c504542d4875f50d428563c",
+    "360x800-historical-repair-complete-full.png": "cfd6519850c377143403572389451234e64741b456212d15f9d169ba97a90a91",
+    "360x800-historical-repair-complete.png": "898f2582c3a825e72fbeae5b52f653000a38150143ddebc2e8c59f1c5d391469",
+    "360x800-repair-preview-full.png": "36379dfb13249d26e2f9537d70533926fa94d385ea25e5e05d82c46cae9185db",
+    "360x800-repair-preview.png": "c6027445e959479a6cda9dfb6965561f18a645984ed268f3c59ebd67e611edc4",
+    "360x800-uncertain-repair-response-full.png": "aa6d73ae0a33b708f23f5bdbaeb3fa8283646ecf902e7d369843123580ae389e",
+    "360x800-uncertain-repair-response.png": "039a97aa7a3a3a8ec814a40ec4ef9d8a8a9ad13d53e4286c50942251bcaeeb22",
+    "768x1024-historical-repair-complete-full.png": "ce852a431e31e907b6e8728e61e06fc7ab52e8f19c4908990ff52c94b76d2ee8",
+    "768x1024-historical-repair-complete.png": "819ccf16d8d21d5d98c64740f038e0ac658c7ea9a52d53092ee7829b9c076f8b",
+    "768x1024-repair-preview-full.png": "a3bca45ff902f5ecc7a5cab3512b7f78031684f490aee2405c4da5b7db6217ef",
+    "768x1024-repair-preview.png": "5535d9822c37a985964c15909f505258b48694b76aa93a00219051a7a970964b",
+    "768x1024-uncertain-repair-response-full.png": "69087665b4e854206278b160c70e68d30aac1487bc3aef2999d9501545075ba9",
+    "768x1024-uncertain-repair-response.png": "491440423ed846c001ecde654fc900883422beda24aab05f7d5fb22f3152a9e3"
+  }
+}

@@ -49,26 +49,37 @@ class ServiceDiagnostics:
         self._store = store
         try:
             rows = store.load()
-            now = self.clock()
-            for row in rows:
-                incidents = deepcopy(row["incidents"])
-                for incident in incidents:
-                    if incident["state"] == "open":
-                        incident["state"] = "coverage_lost"
-                record = dict(history=deque(row["history"], maxlen=self.MAX_HISTORY),
-                    incidents=deque(incidents, maxlen=self.MAX_INCIDENTS),
-                    gaps=deque(row["gaps"], maxlen=store.MAX_GAPS),
-                    dropped=int(row["history_truncated"]),
-                    incidents_dropped=int(row["incidents_truncated"]),
-                    gaps_dropped=int(row["gaps_truncated"]),
-                    binding=None, tick=None, invalidated=True)
-                self._gap(record, "restart", now)
-                self._records[row["service_id"]] = record
-                self._sequence = max(self._sequence, *(item["sequence"]
-                    for item in row["history"]), *(item["incident_id"] for item in incidents))
+            self._restore_records(rows, "restart")
             self._persist()
         except Exception:
             self.storage_state = "unavailable"
+
+    def _restore_records(self, rows, reason):
+        """Validated historical data only; a new epoch also fences old callbacks."""
+        self._epoch = secrets.token_hex(16)
+        self._records = OrderedDict()
+        self._sequence = 0
+        now = self.clock()
+        for row in rows:
+            incidents = deepcopy(row["incidents"])
+            for incident in incidents:
+                if incident["state"] == "open":
+                    incident["state"] = "coverage_lost"
+            record = dict(history=deque(deepcopy(row["history"]), maxlen=self.MAX_HISTORY),
+                incidents=deque(incidents, maxlen=self.MAX_INCIDENTS),
+                gaps=deque(deepcopy(row["gaps"]), maxlen=16),
+                dropped=int(row["history_truncated"]), incidents_dropped=int(row["incidents_truncated"]),
+                gaps_dropped=int(row["gaps_truncated"]), binding=None, tick=None, invalidated=True)
+            self._gap(record, reason, now)
+            self._records[row["service_id"]] = record
+            self._sequence = max([self._sequence] + [i["sequence"] for i in row["history"]]
+                                 + [i["incident_id"] for i in incidents])
+
+    def _export_records(self):
+        return [dict(service_id=name, history=list(record["history"]),
+            incidents=list(record["incidents"]), gaps=list(record["gaps"]),
+            history_truncated=bool(record["dropped"]), incidents_truncated=bool(record["incidents_dropped"]),
+            gaps_truncated=bool(record["gaps_dropped"])) for name, record in self._records.items()]
 
     def _retention(self):
         if self._store is None:
@@ -97,12 +108,7 @@ class ServiceDiagnostics:
             return
         try:
             self._retention()
-            self._store.save([dict(service_id=name, history=list(record["history"]),
-                incidents=list(record["incidents"]), gaps=list(record["gaps"]),
-                history_truncated=bool(record["dropped"]),
-                incidents_truncated=bool(record["incidents_dropped"]),
-                gaps_truncated=bool(record["gaps_dropped"]))
-                for name, record in self._records.items()])
+            self._store.save(self._export_records())
             self.storage_state = "durable"
         except Exception:
             self.storage_state = "unavailable"
@@ -142,12 +148,13 @@ class ServiceDiagnostics:
             return None
         service = binding[0][0]
         started = self.monotonic()
+        epoch = self._epoch
 
         def complete(result=None, *, failed=False):
             # Recheck stop/restart, mode, revision, membership and profile changes.
             current = self._binding(proxy, route)
             now, tick = self.clock(), self.monotonic()
-            if (current != binding or not all(type(n) in (int, float) and math.isfinite(n)
+            if (epoch != self._epoch or current != binding or not all(type(n) in (int, float) and math.isfinite(n)
                     for n in (now, tick, started)) or not 0 <= tick - started <= self.TTL):
                 return
             if failed:

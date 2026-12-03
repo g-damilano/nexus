@@ -108,6 +108,20 @@
         <p class="nx-note">Management availability is not service availability. Missing observations are unknown, not healthy or stopped.</p>
         <div id="status-services" class="nx-columns"></div>
         <section class="nx-panel nx-tight"><h2>History &amp; incidents</h2><p id="history-summary">No runtime history or incident observations are available. No uptime or outage duration can be inferred.</p><p class="nx-muted">Next action: review saved membership in Control. Live qualification and runtime integration remain required before verified service use.</p></section>
+        <details id="history-tools" class="nx-panel nx-stack">
+          <summary>Back up or repair diagnostic history</summary>
+          <p class="nx-muted">History only, not a configuration or credential backup. Encrypted backups work with this installation's identity and key. Restoring replaces diagnostic history, never starts a VPN, and never restores current availability. Existing bytes are preserved privately before replacement; up to three recovery archives are retained.</p>
+          <div><button id="history-export" class="nx-btn" type="button">Download encrypted history backup</button></div>
+          <form id="history-form" class="nx-form nx-stack">
+            <fieldset id="history-fields" class="nx-stack">
+              <legend>Repair from a saved history backup</legend>
+              <div class="nx-field"><label for="history-file">Encrypted history backup (.nxbak)</label><input id="history-file" class="nx-input" type="file" accept=".nxbak" required aria-describedby="history-file-help"></div>
+              <p id="history-file-help" class="nx-muted">Choose a backup from this installation, up to 6 MiB. First validate and review; no repair occurs until you confirm the server preview. Invalid or foreign backups are rejected. Corrupt evidence is not downloaded or automatically erased.</p>
+              <div><button id="history-preview" class="nx-btn nx-btn-primary" type="submit">Validate and preview repair</button></div>
+            </fieldset>
+          </form>
+          <p id="history-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+        </details>
       </section>
       <section id="advanced-panel" class="nx-panel nx-stack" aria-labelledby="advanced-title" hidden>
         <h2 id="advanced-title">Advanced · saved revisions</h2>
@@ -122,6 +136,12 @@
     <p id="control-review-help" class="nx-muted">Review the exact server target and peer impact. Cancel or Escape sends no action.</p>
     <div id="control-review" class="nx-stack"></div>
     <div class="nx-row"><button id="control-cancel" class="nx-btn" type="button">Cancel</button><button id="control-confirm" class="nx-btn nx-btn-danger" type="button">Confirm action</button></div>
+  </dialog>
+  <dialog id="history-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="history-review-title" aria-describedby="history-review-help">
+    <h2 id="history-review-title">Review diagnostic history repair</h2>
+    <p id="history-review-help" class="nx-muted">This replaces diagnostic history only and preserves displaced bytes privately. Imported samples remain historical. Review expires after 60 seconds; new observations or configuration changes invalidate it. No VPN action is sent.</p>
+    <div id="history-review" class="nx-stack"></div>
+    <div class="nx-row"><button id="history-cancel" class="nx-btn" type="button">Cancel repair</button><button id="history-confirm" class="nx-btn nx-btn-danger" type="button">Preserve evidence and restore history</button></div>
   </dialog>
 </body>
 </html>

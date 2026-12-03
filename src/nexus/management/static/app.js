@@ -13,6 +13,7 @@ let controlProjection = null;
 let controlFresh = false;
 let configurationConflict = false;
 let cancelControlReview = null;
+let historyPreview = null;
 let draft = null;
 let busy = false;
 let importRefreshPending = false;
@@ -56,6 +57,12 @@ function message(text, error = false) {
   $("message").classList.toggle("nx-note-error", error);
 }
 function signedOut() {
+  if ($("history-dialog").open) $("history-dialog").close();
+  historyPreview = null;
+  $("history-form").reset();
+  $("history-review").replaceChildren();
+  $("history-result").textContent = "";
+  $("history-result").hidden = true;
   if (cancelControlReview) cancelControlReview();
   controlProjection = null;
   controlFresh = false;
@@ -572,7 +579,8 @@ function renderStatus() {
       for (const gap of service.gaps) list.append(element("li",
         `${observationTime(gap.observed_at)} · ${{restart: "Restart · no continuity or recovery inferred",
           configuration_generation_changed: "Configuration/route generation changed",
-          observation_gap: "Observation gap · recovery unknown"}[gap.reason] || "Coverage unknown"}`));
+          observation_gap: "Observation gap · recovery unknown",
+          history_restore: "History restored · no continuity or availability inferred"}[gap.reason] || "Coverage unknown"}`));
       details.append(list);
       card.append(details);
     }
@@ -647,7 +655,8 @@ async function openWorkspace() {
 }
 function setBusy(value) {
   busy = value;
-  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  $("history-fields").disabled = value;
   $("service-form").setAttribute("aria-busy", String(value));
   $("workspace").setAttribute("aria-busy", String(value));
   for (const fieldset of $("service-form").querySelectorAll("fieldset")) fieldset.disabled = value || Boolean(snapshot?.unavailable || configurationConflict);
@@ -663,6 +672,88 @@ function setBusy(value) {
 }
 $("control-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("control", true); });
 $("status-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("status", true); });
+function historyResult(text, error = false) {
+  $("history-result").textContent = text;
+  $("history-result").hidden = false;
+  $("history-result").classList.toggle("nx-note-error", error);
+}
+function historyError(error) {
+  return ({
+    history_backup_unavailable: "No verified history backup is available. Existing stored evidence was not reset.",
+    history_backup_rejected: "Backup is invalid, expired by clock policy, or belongs to another installation. No repair was applied.",
+    history_preview_changed: "History or configuration changed. Validate a new preview; no automatic retry.",
+    history_preview_expired: "Review expired. Validate the backup again; no automatic retry.",
+    history_preview_required: "A current signed-in preview is required. No repair was confirmed.",
+    history_installation_changed: "Installation identity or key changed. Repair is held; reopen protected management with matching state before reviewing again.",
+    history_evidence_capacity_reached: "Private recovery archive capacity is full. No evidence was deleted; repair is held.",
+    history_evidence_requires_manual_custody: "Unexpected pending evidence requires qualified recovery. Nothing was automatically removed."
+  })[error.message] || "Repair outcome is not confirmed. Refresh evidence before reviewing again; do not automatically repeat a confirmation.";
+}
+$("history-export").addEventListener("click", async () => {
+  if (busy) return;
+  $("history-result").hidden = true;
+  setBusy(true);
+  let url;
+  try {
+    const value = await api("/api/history/backup", "POST", {});
+    url = URL.createObjectURL(new Blob([JSON.stringify(value)], {type: "application/json"}));
+    const link = element("a");
+    link.href = url; link.download = "nexus-history.nxbak";
+    document.body.append(link); link.click(); link.remove();
+    historyResult("Encrypted backup download requested. Keep it with this installation's identity/key backup; this is diagnostic metadata only.");
+  } catch (error) { historyResult(historyError(error), true); }
+  finally { if (url) setTimeout(() => URL.revokeObjectURL(url), 1000); setBusy(false); }
+});
+$("history-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  $("history-result").hidden = true;
+  setBusy(true);
+  historyPreview = null;
+  try {
+    const file = $("history-file").files[0];
+    if (!file || file.size > 6 * 1024 * 1024) throw new Error("history_backup_rejected");
+    let backup;
+    try { backup = JSON.parse(await file.text()); } catch (_) { throw new Error("history_backup_rejected"); }
+    const value = await api("/api/history/preview", "POST", {backup});
+    historyPreview = value.preview_token;
+    $("history-review").replaceChildren(
+      element("p", `${value.services} service${value.services === 1 ? "" : "s"} · ${value.samples} retained sample${value.samples === 1 ? "" : "s"} · ${value.incidents} incident${value.incidents === 1 ? "" : "s"}`),
+      element("p", `Backup saved: ${observationTime(value.backup_saved_at)} · ${value.expired_samples} expired samples excluded`),
+      element("p", `${value.preserved_files} existing files will be preserved · ${value.archive_slots_left} recovery archive slots available`),
+      element("p", `Service identities: ${(value.service_names || []).join(", ") || "none retained"}`, "nx-muted"));
+    $("history-confirm").disabled = false;
+    $("history-dialog").showModal();
+    $("history-cancel").focus();
+  } catch (error) { historyResult(historyError(error), true); setBusy(false); }
+});
+async function cancelHistory() {
+  historyPreview = null;
+  $("history-dialog").close();
+  try { await api("/api/history/cancel", "POST", {}); }
+  catch (_) { /* Local capability discarded; server preview still expires/binds session. */ }
+  setBusy(false);
+  $("history-preview").focus();
+  historyResult("Repair cancelled. No replacement was requested.");
+}
+$("history-cancel").addEventListener("click", cancelHistory);
+$("history-dialog").addEventListener("cancel", (event) => { event.preventDefault(); cancelHistory(); });
+$("history-confirm").addEventListener("click", async () => {
+  if (!historyPreview || $("history-confirm").disabled) return;
+  const token = historyPreview;
+  historyPreview = null;
+  $("history-confirm").disabled = true;
+  try {
+    await api("/api/history/confirm", "POST", {preview_token: token});
+    $("history-dialog").close();
+    $("history-form").reset();
+    await refresh();
+    historyResult("History restored as historical only; displaced evidence preserved privately. No runtime action was sent.");
+  } catch (error) {
+    $("history-dialog").close();
+    historyResult(historyError(error), true);
+  } finally { setBusy(false); $("history-preview").focus(); }
+});
 $("advanced").addEventListener("change", () => {
   try { localStorage.setItem("nexus.management.advanced", String($("advanced").checked)); } catch (_) {}
   showAdvanced();

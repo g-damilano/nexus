@@ -1,0 +1,63 @@
+--- a/src/nexus/management/history_recovery.py
++++ b/src/nexus/management/history_recovery.py
+@@ -52,9 +52 @@
+-        key_raw = self.store._read_file(state.key_path, 1024)
+-        identity_raw = self.store._read_file(state.identity_path, 1024)
+-        key = key_raw.strip()
+-        if identity_raw.decode().strip() != self.store.identity:
+-            raise ControlError(409, "history_installation_changed")
+-        self._installation = self._installation_fingerprint()
+-        if (self._installation[0][1] != hashlib.sha256(identity_raw).hexdigest()
+-                or self._installation[1][1] != hashlib.sha256(key_raw).hexdigest()):
+-            raise ControlError(409, "history_installation_changed")
++        key = state.key_path.read_bytes().strip()
+@@ -73,14 +64,0 @@
+-    @staticmethod
+-    def _identity(path):
+-        info = path.stat()
+-        return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+-
+-    def _installation_fingerprint(self):
+-        return [(self._identity(path), hashlib.sha256(
+-            self.store._read_file(path, 1024)).hexdigest())
+-            for path in (self.state.identity_path, self.state.key_path)]
+-
+-    def _check_installation(self):
+-        if self._installation_fingerprint() != self._installation:
+-            raise ControlError(409, "history_installation_changed")
+-
+@@ -88 +65,0 @@
+-        self._check_installation()
+@@ -103,2 +80,5 @@
+-        fingerprint = dict(main=None if main is None else (self._identity(self.store.path),
+-            hashlib.sha256(main).hexdigest()), pending=[(p.name, self._identity(p),
++        def identity(path):
++            info = path.stat()
++            return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
++        fingerprint = dict(main=None if main is None else (identity(self.store.path),
++            hashlib.sha256(main).hexdigest()), pending=[(p.name, identity(p),
+@@ -106 +86 @@
+-            archives=[(p.name, self._identity(p)) for p in archives],
++            archives=[(p.name, identity(p)) for p in archives],
+@@ -115 +94,0 @@
+-                self._check_installation()
+@@ -174 +153 @@
+-            scratch = ServiceDiagnostics(None, clock=lambda: now,
++            scratch = ServiceDiagnostics(None, clock=self.diagnostics.clock,
+@@ -188 +166,0 @@
+-                    custody_fingerprint=fingerprint,
+@@ -201,8 +179 @@
+-                    self._check_installation()
+-                    current = self.store._read()
+-                    current_main = None if current is None else (
+-                        self._identity(self.store.path), hashlib.sha256(current).hexdigest())
+-                    if (current_main != fingerprint["main"]
+-                            or self.configuration.snapshot()["revision"] != fingerprint["configuration"]
+-                            or hashlib.sha256(_json(self.diagnostics._export_records())).hexdigest() != fingerprint["memory"]
+-                            or self.diagnostics._epoch != fingerprint["epoch"]):
++                    if self.store._read() != main or self.configuration.snapshot()["revision"] != fingerprint["configuration"]:
+@@ -213,3 +184 @@
+-                        expected = next(item for item in fingerprint["pending"] if item[0] == path.name)
+-                        if (self.store._read_file(path, self.store.MAX_BYTES) != raw
+-                                or self._identity(path) != expected[1]):
++                        if self.store._read_file(path, self.store.MAX_BYTES) != raw:

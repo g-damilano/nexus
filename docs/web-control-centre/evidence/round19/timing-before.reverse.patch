@@ -1,0 +1,32 @@
+--- a/src/nexus/management/history_recovery.py
++++ b/src/nexus/management/history_recovery.py
+@@ -52,9 +52 @@
+-        key_raw = self.store._read_file(state.key_path, 1024)
+-        identity_raw = self.store._read_file(state.identity_path, 1024)
+-        key = key_raw.strip()
+-        if identity_raw.decode().strip() != self.store.identity:
+-            raise ControlError(409, "history_installation_changed")
+-        self._installation = self._installation_fingerprint()
+-        if (self._installation[0][1] != hashlib.sha256(identity_raw).hexdigest()
+-                or self._installation[1][1] != hashlib.sha256(key_raw).hexdigest()):
+-            raise ControlError(409, "history_installation_changed")
++        key = state.key_path.read_bytes().strip()
+@@ -78,9 +69,0 @@
+-    def _installation_fingerprint(self):
+-        return [(self._identity(path), hashlib.sha256(
+-            self.store._read_file(path, 1024)).hexdigest())
+-            for path in (self.state.identity_path, self.state.key_path)]
+-
+-    def _check_installation(self):
+-        if self._installation_fingerprint() != self._installation:
+-            raise ControlError(409, "history_installation_changed")
+-
+@@ -88 +70,0 @@
+-        self._check_installation()
+@@ -115 +96,0 @@
+-                self._check_installation()
+@@ -174 +155 @@
+-            scratch = ServiceDiagnostics(None, clock=lambda: now,
++            scratch = ServiceDiagnostics(None, clock=self.diagnostics.clock,
+@@ -201 +181,0 @@
+-                    self._check_installation()

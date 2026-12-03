@@ -37,7 +37,7 @@ class DiagnosticHistoryStore:
     MAX_BYTES = 4 * 1024 * 1024
     MAX_SERVICES, MAX_HISTORY, MAX_INCIDENTS, MAX_GAPS = 128, 64, 32, 16
     RETENTION_SECONDS = 7 * 24 * 60 * 60
-    GAP_REASONS = {"restart", "configuration_generation_changed", "observation_gap"}
+    GAP_REASONS = {"restart", "configuration_generation_changed", "observation_gap", "history_restore"}
 
     def __init__(self, state, *, clock=time.time):
         self.directory = Path(state.directory).absolute() / "diagnostic-history"
@@ -49,22 +49,26 @@ class DiagnosticHistoryStore:
         self._last_saved_at = 0
 
     def _read(self):
-        _unlinked(self.path)
+        return self._read_file(self.path, self.MAX_BYTES)
+
+    @staticmethod
+    def _read_file(path, maximum):
+        _unlinked(path)
         try:
-            info = self.path.stat()
+            info = path.stat()
         except FileNotFoundError:
             return None
         if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
-                or info.st_size > self.MAX_BYTES
+                or info.st_size > maximum
                 or os.name != "nt" and (info.st_uid != os.getuid() or info.st_mode & 0o077)):
             raise HistoryError("history_file_rejected")
-        _private_permissions(self.path)
+        _private_permissions(path)
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
-        with os.fdopen(os.open(self.path, flags), "rb") as stream:
+        with os.fdopen(os.open(path, flags), "rb") as stream:
             if not os.path.samestat(info, os.fstat(stream.fileno())):
                 raise HistoryError("history_file_changed")
-            raw = stream.read(self.MAX_BYTES + 1)
-        if len(raw) > self.MAX_BYTES:
+            raw = stream.read(maximum + 1)
+        if len(raw) > maximum:
             raise HistoryError("history_file_rejected")
         return raw
 

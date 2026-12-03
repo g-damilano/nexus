@@ -22,6 +22,7 @@ from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
 from .service_control import ControlError, ManagedServiceControl
 from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
+from .history_recovery import HistoryRecovery
 
 
 COOKIE = "nexus_management_session"
@@ -252,6 +253,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
         csrf = secrets.token_urlsafe(32)
         # One operator session for this minimal local management flow.
         manager.sessions.clear()
+        if hasattr(manager, "history_recovery"):
+            manager.history_recovery.cancel()
         manager.sessions[hashlib.sha256(raw.encode()).hexdigest()] = (time.time() + SESSION_SECONDS, csrf)
         return web.json_response({"authenticated": True, "csrf": csrf, "session": raw})
 
@@ -261,6 +264,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     async def logout(request):
         raw = request.headers.get(SESSION_HEADER, "")
         manager.sessions.pop(hashlib.sha256(raw.encode()).hexdigest(), None)
+        if hasattr(manager, "history_recovery"):
+            manager.history_recovery.cancel()
         return web.json_response({"authenticated": False})
 
     async def inventory(request):
@@ -359,6 +364,39 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     async def service_status(request):
         return web.json_response(manager.service_status())
 
+    def recovery():
+        if not hasattr(manager, "history_recovery"):
+            manager.history_recovery = HistoryRecovery(state, manager.diagnostics, manager.store)
+        return manager.history_recovery
+
+    async def history_backup(request):
+        if await _json(request) != {}:
+            raise ValueError
+        return web.json_response(recovery().backup(), headers={
+            "Content-Disposition": 'attachment; filename="nexus-history.nxbak"'})
+
+    async def history_preview(request):
+        if request.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
+            raise web.HTTPUnsupportedMediaType(text="Compressed backups are not accepted.")
+        body = await _json(request.clone(client_max_size=HistoryRecovery.MAX_TRANSFER + 1024))
+        if set(body) != {"backup"}:
+            raise ValueError
+        operator = hashlib.sha256(request.headers[SESSION_HEADER].encode()).hexdigest()
+        return web.json_response(recovery().preview(body["backup"], operator))
+
+    async def history_confirm(request):
+        body = await _json(request)
+        if set(body) != {"preview_token"}:
+            raise ValueError
+        operator = hashlib.sha256(request.headers[SESSION_HEADER].encode()).hexdigest()
+        return web.json_response(recovery().confirm(body["preview_token"], operator))
+
+    async def history_cancel(request):
+        if await _json(request) != {}:
+            raise ValueError
+        recovery().cancel()
+        return web.json_response({"cancelled": True, "runtime_applied": False})
+
     async def service_control(request):
         return web.json_response(manager.control.snapshot())
 
@@ -429,6 +467,10 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     app.router.add_get("/api/accounts", accounts)
     app.router.add_put("/api/accounts", save_accounts)
     app.router.add_get("/api/status", service_status)
+    app.router.add_post("/api/history/backup", history_backup)
+    app.router.add_post("/api/history/preview", history_preview)
+    app.router.add_post("/api/history/confirm", history_confirm)
+    app.router.add_post("/api/history/cancel", history_cancel)
     app.router.add_get("/api/service-control", service_control)
     app.router.add_post("/api/service-control/plan", plan_control)
     app.router.add_post("/api/service-control/action", act_control)
