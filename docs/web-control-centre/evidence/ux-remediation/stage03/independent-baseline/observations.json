@@ -1,0 +1,480 @@
+{
+  "scope": "Actual installed synthetic stage03 baseline, not candidate acceptance",
+  "baseline": "975e539882db45ca525b9259f2e649f766500b1f",
+  "wheel_sha256": "24809ada002b61c7c064ce682ac778c38cb4a52562eeb26d31ffc72d3d637fd4",
+  "metadata_limit": "Package matches975; wheel old server:main metadata is not identical975 bootstrap:main artifact",
+  "final_frozen_sources": {
+    "scripts/management_ux_stage03_review_browser.py": "04d9d1f7e2fc0143dd364874b0b3f990a9754a503d04e30cbb26cc9749128f4a",
+    "tests/test_management_ux_stage03_review.py": "70371fa80d2ab007fc94579b219dea363fa06d68c6928d4d08f09a6775058b74"
+  },
+  "installed_package_and_shared_seams_unchanged_after": true,
+  "runs": {
+    "navigation": {
+      "results": {
+        "focused_single_editor": false,
+        "status_library_back_resume_exact_draft": null,
+        "rejected_incompatible_and_cancel_keep_draft": true,
+        "explicit_discard_exact_origin": true,
+        "search_enter_never_saves": false,
+        "navigation_has_no_mutation": true
+      },
+      "facts": {
+        "focused_single_editor": {
+          "one_form": true,
+          "editor_visible": true,
+          "overview_hidden": false,
+          "unrelated_forms_hidden_unfocusable": true,
+          "one_submit_handler": true
+        },
+        "status_library_back_resume_exact_draft": {
+          "status_observed": true,
+          "after_status": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "library_observed": true,
+          "after_library": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "back_observed": false,
+          "after_back": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "resume_observed": false,
+          "resume_exact_editor_focus": false,
+          "after_resume": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "rejected_incompatible_and_cancel_keep_draft": {
+          "incompatible_decision_observed": true,
+          "after_incompatible": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "cancel_decision_observed": true,
+          "after_cancel": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "explicit_discard_exact_origin": {
+          "discard_decision_observed": true,
+          "draft_cleared": true,
+          "editor_hidden": true,
+          "exact_origin_focus": true,
+          "saved_bytes_unchanged": true
+        },
+        "navigation_has_no_mutation": {
+          "no_non_auth_mutation": true,
+          "no_runtime_action": true,
+          "no_storage_url_console_leak": true
+        },
+        "search_enter_never_saves": {
+          "native_enter_dispatched": true,
+          "no_service_mutation": false,
+          "observed_save_count": 1,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 200
+            }
+          ],
+          "saved_bytes_unchanged": false,
+          "after_enter": null
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [
+        "status_library_back_resume_exact_draft"
+      ],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "failed-save": {
+      "results": {
+        "failed_save_refresh_preserves_without_retry": true
+      },
+      "facts": {
+        "failed_save_refresh_preserves_without_retry": {
+          "one_exact_save": true,
+          "after_failure": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "after_refresh": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "refresh_observed": true,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 500
+            }
+          ],
+          "observed_save_count": 1,
+          "no_retry": true,
+          "no_runtime_action": true,
+          "real_server_500": true,
+          "saved_bytes_unchanged": true,
+          "no_false_saved_message": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "conflict": {
+      "results": {
+        "real_409_preserved_and_fenced_without_retry": true
+      },
+      "facts": {
+        "real_409_preserved_and_fenced_without_retry": {
+          "one_exact_save": true,
+          "after_failure": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "after_refresh": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "refresh_observed": true,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 409
+            }
+          ],
+          "observed_save_count": 1,
+          "no_retry": true,
+          "no_runtime_action": true,
+          "real_server_409": true,
+          "save_fenced": true,
+          "truthful_hold": true,
+          "latest_bytes_unchanged": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "auth": {
+      "results": {
+        "expiry_clears_protected_draft_secrets_preview_with_notice": false
+      },
+      "facts": {
+        "expiry_clears_protected_draft_secrets_preview_with_notice": {
+          "preview_existed": true,
+          "preview_cleared": true,
+          "secrets_cleared": true,
+          "signedout_protected_values_cleared": false,
+          "loss_notice": false,
+          "no_storage_url_console_leak": true,
+          "actual_401": true,
+          "no_draft_after_reauth": false,
+          "no_replay": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "cleanup": {
+      "results": {
+        "direct_retained_stop_during_failed_reads": true,
+        "back_stop_resume_preserves_exact_draft": null
+      },
+      "facts": {
+        "direct_retained_stop_during_failed_reads": {
+          "back_observed": false,
+          "after_back": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "stop_visible_enabled_exact": true,
+          "hidden_stop_rejected": true,
+          "cancel_no_action": true,
+          "cancel_exact_stop_focus": true,
+          "resume_observed": false,
+          "resume_exact_editor_focus": false,
+          "after_resume": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "back_stop_resume_preserves_exact_draft": {
+          "back_observed": false,
+          "after_back": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "stop_visible_enabled_exact": true,
+          "hidden_stop_rejected": true,
+          "cancel_no_action": true,
+          "cancel_exact_stop_focus": true,
+          "resume_observed": false,
+          "resume_exact_editor_focus": false,
+          "after_resume": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [
+        "back_stop_resume_preserves_exact_draft"
+      ],
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    }
+  },
+  "private_hashes": {
+    "initial/navigation": {
+      "expected_observed": "5a2416245b39e2e52326c22348535640d0f3e1da00d1cd34949c952daf557192",
+      "guard_report": "17747387705a4c05521ec4e23c04d40e4aadffc77bdd0c85da37aed231af2a0a",
+      "CLI": "84e6d5d0f0f93933d9584180751b2f6a0737f4c744462d09fa0dd79963d35473"
+    },
+    "initial/failed-save": {
+      "expected_observed": "86307fc95540cb117727d9707e75b2c82780e43c1d21d4c126563d21f1835784",
+      "guard_report": "288cc213bc1301cdea09fbc4c314de38afca4497b654654e87cc686888da9958",
+      "CLI": "a297bd46c7296609d6e6679f0422b19c8709db7711708b14cb8ed0c40fbe247d"
+    },
+    "initial/conflict": {
+      "expected_observed": "4303d7a5d43fd90774a25292da1d30d219b6066fb30fbb66a2ae8ebcc372297c",
+      "guard_report": "88163a188fe4b54a9a38e4779b163fc6946dd83af8336c01121ce89d3f99f08f",
+      "CLI": "a9c0efdd0dd27a3e794814e43799c1d4fcf02fb1f5a76f170bbd096d430358b8"
+    },
+    "initial/auth": {
+      "expected_observed": "9a8a2fdde9175d77c5c02aeaf37334aa99109992b47c18baf7c70485dfdb5399",
+      "guard_report": "fe72cc77b6ee501f1afb14144805dd8e20d72ed290cc51cdfeb8c3ca8eac386e",
+      "CLI": "539cc7ea18a81c753983b54dd5274b6d6762027affe721f010cc3a8c624bbc15"
+    },
+    "initial/cleanup": {
+      "expected_observed": "98835bd0ba66e5287f5da18f790f5918f1d2e6355146d56aa966885d89c19ad4",
+      "guard_report": "d1ec289e58610dd88cb6e09f05bdb2c0ee0a433041c75cf6f5780fe30e23e8f2",
+      "CLI": "24cccd4085406e5aa63b991cd7be83fb5c7c31f0c009006e7a6c4054a2dd9583"
+    },
+    "final/navigation": {
+      "expected_observed": "90fc21eccfa55bc1178b1d7016c6a59f0e8cd5a71089067ea2a3e319f27193fd",
+      "guard_report": "17747387705a4c05521ec4e23c04d40e4aadffc77bdd0c85da37aed231af2a0a",
+      "CLI": "9f262b44531856cd347589f9a1bd356c7e458468ea18af4ab69432716c3f9974"
+    },
+    "final/failed-save": {
+      "expected_observed": "1f9b3fde88535e48030db761d66687434bacc50a1ed52e9911abec8a13db46a1",
+      "guard_report": "288cc213bc1301cdea09fbc4c314de38afca4497b654654e87cc686888da9958",
+      "CLI": "9744565172bd33e5b8e3629d8ced52cc6024639f4e2ece2d6b1d97a1f11699d2"
+    },
+    "final/conflict": {
+      "expected_observed": "bd8d6b29f40a6af661ef796fdf1db986b64b5669074273f2b5d50fac0ddf8027",
+      "guard_report": "88163a188fe4b54a9a38e4779b163fc6946dd83af8336c01121ce89d3f99f08f",
+      "CLI": "e1eaebe63e4b835924d4aca9847faacfd0b70b829661107dd90f7e5ac2cd94a5"
+    },
+    "final/auth": {
+      "expected_observed": "9a8a2fdde9175d77c5c02aeaf37334aa99109992b47c18baf7c70485dfdb5399",
+      "guard_report": "fe72cc77b6ee501f1afb14144805dd8e20d72ed290cc51cdfeb8c3ca8eac386e",
+      "CLI": "8c832df4429f2f43aa17c0f306156f43f66a67f693ee65bdcec833848daa220f"
+    },
+    "final/cleanup": {
+      "expected_observed": "98835bd0ba66e5287f5da18f790f5918f1d2e6355146d56aa966885d89c19ad4",
+      "guard_report": "d1ec289e58610dd88cb6e09f05bdb2c0ee0a433041c75cf6f5780fe30e23e8f2",
+      "CLI": "1c8778a63d16742eb9cca2fcc3a755aa667161fe96b85781630a63e1a25c9c34"
+    }
+  },
+  "initial_results_retained": {
+    "navigation": {
+      "focused_single_editor": false,
+      "status_library_back_resume_exact_draft": null,
+      "rejected_incompatible_and_cancel_keep_draft": true,
+      "explicit_discard_exact_origin": true,
+      "search_enter_never_saves": false,
+      "navigation_has_no_mutation": true
+    },
+    "failed-save": {
+      "failed_save_refresh_preserves_without_retry": true
+    },
+    "conflict": {
+      "real_409_preserved_and_fenced_without_retry": true
+    },
+    "auth": {
+      "expiry_clears_protected_draft_secrets_preview_with_notice": false
+    },
+    "cleanup": {
+      "direct_retained_stop_during_failed_reads": true,
+      "back_stop_resume_preserves_exact_draft": null
+    }
+  },
+  "summary": {
+    "named_cases": 11,
+    "pass": 6,
+    "fail": 3,
+    "not_run": 2
+  },
+  "pure_logs": {
+    "original33_sha256": "26a2fead977c6bc8fbf21095bbaa0ae7fcf70690b275aff26fe62315a6a478b7",
+    "final35_sha256": "af88957813e11752245b76920a7c24ebe941f57cb1278e25bfa6c86fdc4481c1"
+  },
+  "post_custody": {
+    "package_files": 92,
+    "unchanged_shared_seams": {
+      "management_control_browser.py": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+      "management_diagnostics_browser.py": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+      "management_browser_smoke.py": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+      "management_ux_stage02_review_browser.py": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+      "safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0"
+    },
+    "frozen_capacity": {
+      "scripts/management_ux_stage03_review_browser.py": "04d9d1f7e2fc0143dd364874b0b3f990a9754a503d04e30cbb26cc9749128f4a",
+      "tests/test_management_ux_stage03_review.py": "70371fa80d2ab007fc94579b219dea363fa06d68c6928d4d08f09a6775058b74"
+    }
+  }
+}

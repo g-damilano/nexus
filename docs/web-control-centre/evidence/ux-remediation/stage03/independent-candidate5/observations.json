@@ -1,0 +1,495 @@
+{
+  "status": "PASS_SCOPED_11_OF_11",
+  "commit": "ca37105942d70417f7f9653f885757679f57355b",
+  "wheel_sha256": "5007302b6f8e91c5d9acc3af0a7c347799a2f6f265536c175b37f2dc32afbc1b",
+  "source_package_before_after_unchanged": true,
+  "old_sampler_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+  "adapted_sampler_sha256": "27c2656ed72be7410e04eb70f2201ebab0538fa653fea4dbd094888943b3668a",
+  "tests_sha256": "8dc9c7078d9530cf34566e3d711dd9dd4010446f25b44c42fa359dcbd7098341",
+  "only_changed_existing_function": [
+    "navigation"
+  ],
+  "HELPERS_attempt_marker_controls_and_product_oracles_unchanged": true,
+  "case_results": {
+    "focused_single_editor": "PASS",
+    "status_library_back_resume_exact_draft": "PASS",
+    "rejected_incompatible_and_cancel_keep_draft": "PASS",
+    "explicit_discard_exact_origin": "PASS",
+    "search_enter_never_saves": "PASS",
+    "navigation_has_no_mutation": "PASS",
+    "failed_save_refresh_preserves_without_retry": "PASS",
+    "real_409_preserved_and_fenced_without_retry": "PASS",
+    "expiry_clears_protected_draft_secrets_preview_with_notice": "PASS",
+    "direct_retained_stop_during_failed_reads": "PASS",
+    "back_stop_resume_preserves_exact_draft": "PASS"
+  },
+  "runs": {
+    "navigation": {
+      "source_sha256": "27c2656ed72be7410e04eb70f2201ebab0538fa653fea4dbd094888943b3668a",
+      "facts": {
+        "focused_single_editor": {
+          "one_form": true,
+          "editor_visible": true,
+          "overview_hidden": true,
+          "unrelated_forms_hidden_unfocusable": true,
+          "one_submit_handler": true
+        },
+        "status_library_back_resume_exact_draft": {
+          "status_observed": true,
+          "after_status": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "status_return_via_resume": true,
+          "library_observed": true,
+          "after_library": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "back_observed": true,
+          "after_back": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "resume_observed": true,
+          "resume_exact_editor_focus": true,
+          "after_resume": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "rejected_incompatible_and_cancel_keep_draft": {
+          "incompatible_decision_observed": true,
+          "after_incompatible": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "cancel_decision_observed": true,
+          "after_cancel": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "explicit_discard_exact_origin": {
+          "discard_decision_observed": true,
+          "draft_cleared": true,
+          "editor_hidden": true,
+          "exact_origin_focus": true,
+          "saved_bytes_unchanged": true
+        },
+        "navigation_has_no_mutation": {
+          "no_non_auth_mutation": true,
+          "no_runtime_action": true,
+          "no_storage_url_console_leak": true
+        },
+        "search_enter_never_saves": {
+          "native_enter_dispatched": true,
+          "no_service_mutation": true,
+          "observed_save_count": 0,
+          "observed_service_HTTP": [],
+          "saved_bytes_unchanged": true,
+          "after_enter": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "results": {
+        "focused_single_editor": true,
+        "status_library_back_resume_exact_draft": true,
+        "rejected_incompatible_and_cancel_keep_draft": true,
+        "explicit_discard_exact_origin": true,
+        "search_enter_never_saves": true,
+        "navigation_has_no_mutation": true
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "browser": "Chrome/158.0.8127.89",
+      "asset_sha256": {
+        "app.js": "6942e23f2a27c7d99889dfcdac2fe8dc1e15a0411bfd2a2d8333a2956dfe75ad",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "7e9027c3c6e3f9d14c70edf3797c1476ce2064f8125139daa0d586f9c0fdeaf3",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "failed-save": {
+      "source_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+      "facts": {
+        "failed_save_refresh_preserves_without_retry": {
+          "one_exact_save": true,
+          "after_failure": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "after_refresh": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "refresh_observed": true,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 500
+            }
+          ],
+          "observed_save_count": 1,
+          "no_retry": true,
+          "no_runtime_action": true,
+          "real_server_500": true,
+          "saved_bytes_unchanged": true,
+          "no_false_saved_message": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "results": {
+        "failed_save_refresh_preserves_without_retry": true
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "browser": "Chrome/158.0.8127.89",
+      "asset_sha256": {
+        "app.js": "6942e23f2a27c7d99889dfcdac2fe8dc1e15a0411bfd2a2d8333a2956dfe75ad",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "7e9027c3c6e3f9d14c70edf3797c1476ce2064f8125139daa0d586f9c0fdeaf3",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "conflict": {
+      "source_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+      "facts": {
+        "real_409_preserved_and_fenced_without_retry": {
+          "one_exact_save": true,
+          "after_failure": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "after_refresh": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "refresh_observed": true,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 409
+            }
+          ],
+          "observed_save_count": 1,
+          "no_retry": true,
+          "no_runtime_action": true,
+          "real_server_409": true,
+          "save_fenced": true,
+          "truthful_hold": true,
+          "latest_bytes_unchanged": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "results": {
+        "real_409_preserved_and_fenced_without_retry": true
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "browser": "Chrome/158.0.8127.89",
+      "asset_sha256": {
+        "app.js": "6942e23f2a27c7d99889dfcdac2fe8dc1e15a0411bfd2a2d8333a2956dfe75ad",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "7e9027c3c6e3f9d14c70edf3797c1476ce2064f8125139daa0d586f9c0fdeaf3",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "auth": {
+      "source_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+      "facts": {
+        "expiry_clears_protected_draft_secrets_preview_with_notice": {
+          "preview_existed": true,
+          "preview_cleared": true,
+          "secrets_cleared": true,
+          "signedout_protected_values_cleared": true,
+          "loss_notice": true,
+          "no_storage_url_console_leak": true,
+          "actual_401": true,
+          "no_draft_after_reauth": true,
+          "no_replay": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "results": {
+        "expiry_clears_protected_draft_secrets_preview_with_notice": true
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "browser": "Chrome/158.0.8127.89",
+      "asset_sha256": {
+        "app.js": "6942e23f2a27c7d99889dfcdac2fe8dc1e15a0411bfd2a2d8333a2956dfe75ad",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "7e9027c3c6e3f9d14c70edf3797c1476ce2064f8125139daa0d586f9c0fdeaf3",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    },
+    "cleanup": {
+      "source_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+      "facts": {
+        "direct_retained_stop_during_failed_reads": {
+          "back_observed": true,
+          "after_back": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "stop_visible_enabled_exact": true,
+          "hidden_stop_rejected": true,
+          "cancel_no_action": true,
+          "cancel_exact_stop_focus": true,
+          "resume_observed": true,
+          "resume_exact_editor_focus": true,
+          "after_resume": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "back_stop_resume_preserves_exact_draft": {
+          "back_observed": true,
+          "after_back": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "stop_visible_enabled_exact": true,
+          "hidden_stop_rejected": true,
+          "cancel_no_action": true,
+          "cancel_exact_stop_focus": true,
+          "resume_observed": true,
+          "resume_exact_editor_focus": true,
+          "after_resume": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "results": {
+        "direct_retained_stop_during_failed_reads": true,
+        "back_stop_resume_preserves_exact_draft": true
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "browser": "Chrome/158.0.8127.89",
+      "asset_sha256": {
+        "app.js": "6942e23f2a27c7d99889dfcdac2fe8dc1e15a0411bfd2a2d8333a2956dfe75ad",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "7e9027c3c6e3f9d14c70edf3797c1476ce2064f8125139daa0d586f9c0fdeaf3",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      }
+    }
+  },
+  "private_hashes": {
+    "navigation": {
+      "expected_observed": "df76cdacc2c7f70a044046df6e1e7ac1c4898047ab56da58a100c6f9ddf027b5",
+      "guard_report": "6be15a076ac71fe00d632476eb388daba7183f686a167d418926509a525121d7",
+      "CLI": "cfe84f9029b2b70de9dadcd3be1b79a606c57b9ae1b32a648772b0162899dda4"
+    },
+    "failed-save": {
+      "expected_observed": "f9061033c4429a14fffc9819db4baa5bee78eaab000dcab9216135a6fb76e967",
+      "guard_report": "673ea4cb0e5c657e3ba13370a88e74eef7fe71bae30744229dffae9d7567b89b",
+      "CLI": "70ce4e76bb3a6ab762e1b414c3afca193220ffda93f8910ff701c430df9750c0"
+    },
+    "conflict": {
+      "expected_observed": "37c710065501dd9917808e6837d5b8180457e2b0d65f48bf42b20f8dd7726607",
+      "guard_report": "4e43f2714a535e0731a277566e0d474fa2348bc0bece1db87262b5ad677300e1",
+      "CLI": "2cf4fbb6c033160b19424577545a677105bc27dc5502bd59901f8238fc046d18"
+    },
+    "auth": {
+      "expected_observed": "1d168ca0a49adda41f7fcc592034df4cfb8c6cb7364a089e07b6ab1e34b02ff4",
+      "guard_report": "c19063da0fcfa71a81ba4d8654cd2b5ed2bc9e0c03fa76ca7cf16a23355e1496",
+      "CLI": "00ce72b7f53de61f64f5b395c23abd43006e799d6e0cc3ca40daee6ac711bacd"
+    },
+    "cleanup": {
+      "expected_observed": "76e15ab297134cef2673811f5d852e670fcae72df3bf6271d2c7dfe4a206c98d",
+      "guard_report": "a06b34a024e96f54c5bd2dc03389e2288ab83eb8ede8124a2ea221d01bddfb2b",
+      "CLI": "2dd6b8acd695cabaa850a584a15f58d40833791a951f9aff937706f88110c492"
+    }
+  },
+  "retained_failed_attempts": [
+    {
+      "meaning": "DevToolsActivePort PermissionError before UI execution",
+      "private_log_sha256": "e51ef550e9490f16cb6db64701bc55fcf12d01ce84e5829300487013ef4fcfc3"
+    },
+    {
+      "meaning": "DevToolsActivePort PermissionError before UI execution",
+      "private_log_sha256": "ecfe1558f88a096dd9890dcf9669750bf0aa511e6c71f88f15bfdeeccb96c734"
+    },
+    {
+      "meaning": "Frozen a617 sampler hits hidden editor-import after correct Status->Control overview; locator failure",
+      "private_log_sha256": "c85c45909ccd63babf6b88d99ddf55ca33d3acc5d2560b9c33e9b910e46a827f"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "not_run": 0
+  },
+  "locator_adaptation": "Only when editor is actually hidden after Control, activate actual visible Resume, require strict observed activation plus exact draft equality and visible editor before using editor-import. No direct render/view manipulation, authority change or relaxed assertion.",
+  "limits": [
+    "Independent actual installed synthetic subset, not producer narrative or actual live VPN.",
+    "Mixed source custody: navigation alone uses justified locator-only27c adaptation; other five results use frozena617.",
+    "No repeat of unchanged pure37 or actual15 JS canaries; byte/AST equality proves those controls retained.",
+    "No genuine zoom/full accessibility/human/native-method/stage03 publication or closure claim.",
+    "Raw credentials/state/profiles/console/private logs remain outside repository; facts are synthetic allowlisted values."
+  ]
+}
