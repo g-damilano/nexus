@@ -14,6 +14,8 @@ let controlFresh = false;
 let configurationConflict = false;
 let cancelControlReview = null;
 let historyPreview = null;
+let archiveExport = null;
+let archivePreview = null;
 let draft = null;
 let busy = false;
 let importRefreshPending = false;
@@ -57,6 +59,7 @@ function message(text, error = false) {
   $("message").classList.toggle("nx-note-error", error);
 }
 function signedOut() {
+  clearArchiveReview();
   if ($("history-dialog").open) $("history-dialog").close();
   historyPreview = null;
   $("history-form").reset();
@@ -655,7 +658,9 @@ async function openWorkspace() {
 }
 function setBusy(value) {
   busy = value;
-  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  $("archive-fields").disabled = value;
+  for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
   $("history-fields").disabled = value;
   $("service-form").setAttribute("aria-busy", String(value));
   $("workspace").setAttribute("aria-busy", String(value));
@@ -689,6 +694,110 @@ function historyError(error) {
     history_evidence_requires_manual_custody: "Unexpected pending evidence requires qualified recovery. Nothing was automatically removed."
   })[error.message] || "Repair outcome is not confirmed. Refresh evidence before reviewing again; do not automatically repeat a confirmation.";
 }
+function clearArchiveReview() {
+  archiveExport = null; archivePreview = null;
+  if ($("archive-dialog").open) $("archive-dialog").close();
+  $("archive-form").reset(); $("archive-form").hidden = true;
+  $("archive-items").replaceChildren(); $("archive-review").replaceChildren();
+  $("archive-selected").textContent = "";
+  $("archive-result").textContent = ""; $("archive-result").hidden = true;
+}
+function archiveResult(text, error = false) {
+  $("archive-result").textContent = text; $("archive-result").hidden = false;
+  $("archive-result").classList.toggle("nx-note-error", error);
+}
+function archiveError(error) {
+  return ({
+    archive_id_rejected: "Archive identity is not supported. No removal was requested.",
+    archive_custody_held: "Unknown, unsafe or unreadable archive evidence is held. Nothing was automatically removed; qualified custody is required.",
+    archive_changed: "Archive evidence changed. Review the archive list and download again; no automatic retry.",
+    archive_review_required: "A current signed-in export and review are required. Start again from the archive list.",
+    archive_review_expired: "Archive review expired. Download and review again; no automatic retry.",
+    archive_saved_copy_acknowledgement_required: "Confirm that you saved the encrypted download before reviewing removal.",
+    history_installation_changed: "Installation identity or key changed. Archive custody is held."
+  })[error.message] || "Archive removal outcome is not confirmed. Review the archive list; do not automatically repeat confirmation.";
+}
+function downloadJson(value, filename) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value)], {type: "application/json"}));
+  const link = element("a"); link.href = url; link.download = filename;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function loadArchives() {
+  archiveExport = null; archivePreview = null;
+  $("history-result").hidden = true;
+  $("archive-form").reset(); $("archive-form").hidden = true;
+  const value = await api("/api/history/archives/list", "POST", {});
+  $("archive-items").replaceChildren();
+  for (const row of value.archives) {
+    const panel = element("div", null, "nx-stack");
+    panel.append(element("p", `${observationTime(row.saved_at)} · ${row.bytes} encrypted bytes`, "nx-muted"));
+    panel.append(element("p", `Archive: ${row.archive_id}`, "nx-muted"));
+    const button = element("button", "Download encrypted evidence", "nx-btn");
+    button.type = "button"; button.dataset.archiveId = row.archive_id;
+    button.addEventListener("click", () => exportArchive(row.archive_id));
+    panel.append(button); $("archive-items").append(panel);
+  }
+  archiveResult(`${value.archives.length} of ${value.capacity} local archive slots used. Nothing is automatically deleted.`);
+}
+$("archive-list").addEventListener("click", async () => {
+  if (busy) return; setBusy(true);
+  try { await loadArchives(); }
+  catch (error) { clearArchiveReview(); archiveResult(archiveError(error), true); }
+  finally { setBusy(false); }
+});
+async function exportArchive(id) {
+  if (busy) return; setBusy(true);
+  archiveExport = null; archivePreview = null;
+  $("archive-form").reset(); $("archive-form").hidden = true;
+  try {
+    const value = await api("/api/history/archives/export", "POST", {archive_id: id});
+    downloadJson(value.download, `nexus-evidence-${id}.nxevidence`);
+    archiveExport = value.export_token;
+    $("archive-selected").textContent = `Downloaded archive ${id}. Save and retain the file before continuing. Export review expires after five minutes.`;
+    $("archive-form").hidden = false;
+    archiveResult("Encrypted evidence download requested. No local archive has been removed.");
+  } catch (error) { archiveResult(archiveError(error), true); }
+  finally { setBusy(false); }
+}
+$("archive-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy || !archiveExport || !$("archive-saved").checked) return;
+  setBusy(true); $("archive-result").hidden = true;
+  const token = archiveExport; archiveExport = null;
+  try {
+    const value = await api("/api/history/archives/preview", "POST",
+      {export_token: token, saved_copy_confirmed: true});
+    archivePreview = value.preview_token;
+    $("archive-review").replaceChildren(
+      element("p", `Archive: ${value.archive_id}`, "nx-muted"),
+      element("p", `${value.bytes} encrypted bytes · preserved ${observationTime(value.saved_at)}`),
+      element("p", `SHA-256: ${value.sha256}`, "nx-muted"));
+    $("archive-confirm").disabled = false;
+    $("archive-dialog").showModal(); $("archive-cancel").focus();
+  } catch (error) { archiveResult(archiveError(error), true); setBusy(false); }
+});
+async function cancelArchive() {
+  archivePreview = null; archiveExport = null; $("archive-dialog").close();
+  $("archive-form").reset(); $("archive-form").hidden = true;
+  try { await api("/api/history/cancel", "POST", {}); } catch (_) { /* Never replay. */ }
+  setBusy(false); $("archive-list").focus();
+  archiveResult("Removal cancelled. Local archive kept.");
+}
+$("archive-cancel").addEventListener("click", cancelArchive);
+$("archive-dialog").addEventListener("cancel", event => { event.preventDefault(); cancelArchive(); });
+$("archive-confirm").addEventListener("click", async () => {
+  if (!archivePreview || $("archive-confirm").disabled) return;
+  const token = archivePreview; archivePreview = null;
+  $("archive-confirm").disabled = true; $("archive-dialog").close();
+  $("archive-form").reset(); $("archive-form").hidden = true;
+  try {
+    await api("/api/history/archives/confirm", "POST", {preview_token: token});
+    await loadArchives();
+    archiveResult("Selected local archive removed. Keep your encrypted download. History and VPN runtime were not changed.");
+  } catch (error) { archiveResult(archiveError(error), true); }
+  finally { setBusy(false); $("archive-list").focus(); }
+});
 $("history-export").addEventListener("click", async () => {
   if (busy) return;
   $("history-result").hidden = true;

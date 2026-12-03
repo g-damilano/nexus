@@ -1,0 +1,19 @@
+--- a/src/nexus/management/archive_custody.py
++++ b/src/nexus/management/archive_custody.py
+@@ -55,4 +55 @@
+-        if (type(value) is not dict
+-                or set(value) != {"schema", "kind", "instance", "saved_at", "custody_fingerprint",
+-                                  "main", "pending", "memory"}
+-                or type(value.get("schema")) is not int or value["schema"] != 1
++        if (type(value) is not dict or value.get("schema") != 1
+@@ -61,3 +57,0 @@
+-                or type(value.get("custody_fingerprint")) is not dict
+-                or value.get("main") is not None and type(value["main"]) is not str
+-                or type(value.get("pending")) is not list or type(value.get("memory")) is not list
+@@ -150,6 +143,0 @@
+-                # Authentication can be costly. Recheck after it, not only
+-                # before decryption, and bind the exact inode being removed.
+-                if self._inventory() != plan["entries"]:
+-                    raise ControlError(409, "archive_changed")
+-                if not 0 <= self._tick() - plan["tick"] < self.recovery.PREVIEW_SECONDS:
+-                    raise ControlError(409, "archive_review_expired")

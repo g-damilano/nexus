@@ -121,6 +121,21 @@
             </fieldset>
           </form>
           <p id="history-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          <section class="nx-stack" aria-labelledby="archive-title">
+            <h3 id="archive-title">Preserved recovery archives</h3>
+            <p class="nx-muted">Nothing is automatically deleted. To free one of the three local slots, download its encrypted evidence, save a copy, then explicitly review removal of that local archive. This evidence is not a history restore backup. Keep this installation's matching identity and key separately; the server cannot verify that your downloaded copy was saved.</p>
+            <button id="archive-list" class="nx-btn" type="button">Review preserved archives</button>
+            <div id="archive-items" class="nx-stack"></div>
+            <form id="archive-form" class="nx-form nx-stack" hidden>
+              <fieldset id="archive-fields" class="nx-stack">
+                <legend>Keep evidence before freeing capacity</legend>
+                <p id="archive-selected" class="nx-muted"></p>
+                <label class="nx-row"><input id="archive-saved" type="checkbox" required> I saved the encrypted evidence download and will retain it with the matching installation identity/key.</label>
+                <button id="archive-preview" class="nx-btn" type="submit">Review removal of this local archive</button>
+              </fieldset>
+            </form>
+            <p id="archive-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          </section>
         </details>
       </section>
       <section id="advanced-panel" class="nx-panel nx-stack" aria-labelledby="advanced-title" hidden>
@@ -142,6 +157,12 @@
     <p id="history-review-help" class="nx-muted">This replaces diagnostic history only and preserves displaced bytes privately. Imported samples remain historical. Review expires after 60 seconds; new observations or configuration changes invalidate it. No VPN action is sent.</p>
     <div id="history-review" class="nx-stack"></div>
     <div class="nx-row"><button id="history-cancel" class="nx-btn" type="button">Cancel repair</button><button id="history-confirm" class="nx-btn nx-btn-danger" type="button">Preserve evidence and restore history</button></div>
+  </dialog>
+  <dialog id="archive-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="archive-review-title" aria-describedby="archive-review-help">
+    <h2 id="archive-review-title">Remove one local evidence archive?</h2>
+    <p id="archive-review-help">This permanently removes only the selected local encrypted archive. Your download is not verified by the server. Cancel if you have not saved it. Current diagnostic history, configuration and VPN runtime are not changed. Review expires after 60 seconds; there is no automatic retry.</p>
+    <div id="archive-review" class="nx-stack"></div>
+    <div class="nx-row"><button id="archive-cancel" class="nx-btn" type="button">Keep local archive</button><button id="archive-confirm" class="nx-btn nx-btn-danger" type="button">Remove this local archive</button></div>
   </dialog>
 </body>
 </html>

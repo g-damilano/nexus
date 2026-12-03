@@ -69,6 +69,8 @@ class HistoryRecovery:
 
     def cancel(self):
         self._plan = None
+        if hasattr(self, "archive_custody"):
+            self.archive_custody.cancel()
 
     @staticmethod
     def _identity(path):

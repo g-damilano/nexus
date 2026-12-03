@@ -1,0 +1,28 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_replacement_during_cipher_authentication_is_not_deleted _________
+..\..\..\Programs\Python\Python312\Lib\unittest\mock.py:1581: in __enter__
+    setattr(self.target, self.attribute, new_attr)
+E   AttributeError: 'cryptography.hazmat.bindings._rust.fernet.Fernet' object attribute 'decrypt' is read-only
+
+During handling of the above exception, another exception occurred:
+<repo>\tests\test_archive_custody.py:155: in test_replacement_during_cipher_authentication_is_not_deleted
+    with patch.object(d.recovery._evidence_cipher, "decrypt", side_effect=replace_while_authenticating):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\unittest\mock.py:1594: in __enter__
+    if not self.__exit__(*sys.exc_info()):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\unittest\mock.py:1605: in __exit__
+    delattr(self.target, self.attribute)
+E   AttributeError: 'cryptography.hazmat.bindings._rust.fernet.Fernet' object attribute 'decrypt' is read-only
+=========================== short test summary info ===========================
+FAILED <repo>\tests\test_archive_custody.py::test_replacement_during_cipher_authentication_is_not_deleted
+1 failed, 21 deselected in 6.17s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

@@ -1,0 +1,33 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+.......................................................FFF..             [100%]
+================================== FAILURES ===================================
+_______ test_review_replaced_inode_during_authentication_is_not_deleted _______
+..\round20-negative-5hwwtfyc\tests\test_archive_custody_review.py:254: in test_review_replaced_inode_during_authentication_is_not_deleted
+    assert c.archive.exists(), "Confirmation deleted a post-check replacement inode"
+E   AssertionError: Confirmation deleted a post-check replacement inode
+E   assert False
+E    +  where False = exists()
+E    +    where exists = WindowsPath('<private-test>/nexus-offline-nej5dn98/pytest/test_review_replaced_inode_dur0/instance/diagnostic-history/recovery-4f9904fdc0542a0b299b5362960acbc4.nxbak').exists
+E    +      where WindowsPath('<private-test>/nexus-offline-nej5dn98/pytest/test_review_replaced_inode_dur0/instance/diagnostic-history/recovery-4f9904fdc0542a0b299b5362960acbc4.nxbak') = namespace(state=<nexus.management.bootstrap.BootstrapState object at 0x000002A7E6D8B590>, clock=namespace(wall=1000000...0.0,"state":"coverage_lost"}],"incidents_truncated":false,"service_id":"retained"}],"saved_at":1000000.0,"schema":1}'}).archive
+__ test_review_installation_change_during_authentication_blocks_delete[key] ___
+..\round20-negative-5hwwtfyc\tests\test_archive_custody_review.py:272: in test_review_installation_change_during_authentication_blocks_delete
+    with pytest.raises(ControlError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ControlError
+_ test_review_installation_change_during_authentication_blocks_delete[identity] _
+..\round20-negative-5hwwtfyc\tests\test_archive_custody_review.py:272: in test_review_installation_change_during_authentication_blocks_delete
+    with pytest.raises(ControlError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ControlError
+=========================== short test summary info ===========================
+FAILED ..\round20-negative-5hwwtfyc\tests\test_archive_custody_review.py::test_review_replaced_inode_during_authentication_is_not_deleted
+FAILED ..\round20-negative-5hwwtfyc\tests\test_archive_custody_review.py::test_review_installation_change_during_authentication_blocks_delete[key]
+FAILED ..\round20-negative-5hwwtfyc\tests\test_archive_custody_review.py::test_review_installation_change_during_authentication_blocks_delete[identity]
+3 failed, 57 passed in 11.88s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

@@ -397,6 +397,29 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
         recovery().cancel()
         return web.json_response({"cancelled": True, "runtime_applied": False})
 
+    async def history_archives(request):
+        from .archive_custody import ArchiveCustody
+        body = await _json(request)
+        route = request.match_info["operation"]
+        fields = {"list": set(), "export": {"archive_id"},
+                  "preview": {"export_token", "saved_copy_confirmed"}, "confirm": {"preview_token"}}
+        if route not in fields or set(body) != fields[route]:
+            raise ValueError
+        owner = recovery()
+        if not hasattr(owner, "archive_custody"):
+            owner.archive_custody = ArchiveCustody(owner)
+        custody = owner.archive_custody
+        operator = hashlib.sha256(request.headers[SESSION_HEADER].encode()).hexdigest()
+        if route == "list":
+            value = custody.inventory()
+        elif route == "export":
+            value = custody.export(body["archive_id"], operator)
+        elif route == "preview":
+            value = custody.preview(body["export_token"], operator, body["saved_copy_confirmed"])
+        else:
+            value = custody.confirm(body["preview_token"], operator)
+        return web.json_response(value)
+
     async def service_control(request):
         return web.json_response(manager.control.snapshot())
 
@@ -471,6 +494,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     app.router.add_post("/api/history/preview", history_preview)
     app.router.add_post("/api/history/confirm", history_confirm)
     app.router.add_post("/api/history/cancel", history_cancel)
+    app.router.add_post("/api/history/archives/{operation:list|export|preview|confirm}", history_archives)
     app.router.add_get("/api/service-control", service_control)
     app.router.add_post("/api/service-control/plan", plan_control)
     app.router.add_post("/api/service-control/action", act_control)

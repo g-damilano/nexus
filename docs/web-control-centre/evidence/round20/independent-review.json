@@ -1,0 +1,68 @@
+{
+  "round": 20,
+  "review": "Independent offline executable archive-custody counterexamples",
+  "parent": "71ba9dda0655e141ebf93f9b48bb8a27143c62fd",
+  "command": ".venv/Scripts/python.exe -P scripts/safe_pytest.py tests/test_archive_custody_review.py -o addopts= -q -ra --tb=short",
+  "result": {
+    "collected": 60,
+    "passed": 57,
+    "failed": 3,
+    "duration_seconds": 17.46,
+    "exit_code": 1,
+    "offline_guard_blocked_events": [],
+    "source_changes_during_replay": []
+  },
+  "findings": [
+    {
+      "id": "R20-IR-1",
+      "source": "src/nexus/management/archive_custody.py:46-61,136-145",
+      "observation": "The selected inode is checked before ciphertext authentication. Replacing the selected file with an identical-byte new inode during decrypt causes confirm to delete the replacement and return success.",
+      "test": "tests/test_archive_custody_review.py::test_review_replaced_inode_during_authentication_is_not_deleted",
+      "expected": "Reject stale custody and preserve the replacement file.",
+      "actual": "Replacement file no longer exists.",
+      "routing": "Revalidate bound inventory/file identity after authentication and immediately before unlink."
+    },
+    {
+      "id": "R20-IR-2",
+      "source": "src/nexus/management/archive_custody.py:139-145",
+      "observation": "Changing the canonical installation key or identity during selected-archive authentication is not detected before deletion. Both confirmations succeed using the old cipher context.",
+      "tests": [
+        "tests/test_archive_custody_review.py::test_review_installation_change_during_authentication_blocks_delete[key]",
+        "tests/test_archive_custody_review.py::test_review_installation_change_during_authentication_blocks_delete[identity]"
+      ],
+      "expected": "Reject changed installation and retain the archive.",
+      "actual": "Confirmation does not raise; deletion proceeds.",
+      "routing": "Recheck installation after archive authentication, immediately before destructive commit."
+    }
+  ],
+  "finding_boundary": "All three failing cases inject an out-of-band local filesystem writer bypassing the cooperative lock during decryption. These are bounded custody-hardening findings, not evidence of an unauthenticated HTTP exploit. No syscall-level race-freedom guarantee is inferred.",
+  "passing_scope": [
+    "Exact unchanged encrypted export; raw corrupt evidence not rendered; export token excluded from download envelope; evidence not accepted as history backup.",
+    "Literal true saved-copy acknowledgement; failed acknowledgement consumes capability; UI/API result does not claim downloaded copy verification.",
+    "Session, wrong token, wrong phase, export/removal expiry, monotonic rollback/nonfinite time and recovery cancellation.",
+    "Selected and peer bytes/inode changes, added/removed inventory entries, canonical key/identity changes before confirmation.",
+    "Fixed lowercase hex IDs and path/type bounds; malformed archive names, oversized/hardlinked/tampered/foreign/purpose-separated/unknown archives and over-capacity holds.",
+    "Explicit removal of one selected archive only at three-slot capacity; no canonical history/config/key/identity or diagnostic memory changes.",
+    "Unlink/fsync failures produce uncertain single-use outcomes without automatic replay."
+  ],
+  "test_harness_correction": "First 56-case attempt had 55 passes and one injection setup error: Rust Fernet.decrypt is read-only on its instance. Replaced only the test injection with a delegating cipher wrapper; deletion assertions were not weakened. The corrected 56-case run reproduced one production failure; the expanded 60-case run reproduced three. All raw outputs retained separately in private storage.",
+  "sha256": {
+    "src/nexus/management/archive_custody.py": "6bd263a29200cdffa25676e6b2a3b46c30285db6687584a499e7f80fb3faf3d0",
+    "src/nexus/management/history_recovery.py": "5cdb01930e8b5a2526dd2d389e173b8fa4f6861b2a3c5e6a3b5f6e61706071b4",
+    "src/nexus/management/diagnostic_history.py": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "src/nexus/management/server.py": "8537d268103957b1dfa506ec5cf0caa785c0d6d5ad30aac86092bd09c1cb7ad7",
+    "tests/test_history_recovery_review.py": "7fc7ccbc6553354a05b616612cadb22ad511f6f4832b788c2a08977d70f064da",
+    "tests/test_archive_custody_review.py": "27211d74a1651956d52e74e170e79373978cb579d7dbfc301d28f50b1bce293b",
+    "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "private_expanded_negative_stdout": "ad22c746c5ec8b51f396039019286d5de97302f8438b5f8c25cd8b185a14bc79",
+    "private_expanded_negative_stderr": "c55c8d01730b826054039acc85c6b5109df404886f6cfab8b95d3cb743039496"
+  },
+  "custody": "Necessary production bytes and hashes captured before counterexamples. Exact sources, original/expanded tests, result metadata and separate raw replay outputs retained in reviewer-owned private temporary storage. No private paths, raw logs, keys or private methodology source published.",
+  "limits": [
+    "No production source edits by reviewer; only owned test and this evidence receipt added.",
+    "Direct Python custody calls and synthetic private real-file state only; no HTTP request dispatch, server/application launch, actual browser, network, root, Linux, VPN or systemd operations.",
+    "HTTP authentication/origin/CSRF route integration inspected statically but not independently executed in this pass.",
+    "No installed workflow, power-loss/POSIX durability, human acceptance, native-method certification, whole-product or full G17 claim; existing holds remain."
+  ]
+}
