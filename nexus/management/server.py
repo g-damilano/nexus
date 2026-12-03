@@ -18,6 +18,7 @@ from nexus.utilities.vpn_registry import VPNRegistry
 from .bootstrap import BootstrapState
 from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict
 from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
+from .service_control import ControlError, ManagedServiceControl
 
 
 COOKIE = "nexus_management_session"
@@ -37,11 +38,18 @@ ASSETS = {
 
 
 class Management:
-    def __init__(self, state: BootstrapState, port: int):
+    def __init__(self, state: BootstrapState, port: int, control_factory=None):
         self.state = state
         self.origin = f"http://127.0.0.1:{port}"
         self.host = f"127.0.0.1:{port}"
         self.store = ConfigurationStore(state.config_path)
+        self.control = (
+            ManagedServiceControl(self.store, state.profiles_path)
+            if control_factory is None
+            else control_factory(self.store, state.profiles_path)
+        )
+        if self.control.store is not self.store:
+            raise ValueError("Service control must use the canonical configuration store.")
         self.sessions: dict[str, tuple[float, str]] = {}
         self.login_failures = 0
         self.login_blocked_until = 0.0
@@ -91,15 +99,16 @@ class Management:
         }
 
 
-def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
+def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None) -> web.Application:
     """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
 
     Embedders must retain the loopback binding. Forwarded headers are not trusted,
     and reverse proxies/remote management are deliberately not supported.
+    control_factory is a trusted Python embedding hook, never a request option.
     """
     if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
         raise ValueError("Management port must be from 1 to 65535.")
-    manager = Management(state, port)
+    manager = Management(state, port, control_factory)
 
     @web.middleware
     async def protect(request: web.Request, handler):
@@ -135,6 +144,11 @@ def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
             response = await handler(request)
         except web.HTTPException as exc:
             response = exc
+        except ControlError as exc:
+            response = web.json_response(
+                {**exc.details, "error": exc.reason, "reason": exc.reason},
+                status=exc.status,
+            )
         except RevisionConflict as exc:
             response = web.json_response({"error": str(exc)}, status=409)
         except ConfigurationError as exc:
@@ -252,6 +266,38 @@ def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
     async def service_status(request):
         return web.json_response(manager.service_status())
 
+    async def service_control(request):
+        return web.json_response(manager.control.snapshot())
+
+    async def control_request(request, *, execute):
+        body = await _json(request)
+        required = {
+            "service_id", "action", "expected_configuration_revision",
+            "expected_control_revision",
+        }
+        allowed = required | ({"impact_token"} if execute else set())
+        if not required <= set(body) or set(body) - allowed:
+            raise ValueError
+        if (
+            not isinstance(body["service_id"], str)
+            or not isinstance(body["action"], str)
+            or body["action"] not in {"start", "stop", "reconnect"}
+            or not isinstance(body["expected_configuration_revision"], str)
+            or isinstance(body["expected_control_revision"], bool)
+            or not isinstance(body["expected_control_revision"], int)
+            or body["expected_control_revision"] < 0
+            or ("impact_token" in body and not isinstance(body["impact_token"], str))
+        ):
+            raise ValueError
+        operation = manager.control.act if execute else manager.control.plan
+        return web.json_response(await operation(**body))
+
+    async def plan_control(request):
+        return await control_request(request, execute=False)
+
+    async def act_control(request):
+        return await control_request(request, execute=True)
+
     async def save_service(request):
         body = await _json(request)
         allowed = {"expected_revision", "service_id", "port", "endpoint_ids", "region"}
@@ -260,18 +306,23 @@ def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
         members = body["endpoint_ids"]
         if not isinstance(members, list) or not members or not all(isinstance(x, str) for x in members):
             raise ConfigurationError("Select at least one explicit endpoint.")
-        current = {record["endpoint_id"]: record for record in manager.inventory()}
-        if any(member not in current or current[member]["status"] != "static_valid" for member in members):
-            raise ConfigurationError("Selected endpoints are missing or blocked. Refresh inventory before saving.")
-        if int(body["port"]) == port:
-            raise ConfigurationError("The management port cannot also be a service listener.")
-        if request.method == "POST":
-            result = manager.store.create_service(**body)
-        else:
-            result = manager.store.edit_service(**body)
+        async with manager.control.lock:
+            current = {record["endpoint_id"]: record for record in manager.inventory()}
+            if any(member not in current or current[member]["status"] != "static_valid" for member in members):
+                raise ConfigurationError("Selected endpoints are missing or blocked. Refresh inventory before saving.")
+            if int(body["port"]) == port:
+                raise ConfigurationError("The management port cannot also be a service listener.")
+            if request.method == "POST":
+                result = manager.store.create_service(**body)
+            else:
+                result = manager.store.edit_service(**body)
         # Browser does not expose store-local rollback capabilities in this slice.
         return web.json_response(result["snapshot"])
 
+    async def cleanup(application):
+        await manager.control.shutdown()
+
+    app.on_cleanup.append(cleanup)
     app.router.add_get("/", document)
     for name in ASSETS:
         app.router.add_get(f"/{name}", asset)
@@ -283,6 +334,9 @@ def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
     app.router.add_post("/api/profiles", upload_profile)
     app.router.add_get("/api/configuration", configuration)
     app.router.add_get("/api/status", service_status)
+    app.router.add_get("/api/service-control", service_control)
+    app.router.add_post("/api/service-control/plan", plan_control)
+    app.router.add_post("/api/service-control/action", act_control)
     app.router.add_post("/api/services", save_service)
     app.router.add_put("/api/services", save_service)
     return app

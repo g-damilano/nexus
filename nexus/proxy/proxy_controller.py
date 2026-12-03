@@ -42,6 +42,7 @@ class ProxyController(BaseController):
         vpn_pool_roles: Optional[Dict[str, RegionRoleSettings]] = None,
         services: Optional[Dict[int, ServiceConfig]] = None,
         service_controllers: Optional[Dict[str, ConnectionController]] = None,
+        active_service_ids: Optional[set[str]] = None,
         ingress_port: Optional[int] = None,
         redistribution_selector: Optional[Callable[[Sequence[int]], int]] = None,
         dry_run: bool = True,
@@ -60,6 +61,9 @@ class ProxyController(BaseController):
         # The runtime shares explicit service controllers across ingress paths,
         # including redistribution. Legacy regional caches remain local.
         self._service_controllers = service_controllers if service_controllers is not None else {}
+        # None preserves the legacy full-runtime/standalone admission contract.
+        self._active_service_ids = active_service_ids
+        self._admission_closed = False
         self._port_redistribution: Dict[int, Sequence[int]] = {
             int(ingress): tuple(int(port) for port in targets)
             for ingress, targets in (port_redistribution or PROXY_PORT_REDISTRIBUTION).items()
@@ -160,6 +164,7 @@ class ProxyController(BaseController):
         *,
         port: Optional[int] = None,
     ) -> Dict[str, Any]:
+        self._validate_managed_admission(self._ingress_port)
         wrapper = self._select_wrapper(raw_request)
         if self._ingress_port is not None:
             if port is not None and port != self._ingress_port:
@@ -273,6 +278,8 @@ class ProxyController(BaseController):
         if ingress is None:
             ingress = transaction.get("ingress_port")
         self._validate_service_route(ingress, port_hint)
+        self._validate_managed_admission(ingress)
+        self._validate_managed_admission(port_hint)
         service = self._services.get(port_hint)
         if service is not None:
             service.validate_activation()
@@ -284,10 +291,30 @@ class ProxyController(BaseController):
             region = self.vpn_registry.resolve_region_for_port(port) if port else None
         if region is None:
             region = "default"
+        return self._prepare_connection_controller(port_hint, region)
+
+    def close_admission(self) -> None:
+        """Fence this ingress generation without closing any shared peer."""
+        self._admission_closed = True
+
+    def _validate_managed_admission(self, port: Optional[int]) -> None:
+        if self._active_service_ids is None:
+            return
+        service = self._services.get(port)
+        if (
+            self._admission_closed or service is None
+            or service.service_id not in self._active_service_ids
+        ):
+            raise RuntimeError("Managed service is inactive or stopping")
+
+    def _prepare_connection_controller(self, port_hint: Optional[int], region: str) -> ConnectionController:
+        """Canonical owner factory; runtime alone uses this before admission opens."""
+        service = self._services.get(port_hint)
         role_counts, rotation_interval, policy_region = self._resolve_role_settings(region, port_hint)
         controller_key = self._controller_key(region, port_hint)
-        controller = self._connection_controllers.get(controller_key)
-        if controller is None and service is not None:
+        if service is not None:
+            # The shared cache is authoritative even if this ingress still holds
+            # a local reference to a successfully stopped generation.
             controller = self._service_controllers.get(service.service_id)
             if controller is not None:
                 if (
@@ -297,6 +324,8 @@ class ProxyController(BaseController):
                 ):
                     raise RuntimeError("Service controller generation does not match configuration")
                 self._connection_controllers[controller_key] = controller
+        else:
+            controller = self._connection_controllers.get(controller_key)
         if controller is None:
             tracer_key = f"service:{service.service_id}" if service is not None else region
             tracer = self._connection_tracer_factory(tracer_key) if self._connection_tracer_factory else None

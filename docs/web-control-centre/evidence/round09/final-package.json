@@ -1,0 +1,18 @@
+{
+  "frozen_tree": "40f2729f9d180225159013ff52f20d2d4d00574b",
+  "wheel_sha256": "b687732e1158ff269e1b858da544ffadc60990266f31060f2113054070a0db86",
+  "installed_bytes": "PASS",
+  "installed_test_exit": 0,
+  "installed_test_population": [
+    "tests/test_managed_service_control.py",
+    "tests/test_managed_service_control_integration.py",
+    "tests/test_managed_runtime_adapter.py",
+    "tests/test_managed_control_review.py",
+    "tests/test_management_service_control_http.py",
+    "tests/test_management_server.py",
+    "tests/test_management_security_review.py",
+    "tests/test_shared_controller_lifecycle.py"
+  ],
+  "guard_entry": "scripts/safe_pytest.py main; ROOT=frozen checkout, SRC=isolated installation, explicit test population",
+  "scope": "developer package; simulated claims and fake VPN processes/transport; default management runtime disabled; no live qualification or deployment"
+}

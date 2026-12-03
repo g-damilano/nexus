@@ -1,0 +1,18 @@
+{
+  "source_tree": "84eb872e9cd063ff4b4005664e971be3cd758905",
+  "broad_execution_tree": "40f2729f9d180225159013ff52f20d2d4d00574b",
+  "runtime_package_bytes_changed": false,
+  "changed_executable_paths": [
+    "tests/test_managed_service_control_integration.py"
+  ],
+  "source_git_blobs_delta": {
+    "tests/test_managed_service_control_integration.py": "0e4ce24dfdfc1cb9b266e28343c199a0ded85638"
+  },
+  "test_source_sha256": "57798134067e4480fdfb66783d4f2704e19755893d386c2f26c3c05bde759aea",
+  "installed_wheel_sha256": "b687732e1158ff269e1b858da544ffadc60990266f31060f2113054070a0db86",
+  "test_population": [
+    "tests/test_managed_service_control_integration.py::test_authenticated_commands_preserve_shared_runtime_and_configuration"
+  ],
+  "exit": 0,
+  "scope": "test-only expansion against same installed wheel: authenticated exclusive reconnect after shared stop; broad and scoped populations overlap, do not sum; no runtime source change"
+}

@@ -18,7 +18,7 @@ from nexus.tracers.transaction_tracer import TransactionTracer
 from nexus.utilities.credentials_store import CredentialsStore
 from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 from nexus.utilities.logger import Logger
-from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.executors.connection_executor import ConnectionExecutor, ReleaseResult
 from nexus.controllers.connection_controller import ConnectionController
 from nexus.database.db_handler import DBHandler, DBMapper
 from nexus.wrappers.http_wrapper import HTTPWrapper
@@ -128,11 +128,20 @@ class NexusRuntime:
         self._started = False
         self._cleanup_incomplete = False
         self._runtime_lifecycle_lock = asyncio.Lock()
+        self._managed_mode = False
+        self._managed_active_service_ids: set[str] = set()
+        self._managed_cleanup_incomplete: set[str] = set()
+        self._managed_stop_requests: Dict[str, int] = {}
+        self._managed_control_authority: object | None = None
 
     # ------------------------------------------------------------------
     # Lifecycle helpers
     async def start(self) -> None:
         async with self._runtime_lifecycle_lock:
+            if self._managed_control_authority is not None:
+                raise RuntimeError("Cannot mix full-runtime start with bound managed service control")
+            if self._managed_mode:
+                raise RuntimeError("Cannot mix full-runtime and managed service lifecycle; stop first")
             if self._cleanup_incomplete:
                 raise RuntimeError("Runtime cleanup is incomplete; retry stop before starting")
             if self._started:
@@ -188,8 +197,175 @@ class NexusRuntime:
         await self._shutdown_event.wait()
 
     async def stop(self) -> None:
+        if self._managed_mode:
+            self._managed_active_service_ids.clear()
+            self._managed_cleanup_incomplete.update(self._service_connection_controllers)
+            for controller in self._controllers.values():
+                controller.close_admission()
         async with self._runtime_lifecycle_lock:
             await self._finish_stop()
+
+    def _managed_service(self, service_id: str) -> tuple[int, ServiceConfig]:
+        for port, service in self.services.items():
+            if service.service_id == service_id:
+                service.validate_activation()
+                if not service.endpoint_ids:
+                    raise ValueError("Managed service requires nonempty explicit endpoint membership")
+                return port, service
+        raise ValueError("Unknown managed service")
+
+    def bind_service_control(self, authority: object) -> None:
+        """Claim one process-lifetime control capability; never exposed in status."""
+        if authority is None:
+            raise ValueError("Service control authority must not be None")
+        if self._managed_control_authority is not None:
+            raise RuntimeError("Managed service control authority is already bound")
+        if self._runtime_lifecycle_lock.locked():
+            raise RuntimeError("Cannot bind service control during a runtime lifecycle operation")
+        if self._started or self._cleanup_incomplete or (
+            not self._managed_mode and (
+                self._controllers or self._listeners or self._service_connection_controllers
+            )
+        ):
+            raise RuntimeError("Cannot bind service control in full-runtime mode or incomplete global cleanup")
+        self._managed_control_authority = authority
+
+    def _require_service_control_authority(self, authority: object | None) -> None:
+        if self._managed_control_authority is not None and authority is not self._managed_control_authority:
+            raise RuntimeError("Bound managed service control authority is required")
+
+    async def start_service(self, service_id: str, *, authority: object | None = None) -> None:
+        """Start one explicit service using the runtime's existing owner/cache."""
+        self._require_service_control_authority(authority)
+        async with self._runtime_lifecycle_lock:
+            self._require_service_control_authority(authority)
+            port, service = self._managed_service(service_id)
+            if self._started or self._cleanup_incomplete:
+                raise RuntimeError("Cannot mix managed service and full-runtime lifecycle")
+            if self._managed_stop_requests.get(service_id):
+                raise RuntimeError("Service stop is pending; retry after stop completes")
+            if service_id in self._managed_cleanup_incomplete:
+                raise RuntimeError("Service cleanup is incomplete; retry stop before starting")
+            if service_id in self._managed_active_service_ids:
+                return
+            if not self._managed_mode and (
+                self._controllers or self._listeners or self._service_connection_controllers
+            ):
+                raise RuntimeError("Runtime cleanup is incomplete; retry stop before starting")
+            self._managed_mode = True
+            try:
+                proxy = self._create_proxy_controller(port)
+                self._controllers[port] = proxy
+                owner = proxy._prepare_connection_controller(port, self.port_map[port])
+                endpoints = self.vpn_registry.resolve_selected_endpoints(service.endpoint_ids).endpoints
+                if not endpoints:
+                    raise RuntimeError("No selected endpoints available for managed service")
+                # Warm through the same owner as dispatch, before listener exposure.
+                # Connectivity diagnostics belong to separately qualified operations.
+                last_error = None
+                for endpoint in endpoints:
+                    try:
+                        await owner.warm_endpoint(endpoint)
+                        break
+                    except Exception as exc:
+                        last_error = exc
+                else:
+                    raise RuntimeError("Managed service warmup failed") from last_error
+                listener = ProxyListener(
+                    host=self.host, port=port, controller=proxy, dry_run=self.dry_run
+                )
+                self._listeners[port] = listener
+                await listener.start()
+                if (
+                    self._managed_stop_requests.get(service_id)
+                    or service_id in self._managed_cleanup_incomplete
+                ):
+                    raise RuntimeError("Service stop is pending; retry after stop completes")
+                self._managed_active_service_ids.add(service_id)
+            except BaseException:
+                await self._finish_service_stop(service_id, port)
+                raise
+
+    async def stop_service(self, service_id: str, *, authority: object | None = None) -> ReleaseResult | None:
+        self._require_service_control_authority(authority)
+        port, _ = self._managed_service(service_id)
+        if self._started or (
+            not self._managed_mode and (
+                self._controllers or self._listeners or self._service_connection_controllers
+                or self._cleanup_incomplete
+            )
+        ):
+            raise RuntimeError("Cannot stop a managed service in full-runtime mode")
+        self._managed_stop_requests[service_id] = self._managed_stop_requests.get(service_id, 0) + 1
+        self._managed_active_service_ids.discard(service_id)
+        # A caller cancelled while waiting for the runtime lock must still leave
+        # a retry fence; admission has already closed and references remain.
+        self._managed_cleanup_incomplete.add(service_id)
+        proxy = self._controllers.get(port)
+        if proxy is not None:
+            proxy.close_admission()
+        try:
+            async with self._runtime_lifecycle_lock:
+                self._require_service_control_authority(authority)
+                if self._started:
+                    raise RuntimeError("Cannot stop a managed service in full-runtime mode")
+                return await self._finish_service_stop(service_id, port)
+        finally:
+            self._managed_stop_requests[service_id] -= 1
+            if not self._managed_stop_requests[service_id]:
+                del self._managed_stop_requests[service_id]
+
+    async def _finish_service_stop(self, service_id: str, port: int) -> ReleaseResult | None:
+        cleanup = asyncio.create_task(self._stop_service(service_id, port), name=f"service-{port}-stop")
+        cancelled = False
+        while not cleanup.done():
+            try:
+                await asyncio.shield(cleanup)
+            except asyncio.CancelledError:
+                cancelled = True
+            except Exception:
+                break
+        result = cleanup.result()
+        if cancelled:
+            raise asyncio.CancelledError
+        return result
+
+    async def _stop_service(self, service_id: str, port: int) -> ReleaseResult | None:
+        self._managed_active_service_ids.discard(service_id)
+        self._managed_cleanup_incomplete.add(service_id)
+        proxy = self._controllers.get(port)
+        if proxy is not None:
+            proxy.close_admission()
+        listener = self._listeners.get(port)
+        if listener is not None:
+            await listener.stop()
+        if proxy is not None:
+            await proxy.transaction_controller.shutdown()
+        # A proxy's local cache may include redistributed peers: never shut those.
+        owner = self._service_connection_controllers.get(service_id)
+        disposition = None
+        if owner is not None:
+            prior_token = owner._owner_token
+            await owner.shutdown()
+            if prior_token is not None:
+                release = owner.status().get("details", {}).get("endpoint_release")
+                if isinstance(release, dict) and "released" in release and "retained" in release:
+                    disposition = ReleaseResult(tuple(release["released"]), tuple(release["retained"]))
+        self._listeners.pop(port, None)
+        self._controllers.pop(port, None)
+        self._service_connection_controllers.pop(service_id, None)
+        self._connection_tracers.pop(f"service:{service_id}", None)
+        self._managed_cleanup_incomplete.discard(service_id)
+        return disposition
+
+    @property
+    def active_service_ids(self) -> frozenset[str]:
+        """Lifecycle admission only, not endpoint availability or clean-stop proof."""
+        return frozenset(self._managed_active_service_ids)
+
+    @property
+    def service_cleanup_incomplete(self) -> frozenset[str]:
+        return frozenset(self._managed_cleanup_incomplete)
 
     async def _finish_stop(self) -> None:
         cleanup = asyncio.create_task(self._stop_runtime(), name="nexus-runtime-stop")
@@ -208,8 +384,11 @@ class NexusRuntime:
     async def _stop_runtime(self) -> None:
         if not (
             self._started or self._controllers or self._listeners
-            or self._service_connection_controllers or self._metrics_server
+            or self._service_connection_controllers or self._metrics_server or self._managed_mode
         ):
+            self._managed_mode = False
+            self._managed_active_service_ids.clear()
+            self._managed_cleanup_incomplete.clear()
             return
         self._cleanup_incomplete = True
         self._shutdown_event.set()
@@ -247,6 +426,9 @@ class NexusRuntime:
         self._connection_tracers.clear()
         self._started = False
         self._cleanup_incomplete = False
+        self._managed_mode = False
+        self._managed_active_service_ids.clear()
+        self._managed_cleanup_incomplete.clear()
         self.logger.info("Nexus runtime stopped")
 
     # ------------------------------------------------------------------
@@ -265,6 +447,7 @@ class NexusRuntime:
             vpn_pool_roles=self.vpn_pool_roles,
             services=self.services,
             service_controllers=self._service_connection_controllers,
+            active_service_ids=self._managed_active_service_ids if self._managed_mode else None,
             ingress_port=port,
             dry_run=self.dry_run,
         )
