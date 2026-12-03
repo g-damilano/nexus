@@ -1,0 +1,349 @@
+{
+  "base": "18ccf34854d9a663810f9de0b1d4ced21e4e592b",
+  "outcome": "PASS_SCOPED_FA-WORKER-IR-01_REPAIR_PENDING_INDEPENDENT_REVIEW",
+  "frozen_source": "G:\\NexusQualification\\first-access-startup-private-v1\\raw-startup-source-v1",
+  "selected_git_overlay_files": 18,
+  "snapshot_scope": "Native bundle/test selected Git paths only; not a full application tree; no app source inspection",
+  "source": {
+    "scripts/first-access-v1/FirstAccess.ps1": {
+      "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f",
+      "git_blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7"
+    },
+    "tests/first_access_startup_owned.ps1": {
+      "sha256": "5286046b7b0472c0b6cb51023672833ec943b2d293d756181e078b0a954a85e5",
+      "git_blob": "867544ca4c203f18d7af872485ebeeca42f72d92"
+    },
+    "tests/first_access_startup_ui.ps1": {
+      "sha256": "fbdd8a6861873a7202a2386a28dbcca64fc0db446518365d5a5e28fb2023068b",
+      "git_blob": "28cfad0847c8d80c14a5277faa82738c58e4fca1"
+    }
+  },
+  "unchanged_native_bundle": {
+    "scripts/first-access-v1/NativeFirstAccess.cs": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+    "scripts/first-access-v1/New-FirstAccessCandidate.ps1": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+    "scripts/first-access-v1/LaunchFirstAccess.vbs": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+    "scripts/Manage-NexusManagementCandidate.ps1": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "scripts/Start-NexusManagementCandidate.ps1": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+    "docs/web-control-centre/design-system/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "docs/web-control-centre/design-system/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "independent_finding": {
+    "id": "FA-WORKER-IR-01",
+    "old_candidate": "4f71cdbdae25c84a6d8b0a85e1870bf903de5a8e",
+    "old_actual_counterexamples_failed": 2,
+    "old_covered_catch_good_control": 1,
+    "old_parser_setup_failure": "Retained in independent root; not replayed or relabelled",
+    "secret_leak_auth_bypass_or_orphan_child": "Not established by finding"
+  },
+  "unchanged_independent_oracle": {
+    "sha256": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a",
+    "byte_identical_before_after": true,
+    "copy": "G:\\NexusQualification\\first-access-startup-private-v1\\independent-oracle-unchanged.ps1",
+    "exit_code": 0,
+    "all_original_fields_and_positive_control_checked": true,
+    "observations": {
+      "scope": "Exact frozen factory control flow with only allocation-expression fault seams",
+      "results": [
+        {
+          "case": "runspace_create",
+          "startup_threw": true,
+          "returned_job": false,
+          "operation_cancelled": true,
+          "operation_finished": true,
+          "permit_still_checkable_after_failure": false,
+          "created_runspace_still_openable_after_failure": false,
+          "captured_powershell_disposed": null,
+          "expected_all_created_resources_cancelled_disposed": true,
+          "startup_cleanup_defect_reproduced": false,
+          "covered_catch_positive_control": false
+        },
+        {
+          "case": "powershell_create",
+          "startup_threw": true,
+          "returned_job": false,
+          "operation_cancelled": true,
+          "operation_finished": true,
+          "permit_still_checkable_after_failure": false,
+          "created_runspace_still_openable_after_failure": false,
+          "captured_powershell_disposed": null,
+          "expected_all_created_resources_cancelled_disposed": true,
+          "startup_cleanup_defect_reproduced": false,
+          "covered_catch_positive_control": false
+        },
+        {
+          "case": "begininvoke",
+          "startup_threw": true,
+          "returned_job": false,
+          "operation_cancelled": true,
+          "operation_finished": true,
+          "permit_still_checkable_after_failure": false,
+          "created_runspace_still_openable_after_failure": false,
+          "captured_powershell_disposed": true,
+          "expected_all_created_resources_cancelled_disposed": true,
+          "startup_cleanup_defect_reproduced": false,
+          "covered_catch_positive_control": true
+        }
+      ],
+      "worker_pipeline_child_or_secret_reads": 0,
+      "reviewer_cleanup_after_observation": true
+    }
+  },
+  "added_real_allocation_property_open_and_scheduled_cases": {
+    "outcome": "PASS",
+    "cases": 7,
+    "results": [
+      {
+        "case": "apartment_property",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 90,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": null,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "thread_property",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 12,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": null,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "open_before",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 32,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "open_after",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 26,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "runspace_assignment",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": true,
+        "explicit_partial_custody": false,
+        "returned_ms": 27,
+        "first_join_claimed_clean": null,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "scheduled_then_throw",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": false,
+        "explicit_partial_custody": true,
+        "returned_ms": 74,
+        "first_join_claimed_clean": false,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      },
+      {
+        "case": "scheduled_uncooperative",
+        "pass": true,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_checkable": false,
+        "startup_threw": false,
+        "explicit_partial_custody": true,
+        "returned_ms": 49,
+        "first_join_claimed_clean": false,
+        "runspace_openable_after_cleanup": false,
+        "powershell_disposed": true,
+        "private_children_or_payload": 0
+      }
+    ],
+    "actual_docker_private_child_token_browser_clipboard_calls": 0,
+    "scope": "Real captured permit/Runspace/PowerShell; observing property/Open/start seams; two controlled nonsecret pipelines only"
+  },
+  "actual_owned_uncertain_startup_ui": {
+    "outcome": "PASS_EXPECTED_UNCERTAIN",
+    "one_attempt": true,
+    "startup_custody_visible": true,
+    "pending_actions_disabled": true,
+    "late_completion_never_presented_or_reenabled": true,
+    "clear_remask_dispose": true,
+    "historical_uncertainty_not_cleared": true,
+    "worker_terminal": true,
+    "actual_docker_private_child_token_browser_clipboard_calls": 0,
+    "scope": "Actual owned Form and scheduled nonsecret400ms runspace; no secret/authority operation"
+  },
+  "affected_cancel_subset": {
+    "outcome": "PASS",
+    "cases": 5,
+    "results": [
+      {
+        "case": "preauthority",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 100,
+        "elapsed_seconds": 0.64
+      },
+      {
+        "case": "private",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 52,
+        "elapsed_seconds": 0.34
+      },
+      {
+        "case": "postread",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 29,
+        "elapsed_seconds": 0.22
+      },
+      {
+        "case": "late",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 17,
+        "elapsed_seconds": 0.28
+      },
+      {
+        "case": "join_uncertain",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": false,
+        "cleanup_uncertain_truthfully_reported": true,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 4182,
+        "elapsed_seconds": 4.4
+      }
+    ],
+    "actual_docker_token_browser_clipboard_calls": 0,
+    "scope": "Actual own Form, nested MTA runspace, opaque handoff and synthetic bounded private child; authority/health seams synthetic"
+  },
+  "current_helper_nominal_read_reveal_close": {
+    "outcome": "PASS",
+    "cases": 1,
+    "results": [
+      {
+        "case": "read_close",
+        "pass": true,
+        "preconsent_empty": true,
+        "read_calls": 1,
+        "browser_mock_calls": 1,
+        "worker_jobs": 2,
+        "initial_read_focus": true,
+        "masked": true,
+        "explicit_reveal": true,
+        "one_shot_read": true,
+        "pending_actions_disabled": true,
+        "failure_close_focus": false,
+        "cleared_remasked_disposed": true,
+        "all_workers_children_and_private_results_drained": true,
+        "elapsed_seconds": 1.29,
+        "owned_form_dpi": 96,
+        "capture": "synthetic-owned-form.png",
+        "pending_capture": null,
+        "busy_cancel_delay_ms": null,
+        "busy_close_and_join_ms": null,
+        "busy_responsive": null,
+        "status_initially_visible": true,
+        "blocked_owned_transfer_messages": 4,
+        "blocked_key_routes": 7,
+        "own_form_layout_scale": 1
+      }
+    ],
+    "actual_docker_token_browser_clipboard_calls": 0,
+    "scope": "Actual owned Form/async completion path; cloned exact runspace factory with authority/health/private synthetic seams. NONAUTH code only."
+  },
+  "gui7_cohort_commit": "18ccf34854d9a663810f9de0b1d4ced21e4e592b",
+  "gui7_cohort_limit": "Exact old4f helper cohort preserved; not all7 replayed on repaired helper. Current repaired-source read_close only.",
+  "unchanged_12_15_10_25_worker9_native114_fullsuite": "NOT_RERUN",
+  "join_rule": "No Stop or unfinished Dispose;3000ms bounded join; lost async handle uses only owned terminal SDK-state proof; uncertainty never cleared by late cleanup",
+  "actual_docker_token_browser_clipboard_calls": 0,
+  "physical_resource_exhaustion": false,
+  "new_actual_token_lab_gate": "CLOSED",
+  "app_or_stage05_source_inspection": false,
+  "other_owner_access": "Only explicitly authorized independent review.json and653 startup oracle; no other owner/changing app files",
+  "sentinel_scan": {
+    "outcome": "PASS",
+    "files_scanned": 42,
+    "findings": 0
+  },
+  "scanner_sha256": "4e87bafbe9b886506456322306d16a0a47040ad19b73cb91c4265d3a4a4bd189",
+  "private_evidence": "G:\\NexusQualification\\first-access-startup-private-v1",
+  "producer_only": true
+}
