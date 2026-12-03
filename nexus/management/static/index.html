@@ -142,11 +142,17 @@
         <div class="nx-tight"><h1 id="status-title" tabindex="-1">Service status</h1><p id="status-summary" class="nx-state nx-unknown">Runtime observations unavailable</p></div>
         <p class="nx-note">Management availability is not service availability. Missing observations are unknown, not healthy or stopped.</p>
         <div id="status-services" class="nx-columns"></div>
-        <section class="nx-panel nx-tight"><h2>History &amp; incidents</h2><p id="history-summary">No runtime history or incident observations are available. No uptime or outage duration can be inferred.</p><p class="nx-muted">Next action: review saved membership in Control. Live qualification and runtime integration remain required before verified service use.</p></section>
+        <section class="nx-panel nx-tight"><h2>History &amp; incidents</h2><p id="history-summary">No runtime history or incident observations are available. No uptime or outage duration can be inferred.</p><p class="nx-muted">Review controls from the affected service. History recovery changes diagnostic history only, never service configuration or live routing.</p></section>
         <details id="history-tools" class="nx-panel nx-stack">
           <summary>Back up or repair diagnostic history</summary>
+          <h3 id="history-task-title" tabindex="-1">Diagnostic history tasks</h3>
+          <p id="history-context" class="nx-muted">Installation-wide diagnostic history. Backups and repairs include retained services, not only the originating service. Current availability and VPN runtime are never restored.</p>
+          <div class="nx-row"><button id="history-close" class="nx-btn nx-btn-quiet" type="button">Back to service status</button><button id="history-task-back" class="nx-btn nx-btn-quiet" type="button" hidden>Back to history tasks</button></div>
           <p class="nx-muted">History only, not a configuration or credential backup. Encrypted backups work with this installation's identity and key. Restoring replaces diagnostic history, never starts a VPN, and never restores current availability. Existing bytes are preserved privately before replacement; up to three recovery archives are retained.</p>
           <div><button id="history-export" class="nx-btn" type="button">Download encrypted history backup</button></div>
+          <div id="history-actions" class="nx-row"><button id="history-repair-open" class="nx-btn" type="button">Repair from a history backup</button><button id="history-archives-open" class="nx-btn" type="button">Manage preserved archives</button></div>
+          <p id="history-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          <section id="history-repair-task" class="nx-stack" aria-label="History backup repair" hidden>
           <form id="history-form" class="nx-form nx-stack">
             <fieldset id="history-fields" class="nx-stack">
               <legend>Repair from a saved history backup</legend>
@@ -155,9 +161,11 @@
               <div><button id="history-preview" class="nx-btn nx-btn-primary" type="submit">Validate and preview repair</button></div>
             </fieldset>
           </form>
-          <p id="history-result" class="nx-note" role="status" aria-live="polite" hidden></p>
-          <section class="nx-stack" aria-labelledby="archive-title">
+          <div><button id="history-capacity-action" class="nx-btn" type="button" hidden>Review archives to free capacity</button></div>
+          </section>
+          <section id="history-archive-task" class="nx-stack" aria-labelledby="archive-title" hidden>
             <h3 id="archive-title">Preserved recovery archives</h3>
+            <div><button id="history-return-repair" class="nx-btn" type="button" hidden>Return to repair and validate again</button></div>
             <p class="nx-muted">Nothing is automatically deleted. To free one of the three local slots, download its encrypted evidence, save a copy, then explicitly review removal of that local archive. This evidence is not a history restore backup. Keep this installation's matching identity and key separately; the server cannot verify that your downloaded copy was saved.</p>
             <button id="archive-list" class="nx-btn" type="button">Review preserved archives</button>
             <div id="archive-items" class="nx-stack"></div>
@@ -178,7 +186,8 @@
         <p class="nx-muted">Saved intent, runtime lifecycle and service availability are separate evidence.</p>
         <p class="nx-muted">Explicit local display preference, not an additional privilege level. Recorded applied revisions are saved claims, not runtime observations.</p>
         <div id="advanced-services" class="nx-tight"></div>
-        <p class="nx-muted">Runtime logs, traces and diagnostic export are not available here. Applied records are process-local history, not continuous health evidence.</p>
+        <p class="nx-muted">Logs unavailable in this installation</p>
+        <p class="nx-muted">Live log filters, pause/resume and redacted log export are not delivered. Applied records are process-local history, not continuous health evidence.</p>
       </section>
     </div>
   </main>

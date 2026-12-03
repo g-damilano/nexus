@@ -16,6 +16,10 @@ let cancelControlReview = null;
 let historyPreview = null;
 let archiveExport = null;
 let archivePreview = null;
+let historyTask = "overview";
+let historyContext = null;
+let historyReturnFocus = null;
+let historyReturnToRepair = false;
 let draft = null;
 let busy = false;
 let importRefreshPending = false;
@@ -98,6 +102,12 @@ function signedOut(reason = "expired") {
   $("library-tasks").open = false;
   $("profile-import").open = false;
   clearArchiveReview();
+  historyTask = "overview";
+  historyContext = null;
+  historyReturnFocus = null;
+  historyReturnToRepair = false;
+  $("history-tools").open = false;
+  renderHistoryTask();
   if ($("history-dialog").open) $("history-dialog").close();
   historyPreview = null;
   $("history-form").reset();
@@ -1050,34 +1060,97 @@ function observationTime(value) {
   return typeof value === "number" && Number.isFinite(value)
     ? new Date(value * 1000).toLocaleString() : "Time unknown";
 }
+function statusServiceControls(serviceId) {
+  if (busy || !session) return;
+  controlView = "overview";
+  showMode("control");
+  const origin = [...$("services").querySelectorAll("button")].find((node) =>
+    !node.disabled && (node.dataset.serviceId === serviceId || node.dataset.controlServiceId === serviceId));
+  (origin || $("control-title")).focus();
+}
+function openHistoryTask(task = "overview", serviceId = null) {
+  if (busy || !session) return;
+  if (serviceId !== null) {
+    historyContext = serviceId;
+    historyReturnFocus = document.activeElement?.dataset.statusKey || null;
+  }
+  if (task === "archives" && historyTask === "repair") historyReturnToRepair = true;
+  historyTask = task;
+  $("history-tools").open = true;
+  renderHistoryTask();
+  $(task === "repair" ? "history-preview" : task === "archives" ? "archive-list" : "history-task-title").focus();
+}
+function renderHistoryTask() {
+  $("history-actions").hidden = historyTask !== "overview";
+  $("history-repair-task").hidden = historyTask !== "repair";
+  $("history-archive-task").hidden = historyTask !== "archives";
+  $("history-task-back").hidden = historyTask === "overview";
+  $("history-return-repair").hidden = historyTask !== "archives" || !historyReturnToRepair;
+  $("history-task-title").textContent = {overview: "Diagnostic history tasks",
+    repair: "Repair diagnostic history", archives: "Review preserved recovery archives"}[historyTask];
+  $("history-context").textContent = `Installation-wide diagnostic history${historyContext ? ` · opened from ${historyContext}` : ""}. Backups and repairs include retained services, not only the originating service. Current availability and VPN runtime are never restored.`;
+}
+function statusSampleText(item, service, technical = false) {
+  return `${observationTime(item.observed_at)} · ${item.availability === "available" ? "Request completed" : "Request incident"}${technical ? ` · saved revision ${item.desired_revision}` : ""}${item.before_restart ? " · before restart" : ""}${service.current_generation && item.generation !== service.current_generation ? " · prior configuration/route generation" : !service.current_generation && !item.before_restart ? " · historical binding" : ""}`;
+}
 function renderStatus() {
-  $("status-services").replaceChildren();
+  const root = $("status-services");
+  const active = root.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = active?.dataset.statusKey;
+  const position = {x: scrollX, y: scrollY};
+  const openDetails = new Set([...root.querySelectorAll("details[open][data-status-details-key]")]
+    .map((node) => node.dataset.statusDetailsKey));
+  root.replaceChildren();
   const collected = statusProjection && Array.isArray(statusProjection.services);
   const presentations = servicePresentations();
   const services = presentations.map(({service, observation}) => observation || service);
+  const counts = {available: 0, degraded: 0, unknown: 0};
+  for (const presentation of presentations) counts[presentation.availability]++;
   $("status-summary").textContent = !collected ? "Status projection unavailable — service availability unknown"
-    : services.length ? "Passive request observations · not continuous monitoring" : snapshot.unavailable ? "Saved configuration unavailable — availability unknown" : "Unconfigured — no services saved";
+    : services.length ? `${counts.available} last request successful · ${counts.degraded} request incident${counts.degraded === 1 ? "" : "s"} · ${counts.unknown} unknown · passive samples, not continuous monitoring`
+      : snapshot.unavailable ? "Saved configuration unavailable — availability unknown" : "Unconfigured — no services saved";
   if (!services.length) $("status-services").append(element("p", "No saved services in this projection. No runtime observations have been collected.", "nx-panel nx-empty"));
   for (const presentation of presentations) {
     const service = presentation.observation || presentation.service;
     const card = element("article", undefined, "nx-service");
+    const statusKey = (kind) => JSON.stringify([presentation.service.service_id || null, presentation.service.port, kind]);
+    const disclosure = (label, kind) => {
+      const details = element("details");
+      details.dataset.statusDetailsKey = statusKey(kind);
+      details.open = openDetails.has(details.dataset.statusDetailsKey);
+      const summary = element("summary", label);
+      summary.dataset.statusKey = statusKey(kind);
+      details.append(summary);
+      return details;
+    };
     card.append(element("h2", service.service_id || `Legacy listener ${service.port}`),
       healthBadge(presentation.observation));
     if (presentation.evidenceReason) card.append(element("p", presentation.evidenceReason, "nx-muted"));
     const control = presentation.control;
-    if (control) appendControlState(card, control);
+    const event = service.last_observation;
+    const elapsed = event && Number.isFinite(event.observed_at) ? (Date.now() / 1000 - event.observed_at) : null;
+    card.append(element("p", event
+      ? `Last sample: ${observationTime(event.observed_at)}${elapsed !== null && elapsed >= 0 ? ` · ${Math.floor(elapsed)} seconds ago` : " · age unknown"}${presentation.availability === "unknown" ? " · historical or stale; not current availability" : " · fresh bound request only"}`
+      : "Last sample: none — availability unknown", "nx-muted"));
+    const technical = disclosure("Observation and runtime details", "evidence");
+    if (control) appendControlState(technical, control);
     const storage = {durable: "Private retained history", unavailable: "History storage unavailable · retained file was not reset",
       memory_only: "Process-local history only"}[service.history_storage] || "History storage not reported";
-    card.append(element("p", `${storage}${service.retention_seconds ? " · seven-day eligibility, bounded samples" : ""}`, service.history_storage === "unavailable" ? "nx-note nx-note-warn" : "nx-muted"));
+    technical.append(element("p", `${storage}${service.retention_seconds ? " · seven-day eligibility, bounded samples" : ""}`, "nx-muted"));
+    if (service.history_storage === "unavailable") card.append(element("p", storage, "nx-note nx-note-warn"));
     const history = Array.isArray(service.history) ? service.history : [];
     if (!history.length) card.append(element("p", "History unavailable — no observed interval", "nx-history-empty"));
     else {
       card.append(element("h3", "Recent request observations · not uptime"));
       const list = element("ol", undefined, "nx-tight");
       list.setAttribute("aria-label", "Recent request observations");
-      for (const item of history.slice(-12)) list.append(element("li",
-        `${observationTime(item.observed_at)} · ${item.availability === "available" ? "Request completed" : "Request incident"} · saved revision ${item.desired_revision}${item.before_restart ? " · before restart" : ""}${service.current_generation && item.generation !== service.current_generation ? " · prior configuration/route generation" : !service.current_generation && !item.before_restart ? " · historical binding" : ""}`));
-      card.append(list, element("p", `Showing ${Math.min(history.length, 12)} of ${history.length} retained samples${service.history_truncated ? " · earlier samples discarded" : ""}. Gaps are unknown, not healthy intervals.`, "nx-muted"));
+      for (const item of history.slice(-3)) list.append(element("li", statusSampleText(item, service)));
+      card.append(list, element("p", `Showing ${Math.min(history.length, 3)} of ${history.length} retained samples${service.history_truncated ? " · earlier samples discarded" : ""}. Gaps are unknown, not healthy intervals.`, "nx-muted"));
+      const full = disclosure(`Full retained observations (${history.length})`, "history");
+      const fullList = element("ol", undefined, "nx-tight");
+      for (const item of history) fullList.append(element("li", statusSampleText(item, service, true)));
+      full.append(fullList);
+      card.append(full);
     }
     const incidents = Array.isArray(service.incidents) ? service.incidents : [];
     if (incidents.length) {
@@ -1093,8 +1166,7 @@ function renderStatus() {
         "Only recent incidents shown; earlier incidents are outside this view.", "nx-muted"));
     }
     if (service.gaps?.length) {
-      const details = element("details");
-      details.append(element("summary", `Recorded coverage gaps (${service.gaps.length}${service.gaps_truncated ? " · older gaps discarded" : ""})`));
+      const details = disclosure(`Recorded coverage gaps (${service.gaps.length}${service.gaps_truncated ? " · older gaps discarded" : ""})`, "gaps");
       const list = element("ul", undefined, "nx-tight");
       for (const gap of service.gaps) list.append(element("li",
         `${observationTime(gap.observed_at)} · ${{restart: "Restart · no continuity or recovery inferred",
@@ -1104,8 +1176,19 @@ function renderStatus() {
       details.append(list);
       card.append(details);
     }
-    if (collected && service.reason) card.append(element("p", service.reason, "nx-muted"));
-    card.append(element("p", "Saved intent is not evidence of availability, an outage, or an intentionally stopped service.", "nx-muted"));
+    if (collected && service.reason) technical.append(element("p", service.reason, "nx-muted"));
+    technical.append(element("p", "Saved intent is not evidence of availability, an outage, or an intentionally stopped service.", "nx-muted"));
+    const actions = element("div", undefined, "nx-row");
+    if (presentation.service.service_id) {
+      const controls = button("Review service controls", () => statusServiceControls(presentation.service.service_id));
+      controls.dataset.statusControls = presentation.service.service_id;
+      controls.dataset.statusKey = statusKey("controls");
+      actions.append(controls);
+    }
+    const recovery = button("History & recovery", () => openHistoryTask("overview", presentation.service.service_id));
+    recovery.dataset.statusKey = statusKey("recovery");
+    actions.append(recovery);
+    card.append(actions, technical);
     $("status-services").append(card);
   }
   $("history-summary").textContent = collected
@@ -1113,6 +1196,12 @@ function renderStatus() {
       ? "Bounded retained request samples only. Restart, stale evidence and configuration changes leave unknown gaps; no uptime percentage is inferred."
       : "History and incident coverage: not collected. Empty records do not establish an incident-free or available service."
     : "Status projection unavailable. No runtime history or incident observations can be shown.";
+  if (focusKey) {
+    const restored = [...root.querySelectorAll("button, summary")].find((node) => node.dataset.statusKey === focusKey);
+    if (restored && !restored.disabled) restored.focus({preventScroll: true});
+    else $("refresh").focus({preventScroll: true});
+  }
+  if (mode === "status") scrollTo(position.x, position.y);
 }
 async function refresh() {
   invalidateControl();
@@ -1187,7 +1276,7 @@ async function openWorkspace() {
 function setBusy(value) {
   if (value && draft) draft.pendingSelectionFocus = endpointFocusKey();
   busy = value;
-  for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "history-repair-open", "history-archives-open", "history-task-back", "history-close", "history-capacity-action", "history-return-repair", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
   for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
   $("history-fields").disabled = value;
@@ -1201,6 +1290,7 @@ function setBusy(value) {
   $("import-form").setAttribute("aria-busy", String(value));
   $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
   for (const node of $("services").querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
+  for (const node of $("status-services").querySelectorAll("button")) node.disabled = value;
   for (const node of $("editor").querySelectorAll("#endpoints button, #selection-problems button")) node.disabled = value || node.dataset.blocked === "true";
   $("save").textContent = value ? "Saving…" : "Save configuration";
   updateReview();
@@ -1214,10 +1304,33 @@ function setBusy(value) {
 $("control-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("control", true); });
 $("status-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("status", true); });
 function historyResult(text, error = false) {
+  $("history-capacity-action").hidden = true;
   $("history-result").textContent = text;
   $("history-result").hidden = false;
   $("history-result").classList.toggle("nx-note-error", error);
 }
+$("history-repair-open").addEventListener("click", () => openHistoryTask("repair"));
+$("history-archives-open").addEventListener("click", () => openHistoryTask("archives"));
+$("history-capacity-action").addEventListener("click", () => openHistoryTask("archives"));
+$("history-return-repair").addEventListener("click", () => openHistoryTask("repair"));
+$("history-task-back").addEventListener("click", () => {
+  if (busy) return;
+  const origin = historyTask === "repair" ? "history-repair-open" : "history-archives-open";
+  openHistoryTask();
+  $(origin).focus();
+});
+$("history-close").addEventListener("click", () => {
+  if (busy) return;
+  historyTask = "overview";
+  historyReturnToRepair = false;
+  renderHistoryTask();
+  $("history-tools").open = false;
+  const origin = [...$("status-services").querySelectorAll("button")].find((node) =>
+    node.dataset.statusKey === historyReturnFocus && !node.disabled);
+  (origin || $("status-title")).focus();
+  historyContext = null;
+  historyReturnFocus = null;
+});
 function historyError(error) {
   return ({
     history_backup_unavailable: "No verified history backup is available. Existing stored evidence was not reset.",
@@ -1305,10 +1418,13 @@ $("archive-form").addEventListener("submit", async (event) => {
     const value = await api("/api/history/archives/preview", "POST",
       {export_token: token, saved_copy_confirmed: true});
     archivePreview = value.preview_token;
+    const digest = element("details");
+    digest.append(element("summary", "Exact evidence digest"),
+      element("p", `SHA-256: ${value.sha256}`, "nx-muted"));
     $("archive-review").replaceChildren(
       element("p", `Archive: ${value.archive_id}`, "nx-muted"),
       element("p", `${value.bytes} encrypted bytes · preserved ${observationTime(value.saved_at)}`),
-      element("p", `SHA-256: ${value.sha256}`, "nx-muted"));
+      digest);
     $("archive-confirm").disabled = false;
     $("archive-dialog").showModal(); $("archive-cancel").focus();
   } catch (error) { archiveResult(archiveError(error), true); setBusy(false); }
@@ -1370,7 +1486,11 @@ $("history-form").addEventListener("submit", async (event) => {
     $("history-confirm").disabled = false;
     $("history-dialog").showModal();
     $("history-cancel").focus();
-  } catch (error) { historyResult(historyError(error), true); setBusy(false); }
+  } catch (error) {
+    historyResult(historyError(error), true);
+    $("history-capacity-action").hidden = error.message !== "history_evidence_capacity_reached";
+    setBusy(false);
+  }
 });
 async function cancelHistory() {
   historyPreview = null;
