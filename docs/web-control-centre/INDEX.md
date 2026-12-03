@@ -99,6 +99,15 @@ plus199 retained. Final source/default-index readback is the promotion gate.
 Stage04 selection is next; stage05 reconciliation and whole-product/native/
 human/deployment/live holds remain separate.
 
+**Stage04 exact selection/disclosure qualification:** [integrated result](ux-stage04-qualified-20261203.md).
+P01–P06 PASS_SCOPED: separate group disclosure and always-reachable selected
+problems preserve exact whole-location/individual/mixed membership and control
+authority. Independent8, producer456 scoped/1194 installed, same-image Docker
+visible mixed create/edit/persisted intent and genuine100/200% pass. Final raw-LF:
+2402 passed, sole unchanged known failure,5 skips/4 deselections; all2341 prior
+semantic cases/outcomes plus67 retained. Final publication/readback gates promotion.
+Stage05 conflict/uncertain-save recovery remains mandatory and is next.
+
 **Combined stage-01 frontier:** [projection/control integration](ux-stage01-integration-20261203.md).
 The repaired UX owner source, Docker management transport and Linux fixture
 correction are integrated at `c74c543ee9200582b2ff2d1b6a5c1245f13f3a55`

@@ -1,0 +1,74 @@
+{
+  "source_commit": "55aaf2f4a7085800e351f728db36e2fb4b865e79",
+  "image": "sha256:cf18270ffe0f4580d20a5d7a9fcfeea29e8d77702dba99f2f2303394a64f903a",
+  "base_image": "sha256:0ffe213f7b337edc40c490acece455d5efe87f70fc93db2a74c52510dfbdebfa",
+  "wheel_sha256": "c3caf36109e745f7c43bf3ad6ae1d72bddb7f2a62fab231ac19213535162ab60",
+  "source_pyproject_sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec",
+  "offline_derivative_build": true,
+  "installed_package_file_count": 92,
+  "all_92_after_ui_equal": true,
+  "all_five_after_ui_equal": true,
+  "port": 18773,
+  "actual_create_edit": {
+    "scope": "Stage04 installed Docker GUI desired intent; synthetic only",
+    "source_commit": "55aaf2f4a7085800e351f728db36e2fb4b865e79",
+    "image": "sha256:cf18270ffe0f4580d20a5d7a9fcfeea29e8d77702dba99f2f2303394a64f903a",
+    "outcome": "PASS",
+    "phase": "complete",
+    "runtime_applied": false,
+    "protected_state_and_old_services_preserved": true,
+    "persisted_service": {
+      "service_id": "service-1",
+      "port": 8001,
+      "endpoint_ids": [
+        "Qualification:endpoint",
+        "Secondary:secondary"
+      ],
+      "desired_revision": 2
+    },
+    "actual_http_mutations": [
+      {
+        "method": "POST",
+        "path": "/api/services",
+        "status": 200,
+        "body": {
+          "expected_revision": "68fe2ac5837eccbf10bccad34d59ec27edaa908fb5fc9a04ce40c27c1108d6db",
+          "service_id": "service-1",
+          "port": 8000,
+          "endpoint_ids": [
+            "Qualification:endpoint",
+            "Secondary:secondary"
+          ],
+          "region": "*"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/api/services",
+        "status": 200,
+        "body": {
+          "expected_revision": "c293db9e6914aa2ffba3c37d3097c621237a57ab6b184852c06f41cf749f6270",
+          "service_id": "service-1",
+          "port": 8001,
+          "endpoint_ids": [
+            "Qualification:endpoint",
+            "Secondary:secondary"
+          ],
+          "region": "*"
+        }
+      }
+    ],
+    "actual_browser_zoom_200": "PASS_SCOPED",
+    "report": "G:\\NexusQualification\\stage02-combined-dddaa03cc460\\AppData\\Temp\\opencode\\stage04-create-edit\\ui-report.json"
+  },
+  "focused_zoom": "PASS_SCOPED on unchanged-source serialized retry after pre-UI DevToolsActivePort PermissionError in factor2; first partial failure retained",
+  "source_hashes": {
+    "actual-editor.py": "e7ecaf632d37d590ffd82d03c2a37bb173b77971f932892668ac3f03042dabc2",
+    "actual-ui.py": "77791f28dab4853c30160b68dff41a87ee0187583d5be819933b4b67751dcf5a",
+    "shared-ui-driver.py": "c8e4ad72529fc57e4dabd00732310c983564e067f21bc08c4cc16b332469ed10",
+    "build.py": "1d3d43122b3a81b50696ee36f945d0888539e64b8c8fd6558b54014b46b76da2",
+    "raw-full.py": "174ba3f3a05908f971760ce32ca8121c996b552eb67856e7b92ed52ec2c8b615"
+  },
+  "scope": "Actual stage04 installed management-only Docker; no VPN",
+  "private_stage": "G:\\NexusQualification\\stage02-combined-dddaa03cc460"
+}
