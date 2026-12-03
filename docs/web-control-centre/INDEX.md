@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**A01 bounded composition candidate:** [baseline, renderer scope and holds](a01-blocker-composition-candidate-v1.md).
+Independent NO_CHANGE210 critical facts pass;39 composition checks fail,
+six strict controls pass. Candidate shares canonical visible explanations by
+scope and removes duplicate unknown text; controls/policies unchanged.
+Installed paired review pending; no usability or whole-product closure.
+
 **A05 final guarded regression:** [diagnostic-truth scope and exact population](egress-binding-truth-qualified-20261203.md).
 2534P/5S/4D, zero guard events;2510 preceding outcomes unchanged, one explicitly
 strengthened capability-fixtureFAIL->PASS,28 new passes. Original failures retained.

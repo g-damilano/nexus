@@ -1,0 +1,32 @@
+{
+  "scope": "A01 renderer candidate source preservation, not installed task/UX qualification",
+  "exit": 0,
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests/test_management_composition.py",
+    "tests/test_management_ux_projection.py",
+    "tests/test_management_ux_stage02_review.py",
+    "tests/test_management_ux_stage02_capacity_counterexamples.py",
+    "tests/test_management_status_workspace.py",
+    "tests/test_management_service_control_http.py",
+    "tests/test_management_control_browser.py",
+    "-o",
+    "addopts=",
+    "-v",
+    "-ra",
+    "--tb=short"
+  ],
+  "app_js_sha256": "0710ba6ea91eda4e219d7e7e6f18a045b4500b7d28c11e3b691121e75d0beb5c",
+  "test_source_sha256": {
+    "tests/test_management_composition.py": "8c35e0b4f95c2303303169010b60872bc3fb6bbd8d9c2f8f8879396a9d204aca",
+    "tests/test_management_ux_projection.py": "4087df935778474e30fc460fa62997958a89334aa5df28bf873b2b2ed11ecbfb",
+    "tests/test_management_ux_stage02_review.py": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9",
+    "tests/test_management_ux_stage02_capacity_counterexamples.py": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+    "tests/test_management_status_workspace.py": "602bcd781c0d70e830c8565497eb57c6b42df253d564bc4c2c77a1e0e93a3514",
+    "tests/test_management_service_control_http.py": "8d5727cac663881484a3c610188d21285f053cccf0e3026af32513a171da7208",
+    "tests/test_management_control_browser.py": "bddf7b88570c03f4d90e1be5592b806680ff5edd90473ab834f84dd825d4f961"
+  },
+  "log_sha256": "ec41dd15263667925231f3d2c7f963be8e8685e77d2617bb15473b7ab7930a97"
+}

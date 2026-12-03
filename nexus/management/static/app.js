@@ -770,13 +770,33 @@ function renderServices() {
     .map((node) => node.dataset.serviceDetailsKey));
   root.replaceChildren();
   const presentations = servicePresentations();
-  $("runtime-summary").textContent = !controlFresh
-    ? "Service-control evidence unavailable or stale. Refresh evidence before any runtime action."
-    : controlProjection.runtime_binding !== "configured"
-      ? "No runtime integration is bound. Start, stop and reconnect are unavailable. Saving configuration does not start VPNs."
-      : "Runtime integration bound. Actions require a current server plan and qualification. Saving does not apply changes; lifecycle state alone is not evidence of availability.";
+  // These scopes only place existing canonical explanations; they never grant
+  // permission. Every action still uses its unchanged presentation.blockers.
+  const installationReasons = new Map();
+  for (const presentation of presentations) {
+    for (const action of ["start", "stop", "reconnect"]) {
+      const reason = presentation.blockers[action];
+      const installationWide = !controlFresh || controlProjection.runtime_binding !== "configured"
+        || (action !== "stop" && (controlProjection.qualification_acquisition === "resources_pending"
+          || (presentation.control && !presentation.control.operation_pending
+            && (snapshot.unavailable || configurationConflict))));
+      if (reason && installationWide && !installationReasons.has(reason)) {
+        installationReasons.set(reason, `installation-control-reason-${installationReasons.size}`);
+      }
+    }
+  }
+  $("runtime-summary").replaceChildren(element("p",
+    controlFresh && controlProjection.runtime_binding === "configured"
+      ? "Runtime integration bound. Actions require a current server plan and qualification. Saving does not apply changes; lifecycle state alone is not evidence of availability."
+      : "Saving configuration does not start or apply VPNs."));
+  for (const [reason, id] of installationReasons) {
+    const explanation = element("p", reason);
+    explanation.id = id;
+    $("runtime-summary").append(explanation);
+  }
   $("runtime-label").textContent = controlFresh && controlProjection.runtime_binding === "configured" ? "Lifecycle and passive request evidence" : "Runtime control unavailable";
-  if (snapshot.unavailable) $("runtime-summary").textContent += " Saved configuration is unavailable, not empty. Retained runtime intent remains available for cleanup.";
+  if (snapshot.unavailable) $("runtime-summary").append(element("p",
+    "Saved configuration is unavailable, not empty. Retained runtime intent remains available for cleanup."));
   if (!presentations.length) {
     const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
     empty.append(element("h3", snapshot.unavailable ? "Saved configuration unavailable" : "No services configured"), element("p", snapshot.unavailable ? "Refresh evidence to recover desired services. An unavailable configuration is not proof that no runtime resources exist." : "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.", "nx-muted"));
@@ -790,8 +810,9 @@ function renderServices() {
     title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
     header.append(icon("globe"), title);
     card.append(header);
-    card.append(element("p", presentation.summary), healthBadge(observation));
-    if (presentation.evidenceReason) card.append(element("p", presentation.evidenceReason, "nx-muted"));
+    const conciseSummary = presentation.summary.replace(/ · availability unknown$/, "");
+    if (conciseSummary !== "Availability unknown") card.append(element("p", conciseSummary));
+    card.append(healthBadge(observation));
     if (control?.cleanup_required) card.append(stateLabel("Cleanup required · retained intent must be reviewed", true));
     if (!control) card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
     if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
@@ -822,6 +843,7 @@ function renderServices() {
       actions.append(configure);
     }
     if (service.service_id) {
+      const localReasons = new Map();
       for (const action of ["start", "stop", "reconnect"]) {
         const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action),
           undefined, presentation.primaryAction === action);
@@ -832,18 +854,28 @@ function renderServices() {
         node.disabled = busy || Boolean(blocker);
         actions.append(node);
         if (blocker) {
-          const reason = element("p", `${node.textContent}: ${blocker}`, "nx-muted");
-          reason.id = `control-reason-${index}-${action}`;
-          node.setAttribute("aria-describedby", reason.id);
-          card.append(reason);
+          if (installationReasons.has(blocker)) {
+            node.setAttribute("aria-describedby", installationReasons.get(blocker));
+          } else {
+            if (!localReasons.has(blocker)) {
+              localReasons.set(blocker, {id: `control-reason-${index}-${localReasons.size}`, labels: []});
+            }
+            const group = localReasons.get(blocker);
+            group.labels.push(node.textContent);
+            node.setAttribute("aria-describedby", group.id);
+          }
         }
+      }
+      for (const [reason, group] of localReasons) {
+        const explanation = element("p", `${group.labels.join(" / ")}: ${reason}`, "nx-muted");
+        explanation.id = group.id;
+        card.append(explanation);
       }
     }
     if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
     for (const node of [...addressRow.querySelectorAll("button"), ...actions.querySelectorAll("button")]) node.dataset.presentationKey =
       JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
-    const blocker = controlBlocker(control, "start");
-    card.append(actions, element("p", blocker || "Controls request a server plan first; qualification or shared-use rules may block execution.", "nx-muted"));
+    card.append(actions);
     const details = element("details");
     const detailsKey = JSON.stringify([service.service_id || null,
       service.service_id ? null : service.port, "service-details"]);
@@ -852,6 +884,7 @@ function renderServices() {
     const summary = element("summary", "Service details");
     summary.dataset.presentationKey = detailsKey;
     details.append(summary);
+    if (presentation.evidenceReason) details.append(element("p", presentation.evidenceReason, "nx-muted"));
     if (control) appendControlState(details, control);
     for (const [label, intent] of [
       ["Saved desired", service.runtimeOnly ? null : service],

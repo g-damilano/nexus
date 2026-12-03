@@ -1,0 +1,43 @@
+{
+  "scope": "A01 prereq/oracle/source freeze BEFORE actual execution",
+  "application": "c340b54c5ea18a89bcdcc7ca1692c30cd63e2ac4",
+  "files": {
+    "REPLAY-PLAN.md": "4b1e378a01699878910b8fbc819fd0976ee166bc0a38bee10582d7ab67ae3ef2",
+    "custody-before.json": "1a948b6a27705f0fe66070e12d8139e1bbfb35d0508bafb612c8a6c13e1ed1bd",
+    "dependency-manifest.json": "2e489e8e4c6bf25c661104ab35382c385d7745312c0c87d35eef778d773c9e6b",
+    "dependency.py": "19849b61f05152acc406d17b25e5e14024714544e4d291ada3ac002da1a02260",
+    "evaluate.py": "65bd7a602d11462ab5a9c455664372fa34b790edae85c28346e1922341cadcfc",
+    "freeze_prerun.py": "903b8d6ab9514a78793674381207dac3e3090ca908d12aa37d9a7d64d26ce0f4",
+    "frozen/AGENTS.md": "d73a5ded374191aa930b8ee39288bf281d8ffc31da5a79c5d36f3c9ed49ab0d6",
+    "frozen/docs/web-control-centre/OPENCODE-GOAL.txt": "e3a248679604234dfcfe3f7675fd80ac089312c7b06c4edef748542808c3f6a3",
+    "frozen/docs/web-control-centre/design-system/README.md": "d0eb7057129b57becda66a862445bfe4674a2553c5fa84a35927b3152adeed45",
+    "frozen/docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md": "8eb3256f41ad3b318ad4a0d9d738a0bbf43e2e39eee70be285784bf4bc2e85b6",
+    "frozen/docs/web-control-centre/design-system/UX-VERIFICATION-AUDIT-20261203.md": "1d7df1d0c395d1c859004e4ec1afd120fb64b56480937b7c2d845d36c23cc1d0",
+    "frozen/src/nexus/management/server.py": "e93b3ea1332df0a6a44d39d57bf9f17e67460d0a7b34de97852d1f537f106746",
+    "frozen/src/nexus/management/service_control.py": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+    "frozen/src/nexus/management/static/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "frozen/src/nexus/management/static/index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "oracle-freeze.md": "cd61ab6be09a6569ec5edc285d3ba4cdd14c7017902824a76f47bf9d221e3c43",
+    "qualified/scripts/management_browser_smoke.py": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+    "qualified/scripts/management_composition_browser.py": "7ba5c50202a7fedbe851a5aa476f02781a270362fdaf2b643b89c06944f71fb8",
+    "qualified/scripts/management_control_browser.py": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+    "qualified/scripts/management_diagnostics_browser.py": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+    "qualified/scripts/management_ux_oracles.py": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+    "qualified/scripts/management_ux_stage02_review_browser.py": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+    "qualified/scripts/management_ux_stage03_review_browser.py": "27c2656ed72be7410e04eb70f2201ebab0538fa653fea4dbd094888943b3668a",
+    "recover.py": "6b9e50139f605dc9852148de662f1f6df8520da3c9bf60812d045f5a535ff02e",
+    "requirements-manifest.json": "1d1f1fe0d6b2fc58d13b68c5904d298d8310ea90865bad49c377cd3d62695d9b",
+    "run-case.ps1": "554ff4b5eae4f2c87d75dd5dc8f7a7b31f79f6a51d22d503eb05ba6da634247d",
+    "sampler.py": "8f331c0c0e9154f6bcffda8fd11039b7743f2723f8b577da7c51cc6c4445ecf0",
+    "test_oracles.py": "84e5b1fa88038cc773ff7cf174c89eab1907999d35753de37b66c641ddf6304f"
+  },
+  "commands": [
+    "run-case.ps1 -Mode unbound -Count 1/5/25 (serial separate calls)",
+    "run-case.ps1 -Mode bound -Count 1/5/25 (serial separate calls)",
+    "python -P test_oracles.py",
+    "python -P recover.py after"
+  ],
+  "runtime_executed_by_freezer": false,
+  "expected_new_A01_failures_only": "equal_reason_once_per_scope / unknown_once_per_card",
+  "no_candidate": true
+}

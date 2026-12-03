@@ -1,0 +1,681 @@
+{
+  "population": 1,
+  "mode": "bound",
+  "states": {
+    "stopped": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": false,
+              "disabled": false,
+              "reason": "",
+              "description": "",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "No retained runtime intent to stop or reconnect.",
+              "description": "Stop: No retained runtime intent to stop or reconnect.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "No retained runtime intent to stop or reconnect.",
+              "description": "Reconnect: No retained runtime intent to stop or reconnect.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "No retained runtime intent to stop or reconnect.",
+              "scope": "service-01",
+              "count": 2
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 0,
+      "globalScope": false
+    },
+    "narrow_stopped": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": false,
+              "disabled": false,
+              "reason": "",
+              "description": "",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "No retained runtime intent to stop or reconnect.",
+              "description": "Stop: No retained runtime intent to stop or reconnect.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "No retained runtime intent to stop or reconnect.",
+              "description": "Reconnect: No retained runtime intent to stop or reconnect.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "No retained runtime intent to stop or reconnect.",
+              "scope": "service-01",
+              "count": 2
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 348,
+      "globalScope": false
+    },
+    "pending": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "A server operation is pending. Refresh evidence after it settles.",
+              "description": "Start: A server operation is pending. Refresh evidence after it settles.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "A server operation is pending. Refresh evidence after it settles.",
+              "description": "Stop: A server operation is pending. Refresh evidence after it settles.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "A server operation is pending. Refresh evidence after it settles.",
+              "description": "Reconnect: A server operation is pending. Refresh evidence after it settles.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "A server operation is pending. Refresh evidence after it settles.",
+              "scope": "service-01",
+              "count": 4
+            }
+          ],
+          "unknownPhrases": 2,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 0,
+      "globalScope": false
+    },
+    "partial_mixed": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": false,
+              "disabled": false,
+              "reason": "",
+              "description": "",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": false,
+              "disabled": false,
+              "reason": "",
+              "description": "",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": false,
+              "disabled": false,
+              "reason": "",
+              "description": "",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [],
+          "unknownPhrases": 0,
+          "unknown": false,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 0,
+      "globalScope": false
+    },
+    "retained_config_failure": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              "description": "Start: Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": false,
+              "disabled": false,
+              "reason": "",
+              "description": "",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              "description": "Reconnect: Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.",
+              "scope": "global",
+              "count": 3
+            }
+          ],
+          "unknownPhrases": 1,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": false
+        }
+      ],
+      "overflow": false,
+      "scrollY": 0,
+      "globalScope": false
+    }
+  },
+  "trace": [
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#refresh"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 264,
+      "selector": "button[data-service-id=\"service-01\"]"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#editor-back"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 348,
+      "selector": "#services > article:last-child summary"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 522,
+      "selector": "#services > article:last-child summary"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#refresh"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#refresh"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#refresh"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 527,
+      "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 527,
+      "selector": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 527,
+      "selector": "#control-confirm"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#resume-edit"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#editor-back"
+    }
+  ],
+  "critical": {
+    "actual_stopped_setup": true,
+    "stopped.ids_actions": true,
+    "stopped.native_explanations": true,
+    "stopped.disabled_matches_canonical_blocker": true,
+    "stopped.details_ledger": true,
+    "stopped.44px_overflow": true,
+    "configure_exact_target": true,
+    "native_details_reached": true,
+    "sequential_keyboard_exact_focus": true,
+    "narrow_stopped.ids_actions": true,
+    "narrow_stopped.native_explanations": true,
+    "narrow_stopped.disabled_matches_canonical_blocker": true,
+    "narrow_stopped.details_ledger": true,
+    "narrow_stopped.44px_overflow": true,
+    "pending.ids_actions": true,
+    "pending.native_explanations": true,
+    "pending.disabled_matches_canonical_blocker": true,
+    "pending.details_ledger": true,
+    "pending.44px_overflow": true,
+    "pending_canonical_operation": true,
+    "partial_mixed.ids_actions": true,
+    "partial_mixed.native_explanations": true,
+    "partial_mixed.disabled_matches_canonical_blocker": true,
+    "partial_mixed.details_ledger": true,
+    "partial_mixed.44px_overflow": true,
+    "partial_actual_observer_not_runtime_started": true,
+    "mixed_distinct_reasons_explained": true,
+    "actual_cleanup_failure_retains_intent": true,
+    "retained_config_failure.ids_actions": true,
+    "retained_config_failure.native_explanations": true,
+    "retained_config_failure.disabled_matches_canonical_blocker": true,
+    "retained_config_failure.details_ledger": true,
+    "retained_config_failure.44px_overflow": true,
+    "retained_stop_enabled_and_server_allowed": true,
+    "exact_plan_dialog_members_target": true,
+    "cancel_one_plan_no_action_exact_focus": true,
+    "confirm_exactly_once_two_plans_one_action": true,
+    "stop_preserves_peers_and_releases_only_target": true,
+    "stop_confirm_focus_restored": true,
+    "exact_dirty_base_and_draft_preserved": true,
+    "no_unexpected_API_writes_exact_generation": true,
+    "exact_HTTP_plan_target_members_and_permission": true,
+    "action_exact_shape_and_server_required_ack": true,
+    "no_unexpected_API_paths": true,
+    "no_config_key_identity_mutation": true,
+    "native_task_focus_onscreen": true,
+    "served_assets_unchanged": true
+  },
+  "composition": {
+    "stopped.equal_reason_once_per_scope": false,
+    "stopped.unknown_once_per_card": false,
+    "narrow_stopped.equal_reason_once_per_scope": false,
+    "narrow_stopped.unknown_once_per_card": false,
+    "pending.equal_reason_once_per_scope": false,
+    "pending.unknown_once_per_card": false,
+    "partial_mixed.equal_reason_once_per_scope": true,
+    "partial_mixed.unknown_once_per_card": true,
+    "retained_config_failure.equal_reason_once_per_scope": false,
+    "retained_config_failure.unknown_once_per_card": true
+  },
+  "scope": "NO_CHANGE installed canonical2; actual server/coordinator/UI; synthetic trusted adapter only",
+  "served_assets_before": {
+    "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "control_requests": [
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "service-01",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "service-01",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "service-01",
+      "impact_acknowledged": true,
+      "status": 200
+    }
+  ],
+  "http_trace": [
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 500
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "method": "POST",
+      "service_id": "service-01",
+      "action": "stop",
+      "keys": [
+        "action",
+        "expected_configuration_revision",
+        "expected_control_revision",
+        "service_id"
+      ],
+      "exact_generation": true,
+      "impact_acknowledged": false,
+      "status": 200,
+      "allowed": true,
+      "target_id": "service-01",
+      "members": [
+        "east:alpha"
+      ]
+    },
+    {
+      "path": "/api/service-control/plan",
+      "method": "POST",
+      "service_id": "service-01",
+      "action": "stop",
+      "keys": [
+        "action",
+        "expected_configuration_revision",
+        "expected_control_revision",
+        "service_id"
+      ],
+      "exact_generation": true,
+      "impact_acknowledged": false,
+      "status": 200,
+      "allowed": true,
+      "target_id": "service-01",
+      "members": [
+        "east:alpha"
+      ]
+    },
+    {
+      "path": "/api/service-control/action",
+      "method": "POST",
+      "service_id": "service-01",
+      "action": "stop",
+      "keys": [
+        "action",
+        "expected_configuration_revision",
+        "expected_control_revision",
+        "impact_token",
+        "service_id"
+      ],
+      "exact_generation": true,
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 500
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "served_assets_after": {
+    "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "assessment": {
+    "critical_pass": true,
+    "composition_pass": false,
+    "critical_failures": [],
+    "composition_failures": [
+      "stopped.equal_reason_once_per_scope",
+      "stopped.unknown_once_per_card",
+      "narrow_stopped.equal_reason_once_per_scope",
+      "narrow_stopped.unknown_once_per_card",
+      "pending.equal_reason_once_per_scope",
+      "pending.unknown_once_per_card",
+      "retained_config_failure.equal_reason_once_per_scope"
+    ]
+  },
+  "outcome": "NO_CHANGE_BASELINE_NOT_CANDIDATE_ACCEPTANCE"
+}

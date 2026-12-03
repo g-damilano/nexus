@@ -1,0 +1,14 @@
+{
+  "reason": "Full observed saved-configuration/probe cleanup reasons have global scope, not service scope. Tighten exact HTTP plan fields/permission/ack proof. Original oracle unchanged.",
+  "prior_prerun_freeze_sha256": "f22a9a5f273e291f78b3953a4411086f934d695f60641f94336ee93d3887584d",
+  "first_executing_source_sha256": "8f331c0c0e9154f6bcffda8fd11039b7743f2723f8b577da7c51cc6c4445ecf0",
+  "amended_sampler_sha256": "5c67b445483aedd72a59808e6f7bb1047c897693bc729cd45b17ae1c0586d2b6",
+  "oracle_unchanged": true,
+  "first_attempts_preserved": [
+    "unbound-1-first",
+    "bound-1-first"
+  ],
+  "amendment_before_remaining_actual_runs": true,
+  "new_oracle_or_production_behavior": false,
+  "recipe": "Select first unbound1 (unaffected); bound1 scope-tightened and first unbound/bound5/25 use amended source. Preserve all original observations and report counterexample/cohort maps."
+}

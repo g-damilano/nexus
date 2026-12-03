@@ -1,0 +1,2799 @@
+{
+  "population": 25,
+  "mode": "unbound",
+  "states": {
+    "unbound": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-02",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-02",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-02",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-02",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-03",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-03",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-03",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-03",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-04",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-04",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-04",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-04",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-05",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-05",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-05",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-05",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-06",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-06",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-06",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-06",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-07",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-07",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-07",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-07",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-08",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-08",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-08",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-08",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-09",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-09",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-09",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-09",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-10",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-10",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-10",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-10",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-11",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-11",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-11",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-11",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-12",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-12",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-12",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-12",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-13",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-13",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-13",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-13",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-14",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-14",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-14",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-14",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-15",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-15",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-15",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-15",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-16",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-16",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-16",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-16",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-17",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-17",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-17",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-17",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-18",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-18",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-18",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-18",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-19",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-19",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-19",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-19",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-20",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-20",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-20",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-20",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-21",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-21",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-21",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-21",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-22",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-22",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-22",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-22",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-23",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-23",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-23",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-23",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-24",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-24",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-24",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-24",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 0,
+      "globalScope": true
+    },
+    "narrow_unbound": {
+      "cards": [
+        {
+          "id": "service-01",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-01",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-02",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-02",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-02",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-02",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-03",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-03",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-03",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-03",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-04",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-04",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-04",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-04",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-05",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-05",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-05",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-05",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-06",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-06",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-06",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-06",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-07",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-07",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-07",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-07",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-08",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-08",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-08",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-08",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-09",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-09",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-09",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-09",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-10",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-10",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-10",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-10",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-11",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-11",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-11",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-11",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-12",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-12",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-12",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-12",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-13",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-13",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-13",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-13",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-14",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-14",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-14",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-14",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-15",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-15",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-15",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-15",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-16",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-16",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-16",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-16",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-17",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-17",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-17",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-17",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-18",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-18",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-18",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-18",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-19",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-19",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-19",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-19",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-20",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-20",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-20",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-20",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-21",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-21",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-21",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-21",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-22",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-22",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-22",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-22",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-23",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-23",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-23",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-23",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-24",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-24",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-24",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-24",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        },
+        {
+          "id": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+          "actions": [
+            {
+              "action": "start",
+              "service": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Start: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 56.234375,
+              "height": 44
+            },
+            {
+              "action": "stop",
+              "service": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 55,
+              "height": 44
+            },
+            {
+              "action": "reconnect",
+              "service": "service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-",
+              "present": true,
+              "blocked": true,
+              "disabled": true,
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "description": "Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "explained": true,
+              "width": 92.15625,
+              "height": 44
+            }
+          ],
+          "scopes": [
+            {
+              "reason": "Runtime integration is not bound. Start, stop and reconnect are unavailable.",
+              "scope": "global",
+              "count": 100
+            }
+          ],
+          "unknownPhrases": 3,
+          "unknown": true,
+          "details": true,
+          "ledgerHidden": true,
+          "configure": true
+        }
+      ],
+      "overflow": false,
+      "scrollY": 8194,
+      "globalScope": true
+    }
+  },
+  "trace": [
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#refresh"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 8110,
+      "selector": "button[data-service-id=\"service-25-long-identity-endpoint-endpoint-endpoint-endpoint-endpoint-\"]"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#editor-back"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 8194,
+      "selector": "#services > article:last-child summary"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 8302,
+      "selector": "#services > article:last-child summary"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#resume-edit"
+    },
+    {
+      "exact_focus": true,
+      "onscreen": true,
+      "scrollY": 0,
+      "selector": "#editor-back"
+    }
+  ],
+  "critical": {
+    "unbound.ids_actions": true,
+    "unbound.native_explanations": true,
+    "unbound.disabled_matches_canonical_blocker": true,
+    "unbound.details_ledger": true,
+    "unbound.44px_overflow": true,
+    "configure_exact_target": true,
+    "native_details_reached": true,
+    "sequential_keyboard_exact_focus": true,
+    "narrow_unbound.ids_actions": true,
+    "narrow_unbound.native_explanations": true,
+    "narrow_unbound.disabled_matches_canonical_blocker": true,
+    "narrow_unbound.details_ledger": true,
+    "narrow_unbound.44px_overflow": true,
+    "exact_dirty_base_and_draft_preserved": true,
+    "no_unexpected_API_writes_exact_generation": true,
+    "no_unexpected_API_paths": true,
+    "no_config_key_identity_mutation": true,
+    "native_task_focus_onscreen": true,
+    "served_assets_unchanged": true
+  },
+  "composition": {
+    "unbound.equal_reason_once_per_scope": false,
+    "unbound.unknown_once_per_card": false,
+    "narrow_unbound.equal_reason_once_per_scope": false,
+    "narrow_unbound.unknown_once_per_card": false
+  },
+  "scope": "NO_CHANGE installed canonical2; actual server/coordinator/UI; synthetic trusted adapter only",
+  "served_assets_before": {
+    "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "http_trace": [
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "served_assets_after": {
+    "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "assessment": {
+    "critical_pass": true,
+    "composition_pass": false,
+    "critical_failures": [],
+    "composition_failures": [
+      "unbound.equal_reason_once_per_scope",
+      "unbound.unknown_once_per_card",
+      "narrow_unbound.equal_reason_once_per_scope",
+      "narrow_unbound.unknown_once_per_card"
+    ]
+  },
+  "outcome": "NO_CHANGE_BASELINE_NOT_CANDIDATE_ACCEPTANCE"
+}

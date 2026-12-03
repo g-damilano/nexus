@@ -1,0 +1,10 @@
+{
+  "classification": "reviewer final collector failure; no runtime/test execution",
+  "source": "finalize-first.py",
+  "exception": "AssertionError",
+  "line": 31,
+  "assertion": "Ran 6 tests substring using default read_text",
+  "cause": "PowerShell redirected unittest output was UTF-16; default read_text did not decode its character representation correctly",
+  "correction": "Detect BOM and decode the exact retained bytes; require six tests and OK; preserve unchanged evaluator/test/sampler/oracle sources",
+  "outputs_created_before_failure": []
+}
