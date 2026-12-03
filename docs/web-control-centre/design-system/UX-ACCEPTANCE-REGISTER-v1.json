@@ -659,8 +659,8 @@
       "scenario": "Import accepted, duplicate/invalid/blocked; configure required account; return.",
       "oracle": "Exact original draft, no auto-select, no overwrite or secret leakage, no live readiness claim.",
       "status": "HOLD",
-      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/candidate1-custody.json", "../evidence/ux-remediation/stage06/producer/core-validation.json"],
-      "observed": "Core installed candidate1 task13 passes actual single-file managed import, explicit requested endpoint review with no assignment side effect, Use-only action, exact encrypted account target and same original B/D/focus. Actual stage05 review then separate original-proof service PUT preserves membership. Baseline validates already-correct rejection/no overwrite/stale/uncertain no-repeat behavior. Remaining candidate adverse/context/compatibility and independent/integration qualification pending."
+      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/candidate1-custody.json", "../evidence/ux-remediation/stage06/producer/core-validation.json", "../evidence/ux-remediation/stage06/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage06/producer/affected-validation-v1.json"],
+      "observed": "Unchanged immutable candidate1: final core16, import outcomes11 with actual201/409/422/400, inventory-delivery500 recovery8, import lost-response8, selector-origin16 and empty-draft17 pass. Exact import bytes/no overwrite/no auto-select, reviewed exact account target, original B/D/proof and explicit CAS review then separate Save. Pending-target320/360/768/1440 captures and one Tab-order proof pass; not full accessibility/zoom. Original compatibility failures and disclosed native navigation/oracle adaptation retained. Source776 and installed1194 pass, no new exclusions; independent final/parent full/Docker/zoom remain HOLD. Baseline search focus and valid not-verified copy were not defects; independent baseline regex false retained."
     },
     {
       "id": "L02",
@@ -676,8 +676,8 @@
       "scenario": "Exact selected account endpoints, failure/expiry, refresh and retry.",
       "oracle": "No group/wildcard credential widening, no replay, encrypted canonical store and clear secret inputs.",
       "status": "HOLD",
-      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/producer/core-validation.json"],
-      "observed": "Core13 and cancel7 actual installed passes: old account scope remains unchanged until explicit native reviewed replacement; exact canonical PUT fields/revision/endpoint and encrypted persisted target, no service widening, secrets cleared on close with exact B/D retained. Scoped source262 passes; broader failures/expiry and native hidden-task fences not yet qualified. No server/credential/protocol policy change."
+      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/producer/core-validation.json", "../evidence/ux-remediation/stage06/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage06/producer/affected-validation-v1.json"],
+      "observed": "Unchanged candidate1: cancel7, Status exit7, Control-origin9, hidden valid account/import submissions6, actual revoked-session contextual account Refresh401 cleanup12 and actual committed account lost-response17 pass. Prior checkbox scope changes only on explicit Use-only action; exact encrypted target/canonical request/revision and subsequent original-proof service Save, no replay or widening. Source776/installed1194 and disclosed compatibility pass. Independent baseline confirms new-password Close retention gap, not encryption/CAS/leak defect. Import-submit expiry, target-removal/fallback/problem-origin and exhaustive account failures remain unqualified; final independent/integration acceptance HOLD. No server/credential/protocol policy change."
     },
     {
       "id": "L03",
