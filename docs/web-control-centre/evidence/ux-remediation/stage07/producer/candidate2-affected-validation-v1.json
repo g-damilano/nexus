@@ -1,0 +1,875 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_CANDIDATE2_AFFECTED_REPLAY; D01_D04_HOLD; NOT_FINAL_ACCEPTANCE",
+  "application": "../candidate2-custody.json",
+  "canonical_source_commit": "c340b54c5ea18a89bcdcc7ca1692c30cd63e2ac4",
+  "early_custody_commit": "62ac9dd0ca4f1592d4c81f39f87004e248ba83cb",
+  "source_suite_replayed": false,
+  "application_changed": false,
+  "all2537_raw_git_and92_pairs5_entries_after_affected_replay_match_preflight": true,
+  "after_custody_log": {
+    "path": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-custody-affected-after.log",
+    "sha256": "c745968991b2c64e9d0b1d9bcec60fa0f0a3732de23914094b6e473aefd87b1c"
+  },
+  "capacity": {
+    "scripts/management_status_compatibility.py": "c535139ef965cdd4b5a524e6725efd267077f13c9299312abe66fb9b954f625b",
+    "scripts/management_status_fault_browser.py": "6cd07dbf03f1e7e5302e9d871239497e3eccf96be1606bdfcbbe64e65c9fd564"
+  },
+  "original_frozen_capacity_sha256": {
+    "scripts/management_diagnostics_browser.py": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+    "scripts/management_history_browser.py": "c08941bae2c7d6f71a76e7ef0bf4517dd8a40407b9477d5f0803725b68b932ec",
+    "scripts/management_history_recovery_browser.py": "6cae0e9562380992e57d6e459475b4a17e316e12dfeb627a52682eab8cf77084",
+    "scripts/management_archive_custody_browser.py": "5dc2fb64810d2e922ec193c9a35df262632a70d8ddddf48861ac10355d6b2ad7",
+    "scripts/management_history_process.py": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+    "tests/test_history_process.py": "a5b7a67a2aec78e50a8d6a22b39a30f2dd5b53df219d490fe82e1f6114ae41e9",
+    "tests/test_history_process_review.py": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d"
+  },
+  "commands": [
+    "PYTHON -P -m scripts.management_diagnostics_browser --installed CANDIDATE2 --browser CHROME",
+    "PYTHON -P -m scripts.management_history_browser --installed CANDIDATE2 --browser CHROME",
+    "PYTHON -P -m scripts.management_archive_custody_browser --installed CANDIDATE2 --browser CHROME (retained old-layout failure)",
+    "PYTHON -P scripts/management_status_compatibility.py --source CANDIDATE2_SOURCE --installed CANDIDATE2 --browser CHROME",
+    "PYTHON -P scripts/management_status_fault_browser.py --source CANDIDATE2_SOURCE --installed CANDIDATE2 --browser CHROME --case expiry|partial"
+  ],
+  "environment": {
+    "PYTHONPATH": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source",
+    "python": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "LOCALAPPDATA": "G:\\NexusQualification\\ux-stage07-runtime",
+    "TEMP": "G:\\NexusQualification\\ux-stage07-runtime\\tmp",
+    "TMP": "G:\\NexusQualification\\ux-stage07-runtime\\tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "attempts": [
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-diagnostics-original.log",
+      "sha256": "4fd934988aecefeb54fe89d8a856c282ef006aa837f8c832160ea3721e05b348",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-ram_ge7p",
+      "population": 8,
+      "true_count": 8,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "empty_history_not_healthy": true,
+          "runtime_to_http_to_incident_ui": true,
+          "request_recovery_not_vpn_outage_claim": true,
+          "stale_history_preserved_unknown_gaps": true,
+          "dry_run_mode_never_live_health": true,
+          "external_stop_invalidates_health": true,
+          "keyboard_mode_navigation": true,
+          "browser_timer_expires_without_refresh": true
+        },
+        "captures": [
+          {
+            "name": "360x800-degraded",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-degraded",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-degraded",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-available",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-available",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-available",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-stale-history",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-stale-history",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-stale-history",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "retained_artifacts": {
+        "1440x900-available-full.png": "5cf6167b3b2acd177f65797e05be188ef8661c3d3a2df5d3b7b4b607114c2fbf",
+        "1440x900-available.json": "05d88ac877bbc54e7cf8fdb15bbf2e5b4cb1fc2b414d2dad019c1b7bbd9ff02d",
+        "1440x900-available.png": "beebc4366dbb80a5fade36b0e6e596442c79d306b31861acd12d73507d0d6162",
+        "1440x900-degraded-full.png": "28d98a9441297f5ee236352fc88fb1827461ce0bc13e2dbb163fd512cbafe72e",
+        "1440x900-degraded.json": "bec67c698d050e88572017245d8f0e5494c6c11fffd2a039f226875260e50d8f",
+        "1440x900-degraded.png": "c225976ef4ebd14a734205bf44b6f9a92791d61ad4c48af3c4c111d51933383b",
+        "1440x900-stale-history-full.png": "b079d8753eef6a4487fc72b64076db0f9ac4fa90d44adb3e723b40a940b23608",
+        "1440x900-stale-history.json": "05d88ac877bbc54e7cf8fdb15bbf2e5b4cb1fc2b414d2dad019c1b7bbd9ff02d",
+        "1440x900-stale-history.png": "a4fcf20e5be7b4d6aef1ecabd5b0bcc2940527bd962eeb9f7c68f5ab06e20f1c",
+        "360x800-available-full.png": "e16ce544ab192d8442d89396e1a16151ef7340f6fda9195e71faf4c1407e0e96",
+        "360x800-available.json": "03ac693c8087dd54bccd091672379368fbf45ffc44cb81c94d1ae4973cad2483",
+        "360x800-available.png": "b2e6c63064840e1b13b5da01d1900bdc2ad588648b4a93b21998f21d47f4d5ab",
+        "360x800-degraded-full.png": "d2751eac38e98c5276f1493726b5ee2e14e635c77e84f4a8f9da46dce094e25f",
+        "360x800-degraded.json": "a8a5dc51f903d8809ba63f8f19689dbb4ce4484407083c71100455f37ac69f27",
+        "360x800-degraded.png": "9f916152ad45d204183889730e0f59de3566011a4986337acac0791b086fbcd5",
+        "360x800-stale-history-full.png": "0bdfa9d917dc9dd3548b0e00cdedac8b2870de7a6e7b1c2ec8417e8f448bb12d",
+        "360x800-stale-history.json": "03ac693c8087dd54bccd091672379368fbf45ffc44cb81c94d1ae4973cad2483",
+        "360x800-stale-history.png": "4c8e59955579e743e7844822e98c2cf16b26a9a37cff2fca37ccbabf6317d051",
+        "768x1024-available-full.png": "3dfc8bf6d8f0bd9cb3b8de7713b10bf165504f9f2896a30e214d81e2ecc8546d",
+        "768x1024-available.json": "f6a42a1460b78d2272c2d1757d325fb0b0f1c33122cefe9dd52af233b5280ed6",
+        "768x1024-available.png": "4e4ff3c06c255c9fdc621aa1dcf4b7edd2da79db348cf1031ea0d3afb4561fe6",
+        "768x1024-degraded-full.png": "9c4ce2ddc0b47c4b8f70cc4b1371fa11df1648e86925aa7a1ae4263d845079c5",
+        "768x1024-degraded.json": "ad29d3b73d28bb7d964c19989afeff67b2ceef07b85fad356120fe84736c900d",
+        "768x1024-degraded.png": "9919f27a04566a2f39d148f91ed3c999c14924f282ea311215bc574ccf531402",
+        "768x1024-stale-history-full.png": "06ec74e5cbecfa7b1105ccd4c169a1fd1ddfdabb03e0db1c7fc3431ef2a1faa4",
+        "768x1024-stale-history.json": "f6a42a1460b78d2272c2d1757d325fb0b0f1c33122cefe9dd52af233b5280ed6",
+        "768x1024-stale-history.png": "aaa42c9dfd6f24efc319147f718b5501e45a40964ebf93875563603cba3a4af6",
+        "report.json": "eabddea17194e4061fc12a5a231ff2c3e468dea4a83e660ce3035ddc3396b706"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-history-original.log",
+      "sha256": "5ddda5ba1b4341871873c04e417caf1fad7b278e3d5d414ba3547f3247866080",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-9rizlmku",
+      "population": 7,
+      "true_count": 7,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "incident_saved_from_runtime_through_authenticated_api": true,
+          "restart_reauth_historical_only_no_recovery_inference": true,
+          "configuration_identity_and_key_preserved": true,
+          "new_process_success_cannot_resolve_prior_incident": true,
+          "configuration_generations_separate_in_actual_ui": true,
+          "corrupt_history_preserved_disclosed_not_auto_reset": true,
+          "restart_reuses_application_schema_and_private_store": true
+        },
+        "captures": [
+          {
+            "name": "360x800-restart-gap",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-restart-gap",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-restart-gap",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-new-generation-sample",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-new-generation-sample",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-new-generation-sample",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-configuration-isolation",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-configuration-isolation",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-configuration-isolation",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-corrupt-history-hold",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-corrupt-history-hold",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-corrupt-history-hold",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "restart_scope": "Fresh app/runtime-adapter instances and real HTTP listener/session restart in one Python process; private bytes persist, not power-loss/process-kill qualification."
+      },
+      "retained_artifacts": {
+        "1440x900-configuration-isolation-full.png": "a810da4ffafea0a850b4987bbdbe23aee8cc44eed5175ea6aaad904fc8b8c848",
+        "1440x900-configuration-isolation.json": "816d4a8ceae0342cd1d799e473ee9f75cc10418b23534a94a32ed00e15fe0288",
+        "1440x900-configuration-isolation.png": "06720affae940918d24625075f60fc38d6b32c4769428a5033b9bba7fea4945c",
+        "1440x900-corrupt-history-hold-full.png": "622cea88761f5c680ab26478ee893b31a11ff26c40cfa7fd1ef2a72b2046ea72",
+        "1440x900-corrupt-history-hold.json": "2c520997889a327b012c755b92a391dbb22288582c4cb31390655d9622fbd714",
+        "1440x900-corrupt-history-hold.png": "c93ed42ca8d96440c2ef2207468db1d536c7f3d2edfd22885d4d409b609ea677",
+        "1440x900-new-generation-sample-full.png": "2bfefba6352f6f12164b351126599010c12bedee334e797c82d45312c6e50a3d",
+        "1440x900-new-generation-sample.json": "f788e1bcb9352c8aaeb67ede5833b6c62d757d2846fe434565e982f2bc48b78e",
+        "1440x900-new-generation-sample.png": "f8aaca901ee13745ece730ecc4163706507151ec9fa2c70dafabd7e796192e6a",
+        "1440x900-restart-gap-full.png": "8a526c5ab8fbb28a29956e18deea5540e66075d4ce72512c5e8d6e2f5aedb8dc",
+        "1440x900-restart-gap.json": "1981f5cea15ae9463bac63419f0d15de0225f6f36d857b0d9f2949b48451bc96",
+        "1440x900-restart-gap.png": "a263c2f276f3b4ab794b170c3bcbd1bbe128b064b333cd3b4e638d95d9386d06",
+        "360x800-configuration-isolation-full.png": "c4c16ef1bccadd1c5434e5c303855fa5b73d3aa30dc6189c829510e8ac3929c4",
+        "360x800-configuration-isolation.json": "5188daf8f64eb4ed53456320a1c7d66fd3c6be1722da7b42fc630a03f0692c6f",
+        "360x800-configuration-isolation.png": "0098cced413ae4dbc5cc64e0ca1862f986f383124aceae8452d83b448a3d5f90",
+        "360x800-corrupt-history-hold-full.png": "d99b00b86764da85cf09585bffc48838774a01521de96d51886401f6549aab98",
+        "360x800-corrupt-history-hold.json": "dea4e59bc7e900faedac6ec439d1cd0e51a7e332016be7d8abc3c2cbde14d710",
+        "360x800-corrupt-history-hold.png": "6a1c9e9b64ef0577f690380657fbd87918ebe5e341f4539471fefdc9bd62d447",
+        "360x800-new-generation-sample-full.png": "72f31ee45412e62451f5d1ca25e67631329da280e91775082d0e011c2205a4a7",
+        "360x800-new-generation-sample.json": "63c065d3dc8df541bd5e93133177bcb257df6c945f27deca7fcd180af109bb8c",
+        "360x800-new-generation-sample.png": "889ba1795114e42ac7cbdbe92461c4769420eb040f0d443eea9207f16a675f7d",
+        "360x800-restart-gap-full.png": "464c56d44c0b05b435e6928c71da59846fcf90e19fed2ccc27e0bdded157f0d8",
+        "360x800-restart-gap.json": "b25a08a7c47f17664e2f3f5652afe56569709a14b46d2499f5d018e2542ec389",
+        "360x800-restart-gap.png": "6775e73872b6c5bffbeff2a14c97ebae68797b8ce9d9963671749aa9ff1886d6",
+        "768x1024-configuration-isolation-full.png": "eba5f0cc55470435b580d5aa9bd111f55cf8a1c869d223b7a0257fa18c08729d",
+        "768x1024-configuration-isolation.json": "74edc95eef76e7b790f7ccb5db0ed9f1bb21ed879e467f9273fc0a3c55405fee",
+        "768x1024-configuration-isolation.png": "2b5f58aaf7140b8897cbb85cd78801faea320c0b22089c17645f861e62bde869",
+        "768x1024-corrupt-history-hold-full.png": "89ea0dfc7dbc3a3027b39bcfb18f8889ab699507276c227e0d4122ea7acf2cdb",
+        "768x1024-corrupt-history-hold.json": "b579d9e45133d837b41c114876bb605cf1c508167fe2910daed4239e81f53947",
+        "768x1024-corrupt-history-hold.png": "130ac70dac8d2357b75cc2241a4afc24ebf50ce3c334c33735811be042f6590d",
+        "768x1024-new-generation-sample-full.png": "602864c22360a529962345a77484b2ce36e5a3f6b367541e73953165caeb81a9",
+        "768x1024-new-generation-sample.json": "628f27b7ad55dd6576dffe7be2f20a39b423c4f387f73f8b4aa636ebc0379a31",
+        "768x1024-new-generation-sample.png": "746ec5af8489901266d5a68d302f16817a30f218be1b834f5903cffab91bf21a",
+        "768x1024-restart-gap-full.png": "75536b94acc2967d516a3b78baac468ef2ea6386bb37601080c18a782c28975a",
+        "768x1024-restart-gap.json": "dc4dbf9b4c19c4ac7f58aa6f21b443fa2d3801c0fbfa003f7f1d0731bf7eb5cf",
+        "768x1024-restart-gap.png": "c1bf3ff885a637d7c87269d857389124ef990974c843d660a99494faf20efb15",
+        "report.json": "59c3fd4455a4cd56815d4f998a93a2b1bc15a5509b1d0a7548bdc132abd3f2fa"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-archive_custody-original.log",
+      "sha256": "bdd8292f53ca0103dad08701253efa1150ddd5687172966d48901974e67dfcae",
+      "disposition": "RETAINED_FIRST_OLD_LAYOUT_FAILURE; hidden history-preview after encrypted download; no completed task report",
+      "failure_tail": "line 13, in exercise\n    scenarios, captures = await history_exercise(cdp, fixture, output)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source\\scripts\\management_history_recovery_browser.py\", \nline 84, in exercise\n    await click(cdp, \"#history-preview\")\n  File \"G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source\\scripts\\management_control_browser.py\", line 210, \nin click\n    await cdp.evaluate(f\"\"\"(()=>{{const e=document.querySelector({json.dumps(selector)});\n  File \"G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source\\scripts\\management_browser_smoke.py\", line 82, in \nevaluate\n    raise RuntimeError(\"Browser evaluation failed (details suppressed).\")\nRuntimeError: Browser evaluation failed (details suppressed)."
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-archive-adapted.log",
+      "sha256": "79cc4c680b5996cb4803bd5e13afd317b677a8f9b9bda3d20382570a8f91dd44",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-yd4w7yl3",
+      "population": 15,
+      "true_count": 15,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "actual_encrypted_browser_download": true,
+          "invalid_upload_rejected_no_repair": true,
+          "keyboard_cancel_no_confirmation_focus_restored": true,
+          "stale_configuration_preview_rejected": true,
+          "corrupt_evidence_preserved_and_only_historical_state_restored": true,
+          "lost_success_response_no_automatic_retry": true,
+          "expired_session_reauth_clears_upload_and_never_replays": true,
+          "no_runtime_activation_or_configuration_restore": true,
+          "full_archive_capacity_blocks_repair_without_rotation": true,
+          "actual_encrypted_evidence_download_never_removes_archive": true,
+          "explicit_archive_cancel_keeps_evidence_and_returns_focus": true,
+          "same_bytes_replacement_invalidates_deletion_preview": true,
+          "only_explicit_selected_local_archive_removed": true,
+          "guided_repair_resumes_after_explicit_capacity_recovery": true,
+          "uncertain_archive_removal_refreshes_without_replay": true
+        },
+        "captures": [
+          {
+            "name": "360x800-repair-preview",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-repair-preview",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-repair-preview",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-historical-repair-complete",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-historical-repair-complete",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-historical-repair-complete",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-uncertain-repair-response",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-uncertain-repair-response",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-uncertain-repair-response",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-archive-removal-review",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-archive-removal-review",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-archive-removal-review",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-archive-capacity-freed",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-archive-capacity-freed",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-archive-capacity-freed",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-archive-removal-uncertain",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-archive-removal-uncertain",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-archive-removal-uncertain",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "retained_artifacts": {
+        "1440x900-archive-capacity-freed-full.png": "e215d2a4ef5573389deca15bbdc32a263419584a12dfcc28bc44ec1ee9e6a096",
+        "1440x900-archive-capacity-freed.json": "5cc09cf88f82c3a654774784ae54a7773a6d78932528b45c9ad888764eb61dc1",
+        "1440x900-archive-capacity-freed.png": "df0ce6b500590a265ad98837087255da9832d143cff242182d335c1d8bd9eebf",
+        "1440x900-archive-removal-review-full.png": "97e1bbeca58f04b968efebe2e12cdb2a456f8e0a3c325ebf2722f0f9b962001c",
+        "1440x900-archive-removal-review.json": "7d460000947f4c8a9a952d7961450640f15eca919849f3e313bc892c1c16230c",
+        "1440x900-archive-removal-review.png": "a3da5c61e3cede4eaadf62b891d3bd3814b5797e10bec1bc31b69ac7125cc1ad",
+        "1440x900-archive-removal-uncertain-full.png": "e788589311872dcd88d7ada2cd86617147c3abea0bc71193f631f5b9abbd60ea",
+        "1440x900-archive-removal-uncertain.json": "f7e5a084e625e76fd133252b72cb540dc0f591ed3c4969c444dffa5eb2ac2896",
+        "1440x900-archive-removal-uncertain.png": "887cd20d90edec75ed6666d72e098891f10318c95bbcf898d4f79aa3dfe109bd",
+        "1440x900-historical-repair-complete-full.png": "2bd9dc7ccf0aec323abb9ec8aca874abd82cd606c2463432d410610c3788f632",
+        "1440x900-historical-repair-complete.json": "2455a7d3fc764f095372d33bd51068802b9470826946d44a11b4080fd4247dac",
+        "1440x900-historical-repair-complete.png": "f4ddc9e729fe66712f6246e85d64461275174ef22311df356ca4431371c4cd22",
+        "1440x900-repair-preview-full.png": "17d4d40e25b09d6e2f12279ede948d45acc5f5411101786bbd94cdde4b3aa0fb",
+        "1440x900-repair-preview.json": "91f26cfc35ae8253ddfd21d8748189e443c6ed4b026b7bee200b763d2a156a23",
+        "1440x900-repair-preview.png": "eaee3c71fd0cc1c16bde03ccd51df79df374b836f5851e562d635d184e94c3ef",
+        "1440x900-uncertain-repair-response-full.png": "503a10f93a63c97c6da9c8de85e5bc205cd144601a906bd7bc34e62a2d843ebb",
+        "1440x900-uncertain-repair-response.json": "2455a7d3fc764f095372d33bd51068802b9470826946d44a11b4080fd4247dac",
+        "1440x900-uncertain-repair-response.png": "8628a4965a2f0bd881b014c2d908f5489bcef6ff3f276080e5d9b8c3c713df8a",
+        "360x800-archive-capacity-freed-full.png": "669fbd296855fa5ce2e8d93f93bdb45e73b5c79fd07f02c44a49af6a80c6b5c4",
+        "360x800-archive-capacity-freed.json": "311921ae0aa1ef319264c3203201f3b36492a2070d6e0fd2142a145a89b03478",
+        "360x800-archive-capacity-freed.png": "f671f0601cfba0491191871a8b5a50f822c89b72d14396bf57151f386014c6d4",
+        "360x800-archive-removal-review-full.png": "fc665e6d900bb1198cccf54e5b9ce4a77fd7e0a092dc217baa8ea04c8dd92f11",
+        "360x800-archive-removal-review.json": "291a3c490ffcbe2834d3819a7dd066bc6fce5bb7c932d9019b49edbc2349f4b3",
+        "360x800-archive-removal-review.png": "a3a5c1e6112eea9e744e795c28f34b3c1b6a7318a5920f77dab9c019d84941ff",
+        "360x800-archive-removal-uncertain-full.png": "f7deaf784c079b767860fb84c472944ae41e0e129b7ef46d389df26c8d298b80",
+        "360x800-archive-removal-uncertain.json": "6353f1413822a07daf89721c05b3b33903f0259a20e1e432e0592cf9ff6e0d02",
+        "360x800-archive-removal-uncertain.png": "eb3fd98bc11435a73d207485eed8858206118512f740697a9a27b6f4ea07bde5",
+        "360x800-historical-repair-complete-full.png": "c43973223962f875ae099629621a4ae740bb32376cfa05fa4fccc6433f30e61f",
+        "360x800-historical-repair-complete.json": "4708f467ad3924f5cc6928d1b843d49a9987f908cec8bc9c0caaffa0e702ba09",
+        "360x800-historical-repair-complete.png": "545811e9d635eacc8c4bd3d0fa2feeb7335aadfe387d7fd88885262eaeda3f59",
+        "360x800-repair-preview-full.png": "28f85980f10759614fb6fadb7105c894a97040b3ccc2e704743a57996ff652a7",
+        "360x800-repair-preview.json": "13470a7ec4846ca5192a4e8a098a94b5548d3f9f7ef66c9dc4451bcc613a3d3a",
+        "360x800-repair-preview.png": "f58133bab0b1fbbcb1b433682621ac44dd2af2194cebd6adb48d1ae8faca62d8",
+        "360x800-uncertain-repair-response-full.png": "73c60095fdc625a6550428b34895acaeaf0b1fd91c8bde5dedd499944b08ae26",
+        "360x800-uncertain-repair-response.json": "4708f467ad3924f5cc6928d1b843d49a9987f908cec8bc9c0caaffa0e702ba09",
+        "360x800-uncertain-repair-response.png": "a5d486f4478eaa8f20c83e1aeac643e077ef260c7c768fc0b6c1af1aee77e884",
+        "768x1024-archive-capacity-freed-full.png": "ba75baae56c11305714735573ce4835be52804f639dc0c22c2046accccdaa1be",
+        "768x1024-archive-capacity-freed.json": "ff38dc0a8f729ff58a9cfba7b904cf291c7f970ddf174d3b46a68f1f713d40cc",
+        "768x1024-archive-capacity-freed.png": "2e2a0381bdf2ce3543af2461c208106d795dcaa711fbca35cfa5db031a67e7e4",
+        "768x1024-archive-removal-review-full.png": "527bc93e534285c911853560cf3e9b31a14257229c14389000b835a6d2a3779c",
+        "768x1024-archive-removal-review.json": "432fcb6041d2c88ae86df9f5f9d56badbec028cd6e30a95044fd62bacb8a26d6",
+        "768x1024-archive-removal-review.png": "6dd5a3b4c32c15a5c54268e685a75bb95b407d76b0ea95e57e7709c5bffd9cb1",
+        "768x1024-archive-removal-uncertain-full.png": "dde7c2c2aa2aeb7e41367555daf03925d561fa90224931c177f86369442b4a2d",
+        "768x1024-archive-removal-uncertain.json": "b27c42c77a2e1801cc8401ca5ebd42836d9767bf93091903fd1290f0c5324b2f",
+        "768x1024-archive-removal-uncertain.png": "fb42142d7d1bc93f0de0d6b096b2694efead9498682459b767c50da53a943527",
+        "768x1024-historical-repair-complete-full.png": "7eb82b8c6638a3fee78a0957fb51ffe2eedf83380d170067f1593c88cc5bb454",
+        "768x1024-historical-repair-complete.json": "55ea1920a064ce1e04a8b4a486390d7916cd15a0be370d05d4ef51ef855c7739",
+        "768x1024-historical-repair-complete.png": "4613d1113945064ffd465f7771e55abbb9b4f66de6c9d7773065a2394de35053",
+        "768x1024-repair-preview-full.png": "5be4f7ba688be7667b8c40e926a778458ce5c78139c9f6d8b7836ae59f60a30f",
+        "768x1024-repair-preview.json": "e90ee0d9dcfeb1687c98f8805b3f7b0d23503c38906bbacb6a3bcade9d640b64",
+        "768x1024-repair-preview.png": "6d90be269d8013ae6d9e5759e3b89e463c80acfaf3b339bf90e465325f65951e",
+        "768x1024-uncertain-repair-response-full.png": "515d9f6af96ca75d7105d0e2b5a817bd785f95b60c4813c70187b314f1344717",
+        "768x1024-uncertain-repair-response.json": "55ea1920a064ce1e04a8b4a486390d7916cd15a0be370d05d4ef51ef855c7739",
+        "768x1024-uncertain-repair-response.png": "bada1a1653068f4e019c9787bb3f73e897cce63c337cbd8c1da220a8ca83f269",
+        "history-native-layout-adaptations.json": "2c3fbb048ea523d2d03030c62c67e922584ce8710ed4ba8497f7f56a6389b364",
+        "report.json": "6fc7d34a3cc1fef3b0ed53dac0d7468ef893219e11f8ab359a16b62472479ab7"
+      },
+      "task_artifacts": {
+        "history-native-layout-adaptations.json": {
+          "scope": "Positive legacy tasks only; native navigation, no private state writes, original assertions/body/auth/custody unchanged",
+          "adaptations": [
+            {
+              "positive_task": "repair",
+              "before_control": "#history-file",
+              "same_B_D_base_and_selected_upload": true,
+              "zero_recovery_requests": true
+            },
+            {
+              "positive_task": "repair",
+              "before_control": "#history-file",
+              "same_B_D_base_and_selected_upload": true,
+              "zero_recovery_requests": true
+            },
+            {
+              "positive_task": "archives",
+              "before_control": "#archive-list",
+              "same_B_D_base_and_selected_upload": true,
+              "zero_recovery_requests": true
+            },
+            {
+              "positive_task": "repair",
+              "before_control": "#history-file",
+              "same_B_D_base_and_selected_upload": true,
+              "zero_recovery_requests": true
+            },
+            {
+              "positive_task": "archives",
+              "before_control": "#archive-list",
+              "same_B_D_base_and_selected_upload": true,
+              "zero_recovery_requests": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-expiry.log",
+      "sha256": "7dbca2eab62a80b42ae6b05745c9c116644effe7f1a7e03e12af23ef7dfd4882",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-spwb9ccj",
+      "population": 7,
+      "true_count": 7,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "fresh_bound_success_keeps_other_service_unknown": true,
+          "timer_only_expiry_recomputes_aggregate_and_badges_without_network": true,
+          "timer_preserves_exact_status_focus_and_open_disclosure": true,
+          "timer_preserves_reading_position_and_discrete_history": true,
+          "affected_task_preserves_same_service_B_D_base": true,
+          "navigation_has_no_write_plan_action_or_additional_traffic": true,
+          "configuration_identity_key_bytes_unchanged": true
+        },
+        "captures": [
+          {
+            "name": "360x800-before-timer-expiry",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-before-timer-expiry",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-before-timer-expiry",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "retained_artifacts": {
+        "1440x900-before-timer-expiry-full.png": "5d92413fe31ff7681ba52bfc317845779db4d479bf49b3b873276a802de0bbb0",
+        "1440x900-before-timer-expiry.json": "bf2719885c6332971b540cc024394097d5624617f5df31c52ddf6d32b82f69e2",
+        "1440x900-before-timer-expiry.png": "3445fa978dc9cf09dbe4d73f6b8679eb068301d5a594779984a66001ef896f0c",
+        "360x800-before-timer-expiry-full.png": "02e1c25f25e2c8cfd03c600cbeb840e72e654f2c6f412eaac669e8f8b63de8a4",
+        "360x800-before-timer-expiry.json": "ce0e9f5c75e99ef49f7559f85ac73a002425ab7481cf863b5ae67a70a897fc20",
+        "360x800-before-timer-expiry.png": "83f8430b70e4226cd98278d21f4637a6950871cdb1136086061dfeb73dabe919",
+        "768x1024-before-timer-expiry-full.png": "3a1a89e118ef08a36f8ed40d726d01f92933ae9a87155b6ad0113b567beaa448",
+        "768x1024-before-timer-expiry.json": "9e3e39a7449537dca0e824e0892d5f030d8777c3e16b42afb88f4016b1adf736",
+        "768x1024-before-timer-expiry.png": "68ed37ead9d48d1a372e60e84688cf830926ebd9bfe13aeb468e7d25a091374f",
+        "report.json": "7a2a085aa3d7899a48e940c1a98f8f706bf0583707486db471ef5c78089bd075",
+        "status-fault-task.json": "4974d6d0d2a3affc5f9e0acb58e0cf1d570c26d9952065ab7a4e65a75c009287"
+      },
+      "task_artifacts": {
+        "status-fault-task.json": {
+          "case": "expiry",
+          "results": {
+            "fresh_bound_success_keeps_other_service_unknown": true,
+            "timer_only_expiry_recomputes_aggregate_and_badges_without_network": true,
+            "timer_preserves_exact_status_focus_and_open_disclosure": true,
+            "timer_preserves_reading_position_and_discrete_history": true,
+            "affected_task_preserves_same_service_B_D_base": true,
+            "navigation_has_no_write_plan_action_or_additional_traffic": true,
+            "configuration_identity_key_bytes_unchanged": true
+          },
+          "calls": [
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ],
+          "scope": "Actual installed UI/HTTP/observer; synthetic trusted request result; no VPN"
+        }
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-partial.log",
+      "sha256": "533083e26827122c46ab2bb16068fd36504ea72072cb9872ad504db7aae41601",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-dgdmosxh",
+      "population": 7,
+      "true_count": 7,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "fresh_bound_success_keeps_other_service_unknown": true,
+          "failed_status_delivery_never_reuses_prior_success": true,
+          "failed_status_delivery_preserves_exact_authorized_B_D": true,
+          "explicit_fresh_status_recovery_uses_canonical_bound_projection": true,
+          "affected_task_preserves_same_service_B_D_base": true,
+          "navigation_has_no_write_plan_action_or_additional_traffic": true,
+          "configuration_identity_key_bytes_unchanged": true
+        },
+        "captures": [
+          {
+            "name": "360x800-status-delivery-failed",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-status-delivery-failed",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-status-delivery-failed",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "retained_artifacts": {
+        "1440x900-status-delivery-failed-full.png": "16ca8f3e9f207bfd0ba285e27f4d5cefb85f78646640b0629a31195b47bff11a",
+        "1440x900-status-delivery-failed.json": "07afa05d64e009d6502a511b9b6542ca9fb8dab359eb11d304beb466d6005fa9",
+        "1440x900-status-delivery-failed.png": "72450ba041decbc8452f4d493f217818bee6d2f84d0cfe8ae855ad8db9284530",
+        "360x800-status-delivery-failed-full.png": "e145f878fb4c3ec07b2300a61b8d39767c787cccdfe54c6d5235f80e906fa539",
+        "360x800-status-delivery-failed.json": "594c359d876533576a419442448a80f0f878c19499e7416b327aabcdfb92409f",
+        "360x800-status-delivery-failed.png": "8a7556e489964e6b17d9e6314c635b3173ba2f8478c6be130a19c21bb2e7aa32",
+        "768x1024-status-delivery-failed-full.png": "2aef387122c6312f69545baaba66fa6e419bdfd2bf9abf99888c3dd67a315f96",
+        "768x1024-status-delivery-failed.json": "0263fe281c89be388a83c06be14f4f5498997134435bfb3c25ff2667574f12df",
+        "768x1024-status-delivery-failed.png": "0f4c0f5e422acdefc472ef6d6e72670dbd124fddac85bf029cd75bf0a0002ea2",
+        "report.json": "e71bf281d4feca91d958065167022bd4769382a032b72e6195d9c1a86da5660e",
+        "status-fault-task.json": "a19d46b45a82538032a4e66b401246085656d2aabc8ffaa5a1e93af677e822f0"
+      },
+      "task_artifacts": {
+        "status-fault-task.json": {
+          "case": "partial",
+          "results": {
+            "fresh_bound_success_keeps_other_service_unknown": true,
+            "failed_status_delivery_never_reuses_prior_success": true,
+            "failed_status_delivery_preserves_exact_authorized_B_D": true,
+            "explicit_fresh_status_recovery_uses_canonical_bound_projection": true,
+            "affected_task_preserves_same_service_B_D_base": true,
+            "navigation_has_no_write_plan_action_or_additional_traffic": true,
+            "configuration_identity_key_bytes_unchanged": true
+          },
+          "calls": [
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200,
+              "delivered_status": 500
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ],
+          "scope": "Actual installed UI/HTTP/observer; synthetic trusted request result; no VPN"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Repeated/overlapping task populations are not summed as unique coverage",
+    "Archive15 original fixture has no service draft; adapter checks nullable B/D and selected upload, while separate core/fault tasks prove exact retained dirty B/D",
+    "Protected prior6 process-recovery population/source remains untouched; actual separate-process crash replay not rerun for UI-only/raw-identical backend correction",
+    "Browser restart task is fresh server/runtime objects in one Python process, not OS process restart",
+    "Foreign encrypted backup and preview wall-time expiry focus, simultaneous config/inventory/status failed-read retained Stop, full keyboard/accessibility and320/genuine zoom remain pending",
+    "Parent final full2499/combined Docker/genuine zoom/publication and independent final oracles remain separately held",
+    "No new log backend, production code, policy, live activation, unauthorized state or source suite replay"
+  ]
+}
