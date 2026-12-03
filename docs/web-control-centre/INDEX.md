@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Latest bounded frontier:** [canonical Stage07 and CA-GUI-01 HOLD](status-custody-creation-hold-20261203.md).
+Canonical status candidate2 verifies2537 raw Git blobs/all92/all5; affected
+producer tests pass, independent/final qualification pending. Creation18 native/
+pure checks pass but forced primary modal disposal loses visible custody;
+minimal repair approved, actual creation closed. Exact synthetic stuck host
+terminated by parent after identity/zero-child proof, not product cleanup PASS.
+
 **Independent early checkpoints:** [status baseline and graphical creation](independent-status-creation-20261203.md).
 Stage07 baseline2 tasks/18 facts/4 controls and all92/all5 custody pass; no final
 D-case acceptance. Creation2 real native fault probes preserve UNKNOWN custody;
