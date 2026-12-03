@@ -1,5 +1,16 @@
 # Recoverable development index
 
+**Stage06 scoped qualification:** [contextual single-file library/accounts](ux-stage06-qualified-20261203.md).
+L01/L02 pass independent checks and actual stale-row boundary; L03 remains held.
+Full2493 pass/one unchanged known failure retains all2481 prior outcomes plus18.
+Docker proof-aware create/edit and genuine100/200% editor/Import/Accounts pass;
+native/human/ordinary-install/live limits remain.
+
+**Native health HTTP transport:** [12 actual fixture cases](first-access-http-transport-v1.md),
+owner `2dd0bb1b` integrated unchanged as `f2b9b768`. Header/body stalls, cancel/
+deadline, oversize/redirect/proxy refusal pass with16 requests/peer closures and
+zero private reads. Production unchanged; not daemon-fault/global cleanup proof.
+
 **Minimum actual first-access IO:** [fresh masked-read/consumption journey](first-access-actual-io-v1.md).
 Owner `882ea619` integrated unchanged as `a3baed4d`; source remains repaired d3.
 Production masked read passes on fresh18792; separate qualifier login200,

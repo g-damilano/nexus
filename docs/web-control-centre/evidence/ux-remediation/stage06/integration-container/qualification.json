@@ -1,0 +1,20 @@
+{
+  "outcome": "PASS_SCOPED",
+  "source_commit": "7f1bb6cef8744a7af7fd0737f043970fb83665e5",
+  "image": "sha256:37653477fddaf5ae43ba8dd3d541d01d9abcf90437163a1a4fa26fe1769f0727",
+  "wheel_sha256": "493239ae2907315576cf5f51492b1bad6198427c7b99ec7f62d4332df011091b",
+  "base_image": "sha256:0ffe213f7b337edc40c490acece455d5efe87f70fc93db2a74c52510dfbdebfa",
+  "offline_derivative_only": true,
+  "all_92_all_5_before_after": true,
+  "actual_ui": "actual-ui.json",
+  "focused_zoom": "focused-zoom.json",
+  "focused_population": 6,
+  "oracle_controls": "six-view inherited real metrics positive +6 negative canaries PASS before browser",
+  "retained_failures": [
+    "Focused first attempt DOM click lacked explicit native origin focus; source/test precondition adapted, no app change",
+    "Focused retry failed before browser start because helper filename was accidentally renamed by path replacement; original log/result retained"
+  ],
+  "private_stage": "G:\\NexusQualification\\stage02-combined-2e4996cd5025",
+  "no_live_vpn": true,
+  "resources": "Exact-owned management-only synthetic lab on127.0.0.1:18793 retained; no earlier lab access/deletion"
+}

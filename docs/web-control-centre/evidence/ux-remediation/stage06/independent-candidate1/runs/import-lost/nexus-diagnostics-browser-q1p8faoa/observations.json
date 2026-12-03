@@ -1,0 +1,61 @@
+{
+  "case": "import-lost",
+  "core": "e4039b50",
+  "evidence": "1704a97b",
+  "facts": {
+    "actual_commit_persisted": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "truth_distinguishes_delivery": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "same_B_D_no_autoselect_before_recovery": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "recovery_no_retry_or_fanout": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "recovery_exact_origin_focus": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_storage_URL_string_console_leak": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_synthetic_password_in_own_logs": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    }
+  },
+  "status": "PASS",
+  "served_before": {
+    "/": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+    "/app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  },
+  "served_after": {
+    "/": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+    "/app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "case": "core",
+  "core": "e4039b50",
+  "evidence": "1704a97b",
+  "facts": {
+    "general_manual_mixed_scope": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "one_visible_import_form": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "accepted201_exact_persisted": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_autoselect_or_assignment": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "import_result_not_live": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "review_preserves_prior_scope_and_Save_fence": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "Use_only_replaces_credential_scope_not_members": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "one_exact_account_PUT": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "encrypted_target_and_unrelated_envelope": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "saved_not_live_truth_corrected_evaluator": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "save_clears_password": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "original_import_origin_return_B_D_incarnation": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "account_revision_fences_service_no_hidden_CAS": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "actual_Stage05_review": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "explicit_accept_not_Save_original_B": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "separate_service_Save_exact_mandatory_proof": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_runtime_and_unrelated_saved_account_unchanged": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_storage_URL_string_console_leak": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    },
+    "no_synthetic_password_in_own_logs": {
+      "expected": true,
+      "observed": true,
+      "status": "PASS"
+    }
+  },
+  "status": "PASS",
+  "served_before": {
+    "/": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+    "/app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  },
+  "served_after": {
+    "/": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+    "/app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+    "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  }
+}

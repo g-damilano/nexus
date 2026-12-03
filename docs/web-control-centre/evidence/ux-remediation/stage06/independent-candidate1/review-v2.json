@@ -1,0 +1,310 @@
+{
+  "disposition": "L01 PASS_SCOPED; L02 PASS_SCOPED; L03 HOLD/NOT_RUN",
+  "core": "e4039b50a3e82609f6e1128ab0380f511b0e1f8a",
+  "evidence_commit": "1704a97b55a1c6e983397dca83f9b41d877c500b",
+  "application_change_since_ad9": false,
+  "wheel_sha256": "a81e88d03a54f4f79f2060f3093ec0e5f148f89db194e55c6e582e2148b4aae4",
+  "package_manifest_sha256": "48dc053ae213d462b872bdf73f9673d69587b81bf5702c75cae2b77ef148b31d",
+  "governing_requirement_before": "Contextual account repair with exact trusted targets, original B/D/incarnation, secret/auth/CAS/visibility/cleanup protections. Independent matrix additionally assumed an enabled fresh managed problem-row origin.",
+  "governing_requirement_after": "Same protected goal; parent-authorized canonical interpretation permits repair only from trusted known managed metadata. Unknown blocked/missing records cannot invent managed credential policy. Qualify reachable stale-disabled safety and trusted normal origin, not fictitious fresh-enabled problem activation.",
+  "resolution_authority": "Explicit parent instruction on the ad9 remaining obligation, supplied before this probe. No parser, security or backend policy change authorized or made.",
+  "source_evidence": {
+    "profile_inventory": {
+      "path": "src/nexus/utilities/profile_inventory.py",
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "inspect_lines": "127\u2013147",
+      "managed_success_return_line": 341,
+      "meaning": "Managed marker is assigned from successful _parse return only; blocked/missing leaves none."
+    },
+    "app": {
+      "path": "src/nexus/management/static/app.js",
+      "sha256": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+      "lines": "548\u2013553, 571, 690\u2013695",
+      "meaning": "Fresh problems use missing/nonstatic; stale uses selected previous records; account action is disabled without fresh inventory."
+    }
+  },
+  "split_managed_problem_origin": {
+    "historical_fresh_enabled": {
+      "historical_status": "NOT_RUN",
+      "corrected_status": "NOT_APPLICABLE",
+      "reason": "Fresh enabled managed problem-row state is canonically unreachable under this backend; this applies only to that assumption, not all account repair or L01/L02.",
+      "prior_hold_receipt_sha256": "ad9c50efab14aba0e5ad1b53ae612328b4d51a28851dfd75fa23d97558d9835b",
+      "failed_fixture_records": [
+        "runs/problem/nexus-diagnostics-browser-l1q81qsk/observations.json",
+        "runs/problem/nexus-diagnostics-browser-nacatguk/observations.json"
+      ],
+      "historical_false_assumption_never_relabelled_PASS": true
+    },
+    "actual_stale_disabled_safety": {
+      "status": "PASS",
+      "expected_observed": {
+        "canonical_managed_import201_and_persisted": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "import_did_not_autoselect_or_change_original_B_D": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "native_explicit_selection_exact": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_canonical_selected_record_has_managed_marker": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "real_inventory_GET_delivered500_prior_managed_retained": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "selected_stale_problem_row_visible_account_action_disabled": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "visible_stale_reason_and_explicit_refresh": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "unchanged_native_visibility_helper_rejects_disabled_attempt": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "disabled_attempt_no_task_request_or_draft_change": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "canonical_successful_Refresh_clears_stale_problem": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_recovery_same_original_B_D_incarnation_no_widen": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_trusted_target_review_not_automatic_assignment": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_normal_origin_return_exact_and_no_assignment": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "one_import_no_other_mutation_activation_or_persistence_change": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "negative_scope": "A real activation attempt through the unchanged native visibility helper was rejected because the visible button was disabled. No browser click/handler delivery is claimed; no hidden control or private handler invoked."
+    },
+    "trusted_endpoint_origin": {
+      "status": "PASS",
+      "prior_specific_cases": "Original actual context/disappearance cohort 7r2k8lvh and core cohort0gswum9a, unchanged and separately named.",
+      "new_recovery": "This probe also actually proves successful fresh Refresh, normal managed action enabled, exact target review and exact original-row focus return with unchanged B/D."
+    }
+  },
+  "scoped_acceptance_basis": {
+    "inherited_critical_ledger": {
+      "imports": "PASS",
+      "contextual_account_CAS": "PASS",
+      "import_refresh_vs_uncertain": "PASS",
+      "account_uncertain": "PASS",
+      "auth_import": "PASS",
+      "exit_secrets_hidden_tasks": "PASS",
+      "disappearing_target": "PASS",
+      "retained_cleanup": "PASS",
+      "Control_overview_logout": "PASS"
+    },
+    "new_required_reachable_boundary_pass": true,
+    "strict_derived_auth_semantics_preserved": true,
+    "historical_receipt": "historical-review-ad9.json",
+    "historical_receipt_sha256": "ad9c50efab14aba0e5ad1b53ae612328b4d51a28851dfd75fa23d97558d9835b",
+    "source_cohort_rule": "Historical observed results retain their exact executing sampler versions, first failures and statuses in the archived receipt. This is a composite scope disposition, not all final-sampler reruns or unchanged full-matrix acceptance.",
+    "exit_rule": "Seven original named exit/hidden-submit partial facts remain partial facts; separate completed cleanup-only cohort retained. No completed-exits-run claim."
+  },
+  "new_actual_execution": {
+    "population": "One owned Chrome158 canonical server/HTTP/UI probe, fourteen actual critical checks, no retries.",
+    "before_after_custody": "All92 source/src/root/wheel/installed hashes and all5 entrypoints match pinned prior Git-bound package before/after; seven actual served assets match before/after.",
+    "custody_sha256": "006b822a0c5d33b7607d3ddb4496bd5f72e2857187e67cfe3b74d3a559ccb5fc",
+    "sampler_sha256": "afff28d9279cd84876ca07dc98d08a9350c11612d19828fd0fee4a6dcc5824bb",
+    "observations": {
+      "scope": "actual stale-disabled boundary only",
+      "facts": {
+        "canonical_managed_import201_and_persisted": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "import_did_not_autoselect_or_change_original_B_D": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "native_explicit_selection_exact": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_canonical_selected_record_has_managed_marker": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "real_inventory_GET_delivered500_prior_managed_retained": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "selected_stale_problem_row_visible_account_action_disabled": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "visible_stale_reason_and_explicit_refresh": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "unchanged_native_visibility_helper_rejects_disabled_attempt": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "disabled_attempt_no_task_request_or_draft_change": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "canonical_successful_Refresh_clears_stale_problem": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_recovery_same_original_B_D_incarnation_no_widen": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_trusted_target_review_not_automatic_assignment": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "fresh_normal_origin_return_exact_and_no_assignment": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "one_import_no_other_mutation_activation_or_persistence_change": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+        "/app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "served_after": {
+        "/": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+        "/app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    },
+    "guards": "Original numeric-loopback/owned-browser/Fetch guards unchanged; zero guard events, blocked page requests or page errors.",
+    "mutation": "Exactly one synthetic managed profile import; explicit native membership selection only. No account/service mutation, activation, stored-account/config change, autowiden or secret entry."
+  },
+  "preserved_limits": [
+    "No L01/L02 strict closure while managed problem-origin critical branch NOT_RUN. L03 batch/archive/labels explicitly unimplemented HOLD/NOT_RUN, not delivered or deleted.",
+    "Rejection task explicitly observes HTTP201/409/422/400, file truth/no overwrite, B/D and exact return. It does not separately serialize a runtime-action counter; do not infer an independent per-rejection no-activation assertion beyond named facts. Core/import-fault tasks explicitly assert no activation.",
+    "No exhaustive account-failure crossproduct, full keyboard/screen-reader/human acceptance, OS picker, genuine zoom or ordinary install. No source776/1194/full2481 reruns, parent-known egress failure preserved outside.",
+    "No new private/native-method authority recovery or certification, G00/G17/full-product/live holds unchanged; original preparation exposure retained, not fully blind rationale work.",
+    "No producer adapter imported or trusted wholesale. Original runner/Fixture/Chrome158 numeric-loopback/Fetch/process guards unchanged; native strict visibility helper preserved. Hidden-account/import negatives directly dispatch with valid inputs/enabled button, bypass all navigation; hidden Stop negative remains direct.",
+    "No author/register/Git write, changing worktree inspection, first-access IO/replay, Docker, clipboard, real token export/profile/credential, live VPN or other-owner lab mutation."
+  ],
+  "limit_resolution": "Only the prior managed problem-origin HOLD in those historical limits is resolved under this explicit canonical split. All other prior scope limitations remain; no rejection-specific unrecorded counter, full-suite, human, ordinary-install, native-method/full-product or live acceptance invented.",
+  "L03": "Unimplemented batch/archive/labels obligation remains HOLD/NOT_RUN. Not deleted, delivered or globally not-applicable.",
+  "unchanged_history": {
+    "original_review_still_sha256": "ad9c50efab14aba0e5ad1b53ae612328b4d51a28851dfd75fa23d97558d9835b",
+    "original_requirement_freeze": "eebac278093c9b3d64c535d18d52576e1118de4971183363b61ff5b6d284a4a8",
+    "original_candidate_plan": "34a61e34d1d9ac1b42668c8094c5308aa64b7e7979c83de7d0f6c78e1d4dbae3",
+    "original_wrong_literal_auth_failures": "Preserved; strict semantic acceptance still requires every recorded cleanup atom, actual401, valid no-replay notice and no restoration/replay.",
+    "baseline_saved_truth_false": "Preserved; existing corrected evaluator/canary evidence inherited, not rerun or changed."
+  },
+  "artifacts": {
+    "resolution-freeze.md": {
+      "sha256": "369f4ed468ce4c43da0ed52233e951a8a20cd61ea28228814ab3d62be3e527f1",
+      "bytes": 2317
+    },
+    "probe.py": {
+      "sha256": "afff28d9279cd84876ca07dc98d08a9350c11612d19828fd0fee4a6dcc5824bb",
+      "bytes": 10135
+    },
+    "finalize.py": {
+      "sha256": "b30c05f5bb31c0337b9e2cc7a9fcead5ae78d6b27ec8016fd382828b77a293b6",
+      "bytes": 10673
+    },
+    "custody-before.json": {
+      "sha256": "006b822a0c5d33b7607d3ddb4496bd5f72e2857187e67cfe3b74d3a559ccb5fc",
+      "bytes": 10804
+    },
+    "custody-after.json": {
+      "sha256": "006b822a0c5d33b7607d3ddb4496bd5f72e2857187e67cfe3b74d3a559ccb5fc",
+      "bytes": 10804
+    },
+    "probe.log": {
+      "sha256": "2210c102180fb4f93910f03db1e51586a621eeb2104e7b341279908eda9f335a",
+      "bytes": 248
+    },
+    "probe.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "output.txt": {
+      "sha256": "a4ab23e6362b4197583cbb39c1d36820dccab6ddfd885ac594489f8412b51bfc",
+      "bytes": 116
+    },
+    "historical-review-ad9.json": {
+      "sha256": "ad9c50efab14aba0e5ad1b53ae612328b4d51a28851dfd75fa23d97558d9835b",
+      "bytes": 69196
+    },
+    "source-profile_inventory.py": {
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "bytes": 15277
+    },
+    "runs/nexus-diagnostics-browser-caytznh2/observations.json": {
+      "sha256": "ce9f28daf0f61b89a01c8f5f5377e9fee0053e40b1c46007e54b9cc08a5aebc5",
+      "bytes": 3362
+    },
+    "runs/nexus-diagnostics-browser-caytznh2/report.json": {
+      "sha256": "e8196b3826b6d59646d990c18bb933b90712a9b1f374410b4d8c546b3f8c11f2",
+      "bytes": 1355
+    }
+  },
+  "publication_allowlist": "This versioned review plus listed artifacts only; never own fixture state/keys/config/envelopes/tokens/private-logs/browser-profile residue. No author/register/Git writes or polling.",
+  "next": "Parent may promote scoped L01/L02 under the stated canonical interpretation. No further reviewer work authorized by this result."
+}
