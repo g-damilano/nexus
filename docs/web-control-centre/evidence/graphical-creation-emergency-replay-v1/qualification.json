@@ -1,0 +1,152 @@
+{
+  "outcome": "HOLD_CA_GUI_01_UNCHANGED_ORACLE_NONRETURN_NO_VISIBLE_CUSTODY_FORM",
+  "candidate": "38b0e0894811537f4f13209863f445e107133bef",
+  "freeze": {
+    "state": "FROZEN_UNEXECUTED",
+    "base": "38b0e0894811537f4f13209863f445e107133bef",
+    "package": {
+      "base": "38b0e0894811537f4f13209863f445e107133bef",
+      "directory": "G:\\NexusQualification\\creation-emergency-final-private-v1\\package-v1\\Create Nexus",
+      "archive": "G:\\NexusQualification\\creation-emergency-final-private-v1\\package-v1\\Create Nexus source.zip",
+      "zip_sha256": "0dd593b79655d24b9e92858983fd0ca1791c8285c26b339aa768c79c15bbf9fe",
+      "manifest_sha256": "e7dfddb9efc741506d276198a3e69749868654be3b8526e4d62101a877a2880b",
+      "source": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "f881978aed36deebef4024b86fba63853e497f91",
+          "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+          "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+          "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+          "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+        },
+        "LaunchCreate.vbs": {
+          "path": "scripts/creation-v1/LaunchCreate.vbs",
+          "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+          "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+        },
+        "FirstAccess.ps1": {
+          "path": "scripts/first-access-v1/FirstAccess.ps1",
+          "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+          "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+        },
+        "NativeFirstAccess.cs": {
+          "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+          "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+          "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+        },
+        "New-FirstAccessCandidate.ps1": {
+          "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+          "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+          "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+        },
+        "LaunchFirstAccess.vbs": {
+          "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+          "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+          "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+        },
+        "Manage-NexusManagementCandidate.ps1": {
+          "path": "scripts/Manage-NexusManagementCandidate.ps1",
+          "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+          "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+        },
+        "Start-NexusManagementCandidate.ps1": {
+          "path": "scripts/Start-NexusManagementCandidate.ps1",
+          "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+          "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+        },
+        "tokens.css": {
+          "path": "docs/web-control-centre/design-system/tokens.css",
+          "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+          "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "nexus-mark.svg": {
+          "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+          "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+          "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        }
+      }
+    },
+    "source_tests": {
+      "tests/creation_emergency_replay.ps1": {
+        "sha256": "7d05ac0376c47e56345afa7b5a32d9f224c82357668a150704eeac9a6f8bf7fe",
+        "blob": "02c7928c2cd86a087cc365dc6f79c940ea25a380"
+      },
+      "tests/creation_candidate_gui_broader.ps1": {
+        "sha256": "ad2537439101f986556fd36396967b2e01b49d69e2e8ace9c57197f3c92d0671",
+        "blob": "90dba5dbcece9283d0fdf360a7a73f6d31fdcaf8"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      }
+    },
+    "oracle_byte_identical_to": "3dd2fef8e8cb8d9312360556b425cc89dbeaf3d4",
+    "execution": "Direct native -File original oracle -Cohort Emergency; no scriptblock/wrapper invocation scope inside the test host",
+    "diff": "External observer only; no production/oracle changes or phase barrier",
+    "LF_flags": [
+      "core.autocrlf=false",
+      "core.eol=lf"
+    ]
+  },
+  "production_or_oracle_changes": 0,
+  "attempts": 1,
+  "test_only_external_observer": "tests/creation_emergency_replay.ps1",
+  "observer": {
+    "outcome": "HOLD_RETAINED_TEST_HOST",
+    "observation_seconds": 30,
+    "host_kill": 0,
+    "new_production_timeout_or_cancellation": false
+  },
+  "fixture": {
+    "mode": "emergency",
+    "stages": [
+      "PREFLIGHT",
+      "CREATE"
+    ],
+    "events_NOT_DOCKER": [
+      "volume_create",
+      "bridge_create",
+      "container_create",
+      "start"
+    ],
+    "source_before_after_sha256": {
+      "CreationChecks.ps1": "67a0582cafa6e148dbc8709fa19c7f7a4428a6416de8473f1c9a24979251e669",
+      "New-FirstAccessCandidate.ps1": "d9ddb2f469019ff4849f93ca373c2e7b3154f30eda8c8c67e9937959ce64d28d"
+    },
+    "VERIFY_HANDOFF": 0
+  },
+  "host_readback": {
+    "exact_pid_path_CLI_creation_verified": true,
+    "primary_found": false,
+    "emergency_found": false,
+    "direct_child_count": 1,
+    "direct_child_kinds": [
+      "conhost.exe"
+    ],
+    "PowerShell_fixture_child_present": false,
+    "process_or_UI_mutations": 0
+  },
+  "host_identity": "Private run-v1/host-private.json; retained pending parent disposition",
+  "oracle_final_first_failure_input_failure_files": "ABSENT; no PASS inferred",
+  "unexported_in_memory_pending_child_and_other_oracles": "NO_PASS_CREDIT",
+  "precise_nonreturn_instruction": "UNKNOWN; no managed stack or before/after Dispose phase trace",
+  "next_proposal": "Original Dispose before/after, modal-return, finally/callback-stop, main-catch and emergency-Show phase-only observers; no oracle/product repair change",
+  "proposal_implemented_or_replayed": false,
+  "raw_host_error_logs_or_private_CLI_published": false,
+  "private_root": "G:\\NexusQualification\\creation-emergency-final-private-v1",
+  "actual_Docker_HTTP_socket_port_token_login_browser_clipboard_VPN_calls": 0,
+  "unchanged_populations_replayed": 0,
+  "independent_broader_GUI_WSH_actual_creation_shipping_human_native_full_product": "HELD"
+}
