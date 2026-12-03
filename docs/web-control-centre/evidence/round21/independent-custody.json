@@ -1,0 +1,150 @@
+{
+  "round": 21,
+  "date": "2026-12-03",
+  "reviewer": "Separate-session independent functional reviewer; subsequent read-only publication custody pass",
+  "status": "PASS_SCOPED_CUSTODY_AND_RECORD_CONSISTENCY",
+  "scope": "Authenticated immutable GitHub archive/API readback compared with local committed Git objects, published manifests, reverse patches and evidence records. Not fresh product execution.",
+  "publication": {
+    "repository": "g-damilano/nexus",
+    "source_branch": "feature/web-control-centre-v01",
+    "source_commit": "3fe0b37e2cb482a501f7b6a01c8183a280e9b772",
+    "source_parent": "0a4f07fcfc379b0fe2c5dad8f8689706cc72f22e",
+    "index_commit": "dd81dcaaf3e37fb18b264b3852fddc173177359e",
+    "index_parent": "90b0a8ef5f4200a440581dd83f2e848313be3ba9",
+    "branch_heads_match_at_readback": true,
+    "index_changed_paths": ["README.md"],
+    "readme_sha256": "068648010597c1ee8b3ef5f1263e9399cdffdc18ffc100d545ff71db58265fd5",
+    "immutable_source_links": 8,
+    "file_links": 7,
+    "commit_links": 1,
+    "all_linked_files_present_in_source_archive": true,
+    "no_runtime_merge_into_main": "README-only index commit verified",
+    "downloaded_source_tar_gz_sha256": "dd1e403b815b6f8ce5129cd515dd2f59b191598885c251bfe45b3634ba1a468b"
+  },
+  "byte_checks": {
+    "changed_paths_compared_remote_archive_to_actual_local_commit": 152,
+    "changed_path_mismatches": [],
+    "manifest_inputs_checked_git_blob_and_sha256": 201,
+    "manifest_input_mismatches": [],
+    "frozen_tree": "71d87e1d62444535f0a4c12e73e68fad6e442866",
+    "all_201_manifest_git_blobs_match_local_frozen_tree": true,
+    "source_root_mirror_pairs_equal": 91,
+    "unchanged_static_bootstrap_files_equal_parent_and_recorded_blobs": 8,
+    "final_browser_png_signatures_and_sha256_checked": 36,
+    "published_ui_asset_sha256_checked": 7,
+    "production_and_mirror_sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+    "published_process_harness_sha256": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+    "safe_pytest_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "independent_29_case_test_sha256_unchanged": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d",
+    "manifest_locator": "3fe0b37e2cb482a501f7b6a01c8183a280e9b772:docs/web-control-centre/evidence/round21/final-population.json"
+  },
+  "producer_process_record_checks": {
+    "record": "docs/web-control-centre/evidence/round21/process-final.json",
+    "recorded_outcome": "PASS",
+    "scenarios": 10,
+    "completed_worker_handles": 47,
+    "deliberate_kills": 9,
+    "guard_events": [],
+    "immutable_worker_copy_recorded": true,
+    "report_and_projection_harness_hashes_equal_published_script": true,
+    "completion_ordinals_and_exit_statuses_consistent": true,
+    "exact_expected_restart_sample_populations": true,
+    "all_restart_and_guided_recovery_availability_unknown": true,
+    "positive_sample_records_have_coverage_lost_incidents_and_restart_gaps": true,
+    "zero_sample_corrupt_history_records": ["repair_archive", "repair_temporary"],
+    "zero_sample_interpretation": "No history, incidents or gaps exposed before explicit recovery; these are not positive-history restart projections.",
+    "guided_recovery_records": "Durable storage, zero pending/scratch files, nonempty authenticated evidence digests, stale review rejection and session revocation recorded.",
+    "canonical_preservation_recorded_all_cases": true,
+    "repair_fixture_displaced_byte_digests_recomputed_and_found_in_archives": true,
+    "source_assertions_verified": [
+      "Paused checkpoint PID matches the owned Popen handle; normal result PID matches its handle and differs from parent.",
+      "Owned immutable worker source hash checked at checkpoints/results.",
+      "Exact displaced main and pending digests must occur in authenticated archive evidence before and after guided recovery.",
+      "Positive failed-observation history requires incidents; every incident must be coverage_lost with resolved_at None.",
+      "Canonical configuration, identity and key bytes compared after restart and after guided recovery."
+    ],
+    "qualification_limit": "These are independently checked published records and source assertions, not independent observation of process creation, file system operations, decryption or termination."
+  },
+  "other_execution_records": {
+    "full_regression": {
+      "passed": 1866,
+      "failed": 1,
+      "skipped": 5,
+      "deselected": 4,
+      "selected_nodeids_and_count_by_file_sum": 1872,
+      "recorded_exit": 1,
+      "sole_recorded_failure": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface",
+      "interpretation": "Producer retains the known Windows failure; this custody pass did not diagnose or reproduce it. Full regression is not an unconditional PASS."
+    },
+    "installed_population": {
+      "files": 38,
+      "passed": 1193,
+      "recorded_exit": 0
+    },
+    "browser": {
+      "scenario_flags_true": 15,
+      "responsive_capture_records": 18,
+      "pngs": 36,
+      "recorded_overflow_unnamed_controls_small_targets_page_errors_blocked_requests_guard_events": 0,
+      "qualification_limit": "Hash and record checks only; screenshots were not independently rendered or visually accepted in this custody pass."
+    },
+    "wheel": "Published integrity/staging/candidate-selection records checked for scope and identity references. Actual wheel/installed artifacts were not independently opened or executed; applied=False is not host installation.",
+    "shared_frozen_tree_labels_consistent": true
+  },
+  "negative_source_reconstruction": {
+    "method": "Apply published reverse patches in memory with exact old-line matching; hash resulting bytes. No reconstructed code executed.",
+    "original_production": {
+      "sha256": "5cdb01930e8b5a2526dd2d389e173b8fa4f6861b2a3c5e6a3b5f6e61706071b4",
+      "patch_sha256": "15244bd7878c3ce1f36709f98f44484e4327110fadcbf7be56a664e82bbca25d",
+      "equals_parent_git_bytes": true
+    },
+    "frozen_negative_harness": {
+      "sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+      "patch_sha256": "56bd5864f9ecc95a198838ca074d0c57baca8e7dbb4fc30e953ba9a2ee468e9d",
+      "matches_frozen_negative_source_and_process_before_records": true
+    },
+    "original_unit_tests": {
+      "reconstructed_sha256": "a351894312d3874ad108bc72aa83d45bf0c367173ca9b4a3bf6c1a08ceecf465",
+      "matches_original_recorded_checksum": true,
+      "patch_scope": "Only worker command platform-adapter imports/indices/executable setup; original production-repair assertions retained."
+    },
+    "frozen_negative_process_record": {
+      "recorded_outcome": "FAIL",
+      "failure_checkpoint": "repair_temporary",
+      "deliberate_kills_before_failure": 5,
+      "immutable_worker_copy": true,
+      "redacted_error_derivative_hash_checked": true,
+      "error_reason": "history_evidence_requires_manual_custody",
+      "parent_package_locator_exists": true,
+      "qualification_limit": "Historical installed package identity is recorded, not re-observed on disk here."
+    },
+    "pre_strengthening": {
+      "reconstructed_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+      "reverse_patch_sha256": "af0c714020db506f8a8849bddc668895b130e4474c0632f666c212d3740722bd",
+      "metadata_process_hash_and_frozen_tree_labels_consistent": true,
+      "scope_valid": "Prior PASS belongs to its reconstructed harness. Final harness additionally requires nonempty incidents and parent/worker distinction and replaces global PID uniqueness with handle-bound identity/completion ordinals."
+    },
+    "earlier_guard_pid_and_pre_freeze_failures_separately_retained": true,
+    "pre_freeze_not_promoted_to_exact_frozen_qualification": true
+  },
+  "reviewer_evaluator_corrections": [
+    "An initial private consistency check incorrectly required a restart gap for zero-sample corrupt-history records. Corrected to require it for positive history only, matching the requested scope; original check output retained. This was an evaluator error, not a product mismatch.",
+    "A temporary custody-script indentation error was corrected before the final read-only validation. No product execution or repository-source modification occurred."
+  ],
+  "material_mismatches": [],
+  "not_executed": [
+    "Product tests or reconstructed negative code in this custody pass",
+    "Worker/process harness or forced termination",
+    "Application server/listener, browser or endpoint access",
+    "VPN, Linux/POSIX, service activation, provisioning, deployment or release",
+    "Wheel build, wheel install, power-loss or compound-crash qualification"
+  ],
+  "gates": {
+    "G16_existing_source_and_index_publication": "PASS_SCOPED: exact immutable bytes, required parent identities, source/default branch discovery and README-only immutable links independently verified.",
+    "this_new_receipt": "LOCAL_ONLY_PENDING_PRODUCER_PUBLICATION; not included in the source commit verified above.",
+    "G00": "HOLD: complete/current native method authority unresolved.",
+    "full_G17": "HOLD: custody and historical record consistency do not establish fresh complete replay, platform installation or integrated product continuity.",
+    "platform_whole_product_human_acceptance": "HOLD; no clean convergence or human acceptance inferred."
+  },
+  "recovery": "Use the immutable source commit, its final-population Git-blob/SHA-256 maps, source/reconstruction metadata and published reverse patches. Query the pinned GitHub source archive and README contents at the pinned index commit; compare raw bytes, not working-tree newline conversions. Detailed local custody outputs are retained in operator-approved private temporary storage, without making that temporary storage a durable public artifact."
+}
