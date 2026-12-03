@@ -162,3 +162,26 @@ def test_draft_membership_is_explicit_and_not_derived_from_filtered_dom():
     assert "while (port <= 65535 && ports.has(port))" in script
     assert "querySelectorAll(\"fieldset\")" in script
     assert "beforeunload" in script
+
+
+def test_profile_import_is_separate_from_service_form_and_not_activation():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    script = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert document().ids["import-file"][1]["type"] == "file"
+    assert document().ids["import-file"][1]["accept"] == ".ovpn"
+    assert html.index('id="import-form"') > html.index('</form>', html.index('id="service-form"'))
+    assert 'api("/api/profiles", "POST"' in script
+    assert "content_base64: btoa(binary)" in script
+    assert "file.size > 1024 * 1024" in script
+    assert "Your service selection is unchanged" in script
+    assert "Nothing was overwritten" in script
+    assert "Account editing" in html
+
+
+def test_import_recovery_distinguishes_unconfirmed_and_imported_intent():
+    script = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "Import was not confirmed. Sign in again and refresh inventory before retrying." in script
+    assert "Sign in again and refresh evidence; do not repeat the import." in script
+    assert "Inventory refreshed. Imported profiles remain unselected" in script
+    close = script[script.index("function closeEditor("):script.index("function qualification(")]
+    assert '$("return-to-selection").hidden = true' in close

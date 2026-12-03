@@ -1,0 +1,236 @@
+{
+  "smoke_exit": 0,
+  "functional_editor": {
+    "service_id": "service-1",
+    "selected_members": [
+      "East:alpha",
+      "West:gamma"
+    ],
+    "port": 8001,
+    "created_revision": 1,
+    "edited_revision": 2,
+    "hidden_search_membership_preserved": true,
+    "runtime_applied": false,
+    "scope": "real DOM handlers and saved API intent; synthetic only"
+  },
+  "functional_upload": {
+    "statuses": [
+      201,
+      201,
+      201,
+      422,
+      409,
+      201
+    ],
+    "imported_profiles": 4,
+    "selected_members": [
+      "East:alpha",
+      "West:gamma"
+    ],
+    "group_did_not_widen": true,
+    "search_hidden_members_preserved": true,
+    "configuration_unchanged": true,
+    "corrected_retry_imported": true,
+    "refresh_failure_disclosed": true,
+    "dirty_fields_preserved": true,
+    "runtime_applied": false,
+    "scope": "synthetic File objects; actual DOM handlers and HTTP; no pointer/file-picker UX qualification",
+    "cancel_hides_return_control": true
+  },
+  "installed_wheel_bytes": "PASS",
+  "owned_process_ready_and_alive": true,
+  "capture_heuristics": "PASS_SCOPED; not full accessibility",
+  "preserved": {
+    "instance-id": true,
+    "credential.key": true
+  },
+  "render_report": {
+    "synthetic_only": true,
+    "origin": "http://127.0.0.1:19765",
+    "captures": [
+      {
+        "name": "360x800-viewport-control",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "360x800-viewport-status",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "360x800-viewport-editor",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "360x800-viewport-advanced",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "360x800-viewport-import",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "768x1024-viewport-control",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "768x1024-viewport-status",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "768x1024-viewport-editor",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "768x1024-viewport-advanced",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "768x1024-viewport-import",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "1440x900-viewport-control",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "1440x900-viewport-status",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "1440x900-viewport-editor",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "1440x900-viewport-advanced",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "1440x900-viewport-import",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "720x450-200pct-css-equivalent-control",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "720x450-200pct-css-equivalent-status",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "720x450-200pct-css-equivalent-editor",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "720x450-200pct-css-equivalent-advanced",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "720x450-200pct-css-equivalent-import",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      }
+    ],
+    "actual_browser_zoom_200": "NOT_RUN; CSS-equivalent is not browser zoom",
+    "functional_upload": {
+      "statuses": [
+        201,
+        201,
+        201,
+        422,
+        409,
+        201
+      ],
+      "imported_profiles": 4,
+      "selected_members": [
+        "East:alpha",
+        "West:gamma"
+      ],
+      "group_did_not_widen": true,
+      "search_hidden_members_preserved": true,
+      "configuration_unchanged": true,
+      "corrected_retry_imported": true,
+      "refresh_failure_disclosed": true,
+      "dirty_fields_preserved": true,
+      "runtime_applied": false,
+      "scope": "synthetic File objects; actual DOM handlers and HTTP; no pointer/file-picker UX qualification",
+      "cancel_hides_return_control": true
+    },
+    "functional_editor": {
+      "service_id": "service-1",
+      "selected_members": [
+        "East:alpha",
+        "West:gamma"
+      ],
+      "port": 8001,
+      "created_revision": 1,
+      "edited_revision": 2,
+      "hidden_search_membership_preserved": true,
+      "runtime_applied": false,
+      "scope": "real DOM handlers and saved API intent; synthetic only"
+    },
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Edg/158.0.4370.45",
+      "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "jsVersion": "15.8.13.4"
+    },
+    "asset_sha256": {
+      "/": "d1b112a7db09c9c3f94b7b1286cc3dbfde8e94e0d7d17ab86a275f07c7432756",
+      "/app.js": "fa5f1a607557a9135c026e743e0e656716e68cb2a27ff4b5bde6f23589103dc2",
+      "/style.css": "d75f091a2eebca2b356afd4200ce838b7e6b40c25f7a68bf8aace7d588748ce3",
+      "/tokens.css": "773e50bd40a699ef2bf3d0145505e3f3a6585a835d421b096b0a631865840386",
+      "/components.css": "f60bc7f87ea6be0e072f838cfb09522869144c3d4ffb00b1f9d9e2680e58a3c8",
+      "/icons.svg": "72ccca089b92d5655c2addba8ca802f873a73d7b76bb60109fd23b5be003615a",
+      "/nexus-mark.svg": "00cb3151f86a3f71d47968a765dedb39287f76cfd71649b34f3733394e5df88c"
+    },
+    "blocked_page_requests": 0,
+    "expired_upload": {
+      "upload_status": 401,
+      "visible_explanation": true,
+      "login_focus": true,
+      "capability_and_file_input_cleared": true
+    }
+  },
+  "collision_original_file_preserved": true,
+  "expired_upload_not_retained": true
+}

@@ -16,9 +16,9 @@ import aiohttp
 TEMP = Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir())) / "Temp/opencode"
 VIEWPORTS = ((360, 800), (768, 1024), (1440, 900))
 STATES = {"control": "control-tab", "status": "status-tab", "editor": "add-service",
-          "advanced": "advanced"}
+          "advanced": "advanced", "import": "import-toggle"}
 PANELS = {"control": "control", "status": "status", "editor": "editor",
-          "advanced": "advanced-panel"}
+          "advanced": "advanced-panel", "import": "import-form"}
 PHASE = "initialization"
 LAYOUT = """JSON.stringify((()=>{
  const visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'};
@@ -136,6 +136,121 @@ async def exercise_editor(cdp):
     })()""")
 
 
+async def exercise_upload(cdp):
+    """Synthetic File objects submitted via the application's real import form."""
+    global PHASE
+    PHASE = "upload-setup"
+    await cdp.evaluate("""(()=>{
+      if(endpoints.length)throw Error('Upload replay requires initially empty synthetic library');
+      window.__uploadProbe={statuses:[],before:snapshot.revision};
+      const original=window.fetch;
+      window.fetch=async(...args)=>{
+        if(args[0]==='/api/inventory'&&window.__uploadProbe.failInventory){
+          window.__uploadProbe.failInventory=false;throw Error('Synthetic refresh failure');
+        }
+        const response=await original(...args);
+        if(args[0]==='/api/profiles')window.__uploadProbe.statuses.push(response.status);
+        return response;
+      };
+      window.__submitSynthetic=(name,region,extra='')=>{
+        const text='client\\ndev tun\\nproto udp\\nremote synthetic.invalid 1194\\n<ca>\\nSYNTHETIC CA\\n</ca>\\n'+extra;
+        const transfer=new DataTransfer();transfer.items.add(new File([text],name,{type:'application/octet-stream'}));
+        document.getElementById('import-file').files=transfer.files;
+        document.getElementById('import-region').value=region;
+        document.getElementById('import-form').requestSubmit();
+      };
+      document.getElementById('add-service').click();
+      document.getElementById('editor-import').click();
+      window.__submitSynthetic('alpha.ovpn','East');
+    })()""")
+    async def settled(count, expected):
+        await cdp.settle(f"!busy && window.__uploadProbe.statuses.length==={count}")
+        await cdp.evaluate(f"""(()=>{{
+          if(window.__uploadProbe.statuses.at(-1)!=={expected})throw Error('Upload status mismatch');
+          if(snapshot.revision!==window.__uploadProbe.before)throw Error('Import changed saved intent');
+        }})()""")
+    PHASE = "upload-first-profile"
+    await settled(1, 201)
+    await cdp.evaluate("""(()=>{
+      if(!endpoints.some(e=>e.endpoint_id==='East:alpha'&&e.status==='static_valid'&&e.connectivity==='unverified'))throw Error('Fresh inventory missing');
+      if(draft.selected.size||document.getElementById('import-file').files.length)throw Error('Automatic selection or retained file');
+      document.getElementById('return-to-selection').click();
+      if(document.activeElement.id!=='endpoint-search')throw Error('Selection focus not restored');
+      document.querySelector('input[data-selection-key="region:East"]').click();
+      window.__submitSynthetic('beta.ovpn','East');
+    })()""")
+    PHASE = "upload-membership-preservation"
+    await settled(2, 201)
+    await cdp.evaluate("""(()=>{
+      if(JSON.stringify([...draft.selected])!==JSON.stringify(['East:alpha'])||draft.stale)throw Error('Draft changed');
+      if(!document.querySelector('input[data-selection-key="region:East"]').indeterminate)throw Error('Group silently widened');
+      window.__submitSynthetic('gamma.ovpn','West');
+    })()""")
+    await settled(3, 201)
+    await cdp.evaluate("""(()=>{
+      document.querySelector('input[data-selection-key="endpoint:West:gamma"]').click();
+      const search=document.getElementById('endpoint-search');search.value='West';search.dispatchEvent(new Event('input',{bubbles:true}));
+      window.__uploadProbe.members=[...draft.selected].sort();
+      for(const [id,value] of [['service-id','draft-kept'],['port','19091']]){
+        const input=document.getElementById(id);input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      window.__submitSynthetic('retry.ovpn','West','up /synthetic/never-run\\n');
+    })()""")
+    PHASE = "upload-rejection"
+    await settled(4, 422)
+    await cdp.evaluate("""(()=>{
+      if(!document.getElementById('import-result').textContent.includes('unsafe directive'))throw Error('Rejection guidance missing');
+      window.__submitSynthetic('alpha.ovpn','East','# collision must not overwrite\\n');
+    })()""")
+    PHASE = "upload-conflict"
+    await settled(5, 409)
+    await cdp.evaluate("""(()=>{
+      if(!document.getElementById('import-result').textContent.includes('Nothing was overwritten'))throw Error('Conflict recovery missing');
+      window.__uploadProbe.failInventory=true;
+      window.__submitSynthetic('retry.ovpn','West');
+    })()""")
+    PHASE = "upload-refresh-failure-and-retry"
+    await settled(6, 201)
+    await cdp.evaluate("""(()=>{
+      if(!document.getElementById('import-result').textContent.includes('Profile imported, but inventory refresh failed'))throw Error('Refresh failure not disclosed');
+      if(document.getElementById('import-file').files.length)throw Error('Successful upload retained for accidental retry');
+      document.getElementById('refresh').click();
+    })()""")
+    await cdp.settle("!busy&&endpoints.length===4")
+    return await cdp.evaluate("""(async()=>{
+      const p=window.__uploadProbe,config=await api('/api/configuration'),inventory=await api('/api/inventory');
+      if(JSON.stringify([...draft.selected].sort())!==JSON.stringify(p.members))throw Error('Search-hidden membership lost');
+      if(config.revision!==p.before||config.services.length||config.runtime_applied!==false)throw Error('Saved intent changed');
+      if(inventory.endpoints.length!==4||!inventory.endpoints.some(e=>e.endpoint_id==='West:retry'&&e.status==='static_valid'))throw Error('Corrected retry missing');
+      if(document.getElementById('service-id').value!=='draft-kept'||document.getElementById('port').value!=='19091'||document.getElementById('endpoint-search').value!=='West')throw Error('Dirty fields changed');
+      if(!document.getElementById('import-result').textContent.includes('Inventory refreshed.'))throw Error('Recovered refresh still shown as failure');
+      const result={statuses:p.statuses,imported_profiles:inventory.endpoints.length,selected_members:p.members,
+        group_did_not_widen:true,search_hidden_members_preserved:true,configuration_unchanged:true,
+        corrected_retry_imported:true,refresh_failure_disclosed:true,dirty_fields_preserved:true,
+        runtime_applied:false,scope:'synthetic File objects; actual DOM handlers and HTTP; no pointer/file-picker UX qualification'};
+      const confirm=window.confirm;window.confirm=()=>true;
+      document.getElementById('cancel-edit').click();window.confirm=confirm;
+      if(draft!==null||!document.getElementById('return-to-selection').hidden)throw Error('Inert return control after cancel');
+      result.cancel_hides_return_control=true;return result;
+    })()""")
+
+
+async def exercise_upload_expiry(cdp):
+    global PHASE
+    PHASE = "upload-expired-session"
+    await cdp.evaluate("""(async()=>{
+      await api('/api/logout','POST',{});
+      window.__submitSynthetic('expired.ovpn','East');
+    })()""")
+    await cdp.settle("!busy&&!document.getElementById('login').hidden")
+    return await cdp.evaluate("""(()=>{
+      if(document.getElementById('message').hidden||!document.getElementById('message').textContent.includes('Import was not confirmed'))throw Error('Expiry hidden');
+      if(document.activeElement.id!=='token'||sessionStorage.getItem('nexus.management.session')||document.getElementById('import-file').files.length)throw Error('Expiry recovery incorrect');
+      if(window.__uploadProbe.statuses.at(-1)!==401)throw Error('Expired upload did not reach auth boundary');
+      return {upload_status:401,visible_explanation:true,login_focus:true,capability_and_file_input_cleared:true};
+    })()""")
+
+
 async def run(args):
     global PHASE
     PHASE = "startup"
@@ -181,6 +296,8 @@ async def run(args):
                 await cdp.settle("!!document.getElementById('workspace') && !document.getElementById('workspace').hidden && typeof snapshot!=='undefined' && snapshot!==null")
                 report = {"synthetic_only": True, "origin": base, "captures": [],
                           "actual_browser_zoom_200": "NOT_RUN; CSS-equivalent is not browser zoom"}
+                if args.exercise_upload:
+                    report["functional_upload"] = await exercise_upload(cdp)
                 if args.exercise_editor:
                     report["functional_editor"] = await exercise_editor(cdp)
                 PHASE = "capture"
@@ -202,10 +319,15 @@ async def run(args):
                     for state in args.states:
                         await cdp.evaluate("""(()=>{const close=document.getElementById('cancel-edit');
                             if(close&&!close.closest('[hidden]'))close.click();
-                            const advanced=document.getElementById('advanced');if(advanced.checked)advanced.click();
+                             const advanced=document.getElementById('advanced');if(advanced.checked)advanced.click();
+                            const importer=document.getElementById('profile-import');if(importer)importer.open=false;
                             document.getElementById('control-tab').click();})()""")
                         await cdp.evaluate(f"document.getElementById({json.dumps(STATES[state])}).click()")
                         await cdp.settle(f"(()=>{{const p=document.getElementById({json.dumps(PANELS[state])});return !!p&&!p.closest('[hidden]')&&getComputedStyle(p).display!=='none';}})()")
+                        if state in {"control", "status"}:
+                            await cdp.evaluate("window.scrollTo(0,0)")
+                        else:
+                            await cdp.evaluate(f"document.getElementById({json.dumps(PANELS[state])}).scrollIntoView({{block:'start'}})")
                         await cdp.evaluate("document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))")
                         layout = json.loads(await cdp.evaluate(LAYOUT))
                         if (layout["width"], layout["height"]) != (width, height):
@@ -220,7 +342,7 @@ async def run(args):
                             {"layout": layout, "accessibility": snapshot}, indent=2), encoding="utf-8")
                         image = await cdp.call("Page.captureScreenshot", format="png", captureBeyondViewport=False)
                         (output / (name + ".png")).write_bytes(base64.b64decode(image["data"]))
-                        if state == "editor":
+                        if state in {"editor", "import"}:
                             metrics = await cdp.call("Page.getLayoutMetrics")
                             image = await cdp.call("Page.captureScreenshot", format="png", captureBeyondViewport=True,
                                 clip={"x": 0, "y": 0, "width": width,
@@ -234,11 +356,14 @@ async def run(args):
                     async with http.get(base + asset, allow_redirects=False) as response:
                         if response.status != 200 or hashlib.sha256(await response.read()).hexdigest() != digest:
                             raise RuntimeError("Source assets changed during render; rerun the candidate.")
-                (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
                 PHASE = "logout"
-                await cdp.evaluate("""fetch('/api/logout',{method:'POST',headers:{
-                    'X-Nexus-Session':sessionStorage.getItem('nexus.management.session'),
-                    'X-Nexus-CSRF':csrf}}).then(r=>{if(!r.ok)throw Error('Logout failed');sessionStorage.clear();})""")
+                if args.exercise_upload:
+                    report["expired_upload"] = await exercise_upload_expiry(cdp)
+                else:
+                    await cdp.evaluate("""fetch('/api/logout',{method:'POST',headers:{
+                        'X-Nexus-Session':sessionStorage.getItem('nexus.management.session'),
+                        'X-Nexus-CSRF':csrf}}).then(r=>{if(!r.ok)throw Error('Logout failed');sessionStorage.clear();})""")
+                (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
                 await socket.send_json({"id": 999999, "method": "Browser.close"})
         return output
     finally:
@@ -261,6 +386,8 @@ def main():
     parser.add_argument("--zoom-equivalent", action="store_true")
     parser.add_argument("--exercise-editor", action="store_true",
                         help="Create/edit synthetic desired intent through real DOM handlers")
+    parser.add_argument("--exercise-upload", action="store_true",
+                        help="Import/reject/conflict synthetic profiles into an initially empty library")
     args = parser.parse_args()
     try:
         print(asyncio.run(run(args)))

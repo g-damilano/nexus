@@ -52,6 +52,7 @@
               <legend>1 · Choose endpoints</legend>
               <div class="nx-field"><label for="endpoint-search">Search locations or endpoints</label><input id="endpoint-search" class="nx-input" type="search" autocomplete="off" aria-describedby="selection-help"></div>
               <p id="selection-help" class="nx-muted">Location selection affects all currently statically valid members of that location, including search-hidden rows. Connectivity is unverified. Refresh never adds members to your draft.</p>
+              <div><button id="editor-import" class="nx-btn" type="button">Import a VPN profile</button></div>
               <div id="endpoints" class="nx-tight"></div>
               <div class="nx-selected nx-tight">
                 <h3 id="selected-count" aria-live="polite">0 endpoints selected</h3>
@@ -70,7 +71,21 @@
         <section id="library" class="nx-panel nx-tight" aria-labelledby="library-title">
           <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-folder"></use></svg><h2 id="library-title">VPN library &amp; account setup</h2></div>
           <p id="library-summary" class="nx-muted">Loading profile inventory…</p>
-          <p class="nx-muted">Profile import and account editing are not available in this slice. Existing profiles are inspected without running scripts or VPNs. Authentication, tunnel, DNS and traffic verification have not run.</p>
+          <p class="nx-muted">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Account editing and authentication, tunnel, DNS and traffic verification are not available here.</p>
+          <details id="profile-import">
+            <summary id="import-toggle">Import a VPN profile</summary>
+            <form id="import-form" class="nx-form nx-stack">
+              <fieldset id="import-fields" class="nx-stack">
+                <legend>Add to the profile library</legend>
+                <div class="nx-field"><label for="import-region">Location label</label><input id="import-region" class="nx-input" required maxlength="80" autocomplete="off" aria-describedby="import-help"></div>
+                <div class="nx-field"><label for="import-file">VPN profile (.ovpn)</label><input id="import-file" class="nx-input" type="file" accept=".ovpn" required aria-describedby="import-help"></div>
+                <p id="import-help" class="nx-muted">Choose a location label to group this profile. One file, up to 1 MiB. No archives, scripts or automatic selection. Existing files are never overwritten. Profiles needing separate credentials or missing dependencies require further setup and are not retained.</p>
+                <div><button id="import-submit" class="nx-btn nx-btn-primary" type="submit">Inspect and import profile</button></div>
+              </fieldset>
+              <p id="import-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+              <div><button id="return-to-selection" class="nx-btn" type="button" hidden>Return to endpoint selection</button></div>
+            </form>
+          </details>
         </section>
       </section>
       <section id="status" class="nx-stack" aria-labelledby="status-title" hidden>

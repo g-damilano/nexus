@@ -1,0 +1,17 @@
+Source base: 8b3ce916e19f858c5379c8a5200cf56b0938ee14
+Overlays: {"src/nexus/management/profile_library.py": "27ad0dc8849a8d3f946e83c7bffc2c26a2eeec0e70b31c5ba5bce6cd61888ed2", "tests/test_profile_library.py": "28b91592af40231dc54836967e09e4ce0dff3534361808e3421b2ae4f8425ebe"}
+Command: python -P scripts/safe_pytest.py tests/test_profile_library.py tests/test_management_server.py tests/test_management_security_review.py tests/test_management_configuration.py -o addopts= -q -ra --tb=short
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 41%]
+........................s............................................... [ 83%]
+.............................                                            [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] ..\nexus-upload-baseline-f0idhn4g\tests\test_profile_library.py:360: POSIX permission semantics only
+172 passed, 1 skipped in 7.28s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=0

@@ -1,0 +1,25 @@
+{
+  "base_commit": "8b3ce916e19f858c5379c8a5200cf56b0938ee14",
+  "overlay_sha256": {
+    "src/nexus/management/server.py": "93cd84cd88ec0456ff9c1ac62e96b5a65c58518dcbc8e8aa69053d865b3b5428",
+    "src/nexus/management/profile_library.py": "27ad0dc8849a8d3f946e83c7bffc2c26a2eeec0e70b31c5ba5bce6cd61888ed2",
+    "src/nexus/management/static/app.js": "7f36f1464073f04c4411aebfae1062c8f98c7e4e1d9e753f69ec9f778c629b10",
+    "src/nexus/management/static/index.html": "a891da80c1daf825f24b5b33d035fbd04737ef3c4c84193adb7fabc7facebc56"
+  },
+  "wheel_sha256": "27e01c234b8de7b2b79b70377861786869ef4ca60ef73a71406595f1864a4ba6",
+  "management_members": [
+    "nexus/management/__init__.py",
+    "nexus/management/bootstrap.py",
+    "nexus/management/configuration.py",
+    "nexus/management/profile_library.py",
+    "nexus/management/server.py",
+    "nexus/management/static/app.js",
+    "nexus/management/static/components.css",
+    "nexus/management/static/icons.svg",
+    "nexus/management/static/index.html",
+    "nexus/management/static/nexus-mark.svg",
+    "nexus/management/static/style.css",
+    "nexus/management/static/tokens.css"
+  ],
+  "scope": "frozen management-only developer wheel; pending lifecycle/CI excluded; not a clean-host installation or release"
+}

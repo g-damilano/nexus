@@ -6,6 +6,7 @@ let endpoints = [];
 let statusProjection = null;
 let draft = null;
 let busy = false;
+let importRefreshPending = false;
 let mode = "control";
 const $ = (id) => document.getElementById(id);
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -50,6 +51,7 @@ function signedOut() {
   session = "";
   mode = "control";
   sessionStorage.removeItem("nexus.management.session");
+  $("import-form").reset();
   $("login").hidden = false;
   for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = true;
 }
@@ -66,6 +68,7 @@ async function api(path, method = "GET", body) {
   if (!response.ok) {
     const error = new Error(value.error || "Local management request failed.");
     error.status = response.status;
+    error.reasons = Array.isArray(value.reasons) ? value.reasons : [];
     throw error;
   }
   return value;
@@ -120,6 +123,7 @@ function closeEditor(force = false, serviceId = null) {
   const previous = serviceId || (draft && draft.service && draft.service.service_id);
   draft = null;
   $("editor").hidden = true;
+  $("return-to-selection").hidden = true;
   const origin = [...$("services").querySelectorAll("button[data-service-id]")].find((node) => node.dataset.serviceId === previous);
   (origin || $("add-service")).focus();
 }
@@ -129,6 +133,7 @@ function qualification(record) {
   return `${record.status === "missing" ? "Missing" : "Blocked"} — ${(record.reasons || []).join(", ") || "profile qualification required"}`;
 }
 function updateReview() {
+  $("return-to-selection").hidden = !draft;
   if (!draft) return;
   const selected = [...draft.selected];
   const records = new Map(endpoints.map((record) => [record.endpoint_id, record]));
@@ -199,7 +204,7 @@ function renderEndpoints() {
     for (const id of missing) group.append(endpointRow({endpoint_id: id, status: "missing", reasons: []}));
     root.append(group);
   }
-  if (!endpoints.length) root.append(element("p", "No VPN profiles found. Supply existing profiles through the supported library path; profile import is not available here.", "nx-muted"));
+  if (!endpoints.length) root.append(element("p", "No VPN profiles found. Import an existing .ovpn profile to begin. Importing does not select it or start routing.", "nx-muted"));
   else if (!visible) root.append(element("p", "No matching endpoints. Your draft selection is unchanged.", "nx-muted"));
   updateReview();
   if (focusKey) {
@@ -320,6 +325,10 @@ async function refresh() {
   }
   renderServices();
   renderStatus();
+  if (importRefreshPending) {
+    showImportResult("Inventory refreshed. Imported profiles remain unselected unless you chose them. Connectivity is unverified.");
+    importRefreshPending = false;
+  }
 }
 async function openWorkspace() {
   $("login").hidden = true;
@@ -331,10 +340,13 @@ async function openWorkspace() {
 }
 function setBusy(value) {
   busy = value;
-  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in"]) $(id).disabled = value;
+  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection"]) $(id).disabled = value;
   $("service-form").setAttribute("aria-busy", String(value));
   $("workspace").setAttribute("aria-busy", String(value));
   for (const fieldset of $("service-form").querySelectorAll("fieldset")) fieldset.disabled = value;
+  $("import-fields").disabled = value;
+  $("import-form").setAttribute("aria-busy", String(value));
+  $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
   for (const node of $("services").querySelectorAll("button")) node.disabled = value;
   $("save").textContent = value ? "Saving…" : "Save desired configuration";
   updateReview();
@@ -348,6 +360,71 @@ $("advanced").addEventListener("change", () => {
 $("add-service").addEventListener("click", () => { if (!busy && snapshot) openEditor(); });
 $("cancel-edit").addEventListener("click", () => closeEditor());
 $("endpoint-search").addEventListener("input", renderEndpoints);
+function showImportResult(text, error = false) {
+  $("import-result").textContent = text;
+  $("import-result").hidden = !text;
+  $("import-result").classList.toggle("nx-note-error", error);
+}
+function importFailure(error) {
+  if (error.status === 409) return "A profile with this location and filename already exists. Nothing was overwritten. Choose a different location label or rename your local file before importing again.";
+  if (error.status === 413) return "Profile is too large. Choose one .ovpn file up to 1 MiB.";
+  const reasons = {
+    invalid_region: "Use a location label starting with a letter or digit, with simple letters, digits, spaces, dots, parentheses, underscores or hyphens. Do not end with a space or dot.",
+    invalid_filename: "Use a simple filename ending in lowercase .ovpn. Archives and paths are not accepted.",
+    unsafe_directive: "This profile contains a script or unsafe directive. Nexus did not retain it.",
+    credential_prerequisite_unverified: "This profile needs credential setup, which is not supported here yet. Nexus did not retain it.",
+    dependency_missing: "This profile references a missing companion file. Single-file import cannot provide that dependency.",
+    unsafe_dependency_path: "This profile references an unsafe companion-file path. Nexus did not retain it.",
+    unsupported_directive: "This profile uses an option outside the supported static-validation subset. Nexus did not retain it."
+  };
+  return (error.reasons || []).map((reason) => reasons[reason]).filter(Boolean).join(" ")
+    || "Import could not be confirmed. No file was selected for your service and no VPN was started. Refresh inventory before retrying.";
+}
+$("editor-import").addEventListener("click", () => {
+  if (busy) return;
+  $("profile-import").open = true;
+  $("import-region").focus();
+});
+$("return-to-selection").addEventListener("click", () => {
+  if (!busy && draft) $("endpoint-search").focus();
+});
+$("import-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  const file = $("import-file").files[0];
+  if (!file) return;
+  if (file.size > 1024 * 1024) {
+    showImportResult("Profile is too large. Choose one .ovpn file up to 1 MiB.", true);
+    return;
+  }
+  setBusy(true);
+  showImportResult("Inspecting profile…");
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    // Chunk conversion avoids argument/stack limits; bytes never enter storage or logs.
+    let binary = "";
+    for (let offset = 0; offset < bytes.length; offset += 8192)
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+    await api("/api/profiles", "POST", {
+      region: $("import-region").value, filename: file.name, content_base64: btoa(binary)
+    });
+    $("import-file").value = "";
+    showImportResult("Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.");
+    try { await refresh(); }
+    catch (error) {
+      importRefreshPending = true;
+      if (error.status === 401) {
+        message("Profile imported, but the local session ended before inventory refresh. Sign in again and refresh evidence; do not repeat the import.", true);
+        $("token").focus();
+      } else showImportResult("Profile imported, but inventory refresh failed. Your draft is preserved. Refresh evidence before selecting the new endpoint.", true);
+    }
+  } catch (error) {
+    if (error.status === 401) {
+      message("Local session ended. Import was not confirmed. Sign in again and refresh inventory before retrying.", true);
+      $("token").focus();
+    } else showImportResult(importFailure(error), true);
+  } finally { setBusy(false); }
+});
 for (const id of ["service-id", "port"]) $(id).addEventListener("input", () => {
   if (draft) draft.dirty = true;
   updateReview();

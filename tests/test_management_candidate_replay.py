@@ -42,6 +42,15 @@ def test_capture_oracle_checks_recorded_defects():
         replay.qualify_capture(report)
 
 
+def test_expanded_import_capture_population_is_explicit():
+    report = {"captures": [
+        {"pageOverflow": False, "unnamedControls": 0, "smallTargets": 0}
+        for _ in range(20)], "blocked_page_requests": 0}
+    replay.qualify_capture(report, expected_captures=20)
+    with pytest.raises(RuntimeError, match="heuristic"):
+        replay.qualify_capture(report)
+
+
 def test_readiness_requires_owned_child_and_current_log(tmp_path, monkeypatch):
     log = tmp_path / "process.log"
     log.write_text("Local management: http://127.0.0.1:19765/")

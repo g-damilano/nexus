@@ -1,0 +1,19 @@
+{
+  "frozen_tree": "17e064157ca1903379ef91058a3eb584cc65dca9",
+  "wheel_sha256": "839a8561061efeb79e8184021cfd948dcebe0862a6223eb959cfb6d89fdf7918",
+  "management_members": [
+    "nexus/management/__init__.py",
+    "nexus/management/bootstrap.py",
+    "nexus/management/configuration.py",
+    "nexus/management/profile_library.py",
+    "nexus/management/server.py",
+    "nexus/management/static/app.js",
+    "nexus/management/static/components.css",
+    "nexus/management/static/icons.svg",
+    "nexus/management/static/index.html",
+    "nexus/management/static/nexus-mark.svg",
+    "nexus/management/static/style.css",
+    "nexus/management/static/tokens.css"
+  ],
+  "scope": "exact frozen publication source; management-only developer wheel; no overlay, pending lifecycle/CI excluded; not normal-user deployment or release"
+}

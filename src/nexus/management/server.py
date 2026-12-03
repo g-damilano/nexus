@@ -1,6 +1,8 @@
 """Same-origin, authenticated loopback management, independent of VPN runtime."""
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import hmac
 import ipaddress
@@ -15,11 +17,14 @@ from nexus.utilities.profile_inventory import ProfileInventory
 from nexus.utilities.vpn_registry import VPNRegistry
 from .bootstrap import BootstrapState
 from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict
+from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
 
 
 COOKIE = "nexus_management_session"
 SESSION_HEADER = "X-Nexus-Session"
 SESSION_SECONDS = 8 * 60 * 60
+MAX_PROFILE_BASE64 = 4 * ((MAX_PROFILE_BYTES + 2) // 3)
+MAX_PROFILE_REQUEST = MAX_PROFILE_BASE64 + 8 * 1024
 STATIC = Path(__file__).with_name("static")
 ASSETS = {
     "app.js": "text/javascript",
@@ -197,6 +202,50 @@ def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
     async def inventory(request):
         return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
 
+    async def upload_profile(request):
+        # This route is reached only after authentication, origin and CSRF checks.
+        # All other routes retain the application's 16 KiB body limit.
+        def response(outcome, reasons=(), profile=None, *, status=400):
+            safe_profile = None if profile is None else {
+                key: profile[key] for key in
+                ("endpoint_id", "region", "status", "connectivity")
+            }
+            return web.json_response({
+                "outcome": outcome, "reasons": list(reasons),
+                "profile": safe_profile, "live_verification": "not_run",
+                "runtime_applied": False,
+            }, status=status)
+
+        if request.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
+            return response("rejected", ("content_encoding_not_supported",))
+        try:
+            body = await _json(request.clone(client_max_size=MAX_PROFILE_REQUEST))
+        except web.HTTPRequestEntityTooLarge:
+            return response("rejected", ("profile_too_large",), status=413)
+        except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType) as exc:
+            return response("rejected", ("invalid_request_body",), status=exc.status)
+        if set(body) != {"region", "filename", "content_base64"} or not all(
+            isinstance(body[key], str) for key in ("region", "filename", "content_base64")
+        ):
+            return response("rejected", ("invalid_upload_fields",))
+        encoded = body["content_base64"]
+        if len(encoded) > MAX_PROFILE_BASE64:
+            return response("rejected", ("profile_too_large",), status=413)
+        try:
+            content = base64.b64decode(encoded, validate=True)
+        except (ValueError, binascii.Error):
+            return response("rejected", ("invalid_base64",))
+        if len(content) > MAX_PROFILE_BYTES:
+            return response("rejected", ("profile_too_large",), status=413)
+        result = ProfileLibrary(state.profiles_path).import_profile(
+            body["region"], body["filename"], content,
+        )
+        status = {"imported": 201, "conflict": 409, "validation_hold": 422, "rejected": 400}
+        return response(
+            result["outcome"], result["reasons"], result["profile"],
+            status=status[result["outcome"]],
+        )
+
     async def configuration(request):
         return web.json_response(manager.store.snapshot())
 
@@ -231,6 +280,7 @@ def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
     app.router.add_get("/api/session", session)
     app.router.add_post("/api/logout", logout)
     app.router.add_get("/api/inventory", inventory)
+    app.router.add_post("/api/profiles", upload_profile)
     app.router.add_get("/api/configuration", configuration)
     app.router.add_get("/api/status", service_status)
     app.router.add_post("/api/services", save_service)

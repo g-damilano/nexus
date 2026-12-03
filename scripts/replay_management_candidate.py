@@ -26,9 +26,9 @@ def verify_installation(wheel, target):
                 raise RuntimeError("Installed wheel bytes differ.")
 
 
-def qualify_capture(report):
+def qualify_capture(report, expected_captures=16):
     captures = report["captures"]
-    if len(captures) != 16 or any(
+    if len(captures) != expected_captures or any(
         item["pageOverflow"] or item["unnamedControls"] or item["smallTargets"]
         for item in captures
     ) or report["blocked_page_requests"]:
@@ -52,6 +52,7 @@ def main():
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--browser", type=Path, required=True)
     parser.add_argument("--port", type=int, default=19765)
+    parser.add_argument("--exercise-upload", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     stage, state = args.stage.resolve(), args.state.resolve()
@@ -77,14 +78,17 @@ def main():
              "--port", str(args.port)], cwd=stage, env=env, stdout=log, stderr=log)
         try:
             wait_ready(process, stage / "server-private.log", args.port)
-            result = subprocess.run([
+            command = [
                 sys.executable, str(root / "scripts/management_browser_smoke.py"),
                 "--url", f"http://127.0.0.1:{args.port}",
                 "--token-file", str(state / "bootstrap-token"),
                 "--browser", str(args.browser), "--states",
                 "control", "status", "editor", "advanced",
-                "--zoom-equivalent", "--exercise-editor",
-            ], cwd=root, capture_output=True, text=True)
+            ]
+            if args.exercise_upload:
+                command += ["import", "--exercise-upload"]
+            command += ["--zoom-equivalent", "--exercise-editor"]
+            result = subprocess.run(command, cwd=root, capture_output=True, text=True)
             if result.returncode:
                 # The capture tool emits only a fixed phase label on failure.
                 print(result.stderr, file=sys.stderr, end="")
@@ -93,12 +97,13 @@ def main():
             report = json.loads((output / "report.json").read_text())
             if process.poll() is not None:
                 raise RuntimeError("Owned server exited during replay.")
-            qualify_capture(report)
+            qualify_capture(report, 20 if args.exercise_upload else 16)
             preserved = {name: hashlib.sha256((state / name).read_bytes()).hexdigest()
                          == digest for name, digest in before.items()}
             assert all(preserved.values())
             print(json.dumps({"output": str(output), "smoke_exit": result.returncode,
                               "functional_editor": report["functional_editor"],
+                              "functional_upload": report.get("functional_upload"),
                               "installed_wheel_bytes": "PASS",
                               "owned_process_ready_and_alive": True,
                               "capture_heuristics": "PASS_SCOPED; not full accessibility",
