@@ -1,0 +1,15 @@
+{
+  "raw_exact_identity_match": false,
+  "old_population": 1872,
+  "new_population": 1872,
+  "added_raw_nodeids": [
+    "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796296006.8999174-qualification_stale]",
+    "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796294006.8999174-qualification_stale]"
+  ],
+  "removed_raw_nodeids": [
+    "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796286404.8798897-qualification_stale]",
+    "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796284404.8798897-qualification_stale]"
+  ],
+  "cause": "Two unchanged parametrized tests evaluate time.time() in decorator values at collection (test_management_integration.py lines 289?290). Raw strict comparison failed; retained here. No tests/source/skips/oracles changed.",
+  "semantic_identity_match_with_only_two_timestamp_fields_normalized": true
+}

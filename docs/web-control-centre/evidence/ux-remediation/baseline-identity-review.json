@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "receipt": "NEXUS-UX-BASELINE-IDENTITY-REVIEW-20261203-01",
+  "date": "2026-12-03",
+  "review_kind": "Independent delegated static population, AST, immutable Git source and materialization review",
+  "source_commit": "1becb49c2b5b1259266e09a5772b172968476526",
+  "scope": "Read completed collection/guard evidence and historical population; inspect existing baseline snapshot and raw local immutable Git objects only. No tests, network, process workloads, running/full-output inspection or application execution.",
+  "input_sha256": {
+    "docs/web-control-centre/evidence/round21/final-population.json": "191cbd1cda4f73ef0eaa2c230fe7b9ee9239e619d432fac90a6037166c215d12",
+    "docs/web-control-centre/evidence/ux-remediation/baseline-guard.log": "76390cbd9dc229ad77a4cf3b390cfb184c5b0124d920f37754bf1d8978e12082",
+    "docs/web-control-centre/evidence/ux-remediation/baseline-collection.log": "25c3550548429ded9daf60329ad13f4c598b10945e4a911fca9dccdc9cd92fe3",
+    "docs/web-control-centre/evidence/ux-remediation/baseline-collection-comparison.json": "42278ab9fcae5847e3c694b15b3ce89c577497157680c97c9ee37333342cf777",
+    "docs/web-control-centre/parallel-development-20261203.md": "587d230ab2a721ad372096707afa8996af507d5fd0b05df6cdc34ff33102f114"
+  },
+  "findings": [
+    {
+      "id": "IDENTITY01",
+      "status": "PASS_SCOPED",
+      "subject": "Narrow collection-time parameter normalization establishes unchanged case population, not raw node-ID equality.",
+      "evidence": "Both lists have 1872 unique selected node IDs across the same 81 files with identical per-file counts. Exactly 1870 raw IDs are shared; exactly two ordered positions differ. Normalizing only the two specified numeric timestamp fields makes the entire ordered lists equal with 1872 unique normalized IDs.",
+      "limit": "Raw exact node-ID comparison remains FAIL and its original record is retained. This scoped semantic comparison is not test execution or a source-byte waiver."
+    },
+    {
+      "id": "IDENTITY02",
+      "status": "FAIL",
+      "subject": "Existing baseline snapshot fails exact source-byte identity.",
+      "evidence": "All 201 raw immutable Git inputs exactly match the historical SHA-256 and Git blob identities. Only three materialized snapshot inputs are byte-identical; 198 contain CRLF instead of raw Git LF. Replacing CRLF with LF in memory matches raw Git and historical hashes for all 201, with no other difference.",
+      "impact": "Materialization/custody defect, not evidence of a product behavior failure. Existing execution cannot be called raw-Git-identical replay, even though population equivalence is established.",
+      "required_action": "Retain original snapshot, logs, comparison and metadata unchanged as pre-byte-identity evidence. Coordinator must materialize a separate fresh snapshot with both core.autocrlf=false and core.eol=lf, verify all 201 raw SHA-256/blob identities before execution, and rerun required baseline. Exact-byte replay remains HOLD pending that evidence."
+    },
+    {
+      "id": "BOUNDARY01",
+      "status": "PASS_SCOPED",
+      "subject": "Parallel-development boundary does not waive mandatory UX gates.",
+      "evidence": "Lines 5–8 retain stages 00–09 authority; 31–43 preserve canonical state/security/selection/cleanup contracts; 47–58 require exact owned-path integration plus rebuilt/installed combined-candidate replay; 60–64 explicitly retain H01/H02 and S01–S07 dependency gates and forbid weaker oracles; 66–69 retain authorization and separate G00/G16/G17.",
+      "limit": "Document consistency only. No claim that either agent's implementation, combined package or critical cases pass. It does not authorize skipping R01–R07, human review, actual accessibility checks, protected access or other applicable register cases."
+    }
+  ],
+  "population": {
+    "old_selected": 1872,
+    "new_selected": 1872,
+    "old_unique": 1872,
+    "new_unique": 1872,
+    "raw_intersection": 1870,
+    "raw_exact_identity_match": false,
+    "raw_added": [
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796296006.8999174-qualification_stale]",
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796294006.8999174-qualification_stale]"
+    ],
+    "raw_removed": [
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796286404.8798897-qualification_stale]",
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796284404.8798897-qualification_stale]"
+    ],
+    "normalization_contract": {
+      "fullmatch_regex": "^(tests/test_management_integration\\.py::test_proof_context_and_freshness_remain_checked\\[(?:checked_at|expires_at)-)([0-9]+\\.[0-9]+)(-qualification_stale\\])$",
+      "replacement": "Preserve groups 1 and 3 verbatim; replace only group 2 with <COLLECTION_TIME>.",
+      "matched_old": 2,
+      "matched_new": 2,
+      "normalized_ordered_lists_equal": true,
+      "normalized_unique": 1872,
+      "other_raw_nodeids_ordered_identical": true,
+      "case_exclusions_added": 0,
+      "oracle_or_source_changes": 0,
+      "timestamp_pair_separation_seconds_both_lists": "2000.0",
+      "intercollection_timestamp_shift_seconds_both_fields": "9602.0200277",
+      "limits": "Identity reporting only; never rewrite executable parameter values or the retained raw collection. A generic timestamp scrub across arbitrary tests is not authorized."
+    },
+    "digest_format": "SHA-256 over UTF-8 json.dumps(value,separators=(',',':')); mapping digests also use sort_keys=True.",
+    "old_ordered_nodeids_sha256": "be7fe6389fadcf5bccbecaedc1c67afcf0170df4e39d6e6d659c1cceaa4f8865",
+    "new_ordered_nodeids_sha256": "8cca7bbfc63bebb0538efe68207d644d35673a696a99661c025aaf66ae24c40d",
+    "normalized_ordered_nodeids_sha256": "476232c3c3a7bd64e0328a9a44221e45000f258487469e4cf873435e35283a9f",
+    "unchanged_1870_ordered_nodeids_sha256": "a245e622c8ec5f4bfc280b082e09be455110d10e7400988b57535bbe4c8c6a3c",
+    "file_count": 81,
+    "per_file_counts_match": true,
+    "counts_by_file_sha256": "f8a85fb5ebf18efacf50b68f7a5540f3d11800a8f75466cdd467b1a61deb0bbe",
+    "completed_collection_summary": "1872/1876 tests collected (4 deselected); recorded offline guard blocked events: [].",
+    "established_deselections_from_unchanged_safe_pytest_source": [
+      "tests/test_observability.py::test_metrics_server_serves_collector_output",
+      "tests/test_runtime.py::test_runtime_proxies_upstream_response",
+      "tests/test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default",
+      "tests/test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag"
+    ],
+    "deselection_limit": "Collection log reports four, not an explicit deselected-ID list. Exact four identities are statically recovered from the unchanged safe_pytest exclusion implementation; no new exclusion or test run added by this reviewer."
+  },
+  "ast_review": {
+    "path": "tests/test_management_integration.py",
+    "raw_git_blob": "236da3e956beee9706d97e333f4a4b0aee1b5b97",
+    "raw_git_sha256": "b479a60f46f8d05e800c0d202da19fa82297003a38bdd534536f6c6ee5fd38b1",
+    "existing_snapshot_sha256": "71d68c90b81ac66868d8508516de510b4fe359d4eab1515da0c32191a5f4cc8b",
+    "function": "test_proof_context_and_freshness_remain_checked",
+    "decorator": "pytest.mark.parametrize('field,value,reason', [...])",
+    "rows": [
+      {"field": "account_revision", "value_literal": "stale-account", "reason_literal": "qualification_scope_mismatch"},
+      {"field": "environment_revision", "value_literal": "stale-env", "reason_literal": "qualification_scope_mismatch"},
+      {"field": "configuration_revision", "value_literal": "stale-config", "reason_literal": "qualification_unavailable"},
+      {"field": "checked_at", "value_expression": "time.time() + 1000", "reason_literal": "qualification_stale", "line": 289},
+      {"field": "expires_at", "value_expression": "time.time() - 1000", "reason_literal": "qualification_stale", "line": 290}
+    ],
+    "dynamic_time_calls_in_decorator": 2,
+    "interpretation": "Decorator executes at module collection, yielding different float text in pytest-generated IDs. Checked-at remains future-offset and expires-at past-offset at collection. The body still records replace(proof(control), **{field: value}) and asserts failure(control) == reason. This is static evidence of unchanged construction/oracle, not a guarantee of timing-dependent runtime success.",
+    "ast_digest_format": "SHA-256 of UTF-8 ast.dump(...,include_attributes=False), Python 3.12; body wrapped in ast.Module(body=function.body,type_ignores=[]).",
+    "decorator_ast_sha256": "fb17ef5ed022ac90ca5ddb575efc8e72052113008c866409d318060b2c2a76a0",
+    "body_ast_sha256": "d6a34626720838b6addf45c27ca3a3bcd6fecc8435e5d910e55dfa2549b11039"
+  },
+  "source_materialization_audit": {
+    "population_locator": "docs/web-control-centre/evidence/round21/final-population.json: source_sha256 and source_git_blobs",
+    "historical_manifest_entries": 201,
+    "raw_git_objects_read": 201,
+    "missing_inputs": [],
+    "raw_git_sha256_mismatches_against_historical_manifest": [],
+    "raw_git_blob_mismatches_against_historical_manifest": [],
+    "existing_snapshot_raw_exact_count": 3,
+    "existing_snapshot_raw_exact_paths": ["docker/entrypoint.sh", "docker/run-runtime.sh", "scripts/start_docker.sh"],
+    "existing_snapshot_crlf_only_count": 198,
+    "existing_snapshot_crlf_only_set": "Exactly all 201 manifest keys minus the three raw-exact paths above.",
+    "other_materialization_differences": [],
+    "mixed_line_endings": [],
+    "all_201_match_raw_git_after_in_memory_crlf_to_lf": true,
+    "raw_git_path_to_sha256_manifest_digest": "616a3ddc1ebc36bac1d20b8d567d1f09648e7e06cab914dd098083362edc3931",
+    "existing_snapshot_path_to_sha256_manifest_digest": "47e6382b570877ad7d3b7678013e7c08df9f3bfc0df8e0963d177e338abe63c9",
+    "manifest_digest_format": "SHA-256 over UTF-8 json.dumps(path_to_sha256,sort_keys=True,separators=(',',':')); keys are the exact historical 201 input paths. Expected per-input raw hashes remain in the unchanged hashed historical population input.",
+    "example_app_js": {
+      "path": "src/nexus/management/static/app.js",
+      "raw_git_sha256": "927f954a6b3067129050835c7da75f79aee5ae146f41ef97d4db4d18028c02ce",
+      "existing_snapshot_sha256": "c0b99f2cd9a3ba023db0dbda4c93db1dbc75d42a9cf1e97ddadfb399a6bd146a"
+    },
+    "historical_archive_options": ["core.autocrlf=false", "core.eol=lf"],
+    "required_fresh_replay": "HOLD; separate LF snapshot with both historical options and pre-execution raw-byte verification. No newline conversion of this existing snapshot or retained evidence was performed.",
+    "assurance_limit": "Exact identity verified only for the enumerated 201 manifest inputs at the named commit, not every repository path or concurrent working-tree change. In-memory newline equivalence does not override failed raw-byte identity."
+  },
+  "gates": {
+    "population_equivalence": "PASS_SCOPED",
+    "raw_nodeid_identity": "FAIL_RETAINED",
+    "existing_snapshot_raw_source_identity": "FAIL_RETAINED",
+    "raw_immutable_git_201_historical_input_identity": "PASS_SCOPED",
+    "fresh_lf_baseline_replay": "HOLD_PENDING_COORDINATOR_EVIDENCE",
+    "native_authority": "UNCHANGED_HOLD",
+    "product_ux_acceptance": "NOT_RUN_BY_THIS_REVIEW",
+    "G16": "HOLD_PENDING_COORDINATOR_COMMIT_AND_EXACT_REMOTE_READBACK",
+    "G17_integrated_replay": "HOLD",
+    "convergence_credit": 0
+  },
+  "handoff": "Coordinator must retain the two different failures separately: benign collection-time raw-label drift has narrowly verified case equivalence; incorrect snapshot materialization requires real fresh exact-byte replay. No population exclusion, source edit, weaker assertion or inferred product PASS is justified. Parallel ownership receipt preserves rather than replaces all applicable UX stage gates."
+}

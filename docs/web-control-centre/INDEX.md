@@ -12,6 +12,17 @@ and [method authority](method-authority-recovery.md).
 
 **Gated UX remediation:** [implementation plan v1](design-system/UX-IMPLEMENTATION-PLAN-v1.md) and [planned acceptance register](design-system/UX-ACCEPTANCE-REGISTER-v1.json). Start with baseline/state/action contract; P0 stages 02–05 repair normal composition, focused editing, selection and conflict recovery. Continue contextual workflows, diagnostics, deployment and integrated qualification under current authority. No implementation or test execution claimed for this plan.
 
+**Active parallel execution:** [ownership and integration boundary](parallel-development-20261203.md).
+The latest UX directive was recovered at `1becb49c2b5b1259266e09a5772b172968476526`
+without discarding the in-progress Docker work. Independent UX and Docker lines
+share that checkpoint and retain separate write scopes. Stage closure requires
+actual critical-case results and combined installed replay, not branch separation
+or a successful image build.
+See the [fresh recovery/regression receipt](ux-remediation-recovery-20261203.md):
+201 exact raw-Git input identities and 91 mirrors verified; 1866 passed, the
+existing Windows failure retained, five skipped and four deselected. This is
+baseline recovery, not stage-00 installed-UX closure.
+
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |
 | Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |

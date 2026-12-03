@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "receipt": "NEXUS-UX-AUTHORITY-20261203-01",
+  "date": "2026-12-03",
+  "scope": "Independent delegated bounded authority-custody and acceptance-design audit; not application validation, human acceptance or native-method certification.",
+  "checkpoint": {
+    "head": "1becb49c2b5b1259266e09a5772b172968476526",
+    "handoff_implementation_baseline": "82b429cf8e5f6e7122e9309170499543b99c739c",
+    "ux_plan_baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
+    "reconciliation": "Current HEAD is later than the historical handoff/plan checkpoints. Concurrent staged, unstaged and untracked application, CI and log work was observed and left untouched. This audit does not freeze or qualify those bytes; coordinator owns integrated source freeze/readback."
+  },
+  "recovery": {
+    "observed_utc": "2026-12-03T10:50:27.998793+00:00",
+    "mechanism": "Authenticated gh api: immutable contents path at commit plus git/blobs endpoint; Base64-decoded bytes; Git blob SHA-1 and SHA-256 recomputed; approved existing private copies compared byte-for-byte.",
+    "private_custody": "Authorized qualification storage outside Git; private manifest, immutable downloaded sources and recovery script retained. No private source, credentials, usernames, local private paths or raw logs included in this receipt.",
+    "records": [
+      {
+        "id": "orchestration",
+        "locator": "g-damilano/Kairos@afbfb5a8ea6921713491b47f15e93b3f2329bccd:docs/orchestration/adaptive-role-gated-v03.md",
+        "blob": "d8754b550fbc6033d2319a2e126eec5a9d77d093",
+        "sha256": "8e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7",
+        "bytes": 30760,
+        "custody": "VERIFIED_REMOTE",
+        "access": "RESTRICTED_AUTHORIZED_READ",
+        "integrity": "PASS",
+        "commit_path_membership": "PASS",
+        "local_byte_equality": "PASS",
+        "applicability": "Author directive v0.3 sections 1–14.4; section 14.5 is not a Nexus product requirement. Directive custody does not certify constituent methods.",
+        "execution": "Bounded recovery, protected-obligation audit and delegated reviewer handoff only; implementation, experiment, persistence and integrated replay obligations remain with coordinator."
+      },
+      {
+        "id": "recovery_index",
+        "locator": "g-damilano/documentation@77ef8f1e0573bff5c442692518de0171d0cca980:agentic-orchestration-library/SOURCE_INDEX.yaml",
+        "blob": "dcc9f0f6ca602f9d99673d026b812085a97a3119",
+        "sha256": "e4fc10e45a461f2a0dcc44be13087e9eb5f7d0cc9e407ceb657994dbb207cf73",
+        "custody": "VERIFIED_REMOTE",
+        "access": "RESTRICTED_AUTHORIZED_READ",
+        "integrity": "PASS",
+        "commit_path_membership": "PASS",
+        "local_byte_equality": "PASS",
+        "applicability": "Pinned recovery routing and limitations, not proof that this is today's latest owner authority; no broad infrastructure rediscovery attempted."
+      },
+      {
+        "id": "CALR_ROUTE",
+        "locator": "g-damilano/documentation@77ef8f1e0573bff5c442692518de0171d0cca980:agentic-orchestration-library/authority/recovered/CALR_ROUTE-original.txt",
+        "blob": "fb51e3418ac0eca7481a96264c7b7b1811264753",
+        "sha256": "83d9410b32d72007ebfbebbfc4a6c2522b4e7a8668571167f543f5ede375e356",
+        "custody": "VERIFIED_REMOTE",
+        "access": "RESTRICTED_AUTHORIZED_READ",
+        "integrity": "PASS",
+        "commit_path_membership": "PASS",
+        "local_byte_equality": "PASS",
+        "qualification": "HOLD",
+        "applicability": "Unversioned recovered representation-routing original; latest authority and standalone CALR unresolved.",
+        "execution_conditions": "Requires scoped obligation owners, canonical PDL, complete instantiated option registry and explicit G0–G5 dispositions, selected-view semantic verification, cost/uncertainty evidence and applicable five-round refinement boundary. Its G0–G5 are not orchestration G00–G17.",
+        "actual_substitute": "Structured-English dependency/obligation audit using existing IDs; no full option registry, native routing execution, controlled-language certification or convergence claimed."
+      },
+      {
+        "id": "RVR_CALR",
+        "locator": "g-damilano/documentation@77ef8f1e0573bff5c442692518de0171d0cca980:agentic-orchestration-library/authority/recovered/RVR_CALR-original.txt",
+        "blob": "4eeaff49c79389fc15cccc3f100e63b0e550631e",
+        "sha256": "5bcc07269c9c5b47d654d14c553de8ad4ceae1fd7f4e93b0b5086a828e3172eb",
+        "custody": "VERIFIED_REMOTE",
+        "access": "RESTRICTED_AUTHORIZED_READ",
+        "integrity": "PASS",
+        "commit_path_membership": "PASS",
+        "local_byte_equality": "PASS",
+        "qualification": "HOLD",
+        "applicability": "Unversioned recovered original; latest authority unresolved. Its stage gates have different semantics from project gates.",
+        "execution_conditions": "Requires recoverable authority/baseline, enumerable scope/history limitations, bidirectional obligation trace, qualified positive/negative/boundary evaluators, actual version-bound testing and required independent evidence. Distinct eligible discovery and validation rounds and CALR refinement counters remain separate; duplicate or incomplete reviews earn no credit.",
+        "actual_substitute": "Independent delegated document/register audit and explicit non-compensatory closure checks; no historical-discovery completeness, product gate execution, clean rounds or native validation claimed."
+      },
+      {
+        "id": "KICE",
+        "locator": "g-damilano/FigureInfrastructure@887b304b5fe7a22bb1a746a8ffd43bc335fcb6be:originals/methods/KICE_INTEGRATED_PDL.md",
+        "blob": "b63c507405a38c73a68d2b983bd4d70590bd9040",
+        "sha256": "1ac44a1d874a4498b2f81fdfcd6cd7a11fa82c2d57aa0798eee3deb3740a391d",
+        "custody": "VERIFIED_REMOTE",
+        "access": "RESTRICTED_AUTHORIZED_READ",
+        "integrity": "PASS",
+        "commit_path_membership": "PASS",
+        "local_byte_equality": "PASS",
+        "qualification": "HOLD",
+        "applicability": "Integrated candidate based on v0.2, not certified standalone/native KICE.",
+        "execution_conditions": "Candidate requires explicit authority and capability scope, frozen source/domain/protocol revisions, qualified gates, recorded actual actions/results and distinct stopping contracts. Candidate PDL and synthetic/historical evidence do not establish Nexus native execution.",
+        "actual_substitute": "Reuse existing receipt locators and make one bounded recovery pass; no candidate execution or optimization result claimed."
+      },
+      {
+        "id": "INTERPRET",
+        "locator": "g-damilano/documentation@0751b9a8d77c5f451dbce1db213f47f1c71e828f:methodologies/scientific-articles/proposals/2026-11-10-narrative-fidelity/INTERPRET_v1.2.md",
+        "blob": "464a1fb50e4ad708c1b5bc0d4b17cdfe8e0bca5e",
+        "sha256": "7a17022fc58c7fe5799780ffd40a8b089f927862d22ce5d858d437c5af3caa79",
+        "custody": "VERIFIED_REMOTE",
+        "access": "RESTRICTED_AUTHORIZED_READ",
+        "integrity": "PASS",
+        "commit_path_membership": "PASS",
+        "local_byte_equality": "PASS",
+        "qualification": "HOLD",
+        "applicability": "Scientific/narrative reviewer-fidelity harness candidate v1.2, explicitly not activated/native-certified; current general-purpose Nexus authority unresolved.",
+        "execution_conditions": "Requires its exact six-component harness binding and narrative fidelity gates plus source/domain-specific acceptance contract; those dependencies and scientific writing scope are not activated by recovering this file.",
+        "actual_substitute": "Direct comparison of explicit public requirements, plan and register; no native interpretation harness execution."
+      }
+    ],
+    "unresolved": [
+      "Standalone CALR authority",
+      "Current applicable CALR_ROUTE and RVR_CALR authority",
+      "Current applicable native INTERPRET and standalone KICE authority",
+      "AKSA authority",
+      "Standalone DoE authority",
+      "Standalone INCREMENTAL authority"
+    ],
+    "unknowns": "Not recovered in this bounded indexed pass is not proof of nonexistence. Latest owner supersession, complete private historical coverage and native execution remain unverified.",
+    "next_action": "Coordinator retains per-operation substitutes and G00/G17 holds; request exact owner-approved native version/branch and dependencies only when consequential. Continue independent safe development without certification claims."
+  },
+  "register_audit": {
+    "path": "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+    "sha256": "00a20a91c52ef2f1c1ce5cf7893f371ba4ca00d8a8c2d51c7f5d3aa716793d4c",
+    "critical_count": 41,
+    "actual_status_counts": {"NOT_RUN": 41},
+    "meaning": "All cases are critical within their stated scope. This is the unchanged planned register, not actual result evidence. Unimplemented optional subfeatures require scoped HOLD, not PASS; do not silently exclude their parent case.",
+    "by_stage": {
+      "00": ["B00", "B01"],
+      "01": ["S01", "S02", "S03", "S04", "S05", "S06", "S07"],
+      "02": ["C01", "C02", "C03"],
+      "03": ["E01", "E02", "E03", "E04"],
+      "04": ["P01", "P02", "P03", "P04", "P05", "P06"],
+      "05": ["R01", "R02", "R03", "R04", "R05", "R06", "R07"],
+      "06": ["L01", "L02", "L03"],
+      "07": ["D01", "D02", "D03", "D04"],
+      "08": ["H01", "H02"],
+      "09": ["Q01", "Q02", "Q03"]
+    },
+    "by_finding": {
+      "UX01": ["B00", "B01", "S01", "S02", "S04", "S07", "C01", "C03", "Q01", "Q02", "Q03"],
+      "UX02": ["B00", "B01", "E01", "E02", "E03", "E04", "Q01", "Q02", "Q03"],
+      "UX03": ["B00", "B01", "S06", "P01", "P02", "P03", "P04", "P05", "P06", "R02", "Q01", "Q02", "Q03"],
+      "UX04": ["B00", "B01", "E02", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "Q01", "Q03"],
+      "UX05": ["B00", "B01", "S03", "S04", "S05", "S06", "S07", "C03", "P06", "Q01", "Q02", "Q03"],
+      "UX06": ["B01", "C02", "L01", "L02", "L03", "Q01", "Q03"],
+      "UX07": ["B01", "S01", "D01", "D02", "Q01", "Q02", "Q03"],
+      "UX08": ["B01", "D02", "Q01"],
+      "UX09": ["B01", "H01", "H02", "Q01", "Q03"],
+      "UX10": ["B01", "D03", "D04", "Q01", "Q02", "Q03"],
+      "UX11": ["B01", "E03", "L03", "Q01"]
+    },
+    "by_invariant": {
+      "INV01": ["S06", "P01", "P02", "P03", "P04", "P05", "P06", "R02", "L01", "L02", "L03", "Q01"],
+      "INV02": ["E01", "E02", "P02", "R01", "R02", "R04", "R05", "R07", "L01", "Q01"],
+      "INV03": ["S01", "S02", "C01", "E03", "R06", "D01", "Q01"],
+      "INV04": ["S01", "S02", "S06", "P03", "P06", "D01", "D02", "Q01"],
+      "INV05": ["S03", "S05", "E03", "P04", "R01", "R03", "R04", "R05", "R06", "L02", "D04", "H01", "Q01"],
+      "INV06": ["S03", "Q01"],
+      "INV07": ["S04", "S06", "C03", "P06", "Q01"],
+      "INV08": ["S05", "C02", "E02", "R01", "R03", "R07", "L01", "L02", "L03", "D02", "D03", "D04", "H01", "H02", "Q01"],
+      "INV09": ["B00", "C01", "C03", "E04", "P05", "Q01", "Q02"],
+      "INV10": ["B01", "S07", "C01", "C02", "E01", "L03", "D02", "D04", "H02", "Q01", "Q02", "Q03"]
+    },
+    "finding_obligations": {
+      "UX01": "P0: concise evidence-bound service/action projection, configured versus observed address, technical disclosure, no false health or hidden cleanup.",
+      "UX02": "P0: one focused resumable editor, exact authorized draft/target retention, reachable Save/Cancel and origin focus.",
+      "UX03": "P0: explicit full-location versus filtered scope, individual/mixed exact IDs, invalid selected-member visibility and no readiness inflation.",
+      "UX04": "P0: immutable base/draft/latest comparison, explicit field and exact-set review, fresh CAS, no retry or silent discard; uncertain outcome reconciled without causal guess.",
+      "UX05": "P0: keyboard/touch-readable blockers and authorized retained Stop; exact server plan/revisions/peer-impact review.",
+      "UX06": "P1: contextual import/account tasks return to exact draft; no auto-selection, overwrite, credential widening or secret leakage.",
+      "UX07": "P1: scoped discrete request observations, freshness/unknown gaps and contextual incidents; no fabricated uptime.",
+      "UX08": "P1: Advanced remains disclosure, not privilege; actual redacted backend logs only, unavailable honestly held.",
+      "UX09": "P1: actual supported installation-to-browser protected access and recovery; no token leaks, unsupported platform or live-service inference.",
+      "UX10": "P1: contextual history/archive recovery preserves bytes, digest/scope, acknowledgement, preview binding, expiry, cancel/focus and no automatic deletion/replay.",
+      "UX11": "P2: optional display name only with schema qualification, stable identity unchanged and config-only port suggestions honest."
+    },
+    "invariant_obligations": {
+      "INV01": "Exact deduplicated selected IDs; no widening.",
+      "INV02": "No silent nonsecret draft loss within authorized scope; no credential/draft disclosure across logout/expiry/instance boundaries.",
+      "INV03": "Desired, applied/runtime, listener and observed availability are separate.",
+      "INV04": "Static, saved, dry-run, stale and historical evidence is not live readiness or uptime.",
+      "INV05": "Canonical server save/plan/action authority; no hidden retry, automatic action, stale write or unreviewed disruption.",
+      "INV06": "Shared-tunnel peer ownership and impact protected.",
+      "INV07": "Valid retained cleanup reachable despite unrelated retrieval failure.",
+      "INV08": "Session/CSRF/revision/preview/secret/backup/data protections unchanged.",
+      "INV09": "Canonical visual assets, 44px controls, responsive keyboard operation; no second framework/theme.",
+      "INV10": "Necessary contextual actions and blockers retained; apparent simplicity cannot delete capabilities."
+    }
+  },
+  "dependencies_and_shared_contracts": {
+    "stage_order": [
+      "00 baseline custody and installed reproduction precede dependent acceptance.",
+      "01 state/action contract qualifies before 02 card redesign.",
+      "02 shell precedes 03 focused workspace.",
+      "03 draft model precedes 04 selector; 03–04 precede 05 conflict integration.",
+      "06 depends on task/draft model and selector; pure reconciliation design may proceed independently.",
+      "07 depends on 01 projection and task workspace.",
+      "08 may proceed independently on authorized actual platform; unavailable platform does not block unrelated 00–07 work.",
+      "09 integrates exact frozen packages, all applicable cases, preserved regressions and human/accessibility scope."
+    ],
+    "docker_stage08_to_ux00_07": [
+      "One packaged application, canonical state/schema, persistent instance identity and per-installation encryption key; no container-specific configuration authority or duplicated engine.",
+      "Bootstrap management only from empty volume without profiles/config or VPN privileges; saving service intent or UI navigation must not start runtime/probes.",
+      "Preserve auth, CSRF, one-use/expiry/session rules, protected token handoff and file fallback. No tokens in URLs/screenshots/logs, fixed secrets or weakened origin checks.",
+      "Explicit host management-port exposure is distinct from container listener and service ports. A GUI-configured service address does not prove host publication or observed reachability.",
+      "Persist state/profiles/credentials/keys across restart/recreate and verify permissions, occupied ports, interrupted install/update, rollback and uninstall without silent data loss.",
+      "Transport/bootstrap changes can affect authenticated snapshots, freshness, identity, uncertain actions and draft session boundaries; revalidate affected S/E/R/L/D protections against exact installed candidate.",
+      "Docker successful build, empty-volume management boot, browser access, installed UX tests and live service are distinct evidence scopes; H01/H02 cannot clear S–D or Q automatically.",
+      "No Docker socket, blanket privileged container, hidden host reconfiguration, automatic port exposure or provisioning/live operation inferred from packaging authorization.",
+      "Shared-source freeze must reconcile concurrent bootstrap/static/test changes, packaged src/nexus and historical nexus mirror equality before integrated wheel/replay."
+    ],
+    "must_not_bypass": [
+      "All 41 planned critical cases require actual per-case scope, source/artifact/fixture/environment, expected/observed results, evidence and reviewer. Multiple assertions retain separate outcomes.",
+      "P0 closure cannot stop at card cosmetics or focused editor: R01–R07 conflict/uncertain-save recovery remains mandatory.",
+      "Selection payload and persisted bytes, exact mutation counts, valid retained Stop under config/inventory/status failure, stale/foreign evidence and shared-peer impact require negative controls.",
+      "Preserve frozen full/installed test populations, exclusions and known tests/test_connection_executor.py::test_probe_egress_identity_binds_interface failure; historical results are not replay.",
+      "Source-tree/static reference renders cannot replace exact installed app evidence, paired NO_CHANGE tasks, 320–1920 widths, real 200% zoom, keyboard/focus and accessibility checks.",
+      "Human usability/acceptance remains pending human review; automation, independent delegated document review and clean screenshots cannot substitute.",
+      "Optional batch/name features and absent log backend remain explicit scoped HOLD, not invented delivery, PASS or silent denominator reduction.",
+      "G16 exact remote persistence/default index does not override native authority, replay, functional, security, UX, integration, regression or product holds."
+    ],
+    "audit_limits": "Document/register audit only. No claim that current concurrent application source satisfies or violates these counterexample oracles; baseline reproduction and code/package testing belong to executing agents."
+  },
+  "gates": {
+    "G00_directive_integrity": "PASS_SCOPED: exact pinned directive and five indexed source objects independently recovered by immutable authenticated API and byte verification.",
+    "G00_native_authority": "HOLD: unresolved current applicable native authorities and dependencies; recovered originals/candidates are not certification.",
+    "G01_G15_product": "NOT_RUN by this audit; no change to existing product gates, failures or holds.",
+    "G16": "HOLD: new receipt not staged/committed/pushed/read back by this delegated reviewer; coordinator owns integration and default-index custody.",
+    "G17": "HOLD: native-method dependencies and integrated installed replay not qualified by source recovery.",
+    "convergence_credit": 0
+  },
+  "handoff": {
+    "owner": "Coordinator",
+    "next": "Send exact critical IDs and stage dependencies to UX agent; reconcile Docker/UX shared source contracts; retain authority and platform/live holds separately; integrate this receipt only after reviewing source freeze and public-data safety.",
+    "performed": "Read-only requirements/source recovery, immutable remote byte verification and independent acceptance-design enumeration; only this new public receipt and approved private authority-review folder written.",
+    "not_performed": "No application/test/register edits, pytest, Docker, browser, runtime/process workloads, git staging, commit, push, deployment, live VPN or human acceptance."
+  }
+}
