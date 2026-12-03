@@ -49,3 +49,7 @@ Use [endpoint-picker.js](endpoint-picker.js) as the reusable selection component
 ## 8. Task-centred UX improvement review
 
 Read [UX/UI improvement review v1](UX-IMPROVEMENT-REVIEW-v1.md) before further UI expansion. It audits the actual installed-interface evidence through round 22, ranks candidate improvements, and defines paired task/critical-invariant acceptance checks. Preserve the existing design tokens and backend guarantees. The proposals are not implemented or human-qualified; use the current evidence and reassess the next smallest useful slice rather than restart the product or substitute a mock UI.
+
+## 9. Mandatory gated UX implementation plan
+
+Follow [UX implementation plan v1](UX-IMPLEMENTATION-PLAN-v1.md) and its [acceptance register](UX-ACCEPTANCE-REGISTER-v1.json) for correction of the identified UX01–UX11 findings. Baseline and case-level acceptance first, then bounded implementation. Preserve existing functional and safety mechanisms. Do not promote a stage while an applicable critical case remains untested or failing. The plan and register are directives and planned cases, not evidence of delivered fixes.

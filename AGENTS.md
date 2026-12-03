@@ -26,4 +26,8 @@ Read [Deployment specification](docs/web-control-centre/DEPLOYMENT-SPECIFICATION
 
 Read [Nexus design system v1.0](docs/web-control-centre/design-system/README.md) before any UI or installer work. Reuse its actual tokens, components, mark, icon sprite and reference compositions. Preserve executive/diagnostic mode hierarchy, guided endpoint selection, semantic status and progressive disclosure. Bind to real backend evidence; never ship the static reference as a working dashboard. Render and qualify actual application screens, document deviations and test accessibility and responsiveness. Positive evaluation of the prior visual concept is directional, not complete visual or functional acceptance.
 
+## Gated UX remediation (mandatory)
+
+Follow [UX implementation plan v1](docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md) and [acceptance register](docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json). Reconcile latest code and baseline; implement bounded stages, test every applicable critical case and preserve all invariants. Retain exact before/after evidence, actual installed app replay, existing test populations and failures; no cosmetic-only closure, weakened oracle or new untested production behavior. Keep deployment/live and native-method holds separate. Continue independent work when blocked.
+
 Launch prompt: [OPENCODE-GOAL.txt](docs/web-control-centre/OPENCODE-GOAL.txt).

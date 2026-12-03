@@ -10,6 +10,8 @@ and [method authority](method-authority-recovery.md).
 
 **Current UX improvement frontier:** [task-centred UX/UI review v1](design-system/UX-IMPROVEMENT-REVIEW-v1.md) — evidence-grounded analysis at round 22 checkpoint, P0 service projection/editor/disclosure and draft recovery; proposals and paired task acceptance matrix, no runtime change or user qualification.
 
+**Gated UX remediation:** [implementation plan v1](design-system/UX-IMPLEMENTATION-PLAN-v1.md) and [planned acceptance register](design-system/UX-ACCEPTANCE-REGISTER-v1.json). Start with baseline/state/action contract; P0 stages 02–05 repair normal composition, focused editing, selection and conflict recovery. Continue contextual workflows, diagnostics, deployment and integrated qualification under current authority. No implementation or test execution claimed for this plan.
+
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |
 | Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |

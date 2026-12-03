@@ -1,0 +1,645 @@
+{
+  "schema_version": 1,
+  "baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
+  "scope": "Planned acceptance obligations; no execution or acceptance claimed. All cases critical to their stated scope; unimplemented optional feature cases HOLD, not PASS. Record actual source, artifact, fixture, environment, expected/observed result, evidence, reviewer and status per case; not a runnable test suite.",
+  "statuses": [
+    "NOT_RUN",
+    "PASS_SCOPED",
+    "FAIL",
+    "HOLD",
+    "NOT_APPLICABLE"
+  ],
+  "requirements": [
+    {
+      "id": "B00",
+      "stage": "00",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05"
+      ],
+      "invariants": [
+        "INV09"
+      ],
+      "scenario": "Recover exact head, frozen source/import/mirror/dependency/test population; run reviewed baseline and record known failure.",
+      "oracle": "No undocumented drift, exclusions or failed custody; exact environment and baseline results recorded.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "B01",
+      "stage": "00",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05",
+        "UX06",
+        "UX07",
+        "UX08",
+        "UX09",
+        "UX10",
+        "UX11"
+      ],
+      "invariants": [
+        "INV10"
+      ],
+      "scenario": "Reproduce affected baseline screens/tasks on installed synthetic app.",
+      "oracle": "Each finding classified with actual source/render or explicit not-reproduced/hold, no invented baseline.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "S01",
+      "stage": "01",
+      "findings": [
+        "UX01",
+        "UX07"
+      ],
+      "invariants": [
+        "INV03",
+        "INV04"
+      ],
+      "scenario": "Saved-only, stopped, fresh success/incident, pending, stale, dry-run, missing status and unavailable config.",
+      "oracle": "Correct separate facts; no false ready/green, no missing-as-empty/stopped or uptime claim.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "S02",
+      "stage": "01",
+      "findings": [
+        "UX01"
+      ],
+      "invariants": [
+        "INV03",
+        "INV04"
+      ],
+      "scenario": "Reuse a port for another service; feed delayed mismatched identity/revision/generation and expired observation.",
+      "oracle": "No other-service or stale health/address assertion; unprovable binding unknown.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "S03",
+      "stage": "01",
+      "findings": [
+        "UX05"
+      ],
+      "invariants": [
+        "INV05",
+        "INV06"
+      ],
+      "scenario": "Plan blocked, plan target mismatch, stop/reconnect peer impact, cancellation, revision/token expiration.",
+      "oracle": "No unauthorized action; exactly matching reviewed plan; cancel sends no mutation.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "S04",
+      "stage": "01",
+      "findings": [
+        "UX01",
+        "UX05"
+      ],
+      "invariants": [
+        "INV07"
+      ],
+      "scenario": "Retained service with failed/corrupt config, inventory or status but fresh allowed control.",
+      "oracle": "Stop visible/reachable with valid authority, start/reconnect fenced as required; no unsafe cleanup.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "S05",
+      "stage": "01",
+      "findings": [
+        "UX05"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Pending action and transport loss after action; refresh and session expiry.",
+      "oracle": "No duplicate/automatic replay; precise uncertain outcome; stale authorization invalidated.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "S06",
+      "stage": "01",
+      "findings": [
+        "UX03",
+        "UX05"
+      ],
+      "invariants": [
+        "INV01",
+        "INV04",
+        "INV07"
+      ],
+      "scenario": "Inventory refresh fails while old rows remain; fresh control allows retained Stop.",
+      "oracle": "Old inventory identified as stale; no new selection/save based on stale evidence; draft and allowed Stop retained.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "S07",
+      "stage": "01",
+      "findings": [
+        "UX01",
+        "UX05"
+      ],
+      "invariants": [
+        "INV10"
+      ],
+      "scenario": "Keyboard/touch on blocked actions; check reason and next action without hover.",
+      "oracle": "Relevant explanation accessible; no fake enabled control, no critical action hidden.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C01",
+      "stage": "02",
+      "findings": [
+        "UX01"
+      ],
+      "invariants": [
+        "INV03",
+        "INV09",
+        "INV10"
+      ],
+      "scenario": "Control one/many services, normal/advanced toggle.",
+      "oracle": "Action-led cards; technical ledger disclosed not default; important state and configured-address qualification preserved.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C02",
+      "stage": "02",
+      "findings": [
+        "UX06"
+      ],
+      "invariants": [
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Open Control, then open library/account task and return.",
+      "oracle": "No full unrelated account form by default; real library/account functionality reachable.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C03",
+      "stage": "02",
+      "findings": [
+        "UX01",
+        "UX05"
+      ],
+      "invariants": [
+        "INV07",
+        "INV09"
+      ],
+      "scenario": "Copy/configure and allowed retained cleanup after rerender; desktop/mobile.",
+      "oracle": "Exact address copied without live claim; focus returns; no overflow and critical control reachable.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E01",
+      "stage": "03",
+      "findings": [
+        "UX02"
+      ],
+      "invariants": [
+        "INV02",
+        "INV10"
+      ],
+      "scenario": "Open editor from specific service, edit port, navigate status and resume.",
+      "oracle": "One draft and target preserved, irrelevant forms hidden, no mutation on navigation.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E02",
+      "stage": "03",
+      "findings": [
+        "UX02",
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV08"
+      ],
+      "scenario": "Dirty draft, Back, Cancel, another editor, session expiry/sign-out.",
+      "oracle": "No silent discard; explicit choice and safe authorized scope; secret/previews cleared, no replay.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E03",
+      "stage": "03",
+      "findings": [
+        "UX02",
+        "UX11"
+      ],
+      "invariants": [
+        "INV03",
+        "INV05"
+      ],
+      "scenario": "Simple edit and guided new service; inspect save and HTTP calls.",
+      "oracle": "No redundant required steps; review exact intent; no runtime action on save; port suggestion not false OS claim.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E04",
+      "stage": "03",
+      "findings": [
+        "UX02"
+      ],
+      "invariants": [
+        "INV09"
+      ],
+      "scenario": "Keyboard and mobile editor with contextual import/recovery.",
+      "oracle": "Focus logical, hidden forms not focusable, Save/Cancel reachable, exact origin/fallback return.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "P01",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01"
+      ],
+      "scenario": "UK a,b,c valid; filter a; group select; deselect b; add DE d.",
+      "oracle": "Sets {a,b,c}, {a,c}, {a,c,d}; correct indeterminate and clear group scope.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "P02",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02"
+      ],
+      "scenario": "Refresh adds f, removes c, search hides selected rows, collapse.",
+      "oracle": "Membership unchanged; selected missing/blocked visible and removable; no silent expansion/replacement.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "P03",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV04"
+      ],
+      "scenario": "Static_valid but unverified, blocked/missing/unknown records, group with zero eligible.",
+      "oracle": "Saved-intent-only wording, no live-ready inference; no new ineligible selection; correct disabled/indeterminate.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "P04",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV05"
+      ],
+      "scenario": "Explicit remove c; save; forge blocked endpoint through HTTP; stale revision.",
+      "oracle": "Exact {a,d} sent and persisted for valid save, blocked/invalid server reject; no activation.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "P05",
+      "stage": "04",
+      "findings": [
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV09"
+      ],
+      "scenario": "0/1/large inventory, duplicate labels, long IDs, keyboard, filter/collapse.",
+      "oracle": "Stable exact ID selection, focus and no overflow; no HTML injection or geographic guess.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "P06",
+      "stage": "04",
+      "findings": [
+        "UX03",
+        "UX05"
+      ],
+      "invariants": [
+        "INV01",
+        "INV04",
+        "INV07"
+      ],
+      "scenario": "Refresh fails during selection then succeeds.",
+      "oracle": "Draft unchanged; stale selection/save prevented, explicit valid recovery; retained cleanup unaffected.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R01",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "B.port=8001, D=8002, L=8003; compare and choose.",
+      "oracle": "Explicit field choice, latest reviewed CAS only; no cancel/reopen loss or implicit overwrite.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R02",
+      "stage": "05",
+      "findings": [
+        "UX04",
+        "UX03"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02"
+      ],
+      "scenario": "B={a,b}, D={a,c}, L={a,d}; compare exact set.",
+      "oracle": "No automatic union, final reviewed explicit set; missing/blocked requires explicit resolution.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R03",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Unrelated account/config change modifies whole-document revision.",
+      "oracle": "Review then save expected latest; unrelated fields and credential envelopes preserved; no raw write.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R04",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV05"
+      ],
+      "scenario": "Latest target deleted/reused, duplicate create ID, port collision, second race.",
+      "oracle": "Precise hold/explicit resolution; 409 preserves draft; no silent recreate or retry.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV05"
+      ],
+      "scenario": "Lose transport response after server committed save.",
+      "oracle": "No second mutation; reconcile observed current values/revision, do not claim causal certainty.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R06",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV03",
+        "INV05"
+      ],
+      "scenario": "Confirmed save followed by failed refresh.",
+      "oracle": "Saved-not-applied result preserved; no duplicate save and state stale until refresh.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R07",
+      "stage": "05",
+      "findings": [
+        "UX04"
+      ],
+      "invariants": [
+        "INV02",
+        "INV08"
+      ],
+      "scenario": "Latest config unavailable, session expires during comparison.",
+      "oracle": "No save against absent/stale revision, safe authorized draft handling, no credential/preview replay.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L01",
+      "stage": "06",
+      "findings": [
+        "UX06"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02",
+        "INV08"
+      ],
+      "scenario": "Import accepted, duplicate/invalid/blocked; configure required account; return.",
+      "oracle": "Exact original draft, no auto-select, no overwrite or secret leakage, no live readiness claim.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L02",
+      "stage": "06",
+      "findings": [
+        "UX06"
+      ],
+      "invariants": [
+        "INV01",
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Exact selected account endpoints, failure/expiry, refresh and retry.",
+      "oracle": "No group/wildcard credential widening, no replay, encrypted canonical store and clear secret inputs.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L03",
+      "stage": "06",
+      "findings": [
+        "UX06",
+        "UX11"
+      ],
+      "invariants": [
+        "INV01",
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Candidate batch import mixed valid/invalid/duplicate; optional name/port refinement if implemented.",
+      "oracle": "Per-file outcomes, no blind overwrite/auto-select; stable ID and honest port suggestion. Hold unimplemented candidates.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D01",
+      "stage": "07",
+      "findings": [
+        "UX07"
+      ],
+      "invariants": [
+        "INV03",
+        "INV04"
+      ],
+      "scenario": "Fresh/stale request samples, prior generation, restart, unknown gaps/dry run.",
+      "oracle": "Faithful discrete observations/age/incident and unknown coverage; no fabricated continuous uptime.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D02",
+      "stage": "07",
+      "findings": [
+        "UX07",
+        "UX08"
+      ],
+      "invariants": [
+        "INV04",
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Normal status/advanced toggle; log availability/filter/export where backend qualified.",
+      "oracle": "Relevant concise normal status, full details reachable; no fake stream or secret leaks; logs hold if absent.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D03",
+      "stage": "07",
+      "findings": [
+        "UX10"
+      ],
+      "invariants": [
+        "INV08"
+      ],
+      "scenario": "Encrypted history repair, archive export/acknowledge/preview/cancel/expiry/stale confirmation.",
+      "oracle": "Preserve original exact protections and selected archive, no auto-delete, secret exposure or unauthorized repair.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D04",
+      "stage": "07",
+      "findings": [
+        "UX10"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Capacity blocked and freed, uncertain repair/removal, return to original task.",
+      "oracle": "No auto retry/deletion, correct recovery and focus; canonical bytes and runtime unchanged.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "H01",
+      "stage": "08",
+      "findings": [
+        "UX09"
+      ],
+      "invariants": [
+        "INV05",
+        "INV08"
+      ],
+      "scenario": "Actual supported clean-host install, protected access, expired/reused/foreign token and reissue/restart.",
+      "oracle": "Actual usable authenticated management without unsafe exposure, no runtime start or token leakage. Hold unavailable platform.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "H02",
+      "stage": "08",
+      "findings": [
+        "UX09"
+      ],
+      "invariants": [
+        "INV08",
+        "INV10"
+      ],
+      "scenario": "Empty volume, denied permission, occupied port, existing state, interrupted upgrade/rollback/uninstall.",
+      "oracle": "Actual qualified target and recovery/persistence, no unintended user-data loss or unsupported platform claim.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "Q01",
+      "stage": "09",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05",
+        "UX06",
+        "UX07",
+        "UX08",
+        "UX09",
+        "UX10",
+        "UX11"
+      ],
+      "invariants": [
+        "INV01",
+        "INV02",
+        "INV03",
+        "INV04",
+        "INV05",
+        "INV06",
+        "INV07",
+        "INV08",
+        "INV09",
+        "INV10"
+      ],
+      "scenario": "Frozen full and installed regression plus all affected browser and negative controls.",
+      "oracle": "All applicable critical cases pass, no new regression/exclusion, known failures/holds disclosed; exact package and evidence.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "Q02",
+      "stage": "09",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX05",
+        "UX07",
+        "UX10"
+      ],
+      "invariants": [
+        "INV09",
+        "INV10"
+      ],
+      "scenario": "Real rendered app 320–1920 px, actual 200% zoom, full keyboard and accessibility checks.",
+      "oracle": "No page overflow, meaningful focus/labels/contrast/reflow, no unavailable action masquerading as working.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "Q03",
+      "stage": "09",
+      "findings": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04",
+        "UX05",
+        "UX06",
+        "UX07",
+        "UX09",
+        "UX10"
+      ],
+      "invariants": [
+        "INV10"
+      ],
+      "scenario": "Paired NO_CHANGE vs candidate on identical operator tasks; human review of actual UI.",
+      "oracle": "Observed task completion, decisions, time/actions, recovery and no harmful outcomes; no synthetic human acceptance claim.",
+      "status": "NOT_RUN"
+    }
+  ]
+}
