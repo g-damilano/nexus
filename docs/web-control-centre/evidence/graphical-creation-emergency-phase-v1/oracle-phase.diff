@@ -1,0 +1,34 @@
+--- original/oracle-phase.diff
++++ instrumented/oracle-phase.diff
+@@ -67,6 +67,22 @@
+     }
+     function New-CreationAttempt {param($InputData) $global:CreationGuiProbe.Attempts++}
+ $original=[IO.File]::ReadAllText((Join-Path $Bundle 'CreateNexus.ps1'))
++$original=$original.Replace('[void]$form.ShowDialog()','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''PRIMARY_BEFORE_MODAL''+[Environment]::NewLine); [void]$form.ShowDialog(); [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''PRIMARY_MODAL_RETURN''+[Environment]::NewLine)')
++$original=$original.Replace('}finally{
++        # A failing modal','}finally{
++        [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''PRIMARY_FINALLY_ENTER''+[Environment]::NewLine)
++        # A failing modal')
++$original=$original.Replace('if($timer){$timer.Stop();$timer.Dispose()}','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''PRIMARY_BEFORE_CALLBACK_STOP''+[Environment]::NewLine)
++        if($timer){$timer.Stop();$timer.Dispose()}
++        [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''PRIMARY_AFTER_CALLBACK_STOP''+[Environment]::NewLine)')
++$original=$original.Replace('catch{
++        # No raw payload/exception/console fallback.','catch{
++        [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''WRAPPER_CATCH_ENTER''+[Environment]::NewLine)
++        # No raw payload/exception/console fallback.')
++$original=$original.Replace('$fallback=New-Object Windows.Forms.Form','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''EMERGENCY_BEFORE_FORM_CREATE''+[Environment]::NewLine)
++            $fallback=New-Object Windows.Forms.Form
++            [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''EMERGENCY_FORM_CREATED''+[Environment]::NewLine)')
++$original=$original.Replace('[void]$fallback.ShowDialog()','[IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''EMERGENCY_BEFORE_MODAL''+[Environment]::NewLine); [void]$fallback.ShowDialog(); [IO.File]::AppendAllText(''G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt'', ''EMERGENCY_MODAL_RETURN''+[Environment]::NewLine)')
+ $gateFailure=$false
+ $modes=if($Cohort -ceq 'Emergency'){@('emergency')}else{@('preconsent_cancel','preflight_cancel','failure_cleanup','pending_warning')}
+ foreach($mode in $modes){
+@@ -150,7 +166,7 @@
+                         $probe.ForcedModal=$true
+                         # Dispose only the owned fixture UI, never any process.
+                         # The original exceptional wrapper must retain registry.
+-                        $form.Dispose();$probe.Phase=2;return
++                        [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt', 'TEST_BEFORE_ORIGINAL_DISPOSE'+[Environment]::NewLine); $form.Dispose(); [IO.File]::AppendAllText('G:\NexusQualification\creation-emergency-phase-private-v1\probe-v1\phases.txt', 'TEST_AFTER_ORIGINAL_DISPOSE'+[Environment]::NewLine);$probe.Phase=2;return
+                     }
+                     $w=[Diagnostics.Stopwatch]::StartNew()
+                     $method=[Windows.Forms.Form].GetMethod('ProcessDialogKey',[Reflection.BindingFlags]'Instance,NonPublic')
