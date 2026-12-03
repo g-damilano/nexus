@@ -1,0 +1,7 @@
+{
+  "image_id": "sha256:0a3303dc6414c91f2379d223f76f03e6c7cb17ede0a2a3a8f984fd021670ea2e",
+  "inside_container_health_200": false,
+  "windows_published_loopback_health_reachable": false,
+  "outcome": "WINDOWS_BROWSER_JOURNEY_BLOCKED_BY_LOOPBACK_ONLY_CONTAINER_LISTENER",
+  "scope": "Existing management-only image under standard bridge port publication; backend startup healthy, listener not reachable through container eth0. No Host/Origin/authentication rule relaxed. Owned container stopped; existing state preserved."
+}

@@ -232,10 +232,15 @@ def main(argv: list[str] | None = None) -> int:
         help="Private persistent state directory (or NEXUS_STATE_DIR)",
     )
     parser.add_argument("--port", type=int, default=8765, help="Local management port (default: 8765)")
+    parser.add_argument("--container-gateway", action="store_true",
+                        help="Explicit Docker-only transport; requires host-loopback-only port publication")
     args = parser.parse_args(argv)
     if not 1 <= args.port <= 65535:
         parser.error("--port must be from 1 to 65535")
     try:
+        if args.container_gateway:
+            from .container_transport import serve
+            return serve(args.state_dir, args.port)
         from aiohttp import web
         from .server import create_app
 
