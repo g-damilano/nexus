@@ -1,0 +1,78 @@
+{
+  "status": "PASS_SCOPED_EARLY_FROZEN_SECURITY_SUBSET; COMPLETE_DIALOG_AND_REAL_ACCESS_NOT_RUN",
+  "candidate": "1ccef1d3ec42240ecc2e017841fa05ec1c8d6ab4",
+  "parent": "fa00724cb81ea055ccc1dc876acd5e3b444b9799",
+  "authority": {
+    "requirements_first": "Original OpenCode goal, AGENTS, deployment, design and plan stage08 protected first access read before candidate implementation. Requirement freeze retained.",
+    "requirements_freeze_sha256": "430cca380b232f9cec5c2a73a21b3db9992f307d380979ae319de57e125a7517",
+    "source_method": "Exact immutable Git object reads; scripts/tests/core/manager byte-equal supplied raw-source-v1 snapshot. Public security-freeze SHA256 and Git blob identities independently recalculated. No changing worktree application/Stage05 source used.",
+    "snapshot_limit": "Two later receipt/evidence files are absent from the pre-commit raw-source-v1 snapshot; recovered from exact candidate Git objects, not claimed present in supplied snapshot. Initial snapshot attempt stopped on that absence before tests; no integrity mismatch was waived.",
+    "helper_sha256": "18814a9c5c33e1a06c40254de45d61cc4405dc02e2859eb36018cb7a6e529e22",
+    "native_sha256": "1d9083387f3962a5e25e4718c67141e604200247a07a335bd830861b60225e18",
+    "manager_sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "core_sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+    "source_manifest": "source-manifest.json",
+    "source_manifest_sha256": "5f3d6e01944a66b2895fe85e9286d60d09e20fe30bdbae908c830074eaca6d65",
+    "prior_method_ceiling": "Bounded source-grounded independent review/native counterexamples; prior private/native method limits retained. No method certification or human acceptance."
+  },
+  "source_security_observations": {
+    "consent_and_seam": "InvokeRead111 asserts explicit consent before initialization/authority/private read. UI read184-190 disables itself before single invoke and remains one-shot on error. Initialization requires interactive STA/input desktop before read. Original orchestration positives/negative order controls run independently.",
+    "authority": "GetAuthority28 first verifies original authenticated owned manifest (source/current host/user/provenance). New MAC capsule binds original manifest digest, exact ID/nonce and helper/C#/launcher/creator/core/manager/canonical asset hashes. Fresh creator has no old-manifest adoption parameter; emits capsule only for its fresh successful launch. No change to manager/core or auth policy.",
+    "boot_TOCTOU": "GetBoot uses exact owned live binding/security, strict running, PID/restart count/StartedAt and health. InvokeRead116-123 repeats authority/boot before one read and after, equality required before presentation. Tested pre-read boot race reads zero; post-read changed boot/authority never presents and disposes.",
+    "fixed_private_read": "Only hardcoded Docker executable, desktop-linux context, authenticated exact64-hex ID, UID10001 and constant non-shell isolated Python program. Reads only bootstrap-auth/token fixed paths, no app credential.key. No logging Docker wrapper, reissue/restart/login/CSRF change or user-controlled command/program/path.",
+    "container_reader": "Source checks current UID, no-follow/nonblocking regular files, one link, owner/private permissions, bounded size/full read, repeated auth/token bytes, token grammar/verifier and expiry. Python child was source-reviewed, not independently executed here against Linux files or a real token.",
+    "private_transport": "C# uses shell=false/no window/redirected stdout AND stderr, concurrent256-byte bounds, strictUTF8/format/future/expired/exit/error rejection, fixed result codes, private token array and non-payload ToString. Timeout handling includes nominal deadline plus fixed bounded termination/drain cleanup waits; not an exact wall-clock10s guarantee.",
+    "no_payload_transport": "Production argv contains constant reader code and exact ID, not token. Result exposes fixed code/expiry only; no public token/payload property. No console/pipeline/log/URL/env/disk secret export path established in reviewed code. Canonical browser/manual form remains separate; helper never submits a token or consumes/reissues it.",
+    "clipboard": "CodeBox WndProc63-65 intercepts COPY/CUT/PASTE/CONTEXTMENU before base. ProcessCmdKey67-74 returns before base for Control and ShiftInsert/Delete/context routes; readonly/shortcuts off/empty context menu initially masked. No Clipboard API or global input injection in reviewed helper/native/test paths.",
+    "events": "Read failure clears, explicit reveal toggles mask, Close/Escape/timer paths clear/remask; finally clears/disposes. Open browser is separate token-free action with fresh owned/boot/health proof. Complete form/WSH/shortcut/message-loop scheduling/render/focus exits remain unexecuted here.",
+    "memory_boundary": "Array cleanup is not forensic zeroization: managed strings/native edit buffers may retain copies; same-user administrator, arbitrary local code/accessibility and screenshots are not solved by readonly/masking. Source receipt states this ceiling."
+  },
+  "independent_execution": {
+    "environment": "Windows64 native System32 Windows PowerShell5.1 -NoProfile -NonInteractive -STA. Fresh own G roots; process-child-only G TEMP/TMP/LOCALAPPDATA/module-cache. No execution-policy/global config change. Compiled fixtures/temp/cache confined to G.",
+    "safe_seams": "Synthetic C# child processes only for pipes; orchestration mocks Initialize/authority/boot/private-read/browser; capsule mocks original owned authority/artifact reads and uses own nonsecret files. Hidden control messages target its own handle only; transfer routes proved before base, no Clipboard API test/read/write/clear. Not an OS sandbox or OS-wide API trace.",
+    "private_pipe": {
+      "command": "tests/first_access_private_pipe.ps1 -Source exact frozen NativeFirstAccess.cs -Root fresh G pipe12",
+      "result": "12/12 PASS, exit0",
+      "population": ["valid", "expired", "future", "stdout_overflow", "stderr_overflow", "bad_utf8", "empty", "wrong_length", "bad_character", "timeout", "stderr", "exit"]
+    },
+    "orchestration": {
+      "command": "tests/first_access_orchestration.ps1 -Helper exact frozen FirstAccess.ps1 -Root own G orchestration15",
+      "result": "15/15 PASS, exit0",
+      "population": "Valid, no consent/headless/bad authority/stopped/unhealthy, before/after boot race/changed authority, missing/consumed/expired/timeout/overflow/invalid; fixed error boundaries, at most one read, disposal, no browser."
+    },
+    "capsule_authority": {
+      "command": "tests/first_access_authority.ps1 -Helper exact frozen FirstAccess.ps1 -Root fresh own G authority10",
+      "result": "10/10 PASS, exit0",
+      "limit": "New capsule/MAC/source gate with original owned authority mocked; not actual old-instance adoption or original live host proof."
+    },
+    "hidden_control": {
+      "command": "tests/first_access_native_control.ps1 -Source exact frozen NativeFirstAccess.cs -Root fresh own G control",
+      "result": "4 native message routes and7 keyboard routes blocked before base; readonly/mask/reveal/clear PASS, exit0",
+      "limit": "Direct own-handle messages/reflected command-key calls, not human OS keyboard or full form/shortcut/DPI acceptance."
+    },
+    "extra_independent_counterexamples": {
+      "script": "presentation-boundary.ps1",
+      "sha256": "f66e0dbf4a4c68afa6f29c35499cd2b55d07cdd1e49fd6a729913d6aeaa07ea2",
+      "result": "2/2 PASS, exit0",
+      "expected_and_observed": "Exact frozen C# reads synthetic code validly, then expiry before Present or Dispose before Present causes refusal with empty/masked own CodeBox. No actual token/clipboard/browser/Docker.",
+      "purpose": "Discriminates private read acceptance from safe later presentation; does not fabricate a production defect or replace original assertions."
+    },
+    "sentinel_scan": "One post-process scan of44 own files PASS/0 findings in UTF8/UTF16LE/UTF16BE; unreadable-file failure behavior retained. Only a synthetic marker scan, not proof of all leak absence.",
+    "actual_token_Docker_browser_clipboard_API_calls": 0,
+    "not_run": ["23 Python controls", "Full suite/native114", "Complete GUI/shortcut", "Actual token/file read", "Actual Linux private-reader IO", "Real Docker/old labs/ports", "Browser/login/clipboard access", "Stage05 tests or source inspection"]
+  },
+  "evidence": {
+    "file": "observations.json",
+    "sha256": "0d262907a2c7191909e8fc4a2c51c464f6057ab3ee212e064e0b0d8fc9032c99",
+    "contents": "Exact original test results/code-only cases, counterexample results, source/requirements/log/exit hashes, source-before/after and declared blob checks; synthetic allowlist only.",
+    "source_preservation": "All frozen source/test/manager/core files rechecked unchanged after native replay."
+  },
+  "finding_and_disposition": {
+    "material_finding": "None established by this bounded frozen source and synthetic security replay.",
+    "pass_scope": "PASS_SCOPED for reviewed early-source safety boundaries and named synthetic/native counterexamples only.",
+    "remaining_TOCTOU": "Real concurrent consumption or expiry after final check/presentation remains possible. Read/presentation/health are not authentication; canonical server is final authority. Same-ID restarts detected only when observed by boot tuple. Actual consumption/start-race injection not run.",
+    "holds": ["Complete graphical event/shortcut/lifetime/focus/render", "Real fresh-instance token path", "Actual used/expired/concurrent consume/restart IO", "Manual43-character burden/usability", "Normal installer/protected first-access completion", "Actual browser", "Other platforms", "Native-method/human/full-product/live/release"],
+    "next": "Return early immutable-source security review to parent. Owner retains complete GUI and separately consented new-lab units; no additional reviewer execution inferred.",
+    "writes": "Only G:/NexusQualification/first-access-independent-v1. No source/testowner/register/Git writes/push, Stage05 paths, operator state, old resources or clipboard modifications."
+  }
+}

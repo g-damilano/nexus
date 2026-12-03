@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Protected first-access security subset:** [early integration](first-access-security-integration-20261203.md).
+Clipboard-free native candidate, private bounded read and exact-owned authority
+pass scoped independent synthetic tests. Complete GUI/shortcut, real token
+lifecycle, browser and ordinary installation remain unqualified.
+
 **Stage05 partial functional checkpoint:** [pre-metadata recovery](ux-stage05-premetadata-20261203.md).
 Native B/D/L choices and explicit reviewed CAS save are implemented; independent
 single actual comparison and coordinator nine contracts pass. R01–R07 remain

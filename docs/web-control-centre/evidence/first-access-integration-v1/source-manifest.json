@@ -1,0 +1,85 @@
+{
+  "commit": "1ccef1d3ec42240ecc2e017841fa05ec1c8d6ab4",
+  "files": {
+    "docs/web-control-centre/evidence/first-access-native-v1/security-freeze.json": {
+      "sha256": "756067ca4df9d837a8e8b0c4fb5f4cc17328b4b98ca837bd2bf7c84279b0c0ce",
+      "bytes": 10722,
+      "supplied_snapshot_present": false
+    },
+    "docs/web-control-centre/first-access-native-v1.md": {
+      "sha256": "141239ee02646730891c1276e3fbe6dc3089343a439302c64f703acf3735cb73",
+      "bytes": 9012,
+      "supplied_snapshot_present": false
+    },
+    "scripts/first-access-v1/FirstAccess.ps1": {
+      "sha256": "18814a9c5c33e1a06c40254de45d61cc4405dc02e2859eb36018cb7a6e529e22",
+      "bytes": 11893,
+      "supplied_snapshot_present": true
+    },
+    "scripts/first-access-v1/LaunchFirstAccess.vbs": {
+      "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+      "bytes": 1485,
+      "supplied_snapshot_present": true
+    },
+    "scripts/first-access-v1/NativeFirstAccess.cs": {
+      "sha256": "1d9083387f3962a5e25e4718c67141e604200247a07a335bd830861b60225e18",
+      "bytes": 9877,
+      "supplied_snapshot_present": true
+    },
+    "scripts/first-access-v1/New-FirstAccessCandidate.ps1": {
+      "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+      "bytes": 5787,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_authority.ps1": {
+      "sha256": "a878e811a294a170c6bc2fcd2dade4c5c82c369e933c7af2c0d0e3e3f87950dc",
+      "bytes": 3429,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_native_control.ps1": {
+      "sha256": "0a0c7303ff9f2e29a89337726373106f758cc3f5b0caaa6298c3c23611f1627e",
+      "bytes": 3168,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_orchestration.ps1": {
+      "sha256": "e6031e3b586ec99ed67f8fdf904e3e3aa40061f10b32f6e64c5ff5f3f3b4f5e5",
+      "bytes": 3408,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_private_pipe.ps1": {
+      "sha256": "66eaa194e0804083ea8ad3e8dce57615d28e9cb1b042329ed974bd7c0878b42a",
+      "bytes": 3311,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_scan.py": {
+      "sha256": "4e87bafbe9b886506456322306d16a0a47040ad19b73cb91c4265d3a4a4bd189",
+      "bytes": 974,
+      "supplied_snapshot_present": true
+    },
+    "tests/test_first_access_contract.py": {
+      "sha256": "26a979de491f407567a7085283a577c59022077a7d520de095e45a7ccd6d7e3e",
+      "bytes": 7929,
+      "supplied_snapshot_present": true
+    },
+    "scripts/Manage-NexusManagementCandidate.ps1": {
+      "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+      "bytes": 24668,
+      "supplied_snapshot_present": true
+    },
+    "scripts/Start-NexusManagementCandidate.ps1": {
+      "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+      "bytes": 23709,
+      "supplied_snapshot_present": true
+    },
+    "tests/management_launch_candidate_offline.ps1": {
+      "sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+      "bytes": 21042,
+      "supplied_snapshot_present": true
+    },
+    "tests/management_owned_candidate_offline.ps1": {
+      "sha256": "ea1173ddf4b4e6b4a5a029b71d2f0f29ce5c9c03b878a7020380ee158b1d9f5e",
+      "bytes": 12078,
+      "supplied_snapshot_present": true
+    }
+  }
+}

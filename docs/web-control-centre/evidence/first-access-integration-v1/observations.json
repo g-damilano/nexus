@@ -1,0 +1,285 @@
+{
+  "candidate": "1ccef1d3ec42240ecc2e017841fa05ec1c8d6ab4",
+  "status": "PASS_SCOPED_SYNTHETIC_SECURITY_SUBSET",
+  "source_manifest_sha256": "5f3d6e01944a66b2895fe85e9286d60d09e20fe30bdbae908c830074eaca6d65",
+  "source_and_declared_git_blob_hashes_verified_before_after": true,
+  "requirements_freeze_sha256": "430cca380b232f9cec5c2a73a21b3db9992f307d380979ae319de57e125a7517",
+  "runs": {
+    "pipe12": {
+      "actual": {
+        "outcome": "PASS",
+        "cases": 12,
+        "results": [
+          {
+            "case": "valid",
+            "code": "code_read_private",
+            "pass": true
+          },
+          {
+            "case": "expired",
+            "code": "code_unavailable_or_stale",
+            "pass": true
+          },
+          {
+            "case": "future",
+            "code": "code_unavailable_or_stale",
+            "pass": true
+          },
+          {
+            "case": "stdout_overflow",
+            "code": "private_reader_uncertain",
+            "pass": true
+          },
+          {
+            "case": "stderr_overflow",
+            "code": "private_reader_uncertain",
+            "pass": true
+          },
+          {
+            "case": "bad_utf8",
+            "code": "code_format_rejected",
+            "pass": true
+          },
+          {
+            "case": "empty",
+            "code": "code_format_rejected",
+            "pass": true
+          },
+          {
+            "case": "wrong_length",
+            "code": "code_format_rejected",
+            "pass": true
+          },
+          {
+            "case": "bad_character",
+            "code": "code_format_rejected",
+            "pass": true
+          },
+          {
+            "case": "timeout",
+            "code": "private_reader_uncertain",
+            "pass": true
+          },
+          {
+            "case": "stderr",
+            "code": "code_unavailable_or_stale",
+            "pass": true
+          },
+          {
+            "case": "exit",
+            "code": "code_unavailable_or_stale",
+            "pass": true
+          }
+        ],
+        "docker_token_browser_clipboard_calls": 0,
+        "scope": "Real isolated synthetic anonymous child pipes; not app authentication"
+      },
+      "log_sha256": "499e8432ce34e7714851ab5a7cd24cf620a3fdea66dc69573209ed4cd7f7de7e",
+      "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "orchestration15": {
+      "actual": {
+        "outcome": "PASS",
+        "cases": 15,
+        "results": [
+          {
+            "case": "valid",
+            "secret_reads": 1,
+            "presented": 1,
+            "pass": true
+          },
+          {
+            "case": "no_consent",
+            "secret_reads": 0,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "headless",
+            "secret_reads": 0,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "bad_authority",
+            "secret_reads": 0,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "stopped",
+            "secret_reads": 0,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "unhealthy",
+            "secret_reads": 0,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "before_race",
+            "secret_reads": 0,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "after_race",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "changed_authority",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "missing",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "consumed",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "expired",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "timeout",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "overflow",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          },
+          {
+            "case": "invalid",
+            "secret_reads": 1,
+            "presented": 0,
+            "pass": true
+          }
+        ],
+        "actual_token_docker_gui_browser_clipboard_calls": 0,
+        "scope": "Orchestration mocks only"
+      },
+      "log_sha256": "a71b74d17f90ecef61297f5072b5c063f1dc0ecc8f2d73e1041720c3b7e5942c",
+      "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "authority10": {
+      "actual": {
+        "outcome": "PASS",
+        "cases": 10,
+        "results": [
+          {
+            "case": "valid",
+            "refused": false,
+            "pass": true
+          },
+          {
+            "case": "missing_capsule",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "bad_mac",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "foreign_id",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "foreign_nonce",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "manifest_digest",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "extra_field",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "missing_file",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "extra_file",
+            "refused": true,
+            "pass": true
+          },
+          {
+            "case": "source_tamper",
+            "refused": true,
+            "pass": true
+          }
+        ],
+        "actual_docker_token_browser_clipboard_calls": 0,
+        "scope": "New capsule MAC/source gate; original owned authority mocked, not an adoption test"
+      },
+      "log_sha256": "195bdbc9768da38f81bcea25013ec87dd81b42c2e530a51829bcdf93a73d45bb",
+      "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "presentation2": {
+      "actual": {
+        "outcome": "PASS",
+        "cases": 2,
+        "results": [
+          {
+            "case": "expiry_after_read_before_present",
+            "refused": true,
+            "box_empty_masked": true
+          },
+          {
+            "case": "disposed_before_present",
+            "refused": true,
+            "box_empty_masked": true
+          }
+        ],
+        "actual_token_Docker_browser_clipboard_calls": 0,
+        "scope": "Exact frozen C# private-pipe/presentation boundary; own hidden CodeBox and synthetic child only"
+      },
+      "log_sha256": "92e4bd2db30a3ce2bfdceb4e067eb916fe2aaef54e0019408fc8e432775d755c",
+      "exit_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "hidden_owned_control": {
+    "outcome": "PASS",
+    "own_control_messages_blocked_before_base": 4,
+    "key_routes_blocked_before_base": 7,
+    "readonly_mask_reveal_clear": true,
+    "clipboard_api_calls": 0,
+    "scope": "Hidden owned native control with synthetic non-auth code; not human/browser/DPI acceptance"
+  },
+  "hidden_control_result_sha256": "5b8c9bf39a49e8d5ef84901f2594970d8cc7c6652d11851d1038a9552affb5a1",
+  "sentinel_scan": {
+    "outcome": "PASS",
+    "files_scanned": 44,
+    "findings": 0
+  },
+  "sentinel_scan_sha256": "266dd7c23425228be460a9ae3caaca3f6baa4e20a20b5fd919b4816a45b776e1",
+  "independent_counterexample_sha256": "f66e0dbf4a4c68afa6f29c35499cd2b55d07cdd1e49fd6a729913d6aeaa07ea2",
+  "limits": "No real token/Docker/browser/clipboard API or full dialog/shortcut execution; no OS-wide tracing/sandbox, auth/usability/install/native/full-product claim.",
+  "privacy": "Only source identities, synthetic fixture cases, fixed result codes and booleans. No app/private host payload exported."
+}
