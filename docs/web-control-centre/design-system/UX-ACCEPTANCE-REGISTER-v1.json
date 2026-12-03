@@ -658,7 +658,9 @@
       ],
       "scenario": "Import accepted, duplicate/invalid/blocked; configure required account; return.",
       "oracle": "Exact original draft, no auto-select, no overwrite or secret leakage, no live readiness claim.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/candidate1-custody.json", "../evidence/ux-remediation/stage06/producer/core-validation.json"],
+      "observed": "Core installed candidate1 task13 passes actual single-file managed import, explicit requested endpoint review with no assignment side effect, Use-only action, exact encrypted account target and same original B/D/focus. Actual stage05 review then separate original-proof service PUT preserves membership. Baseline validates already-correct rejection/no overwrite/stale/uncertain no-repeat behavior. Remaining candidate adverse/context/compatibility and independent/integration qualification pending."
     },
     {
       "id": "L02",
@@ -673,7 +675,9 @@
       ],
       "scenario": "Exact selected account endpoints, failure/expiry, refresh and retry.",
       "oracle": "No group/wildcard credential widening, no replay, encrypted canonical store and clear secret inputs.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/producer/core-validation.json"],
+      "observed": "Core13 and cancel7 actual installed passes: old account scope remains unchanged until explicit native reviewed replacement; exact canonical PUT fields/revision/endpoint and encrypted persisted target, no service widening, secrets cleared on close with exact B/D retained. Scoped source262 passes; broader failures/expiry and native hidden-task fences not yet qualified. No server/credential/protocol policy change."
     },
     {
       "id": "L03",
@@ -689,7 +693,9 @@
       ],
       "scenario": "Candidate batch import mixed valid/invalid/duplicate; optional name/port refinement if implemented.",
       "oracle": "Per-file outcomes, no blind overwrite/auto-select; stable ID and honest port suggestion. Hold unimplemented candidates.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage06/producer-preparation.md", "../evidence/ux-remediation/stage06/producer-core-receipt.md"],
+      "observed": "Explicitly unimplemented/out of this bounded single-file slice: batch/archive import, friendly labels and new schema/account-target contracts. No batch fan-out, unsupported capability or human acceptance claimed. NOT_RUN for those operations; held for a separate evidence-grounded proposal."
     },
     {
       "id": "D01",

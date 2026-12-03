@@ -1,0 +1,1060 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_CORE; BEFORE_BROAD_AFFECTED_QUALIFICATION",
+  "parent": "a2bf7131b14e4ef0156f4db7af5561e517b4713f",
+  "application": "candidate1-custody.json",
+  "capacity": {
+    "scripts/management_library_workspace_browser.py": {
+      "working_sha256": "72c9a8258d8cca0bc6ad553c1c0e060855fab1896ae7fbc66e78164de7b23713",
+      "normalized_LF_sha256": "72c9a8258d8cca0bc6ad553c1c0e060855fab1896ae7fbc66e78164de7b23713",
+      "snapshot_sha256": "72c9a8258d8cca0bc6ad553c1c0e060855fab1896ae7fbc66e78164de7b23713"
+    },
+    "tests/test_management_library_workspace.py": {
+      "working_sha256": "ccf8b26c18008fb22218ce0e5c29231e3882a6da6851a9ae26dc8afad1884bcc",
+      "normalized_LF_sha256": "ccf8b26c18008fb22218ce0e5c29231e3882a6da6851a9ae26dc8afad1884bcc",
+      "snapshot_sha256": "ccf8b26c18008fb22218ce0e5c29231e3882a6da6851a9ae26dc8afad1884bcc"
+    }
+  },
+  "source_test_files": {
+    "tests/test_management_accounts.py": "68265ba339fa1d01bece3bdb39c344dfad26d85b02b7eed3485bd39f0707f88b",
+    "tests/test_management_accounts_http.py": "99b28da043374ba4ac34aea33890423557c5fb703a9b8875b45f92c96f5e785f",
+    "tests/test_management_accounts_review.py": "a2a6bc1deb2e710d2e57ff29df9206b816715bdfcdbf0a6f84f6d69f9b52cb77",
+    "tests/test_management_credential_onboarding_http.py": "e93ef192042b82cf9aecf5b67a3582a73affe07e13a8a0ca164c0d01eebd8cf1",
+    "tests/test_management_visual_contract.py": "955c029a4c32f903894600dd1d1cfdde15bfb695e0b6873db77d2c3a137d86b6",
+    "tests/test_management_workspace.py": "3d220531bfde5b6c7ebea9fda6a3d7abb0c90a875bafae88f0aa6801782a39ed",
+    "tests/test_management_library_workspace.py": "ccf8b26c18008fb22218ce0e5c29231e3882a6da6851a9ae26dc8afad1884bcc"
+  },
+  "environment": {
+    "python": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "build_python": "G:/NexusQualification/ux-runtime/venv/Scripts/python.exe",
+    "PYTHONPATH": "G:/NexusQualification/ux-stage06-v1",
+    "LOCALAPPDATA": "G:/NexusQualification/ux-stage06-runtime",
+    "TEMP": "G:/NexusQualification/ux-stage06-runtime/tmp",
+    "TMP": "G:/NexusQualification/ux-stage06-runtime/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "source_command": "PYTHON -P scripts/safe_pytest.py tests/test_management_accounts.py tests/test_management_accounts_http.py tests/test_management_accounts_review.py tests/test_management_credential_onboarding_http.py tests/test_management_visual_contract.py tests/test_management_workspace.py tests/test_management_library_workspace.py -o addopts= -q -ra --tb=short",
+  "browser_command": "PYTHON -P -m scripts.management_library_workspace_browser --installed INSTALLED --browser CHROME --case core|cancel|outcomes|refresh-failure|uncertain [--baseline]",
+  "custody_recheck": "All92 source/root/wheel/installed, normalized working package, binary mirrors, all5 entries exact; baseline all92 match current parent/raw archive/immutable stage05 candidate5.",
+  "only_register_execution_metadata_changed": [
+    "L01",
+    "L02",
+    "L03"
+  ],
+  "approved_method_hashes": {
+    "CALR_ROUTE.txt": "83d9410b32d72007ebfbebbfc4a6c2522b4e7a8668571167f543f5ede375e356",
+    "directive.md": "8e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7",
+    "INTERPRET_candidate.txt": "7a17022fc58c7fe5799780ffd40a8b089f927862d22ce5d858d437c5af3caa79",
+    "KICE_candidate.txt": "1ac44a1d874a4498b2f81fdfcd6cd7a11fa82c2d57aa0798eee3deb3740a391d",
+    "RVR_CALR.txt": "5bcc07269c9c5b47d654d14c553de8ad4ceae1fd7f4e93b0b5086a828e3172eb"
+  },
+  "attempts": [
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\baseline-cancel-separated.log",
+      "sha256": "59e233a62b1ac98490393126002fa99e86497ce4e81763ee746c21dd6294f0e9",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-mq9nd3tg",
+      "report_sha256": "f85f9efd6cc0321f5f570cf649088282f5043c37b5f59b1e9b01278ca3d96094",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": false,
+        "cancel_retains_exact_B_D": true,
+        "cancel_secret_inputs_are_cleared": false,
+        "cancel_clears_new_secrets_keeps_same_service_draft": false,
+        "cancel_navigation_sends_no_mutation": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 4,
+      "population": 7,
+      "task_sha256": "78e37eeb8154f13312313d3c5235e9de6173e8c5712ad9843857c3ab259d3025",
+      "actual_task": {
+        "case": "cancel",
+        "baseline": true,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": false,
+          "cancel_retains_exact_B_D": true,
+          "cancel_secret_inputs_are_cleared": false,
+          "cancel_clears_new_secrets_keeps_same_service_draft": false,
+          "cancel_navigation_sends_no_mutation": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": []
+        }
+      },
+      "retained_artifacts": {
+        "library-task.json": "78e37eeb8154f13312313d3c5235e9de6173e8c5712ad9843857c3ab259d3025",
+        "report.json": "f85f9efd6cc0321f5f570cf649088282f5043c37b5f59b1e9b01278ca3d96094"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\baseline-cancel.log",
+      "sha256": "6a00f427bb58e21696dd693508554003f22727f49e31f17d6ea951a63827d236",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-dg02ef1q",
+      "report_sha256": "f338ab5c119f3dd96c61da6fe8c74685118b5bc79727b36db91de51c5173efa0",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": false,
+        "cancel_clears_new_secrets_keeps_same_service_draft": false,
+        "cancel_navigation_sends_no_mutation": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 3,
+      "population": 5,
+      "task_sha256": "ef2847b4b75dc0431a24375d6ec16175647d11e3c6c0f1ce81b23aaa9ed2d0b4",
+      "actual_task": {
+        "case": "cancel",
+        "baseline": true,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": false,
+          "cancel_clears_new_secrets_keeps_same_service_draft": false,
+          "cancel_navigation_sends_no_mutation": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": []
+        }
+      },
+      "retained_artifacts": {
+        "library-task.json": "ef2847b4b75dc0431a24375d6ec16175647d11e3c6c0f1ce81b23aaa9ed2d0b4",
+        "report.json": "f338ab5c119f3dd96c61da6fe8c74685118b5bc79727b36db91de51c5173efa0"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\baseline-core.log",
+      "sha256": "9f4639b0b9f1de5a10d06251298f521a733e2bd655c41cff9dedd4c716b02b7e",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-g6ohi09k",
+      "report_sha256": "86dee7939e5ce09b600ad4fc12d260f0cdf2b9dad4559196f859269c1ac06e9b",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": false,
+        "actual_single_file_import_persists_exact_synthetic_bytes": true,
+        "import_keeps_original_B_D_and_prior_account_scope": true,
+        "import_no_live_ready_or_service_mutation": true,
+        "import_has_actionable_exact_account_handoff": false,
+        "account_persists_only_exact_reviewed_encrypted_target": true,
+        "account_success_clears_secrets_preserves_stale_B_D_original_proof": true,
+        "return_same_editor_exact_original_focus": false,
+        "account_revision_review_acceptance_does_not_save": true,
+        "actual_account_body_scope_revision_and_single_service_save": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [
+        {
+          "name": "360x800-library-completed",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "768x1024-library-completed",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "1440x900-library-completed",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        }
+      ],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 9,
+      "population": 12,
+      "task_sha256": "e6647446a86f44741db3ce5e6a06f0d5dbd12cca21d30f6175a6a94e8eb5da25",
+      "actual_task": {
+        "case": "core",
+        "baseline": true,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": false,
+          "actual_single_file_import_persists_exact_synthetic_bytes": true,
+          "import_keeps_original_B_D_and_prior_account_scope": true,
+          "import_no_live_ready_or_service_mutation": true,
+          "import_has_actionable_exact_account_handoff": false,
+          "account_persists_only_exact_reviewed_encrypted_target": true,
+          "account_success_clears_secrets_preserves_stale_B_D_original_proof": true,
+          "return_same_editor_exact_original_focus": false,
+          "account_revision_review_acceptance_does_not_save": true,
+          "actual_account_body_scope_revision_and_single_service_save": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/profiles",
+              "method": "POST",
+              "fields": [
+                "content_base64",
+                "credential_mode",
+                "filename",
+                "region"
+              ],
+              "region": "north",
+              "filename": "managed.ovpn",
+              "managed": true,
+              "status": 201
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "PUT",
+              "fields": [
+                "endpoint_ids",
+                "expected_revision",
+                "password",
+                "username"
+              ],
+              "endpoint_ids": [
+                "north:managed"
+              ],
+              "expected_revision": "1a204681b4d03a217eba1c2b1bfd0e173ab3b124312c093ec0b88c48d6f18c7c",
+              "credentials_match": true,
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "fields": [
+                "endpoint_ids",
+                "expected_incarnation",
+                "expected_revision",
+                "port",
+                "region",
+                "service_id"
+              ],
+              "service_id": "browser-service",
+              "port": 19091,
+              "endpoint_ids": [
+                "east:alpha"
+              ],
+              "expected_revision": "2d897cbbe19b8085225c47de9942500ed73f169a47c448e1aa3ad2b99267c17f",
+              "original_proof_matches": true,
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ]
+        }
+      },
+      "retained_artifacts": {
+        "1440x900-library-completed-full.png": "24794bd96daf1fb49285ac307290c78b1b5f5b01e55f19a671d9754b13a504c2",
+        "1440x900-library-completed.json": "524042a0b614f069233a0932bacb7fab03b3685d185e014c8e1fbd28e4dd1394",
+        "1440x900-library-completed.png": "adf284517ab5f67866534629fd35d0d045874f32ba81f0f56e231ae2997cb44d",
+        "360x800-library-completed-full.png": "0842232d0a1e70c9bfa164c365a885ad3450e9a5d8077dcd26621465f1e88958",
+        "360x800-library-completed.json": "c9ae313a57221a5e8982f02a5aea9561d03b0af791c59c6514a64204cf3f9947",
+        "360x800-library-completed.png": "a7b82c5a1431c5647cb91be5566c34993e09a088fc4271b038204dfd94f94ad2",
+        "768x1024-library-completed-full.png": "21105e8f762ad16e5a99b5d9649bc1ae3af12f775dc9a81e6e10e8b5f84451ac",
+        "768x1024-library-completed.json": "f9bab5ad58879ffd01109ccbbd614f16f3d892d2002b612c0172d9e3672608ba",
+        "768x1024-library-completed.png": "069f20ee0292ccb17b3cb0542d8591ed626074d8214176132791016943d30ef3",
+        "library-task.json": "e6647446a86f44741db3ce5e6a06f0d5dbd12cca21d30f6175a6a94e8eb5da25",
+        "report.json": "86dee7939e5ce09b600ad4fc12d260f0cdf2b9dad4559196f859269c1ac06e9b"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\baseline-outcomes.log",
+      "sha256": "8cc85558bca853135ad706f2e62c0dfb7f61c0fc026b26e70a1b1dad97b6f21c",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-p54xbhcx",
+      "report_sha256": "128293d98cc0503e430817b9496de988af5389fe551fe14eff74b8f71e5e4314",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": false,
+        "actual_single_file_import_persists_exact_synthetic_bytes": true,
+        "import_keeps_original_B_D_and_prior_account_scope": true,
+        "import_no_live_ready_or_service_mutation": true,
+        "duplicate_conflict_does_not_overwrite": true,
+        "blocked_profile_not_retained": true,
+        "all_import_outcomes_keep_exact_B_D": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 8,
+      "population": 9,
+      "task_sha256": "44f0b09a284bf69e061465eb76eb0ecf07ea6db77bc5846a190e713532f3c582",
+      "actual_task": {
+        "case": "outcomes",
+        "baseline": true,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": false,
+          "actual_single_file_import_persists_exact_synthetic_bytes": true,
+          "import_keeps_original_B_D_and_prior_account_scope": true,
+          "import_no_live_ready_or_service_mutation": true,
+          "duplicate_conflict_does_not_overwrite": true,
+          "blocked_profile_not_retained": true,
+          "all_import_outcomes_keep_exact_B_D": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/profiles",
+              "method": "POST",
+              "fields": [
+                "content_base64",
+                "credential_mode",
+                "filename",
+                "region"
+              ],
+              "region": "north",
+              "filename": "managed.ovpn",
+              "managed": true,
+              "status": 201
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/profiles",
+              "method": "POST",
+              "fields": [
+                "content_base64",
+                "credential_mode",
+                "filename",
+                "region"
+              ],
+              "region": "north",
+              "filename": "managed.ovpn",
+              "managed": true,
+              "status": 409
+            },
+            {
+              "path": "/api/profiles",
+              "method": "POST",
+              "fields": [
+                "content_base64",
+                "credential_mode",
+                "filename",
+                "region"
+              ],
+              "region": "north",
+              "filename": "blocked.ovpn",
+              "managed": true,
+              "status": 422
+            }
+          ]
+        }
+      },
+      "retained_artifacts": {
+        "library-task.json": "44f0b09a284bf69e061465eb76eb0ecf07ea6db77bc5846a190e713532f3c582",
+        "report.json": "128293d98cc0503e430817b9496de988af5389fe551fe14eff74b8f71e5e4314"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\baseline-refresh-failure.log",
+      "sha256": "b7b6b6e6d26a9644bc340b8b36c5080e8708d5c93191aa7f67860ab1e3f7f757",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-6dfd7jnh",
+      "report_sha256": "6b7a3e465cb4f3bd3d13a262c4ecf52ab6461573e018709f2b8103e2a5b0d0c5",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": false,
+        "actual_single_file_import_persists_exact_synthetic_bytes": true,
+        "import_keeps_original_B_D_and_prior_account_scope": true,
+        "import_no_live_ready_or_service_mutation": true,
+        "import_failure_truthful_no_hidden_repeat": true,
+        "safe_refresh_never_reimports_or_selects_profile": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 7,
+      "population": 8,
+      "task_sha256": "cabb6a8332c5f32bbae1bc4b4da4cd8b4b285c0a2b92a5320e2f4fc52aba6571",
+      "actual_task": {
+        "case": "refresh-failure",
+        "baseline": true,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": false,
+          "actual_single_file_import_persists_exact_synthetic_bytes": true,
+          "import_keeps_original_B_D_and_prior_account_scope": true,
+          "import_no_live_ready_or_service_mutation": true,
+          "import_failure_truthful_no_hidden_repeat": true,
+          "safe_refresh_never_reimports_or_selects_profile": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/profiles",
+              "method": "POST",
+              "fields": [
+                "content_base64",
+                "credential_mode",
+                "filename",
+                "region"
+              ],
+              "region": "north",
+              "filename": "managed.ovpn",
+              "managed": true,
+              "status": 201
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ]
+        }
+      },
+      "retained_artifacts": {
+        "library-task.json": "cabb6a8332c5f32bbae1bc4b4da4cd8b4b285c0a2b92a5320e2f4fc52aba6571",
+        "report.json": "6b7a3e465cb4f3bd3d13a262c4ecf52ab6461573e018709f2b8103e2a5b0d0c5"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\baseline-source.log",
+      "sha256": "6cf850ea9be5d25c99ef3f7c315ab3905017b3e153594dee28da22f94c1f5863",
+      "result_lines": [
+        "258 passed in 14.77s",
+        "Offline guard blocked events: []"
+      ]
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\baseline-uncertain.log",
+      "sha256": "c8bfc7cb6f0fb31f768347cd8df72cb1037af881bfa956cac4a714eedc86fb8b",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-at60ilpr",
+      "report_sha256": "6b7a3e465cb4f3bd3d13a262c4ecf52ab6461573e018709f2b8103e2a5b0d0c5",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": false,
+        "actual_single_file_import_persists_exact_synthetic_bytes": true,
+        "import_keeps_original_B_D_and_prior_account_scope": true,
+        "import_no_live_ready_or_service_mutation": true,
+        "import_failure_truthful_no_hidden_repeat": true,
+        "safe_refresh_never_reimports_or_selects_profile": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 7,
+      "population": 8,
+      "task_sha256": "1944b3a4194f60ff3b9bff7b635a84be5e22aa81fcd8aed279f62c5271023cc2",
+      "actual_task": {
+        "case": "uncertain",
+        "baseline": true,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": false,
+          "actual_single_file_import_persists_exact_synthetic_bytes": true,
+          "import_keeps_original_B_D_and_prior_account_scope": true,
+          "import_no_live_ready_or_service_mutation": true,
+          "import_failure_truthful_no_hidden_repeat": true,
+          "safe_refresh_never_reimports_or_selects_profile": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/profiles",
+              "method": "POST",
+              "fields": [
+                "content_base64",
+                "credential_mode",
+                "filename",
+                "region"
+              ],
+              "region": "north",
+              "filename": "managed.ovpn",
+              "managed": true,
+              "status": 201,
+              "transportRejected": true,
+              "rejected": true
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ]
+        }
+      },
+      "retained_artifacts": {
+        "library-task.json": "1944b3a4194f60ff3b9bff7b635a84be5e22aa81fcd8aed279f62c5271023cc2",
+        "report.json": "6b7a3e465cb4f3bd3d13a262c4ecf52ab6461573e018709f2b8103e2a5b0d0c5"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\candidate1-build.log",
+      "sha256": "263f5e522275b3fc53aaed7eb112dd20ddb63468989b21b39464cb6ed60dbc95",
+      "result_lines": []
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\candidate1-cancel.log",
+      "sha256": "6bc7a41752ccebfd702d97d56933248919d292c8db90a4de9d051b8732a8f673",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-9jg3tt3f",
+      "report_sha256": "8b4b72ec75091715b554763fcb7b84e55c663f79e50165170c57ed10028ce08b",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": true,
+        "cancel_retains_exact_B_D": true,
+        "cancel_secret_inputs_are_cleared": true,
+        "cancel_clears_new_secrets_keeps_same_service_draft": true,
+        "cancel_navigation_sends_no_mutation": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 7,
+      "population": 7,
+      "task_sha256": "5d46da8c5e5154aa39fa529715e2e26a5417aa371a70879ef7c4960e03b8cb00",
+      "actual_task": {
+        "case": "cancel",
+        "baseline": false,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": true,
+          "cancel_retains_exact_B_D": true,
+          "cancel_secret_inputs_are_cleared": true,
+          "cancel_clears_new_secrets_keeps_same_service_draft": true,
+          "cancel_navigation_sends_no_mutation": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": []
+        }
+      },
+      "retained_artifacts": {
+        "library-task.json": "5d46da8c5e5154aa39fa529715e2e26a5417aa371a70879ef7c4960e03b8cb00",
+        "report.json": "8b4b72ec75091715b554763fcb7b84e55c663f79e50165170c57ed10028ce08b"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\candidate1-core.log",
+      "sha256": "0898d0eed31490ce6ceb2cfdedeb994a87b9c7409ade4b7007895abe4cce8616",
+      "output": "G:\\NexusQualification\\ux-stage06-runtime\\Temp\\opencode\\nexus-diagnostics-browser-zkmem_5c",
+      "report_sha256": "557fb147e8ebe1c17803b9d289bce8dde26918b78aeb6c405c9f56b95f30b726",
+      "scenarios": {
+        "library_overview_offers_tasks_without_unrelated_forms": true,
+        "actual_single_file_import_persists_exact_synthetic_bytes": true,
+        "import_keeps_original_B_D_and_prior_account_scope": true,
+        "import_no_live_ready_or_service_mutation": true,
+        "import_has_actionable_exact_account_handoff": true,
+        "requested_target_review_does_not_assign_or_widen": true,
+        "account_persists_only_exact_reviewed_encrypted_target": true,
+        "account_success_clears_secrets_preserves_stale_B_D_original_proof": true,
+        "return_same_editor_exact_original_focus": true,
+        "account_revision_review_acceptance_does_not_save": true,
+        "actual_account_body_scope_revision_and_single_service_save": true,
+        "no_credentials_in_storage_URL_or_visible_text": true,
+        "no_runtime_plan_or_action": true
+      },
+      "captures": [
+        {
+          "name": "360x800-library-completed",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "768x1024-library-completed",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "1440x900-library-completed",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        }
+      ],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.89",
+        "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "asset_sha256": {
+        "app.js": "aa7ed357d6fe601285d5f02ea8a8a104069bdc7f7be08ac66ff9d60b7292fecc",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "d739d0ed6a2b6b58ee3b12ffb0851a7222bac38160f6617c4bbf81d702755568",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "true_count": 13,
+      "population": 13,
+      "task_sha256": "946fd81bc004aec8dcc63208518da03f01a1f78432b2c83d8fa3ae9e8e613f8e",
+      "actual_task": {
+        "case": "core",
+        "baseline": false,
+        "results": {
+          "library_overview_offers_tasks_without_unrelated_forms": true,
+          "actual_single_file_import_persists_exact_synthetic_bytes": true,
+          "import_keeps_original_B_D_and_prior_account_scope": true,
+          "import_no_live_ready_or_service_mutation": true,
+          "import_has_actionable_exact_account_handoff": true,
+          "requested_target_review_does_not_assign_or_widen": true,
+          "account_persists_only_exact_reviewed_encrypted_target": true,
+          "account_success_clears_secrets_preserves_stale_B_D_original_proof": true,
+          "return_same_editor_exact_original_focus": true,
+          "account_revision_review_acceptance_does_not_save": true,
+          "actual_account_body_scope_revision_and_single_service_save": true,
+          "no_credentials_in_storage_URL_or_visible_text": true,
+          "no_runtime_plan_or_action": true
+        },
+        "evidence": {
+          "calls": [
+            {
+              "path": "/api/profiles",
+              "method": "POST",
+              "fields": [
+                "content_base64",
+                "credential_mode",
+                "filename",
+                "region"
+              ],
+              "region": "north",
+              "filename": "managed.ovpn",
+              "managed": true,
+              "status": 201
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "PUT",
+              "fields": [
+                "endpoint_ids",
+                "expected_revision",
+                "password",
+                "username"
+              ],
+              "endpoint_ids": [
+                "north:managed"
+              ],
+              "expected_revision": "1a204681b4d03a217eba1c2b1bfd0e173ab3b124312c093ec0b88c48d6f18c7c",
+              "credentials_match": true,
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "fields": [
+                "endpoint_ids",
+                "expected_incarnation",
+                "expected_revision",
+                "port",
+                "region",
+                "service_id"
+              ],
+              "service_id": "browser-service",
+              "port": 19091,
+              "endpoint_ids": [
+                "east:alpha"
+              ],
+              "expected_revision": "5e32899b831a100e0c60cd9c5728b70735fee2b164d92a3af55c0a237e74242f",
+              "original_proof_matches": true,
+              "status": 200
+            },
+            {
+              "path": "/api/inventory",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/configuration",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/status",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/service-control",
+              "method": "GET",
+              "status": 200
+            },
+            {
+              "path": "/api/accounts",
+              "method": "GET",
+              "status": 200
+            }
+          ]
+        }
+      },
+      "retained_artifacts": {
+        "1440x900-library-completed-full.png": "24794bd96daf1fb49285ac307290c78b1b5f5b01e55f19a671d9754b13a504c2",
+        "1440x900-library-completed.json": "355fce264ddfd34ddb0474954a3c6d42d8cfd694f39944a4bce72ad9ca03a461",
+        "1440x900-library-completed.png": "adf284517ab5f67866534629fd35d0d045874f32ba81f0f56e231ae2997cb44d",
+        "360x800-library-completed-full.png": "0842232d0a1e70c9bfa164c365a885ad3450e9a5d8077dcd26621465f1e88958",
+        "360x800-library-completed.json": "3d6da72bb0e991b670ca51e1b7549c6410c85db36a80f588dc8a5bc32a7c02f5",
+        "360x800-library-completed.png": "a7b82c5a1431c5647cb91be5566c34993e09a088fc4271b038204dfd94f94ad2",
+        "768x1024-library-completed-full.png": "21105e8f762ad16e5a99b5d9649bc1ae3af12f775dc9a81e6e10e8b5f84451ac",
+        "768x1024-library-completed.json": "4fbc5ec7cfc85ca65eb7bdbeccc7b3ff426802e99cc6d952973d09e8fe37f8d7",
+        "768x1024-library-completed.png": "069f20ee0292ccb17b3cb0542d8591ed626074d8214176132791016943d30ef3",
+        "library-task.json": "946fd81bc004aec8dcc63208518da03f01a1f78432b2c83d8fa3ae9e8e613f8e",
+        "report.json": "557fb147e8ebe1c17803b9d289bce8dde26918b78aeb6c405c9f56b95f30b726"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\candidate1-install.log",
+      "sha256": "86bb452a2c78a0d4fc2e11e4f1f4591fcf8c59d8efcc95b22dd22f2c4ca97f52",
+      "result_lines": []
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage06-runtime\\candidate1-source.log",
+      "sha256": "197b7bff9481aae56298974311c0a954c3673bc0c0c42c43035b0d6d44b18eda",
+      "result_lines": [
+        "262 passed in 14.19s",
+        "Offline guard blocked events: []"
+      ]
+    }
+  ],
+  "limits": [
+    "Core only; remaining candidate cases/auth/adversarial/compatibility/installed1194 and independent review pending.",
+    "Baseline false capability facts never count as candidate qualification.",
+    "No account credential values/envelopes or authentication secrets in trace; only field names/exact-synthetic-credential match boolean.",
+    "DOM File/DataTransfer is not OS picker usability.",
+    "No batch/labels/schema/full-source/Docker/zoom/human/native/live/release claim."
+  ]
+}
