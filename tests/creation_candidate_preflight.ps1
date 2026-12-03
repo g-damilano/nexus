@@ -50,6 +50,7 @@ function Get-NexusDockerObject {
 }
 function Test-NexusLoopbackPort {
  param($Port)
+ if($Port -ne 25433){$script:Facts.denied_calls++;throw 'unexpected_mock_port'}
  $script:Facts.mock_port_checks++
  if($script:MockMode -eq 'occupied'){throw 'synthetic_port_occupied'}
 }
