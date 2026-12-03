@@ -292,7 +292,8 @@ function servicePresentations() {
     // current request binding. Its presence never makes availability current.
     const observation = identityBound ? candidate : null;
     const event = observation?.last_observation;
-    const eventBound = Boolean(event && service.service_id && controlFresh && control
+    const eventBound = Boolean(bound && event && service.service_id && controlFresh && control
+      && controlProjection.runtime_binding === "configured"
       && control.observed?.current_admission === "active" && control.observed?.execution_scope === "live"
       && !control.operation_pending && !control.cleanup_required
       && event.configuration_revision === snapshot.revision

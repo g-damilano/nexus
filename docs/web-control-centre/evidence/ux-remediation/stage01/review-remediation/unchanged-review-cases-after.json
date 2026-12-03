@@ -1,0 +1,88 @@
+{
+  "results": {
+    "baseline_fresh_request_available": true,
+    "conflicting_status_envelope_revision_unknown": true,
+    "missing_control_runtime_binding_unknown": true,
+    "unconfigured_control_runtime_binding_unknown": true,
+    "missing_live_admission_unknown": true,
+    "dryrun_control_scope_unknown": true,
+    "duplicate_bound_status_rows_unknown": true,
+    "duplicate_control_rows_unknown": true,
+    "zero_runtime_mutations": true
+  },
+  "observed": {
+    "baseline_fresh_request_available": {
+      "expected": "available",
+      "actual": {
+        "availability": "available",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerLast request successful \u00b7 03/12/2026, 12:46:33Available \u00b7 last observed requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed1 explicit endpoint \u00b7 connectivity unverifiedStop: No retained runtime intent to stop or reconnect.Reconnect: No retained runtime intent to stop or reconnect.Copy configured addressConfigureStartStopReconnectControls request a server plan first; qualification or shared-use rules may block execution.",
+        "status": "browser-serviceAvailable \u00b7 last observed requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 12:46:33 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": ""
+      }
+    },
+    "conflicting_status_envelope_revision_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerAvailability unknownAvailability unknown \u00b7 no fresh bound requestStatus revision unconfirmed \u2014 retained history only; availability unknown.Lifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed1 explicit endpoint \u00b7 connectivity unverifiedStop: No retained runtime intent to stop or reconnect.Reconnect: No retained runtime intent to stop or reconnect.Copy configured addressConfigureStartStopReconnectControls request a server plan first; qualification or shared-use rules may block execution.",
+        "status": "browser-serviceAvailability unknown \u00b7 no fresh bound requestStatus revision unconfirmed \u2014 retained history only; availability unknown.Lifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 12:46:33 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": "Status revision unconfirmed \u2014 retained history only; availability unknown."
+      }
+    },
+    "missing_control_runtime_binding_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerAvailability unknownAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed1 explicit endpoint \u00b7 connectivity unverifiedStart: Runtime integration is not bound. Start, stop and reconnect are unavailable.Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.Copy configured addressConfigureStartStopReconnectRuntime integration is not bound. Start, stop and reconnect are unavailable.",
+        "status": "browser-serviceAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 12:46:33 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": ""
+      }
+    },
+    "unconfigured_control_runtime_binding_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerAvailability unknownAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed1 explicit endpoint \u00b7 connectivity unverifiedStart: Runtime integration is not bound. Start, stop and reconnect are unavailable.Stop: Runtime integration is not bound. Start, stop and reconnect are unavailable.Reconnect: Runtime integration is not bound. Start, stop and reconnect are unavailable.Copy configured addressConfigureStartStopReconnectRuntime integration is not bound. Start, stop and reconnect are unavailable.",
+        "status": "browser-serviceAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 12:46:33 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": ""
+      }
+    },
+    "missing_live_admission_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerAvailability unknownAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: unknown \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed1 explicit endpoint \u00b7 connectivity unverifiedStop: No retained runtime intent to stop or reconnect.Reconnect: No retained runtime intent to stop or reconnect.Copy configured addressConfigureStartStopReconnectControls request a server plan first; qualification or shared-use rules may block execution.",
+        "status": "browser-serviceAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: unknown \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 12:46:33 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": ""
+      }
+    },
+    "dryrun_control_scope_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerAvailability unknownAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: dry_runDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed1 explicit endpoint \u00b7 connectivity unverifiedStop: No retained runtime intent to stop or reconnect.Reconnect: No retained runtime intent to stop or reconnect.Copy configured addressConfigureStartStopReconnectControls request a server plan first; qualification or shared-use rules may block execution.",
+        "status": "browser-serviceAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: dry_runDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 12:46:33 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": ""
+      }
+    },
+    "duplicate_bound_status_rows_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerAvailability unknownAvailability unknown \u00b7 no fresh bound requestStatus snapshot is unavailable or not bound to this saved service and revision. Refresh evidence.Lifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed1 explicit endpoint \u00b7 connectivity unverifiedStop: No retained runtime intent to stop or reconnect.Reconnect: No retained runtime intent to stop or reconnect.Copy configured addressConfigureStartStopReconnectControls request a server plan first; qualification or shared-use rules may block execution.",
+        "status": "browser-serviceAvailability unknown \u00b7 no fresh bound requestStatus snapshot is unavailable or not bound to this saved service and revision. Refresh evidence.Lifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedHistory storage not reportedHistory unavailable \u2014 no observed intervalSaved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": "Status snapshot is unavailable or not bound to this saved service and revision. Refresh evidence."
+      }
+    },
+    "duplicate_control_rows_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "summary": "browser-serviceeasthttp://127.0.0.1:19080Configured address only \u2014 not an observed running listenerAvailability unknownAvailability unknown \u00b7 no fresh bound requestSaved desired configuration \u00b7 runtime lifecycle unknown1 explicit endpoint \u00b7 connectivity unverifiedStart: No managed control record. Legacy listeners require explicit membership before control.Stop: No managed control record. Legacy listeners require explicit membership before control.Reconnect: No managed control record. Legacy listeners require explicit membership before control.Copy configured addressConfigureStartStopReconnectNo managed control record. Legacy listeners require explicit membership before control.",
+        "status": "browser-serviceAvailability unknown \u00b7 no fresh bound requestPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 12:46:33 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+        "reason": ""
+      }
+    }
+  },
+  "synthetic_only": true
+}

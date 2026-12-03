@@ -1,0 +1,29 @@
+{
+  "parent_failed_checkpoint": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+  "runtime_base_checkpoint": "1becb49c2b5b1259266e09a5772b172968476526",
+  "scope": "Two-condition mirrored UI binding repair plus bounded 320px qualification; independent repaired-artifact replay pending",
+  "source_sha256": {
+    "src/nexus/management/static/app.js": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "nexus/management/static/app.js": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "scripts/management_ux_projection_browser.py": "b484cfa00a3bc9309d7ccc797a0b5e74495730899efa1427a89400750fe51027",
+    "scripts/management_ux_action_browser.py": "06ae81a505602a0764a2b029972065b068351740f63da4b339713b8f5587a9b7",
+    "scripts/management_ux_empty_browser.py": "cf4b565713f58869237fe54cb40d0cdfc1614661128eb94229299bd7179e3ca8",
+    "scripts/management_ux_custody.py": "98a7eb56dc676b6c61427e831b29caab445eb7d7b5a7cd35ec40b5c57ed29c5f",
+    "scripts/management_ux_installed_tests.py": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+    "scripts/management_ux_oracles.py": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+    "tests/test_management_ux_projection.py": "5c68f57f86bcb24d18f9e680d8b478f19bbc06c76419c60924b063f5ecb7c84a",
+    "scripts/management_ux_narrow_browser.py": "946ecfb81b00d8a9436090a5a44466e0aa698acac0046b1fdc6fab83784507ce"
+  },
+  "reviewer_owned_unchanged_dependency": {
+    "path": "scripts/management_ux_stage01_review_browser.py",
+    "sha256": "8f30701f01c67197cd43db5927957cd58c3d966ac6cafd16a75349cfa68c263f",
+    "publication_owner": "coordinator/reviewer; original unmodified and unstaged by producer"
+  },
+  "artifact": {
+    "source_fixture": "G:/NexusQualification/ux-runtime/candidate5-source",
+    "installed": "G:/NexusQualification/ux-runtime/candidate5/installed",
+    "wheel": "G:/NexusQualification/ux-runtime/candidate5/artifacts/nexus_router-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "ca48de1abcac6ce9de2fcc26df197a897c614dc7ddc8a63881be9e2e77a70731"
+  },
+  "review_status": "HOLD; producer unchanged-review cases PASS_SCOPED is not independent acceptance"
+}
