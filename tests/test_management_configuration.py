@@ -113,9 +113,32 @@ def test_edit_preserves_stable_identity_and_recorded_applied_revision(tmp_path):
     assert service == {
         "service_id": "stable", "port": 18081, "region": "west", "endpoint_ids": ["west:b"],
         "desired_revision": 4, "recorded_applied_revision": 2,
+        "configured_address": "http://127.0.0.1:18081",
     }
     assert result["snapshot"]["runtime_applied"] is False
     assert json.loads(path.read_bytes())["services"]["18081"]["applied_revision"] == 2
+
+
+@pytest.mark.parametrize("host,expected", [
+    ("127.0.0.1", "http://127.0.0.1:9010"),
+    ("0.0.0.0", "http://127.0.0.1:9010"),
+    ("::", "http://[::1]:9010"),
+    ("::1", "http://[::1]:9010"),
+    ("192.0.2.5", "http://192.0.2.5:9010"),
+    ("localhost", "http://localhost:9010"),
+    ("unverified.example", None),
+    ("https://private-user:secret@example.invalid", None),
+    (None, None),
+    (1, None),
+    (True, None),
+])
+def test_configured_address_is_intent_not_an_availability_claim(tmp_path, host, expected):
+    store, path = store_for(tmp_path, {"host": host, "port_map": {"9010": "*"}})
+    before = path.read_bytes()
+    view = store.snapshot()
+    assert view["services"][0]["configured_address"] == expected
+    assert view["runtime_applied"] is False
+    assert path.read_bytes() == before
 
 
 def test_snapshot_is_a_defensive_projection(tmp_path):

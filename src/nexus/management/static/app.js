@@ -1,0 +1,430 @@
+"use strict";
+let csrf = "";
+let session = sessionStorage.getItem("nexus.management.session") || "";
+let snapshot = null;
+let endpoints = [];
+let statusProjection = null;
+let draft = null;
+let busy = false;
+let mode = "control";
+const $ = (id) => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function icon(name) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.classList.add("nx-icon");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const use = document.createElementNS(SVG_NS, "use");
+  use.setAttribute("href", `/icons.svg#nx-${name}`);
+  svg.append(use);
+  return svg;
+}
+function button(text, action, iconName, primary = false) {
+  const node = element("button", undefined, `nx-btn${primary ? " nx-btn-primary" : ""}`);
+  node.type = "button";
+  if (iconName) node.append(icon(iconName));
+  node.append(document.createTextNode(text));
+  node.disabled = busy;
+  node.addEventListener("click", (...args) => { if (!busy) action(...args); });
+  return node;
+}
+function stateLabel(text, warning = false) {
+  const node = element("span", undefined, `nx-state ${warning ? "nx-degraded" : "nx-unknown"}`);
+  node.append(icon(warning ? "warning" : "unknown"), document.createTextNode(text));
+  return node;
+}
+function message(text, error = false) {
+  $("message").textContent = text;
+  $("message").hidden = !text;
+  $("message").classList.toggle("nx-note-error", error);
+}
+function signedOut() {
+  csrf = "";
+  session = "";
+  mode = "control";
+  sessionStorage.removeItem("nexus.management.session");
+  $("login").hidden = false;
+  for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = true;
+}
+async function api(path, method = "GET", body) {
+  const response = await fetch(path, {
+    method, credentials: "omit",
+    headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session},
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  if (response.status === 401) signedOut();
+  const text = await response.text();
+  let value;
+  try { value = JSON.parse(text); } catch (_) { value = {error: text}; }
+  if (!response.ok) {
+    const error = new Error(value.error || "Local management request failed.");
+    error.status = response.status;
+    throw error;
+  }
+  return value;
+}
+function showMode(next, focus = false) {
+  mode = next;
+  $("control").hidden = mode !== "control";
+  $("status").hidden = mode !== "status";
+  for (const value of ["control", "status"]) {
+    if (value === mode) $(`${value}-tab`).setAttribute("aria-current", "page");
+    else $(`${value}-tab`).removeAttribute("aria-current");
+  }
+  if (focus) $(`${mode}-title`).focus();
+}
+function advancedPreference() {
+  try { return localStorage.getItem("nexus.management.advanced") === "true"; }
+  catch (_) { return false; }
+}
+function showAdvanced() {
+  $("advanced-panel").hidden = !$("advanced").checked;
+}
+function proposedSettings() {
+  const names = new Set(snapshot.services.map((service) => service.service_id));
+  let suffix = 1;
+  while (names.has(`service-${suffix}`)) suffix += 1;
+  const ports = new Set(snapshot.services.map((service) => service.port));
+  ports.add(Number(location.port || (location.protocol === "https:" ? 443 : 80)));
+  let port = 8000;
+  while (port <= 65535 && ports.has(port)) port += 1;
+  return {name: `service-${suffix}`, port: port <= 65535 ? port : ""};
+}
+function openEditor(service = null) {
+  if (draft && draft.dirty && !window.confirm("Discard the current unsaved service draft?")) return;
+  const proposed = proposedSettings();
+  draft = {
+    service, revision: snapshot.revision,
+    selected: new Set(service ? (service.endpoint_ids || []) : []),
+    dirty: false
+  };
+  $("service-form").reset();
+  $("service-id").value = service ? service.service_id : proposed.name;
+  $("service-id").readOnly = Boolean(service);
+  $("port").value = service ? service.port : proposed.port;
+  $("editor-title").textContent = service ? "Configure service" : "Add a service";
+  $("editor").hidden = false;
+  showMode("control");
+  renderEndpoints();
+  $("editor-title").focus();
+}
+function closeEditor(force = false, serviceId = null) {
+  if (!force && draft && draft.dirty && !window.confirm("Discard unsaved changes?")) return;
+  const previous = serviceId || (draft && draft.service && draft.service.service_id);
+  draft = null;
+  $("editor").hidden = true;
+  const origin = [...$("services").querySelectorAll("button[data-service-id]")].find((node) => node.dataset.serviceId === previous);
+  (origin || $("add-service")).focus();
+}
+function qualification(record) {
+  if (!record) return "Missing profile — explicitly remove or replace this member";
+  if (record.status === "static_valid") return "Profile valid — connectivity unverified";
+  return `${record.status === "missing" ? "Missing" : "Blocked"} — ${(record.reasons || []).join(", ") || "profile qualification required"}`;
+}
+function updateReview() {
+  if (!draft) return;
+  const selected = [...draft.selected];
+  const records = new Map(endpoints.map((record) => [record.endpoint_id, record]));
+  const invalid = selected.filter((id) => !records.has(id) || records.get(id).status !== "static_valid");
+  $("selected-count").textContent = `${selected.length} endpoint${selected.length === 1 ? "" : "s"} selected`;
+  $("selection-review").replaceChildren();
+  if (!selected.length) $("selection-review").append(element("li", "No endpoints selected."));
+  for (const id of selected) {
+    const item = element("li", undefined, "nx-tight");
+    item.append(element("span", id), element("span", qualification(records.get(id)), "nx-muted"));
+    $("selection-review").append(item);
+  }
+  const port = $("port").value;
+  $("save-review").textContent = `${$("service-id").value || "Unnamed service"} · local port ${port || "not chosen"} · ${selected.length} explicit members. Save only; no runtime apply or verification.`;
+  let blocker = "";
+  if (!selected.length) blocker = "Select at least one statically valid profile. Nothing is automatically selected.";
+  else if (invalid.length) blocker = "Saved blocked or missing members remain selected. Explicitly remove or replace them before saving.";
+  else if (draft.stale) blocker = "Saved configuration changed. Your draft is preserved. Cancel and reopen it against the latest saved revision before saving.";
+  $("save-blocker").textContent = blocker;
+  $("save").disabled = busy || Boolean(blocker);
+}
+function renderEndpoints() {
+  if (!draft) return;
+  const root = $("endpoints");
+  const focus = document.activeElement;
+  const focusKey = focus && root.contains(focus) ? focus.dataset.selectionKey : null;
+  root.replaceChildren();
+  const query = $("endpoint-search").value.trim().toLocaleLowerCase();
+  const locations = [...new Set(endpoints.map((item) => item.region))].sort();
+  let visible = 0;
+  for (const region of locations) {
+    const all = endpoints.filter((item) => item.region === region);
+    const matches = all.filter((item) => `${item.region} ${item.endpoint_id}`.toLocaleLowerCase().includes(query));
+    if (!matches.length) continue;
+    visible += matches.length;
+    const valid = all.filter((item) => item.status === "static_valid");
+    const selectedValid = valid.filter((item) => draft.selected.has(item.endpoint_id));
+    const group = element("section", undefined, "nx-region nx-tight");
+    const label = element("label", undefined, "nx-check");
+    const locationBox = element("input");
+    locationBox.type = "checkbox";
+    locationBox.dataset.selectionKey = `region:${region}`;
+    locationBox.checked = valid.length > 0 && selectedValid.length === valid.length;
+    locationBox.indeterminate = selectedValid.length > 0 && selectedValid.length < valid.length;
+    locationBox.disabled = valid.length === 0;
+    const title = element("span", undefined, "nx-grow nx-tight");
+    title.append(element("strong", region), element("span", `${selectedValid.length} of ${valid.length} statically valid members selected · all connectivity unverified`, "nx-muted"));
+    label.append(locationBox, title);
+    group.append(label);
+    locationBox.addEventListener("change", () => {
+      // Resolve the full current location explicitly, never a search result.
+      for (const item of valid) {
+        if (locationBox.checked) draft.selected.add(item.endpoint_id);
+        else draft.selected.delete(item.endpoint_id);
+      }
+      draft.dirty = true;
+      renderEndpoints();
+    });
+    const rows = element("div", undefined, "nx-indent nx-tight");
+    for (const item of matches) rows.append(endpointRow(item));
+    group.append(rows);
+    root.append(group);
+  }
+  const missing = [...draft.selected].filter((id) => !endpoints.some((item) => item.endpoint_id === id));
+  if (missing.length) {
+    const group = element("section", undefined, "nx-region nx-tight");
+    group.append(element("h3", "Missing saved members"), element("p", "These stay selected regardless of search. Remove them explicitly to change membership.", "nx-muted"));
+    for (const id of missing) group.append(endpointRow({endpoint_id: id, status: "missing", reasons: []}));
+    root.append(group);
+  }
+  if (!endpoints.length) root.append(element("p", "No VPN profiles found. Supply existing profiles through the supported library path; profile import is not available here.", "nx-muted"));
+  else if (!visible) root.append(element("p", "No matching endpoints. Your draft selection is unchanged.", "nx-muted"));
+  updateReview();
+  if (focusKey) {
+    const restored = [...root.querySelectorAll("input[data-selection-key]")].find((node) => node.dataset.selectionKey === focusKey);
+    if (restored && !restored.disabled) restored.focus();
+    else $("endpoint-search").focus();
+  }
+}
+function endpointRow(item) {
+  const label = element("label", undefined, "nx-check nx-endpoint");
+  const checkbox = element("input");
+  checkbox.type = "checkbox";
+  checkbox.dataset.selectionKey = `endpoint:${item.endpoint_id}`;
+  checkbox.checked = draft.selected.has(item.endpoint_id);
+  checkbox.disabled = item.status !== "static_valid" && !checkbox.checked;
+  const content = element("span", undefined, "nx-grow nx-tight");
+  content.append(element("span", item.endpoint_id), stateLabel(qualification(item), item.status !== "static_valid"));
+  label.append(checkbox, content);
+  checkbox.addEventListener("change", () => {
+    if (checkbox.checked && item.status === "static_valid") draft.selected.add(item.endpoint_id);
+    else if (!checkbox.checked) draft.selected.delete(item.endpoint_id);
+    draft.dirty = true;
+    renderEndpoints();
+  });
+  return label;
+}
+function renderServices() {
+  const root = $("services");
+  root.replaceChildren();
+  if (!snapshot.services.length) {
+    const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
+    empty.append(element("h3", "No services configured"), element("p", "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.", "nx-muted"));
+    root.append(empty);
+  }
+  for (const service of snapshot.services) {
+    const card = element("article", undefined, "nx-service");
+    const header = element("div", undefined, "nx-row");
+    const title = element("div", undefined, "nx-grow nx-tight");
+    title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
+    header.append(icon("globe"), title);
+    card.append(header);
+    // An address is displayed only when supplied by the allowlisted backend
+    // status projection; a listener port does not establish a bind host.
+    const observation = statusProjection && Array.isArray(statusProjection.services)
+      ? statusProjection.services.find((item) => item.port === service.port) : null;
+    const address = observation && observation.configured_address;
+    if (typeof address === "string" && address) {
+      card.append(element("p", address, "nx-mono nx-address"));
+      card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
+    } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
+    card.append(stateLabel("Unknown · runtime not observed"));
+    card.append(element("p", "Saved desired configuration · not started by management", "nx-muted"));
+    card.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
+    card.append(element("hr", undefined, "nx-rule"));
+    const actions = element("div", undefined, "nx-row");
+    if (typeof address === "string" && address) {
+      actions.append(button("Copy configured address", async () => {
+        try {
+          await navigator.clipboard.writeText(address);
+          message("Configured address copied. Listener availability remains unknown.");
+        } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
+      }, "copy"));
+    }
+    if (service.service_id) {
+      const configure = button("Configure", () => openEditor(service), "settings");
+      configure.dataset.serviceId = service.service_id;
+      actions.append(configure);
+    }
+    card.append(actions, element("p", "Start, stop and reconnect require runtime integration; this interface does not operate VPNs.", "nx-muted"));
+    root.append(card);
+  }
+  renderAdvanced();
+}
+function renderAdvanced() {
+  $("advanced-services").replaceChildren();
+  if (!snapshot.services.length) $("advanced-services").append(element("p", "No saved service revisions.", "nx-muted"));
+  for (const service of snapshot.services) {
+    const row = element("div", undefined, "nx-tight");
+    row.append(element("h3", service.service_id || `Legacy port ${service.port}`));
+    row.append(element("p", `Desired: ${service.desired_revision ?? "legacy / unspecified"} · recorded applied: ${service.recorded_applied_revision ?? "not recorded"} · runtime applied: not observed`, "nx-mono"));
+    $("advanced-services").append(row);
+  }
+}
+function renderStatus() {
+  $("status-services").replaceChildren();
+  const collected = statusProjection && Array.isArray(statusProjection.services);
+  const services = collected ? statusProjection.services : snapshot.services;
+  $("status-summary").textContent = !collected ? "Status projection unavailable — service availability unknown"
+    : services.length ? "Service availability unknown — runtime observations not collected" : "Unconfigured — no services saved";
+  if (!services.length) $("status-services").append(element("p", "No saved services in this projection. No runtime observations have been collected.", "nx-panel nx-empty"));
+  for (const service of services) {
+    const card = element("article", undefined, "nx-service");
+    card.append(element("h2", service.service_id || `Legacy listener ${service.port}`), stateLabel("Unknown · no runtime observations"));
+    card.append(element("p", "History unavailable — no observed interval", "nx-history-empty"));
+    if (collected && service.reason) card.append(element("p", service.reason, "nx-muted"));
+    card.append(element("p", "Saved intent is not evidence of availability, an outage, or an intentionally stopped service.", "nx-muted"));
+    $("status-services").append(card);
+  }
+  $("history-summary").textContent = collected
+    ? "History and incident coverage: not collected. Empty records do not establish an incident-free or available service."
+    : "Status projection unavailable. No runtime history or incident observations can be shown.";
+}
+async function refresh() {
+  const [inventory, configuration, status] = await Promise.all([
+    api("/api/inventory"), api("/api/configuration"),
+    api("/api/status").catch((error) => {
+      if (error.status === 401) throw error;
+      return null;
+    })
+  ]);
+  endpoints = inventory.endpoints;
+  snapshot = configuration;
+  statusProjection = status;
+  $("library-summary").textContent = `${endpoints.length} existing profile${endpoints.length === 1 ? "" : "s"} inspected · ${endpoints.filter((item) => item.status !== "static_valid").length} blocked or missing · all connectivity unverified`;
+  if (draft) {
+    draft.stale = draft.revision !== snapshot.revision;
+    renderEndpoints();
+  }
+  renderServices();
+  renderStatus();
+}
+async function openWorkspace() {
+  $("login").hidden = true;
+  for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = false;
+  $("advanced").checked = advancedPreference();
+  showAdvanced();
+  showMode(mode);
+  await refresh();
+}
+function setBusy(value) {
+  busy = value;
+  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in"]) $(id).disabled = value;
+  $("service-form").setAttribute("aria-busy", String(value));
+  $("workspace").setAttribute("aria-busy", String(value));
+  for (const fieldset of $("service-form").querySelectorAll("fieldset")) fieldset.disabled = value;
+  for (const node of $("services").querySelectorAll("button")) node.disabled = value;
+  $("save").textContent = value ? "Saving…" : "Save desired configuration";
+  updateReview();
+}
+$("control-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("control", true); });
+$("status-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("status", true); });
+$("advanced").addEventListener("change", () => {
+  try { localStorage.setItem("nexus.management.advanced", String($("advanced").checked)); } catch (_) {}
+  showAdvanced();
+});
+$("add-service").addEventListener("click", () => { if (!busy && snapshot) openEditor(); });
+$("cancel-edit").addEventListener("click", () => closeEditor());
+$("endpoint-search").addEventListener("input", renderEndpoints);
+for (const id of ["service-id", "port"]) $(id).addEventListener("input", () => {
+  if (draft) draft.dirty = true;
+  updateReview();
+});
+$("login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  const token = $("token").value;
+  $("token").value = "";
+  setBusy(true);
+  try {
+    const result = await api("/api/login", "POST", {token});
+    csrf = result.csrf;
+    session = result.session;
+    sessionStorage.setItem("nexus.management.session", session);
+    await openWorkspace();
+    message("Signed in locally. VPN routing is not started or observed by management.");
+    $("control-title").focus();
+  } catch (error) { message(error.message, true); }
+  finally { setBusy(false); }
+});
+$("service-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy || !draft || $("save").disabled) return;
+  const body = {
+    expected_revision: draft.revision, service_id: $("service-id").value,
+    port: Number($("port").value), endpoint_ids: [...draft.selected],
+    region: draft.service ? draft.service.region : "*"
+  };
+  const method = draft.service ? "PUT" : "POST";
+  let savedServiceId = null;
+  setBusy(true);
+  try {
+    snapshot = await api("/api/services", method, body);
+    savedServiceId = body.service_id;
+    // A successful save is not retried if a subsequent evidence refresh fails.
+    draft = null;
+    $("editor").hidden = true;
+    renderServices();
+    renderStatus();
+    message("Desired configuration saved. No runtime apply or connectivity verification has occurred.");
+    try { await refresh(); } catch (_) { message("Desired configuration saved; refreshing evidence failed. Refresh evidence before another edit.", true); }
+  } catch (error) {
+    if (error.status === 409) draft.stale = true;
+    message(error.message + " Your draft selection is preserved.", true);
+  } finally {
+    setBusy(false);
+    if (savedServiceId) closeEditor(true, savedServiceId);
+  }
+});
+$("refresh").addEventListener("click", async () => {
+  if (busy) return;
+  setBusy(true);
+  try {
+    await refresh();
+    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; all connectivity remains unverified.");
+  } catch (error) { message(error.message, true); }
+  finally { setBusy(false); }
+});
+$("logout").addEventListener("click", async () => {
+  if (draft && draft.dirty && !window.confirm("Sign out and discard the unsaved draft?")) return;
+  try {
+    await api("/api/logout", "POST", {});
+    signedOut();
+    draft = null;
+    snapshot = null;
+    endpoints = [];
+    statusProjection = null;
+    for (const id of ["services", "endpoints", "selection-review", "status-services", "advanced-services"]) $(id).replaceChildren();
+    message("Signed out. Restart management to issue a new local one-time token.");
+    $("token").focus();
+  } catch (error) { message(error.message, true); }
+});
+window.addEventListener("beforeunload", (event) => {
+  if (draft && draft.dirty) { event.preventDefault(); event.returnValue = ""; }
+});
+if (session) api("/api/session").then(async (result) => {
+  csrf = result.csrf;
+  await openWorkspace();
+}).catch((error) => { message(error.message, true); });

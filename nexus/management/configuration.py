@@ -149,6 +149,7 @@ class ConfigurationStore:
                 "desired_revision": service.desired_revision if service else None,
                 # A saved claim, not an observation or proof of application.
                 "recorded_applied_revision": service.applied_revision if service else None,
+                "configured_address": cls._configured_address(document, port),
             })
         return {
             "revision": _revision(content),
@@ -156,6 +157,27 @@ class ConfigurationStore:
             "state": "persisted_desired",
             "runtime_applied": False,
         }
+
+    @staticmethod
+    def _configured_address(document: dict, port: int) -> str | None:
+        """Return configured local access intent, never listener/traffic evidence.
+
+        Wildcard bindings include loopback. Other hostnames are not resolved or
+        echoed, so unknown bindings cannot become invented copyable endpoints.
+        """
+        host = document.get("host", LISTENER_HOST)
+        if not isinstance(host, str):
+            return None
+        if host == "localhost":
+            return f"http://localhost:{port}"
+        try:
+            address = ipaddress.ip_address(host)
+        except (ValueError, TypeError):
+            return None
+        if address.is_unspecified:
+            address = ipaddress.ip_address("::1" if address.version == 6 else "127.0.0.1")
+        formatted = f"[{address}]" if address.version == 6 else str(address)
+        return f"http://{formatted}:{port}"
 
     def snapshot(self) -> dict:
         """Return only allowlisted service intent and an opaque content revision."""

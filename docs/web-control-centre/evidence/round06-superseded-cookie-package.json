@@ -1,0 +1,28 @@
+{
+  "build_exit": 0,
+  "base_commit": "42f69f369cc571b22401e462b7bab4324bcef03b",
+  "candidate_overlay_sha256": {
+    "pyproject.toml": "5fea1a0f5f16b2caebedb06d879189f8de900e84cab569ce171126c9931ad085",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "src/nexus/management/server.py": "7ee2af85a0887036d6b822a6bfb2bfc8793207c625b21054dada90f15d6dfae4",
+    "src/nexus/management/static/index.html": "886e12e4753895a6b4655ae648e59808cb825349e7847b02b1b68f6a7a03865f",
+    "src/nexus/management/static/app.js": "ea00dce83eace2182d483575d73e14511ad682156a13b227919735118ca64ef7",
+    "src/nexus/management/static/style.css": "3d62b4b449beab7e3db922ed751db7c8a7253364271ff26da3cedfe9e2ca94a3"
+  },
+  "wheels": [
+    {
+      "file": "nexus_router-0.1.0-py3-none-any.whl",
+      "sha256": "4dd8022c6d6268fa1627ceda9e33236339cb1bacd982ab28ebc08bb258332ddc",
+      "management_members": [
+        "nexus/management/__init__.py",
+        "nexus/management/bootstrap.py",
+        "nexus/management/configuration.py",
+        "nexus/management/server.py",
+        "nexus/management/static/app.js",
+        "nexus/management/static/index.html",
+        "nexus/management/static/style.css"
+      ]
+    }
+  ],
+  "scope": "SUPERSEDED: cookie capability crosses loopback ports; do not install or release. Build evidence only."
+}

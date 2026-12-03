@@ -1,0 +1,528 @@
+{
+  "layout": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1,
+    "pageOverflow": false,
+    "reducedMotion": true,
+    "controls": [
+      {
+        "tag": "A",
+        "id": "",
+        "disabled": false,
+        "width": 131.390625,
+        "height": 48,
+        "name": "Skip to content",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      },
+      {
+        "tag": "A",
+        "id": "control-tab",
+        "disabled": false,
+        "width": 150.5,
+        "height": 44,
+        "name": "Control",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      },
+      {
+        "tag": "A",
+        "id": "status-tab",
+        "disabled": false,
+        "width": 150.5,
+        "height": 44,
+        "name": "Service status",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      },
+      {
+        "tag": "INPUT",
+        "id": "advanced",
+        "disabled": false,
+        "width": 20,
+        "height": 20,
+        "name": "Advanced",
+        "rawTarget44": false,
+        "target44": true,
+        "targetBasis": "associated-label",
+        "labelTarget": {
+          "width": 93.0625,
+          "height": 44
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "refresh",
+        "disabled": false,
+        "width": 161.40625,
+        "height": 44,
+        "name": "Refresh evidence",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": "logout",
+        "disabled": false,
+        "width": 79.328125,
+        "height": 44,
+        "name": "Sign out",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": "add-service",
+        "disabled": false,
+        "width": 128.125,
+        "height": 44,
+        "name": "Add service",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "disabled": false,
+        "width": 212.1875,
+        "height": 44,
+        "name": "Copy configured address",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "disabled": false,
+        "width": 116.8125,
+        "height": 44,
+        "name": "Configure",
+        "rawTarget44": true,
+        "target44": true,
+        "targetBasis": "element",
+        "labelTarget": null
+      }
+    ]
+  },
+  "accessibility": [
+    {
+      "role": "RootWebArea",
+      "name": "Nexus \u00b7 Local management"
+    },
+    {
+      "role": "link",
+      "name": "Skip to content"
+    },
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "StaticText",
+      "name": "Skip to content"
+    },
+    {
+      "role": "StaticText",
+      "name": "Nexus"
+    },
+    {
+      "role": "navigation",
+      "name": "Management views"
+    },
+    {
+      "role": "checkbox",
+      "name": "Advanced"
+    },
+    {
+      "role": "StaticText",
+      "name": "Local management"
+    },
+    {
+      "role": "generic",
+      "name": ""
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Skip to content"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Nexus"
+    },
+    {
+      "role": "link",
+      "name": "Control"
+    },
+    {
+      "role": "link",
+      "name": "Service status"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Local management"
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Refresh evidence"
+    },
+    {
+      "role": "button",
+      "name": "Sign out"
+    },
+    {
+      "role": "region",
+      "name": "Control"
+    },
+    {
+      "role": "StaticText",
+      "name": "Control"
+    },
+    {
+      "role": "StaticText",
+      "name": "Service status"
+    },
+    {
+      "role": "StaticText",
+      "name": "Management does not start or observe VPN routing."
+    },
+    {
+      "role": "StaticText",
+      "name": "Refresh evidence"
+    },
+    {
+      "role": "StaticText",
+      "name": "Sign out"
+    },
+    {
+      "role": "heading",
+      "name": "Control"
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "StaticText",
+      "name": "Runtime not observed"
+    },
+    {
+      "role": "generic",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Your services"
+    },
+    {
+      "role": "button",
+      "name": "Add service"
+    },
+    {
+      "role": "generic",
+      "name": ""
+    },
+    {
+      "role": "region",
+      "name": "VPN library & account setup"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Control"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Service status"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Management does not start or observe VPN "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "routing."
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Refresh evidence"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Sign out"
+    },
+    {
+      "role": "StaticText",
+      "name": "Control"
+    },
+    {
+      "role": "StaticText",
+      "name": "Your services, with explicit endpoint membership"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Runtime not observed"
+    },
+    {
+      "role": "StaticText",
+      "name": "Saved configuration is desired intent only. This management process does not apply changes or start VPNs. Service availability is unknown."
+    },
+    {
+      "role": "StaticText",
+      "name": "Your services"
+    },
+    {
+      "role": "StaticText",
+      "name": "Add service"
+    },
+    {
+      "role": "article",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "VPN library & account setup"
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Control"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Your services, with explicit endpoint membership"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Saved configuration is desired intent only. "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "This management process does not apply "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "changes or start VPNs. Service availability is "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "unknown."
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Your services"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Add service"
+    },
+    {
+      "role": "heading",
+      "name": "browser-fixture"
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "StaticText",
+      "name": "Unknown \u00b7 runtime not observed"
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "separator",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Copy configured address"
+    },
+    {
+      "role": "button",
+      "name": "Configure"
+    },
+    {
+      "role": "paragraph",
+      "name": ""
+    },
+    {
+      "role": "StaticText",
+      "name": "VPN library & account setup"
+    },
+    {
+      "role": "StaticText",
+      "name": "4 existing profiles inspected \u00b7 1 blocked or missing \u00b7 all connectivity unverified"
+    },
+    {
+      "role": "StaticText",
+      "name": "Profile import and account editing are not available in this slice. Existing profiles are inspected without running scripts or VPNs. Authentication, tunnel, DNS and traffic verification have not run."
+    },
+    {
+      "role": "StaticText",
+      "name": "browser-fixture"
+    },
+    {
+      "role": "StaticText",
+      "name": "Explicit endpoint set"
+    },
+    {
+      "role": "StaticText",
+      "name": "http://127.0.0.1:19082"
+    },
+    {
+      "role": "StaticText",
+      "name": "Configured address only \u2014 not an observed running listener"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Unknown \u00b7 runtime not observed"
+    },
+    {
+      "role": "StaticText",
+      "name": "Saved desired configuration \u00b7 not started by management"
+    },
+    {
+      "role": "StaticText",
+      "name": "2 explicit endpoints \u00b7 connectivity unverified"
+    },
+    {
+      "role": "StaticText",
+      "name": "Copy configured address"
+    },
+    {
+      "role": "StaticText",
+      "name": "Configure"
+    },
+    {
+      "role": "StaticText",
+      "name": "Start, stop and reconnect require runtime integration; this interface does not operate VPNs."
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "VPN library & account setup"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "4 existing profiles inspected \u00b7 1 blocked or "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "missing \u00b7 all connectivity unverified"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Profile import and account editing are not "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "available in this slice. Existing profiles are "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "inspected without running scripts or VPNs. "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Authentication, tunnel, DNS and traffic "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "verification have not run."
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "browser-fixture"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Explicit endpoint set"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "http://127.0.0.1:19082"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Configured address only \u2014 not an observed "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "running listener"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Saved desired configuration \u00b7 not started by "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "management"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "2 explicit endpoints \u00b7 connectivity unverified"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Copy configured address"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Configure"
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "Start, stop and reconnect require runtime "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "integration; this interface does not operate "
+    },
+    {
+      "role": "InlineTextBox",
+      "name": "VPNs."
+    }
+  ]
+}

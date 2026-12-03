@@ -1,0 +1,23 @@
+# Candidate for isolated Linux Docker only; not a published/supported release.
+# Host networking preserves the application's loopback-only management binding.
+# It deliberately publishes no proxy ports and grants no live VPN capability.
+services:
+  nexus-management:
+    build:
+      context: ..
+      dockerfile: docker/management.Dockerfile
+    image: nexus-management:development
+    network_mode: host
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    volumes:
+      - nexus-state:/var/lib/nexus
+    restart: unless-stopped
+
+volumes:
+  nexus-state:

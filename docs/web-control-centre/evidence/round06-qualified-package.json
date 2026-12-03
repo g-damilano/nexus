@@ -1,0 +1,19 @@
+{
+  "base_commit": "be054d78870d87c085d7ef8a9e22d1e01c6508d8",
+  "overlays": {
+    "README.md": "916c8546bc873f9ed8b75ae79d3644dbd8bf1064133b306a279f3990cdccb080",
+    "pyproject.toml": "947c891a7483517d10e48e496ef47fcf676fa0580b193024c92dffeff0d78fde",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "src/nexus/management/server.py": "aed74e75c5dcc76456d21b95e7e6bcb561b652f4b8ce1993bb9d4c5726d5f5da",
+    "src/nexus/management/configuration.py": "58bf7d01e1f68c8ef710675f96bb46c1bcadf734218982d0d01df4de725e2e16",
+    "src/nexus/management/static/index.html": "eb4fdfcaaa951b7699be96ab3fda34a320f3747cef724778bc2b1eaf38d2cc6d",
+    "src/nexus/management/static/style.css": "84ca8a3142ac6e9ae2f2b9f4bddf8a7b1faea542cb74a4f027b4ecf857e5925e",
+    "src/nexus/management/static/app.js": "1bfa2d7bb2ef3ec17bb514890aca4d16f5ffa7da9dc15464e4179847c133fdc8",
+    "src/nexus/management/static/tokens.css": "773e50bd40a699ef2bf3d0145505e3f3a6585a835d421b096b0a631865840386",
+    "src/nexus/management/static/components.css": "f60bc7f87ea6be0e072f838cfb09522869144c3d4ffb00b1f9d9e2680e58a3c8",
+    "src/nexus/management/static/nexus-mark.svg": "00cb3151f86a3f71d47968a765dedb39287f76cfd71649b34f3733394e5df88c",
+    "src/nexus/management/static/icons.svg": "72ccca089b92d5655c2addba8ca802f873a73d7b76bb60109fd23b5be003615a"
+  },
+  "wheel_sha256": "589cc866a56c0da2c2c137753d8903644440e6b5cdf776b1637dff49ae8be16a",
+  "scope": "management-only developer wheel; exact canonical CSS bytes; pending lifecycle/import excluded"
+}

@@ -1,0 +1,21 @@
+{
+  "output": "round06-qualified-render",
+  "smoke_exit": 0,
+  "functional_editor": {
+    "service_id": "service-2",
+    "selected_members": [
+      "East:alpha",
+      "West:gamma"
+    ],
+    "port": 8002,
+    "created_revision": 1,
+    "edited_revision": 2,
+    "hidden_search_membership_preserved": true,
+    "runtime_applied": false,
+    "scope": "real DOM handlers and saved API intent; synthetic only"
+  },
+  "preserved": {
+    "instance-id": true,
+    "credential.key": true
+  }
+}

@@ -12,6 +12,8 @@ This branch is not a deployment or a qualified browser product.
 The [round 03 routing receipt](docs/web-control-centre/round-03-service-routing.md)
 records integrated endpoint boundaries, replay evidence, known holds and the
 ranked route to a usable browser interface.
+Use the [recoverable component index](docs/web-control-centre/INDEX.md) for exact
+published source checkpoints, replay scope and current holds.
 
 Nexus is an asynchronous, modular transaction routing layer that accepts raw proxy traffic, wraps it into a canonical transaction envelope, executes it against VPN-backed endpoints, and records detailed telemetry for adaptive routing. The system is designed to run entirely in dry-run mode by default, making it safe to develop and exercise the full control-flow without touching the network.
 

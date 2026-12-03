@@ -1,0 +1,268 @@
+"""Same-origin, authenticated loopback management, independent of VPN runtime."""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import ipaddress
+import json
+from pathlib import Path
+import secrets
+import time
+
+from aiohttp import web
+
+from nexus.utilities.profile_inventory import ProfileInventory
+from nexus.utilities.vpn_registry import VPNRegistry
+from .bootstrap import BootstrapState
+from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict
+
+
+COOKIE = "nexus_management_session"
+SESSION_HEADER = "X-Nexus-Session"
+SESSION_SECONDS = 8 * 60 * 60
+STATIC = Path(__file__).with_name("static")
+ASSETS = {
+    "app.js": "text/javascript",
+    "style.css": "text/css",
+    "tokens.css": "text/css",
+    "components.css": "text/css",
+    "nexus-mark.svg": "image/svg+xml",
+    "icons.svg": "image/svg+xml",
+}
+
+
+class Management:
+    def __init__(self, state: BootstrapState, port: int):
+        self.state = state
+        self.origin = f"http://127.0.0.1:{port}"
+        self.host = f"127.0.0.1:{port}"
+        self.store = ConfigurationStore(state.config_path)
+        self.sessions: dict[str, tuple[float, str]] = {}
+        self.login_failures = 0
+        self.login_blocked_until = 0.0
+
+    def session(self, request: web.Request) -> tuple[float, str] | None:
+        # Cookies are shared across ports on a loopback host. Accept an explicit
+        # header only; the browser keeps this capability in origin-scoped storage.
+        token = request.headers.get(SESSION_HEADER, "")
+        digest = hashlib.sha256(token.encode()).hexdigest()
+        session = self.sessions.get(digest)
+        if session and session[0] > time.time():
+            return session
+        self.sessions.pop(digest, None)
+        return None
+
+    def inventory(self) -> list[dict]:
+        # Fresh registry and fresh static evidence; never trusts cached live state.
+        inventory = ProfileInventory(VPNRegistry(regions_dir=self.state.profiles_path, dry_run=True))
+        return [{
+            "endpoint_id": record.endpoint_id,
+            "region": record.region,
+            "status": record.status,
+            "connectivity": record.connectivity,
+            "reasons": list(record.reasons),
+            "checked_at": record.checked_at.isoformat(),
+        } for record in inventory.snapshot()]
+
+    def service_status(self) -> dict:
+        """Expose missing observations honestly, separately from desired intent."""
+        snapshot = self.store.snapshot()
+        return {
+            "management": "available",
+            "runtime_observation": "not_collected",
+            "services": [{
+                "service_id": service["service_id"],
+                "port": service["port"],
+                "desired_revision": service["desired_revision"],
+                "recorded_applied_revision": service["recorded_applied_revision"],
+                "configured_address": service["configured_address"],
+                "availability": "unknown",
+                "last_observation": None,
+                "history": [],
+                "incidents": [],
+                "observation_coverage": "not_collected",
+                "reason": "No runtime availability observations have been collected.",
+            } for service in snapshot["services"]],
+        }
+
+
+def create_app(state: BootstrapState, *, port: int = 8765) -> web.Application:
+    """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
+
+    Embedders must retain the loopback binding. Forwarded headers are not trusted,
+    and reverse proxies/remote management are deliberately not supported.
+    """
+    if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
+        raise ValueError("Management port must be from 1 to 65535.")
+    manager = Management(state, port)
+
+    @web.middleware
+    async def protect(request: web.Request, handler):
+        try:
+            if request.remote is not None and not ipaddress.ip_address(request.remote).is_loopback:
+                raise web.HTTPForbidden(text="Remote management is not supported.")
+            if any(name in request.headers for name in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto")):
+                raise web.HTTPForbidden(text="Reverse-proxy management is not supported.")
+            # No URL carries credentials; access logging is also disabled at CLI.
+            if request.query_string:
+                raise web.HTTPBadRequest(text="Query parameters are not accepted.")
+            if request.headers.get("Host") != manager.host:
+                raise web.HTTPForbidden(text="Use the local management address.")
+            origin = request.headers.get("Origin")
+            if origin is not None and origin != manager.origin:
+                raise web.HTTPForbidden(text="Cross-origin access is not permitted.")
+            if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+                raise web.HTTPForbidden(text="Cross-site access is not permitted.")
+            public = (
+                request.path in {"/", "/health", "/api/login"}
+                or request.path.removeprefix("/") in ASSETS
+            )
+            session = manager.session(request)
+            if not public and session is None:
+                raise web.HTTPUnauthorized(text="Local login required.")
+            if request.method not in {"GET", "HEAD"}:
+                if origin != manager.origin:
+                    raise web.HTTPForbidden(text="A same-origin browser request is required.")
+                if request.path != "/api/login":
+                    csrf = request.headers.get("X-Nexus-CSRF", "")
+                    if session is None or not hmac.compare_digest(csrf, session[1]):
+                        raise web.HTTPForbidden(text="Reload the page before saving.")
+            response = await handler(request)
+        except web.HTTPException as exc:
+            response = exc
+        except RevisionConflict as exc:
+            response = web.json_response({"error": str(exc)}, status=409)
+        except ConfigurationError as exc:
+            response = web.json_response({"error": str(exc)}, status=400)
+        except (ValueError, TypeError, KeyError):
+            response = web.json_response({"error": "Invalid management request."}, status=400)
+        except Exception:
+            # Never echo raw exceptions, request bodies, paths or secret-bearing config.
+            response = web.json_response({"error": "Management could not complete the operation."}, status=500)
+        response.headers.update({
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+        })
+        return response
+
+    app = web.Application(middlewares=[protect], client_max_size=16 * 1024)
+
+    async def document(request):
+        return web.Response(body=(STATIC / "index.html").read_bytes(), content_type="text/html")
+
+    async def asset(request):
+        name = request.path.removeprefix("/")
+        if name not in ASSETS:
+            raise web.HTTPNotFound()
+        return web.Response(
+            body=(STATIC / name).read_bytes(),
+            content_type=ASSETS[name],
+        )
+
+    async def health(request):
+        return web.json_response({"management": "available"})
+
+    async def login(request):
+        if time.time() < manager.login_blocked_until:
+            raise web.HTTPTooManyRequests(text="Wait one minute before trying local login again.")
+        body = await _json(request)
+        token = body.get("token")
+        if not isinstance(token, str) or len(token) > 256:
+            token = ""
+        if not state.consume_login(token):
+            manager.login_failures += 1
+            if manager.login_failures >= 5:
+                manager.login_blocked_until = time.time() + 60
+                manager.login_failures = 0
+            raise web.HTTPUnauthorized(text="Invalid, used or expired token. Restart management for a new local token.")
+        manager.login_failures = 0
+        raw = secrets.token_urlsafe(32)
+        csrf = secrets.token_urlsafe(32)
+        # One operator session for this minimal local management flow.
+        manager.sessions.clear()
+        manager.sessions[hashlib.sha256(raw.encode()).hexdigest()] = (time.time() + SESSION_SECONDS, csrf)
+        return web.json_response({"authenticated": True, "csrf": csrf, "session": raw})
+
+    async def session(request):
+        return web.json_response({"authenticated": True, "csrf": manager.session(request)[1]})
+
+    async def logout(request):
+        raw = request.headers.get(SESSION_HEADER, "")
+        manager.sessions.pop(hashlib.sha256(raw.encode()).hexdigest(), None)
+        return web.json_response({"authenticated": False})
+
+    async def inventory(request):
+        return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
+
+    async def configuration(request):
+        return web.json_response(manager.store.snapshot())
+
+    async def service_status(request):
+        return web.json_response(manager.service_status())
+
+    async def save_service(request):
+        body = await _json(request)
+        allowed = {"expected_revision", "service_id", "port", "endpoint_ids", "region"}
+        if set(body) - allowed or not {"expected_revision", "service_id", "port", "endpoint_ids"} <= set(body):
+            raise ValueError
+        members = body["endpoint_ids"]
+        if not isinstance(members, list) or not members or not all(isinstance(x, str) for x in members):
+            raise ConfigurationError("Select at least one explicit endpoint.")
+        current = {record["endpoint_id"]: record for record in manager.inventory()}
+        if any(member not in current or current[member]["status"] != "static_valid" for member in members):
+            raise ConfigurationError("Selected endpoints are missing or blocked. Refresh inventory before saving.")
+        if int(body["port"]) == port:
+            raise ConfigurationError("The management port cannot also be a service listener.")
+        if request.method == "POST":
+            result = manager.store.create_service(**body)
+        else:
+            result = manager.store.edit_service(**body)
+        # Browser does not expose store-local rollback capabilities in this slice.
+        return web.json_response(result["snapshot"])
+
+    app.router.add_get("/", document)
+    for name in ASSETS:
+        app.router.add_get(f"/{name}", asset)
+    app.router.add_get("/health", health)
+    app.router.add_post("/api/login", login)
+    app.router.add_get("/api/session", session)
+    app.router.add_post("/api/logout", logout)
+    app.router.add_get("/api/inventory", inventory)
+    app.router.add_get("/api/configuration", configuration)
+    app.router.add_get("/api/status", service_status)
+    app.router.add_post("/api/services", save_service)
+    app.router.add_put("/api/services", save_service)
+    return app
+
+
+async def _json(request: web.Request) -> dict:
+    if request.content_type != "application/json":
+        raise web.HTTPUnsupportedMediaType(text="Use a JSON request body.")
+    try:
+        def unique_object(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise ValueError("Duplicate request field")
+                result[key] = value
+            return result
+        body = await request.json(loads=lambda text: json.loads(text, object_pairs_hook=unique_object))
+    except (ValueError, UnicodeError):
+        raise web.HTTPBadRequest(text="Invalid request body.") from None
+    if not isinstance(body, dict):
+        raise web.HTTPBadRequest(text="A request object is required.")
+    return body
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Console entry point; bootstrap owns startup and loopback-only binding."""
+    from .bootstrap import main as bootstrap_main
+    return bootstrap_main(argv)
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())

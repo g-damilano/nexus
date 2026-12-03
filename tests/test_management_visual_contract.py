@@ -1,0 +1,164 @@
+"""Static adoption contracts only, NOT browser/visual/accessibility qualification.
+
+The parent owns rendered replay, keyboard, zoom, contrast and responsive checks.
+These tests protect canonical source custody and intentional integration seams.
+"""
+from hashlib import sha1
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+STATIC = ROOT / "src/nexus/management/static"
+CANONICAL = ROOT / "docs/web-control-centre/design-system"
+BLOBS = {
+    "tokens.css": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+    "components.css": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+    "nexus-mark.svg": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+    "icons.svg": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+}
+
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = []
+        self.ids = {}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append((tag, attrs))
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids, f"Duplicate id: {attrs['id']}"
+            self.ids[attrs["id"]] = (tag, attrs)
+
+
+def document():
+    result = Document()
+    result.feed((STATIC / "index.html").read_text(encoding="utf-8"))
+    return result
+
+
+@pytest.mark.parametrize("name,expected", BLOBS.items())
+def test_canonical_assets_exact_bytes_and_pinned_git_text_blob(name, expected):
+    content = (STATIC / name).read_bytes()
+    assert content == (CANONICAL / name).read_bytes()
+    # Git text identity is portable across LF and Windows CRLF checkouts.
+    normalized = content.replace(b"\r\n", b"\n")
+    assert sha1(b"blob " + str(len(normalized)).encode() + b"\0" + normalized).hexdigest() == expected
+
+
+def test_all_static_assets_have_exact_root_mirrors():
+    assets = {path.name for path in STATIC.iterdir() if path.is_file()}
+    assert assets == {"index.html", "app.js", "style.css", *BLOBS}
+    for name in assets:
+        assert (STATIC / name).read_bytes() == (ROOT / "nexus/management/static" / name).read_bytes()
+
+
+def test_actual_shell_reuses_components_brand_and_sprite_without_reference_data():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    doc = document()
+    assert ("body", {"class": "nx"}) in doc.tags
+    styles = [attrs["href"] for tag, attrs in doc.tags if tag == "link" and attrs.get("rel") == "stylesheet"]
+    assert styles == ["/components.css", "/style.css"]
+    assert any(tag == "img" and attrs.get("src") == "/nexus-mark.svg" for tag, attrs in doc.tags)
+    assert ("nav", {"id": "mode-nav", "class": "nx-mode", "aria-label": "Management views", "hidden": None}) in doc.tags
+    assert doc.ids["control-tab"][1]["aria-current"] == "page"
+    assert doc.ids["status-tab"][1]["href"] == "#status"
+    assert "nx-reference" not in html
+    assert "reference.html" not in html
+    for fictional in ("United Kingdom", "Automatic routing", "localhost:8000", "28 days", "20:04:01"):
+        assert fictional not in html
+    sprite = ET.fromstring((STATIC / "icons.svg").read_bytes())
+    symbols = {node.attrib["id"] for node in sprite}
+    for tag, attrs in doc.tags:
+        if tag == "use":
+            assert attrs["href"].removeprefix("/icons.svg#") in symbols
+        if tag == "svg":
+            assert attrs["aria-hidden"] == "true"
+            assert attrs["focusable"] == "false"
+
+
+def test_static_form_and_navigation_accessibility_structure_not_browser_claim():
+    doc = document()
+    ids = set(doc.ids)
+    for tag, attrs in doc.tags:
+        if tag == "label" and "for" in attrs:
+            assert attrs["for"] in ids
+        for relation in ("aria-labelledby", "aria-describedby"):
+            assert set(attrs.get(relation, "").split()) <= ids
+        if tag == "input":
+            assert attrs.get("type") != "hidden"  # No secret-bearing form state.
+            if "pattern" in attrs:
+                assert r"\-" in attrs["pattern"]  # Chromium HTML-pattern /v regression.
+    assert doc.ids["token"][1]["type"] == "password"
+    assert "name" not in doc.ids["token"][1]  # Native fallback cannot put token in URL.
+    assert doc.ids["message"][1]["role"] == "status"
+    assert doc.ids["endpoint-search"][1]["type"] == "search"
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert html.index("1 · Choose endpoints") < html.index("2 · Local listener") < html.index("3 · Review and save")
+
+
+def test_style_is_composition_not_new_palette_and_retains_responsive_baseline():
+    style = (STATIC / "style.css").read_text(encoding="utf-8")
+    components = (STATIC / "components.css").read_text(encoding="utf-8")
+    tokens = (STATIC / "tokens.css").read_text(encoding="utf-8")
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b", style)
+    assert not re.search(r"--nx-[\w-]+\s*:", style)  # No token redefinition.
+    assert '@import url("./tokens.css")' in components
+    assert "--nx-control: 44px" in tokens
+    assert "--nx-page-max: 1120px" in tokens
+    assert "(max-width:720px)" in components
+    assert "(max-width:720px)" in style
+    assert "prefers-reduced-motion:reduce" in components
+    assert "overflow-wrap:anywhere" in style
+    assert "outline:3px solid var(--nx-focus)" in components
+    assert "transition:none!important" in components
+
+
+def test_client_source_auth_status_and_no_unsupported_operation_controls():
+    script = (STATIC / "app.js").read_text(encoding="utf-8")
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert '"X-Nexus-Session": session' in script
+    assert '"X-Nexus-CSRF": csrf' in script
+    assert 'credentials: "omit"' in script
+    assert 'sessionStorage.setItem("nexus.management.session", session)' in script
+    assert 'localStorage.setItem("nexus.management.advanced"' in script
+    assert 'api("/api/status")' in script
+    assert "statusProjection.services" in script
+    assert "History and incident coverage: not collected" in script
+    assert "nx-operational" not in script + html
+    assert "nx-history" not in html  # No fictional timeline bins.
+    assert "innerHTML" not in script  # Inventory/config text stays text.
+    assert ".configured_address" in script
+    assert "navigator.clipboard.writeText(address)" in script
+    assert "Configured address only" in script
+    assert not re.search(r"/api/(start|stop|reconnect|logs|import)", script)
+    for tag, attrs in document().tags:
+        if tag == "button":
+            assert attrs.get("id") not in {"start", "stop", "reconnect", "import", "logs"}
+
+
+def test_draft_membership_is_explicit_and_not_derived_from_filtered_dom():
+    script = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "selected: new Set(service ? (service.endpoint_ids || []) : [])" in script
+    assert "endpoint_ids: [...draft.selected]" in script
+    assert "querySelectorAll('input[name=" not in script
+    assert "locationBox.indeterminate =" in script
+    assert "for (const item of valid)" in script
+    assert "draft.selected.add(item.endpoint_id)" in script
+    assert "draft.selected.delete(item.endpoint_id)" in script
+    assert "Missing saved members" in script
+    assert "draft.revision !== snapshot.revision" in script
+    assert "expected_revision: draft.revision" in script
+    assert 'if (error.status === 409) draft.stale = true' in script
+    assert "Refresh never adds members" in (STATIC / "index.html").read_text(encoding="utf-8")
+    assert "ports.add(Number(location.port" in script
+    assert "while (names.has(" in script
+    assert "while (port <= 65535 && ports.has(port))" in script
+    assert "querySelectorAll(\"fieldset\")" in script
+    assert "beforeunload" in script

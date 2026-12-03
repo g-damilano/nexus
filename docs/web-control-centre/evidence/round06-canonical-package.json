@@ -1,0 +1,38 @@
+{
+  "build_exit": 0,
+  "base_commit": "9440b898632caff5ce66386a78885f7f70c1e2e4",
+  "candidate_overlay_sha256": {
+    "README.md": "916c8546bc873f9ed8b75ae79d3644dbd8bf1064133b306a279f3990cdccb080",
+    "pyproject.toml": "5fea1a0f5f16b2caebedb06d879189f8de900e84cab569ce171126c9931ad085",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "src/nexus/management/server.py": "aed74e75c5dcc76456d21b95e7e6bcb561b652f4b8ce1993bb9d4c5726d5f5da",
+    "src/nexus/management/configuration.py": "58bf7d01e1f68c8ef710675f96bb46c1bcadf734218982d0d01df4de725e2e16",
+    "src/nexus/management/static/index.html": "eb4fdfcaaa951b7699be96ab3fda34a320f3747cef724778bc2b1eaf38d2cc6d",
+    "src/nexus/management/static/style.css": "84ca8a3142ac6e9ae2f2b9f4bddf8a7b1faea542cb74a4f027b4ecf857e5925e",
+    "src/nexus/management/static/app.js": "1bfa2d7bb2ef3ec17bb514890aca4d16f5ffa7da9dc15464e4179847c133fdc8",
+    "src/nexus/management/static/tokens.css": "773e50bd40a699ef2bf3d0145505e3f3a6585a835d421b096b0a631865840386",
+    "src/nexus/management/static/components.css": "8f0c7635a4b0e804c88fca4ee72c4ef23f7bbf2f8a2701fbc1c619464cf39fab",
+    "src/nexus/management/static/nexus-mark.svg": "00cb3151f86a3f71d47968a765dedb39287f76cfd71649b34f3733394e5df88c",
+    "src/nexus/management/static/icons.svg": "72ccca089b92d5655c2addba8ca802f873a73d7b76bb60109fd23b5be003615a"
+  },
+  "wheels": [
+    {
+      "file": "nexus_router-0.1.0-py3-none-any.whl",
+      "sha256": "0e713fae43bea38683aadad8deb45c4fb422b32f77da698d3039471f1645b073",
+      "management_members": [
+        "nexus/management/__init__.py",
+        "nexus/management/bootstrap.py",
+        "nexus/management/configuration.py",
+        "nexus/management/server.py",
+        "nexus/management/static/app.js",
+        "nexus/management/static/components.css",
+        "nexus/management/static/icons.svg",
+        "nexus/management/static/index.html",
+        "nexus/management/static/nexus-mark.svg",
+        "nexus/management/static/style.css",
+        "nexus/management/static/tokens.css"
+      ]
+    }
+  ],
+  "scope": "canonical-design developer management candidate; isolated pending owner/queue/import code excluded; no clean-install or release qualification"
+}

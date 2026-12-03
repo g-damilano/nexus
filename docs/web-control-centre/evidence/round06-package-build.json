@@ -1,0 +1,28 @@
+{
+  "build_exit": 0,
+  "base_commit": "42f69f369cc571b22401e462b7bab4324bcef03b",
+  "candidate_overlay_sha256": {
+    "pyproject.toml": "5fea1a0f5f16b2caebedb06d879189f8de900e84cab569ce171126c9931ad085",
+    "src/nexus/management/bootstrap.py": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+    "src/nexus/management/server.py": "027cd4fdeea8e47489e07458a82568f2c62e2626c2068d9830414729eacfa93f",
+    "src/nexus/management/static/index.html": "94291c79f6f3ec23f742ce28d1007630568e1d3050db606945cb65c8fdd1bff5",
+    "src/nexus/management/static/app.js": "84e582877af1c744a1d092c27b54d9e2c507bae44a4a2cd344e2a8f320c4223c",
+    "src/nexus/management/static/style.css": "3d62b4b449beab7e3db922ed751db7c8a7253364271ff26da3cedfe9e2ca94a3"
+  },
+  "wheels": [
+    {
+      "file": "nexus_router-0.1.0-py3-none-any.whl",
+      "sha256": "623d3451d84bd2bd4c67cc89d86d9d968f360655c7d8e2598acd21c7e461ee4f",
+      "management_members": [
+        "nexus/management/__init__.py",
+        "nexus/management/bootstrap.py",
+        "nexus/management/configuration.py",
+        "nexus/management/server.py",
+        "nexus/management/static/app.js",
+        "nexus/management/static/index.html",
+        "nexus/management/static/style.css"
+      ]
+    }
+  ],
+  "scope": "final developer management candidate after browser pattern correction; no clean-install or release qualification"
+}

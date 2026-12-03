@@ -1,0 +1,33 @@
+# Recoverable development index
+
+Owner repository: `g-damilano/nexus`. Runtime owner branch:
+`feature/web-control-centre-v01`. Main receives documentation index changes
+only. Never infer deployment or release from remote source custody.
+
+Read [AGENTS](../../AGENTS.md), [goal](OPENCODE-GOAL.txt),
+[handoff](OPENCODE-HANDOFF.md), [deployment specification](DEPLOYMENT-SPECIFICATION.md)
+and [method authority](method-authority-recovery.md).
+
+| Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
+| --- | --- | --- |
+| Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |
+| Static qualification / inventory service | `f37f5c3ae23f0f4ab4aca7fbcee753b2a31c5626`; `src/nexus/utilities/profile_inventory.py`, blob `eb68589c6c4562c58255922498387a5c55afc2f1` | `ProfileInventory`; SHA-256 `2ea3620134ecc17da28a192a8413cab45255f935cf6eeff22f391632a1581f9b`. [Round 04](round-04-static-inventory.md), 101 passing offline tests. Static only; live connectivity always unverified. |
+| Desired configuration / canonical management editor | `42f69f369cc571b22401e462b7bab4324bcef03b`; `src/nexus/management/configuration.py`, blob `9a4ce9f1a6a4ce7ab03c835ce867a29929fbecc0` | `ConfigurationStore`; SHA-256 `ebcd5f9b8132f8698ab75c344dbdb30f1ebc022ec8f68de1376cd8ec3bc0d973`. [Round 05](round-05-configuration-store.md), 89 passing offline tests. Desired-only persistence; no atomic live apply or restart-durable rollback. |
+| Protected bootstrap and guided browser management / same application | This index checkpoint; `src/nexus/management/bootstrap.py`, `server.py`, `static/` and `pyproject.toml` | [Round 06](round-06-bootstrap-work.md), [202 passing offline tests, one platform skip](evidence/round06-current-corrected-management.log), installed canonical developer-wheel DOM-handler replay and responsive captures in `evidence/round06-qualified-render/`. Management-only saved configuration; clean installation, runtime apply, full accessibility and release qualification remain HOLD. |
+
+The first three published source increments were verified by exact GitHub byte
+readback, with independent README-only main index commits recorded in subsequent
+receipts. Root `nexus/` mirrors remain alongside packaged `src/nexus`; do not
+delete them without a separate import/deployment qualification.
+
+Dependencies and replay: [exact environment](evidence/baseline-20261202/environment.json),
+`scripts/safe_pytest.py` for reviewed offline tests, and
+`scripts/verify_github_checkpoint.py` for immutable remote custody. The guard is
+not an OS sandbox. Reinspect new tests; do not silently enable live tests.
+
+Custody is VERIFIED_REMOTE for the three published source increments. Execution
+is PASS_SCOPED only for their declared test populations, not whole-product
+acceptance. Full native authority, live VPN, human usability, clean deployment
+and convergence remain HOLD. The next executor must recover the branch head,
+preserve later changes, and reassess the fastest verified route to usable
+software from this frontier.

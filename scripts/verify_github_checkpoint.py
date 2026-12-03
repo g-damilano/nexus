@@ -35,15 +35,21 @@ def verify(repository: str, revision: str, branch: str) -> dict:
     remote = api(f"repos/{repository}/git/commits/{sha}")
     if remote["sha"] != sha or remote["parents"][0]["sha"] != local_parent:
         raise ValueError("Remote commit or parent identity mismatch")
+    tree = git("rev-parse", f"{sha}^{{tree}}").decode().strip()
+    if remote["tree"]["sha"] != tree:
+        raise ValueError("Remote source tree identity mismatch")
     head = api(f"repos/{repository}/git/ref/heads/{branch}")["object"]["sha"]
     if head != sha:
         raise ValueError(f"Branch changed: expected {sha}, observed {head}")
     paths = git("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", sha).decode().split("\0")
     results = []
+    blobs = {}
     for path in filter(None, paths):
         blob = git("rev-parse", f"{sha}:{path}").decode().strip()
         expected = git("show", f"{sha}:{path}")
-        response = api(f"repos/{repository}/git/blobs/{blob}")
+        if blob not in blobs:
+            blobs[blob] = api(f"repos/{repository}/git/blobs/{blob}")
+        response = blobs[blob]
         if response["encoding"] != "base64":
             raise ValueError(f"Unsupported remote encoding: {path}")
         observed = base64.b64decode(response["content"])
@@ -57,6 +63,7 @@ def verify(repository: str, revision: str, branch: str) -> dict:
     return {
         "repository": repository, "branch": branch, "commit": sha,
         "parent": local_parent, "changed_paths": results,
+        "tree": tree, "unique_remote_blobs": len(blobs),
         "scope": "exact remote custody; no execution, usability or convergence claim",
     }
 

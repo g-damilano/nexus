@@ -1,0 +1,17 @@
+{
+  "host": "127.0.0.1",
+  "port_map": {
+    "19082": "*"
+  },
+  "services": {
+    "19082": {
+      "service_id": "browser-fixture",
+      "desired_revision": 2,
+      "applied_revision": null,
+      "endpoint_ids": [
+        "East:alpha",
+        "West:gamma"
+      ]
+    }
+  }
+}

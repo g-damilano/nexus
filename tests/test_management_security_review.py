@@ -1,0 +1,172 @@
+"""Additional-agent file/in-process HTTP review; no sockets, VPN, or subprocesses."""
+import asyncio
+import json
+import os
+from unittest.mock import AsyncMock, patch
+
+from aiohttp import CookieJar
+from aiohttp.test_utils import make_mocked_request
+from cryptography.fernet import Fernet
+import pytest
+from yarl import URL
+
+from nexus.management.bootstrap import BootstrapError, prepare_state
+from nexus.management.server import COOKIE, SESSION_HEADER, create_app
+
+
+class LocalRequests:
+    def __init__(self, state):
+        self.app = create_app(state)
+        self.app.freeze()
+        self.cookie = ""
+        self.csrf = ""
+
+    async def request(self, method, path, raw=b"", **headers):
+        values = {
+            "Host": "127.0.0.1:8765",
+            "Origin": "http://127.0.0.1:8765",
+            "Content-Type": "application/json",
+            "X-Nexus-CSRF": self.csrf,
+        }
+        if self.cookie:
+            values[SESSION_HEADER] = self.cookie
+        values.update(headers)
+        request = make_mocked_request(method, path, headers=values, app=self.app)
+        # Keep aiohttp Request.json/text and the application's JSON loader real.
+        with patch.object(type(request), "read", AsyncMock(return_value=raw)):
+            return await self.app._handle(request)
+
+    async def login(self, state):
+        response = await self.request(
+            "POST", "/api/login",
+            json.dumps({"token": state.token_path.read_text().strip()}).encode(),
+        )
+        assert response.status == 200, response.text
+        self.cookie = json.loads(response.text)["session"]
+        self.csrf = json.loads(response.text)["csrf"]
+        return response
+
+
+def test_duplicate_login_token_is_rejected_without_consuming_capability(tmp_path):
+    state = prepare_state(tmp_path / "state")
+    token = state.token_path.read_text().strip()
+    auth = state.auth_path.read_bytes()
+    browser = LocalRequests(state)
+
+    async def scenario():
+        raw = ('{"token":"wrong","token":' + json.dumps(token) + "}").encode()
+        response = await browser.request("POST", "/api/login", raw)
+        assert response.status == 400, response.text
+        assert state.auth_path.read_bytes() == auth
+        assert state.token_path.read_text().strip() == token
+
+    asyncio.run(scenario())
+
+
+def test_duplicate_membership_is_rejected_without_persisting_last_value(tmp_path):
+    state = prepare_state(tmp_path / "state")
+    region = state.profiles_path / "east"
+    region.mkdir()
+    (region / "safe.ovpn").write_text(
+        "client\ndev tun\nproto udp\nremote vpn.example 1194\n"
+        "<ca>\nsynthetic-review-ca\n</ca>\n",
+        encoding="utf-8",
+    )
+    original = state.config_path.read_bytes()
+    browser = LocalRequests(state)
+
+    async def scenario():
+        await browser.login(state)
+        response = await browser.request("GET", "/api/configuration")
+        revision = json.loads(response.text)["revision"]
+        raw = (
+            '{"expected_revision":' + json.dumps(revision)
+            + ',"service_id":"review","port":18080,'
+            '"endpoint_ids":["east:missing"],"endpoint_ids":["east:safe"]}'
+        ).encode()
+        response = await browser.request("POST", "/api/services", raw)
+        assert (response.status, state.config_path.read_bytes() == original) == (400, True)
+
+    asyncio.run(scenario())
+
+
+def test_concurrent_key_creation_never_overwrites_winning_key(tmp_path, monkeypatch):
+    directory = tmp_path / "state"
+    key_path = directory / "credential.key"
+    winner = Fernet.generate_key() + b"\n"
+    real_open = os.open
+    raced = False
+
+    def racing_open(path, flags, *args, **kwargs):
+        nonlocal raced
+        if str(path) == str(key_path) and not raced:
+            raced = True
+            assert flags & os.O_EXCL
+            key_path.write_bytes(winner)
+        return real_open(path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", racing_open)
+    with pytest.raises(FileExistsError):
+        prepare_state(directory)
+    assert raced
+    assert key_path.read_bytes() == winner
+    assert not (directory / "instance-id").exists()
+
+
+@pytest.mark.parametrize("filename", ["credential.key", "bootstrap-token", "configuration.json"])
+def test_existing_hardlinked_state_rejected_before_target_modification(tmp_path, filename):
+    state = prepare_state(tmp_path / "state")
+    external = tmp_path / "outside"
+    external.write_bytes(b"synthetic-outside-content")
+    path = state.directory / filename
+    path.unlink()
+    try:
+        os.link(external, path)
+    except OSError:
+        pytest.skip("Hardlink support unavailable")
+    with pytest.raises(BootstrapError, match="unlinked"):
+        prepare_state(state.directory)
+    assert external.read_bytes() == b"synthetic-outside-content"
+    assert path.read_bytes() == external.read_bytes()
+
+
+def test_wrong_csrf_rejects_logout_and_preserves_valid_session(tmp_path):
+    state = prepare_state(tmp_path / "state")
+    browser = LocalRequests(state)
+
+    async def scenario():
+        await browser.login(state)
+        response = await browser.request(
+            "POST", "/api/logout", b"{}", **{"X-Nexus-CSRF": "incorrect"},
+        )
+        assert response.status == 403
+        assert (await browser.request("GET", "/api/session")).status == 200
+        assert (await browser.request("POST", "/api/logout", b"{}")).status == 200
+        assert (await browser.request("GET", "/api/session")).status == 401
+
+    asyncio.run(scenario())
+
+
+def test_session_capability_is_not_exposed_to_another_loopback_port(tmp_path):
+    state = prepare_state(tmp_path / "state")
+    browser = LocalRequests(state)
+
+    async def scenario():
+        response = await browser.login(state)
+        # Browser cookie scope excludes ports. Both URLs are same-site, so
+        # SameSite=Strict does not protect requests to the other local service.
+        jar = CookieJar(unsafe=True)  # Permit literal-IP cookies as browsers do.
+        jar.update_cookies(
+            response.cookies, response_url=URL("http://127.0.0.1:8765/"),
+        )
+        sent_elsewhere = jar.filter_cookies(URL("http://127.0.0.1:8877/capture"))
+        replay_status = 401
+        if COOKIE in sent_elsewhere:
+            other_process = LocalRequests(state)
+            # Replay into the *same* manager, not a fresh unauthenticated app.
+            other_process.app = browser.app
+            other_process.cookie = sent_elsewhere[COOKIE].value
+            replay_status = (await other_process.request("GET", "/api/session")).status
+        assert (COOKIE in sent_elsewhere, replay_status) == (False, 401)
+
+    asyncio.run(scenario())
