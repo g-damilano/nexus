@@ -46,3 +46,19 @@ qualification, not silent source/path/guard changes.
 G16 for this artifact receipt still needs exact feature/index publication;
 G06/G07/G14 A01 installed/paired/human outcomes remain pending. Native,
 installation/live/full-product holds are unchanged.
+
+## Later hash-annotation correction — no artifact replacement
+
+The parent handoff mistakenly quoted the working-tree app hash0710ba6e as
+canonical. Raw Git/source/wheel/installed and the already-frozen manifest all
+agree on **9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c**.
+The working file has1847 CRLF sequences; removing only CRLF yields exact raw
+Git bytes. No candidate normalization, rebuild or relabelling was needed.
+[Explicit provenance and eight source/test parity checks](evidence/a01-candidate-v1/hash-annotation-correction.json).
+
+The first parent Docker preflight asserted the wrong working hash and failed
+before any Docker/build/resource operation. That failure is retained; the next
+invocation checks the raw Git hash against the original canonical manifest.
+Independent review was notified, and served assets must still match exact
+canonical bytes. The230 tests were a working-source run with decoded app and
+all seven test-file contents equal raw Git, not a relabelled raw-source run.
