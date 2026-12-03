@@ -1,0 +1,111 @@
+{
+  "synthetic_only": true,
+  "scenarios": {
+    "empty_history_not_healthy": true,
+    "runtime_to_http_to_incident_ui": true,
+    "request_recovery_not_vpn_outage_claim": true,
+    "stale_history_preserved_unknown_gaps": true,
+    "dry_run_mode_never_live_health": true,
+    "external_stop_invalidates_health": true,
+    "keyboard_mode_navigation": true,
+    "browser_timer_expires_without_refresh": true
+  },
+  "captures": [
+    {
+      "name": "360x800-degraded",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-degraded",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-degraded",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-available",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-available",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-available",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-stale-history",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-stale-history",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-stale-history",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.38",
+    "revision": "@bd978cc8489e498e709a40f55b1037e521b5a22d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+  "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+  "asset_sha256": {
+    "app.js": "4133b7f15087d7311e139f8aa3210a3ac6e3f94b3f41327c06b6ae0574cf17c0",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "da9a8b24dcb4c9eaeabd4dc39dccabe0e954657b93212671cceec80f2f4a6018",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "frozen_tree": "4ef82c3cabc10af1a18512d8baab1d09dcdc9b1c",
+  "captures_sha256": {
+    "1440x900-available-full.png": "ecabadef543878c75dbc158a9940e28ad31a3387fa991dc04d24dc2ad01bb83b",
+    "1440x900-available.png": "e4b47d8ad213e1707468cf6cdd7e7a59a64f7029d80465ce02417ff468a2b17a",
+    "1440x900-degraded-full.png": "fe0090c36059950a8a430f38cb190ff643822dcb61a5227fe9eafcd28d9287de",
+    "1440x900-degraded.png": "2a9ac0c4f2f8706b2885eb2af1e0399c49711c342087781cd75715b0b8c034bb",
+    "1440x900-stale-history-full.png": "27f85e4c7eea1953fd86b794da9860976179a894b669f498a875843409bd898f",
+    "1440x900-stale-history.png": "962fce79e57286750c8c49fc4bf6ccf64c13db1437df35ab7b2282fff4b002cd",
+    "360x800-available-full.png": "9e684f28d94d43cd39ed255ff43e6b05d896d3d4bffa77cb8235c53f777d30c7",
+    "360x800-available.png": "4d0ca6cc5dc86a8d7c98fa887c6a60e4ef6591c1a99ec56564d6e9f37385793a",
+    "360x800-degraded-full.png": "7e200db754d4c3249b9845a6c8e288d56ee02f7cca19ab59a1117a417715afa3",
+    "360x800-degraded.png": "9d870e019e1e76d742fa5a853b5ae8951f6f40b84b36e8ae5d4eba6295f58301",
+    "360x800-stale-history-full.png": "564ec97bafb9abb67ecdb60ead61d5f4be8327e2f87ba0f6a49afb3dae183550",
+    "360x800-stale-history.png": "e92979473df90f18c331fb961da4d3981d95ab574f68ae788e922ac3d9b460a1",
+    "768x1024-available-full.png": "e6101bc26e01146816daec55dc9d8807289638a099c8a1a18b7cb9ecc9d93139",
+    "768x1024-available.png": "740b622a68a1cd6673ee3abd992d02f1ac961bff4d40800444644a2a4a5af042",
+    "768x1024-degraded-full.png": "24f38216ce57b55fbc8e205364d64c3411300438bd67ee390bbfa35d502a2a86",
+    "768x1024-degraded.png": "12ed8c65bbc4149a9b34ee711c615ce0c59af05ef470253348f29c22e0f5b386",
+    "768x1024-stale-history-full.png": "43892962336445df23d5a46703d679151282f881a058bcca1be63bfc57e46ade",
+    "768x1024-stale-history.png": "c62f157d7f0fe65220e01d0169eca646b00dfa865a1b2e5c7e6d1d24971118a2"
+  }
+}

@@ -861,6 +861,7 @@ class ConnectionExecutor(BaseExecutor):
                         "transaction_id": transaction_id,
                         "status": "success",
                         "status_code": response.status,
+                        "execution_scope": "live",
                         "endpoint": endpoint.endpoint_id,
                         "latency_ms": latency_ms,
                         "body": response_body,

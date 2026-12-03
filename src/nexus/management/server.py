@@ -103,7 +103,7 @@ class Management:
     def service_status(self) -> dict:
         """Expose missing observations honestly, separately from desired intent."""
         snapshot = self.store.snapshot()
-        return {
+        projection = {
             "management": "available",
             "runtime_observation": "not_collected",
             "services": [{
@@ -120,6 +120,15 @@ class Management:
                 "reason": "No runtime availability observations have been collected.",
             } for service in snapshot["services"]],
         }
+        diagnostics = getattr(getattr(self.control, "adapter", None), "diagnostics", None)
+        if diagnostics is not None:
+            for row, service in zip(projection["services"], snapshot["services"]):
+                try:
+                    row.update(diagnostics.snapshot(service, snapshot["revision"]))
+                except Exception:
+                    row["reason"] = "Runtime diagnostics unavailable; availability unknown."
+            projection["runtime_observation"] = "passive_runtime_requests"
+        return projection
 
 
 def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None) -> web.Application:

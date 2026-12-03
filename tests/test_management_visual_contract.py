@@ -131,7 +131,9 @@ def test_client_source_auth_status_and_only_canonical_operation_endpoints():
     assert 'api("/api/status")' in script
     assert "statusProjection.services" in script
     assert "History and incident coverage: not collected" in script
-    assert "nx-operational" not in script + html
+    assert 'state === "available" ? "nx-operational"' in script
+    assert "nx-operational" not in html  # No static fabricated healthy state.
+    assert "scheduleDiagnosticsExpiry" in script
     assert "nx-history" not in html  # No fictional timeline bins.
     assert "innerHTML" not in script  # Inventory/config text stays text.
     assert ".configured_address" in script

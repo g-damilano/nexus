@@ -7,6 +7,8 @@ let accountProjection = null;
 let accountInventoryFresh = false;
 const accountSelected = new Set();
 let statusProjection = null;
+let statusReceivedAt = 0;
+let diagnosticsExpiryTimer = null;
 let controlProjection = null;
 let controlFresh = false;
 let configurationConflict = false;
@@ -268,8 +270,8 @@ function renderServices() {
     ? "Service-control evidence unavailable or stale. Refresh evidence before any runtime action."
     : controlProjection.runtime_binding !== "configured"
       ? "No runtime integration is bound. Start, stop and reconnect are unavailable. Saving configuration does not start VPNs."
-      : "Runtime integration bound. Actions require a current server plan and qualification. Saving does not apply changes; service availability remains unknown.";
-  $("runtime-label").textContent = controlFresh && controlProjection.runtime_binding === "configured" ? "Lifecycle evidence only" : "Runtime control unavailable";
+      : "Runtime integration bound. Actions require a current server plan and qualification. Saving does not apply changes; lifecycle state alone is not evidence of availability.";
+  $("runtime-label").textContent = controlFresh && controlProjection.runtime_binding === "configured" ? "Lifecycle and passive request evidence" : "Runtime control unavailable";
   if (snapshot.unavailable) $("runtime-summary").textContent += " Saved configuration is unavailable, not empty. Retained runtime intent remains available for cleanup.";
   if (!services.length) {
     const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
@@ -293,7 +295,7 @@ function renderServices() {
       card.append(element("p", address, "nx-mono nx-address"));
       card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
     } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
-    card.append(stateLabel("Availability unknown · not monitored"));
+    card.append(healthBadge(observation));
     if (control) appendControlState(card, control);
     else card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
     if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
@@ -304,7 +306,7 @@ function renderServices() {
       actions.append(button("Copy configured address", async () => {
         try {
           await navigator.clipboard.writeText(address);
-          message("Configured address copied. Listener availability remains unknown.");
+          message("Configured address copied. This does not test listener reachability.");
         } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
       }, "copy"));
     }
@@ -484,6 +486,43 @@ function renderAdvanced() {
     $("advanced-services").append(details);
   }
 }
+function availabilityState(service) {
+  const seconds = service?.fresh_for_seconds;
+  const age = performance.now() - statusReceivedAt;
+  return typeof seconds === "number" && Number.isFinite(seconds) && seconds > 0 && seconds <= 60
+    && Number.isFinite(age) && age >= 0 && age < seconds * 1000
+    && ["available", "degraded"].includes(service.availability) ? service.availability : "unknown";
+}
+function availabilityLabel(service) {
+  return {available: "Available · last observed request", degraded: "Degraded · request incident",
+    unknown: "Availability unknown · no fresh bound request"}[availabilityState(service)];
+}
+function healthBadge(service) {
+  const state = availabilityState(service);
+  const node = element("span", undefined, `nx-state ${state === "available" ? "nx-operational" : state === "degraded" ? "nx-degraded" : "nx-unknown"}`);
+  node.dataset.healthPort = String(service?.port ?? "");
+  node.append(icon(state === "available" ? "check" : state === "degraded" ? "warning" : "unknown"), document.createTextNode(availabilityLabel(service)));
+  return node;
+}
+function scheduleDiagnosticsExpiry() {
+  clearTimeout(diagnosticsExpiryTimer);
+  const remaining = (statusProjection?.services || []).map((service) =>
+    service.fresh_for_seconds * 1000 - (performance.now() - statusReceivedAt))
+    .filter((value) => Number.isFinite(value) && value > 0 && value <= 60000);
+  if (!remaining.length) return;
+  diagnosticsExpiryTimer = setTimeout(() => {
+    for (const badge of document.querySelectorAll("[data-health-port]")) {
+      const service = statusProjection?.services?.find((item) => String(item.port) === badge.dataset.healthPort);
+      badge.replaceWith(healthBadge(service));
+    }
+    renderStatus();
+    scheduleDiagnosticsExpiry();
+  }, Math.ceil(Math.min(...remaining)) + 1);
+}
+function observationTime(value) {
+  return typeof value === "number" && Number.isFinite(value)
+    ? new Date(value * 1000).toLocaleString() : "Time unknown";
+}
 function renderStatus() {
   $("status-services").replaceChildren();
   const collected = statusProjection && Array.isArray(statusProjection.services);
@@ -492,24 +531,50 @@ function renderStatus() {
     if (!services.some((service) => service.service_id === row.service_id)) services.push({service_id: row.service_id});
   }
   $("status-summary").textContent = !collected ? "Status projection unavailable — service availability unknown"
-    : services.length ? "Service availability unknown — health observations not collected" : snapshot.unavailable ? "Saved configuration unavailable — availability unknown" : "Unconfigured — no services saved";
+    : services.length ? "Passive request observations · not continuous monitoring" : snapshot.unavailable ? "Saved configuration unavailable — availability unknown" : "Unconfigured — no services saved";
   if (!services.length) $("status-services").append(element("p", "No saved services in this projection. No runtime observations have been collected.", "nx-panel nx-empty"));
   for (const service of services) {
     const card = element("article", undefined, "nx-service");
-    card.append(element("h2", service.service_id || `Legacy listener ${service.port}`), stateLabel("Availability unknown · health not monitored"));
+    card.append(element("h2", service.service_id || `Legacy listener ${service.port}`),
+      healthBadge(service));
     const control = controlProjection?.services?.find((row) => row.service_id === service.service_id);
     if (control) appendControlState(card, control);
-    card.append(element("p", "History unavailable — no observed interval", "nx-history-empty"));
+    const history = Array.isArray(service.history) ? service.history : [];
+    if (!history.length) card.append(element("p", "History unavailable — no observed interval", "nx-history-empty"));
+    else {
+      card.append(element("h3", "Recent request observations · not uptime"));
+      const list = element("ol", undefined, "nx-tight");
+      list.setAttribute("aria-label", "Recent request observations");
+      for (const item of history.slice(-12)) list.append(element("li",
+        `${observationTime(item.observed_at)} · ${item.availability === "available" ? "Request completed" : "Request incident"} · saved revision ${item.desired_revision}`));
+      card.append(list, element("p", `Showing ${Math.min(history.length, 12)} of ${history.length} retained samples${service.history_truncated ? " · earlier samples discarded" : ""}. Gaps are unknown, not healthy intervals.`, "nx-muted"));
+    }
+    const incidents = Array.isArray(service.incidents) ? service.incidents : [];
+    if (incidents.length) {
+      card.append(element("h3", "Request incidents · not confirmed VPN outages"));
+      const list = element("ul", undefined, "nx-tight");
+      for (const item of incidents.slice(-8)) {
+        const incidentState = item.state === "open" && availabilityState(service) === "unknown" ? "coverage_lost" : item.state;
+        const state = {open: "Open at last observation", resolved: "Resolved by a completed request", coverage_lost: "Coverage lost · recovery unknown"}[incidentState] || "State unknown";
+        list.append(element("li", `${observationTime(item.started_at)} · ${state}${item.resolved_at ? ` · ${observationTime(item.resolved_at)}` : ""}`));
+      }
+      card.append(list);
+      if (service.incidents_truncated || incidents.length > 8) card.append(element("p",
+        "Only recent incidents shown; earlier incidents are outside this view.", "nx-muted"));
+    }
     if (collected && service.reason) card.append(element("p", service.reason, "nx-muted"));
     card.append(element("p", "Saved intent is not evidence of availability, an outage, or an intentionally stopped service.", "nx-muted"));
     $("status-services").append(card);
   }
   $("history-summary").textContent = collected
-    ? "History and incident coverage: not collected. Empty records do not establish an incident-free or available service."
+    ? services.some((service) => service.history?.length)
+      ? "Bounded process-lifetime request samples only. Restart, stale evidence and configuration changes leave unknown gaps; no uptime percentage is inferred."
+      : "History and incident coverage: not collected. Empty records do not establish an incident-free or available service."
     : "Status projection unavailable. No runtime history or incident observations can be shown.";
 }
 async function refresh() {
   invalidateControl();
+  const statusRequestedAt = performance.now();
   const [inventory, configuration, status, control, accounts] = await Promise.all([
     api("/api/inventory").catch((error) => {
       if (error.status === 401) throw error;
@@ -537,6 +602,8 @@ async function refresh() {
   renderAccounts();
   snapshot = configuration;
   statusProjection = status;
+  statusReceivedAt = statusRequestedAt; // Include transport and other projection latency.
+  scheduleDiagnosticsExpiry();
   controlProjection = control;
   controlFresh = Boolean(control);
   configurationConflict = Boolean(control && control.configuration_revision !== configuration.revision);
@@ -816,7 +883,7 @@ $("refresh").addEventListener("click", async () => {
   setBusy(true);
   try {
     await refresh();
-    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; all connectivity remains unverified.");
+    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; this refresh triggered no traffic or qualification.");
   } catch (error) { invalidateControl(); message("Evidence refresh failed. Runtime control is locked until a successful refresh.", true); }
   finally { setBusy(false); }
 });

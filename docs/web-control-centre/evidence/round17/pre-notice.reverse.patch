@@ -1,0 +1,14 @@
+diff --git a/nexus/management/static/app.js b/nexus/management/static/app.js
+index 4715e2f0..6af29c12 100644
+--- a/nexus/management/static/app.js
++++ b/nexus/management/static/app.js
+@@ -886 +886 @@ $("refresh").addEventListener("click", async () => {
+-    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; this refresh triggered no traffic or qualification.");
++    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; all connectivity remains unverified.");
+diff --git a/src/nexus/management/static/app.js b/src/nexus/management/static/app.js
+index 4715e2f0..6af29c12 100644
+--- a/src/nexus/management/static/app.js
++++ b/src/nexus/management/static/app.js
+@@ -886 +886 @@ $("refresh").addEventListener("click", async () => {
+-    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; this refresh triggered no traffic or qualification.");
++    message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; all connectivity remains unverified.");

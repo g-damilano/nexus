@@ -1,0 +1,32 @@
+{
+  "scope": "Independent reviewer replay of the unchanged owned offline counterexample population after the finite-wall-clock fix; synthetic results are not live qualification.",
+  "command": ".venv\\Scripts\\python.exe -P scripts/safe_pytest.py tests/test_service_diagnostics_review.py -oaddopts= -q -ra --tb=short",
+  "python": "3.12.10",
+  "result": {
+    "passed": 25,
+    "failed": 0,
+    "duration_seconds": 6.05,
+    "exit_code": 0,
+    "offline_guard_blocked_events": [],
+    "packaged_imports": "src/nexus",
+    "warning": "pytest_asyncio asyncio_default_fixture_loop_scope unset"
+  },
+  "sha256": {
+    "tests/test_service_diagnostics_review.py": "d5cdec126c184bd137b8489124780f4aa87f25b0717a5da9a8d2686781c89420",
+    "src/nexus/management/diagnostics.py": "dd0a24333ee26f875232337618853dee85f444f76a383c47a1bd10b817297bbf",
+    "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0"
+  },
+  "source_custody": {
+    "owned_test_matches_review_before_source_json": true,
+    "test_and_diagnostics_hashes_unchanged_across_this_replay": true
+  },
+  "finding": {
+    "finite_wall_clock_counterexample": "Resolved by independently replayed unchanged regression test."
+  },
+  "limits": [
+    "Only the owned 25-test population was run; no other test or production file was edited.",
+    "No application server, live VPN, external socket operation or browser qualification performed.",
+    "Incident truncation disclosure was not separately qualified by this replay.",
+    "Native G00 and full G17 remain held; no whole-platform, live-service or human acceptance claim."
+  ]
+}

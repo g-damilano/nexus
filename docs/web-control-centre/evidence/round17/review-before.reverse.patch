@@ -1,0 +1,20 @@
+--- a/src/nexus/management/diagnostics.py
++++ b/src/nexus/management/diagnostics.py
+@@ -90 +90 @@
+-            record = dict(history=deque(maxlen=self.MAX_HISTORY), incidents_dropped=0,
++            record = dict(history=deque(maxlen=self.MAX_HISTORY),
+@@ -116,2 +115,0 @@
+-                if len(incidents) == self.MAX_INCIDENTS:
+-                    record["incidents_dropped"] += 1
+@@ -129,2 +127 @@
+-                      incidents_truncated=False,
+-                      reason="No retained bound live runtime request observations are available.")
++                      reason="No bound live runtime request observations have been collected.")
+@@ -140 +136,0 @@
+-            wall = self.clock()
+@@ -148,2 +144 @@
+-                     and type(wall) in (int, float) and math.isfinite(wall)
+-                     and wall >= event["observed_at"])
++                     and self.clock() >= event["observed_at"])
+@@ -156 +150,0 @@
+-                      incidents_truncated=record["incidents_dropped"] > 0,

@@ -45,6 +45,7 @@ class ProxyController(BaseController):
         active_service_ids: Optional[set[str]] = None,
         ingress_port: Optional[int] = None,
         redistribution_selector: Optional[Callable[[Sequence[int]], int]] = None,
+        outcome_observer=None,
         dry_run: bool = True,
     ) -> None:
         super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
@@ -80,6 +81,7 @@ class ProxyController(BaseController):
             self._port_redistribution,
         )
         self._ingress_port = ingress_port
+        self._outcome_observer = outcome_observer
         self.transaction_executor = TransactionExecutor(dry_run=dry_run)
         self.transaction_executor.set_connection_controller_factory(self._connection_controller_for_transaction)
         self.transaction_controller = TransactionController(
@@ -439,7 +441,26 @@ class ProxyController(BaseController):
 
     async def execute_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         transaction_id = transaction.get("transaction_id", "-")
-        result = await self.proxy_executor.execute_transaction(transaction)
+        complete = None
+        try:
+            if self._outcome_observer is not None:
+                complete = self._outcome_observer(self, transaction)
+        except Exception:
+            pass  # Diagnostics must never gate or change canonical dispatch.
+        try:
+            result = await self.proxy_executor.execute_transaction(transaction)
+        except Exception:
+            if complete is not None:
+                try:
+                    complete(failed=True)
+                except Exception:
+                    pass
+            raise
+        if complete is not None:
+            try:
+                complete(result)
+            except Exception:
+                pass
         transaction.setdefault("history", []).append(
             {
                 "stage": "proxy.execute",

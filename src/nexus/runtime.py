@@ -452,6 +452,7 @@ class NexusRuntime:
             service_controllers=self._service_connection_controllers,
             active_service_ids=self._managed_active_service_ids if self._managed_mode else None,
             ingress_port=port,
+            outcome_observer=getattr(self, "_diagnostic_observer", None),
             dry_run=self.dry_run,
         )
 

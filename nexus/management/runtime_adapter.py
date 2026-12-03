@@ -29,6 +29,9 @@ class RuntimeServiceAdapter:
         self.runtime = runtime
         self.configuration_revision = configuration_revision
         self.allow_managed_auth = allow_managed_auth
+        from .diagnostics import ServiceDiagnostics
+        self.diagnostics = ServiceDiagnostics(self)
+        runtime._diagnostic_observer = self.diagnostics.begin
 
     @property
     def scope(self) -> str:
