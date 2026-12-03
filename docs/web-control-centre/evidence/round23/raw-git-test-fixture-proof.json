@@ -1,0 +1,23 @@
+{
+  "test_image": "sha256:f4742746ed8fe4e95d1dd9145db3ae40d27b2ac3bf5a96f5a32fe760566fe7a1",
+  "fixture_files_verified_exact_raw_Git": 1393,
+  "test_module_count": 84,
+  "all_fixture_files_exact_raw_Git": true,
+  "test_container_exit": 1,
+  "hardening": {
+    "ReadonlyRootfs": true,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "NetworkMode": "none",
+    "Memory": 1073741824,
+    "PidsLimit": 128,
+    "Tmpfs": {
+      "/tmp": "rw,noexec,nosuid,size=512m"
+    }
+  },
+  "uid_gid": "10001:10001"
+}
