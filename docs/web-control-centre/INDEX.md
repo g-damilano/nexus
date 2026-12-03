@@ -1,5 +1,14 @@
 # Recoverable development index
 
+**Minimum actual first-access IO:** [fresh masked-read/consumption journey](first-access-actual-io-v1.md).
+Owner `882ea619` integrated unchanged as `a3baed4d`; source remains repaired d3.
+Production masked read passes on fresh18792; separate qualifier login200,
+protected GET200/reuse401, then helper reports consumed code unavailable.
+One Start/one Stop; exact new container stopped, volume/bridge retained. No
+actual-code capture/export, browser or clipboard. Producer actual-IO scope only;
+ordinary installation/human/expiry/race/stall/latest-image/native/live holds remain.
+This is separate from Stage06 candidate and its pending independent review.
+
 **Stage06 candidate1 functional increment:** [contextual library/account handoff](ux-stage06-candidate1-20261203.md).
 Separate tasks, explicit reviewed account target and secret-clearing return are
 implemented; producer776 source/1194 installed and affected tasks pass.
