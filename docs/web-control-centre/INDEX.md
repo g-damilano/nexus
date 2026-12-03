@@ -1,5 +1,15 @@
 # Recoverable development index
 
+**Graphical fresh creation — early candidate:** [source and first proofs](graphical-creation-candidate-v1.md).
+Owner `eabd6602` integrated unchanged as `50741fbd`. Double-click local G: bundle
+entry reuses the existing creator, fixed033 image and source authority; no normal
+actor CLI/Python within that candidate. Four early groups pass, including bounded
+dual-pipe overflow and mocked Form one-shot/pending Close16ms/custody. No actual
+Docker/port/token/browser operation. Independent review/broader faults/WSH/
+actual creation/distribution trust/ordinary installation remain held. After
+consent cancellation is explicitly deferred; existing exact-owned failure Stop
+is preserved, not suppressed. No application/core/first-access bytes changed.
+
 **Stage06 scoped qualification:** [contextual single-file library/accounts](ux-stage06-qualified-20261203.md).
 L01/L02 pass independent checks and actual stale-row boundary; L03 remains held.
 Full2493 pass/one unchanged known failure retains all2481 prior outcomes plus18.
