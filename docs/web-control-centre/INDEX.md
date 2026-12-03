@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**Stage05 qualified scoped outcome:** [conflict/uncertain-save recovery](ux-stage05-qualified-20261203.md).
+R01–R07 pass named independent/combined scopes; final raw full2475 pass/one
+unchanged known failure preserves all2408 prior outcomes plus73. Actual Docker
+proof-aware mixed create/edit and genuine100/200% focused editor/library pass.
+External ABA/native/human/ordinary-install/live and stages06–09 remain separate.
+
 **Stage05 independent repair checkpoint:** [composite recovery review](ux-stage05-independent-repair-20261203.md).
 Candidate5 closes the observed final-CAS continuity gap in3 actual affected
 installed scenarios; seven unaffected candidate4 outcomes retain their cohorts.

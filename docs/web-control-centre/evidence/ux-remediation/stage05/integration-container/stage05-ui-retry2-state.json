@@ -1,0 +1,74 @@
+{
+  "scope": "Stage05 installed Docker GUI desired intent; synthetic only",
+  "source_commit": "67b5f5058bf2cf9ec41d20abe05012e50a4bcbd8",
+  "image": "sha256:161f145d703aa820656a8041949f4f240b461e9e9fddcf59c61ba54a17c26249",
+  "outcome": "PASS",
+  "phase": "complete",
+  "runtime_applied": false,
+  "protected_state_and_old_services_preserved": true,
+  "persisted_service": {
+    "service_id": "service-1",
+    "port": 8001,
+    "endpoint_ids": [
+      "Qualification:endpoint",
+      "Secondary:secondary"
+    ],
+    "desired_revision": 2
+  },
+  "actual_http_mutations": [
+    {
+      "method": "POST",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "68fe2ac5837eccbf10bccad34d59ec27edaa908fb5fc9a04ce40c27c1108d6db",
+        "service_id": "service-1",
+        "port": 8000,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*",
+        "expected_incarnation": null
+      },
+      "raw_keys": [
+        "endpoint_ids",
+        "expected_incarnation",
+        "expected_revision",
+        "port",
+        "region",
+        "service_id"
+      ],
+      "protocol": "incarnation-v1",
+      "original_proof_matches": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "c293db9e6914aa2ffba3c37d3097c621237a57ab6b184852c06f41cf749f6270",
+        "service_id": "service-1",
+        "port": 8001,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*",
+        "expected_incarnation": "7e32320f043149ce860c3fc342df172b"
+      },
+      "raw_keys": [
+        "endpoint_ids",
+        "expected_incarnation",
+        "expected_revision",
+        "port",
+        "region",
+        "service_id"
+      ],
+      "protocol": "incarnation-v1",
+      "original_proof_matches": true
+    }
+  ],
+  "actual_browser_zoom_200": "PASS_SCOPED",
+  "report": "G:\\NexusQualification\\stage02-combined-963aeb90ad1c\\AppData\\Temp\\opencode\\stage05-create-edit-retry2\\ui-report.json"
+}

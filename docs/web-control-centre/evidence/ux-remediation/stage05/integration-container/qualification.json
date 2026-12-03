@@ -1,0 +1,23 @@
+{
+  "outcome": "PASS_SCOPED",
+  "source_commit": "67b5f5058bf2cf9ec41d20abe05012e50a4bcbd8",
+  "image": "sha256:161f145d703aa820656a8041949f4f240b461e9e9fddcf59c61ba54a17c26249",
+  "wheel_sha256": "445aa66734bd703b8ea9218d61392af9921e089c433a4c86ec66c3acec869855",
+  "base_image": "sha256:0ffe213f7b337edc40c490acece455d5efe87f70fc93db2a74c52510dfbdebfa",
+  "offline_derivative_only": true,
+  "actual_ui": "actual-ui.json",
+  "focused_zoom": "focused-zoom.json",
+  "all_92_and_all_5_before_after": true,
+  "driver_oracle_controls": "1 positive and6 negative PASS before actual run",
+  "retained_failures": [
+    "First background1-second harness commands terminated before execution pointers; no test result inferred",
+    "First full run120-second harness interruption: partial log retained, no result",
+    "First UI asset oracle used CRLF working hash, correctly failed before mutation",
+    "Retry duplicate profile import returned409; no claim of unchanged import",
+    "Final retry readonly exact profile digest and inventory verified, no import request"
+  ],
+  "interrupted_full": "G:/NexusQualification/stage05-raw-full-04ffc40646f9",
+  "complete_full": "G:/NexusQualification/stage05-raw-full-414aa816b8fd",
+  "no_live_vpn": true,
+  "resources": "Exact-owned management-only loopback18791 synthetic lab retained; no deletion or earlier lab access"
+}
