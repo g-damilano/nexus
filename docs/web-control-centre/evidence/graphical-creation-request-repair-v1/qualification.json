@@ -1,0 +1,455 @@
+{
+  "outcome": "PASS_SCOPED_REQUEST_MOCKED_PREFLIGHT_CA_GUI_01_HELD",
+  "base": "3dd2fef8e8cb8d9312360556b425cc89dbeaf3d4",
+  "package": {
+    "base": "3dd2fef8e8cb8d9312360556b425cc89dbeaf3d4",
+    "directory": "G:\\NexusQualification\\creation-request-repair-private-v1\\package-v1\\Create Nexus",
+    "archive": "G:\\NexusQualification\\creation-request-repair-private-v1\\package-v1\\Create Nexus source.zip",
+    "zip_sha256": "df8b0e4718cf3880c616239ea1aa176224ab5595202f6bb2620a6dd179a7a32d",
+    "manifest_sha256": "b03dd0275a6c7e5c82057412ed6a8d8ef627fce219cb8277fef1525857090b9d",
+    "source": {
+      "CreateNexus.ps1": {
+        "path": "scripts/creation-v1/CreateNexus.ps1",
+        "blob": "f881978aed36deebef4024b86fba63853e497f91",
+        "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+      },
+      "CreationLibrary.ps1": {
+        "path": "scripts/creation-v1/CreationLibrary.ps1",
+        "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+        "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+      },
+      "CreationNative.cs": {
+        "path": "scripts/creation-v1/CreationNative.cs",
+        "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+        "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+      },
+      "CreationChecks.ps1": {
+        "path": "scripts/creation-v1/CreationChecks.ps1",
+        "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+        "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+      },
+      "LaunchCreate.vbs": {
+        "path": "scripts/creation-v1/LaunchCreate.vbs",
+        "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+        "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+      },
+      "FirstAccess.ps1": {
+        "path": "scripts/first-access-v1/FirstAccess.ps1",
+        "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+        "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+      },
+      "NativeFirstAccess.cs": {
+        "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+        "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+        "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+      },
+      "New-FirstAccessCandidate.ps1": {
+        "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+        "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+        "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+      },
+      "LaunchFirstAccess.vbs": {
+        "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+        "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+        "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+      },
+      "Manage-NexusManagementCandidate.ps1": {
+        "path": "scripts/Manage-NexusManagementCandidate.ps1",
+        "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+        "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+      },
+      "Start-NexusManagementCandidate.ps1": {
+        "path": "scripts/Start-NexusManagementCandidate.ps1",
+        "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+        "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+      },
+      "tokens.css": {
+        "path": "docs/web-control-centre/design-system/tokens.css",
+        "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+        "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "nexus-mark.svg": {
+        "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+        "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+        "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    }
+  },
+  "source_tests": {
+    "scripts/creation-v1/CreationChecks.ps1": {
+      "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3",
+      "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272"
+    },
+    "tests/creation_callback_scope.ps1": {
+      "sha256": "448cf83445d677d173731fcfab31a9c9055460e2ba7bf76d8ec87f89ff20b76d",
+      "blob": "331a26649781888a256869dc0183151dda19b9be"
+    },
+    "tests/creation_candidate_preflight.ps1": {
+      "sha256": "dc49909b11067e533904e130e3dc84b4ae75c729ed8cc66480eae0f4f090be67",
+      "blob": "0db13c991ed48d5fae4d3d3d8c9b79046b439582"
+    },
+    "scripts/package_creation_candidate.py": {
+      "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+      "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+    },
+    "tests/creation_checks_request_shadow.ps1": {
+      "sha256": "99bca32078d29461904e79158f913c0b04f53b3675fd2cf4475028ca143c42d8",
+      "blob": "421a95e02bfefc497cf0819caa04eea1b7f39e17"
+    },
+    "tests/creation_candidate_gui_broader.ps1": {
+      "sha256": "ad2537439101f986556fd36396967b2e01b49d69e2e8ace9c57197f3c92d0671",
+      "blob": "90dba5dbcece9283d0fdf360a7a73f6d31fdcaf8"
+    }
+  },
+  "freeze_LF_flags": [
+    "core.autocrlf=false",
+    "core.eol=lf"
+  ],
+  "freeze_states_before_execution": [
+    "FROZEN_UNEXECUTED",
+    "FROZEN_UNEXECUTED",
+    "FROZEN_UNEXECUTED",
+    "FROZEN_UNEXECUTED"
+  ],
+  "prior_test_source_identities": [
+    {
+      "scripts/creation-v1/CreationChecks.ps1": {
+        "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3",
+        "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272"
+      },
+      "tests/creation_callback_scope.ps1": {
+        "sha256": "fa243d443b542a018e71266c5aa1043872a9bacd8dcbe57888ccf2bb50e1e395",
+        "blob": "4c026f5baf5cc8dca8a7345472132942ba65a96a"
+      },
+      "tests/creation_candidate_preflight.ps1": {
+        "sha256": "dc49909b11067e533904e130e3dc84b4ae75c729ed8cc66480eae0f4f090be67",
+        "blob": "0db13c991ed48d5fae4d3d3d8c9b79046b439582"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      },
+      "tests/creation_checks_request_shadow.ps1": {
+        "sha256": "99bca32078d29461904e79158f913c0b04f53b3675fd2cf4475028ca143c42d8",
+        "blob": "421a95e02bfefc497cf0819caa04eea1b7f39e17"
+      }
+    },
+    {
+      "scripts/creation-v1/CreationChecks.ps1": {
+        "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3",
+        "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272"
+      },
+      "tests/creation_callback_scope.ps1": {
+        "sha256": "8768a6ef1f38b152c1d83d40ce951899ce6b23614e674d715a08663da1f20e19",
+        "blob": "c991cd4a8de66b0cc08e5ddffe3da0f840579c7f"
+      },
+      "tests/creation_candidate_preflight.ps1": {
+        "sha256": "dc49909b11067e533904e130e3dc84b4ae75c729ed8cc66480eae0f4f090be67",
+        "blob": "0db13c991ed48d5fae4d3d3d8c9b79046b439582"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      },
+      "tests/creation_checks_request_shadow.ps1": {
+        "sha256": "99bca32078d29461904e79158f913c0b04f53b3675fd2cf4475028ca143c42d8",
+        "blob": "421a95e02bfefc497cf0819caa04eea1b7f39e17"
+      },
+      "tests/creation_candidate_gui_broader.ps1": {
+        "sha256": "ad2537439101f986556fd36396967b2e01b49d69e2e8ace9c57197f3c92d0671",
+        "blob": "90dba5dbcece9283d0fdf360a7a73f6d31fdcaf8"
+      }
+    },
+    {
+      "scripts/creation-v1/CreationChecks.ps1": {
+        "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3",
+        "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272"
+      },
+      "tests/creation_callback_scope.ps1": {
+        "sha256": "1ee21f520c8945c7aea289a5aa2601a19756d3c0fb26f5f6f14665751adcd3d5",
+        "blob": "8f19e7a253f422111b66ceba184c97a1b002ab3b"
+      },
+      "tests/creation_candidate_preflight.ps1": {
+        "sha256": "dc49909b11067e533904e130e3dc84b4ae75c729ed8cc66480eae0f4f090be67",
+        "blob": "0db13c991ed48d5fae4d3d3d8c9b79046b439582"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      },
+      "tests/creation_checks_request_shadow.ps1": {
+        "sha256": "99bca32078d29461904e79158f913c0b04f53b3675fd2cf4475028ca143c42d8",
+        "blob": "421a95e02bfefc497cf0819caa04eea1b7f39e17"
+      },
+      "tests/creation_candidate_gui_broader.ps1": {
+        "sha256": "ad2537439101f986556fd36396967b2e01b49d69e2e8ace9c57197f3c92d0671",
+        "blob": "90dba5dbcece9283d0fdf360a7a73f6d31fdcaf8"
+      }
+    }
+  ],
+  "original_shadow_oracle_unchanged": {
+    "outcome": "REPRODUCED_ADAPTER_REQUEST_SHADOW",
+    "source_repair": "NOT_APPLIED; awaiting separate parent authority",
+    "after": {
+      "instance": "",
+      "port": 8765
+    },
+    "before": {
+      "instance": "nexus-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "port": 25435
+    },
+    "resulting_container_name": "-management",
+    "actual_Docker_HTTP_socket_token_browser_clipboard_calls": 0
+  },
+  "shadow_oracle_static_repair_label": "Historical unchanged output, not current adapter repair status",
+  "affected_preflight": {
+    "outcome": "PASS_SCOPED_MOCKED_PREFLIGHT",
+    "generated_source_sha256": {
+      "existing\\body.ps1": "7f58e90c1568f3c0e29f4931804124482198bc7b6bcba0b24503cb699bd76a5f",
+      "dependency\\body.ps1": "7f58e90c1568f3c0e29f4931804124482198bc7b6bcba0b24503cb699bd76a5f",
+      "nominal\\body.ps1": "7f58e90c1568f3c0e29f4931804124482198bc7b6bcba0b24503cb699bd76a5f",
+      "nominal\\CreationChecks.ps1": "03451fdb737a9d2a1e571d583406028869ef2e043338d0e0867fe4b3a829263c",
+      "context\\CreationChecks.ps1": "24471aa337ccfe7ce85d170342384e713a292e286c596b58dc0b789f245a3b29",
+      "context\\body.ps1": "7f58e90c1568f3c0e29f4931804124482198bc7b6bcba0b24503cb699bd76a5f",
+      "storage\\body.ps1": "7f58e90c1568f3c0e29f4931804124482198bc7b6bcba0b24503cb699bd76a5f",
+      "dependency\\CreationChecks.ps1": "96ca59701c41f4dd7ec17f46cf66603efd1b40b7fd1795438d7564e151271c05",
+      "existing\\CreationChecks.ps1": "40f8ff85c2c3e2a7a5b54e160fd8ae6eacc60e2206a19e50d8b21da25eb7b42a",
+      "occupied\\body.ps1": "7f58e90c1568f3c0e29f4931804124482198bc7b6bcba0b24503cb699bd76a5f",
+      "storage\\CreationChecks.ps1": "6bc317183adc52b6aa82db2b1216515edbe33500259bc018e1628d0cce4b71dd",
+      "occupied\\CreationChecks.ps1": "087b0a1839db37ab8656f48ffc565b2ca3a57cd59fa81930ddee2479e6b654d1"
+    },
+    "scope": "Original CreationChecks preflight control flow plus test-local root and dependency/storage/query/name/port seams; no real prerequisite qualification",
+    "actual_Docker_HTTP_port_binding_token_browser_clipboard": 0,
+    "results": [
+      {
+        "facts": {
+          "storage_checks": 1,
+          "mock_checked_queries": 3,
+          "mock_name_inspections": 3,
+          "mock_port_checks": 1,
+          "denied_calls": 0,
+          "actual_state_calls": 0,
+          "actual_socket_calls": 0
+        },
+        "case": "nominal",
+        "fixed_outcome": "PREFLIGHT_READY",
+        "pass": true
+      },
+      {
+        "facts": {
+          "storage_checks": 0,
+          "mock_checked_queries": 0,
+          "mock_name_inspections": 0,
+          "mock_port_checks": 0,
+          "denied_calls": 0,
+          "actual_state_calls": 0,
+          "actual_socket_calls": 0
+        },
+        "case": "dependency",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "facts": {
+          "storage_checks": 1,
+          "mock_checked_queries": 0,
+          "mock_name_inspections": 0,
+          "mock_port_checks": 0,
+          "denied_calls": 0,
+          "actual_state_calls": 0,
+          "actual_socket_calls": 0
+        },
+        "case": "storage",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "facts": {
+          "storage_checks": 1,
+          "mock_checked_queries": 1,
+          "mock_name_inspections": 0,
+          "mock_port_checks": 0,
+          "denied_calls": 0,
+          "actual_state_calls": 0,
+          "actual_socket_calls": 0
+        },
+        "case": "context",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "facts": {
+          "storage_checks": 1,
+          "mock_checked_queries": 3,
+          "mock_name_inspections": 1,
+          "mock_port_checks": 0,
+          "denied_calls": 0,
+          "actual_state_calls": 0,
+          "actual_socket_calls": 0
+        },
+        "case": "existing",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "facts": {
+          "storage_checks": 1,
+          "mock_checked_queries": 3,
+          "mock_name_inspections": 3,
+          "mock_port_checks": 1,
+          "denied_calls": 0,
+          "actual_state_calls": 0,
+          "actual_socket_calls": 0
+        },
+        "case": "occupied",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      }
+    ]
+  },
+  "scope_phase_observations": {
+    "scope-v1/File/result.json": {
+      "fully_qualified_error_id": "scope_fixture_barrier",
+      "actual_native_Docker_socket_token_browser_clipboard_calls": 0,
+      "parameter_presence": [
+        true,
+        true,
+        true
+      ],
+      "real_desktop_gate_bypassed": false,
+      "original_form_visible": true,
+      "command_presence": {
+        "Start-CreationChild": true,
+        "Get-CreationInput": true,
+        "Get-CreationColor": true
+      },
+      "exception_type": "System.Management.Automation.RuntimeException",
+      "phase": "factory_barrier"
+    },
+    "scope-v1/DotFunction/result.json": {
+      "fully_qualified_error_id": "scope_fixture_barrier",
+      "actual_native_Docker_socket_token_browser_clipboard_calls": 0,
+      "parameter_presence": [
+        true,
+        true,
+        true
+      ],
+      "real_desktop_gate_bypassed": false,
+      "original_form_visible": true,
+      "command_presence": {
+        "Start-CreationChild": true,
+        "Get-CreationInput": true,
+        "Get-CreationColor": true
+      },
+      "exception_type": "System.Management.Automation.RuntimeException",
+      "phase": "factory_barrier"
+    },
+    "scope-v2/broader-run/scope-result.json": {
+      "command_presence": {
+        "Start-CreationChild": true,
+        "Get-CreationInput": true,
+        "Get-CreationColor": true
+      },
+      "parameter_presence": [
+        true,
+        true,
+        true
+      ],
+      "fully_qualified_error_id": "scope_fixture_barrier",
+      "exception_type": "System.Management.Automation.RuntimeException",
+      "phase": "factory_barrier",
+      "factory_is_test_mock": true
+    },
+    "scope-v3/broader-run/scope-result.json": {
+      "phase": "mock_factory_returned",
+      "factory_is_test_mock": true,
+      "parameter_presence": [
+        true,
+        true,
+        true
+      ],
+      "command_presence": {
+        "Start-CreationChild": true,
+        "Get-CreationInput": true,
+        "Get-CreationColor": true
+      }
+    },
+    "scope-v4/File/result.json": {
+      "actual_native_Docker_socket_token_browser_clipboard_calls": 0,
+      "exception_type": "System.Management.Automation.RuntimeException",
+      "fully_qualified_error_id": "scope_fixture_barrier",
+      "factory_is_test_mock": false,
+      "phase": "factory_barrier",
+      "command_presence": {
+        "Start-CreationChild": true,
+        "Get-CreationInput": true,
+        "Get-CreationColor": true
+      },
+      "parameter_presence": [
+        true,
+        true,
+        true
+      ],
+      "real_desktop_gate_bypassed": false,
+      "original_form_visible": true
+    },
+    "scope-v4/broader-run/scope-result.json": {
+      "command_presence": {
+        "Start-CreationChild": true,
+        "Get-CreationInput": true,
+        "Get-CreationColor": true
+      },
+      "parameter_presence": [
+        true,
+        true,
+        true
+      ],
+      "fully_qualified_error_id": "scope_fixture_barrier",
+      "exception_type": "System.Management.Automation.RuntimeException",
+      "phase": "factory_barrier",
+      "factory_is_test_mock": true
+    }
+  },
+  "generated_entries_before_execution_sha256": {
+    "scope-v1": {
+      "File\\entry.ps1": "a681bac2c9555326ea9cb796dab0913bffea520f7a280173e3538804ed9ab7b9",
+      "DotFunction\\entry.ps1": "e7643c47b60d00d1578e541b211c612fa39d492799f515d3f19959469a9cca9e"
+    },
+    "scope-v2": {
+      "File\\entry.ps1": "f6ef030df7e5b1e593045c15002ceda0c6889b6821a0e65120f783fab42e9405",
+      "BroaderHarness\\entry.ps1": "c179c32d2c0f38daf7ee0fd835ec4bec640bc2c1efbe131130edf59b8ae1194e",
+      "DotFunction\\entry.ps1": "9baa85cf47970c650b4006f81c94c1c307cf4cfeef3ef84490da65999e658416"
+    },
+    "scope-v3": {
+      "File\\entry.ps1": "ac41a996b219d7e70433ccda505364749688340a3b933843be17d6238da3a4ee",
+      "BroaderHarness\\entry.ps1": "a277e0c6444e5a19de110082578591491bae95a0ca2e9a93250a5696dbedd607",
+      "DotFunction\\entry.ps1": "e782c073bc742bd00b358080f87e4b1fd472195e9d36c65cce382dd584f3c255"
+    },
+    "scope-v4": {
+      "File\\entry.ps1": "d36e78fc0928f96ad069f32e458ceabe51e33ca372a05319b38b29ce25913fa8",
+      "BroaderHarness\\entry.ps1": "af578db95bed336486cc2dd4cf06af49708bf8a52294461fbf4a8ce0483c8503",
+      "DotFunction\\entry.ps1": "8b33b64d9bfb88fa4b16457958c98ed34ca53b32bac2bc3e23fc048ab83b5ec7"
+    }
+  },
+  "only_source_delta": "CreationChecks private request preservation before imports, exact validation and post-import uses",
+  "other12_payloads_unchanged": true,
+  "preflight_name_guard": "UNCHANGED; requested-port25433 guard added, not weakened",
+  "function_lookup": "No current production gap reproduced; original historical blocked-admission cause unresolved",
+  "no_lookup_priming_before_input_in_v4": true,
+  "recognized_mock_factory_phase": {
+    "native_nonsecret_fixture_preflight_children": 1,
+    "Create": 0,
+    "immediate_preconsent_Close": true,
+    "exit1": "Original full GUI oracle intentionally unmet in phase diagnostic"
+  },
+  "CA_GUI_01": "Original fault/assertions preserved; no new fault replay credit",
+  "actual_Docker_HTTP_socket_port_token_login_browser_clipboard_calls": 0,
+  "inherited_not_replayed": [
+    "18 native/manifest groups",
+    "independent2 native custody faults"
+  ],
+  "private_root": "G:\\NexusQualification\\creation-request-repair-private-v1",
+  "raw_error_objects_messages_stacks_or_host_logs_published": false,
+  "next": "Review early request fix and callback phase scope; original emergency proof then affected GUI/WSH before actual creation gate",
+  "actual_creation_and_human_shipping_installation_distribution_live_native_full_product": "HELD"
+}
