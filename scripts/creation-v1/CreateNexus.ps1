@@ -158,7 +158,10 @@ function Show-CreationCandidate {
         $form.Add_Shown({[void]$fields.Label.Focus();$timer.Start()}.GetNewClosure())
         # Do not dispose controls/timer or abandon references on an unexpected
         # modal return while any child remains owned.
-        do{[void]$form.ShowDialog()}while($state.Job -or [NexusCreationV1.Child]::CustodyCount -gt 0)
+        [void]$form.ShowDialog()
+        if($state.Job -or [NexusCreationV1.Child]::CustodyCount -gt 0){
+            throw 'creation_modal_custody_unavailable'
+        }
     }finally{
         # A failing modal must not leave callbacks initiating follow-on work
         # behind the visible emergency-custody form. Child ownership stays in
