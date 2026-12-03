@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**A01 canonical installed candidate1:** [raw2819/all92/all5 custody and review boundary](a01-blocker-artifact-v1.md).
+Wheel7e84af63 is bound to sourcef182380e; only app.js differs from the preceding
+A05 package. Independent paired review pending, no A01 acceptance yet.
+**Creation:** [qualifier report boundary and exact host cleanup](creation-emergency-report-boundary-20261204.md).
+Phase continuation narrows nonreturn to test JSON/write, not product disposal;
+original assertions/report completion still held. Pure file diagnosis and
+conditional input-read-only test correction approved, actual creation CLOSED.
+
 **A01 bounded composition candidate:** [baseline, renderer scope and holds](a01-blocker-composition-candidate-v1.md).
 Independent NO_CHANGE210 critical facts pass;39 composition checks fail,
 six strict controls pass. Candidate shares canonical visible explanations by
