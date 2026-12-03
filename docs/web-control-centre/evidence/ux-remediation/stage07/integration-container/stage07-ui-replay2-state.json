@@ -1,0 +1,74 @@
+{
+  "scope": "Stage07 installed Docker GUI desired intent; synthetic only",
+  "source_commit": "a033942af48a89038035368a77144cbd6ee51ffc",
+  "image": "sha256:7c924df405bfa64499f50c154c855bf597948b45b0f1277bf62a8a4c2b3a63ce",
+  "outcome": "PASS",
+  "phase": "complete",
+  "runtime_applied": false,
+  "protected_state_and_old_services_preserved": true,
+  "persisted_service": {
+    "service_id": "service-1",
+    "port": 8001,
+    "endpoint_ids": [
+      "Qualification:endpoint",
+      "Secondary:secondary"
+    ],
+    "desired_revision": 2
+  },
+  "actual_http_mutations": [
+    {
+      "method": "POST",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "<WITHHELD_CONFIG_REVISION_CREATE>",
+        "service_id": "service-1",
+        "port": 8000,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*",
+        "expected_incarnation": null
+      },
+      "raw_keys": [
+        "endpoint_ids",
+        "expected_incarnation",
+        "expected_revision",
+        "port",
+        "region",
+        "service_id"
+      ],
+      "protocol": "incarnation-v1",
+      "original_proof_matches": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "<WITHHELD_CONFIG_REVISION_EDIT>",
+        "service_id": "service-1",
+        "port": 8001,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*",
+        "expected_incarnation": "<WITHHELD_INCARNATION>"
+      },
+      "raw_keys": [
+        "endpoint_ids",
+        "expected_incarnation",
+        "expected_revision",
+        "port",
+        "region",
+        "service_id"
+      ],
+      "protocol": "incarnation-v1",
+      "original_proof_matches": true
+    }
+  ],
+  "actual_browser_zoom_200": "PASS_SCOPED",
+  "report": "G:\\NexusQualification\\stage02-combined-f986729c5fb4\\AppData\\Temp\\opencode\\stage07-create-edit-replay2\\ui-report.json"
+}

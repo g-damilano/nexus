@@ -1,0 +1,160 @@
+{
+  "scope": "Initial navigation only; no login or mutation",
+  "origin": "http://127.0.0.1:18794",
+  "events": [
+    {
+      "method": "Page.frameStartedNavigating"
+    },
+    {
+      "method": "Page.frameStartedLoading"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    },
+    {
+      "method": "Page.frameNavigated"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    },
+    {
+      "method": "Page.domContentEventFired"
+    },
+    {
+      "method": "Page.loadEventFired"
+    },
+    {
+      "method": "Page.frameStoppedLoading"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "same_origin": true
+    }
+  ],
+  "replies": [
+    {
+      "id": 1,
+      "error": false
+    },
+    {
+      "id": 2,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 3,
+      "error": false
+    },
+    {
+      "id": 4,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 5,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 6,
+      "error": false
+    },
+    {
+      "id": 7,
+      "error": false
+    },
+    {
+      "id": 0,
+      "error": false
+    },
+    {
+      "id": 8,
+      "error": false
+    }
+  ],
+  "outcome": "PASS_INITIAL_NAVIGATION",
+  "http": [
+    {
+      "path": "/health",
+      "status": 200,
+      "sha256": "78fa8205c280d4ab3da93e502825d8a0c8483839d56bdfc2b18992ffb9e7f28a"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c"
+    }
+  ],
+  "commands": [
+    "Fetch.enable",
+    "Page.enable",
+    "Page.navigate",
+    "Fetch.continueRequest",
+    "Runtime.evaluate",
+    "Runtime.evaluate",
+    "Fetch.continueRequest",
+    "Fetch.continueRequest",
+    "Fetch.continueRequest",
+    "Fetch.continueRequest",
+    "Fetch.continueRequest",
+    "Runtime.evaluate",
+    "Fetch.continueRequest",
+    "Runtime.evaluate",
+    "Runtime.evaluate",
+    "Fetch.continueRequest"
+  ],
+  "navigate": {
+    "frameId": "BD795688E2A85A003715E74BFBFC2DFA",
+    "loaderId": "775071AEA3D38B4B073CB6C62EA95EC9",
+    "isDownload": false
+  },
+  "blocked": 0,
+  "owned_browser_exit": 1
+}

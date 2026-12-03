@@ -1,0 +1,53 @@
+{
+  "scope": "Per-node outcome preservation, frozen cohorts only",
+  "prior_source": "7f1bb6cef8744a7af7fd0737f043970fb83665e5",
+  "current_source": "a033942af48a89038035368a77144cbd6ee51ffc",
+  "prior_selected": 2499,
+  "current_selected": 2511,
+  "unchanged_prior_outcomes": 2499,
+  "missing_prior": [],
+  "changed_prior": {},
+  "added_nodes": [
+    "tests/test_management_status_workspace.py::test_contextual_status_navigation_never_sends_plan_action_or_creates_editor",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[0]",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[1]",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[False]",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[None]",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad5]",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad6]",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[true]",
+    "tests/test_management_status_workspace.py::test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control",
+    "tests/test_management_status_workspace.py::test_original_baseline_false_facts_remain_collectible_not_acceptance",
+    "tests/test_management_status_workspace.py::test_recovery_uses_existing_controls_and_explicit_focused_native_tasks",
+    "tests/test_management_status_workspace.py::test_status_aggregate_reuses_bound_service_presentation_not_raw_status_health"
+  ],
+  "added_outcomes": {
+    "tests/test_management_status_workspace.py::test_contextual_status_navigation_never_sends_plan_action_or_creates_editor": "PASSED",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[0]": "PASSED",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[1]": "PASSED",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[False]": "PASSED",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[None]": "PASSED",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad5]": "PASSED",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad6]": "PASSED",
+    "tests/test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[true]": "PASSED",
+    "tests/test_management_status_workspace.py::test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control": "PASSED",
+    "tests/test_management_status_workspace.py::test_original_baseline_false_facts_remain_collectible_not_acceptance": "PASSED",
+    "tests/test_management_status_workspace.py::test_recovery_uses_existing_controls_and_explicit_focused_native_tasks": "PASSED",
+    "tests/test_management_status_workspace.py::test_status_aggregate_reuses_bound_service_presentation_not_raw_status_health": "PASSED"
+  },
+  "status": "PASS_PRESERVATION_WITH_KNOWN_FAILURE",
+  "known_failure": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface",
+  "comparison_initial_failure": "Literal IDs differ in two collection-time float parameters; original test source bytes equal; exact narrowly specified normalization only, no production/test/oracle change",
+  "normalization_pattern": "^(tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked\\[(?:checked_at|expires_at))-\\d+\\.\\d+(-qualification_stale\\])$",
+  "exact_normalized_ids_by_cohort": [
+    {
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796332690.4268813-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-<COLLECTION_TIME_OFFSET>-qualification_stale]",
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796330690.4268813-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-<COLLECTION_TIME_OFFSET>-qualification_stale]"
+    },
+    {
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796337756.5695121-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-<COLLECTION_TIME_OFFSET>-qualification_stale]",
+      "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796335756.5695121-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-<COLLECTION_TIME_OFFSET>-qualification_stale]"
+    }
+  ],
+  "unchanged_dynamic_parameter_test_sha256": "b479a60f46f8d05e800c0d202da19fa82297003a38bdd534536f6c6ee5fd38b1"
+}

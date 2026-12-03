@@ -1,0 +1,2190 @@
+{
+  "disposition": "D01 PASS_SCOPED; D02 PASS_SCOPED_HONEST_DISCLOSURE; D03 PASS_SCOPED; D04 PASS_SCOPED",
+  "application": "c340b54c5ea18a89bcdcc7ca1692c30cd63e2ac4",
+  "artifact": "CANONICAL_CANDIDATE2_ONLY",
+  "custody_commit": "62ac9dd0ca4f1592d4c81f39f87004e248ba83cb",
+  "affected_evidence_commit": "12ce3e89b28d4df3687388fe1bed7c3845852523",
+  "wheel_sha256": "fdbcc1546440a78d846b463f6671e6bc934fae8f17ce2f457897db2a035fac5c",
+  "raw92_manifest_sha256": "dc43dbe89ed662025d6571f374a5b192d8b395943ba965cb1b49340b94981de9",
+  "full2537_proof_sha256": "98a586b79f76d4416211baf41923b5e8e1228a3213ac600333a46458a1c82786",
+  "custody_before_after_sha256": "44f83ed548638fc0bc9f310909a34f99a90b0ee860b6ebbaeffccdc3dc9b0bec",
+  "full_custody_before_after": {
+    "application": "c340b54c5ea18a89bcdcc7ca1692c30cd63e2ac4",
+    "raw_git_file_count": 2537,
+    "source_exact_path_population": true,
+    "source_every_Git_blob_verified": true,
+    "build_unchanged_Git_files": 2534,
+    "build_regenerated_metadata": {
+      "src/nexus_router.egg-info/PKG-INFO": "3fcbfa7495d73eadc93a230d98320cd7d42fa71d65ac26921676f04f98ac9de1",
+      "src/nexus_router.egg-info/SOURCES.txt": "9560ce807fa2f3863923249539a5a6193824ff5d54e4c842d19e7665aa37b761",
+      "src/nexus_router.egg-info/entry_points.txt": "2b726e14c4e63014a01fac62e3f8cd88e543144236d92727b34602c8d249a4f4"
+    },
+    "build_generated_extras_allowed": 92,
+    "path_blob_manifest_sha256": "dbcb99352032e174db3083adc3cf5f93b976b92fb9a348e620f3d1b26ba9f38b",
+    "original_proof_sha256": "98a586b79f76d4416211baf41923b5e8e1228a3213ac600333a46458a1c82786"
+  },
+  "raw_custody_interpretation": "Full2537 exact source path/Git-blob population, source/root/wheel/install92/all5 before/after and seven actual HTTP-served asset hashes per completed task. Disposable build retains2534 Git files plus3 regenerated egg-info files; PKG-INFO and entrypoints exactly match wheel metadata. Pre-build2537 copy proof is original producer evidence, not a newly executed historical event. No normalization/source/artifact replacement.",
+  "requirement_order": {
+    "frozen_oracles_sha256": "dd4c7e472fe322397e2480ad2bf8f0f180fdd8c657b360f536b7cdae76704579",
+    "candidate_plan_sha256": "176222bb9c3d0807ade3ffa086045509a73b0463a27c409bb5f1cd0eff300787",
+    "baseline_private_receipt_sha256": "c4f6300ec96d883eacb5afd5428d4c79d1c076698c1c84e01d98e8b0169256a4",
+    "baseline_locator": "G:/NexusQualification/ux-stage07-independent-v1/review.json (restricted original; contains prior protected-state fingerprints, NOT included here)",
+    "order": "Original18/4 baseline and frozen D01\u2013D04/INV01\u201310 read first, then exact committed c340 app/index and canonical2/affected/core receipts. No changing worktree/progress read; no noncanonical candidate1 tests.",
+    "exposure": "Oracles preceded candidate inspection. Artifact heads-ups and the later8ce audit/ID-mapping instructions are acknowledged as post-freeze deltas, not falsely called fully pre-artifact-blind evidence. No audit/changing source/rationale was loaded to redesign or expand current scope."
+  },
+  "cases": {
+    "status": {
+      "case": "status",
+      "application": "c340b54c",
+      "artifact": "canonical2",
+      "facts": {
+        "unobserved_services_in_denominator": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "four_actual_samples_bound_success_and_unknown_peer": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "compact_three_discrete_full_four_on_demand": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "full_retained_native_disclosure_reaches_revision_evidence": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "technical_ledger_disclosed_not_removed": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "honest_log_unavailability_not_delivery": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "exact_status_Control_target_and_preserved_B_D_no_request": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "dry_run_cannot_reuse_available_badge": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "new_admitted_request_reestablishes_bound_sample": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "known_generation_change_no_adoption_or_reset_outage": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "navigation_no_UI_mutation_no_extra_request_or_payload": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "no_storage_URL_console_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "fixture_intentional_changes": {
+        "supplied_request_observations": 5,
+        "canonical_generation_transaction": 1
+      },
+      "NOT_RUN": [
+        "OS-process restart; historical unchanged backend6-process evidence is not newly executed"
+      ],
+      "served_after": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    },
+    "expiry": {
+      "case": "expiry",
+      "application": "c340b54c",
+      "artifact": "canonical2",
+      "facts": {
+        "fresh_bound_summary_before_timer": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "timer_only_expiry_summary_and_badges_unknown": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "timer_retains_visible_focus_key_open_detail_scroll": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "timer_no_API_probe_history_mutation_or_B_D_loss": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "no_storage_URL_console_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "served_after": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    },
+    "cleanup": {
+      "case": "cleanup",
+      "application": "c340b54c",
+      "artifact": "canonical2",
+      "facts": {
+        "simultaneous_status_config_inventory500_unknown": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "exact_retained_Stop_focus_despite_failed_reads": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "actual_Stop_plan_cancel_no_added_action_or_write": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "explicit_fresh_recovery_and_exact_draft_resume": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "no_storage_URL_console_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "served_after": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    },
+    "boundaries": {
+      "case": "boundaries",
+      "application": "c340b54c",
+      "artifact": "canonical2",
+      "facts": {
+        "installation_wide_context_overview_neither_form_visible": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "encrypted_download_no_plain_service_or_key_export": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "chosen_repair_only_and_visible_preview_focus": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "preview_safe_Cancel_focus_readonly": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "Cancel_exact_return_and_no_confirm": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "expired_preview_actual_rejection_no_mutation_focus": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "stale_configuration_preview_rejected_preserves_latest": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "actual_confirm401_clears_context_capability_and_upload": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "reauth_no_replay_and_protected_files_unchanged": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "no_storage_URL_console_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "fixture_intentional_changes": {
+        "canonical_config_transaction": 1,
+        "review_monotonic_advance": 61
+      },
+      "served_after": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    },
+    "capacity": {
+      "case": "capacity",
+      "application": "c340b54c",
+      "artifact": "canonical2",
+      "facts": {
+        "installation_wide_context_overview_neither_form_visible": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "encrypted_download_no_plain_service_or_key_export": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "chosen_repair_only_and_visible_preview_focus": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "three_explicit_canonical_repairs_create_three_preserved_archives": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "capacity_hold_no_rotation_or_history_mutation": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "capacity_to_specific_archives_only_not_repair": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "encrypted_selected_export_not_durable_saved_claim": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "missing_saved_copy_ack_never_previews": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "actual_exact_selected_digest_safe_focus_and_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "archive_preview_expiry_consumed_no_deletion": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "only_explicit_selected_archive_deleted_other_bytes_unchanged": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "explicit_return_original_repair_focus_no_automatic_retry": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "actual_repair_commit_lost_delivery_uncertain_no_false_success": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "uncertain_no_blind_replay_after_hidden_negative_and_refresh": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "recovery_Close_returns_visible_exact_status_origin": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "no_storage_URL_console_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "fact_observations": {
+        "installation_wide_context_overview_neither_form_visible": [
+          true
+        ],
+        "encrypted_download_no_plain_service_or_key_export": [
+          true
+        ],
+        "chosen_repair_only_and_visible_preview_focus": [
+          true
+        ],
+        "three_explicit_canonical_repairs_create_three_preserved_archives": [
+          true
+        ],
+        "capacity_hold_no_rotation_or_history_mutation": [
+          true
+        ],
+        "capacity_to_specific_archives_only_not_repair": [
+          true
+        ],
+        "encrypted_selected_export_not_durable_saved_claim": [
+          true,
+          true
+        ],
+        "missing_saved_copy_ack_never_previews": [
+          true,
+          true
+        ],
+        "actual_exact_selected_digest_safe_focus_and_disclosure": [
+          true,
+          true
+        ],
+        "archive_preview_expiry_consumed_no_deletion": [
+          true
+        ],
+        "only_explicit_selected_archive_deleted_other_bytes_unchanged": [
+          true
+        ],
+        "explicit_return_original_repair_focus_no_automatic_retry": [
+          true
+        ],
+        "actual_repair_commit_lost_delivery_uncertain_no_false_success": [
+          true
+        ],
+        "uncertain_no_blind_replay_after_hidden_negative_and_refresh": [
+          true
+        ],
+        "recovery_Close_returns_visible_exact_status_origin": [
+          true
+        ],
+        "no_storage_URL_console_disclosure": [
+          true
+        ]
+      },
+      "fixture_native_seed_confirmations": 3,
+      "actual_confirm_counts": {
+        "history": 4,
+        "archive": 2
+      },
+      "served_after": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    },
+    "foreign-restart": {
+      "case": "foreign-restart",
+      "application": "c340b54c",
+      "artifact": "canonical2",
+      "facts": {
+        "installation_wide_context_overview_neither_form_visible": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "encrypted_download_no_plain_service_or_key_export": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "chosen_repair_only_and_visible_preview_focus": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "actual_foreign_instance_backup_rejected_no_preview_or_mutation": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "foreign_rejection_no_confirmation_or_activation": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "actual_fresh_server_runtime_objects_show_prior_history_unknown": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "restart_does_not_restore_current_binding_or_change_identity_config": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "no_storage_URL_console_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "restart_scope": "Fresh authenticated server/runtime-adapter objects and listener restart in one Python process; NOT a newly executed OS-process crash/reboot.",
+      "served_after": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    },
+    "age-gap": {
+      "case": "age-gap",
+      "application": "c340b54c",
+      "artifact": "canonical2",
+      "facts": {
+        "displayed_age_matches_actual_bound_HTTP_sample": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "actual_restart_gap_disclosure_no_continuity_or_recovery_inference": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "gap_task_no_extra_observation_or_identity_config_mutation": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        },
+        "no_storage_URL_console_disclosure": {
+          "expected": true,
+          "observed": true,
+          "status": "PASS"
+        }
+      },
+      "status": "PASS",
+      "served_before": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      },
+      "fact_observations": {
+        "displayed_age_matches_actual_bound_HTTP_sample": [
+          true
+        ],
+        "actual_restart_gap_disclosure_no_continuity_or_recovery_inference": [
+          true
+        ],
+        "gap_task_no_extra_observation_or_identity_config_mutation": [
+          true
+        ],
+        "no_storage_URL_console_disclosure": [
+          true
+        ]
+      },
+      "restart_scope": "Same Python host, actual listener/authenticated manager/runtime-adapter reconstruction; no new OS-process crash proof.",
+      "served_after": {
+        "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+        "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+        "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+      }
+    }
+  },
+  "critical_scope": {
+    "D01": {
+      "status": "PASS_SCOPED",
+      "actual": "Unobserved service in denominator, four actual bound discrete samples, compact3/full4 native disclosure, dry-run invalidation, new actual request recovery, known config generation invalidation, real virtual-browser timer-only expiry retaining visible focus/open detail/scroll/history/B/D without API/probe/write. Dedicated numeric age check matches actual bound HTTP sample within display granularity; actual restart gap disclosure states no continuity/recovery. Fresh server/runtime-adapter objects after listener/session restart show historical-only coverage-lost/unknown.",
+      "not_claimed": "OS-process crash/reboot not newly executed; prior process custody source/proof retained separately."
+    },
+    "D02": {
+      "status": "PASS_SCOPED_HONEST_DISCLOSURE",
+      "actual": "Normal task hides raw revision/lifecycle/storage burden; explicit technical/full-history and Advanced native disclosure remain. Exact status->service Control handoff retains original B/D and sends no request. Logs correctly unavailable.",
+      "full_logging": "HOLD_UNIMPLEMENTED_A07. No live stream/filter/pause/resume/redacted-log export delivered or inferred from copy."
+    },
+    "D03": {
+      "status": "PASS_SCOPED",
+      "actual": "Installation-wide context, overview/only-chosen native form, encrypted downloads, actual preview safe Cancel/readonly byte equality/visible return, lease expiry refusal, config-stale refusal, actual confirm401 clears capabilities/context/upload, reauth no replay, real foreign-instance encrypted backup refusal. Exact selected archive export/ack/digest disclosure and expiry-before-deletion proof, preserving peers/key/config/history.",
+      "inherited": "Original unchanged backend/session/file-identity/digest/one-use protections and exact canonical2 producer15 are named inherited/source-qualified scope, not fabricated independent replay."
+    },
+    "D04": {
+      "status": "PASS_SCOPED",
+      "actual": "Three explicitly consented canonical preparation restores create3 archives; capacity409 preserves all evidence. Contextual archive task, unacknowledged preview blocked, expired review no deletion, fresh exact review deletes only selected archive, native return preserves original repair/upload focus with no automatic repair. One actual committed repair with lost delivery shows uncertainty; hidden-confirm negative and explicit refresh do not replay. Simultaneous config/inventory/status500 retains exact valid Stop plan/cancel focus and unchanged B/D/state.",
+      "counts": "Selected completed capacity cohort:4 history confirm requests =3 explicit preparation+1 explicit committed/lost response;2 archive confirm requests =1 expired/refused+1 selected local deletion. Not2 deletions or automatic work.",
+      "inherited": "Uncertain archive-removal response handling is unchanged and covered by original canonical2 producer15/source-qualified backend boundaries; not called a newly independently executed uncertain-removal case."
+    }
+  },
+  "independent_population": "Seven selected completed canonical2 tasks /60 case-scoped actual critical proof entries, including19 append-only observations for16 capacity facts. Common-context/overlapping baseline/producer/earlier attempts are not added as unique coverage.",
+  "strict_capacity_tests": "6/6: actual scoped ledger, missing timer focus, NOT_RUN/integer truthiness, wrong confirm count, first-false/later-true repeat preservation, unavailable-copy cannot qualify D03. Original baseline4 source/oracles preserved, not rerun.",
+  "first_failures_and_cohorts": [
+    "Initial full_custody-first.py incorrectly required all tracked generated build metadata to stay Git-identical post-build. Three egg-info differences diagnosed with all2537 immutable source files verified. Exact first source/assertion/mismatch public hashes retained. Application/raw source never normalized or modified.",
+    "First two boundaries runs reached real backup200 then preview500 because the reviewer constructor function lacked HistoryRecovery.MAX_TRANSFER. Second adds only status/category diagnostics. Replace wrapper with actual subclass preserving class constants and supported monotonic injection; affected boundaries then passes. No product fix, larger body limit or oracle relaxation.",
+    "First capacity run reached real capacity hold/list/export200 then local Windows PermissionError while reading not-yet-complete download. Archive-only completion handling left next attempt exposed to the same initial-backup race. Both sources/logs/partial HTTP facts retained. Read complete JSON with same100x50ms budget for both downloads; no repeated export, permission change or weakened ciphertext check.",
+    "Completed pre-append capacity report remains exact earlier cohort. Collector allowed repeated keys to overwrite earlier observations; it is not the final both-phase acceptance cohort. Preserve exact sampler-v7 and older outputs, add append-only repeated observations/AND acceptance and one narrow affected capacity replay. Final selected cohort proves both export/ack/digest phases; negative canary prevents erasing first false.",
+    "First foreign-restart attempt returned PermissionError before exercise/observations. Exact source/log/exit preserved; no candidate task result claimed. One serialized fresh retry with unmodified guards succeeds. No browser-startup reliability guarantee or product defect inferred."
+  ],
+  "exact_all_attempts": {
+    "runs/status/nexus-diagnostics-browser-n569iyts": {
+      "executing_source": "sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": true,
+      "observations": {
+        "case": "status",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "unobserved_services_in_denominator": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "four_actual_samples_bound_success_and_unknown_peer": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "compact_three_discrete_full_four_on_demand": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "full_retained_native_disclosure_reaches_revision_evidence": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "technical_ledger_disclosed_not_removed": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "honest_log_unavailability_not_delivery": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "exact_status_Control_target_and_preserved_B_D_no_request": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "dry_run_cannot_reuse_available_badge": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "new_admitted_request_reestablishes_bound_sample": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "known_generation_change_no_adoption_or_reset_outage": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "navigation_no_UI_mutation_no_extra_request_or_payload": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "fixture_intentional_changes": {
+          "supplied_request_observations": 5,
+          "canonical_generation_transaction": 1
+        },
+        "NOT_RUN": [
+          "OS-process restart; historical unchanged backend6-process evidence is not newly executed"
+        ],
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    },
+    "runs/expiry/nexus-diagnostics-browser-6gfugrs3": {
+      "executing_source": "sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": true,
+      "observations": {
+        "case": "expiry",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "fresh_bound_summary_before_timer": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "timer_only_expiry_summary_and_badges_unknown": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "timer_retains_visible_focus_key_open_detail_scroll": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "timer_no_API_probe_history_mutation_or_B_D_loss": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    },
+    "runs/cleanup/nexus-diagnostics-browser-xrwxxksn": {
+      "executing_source": "sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": true,
+      "observations": {
+        "case": "cleanup",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "simultaneous_status_config_inventory500_unknown": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "exact_retained_Stop_focus_despite_failed_reads": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_Stop_plan_cancel_no_added_action_or_write": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "explicit_fresh_recovery_and_exact_draft_resume": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    },
+    "runs/boundaries/nexus-diagnostics-browser-bul1yuai": {
+      "executing_source": "sampler-first.py",
+      "source_sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "completed": false,
+      "observations": {
+        "case": "boundaries",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_download_no_plain_service_or_key_export": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "chosen_repair_only_and_visible_preview_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "INCOMPLETE",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "exception_type": "RuntimeError",
+        "frames": [
+          {
+            "file": "sampler.py",
+            "line": 443
+          },
+          {
+            "file": "sampler.py",
+            "line": 280
+          },
+          {
+            "file": "sampler.py",
+            "line": 269
+          },
+          {
+            "file": "management_browser_smoke.py",
+            "line": 91
+          }
+        ]
+      }
+    },
+    "runs/boundaries/nexus-diagnostics-browser-e2dvwuak": {
+      "executing_source": "sampler-v2.py",
+      "source_sha256": "158e83b4840ef2b2edc897be11cf63577b2f303633f9b9bcd17c2483cc6bbd3c",
+      "completed": false,
+      "observations": {
+        "case": "boundaries",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_download_no_plain_service_or_key_export": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "chosen_repair_only_and_visible_preview_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "INCOMPLETE",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "exception_type": "RuntimeError",
+        "frames": [
+          {
+            "file": "sampler.py",
+            "line": 443
+          },
+          {
+            "file": "sampler.py",
+            "line": 280
+          },
+          {
+            "file": "sampler.py",
+            "line": 269
+          },
+          {
+            "file": "management_browser_smoke.py",
+            "line": 91
+          }
+        ],
+        "HTTP_status_only": [
+          {
+            "path": "/api/history/backup",
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "status": 500
+          }
+        ],
+        "public_feedback_categories": {
+          "invalid": false,
+          "expired": false,
+          "changed": false,
+          "unavailable": false,
+          "capacity": false,
+          "unconfirmed": true,
+          "file_selected": true,
+          "dialog_open": false
+        }
+      }
+    },
+    "runs/boundaries/nexus-diagnostics-browser-4iqu8smh": {
+      "executing_source": "sampler-v3.py",
+      "source_sha256": "1984bc547243c2f64dc675702ab8b3518f4c4115cedd7256d88930a70289668f",
+      "completed": true,
+      "observations": {
+        "case": "boundaries",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_download_no_plain_service_or_key_export": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "chosen_repair_only_and_visible_preview_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "preview_safe_Cancel_focus_readonly": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "Cancel_exact_return_and_no_confirm": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "expired_preview_actual_rejection_no_mutation_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "stale_configuration_preview_rejected_preserves_latest": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_confirm401_clears_context_capability_and_upload": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "reauth_no_replay_and_protected_files_unchanged": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "fixture_intentional_changes": {
+          "canonical_config_transaction": 1,
+          "review_monotonic_advance": 61
+        },
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    },
+    "runs/capacity/nexus-diagnostics-browser-iu8yb_6q": {
+      "executing_source": "sampler-v3.py",
+      "source_sha256": "1984bc547243c2f64dc675702ab8b3518f4c4115cedd7256d88930a70289668f",
+      "completed": false,
+      "observations": {
+        "case": "capacity",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_download_no_plain_service_or_key_export": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "chosen_repair_only_and_visible_preview_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "three_explicit_canonical_repairs_create_three_preserved_archives": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "capacity_hold_no_rotation_or_history_mutation": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "capacity_to_specific_archives_only_not_repair": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "INCOMPLETE",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "exception_type": "PermissionError",
+        "frames": [
+          {
+            "file": "sampler.py",
+            "line": 444
+          },
+          {
+            "file": "sampler.py",
+            "line": 384
+          },
+          {
+            "file": "sampler.py",
+            "line": 364
+          },
+          {
+            "file": "pathlib.py",
+            "line": 1019
+          },
+          {
+            "file": "pathlib.py",
+            "line": 1013
+          }
+        ],
+        "HTTP_status_only": [
+          {
+            "path": "/api/history/backup",
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "status": 200
+          },
+          {
+            "path": "/api/history/confirm",
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "status": 200
+          },
+          {
+            "path": "/api/history/confirm",
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "status": 200
+          },
+          {
+            "path": "/api/history/confirm",
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "status": 409
+          },
+          {
+            "path": "/api/history/archives/list",
+            "status": 200
+          },
+          {
+            "path": "/api/history/archives/export",
+            "status": 200
+          }
+        ],
+        "public_feedback_categories": {
+          "invalid": false,
+          "expired": false,
+          "changed": false,
+          "unavailable": false,
+          "capacity": true,
+          "unconfirmed": false,
+          "file_selected": true,
+          "dialog_open": false
+        }
+      }
+    },
+    "runs/capacity/nexus-diagnostics-browser-fy5cjjnq": {
+      "executing_source": "sampler-v4.py",
+      "source_sha256": "6a15e17e81b6b1fc27aef2fd82f797ed21f8a4ae9624c496f7173184f53ca8be",
+      "completed": false,
+      "observations": {
+        "case": "capacity",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "INCOMPLETE",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "exception_type": "PermissionError",
+        "frames": [
+          {
+            "file": "sampler.py",
+            "line": 451
+          },
+          {
+            "file": "sampler.py",
+            "line": 324
+          },
+          {
+            "file": "sampler.py",
+            "line": 256
+          },
+          {
+            "file": "pathlib.py",
+            "line": 1019
+          },
+          {
+            "file": "pathlib.py",
+            "line": 1013
+          }
+        ],
+        "HTTP_status_only": [
+          {
+            "path": "/api/history/backup",
+            "status": 200
+          }
+        ],
+        "public_feedback_categories": {
+          "invalid": false,
+          "expired": false,
+          "changed": false,
+          "unavailable": false,
+          "capacity": false,
+          "unconfirmed": false,
+          "file_selected": false,
+          "dialog_open": false
+        }
+      }
+    },
+    "runs/capacity/nexus-diagnostics-browser-3o9ualbk": {
+      "executing_source": "sampler-v5.py",
+      "source_sha256": "9ab6ff5a234c0bbd9b0334263ce1249739190d4ba966ee3469119d3ec95f761e",
+      "completed": true,
+      "observations": {
+        "case": "capacity",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_download_no_plain_service_or_key_export": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "chosen_repair_only_and_visible_preview_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "three_explicit_canonical_repairs_create_three_preserved_archives": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "capacity_hold_no_rotation_or_history_mutation": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "capacity_to_specific_archives_only_not_repair": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_selected_export_not_durable_saved_claim": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "missing_saved_copy_ack_never_previews": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_exact_selected_digest_safe_focus_and_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "archive_preview_expiry_consumed_no_deletion": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "only_explicit_selected_archive_deleted_other_bytes_unchanged": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "explicit_return_original_repair_focus_no_automatic_retry": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_repair_commit_lost_delivery_uncertain_no_false_success": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "uncertain_no_blind_replay_after_hidden_negative_and_refresh": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "recovery_Close_returns_visible_exact_status_origin": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "fixture_native_seed_confirmations": 3,
+        "actual_confirm_counts": {
+          "history": 4,
+          "archive": 2
+        },
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    },
+    "runs/foreign-restart/nexus-diagnostics-browser-k92xph8s": {
+      "executing_source": "sampler-v7.py",
+      "source_sha256": "dbb131927e3ddeaab193a4f56618224de98faeff6bc6602ef38e35eb97cca5fe",
+      "completed": true,
+      "observations": {
+        "case": "foreign-restart",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_download_no_plain_service_or_key_export": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "chosen_repair_only_and_visible_preview_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_foreign_instance_backup_rejected_no_preview_or_mutation": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "foreign_rejection_no_confirmation_or_activation": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_fresh_server_runtime_objects_show_prior_history_unknown": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "restart_does_not_restore_current_binding_or_change_identity_config": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "restart_scope": "Fresh authenticated server/runtime-adapter objects and listener restart in one Python process; NOT a newly executed OS-process crash/reboot.",
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    },
+    "runs/capacity/nexus-diagnostics-browser-rcvav06n": {
+      "executing_source": "sampler-v8.py",
+      "source_sha256": "e8dc2258e0949362a06783768e091b2f4bdbdc0a377246dafb4bd73f0eeedbfb",
+      "completed": true,
+      "observations": {
+        "case": "capacity",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "installation_wide_context_overview_neither_form_visible": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_download_no_plain_service_or_key_export": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "chosen_repair_only_and_visible_preview_focus": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "three_explicit_canonical_repairs_create_three_preserved_archives": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "capacity_hold_no_rotation_or_history_mutation": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "capacity_to_specific_archives_only_not_repair": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "encrypted_selected_export_not_durable_saved_claim": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "missing_saved_copy_ack_never_previews": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_exact_selected_digest_safe_focus_and_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "archive_preview_expiry_consumed_no_deletion": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "only_explicit_selected_archive_deleted_other_bytes_unchanged": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "explicit_return_original_repair_focus_no_automatic_retry": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_repair_commit_lost_delivery_uncertain_no_false_success": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "uncertain_no_blind_replay_after_hidden_negative_and_refresh": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "recovery_Close_returns_visible_exact_status_origin": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "fact_observations": {
+          "installation_wide_context_overview_neither_form_visible": [
+            true
+          ],
+          "encrypted_download_no_plain_service_or_key_export": [
+            true
+          ],
+          "chosen_repair_only_and_visible_preview_focus": [
+            true
+          ],
+          "three_explicit_canonical_repairs_create_three_preserved_archives": [
+            true
+          ],
+          "capacity_hold_no_rotation_or_history_mutation": [
+            true
+          ],
+          "capacity_to_specific_archives_only_not_repair": [
+            true
+          ],
+          "encrypted_selected_export_not_durable_saved_claim": [
+            true,
+            true
+          ],
+          "missing_saved_copy_ack_never_previews": [
+            true,
+            true
+          ],
+          "actual_exact_selected_digest_safe_focus_and_disclosure": [
+            true,
+            true
+          ],
+          "archive_preview_expiry_consumed_no_deletion": [
+            true
+          ],
+          "only_explicit_selected_archive_deleted_other_bytes_unchanged": [
+            true
+          ],
+          "explicit_return_original_repair_focus_no_automatic_retry": [
+            true
+          ],
+          "actual_repair_commit_lost_delivery_uncertain_no_false_success": [
+            true
+          ],
+          "uncertain_no_blind_replay_after_hidden_negative_and_refresh": [
+            true
+          ],
+          "recovery_Close_returns_visible_exact_status_origin": [
+            true
+          ],
+          "no_storage_URL_console_disclosure": [
+            true
+          ]
+        },
+        "fixture_native_seed_confirmations": 3,
+        "actual_confirm_counts": {
+          "history": 4,
+          "archive": 2
+        },
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    },
+    "runs/age-gap/nexus-diagnostics-browser-hdpvv8e3": {
+      "executing_source": "sampler.py",
+      "source_sha256": "3b31c4493694e9d4d33cd606de068a0fce4843542a6dbc269e19b18d164250f5",
+      "completed": true,
+      "observations": {
+        "case": "age-gap",
+        "application": "c340b54c",
+        "artifact": "canonical2",
+        "facts": {
+          "displayed_age_matches_actual_bound_HTTP_sample": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "actual_restart_gap_disclosure_no_continuity_or_recovery_inference": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "gap_task_no_extra_observation_or_identity_config_mutation": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          },
+          "no_storage_URL_console_disclosure": {
+            "expected": true,
+            "observed": true,
+            "status": "PASS"
+          }
+        },
+        "status": "PASS",
+        "served_before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        },
+        "fact_observations": {
+          "displayed_age_matches_actual_bound_HTTP_sample": [
+            true
+          ],
+          "actual_restart_gap_disclosure_no_continuity_or_recovery_inference": [
+            true
+          ],
+          "gap_task_no_extra_observation_or_identity_config_mutation": [
+            true
+          ],
+          "no_storage_URL_console_disclosure": [
+            true
+          ]
+        },
+        "restart_scope": "Same Python host, actual listener/authenticated manager/runtime-adapter reconstruction; no new OS-process crash proof.",
+        "served_after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+        }
+      }
+    }
+  },
+  "preexercise_failed_attempt": {
+    "case": "foreign-restart-first",
+    "executing_source": "sampler-v6.py",
+    "source_sha256": "d786b3685df8e6f408783d894ff3b23a5a32e4323917ac9a9117b0b780827458",
+    "exception": "PermissionError",
+    "observations": "NOT_RUN_before_exercise",
+    "logs": "foreign-restart-first.log / .exit.txt / -source.sha256.txt"
+  },
+  "inherited_boundaries": {
+    "unchanged_boundaries": {
+      "scripts/management_diagnostics_browser.py": {
+        "sha256": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+        "git_blob": "80d60f914187120dd08e3413df88ce424e37c4d3"
+      },
+      "scripts/management_history_browser.py": {
+        "sha256": "c08941bae2c7d6f71a76e7ef0bf4517dd8a40407b9477d5f0803725b68b932ec",
+        "git_blob": "4ed6682b060603e9a1b6d2f70186b55e6b8755c6"
+      },
+      "scripts/management_history_recovery_browser.py": {
+        "sha256": "6cae0e9562380992e57d6e459475b4a17e316e12dfeb627a52682eab8cf77084",
+        "git_blob": "51bfb0d4a3168596d633fc9dc7a5b5675f580ba4"
+      },
+      "scripts/management_archive_custody_browser.py": {
+        "sha256": "5dc2fb64810d2e922ec193c9a35df262632a70d8ddddf48861ac10355d6b2ad7",
+        "git_blob": "55e3b73f425d8c35f3e7458816fe41188eaa9c29"
+      },
+      "scripts/management_history_process.py": {
+        "sha256": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+        "git_blob": "8aa1a4f540c27cda335115ba8140939ba36f2ce2"
+      },
+      "tests/test_history_process.py": {
+        "sha256": "a5b7a67a2aec78e50a8d6a22b39a30f2dd5b53df219d490fe82e1f6114ae41e9",
+        "git_blob": "5ec8eba10a506b86553b84e3143ca13017f59476"
+      },
+      "tests/test_history_process_review.py": {
+        "sha256": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d",
+        "git_blob": "e94eac81292e1ddb0363a186d29bd7a97550c4ab"
+      },
+      "docs/web-control-centre/round-21-process-custody.md": {
+        "sha256": "49d7a918a32346a51182fd666a4330b1e4399c10e96920cb4f09cc0317922e84",
+        "git_blob": "85a66d6962aff350e61591dfc2041985d52f4dc1"
+      }
+    },
+    "execution": "NOT newly executed. Original6 process and original15 archive/recovery scopes retain their original authorship/cohorts; producer canonical2 affected15 is reported separately from independent small matrix.",
+    "actual_restart": "Current independent foreign-restart task is fresh server/runtime objects in one Python process, not an OS-process crash.",
+    "inherited_coverage": "Raw-identical backend and original script protocol assertions preserve unmodified inode/custody/uncertain-removal/process boundaries; not a new claim of independent full15/6 replay."
+  },
+  "scoped_ceilings": [
+    "Management-only synthetic trusted admission/terminal executor and simulated lifecycle fixture; no live VPN, real traffic/route operational proof, broker/firstaccess/clipboard or creation review/repair.",
+    "Full logs delivery is mandatory but unimplemented HOLD under D02/A07; D03 PASS comes from actual encrypted repair/archive cases, not unavailable copy. Conditional L03 batch/labels remains held.",
+    "No newly executed OS-process crash/reboot/process6 suite or all original archive15 replay; source/producer inheritance explicitly labelled. No source262/625/1194/full/Docker/genuine zoom/native114 reruns.",
+    "Q01 only named isolated task/evaluator scope; parent owns final full populations. Q02 responsive/zoom/assistive checks and Q03 paired human/end-to-end review are not qualified by these empty-capture task reports. No human satisfaction, ordinary installer, native-method/G00/G17, full-product, publication or live acceptance.",
+    "A01/A02 later composition hypotheses, A04/A05 live/probe classification and A09 publication currentness are not erased or claimed completed. Audit ID typo caused no replay."
+  ],
+  "privacy": "Public receipt contains source/package/static hashes and allowlisted booleans/counts only. Actual protected key/config/instance/history bytes/fingerprints and preview/session/ciphertext/caps remain unexported in owned private fixture state. No new restricted fingerprint log was needed; the original baseline restricted hash locator is retained rather than copied.",
+  "artifacts": {
+    "age-gap-first-output.txt": {
+      "sha256": "1c464e9bf8a7099f50f11f6f3f28a463762f99225fda8a2b34e6cacd1ae9d51d",
+      "bytes": 106
+    },
+    "age-gap-first-source.sha256.txt": {
+      "sha256": "6e1ec196d140f6a07ae72c7cccf13633e46df55831595749622d9cab13317988",
+      "bytes": 66
+    },
+    "age-gap-first.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "age-gap-first.log": {
+      "sha256": "b8f5ce67a9a988f0acd37de328af4fad877b4647c255d86f24e04aac84448065",
+      "bytes": 244
+    },
+    "audit-delta.md": {
+      "sha256": "c45e233264558e2b9a07b5f7db74dcb203a175529ca2ad67418a65394f8daec8",
+      "bytes": 1398
+    },
+    "boundaries-class-contract-output.txt": {
+      "sha256": "269c7618a60fcefe0f8da0101b7f0e4ef364f5bf69ea5df34f7301c45e781c52",
+      "bytes": 109
+    },
+    "boundaries-class-contract-source.sha256.txt": {
+      "sha256": "77e8a693960f082cb78bb3b8c739e08634692b87edddb1b4566b632dcb631e09",
+      "bytes": 66
+    },
+    "boundaries-class-contract.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "boundaries-class-contract.log": {
+      "sha256": "010b275f89d050dbc34bf1680a5a9427aedf6ee3248430696a9432a2f396d9a1",
+      "bytes": 256
+    },
+    "boundaries-diagnose-source.sha256.txt": {
+      "sha256": "b55b8aad42dd25bb61c84289b136fb1e2d61368bd434ebf0dc3fd84a8c5a12a2",
+      "bytes": 66
+    },
+    "boundaries-diagnose.exit.txt": {
+      "sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "bytes": 3
+    },
+    "boundaries-diagnose.log": {
+      "sha256": "d8de01ac15e77a61b615bfb43caa851ab4cacce1ea695bf4805f8dbd13b7b2c5",
+      "bytes": 52
+    },
+    "boundaries-first-source.sha256.txt": {
+      "sha256": "a2bdfa38b9b39071415ef26b58b75ae94d51d39bd3f058463321748fe5fa80ad",
+      "bytes": 66
+    },
+    "boundaries-first.exit.txt": {
+      "sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "bytes": 3
+    },
+    "boundaries-first.log": {
+      "sha256": "d8de01ac15e77a61b615bfb43caa851ab4cacce1ea695bf4805f8dbd13b7b2c5",
+      "bytes": 52
+    },
+    "build-mismatch.json": {
+      "sha256": "bcbc2708943a9f1fbc888cc1aa0ff939b540ba51e4794b158506e79295d097e0",
+      "bytes": 1215
+    },
+    "build_mismatch.py": {
+      "sha256": "2c1db602b9c6689a349bfb5a4631ffc05ce5176013e43b788b00e72733e06431",
+      "bytes": 1385
+    },
+    "capacity-append-only-output.txt": {
+      "sha256": "990381e8f0cd8c28cc02c485a26bae55116a3fdfbf678a88a716bb3206032251",
+      "bytes": 107
+    },
+    "capacity-append-only-source.sha256.txt": {
+      "sha256": "56028790ff1c558d7bb78e18fb838f7b565737b505fa0a9af86517978ab808dd",
+      "bytes": 66
+    },
+    "capacity-append-only.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "capacity-append-only.log": {
+      "sha256": "13a37a04de8bd14b9c3592689e1ca37b9154b7826513b878b5dafc01be5b77c2",
+      "bytes": 248
+    },
+    "capacity-completed-downloads-output.txt": {
+      "sha256": "8f4cfbf9d309bf32f35eb0949ad52898e2ad0a2aceacd9745748c73cdf70b56c",
+      "bytes": 107
+    },
+    "capacity-completed-downloads-source.sha256.txt": {
+      "sha256": "f5beed2639b25ce531418c39d0879a82c290393db4c6ef7eff0fc3c32bd8bfb5",
+      "bytes": 66
+    },
+    "capacity-completed-downloads.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "capacity-completed-downloads.log": {
+      "sha256": "719ad00d5c3bbe496004ea5af7368337891c3f47dbd061b8c8c81ece30bdbaae",
+      "bytes": 248
+    },
+    "capacity-first-source.sha256.txt": {
+      "sha256": "77e8a693960f082cb78bb3b8c739e08634692b87edddb1b4566b632dcb631e09",
+      "bytes": 66
+    },
+    "capacity-first.exit.txt": {
+      "sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "bytes": 3
+    },
+    "capacity-first.log": {
+      "sha256": "14dd745ed7e3a1e80b283c21d830d6b873e082f201aeb07f838055a129d18852",
+      "bytes": 58
+    },
+    "capacity-readable-download-source.sha256.txt": {
+      "sha256": "53ce9a319943494e557bb1951c0939e3c8b2cfb54be6b26d969095a0576b175c",
+      "bytes": 66
+    },
+    "capacity-readable-download.exit.txt": {
+      "sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "bytes": 3
+    },
+    "capacity-readable-download.log": {
+      "sha256": "14dd745ed7e3a1e80b283c21d830d6b873e082f201aeb07f838055a129d18852",
+      "bytes": 58
+    },
+    "capacity-tests-final.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "capacity-tests-final.log": {
+      "sha256": "7285882e8fd5fb43f88e42a08e9637b1f353a9050a7f4c3faae70a7eb7aa0b77",
+      "bytes": 2316
+    },
+    "capacity-tests-first.log": {
+      "sha256": "4478a1f00718a02c9e254287cdd3eb6418b24be61e2df8d095a77f4f0591d4d7",
+      "bytes": 2316
+    },
+    "capacity-tests.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "capacity-tests.log": {
+      "sha256": "4478a1f00718a02c9e254287cdd3eb6418b24be61e2df8d095a77f4f0591d4d7",
+      "bytes": 2316
+    },
+    "cleanup-first-output.txt": {
+      "sha256": "e9d1258a462db2746c6da3fcdf4e1e7bf1fd947738c41dde3af2c003db3a9924",
+      "bytes": 106
+    },
+    "cleanup-first-source.sha256.txt": {
+      "sha256": "a2bdfa38b9b39071415ef26b58b75ae94d51d39bd3f058463321748fe5fa80ad",
+      "bytes": 66
+    },
+    "cleanup-first.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "cleanup-first.log": {
+      "sha256": "d49fce3cc603af6b0db23484e74ef49a30804beebefaa49dd48ed7ccc9dd5b3b",
+      "bytes": 244
+    },
+    "custody-after-final.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "custody-after-final.json": {
+      "sha256": "44f83ed548638fc0bc9f310909a34f99a90b0ee860b6ebbaeffccdc3dc9b0bec",
+      "bytes": 11856
+    },
+    "custody-after-final.log": {
+      "sha256": "b08920aa52082721d8b43828f0b0f4a7a1cd10054c327596946e131a4e8b569f",
+      "bytes": 134
+    },
+    "custody-after.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "custody-after.json": {
+      "sha256": "44f83ed548638fc0bc9f310909a34f99a90b0ee860b6ebbaeffccdc3dc9b0bec",
+      "bytes": 11856
+    },
+    "custody-after.log": {
+      "sha256": "b08920aa52082721d8b43828f0b0f4a7a1cd10054c327596946e131a4e8b569f",
+      "bytes": 134
+    },
+    "custody-before.json": {
+      "sha256": "44f83ed548638fc0bc9f310909a34f99a90b0ee860b6ebbaeffccdc3dc9b0bec",
+      "bytes": 11856
+    },
+    "custody.py": {
+      "sha256": "5c42720e72931eacbd2de78cf2028274bcac812899ce930feaef691f7161fd96",
+      "bytes": 5122
+    },
+    "evaluate-first.py": {
+      "sha256": "8d821e18b24cb7e8ffb25288f1fbe7b126aeafa13cd7b5e9f887befb957f7062",
+      "bytes": 4778
+    },
+    "evaluate.py": {
+      "sha256": "366761e8bad3031f43eb1d80a75b0a2ddf3523ba72abd3d338336b18b1bd9542",
+      "bytes": 5071
+    },
+    "expiry-first-output.txt": {
+      "sha256": "1130bda93aa801f171e9c9e80d4188ef3b124376fa792b3fc3f9b34fa4d6485e",
+      "bytes": 105
+    },
+    "expiry-first-source.sha256.txt": {
+      "sha256": "a2bdfa38b9b39071415ef26b58b75ae94d51d39bd3f058463321748fe5fa80ad",
+      "bytes": 66
+    },
+    "expiry-first.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "expiry-first.log": {
+      "sha256": "9e1fede8537a2fa591fd3da0ea538f4642c4ba29f0515510491a3563d4f2642c",
+      "bytes": 240
+    },
+    "finalize.py": {
+      "sha256": "e5e6835b5331e794b178ac8a67afc37ab59ce5a62321871aa6d2cc77698af728",
+      "bytes": 14919
+    },
+    "first-custody-failure.md": {
+      "sha256": "f66134ab412a863cdd9b932ca6a91900c1dc11a98711a29135ee5ac8e259d0fd",
+      "bytes": 1012
+    },
+    "foreign-restart-first-source.sha256.txt": {
+      "sha256": "9a0d1d940e4cf6f0adb6a2a2ec8355973f9ca276530ee0fb21bc4ef21cf6f8fb",
+      "bytes": 66
+    },
+    "foreign-restart-first.exit.txt": {
+      "sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "bytes": 3
+    },
+    "foreign-restart-first.log": {
+      "sha256": "14dd745ed7e3a1e80b283c21d830d6b873e082f201aeb07f838055a129d18852",
+      "bytes": 58
+    },
+    "foreign-restart-startup-diagnostic-output.txt": {
+      "sha256": "52d5312bf385fc023d356e7618978674d13f7b7ead39177801bb4d8062de863e",
+      "bytes": 114
+    },
+    "foreign-restart-startup-diagnostic-source.sha256.txt": {
+      "sha256": "dde7688b5504e748fb3c93abf7bd24f12d624961d4d1f4eae9d9805b6a18d770",
+      "bytes": 66
+    },
+    "foreign-restart-startup-diagnostic.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "foreign-restart-startup-diagnostic.log": {
+      "sha256": "d47829640efd80954d5d42d2199aa5a26bcadca564e6aeb6c135ade9dd76c5de",
+      "bytes": 276
+    },
+    "full-custody-after-final.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "full-custody-after-final.json": {
+      "sha256": "450370bacb71d9e5b0ad984b95539e0d4c7fd65dc07455aba15762855b5e07db",
+      "bytes": 841
+    },
+    "full-custody-after-final.log": {
+      "sha256": "a5b65fa8229f10b6d7792fb1f53b7b572a40ce4d003d7b326ebd032b169d2afe",
+      "bytes": 1584
+    },
+    "full-custody-after.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "full-custody-after.json": {
+      "sha256": "450370bacb71d9e5b0ad984b95539e0d4c7fd65dc07455aba15762855b5e07db",
+      "bytes": 841
+    },
+    "full-custody-after.log": {
+      "sha256": "a5b65fa8229f10b6d7792fb1f53b7b572a40ce4d003d7b326ebd032b169d2afe",
+      "bytes": 1584
+    },
+    "full-custody-before.json": {
+      "sha256": "450370bacb71d9e5b0ad984b95539e0d4c7fd65dc07455aba15762855b5e07db",
+      "bytes": 841
+    },
+    "full_custody-first.py": {
+      "sha256": "b351771989b876b1d0046137881e6a25721cdea9f281537cbc187e34f2c00926",
+      "bytes": 2585
+    },
+    "full_custody.py": {
+      "sha256": "915f38a78255abe01a6a68bc5edc4808a0eb0e6523cd36959d3beb6d331b81ce",
+      "bytes": 3474
+    },
+    "inheritance.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "inheritance.log": {
+      "sha256": "9296ce15aa476396a3e2edf80fdf6bf82a34ee5c9347e4b4f3626f2d546ff451",
+      "bytes": 134
+    },
+    "inheritance.py": {
+      "sha256": "f29f859cc5a14d88e4cbb143f766a090e4a5f0a6a3f1d75ecda2a9f324d40db4",
+      "bytes": 2124
+    },
+    "inherited-boundaries.json": {
+      "sha256": "105bc9b2cbca37f8cd0f15824baf44ce8539df090115414f7c2058a48829371e",
+      "bytes": 2267
+    },
+    "plan.md": {
+      "sha256": "176222bb9c3d0807ade3ffa086045509a73b0463a27c409bb5f1cd0eff300787",
+      "bytes": 2407
+    },
+    "run-case.ps1": {
+      "sha256": "ef2049de64836be771364aec660f8f0e45b5b46ec207470b1a9c3d9f16aba203",
+      "bytes": 774
+    },
+    "runs/age-gap/nexus-diagnostics-browser-hdpvv8e3/observations.json": {
+      "sha256": "474308a8a1b2d6cf43594399e0ccc1c30037cb663f4da6dfb1b4428f53118522",
+      "bytes": 2466
+    },
+    "runs/age-gap/nexus-diagnostics-browser-hdpvv8e3/report.json": {
+      "sha256": "c69fc2d6349180e156f97b932489d41ddbf23f3e509302141acbe9bd8ff96a72",
+      "bytes": 1341
+    },
+    "runs/boundaries/nexus-diagnostics-browser-4iqu8smh/observations.json": {
+      "sha256": "c9c7205b6bb75cf8fe9996c22806f6c146debfd316e621afecaa58e86d22aece",
+      "bytes": 2898
+    },
+    "runs/boundaries/nexus-diagnostics-browser-4iqu8smh/report.json": {
+      "sha256": "f68d88e082d5f7a40cf9b53ee538708ab6b1f0df858769f0164b34f3f96e0b5c",
+      "bytes": 1344
+    },
+    "runs/boundaries/nexus-diagnostics-browser-bul1yuai/observations.json": {
+      "sha256": "18a137eb89cfefd8de3878f03d70ba8e2e8ab942aaad6ca9599d2f795d3187ea",
+      "bytes": 1522
+    },
+    "runs/boundaries/nexus-diagnostics-browser-e2dvwuak/observations.json": {
+      "sha256": "a0f945cbc557022656d32095369b8e1c992905dd0cdf1251e218dea731ac2aab",
+      "bytes": 1942
+    },
+    "runs/capacity/nexus-diagnostics-browser-3o9ualbk/observations.json": {
+      "sha256": "d6a0fd6e5268a5bffd1dc240eb2215d25ef72ec1967504a4758fd841c5f1c1c0",
+      "bytes": 3804
+    },
+    "runs/capacity/nexus-diagnostics-browser-3o9ualbk/report.json": {
+      "sha256": "f16126871f296d2010143c0dd62afb38c45b5a74fcc3f0fc9074b6f57f46a072",
+      "bytes": 1342
+    },
+    "runs/capacity/nexus-diagnostics-browser-fy5cjjnq/observations.json": {
+      "sha256": "2f760419a0c8da7753d83628f79c428f680affbf525b9fa877fba11dbc736193",
+      "bytes": 1640
+    },
+    "runs/capacity/nexus-diagnostics-browser-iu8yb_6q/observations.json": {
+      "sha256": "25c092067cf0d2efc360c79bd5dc8fa525c120ddb328b58ab4e669547079b4c2",
+      "bytes": 3039
+    },
+    "runs/capacity/nexus-diagnostics-browser-rcvav06n/observations.json": {
+      "sha256": "74b59d7449fe60c2e2497cc5e84fd0e6dad92d8eefc43c6d6caaa188b23528a7",
+      "bytes": 5174
+    },
+    "runs/capacity/nexus-diagnostics-browser-rcvav06n/report.json": {
+      "sha256": "f16126871f296d2010143c0dd62afb38c45b5a74fcc3f0fc9074b6f57f46a072",
+      "bytes": 1342
+    },
+    "runs/cleanup/nexus-diagnostics-browser-xrwxxksn/observations.json": {
+      "sha256": "f41ea02048a017a5f91381ba233da5e8299d49cd81b437f15a44bafafe982167",
+      "bytes": 2080
+    },
+    "runs/cleanup/nexus-diagnostics-browser-xrwxxksn/report.json": {
+      "sha256": "76461631a900346867cac33e8a70df1cc14a55fe25b4ac2514855129cebbe8df",
+      "bytes": 1341
+    },
+    "runs/expiry/nexus-diagnostics-browser-6gfugrs3/observations.json": {
+      "sha256": "b405909064558aaa5747aa8def5017e18e9edb8ab4e64bc491411012bb530c27",
+      "bytes": 2065
+    },
+    "runs/expiry/nexus-diagnostics-browser-6gfugrs3/report.json": {
+      "sha256": "b8e13247267cfd2f8d02716a86aac56a91c90bfa3ddd47ab599b6ab26c872def",
+      "bytes": 1340
+    },
+    "runs/foreign-restart/nexus-diagnostics-browser-k92xph8s/observations.json": {
+      "sha256": "576801cddd90756436221742287b1a55106f86faa5f81f505ce466e798996ee4",
+      "bytes": 2729
+    },
+    "runs/foreign-restart/nexus-diagnostics-browser-k92xph8s/report.json": {
+      "sha256": "40ddfac0f1ec508ffe527362715d87a58feaa9d92e4778be4e298b222d8e2a09",
+      "bytes": 1349
+    },
+    "runs/status/nexus-diagnostics-browser-n569iyts/observations.json": {
+      "sha256": "9c27987a4fc815f8b64e72a4eefaf711b4a242748514b49b7f644a237ca1ba8a",
+      "bytes": 3289
+    },
+    "runs/status/nexus-diagnostics-browser-n569iyts/report.json": {
+      "sha256": "629a9c8dbc649b47b1c4a179923d23f2c420c97bb7400957efdddb8c6ea2fe66",
+      "bytes": 1340
+    },
+    "sampler-first.py": {
+      "sha256": "57b3c5a18991d9eefe0ab3ff9ccf41a1e9fd03f9ac4536bfac1783f6875efc05",
+      "bytes": 28399
+    },
+    "sampler-v2.py": {
+      "sha256": "158e83b4840ef2b2edc897be11cf63577b2f303633f9b9bcd17c2483cc6bbd3c",
+      "bytes": 28992
+    },
+    "sampler-v3.py": {
+      "sha256": "1984bc547243c2f64dc675702ab8b3518f4c4115cedd7256d88930a70289668f",
+      "bytes": 29069
+    },
+    "sampler-v4.py": {
+      "sha256": "6a15e17e81b6b1fc27aef2fd82f797ed21f8a4ae9624c496f7173184f53ca8be",
+      "bytes": 29513
+    },
+    "sampler-v5.py": {
+      "sha256": "9ab6ff5a234c0bbd9b0334263ce1249739190d4ba966ee3469119d3ec95f761e",
+      "bytes": 29380
+    },
+    "sampler-v6.py": {
+      "sha256": "d786b3685df8e6f408783d894ff3b23a5a32e4323917ac9a9117b0b780827458",
+      "bytes": 31820
+    },
+    "sampler-v7.py": {
+      "sha256": "dbb131927e3ddeaab193a4f56618224de98faeff6bc6602ef38e35eb97cca5fe",
+      "bytes": 32165
+    },
+    "sampler-v8.py": {
+      "sha256": "e8dc2258e0949362a06783768e091b2f4bdbdc0a377246dafb4bd73f0eeedbfb",
+      "bytes": 32326
+    },
+    "sampler.py": {
+      "sha256": "3b31c4493694e9d4d33cd606de068a0fce4843542a6dbc269e19b18d164250f5",
+      "bytes": 34217
+    },
+    "status-first-output.txt": {
+      "sha256": "ced738e2b9fe21dc06c1de94c2aed20520271ad2bb575d252323d0246a224122",
+      "bytes": 105
+    },
+    "status-first-source.sha256.txt": {
+      "sha256": "a2bdfa38b9b39071415ef26b58b75ae94d51d39bd3f058463321748fe5fa80ad",
+      "bytes": 66
+    },
+    "status-first.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "status-first.log": {
+      "sha256": "2974df4cbf5c89eea7c7e0b5b69d66b1c809af9cefa4411807021067db51aece",
+      "bytes": 240
+    },
+    "test_capacity.py": {
+      "sha256": "79801fcef5eb7f98146e5ca29b65560261c731ebd7361dbfdfc32689becca3c4",
+      "bytes": 2397
+    }
+  },
+  "publication_allowlist": "This receipt and indexed reviewer source/observations/runner reports/test logs plus pinned public source manifests only. Never recursively copy runs/**/state, private-foreign*, owned-downloads, private-logs, profiles, keys/config/envelopes/token/identity files or Chromium cache.",
+  "writes": "Only G:/NexusQualification/ux-stage07-independent-v1/candidate2. Original baseline and all earlier attempts unchanged. No owner/register/Git write/push, progress polling or creation task inspection.",
+  "no_material_product_defect_observed": true,
+  "next": "Parent final full/Docker/genuine zoom/integration/readback and currentness map. No broader reviewer replay or implementation change authorized by this scoped result."
+}

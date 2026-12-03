@@ -1,0 +1,132 @@
+{
+  "scope": "Parent raw source full and Docker management-only UI evidence; independent case report separate",
+  "source_commit": "a033942af48a89038035368a77144cbd6ee51ffc",
+  "image": "sha256:7c924df405bfa64499f50c154c855bf597948b45b0f1277bf62a8a4c2b3a63ce",
+  "wheel_sha256": "1879ab36f267bf80552c140591d11bedc56119119702621f35ccb1e5d161bef5",
+  "base_image": "sha256:0ffe213f7b337edc40c490acece455d5efe87f70fc93db2a74c52510dfbdebfa",
+  "offline_derivative_build": true,
+  "canonical_package_sha256": "dc43dbe89ed662025d6571f374a5b192d8b395943ba965cb1b49340b94981de9",
+  "all92_installed_package_files_and_all5_console_entries_before_after_equal": true,
+  "ui_attempt1": "FAIL initial Page.navigate TimeoutError before authentication/editor, original fixed15s bound; restricted traceback retained, public phase/type state copied",
+  "navigation_diagnostic": "PASS same fixed15s CDP/origin guard, health200/root200, login DOM readiness, no token or mutation; no root cause established",
+  "ui_attempt2": "PASS targeted continuation reuses exact already-imported synthetic profile checked by bytes; original create/edit/persistence/zoom/guard oracles unchanged; separate report/profile directory",
+  "runtime_applied": false,
+  "public_scope": "Synthetic fixture state and allowlisted reports/screenshots only. No token/session/key/config/instance/history protected fingerprints/raw Docker logs/browser profile copied. Test regression log is bounded safe-pytest result, not operator/runtime log.",
+  "restricted_failure_log_sha256": "541eacd29e888b0a610e40687c56e58ae7ca4e0b8288f73ab597a32d71cb0956",
+  "files": [
+    {
+      "path": "integration-final/execution.json",
+      "sha256": "f9eab31555881e3c3f0d4822dd7bf30cc8801b25e670605632fb2fb620e8fb02",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-final/regression.log",
+      "sha256": "29a018f28921f01e81bb1e67f0893bfa1e28425cba3f59284cb86659b49c7daf",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-final/population-comparison.json",
+      "sha256": "7359d4263fe2f23e466b58d879fa7c067ef7a99a2458f553a4260bbae1b86cb3",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/installed-package-proof.json",
+      "sha256": "d34f9985050cf2305d95acb9c5778c902e485dd52add7691f263ede8fa536175",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/installed-package-proof-after.json",
+      "sha256": "0d0be5a87fedde19f22dccf454028b1fc8ce7999ef4b255ee0769073ff3589c9",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/stage07-ui-state.json",
+      "sha256": "ba9b830edfb546e3c4a7712a90383752930c5f9d851d01a366533077f780c068",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/stage07-ui-replay2-state.json",
+      "sha256": "aa762cf0bdd27c04ee4f7f98b32f14c7b80eef1df485ce8adc404bd2756a3b4d",
+      "restricted_original_sha256": "217a4a2f109737b79c7ec98d6e2fbb71ef07cd47a677e7ccdb55b2cafeadfa94",
+      "exact_bytes": false,
+      "derivative": "Only two configuration revision fingerprints and one incarnation value withheld; protocol/membership/HTTP/outcome/proof equality facts retained."
+    },
+    {
+      "path": "integration-container/actual-ui.json",
+      "sha256": "5fa80979f8aec31945d71c161dfe856d8edec725ef3e88981de193c23129cd2c",
+      "restricted_original_sha256": "47b9d2cc8594935882365ff1b5f1cbfa204fbfbbd7241fecdebe7dfd0904ffec",
+      "exact_bytes": false,
+      "derivative": "Only two configuration revision fingerprints and one incarnation value withheld; original proof-match and mutation-trace predicates remain unchanged."
+    },
+    {
+      "path": "integration-container/actual-ui-100-percent-control.png",
+      "sha256": "9950a2fd8f5182ac689c6f12a48259571c9eda5dad1a9fa01102600a36394150",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/actual-ui-100-percent-status.png",
+      "sha256": "94b6b06f671a6454e53a40ee1f814bb0a7b2ad4581050865a9b4ae85f2b98920",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/actual-ui-200-percent-control.png",
+      "sha256": "fcba38f2ddcb8cc3c0a13048a99a83242f54e92cb6f283158f64c62da77f8993",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/actual-ui-200-percent-status.png",
+      "sha256": "ab6e68befd25f41f0d9982c46bff4364d29bc712e1b8aa0924e690a9876706e5",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/initial-navigation-diagnostic.json",
+      "sha256": "9d0f96b9eef9133c2d345136506fb4a64b9cdebf680952903473a26e256b736d",
+      "exact_bytes": true
+    },
+    {
+      "path": "independent-candidate2/review.json",
+      "sha256": "62b5f5e0e580c91446a7e945728accbf0b14d348b59803d0e0f527a290d8a734",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-final/run-stage07-final-full.py",
+      "sha256": "403d9d1509c9b7bff72f88281b8e51ac5f4832a234f16197a4efbdaf61de967a",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-final/run-stage05-final-full.py",
+      "sha256": "11fa9ee080841958d398cba5f120314baf2a6eb37c7216b298000d845484cc75",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/qualify-stage07-combined-ui.py",
+      "sha256": "3220f8300b9ec7b5c7a83e2b93c272eaf2e59700cfeb92cf5476720da1dfe56e",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/qualify-stage07-combined-ui-replay2.py",
+      "sha256": "9156c7db431a8bcb14fc2b15c190962ffd3decbdcdac3b5a89bf4796b76ed420",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/qualify-stage06-combined-ui.py",
+      "sha256": "fddaf09dfaa878680359e00f3a49a1b129807fb5a9e4baedeca102c448be6792",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/qualify-stage03-combined-ui.py",
+      "sha256": "c8e4ad72529fc57e4dabd00732310c983564e067f21bc08c4cc16b332469ed10",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/stage07-navigation-diagnostic.py",
+      "sha256": "74728474d38c87ed2be04c71c75ddc28256a4ef39385c3d1bb36359414341ae4",
+      "exact_bytes": true
+    },
+    {
+      "path": "integration-container/build-stage02-combined.py",
+      "sha256": "1d3d43122b3a81b50696ee36f945d0888539e64b8c8fd6558b54014b46b76da2",
+      "exact_bytes": true
+    }
+  ]
+}

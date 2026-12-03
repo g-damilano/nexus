@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Stage07 integrated evidence:** [exact source/full/Docker/independent scopes](ux-stage07-integrated-20261203.md).
+Full2505P/one unchangedF/5S/4D preserves all2499 prior outcomes plus12; actual
+mixed POST/PUT/persistence/genuine100/200% zoom and installed92/5 equality pass.
+First initial-navigation timeout and both comparison-evaluator failures retained.
+Independent seven tasks/60 facts/six controls pass named scopes; source replay
+packet/publication and final case disposition pending, D02 full logging HOLD.
+
 **Creation request preservation:** [source-bound six-case mocked preflight](graphical-creation-request-repair-v1.md),
 owner `38b0e089` integrated as `16292368`. Requested name/port survive manager
 imports; original shadow observation retained, nominal mock counts exactly3/3/1.
