@@ -59,6 +59,12 @@ nonrunning cleanup custody when liveness proof is absent. Affected recovery
 assurance HOLD; owner repair and independent replay required. No real Docker
 incident or false management-health success inferred; stage04 remains independent.
 
+**Launcher liveness repair candidate:** [integration and scope](management-launch-cleanup-integration-20261203.md).
+Strict boolean proof now fences both current and post-cleanup liveness.
+Owner original54 and extended70 native mocks plus5 static Python cases pass;
+old source fails the added assertion. Independent replay/LAUNCH-IR-01 closure
+remain pending; no new Docker or lifecycle qualification is claimed.
+
 **Reusable actual-zoom validation:** [capacity and retained counterexamples](browser-zoom-qualification-20261203.md),
 `scripts/management_browser_zoom.py`. Exact reviewed helper, 43 passing offline
 cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
