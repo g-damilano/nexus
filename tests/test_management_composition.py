@@ -28,7 +28,7 @@ def test_stage02_preserves_baseline_authority_function(name, expected):
 class Elements(HTMLParser):
     def __init__(self, text):
         super().__init__()
-        self.stack, self.ids = [], {}
+        self.stack, self.ids, self.texts = [], {}, []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -42,6 +42,25 @@ class Elements(HTMLParser):
     def handle_endtag(self, tag):
         if self.stack and self.stack[-1][0] == tag:
             self.stack.pop()
+
+    def handle_data(self, data):
+        self.texts.append((data.strip(), tuple(self.stack)))
+
+
+def test_conceptual_guidance_is_advanced_only_not_normal_context():
+    elements = Elements((STATIC / "index.html").read_text(encoding="utf-8"))
+    guidance = "Saved intent, runtime lifecycle and service availability are separate evidence."
+    matches = [parents for text, parents in elements.texts if text == guidance]
+    assert len(matches) == 1
+    assert ("section", "advanced-panel") in matches[0]
+    assert "hidden" in elements.ids["advanced-panel"][1]
+    # Login/expiry messages must stay outside the hidden authorized workspace.
+    assert ("div", "workspace") not in elements.ids["message"][2]
+    # These actions stay shared by Control and Service status.
+    for action in ["refresh", "logout"]:
+        assert ("div", "workspace") in elements.ids[action][2]
+        assert ("section", "control") not in elements.ids[action][2]
+        assert ("section", "status") not in elements.ids[action][2]
 
 
 @pytest.mark.parametrize("form", ["account-form", "import-form"])

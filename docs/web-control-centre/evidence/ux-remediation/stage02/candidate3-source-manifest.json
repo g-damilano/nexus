@@ -1,0 +1,40 @@
+{
+  "source_parent": "96d46e83d53169b6dd3ce602a66800034837be66",
+  "working_files": {
+    "src/nexus/management/static/index.html": {
+      "working_sha256": "03f5f144dd1a18e845399a25a1c49104a24e205be4720b45b0d51a22d0e767bb",
+      "git_LF_sha256": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688"
+    },
+    "nexus/management/static/index.html": {
+      "working_sha256": "03f5f144dd1a18e845399a25a1c49104a24e205be4720b45b0d51a22d0e767bb",
+      "git_LF_sha256": "9eb65f4d28a21bcc7305501647567595b5738e8f281feb1840f2570be30a7688"
+    },
+    "tests/test_management_composition.py": {
+      "working_sha256": "c24834945bceee09ca57e6d7d0459d089a0a3f811f85c1589e0ab178a4b37076",
+      "git_LF_sha256": "c24834945bceee09ca57e6d7d0459d089a0a3f811f85c1589e0ab178a4b37076"
+    },
+    "scripts/management_composition_browser.py": {
+      "working_sha256": "7ba5c50202a7fedbe851a5aa476f02781a270362fdaf2b643b89c06944f71fb8",
+      "git_LF_sha256": "7ba5c50202a7fedbe851a5aa476f02781a270362fdaf2b643b89c06944f71fb8"
+    },
+    "scripts/management_composition_compatibility.py": {
+      "working_sha256": "c8bbfd38a0d9b4b875c6c71f861e92e200a475d3f7f2f94ce5eaa36d499d5ffb",
+      "git_LF_sha256": "c8bbfd38a0d9b4b875c6c71f861e92e200a475d3f7f2f94ce5eaa36d499d5ffb"
+    },
+    "scripts/management_ux_stage02_review_browser.py": {
+      "working_sha256": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+      "git_LF_sha256": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4"
+    },
+    "tests/test_management_ux_stage02_review.py": {
+      "working_sha256": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9",
+      "git_LF_sha256": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9"
+    },
+    "tests/test_management_ux_stage02_capacity_counterexamples.py": {
+      "working_sha256": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+      "git_LF_sha256": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac"
+    }
+  },
+  "unchanged_package_files_from_candidate2": 91,
+  "new_source_assertion": "test_conceptual_guidance_is_advanced_only_not_normal_context",
+  "historical_snapshot_tests_not_combined_test_tree": true
+}

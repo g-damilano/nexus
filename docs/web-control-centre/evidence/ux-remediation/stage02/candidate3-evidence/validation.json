@@ -1,0 +1,362 @@
+{
+  "candidate": "candidate3",
+  "previous_candidate_results": "../producer/validation.json",
+  "synthetic_only": true,
+  "composition": {
+    "candidate3-composition-1": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-_9ary3ke",
+      "passed": 32,
+      "report": "candidate3-composition-1/report.json",
+      "raw_report_sha256": "37b4b22a8aa8e36e78db428e1be29260d9c75845d3e43f85357194f7c6bbfd7d",
+      "report_LF_sha256": "cee5a18726c1c564146057495ed0e538a35618f4155eedba4499ea735682b0a6"
+    },
+    "candidate3-composition-25": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-kk32d3sv",
+      "passed": 32,
+      "report": "candidate3-composition-25/report.json",
+      "raw_report_sha256": "e1566f5166e1649f0166e1c3b002b43ac8715b31ab543d27b55a89af92e12e1c",
+      "report_LF_sha256": "1649c8e437342482c3bbe51db96ca8ef3347fd34146db4ed309efd64e8cb51f8"
+    },
+    "candidate3-composition-5": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-z5g2i6id",
+      "passed": 32,
+      "report": "candidate3-composition-5/report.json",
+      "raw_report_sha256": "8a23df6665a54be6ea911babaac16c0879e3a76686548be70b80a1b1fa116cbc",
+      "report_LF_sha256": "4dbb4b246291b0c6e591013c233353dfbc6e019d75aa73abe54079b3c2f36e8c"
+    }
+  },
+  "compatibility": {
+    "candidate3-accounts": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\management-accounts-qt29ydwv",
+      "passed": 7,
+      "report": "candidate3-accounts/report.json",
+      "raw_report_sha256": "f0a4a0301fed9cbc2ef5f4a8a6c3a1943242dfd5576a2ccfca58a813f6c62a2f",
+      "report_LF_sha256": "4bdbfdf8fea0dd3b6ab2e45b758e3631e1f2f5639e6dd950d9b013b2075cf7eb"
+    },
+    "candidate3-management_archive_custody_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-xremdh4n",
+      "passed": 15,
+      "report": "candidate3-management_archive_custody_browser/report.json",
+      "raw_report_sha256": "1e82e1bd49b0535ca53cae9ad1c091e11b429ea91df6cd68cf273ae1d32de1e4",
+      "report_LF_sha256": "3456bc3a08509cb252a20d696ba32759416d95a9641c3e053c65747b10861757"
+    },
+    "candidate3-management_control_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\management-control-zb6tkfe7",
+      "passed": 16,
+      "report": "candidate3-management_control_browser/report.json",
+      "raw_report_sha256": "2b0c936e51de53e89c18efe1fa40a83cd30f5aa3d8ebea5877e37637ff044eaf",
+      "report_LF_sha256": "ff25734b9ab5f57181c338bc8831f4c44f1414ba6e73e40d71cb4b18e8eb2803"
+    },
+    "candidate3-management_diagnostics_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-vcw4qkwf",
+      "passed": 8,
+      "report": "candidate3-management_diagnostics_browser/report.json",
+      "raw_report_sha256": "4a9cf5cb953c400ddbbe7f4b5ec8193fd13f2bb01547c133dfbaacdc951f992e",
+      "report_LF_sha256": "49f1848f9ab9644f2788fc9499473b64fefcfe7fb0693edd2a9f9c202bfccb83"
+    },
+    "candidate3-management_history_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-l1b1to7h",
+      "passed": 7,
+      "report": "candidate3-management_history_browser/report.json",
+      "raw_report_sha256": "bbaf9cb4e509a063cc91c53eb3fe1711caa7173064ff52f0eeb46db6e5e7065d",
+      "report_LF_sha256": "2400aebb8bf28213f5bd1b0ac97be9c85ab47ff44bc748939568dd0861055f71"
+    },
+    "candidate3-management_history_recovery_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-hafs3aks",
+      "passed": 8,
+      "report": "candidate3-management_history_recovery_browser/report.json",
+      "raw_report_sha256": "b5d4095842967e3a181a839807a7688cc7e67873a1f74bea57961f03bf33922f",
+      "report_LF_sha256": "747082e0748214ae274c2af1cf9d03928f0452323633e368b41fdf17f4f27550"
+    },
+    "candidate3-management_ux_action_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-v7ndsojq",
+      "passed": 29,
+      "report": "candidate3-management_ux_action_browser/report.json",
+      "raw_report_sha256": "7c639d8e34ee6d433b5d1fd97717ce472e7a4fecad137bcd2c3ce2e56cbe00c7",
+      "report_LF_sha256": "0d94b0b910c59f3c2da4e5a41c97cc0d72964cd34967e0814e141ef27938958f"
+    },
+    "candidate3-management_ux_empty_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-ugrc7rr9",
+      "passed": 3,
+      "report": "candidate3-management_ux_empty_browser/report.json",
+      "raw_report_sha256": "f0c5494b8684b224dc75c3fb183aa78e9536661cf8829d838cf9efa24d30b650",
+      "report_LF_sha256": "6381de8252cd06822e3702cb9d84b2bd7750b4b11309a3049580408205aaeed0"
+    },
+    "candidate3-management_ux_narrow_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-7f7adl6o",
+      "passed": 4,
+      "report": "candidate3-management_ux_narrow_browser/report.json",
+      "raw_report_sha256": "3045cbe6f8719e0528d84744030c2a5be95d7af1e9d2424fec4346ecd511303e",
+      "report_LF_sha256": "c39b50bda2183432478a07518c6cb2b5ec070696dfbb0cad15a8e0dc1f4508d3"
+    },
+    "candidate3-management_ux_projection_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-szc96lda",
+      "passed": 17,
+      "report": "candidate3-management_ux_projection_browser/report.json",
+      "raw_report_sha256": "52b1e3319b8d60a965f0010c0196321681e6ff0fde36493ca2edeec6ad64ade3",
+      "report_LF_sha256": "45823fc1fe21f4f05bdd59b647d0364c90807e815b7fca471f1c7f2ec0194851"
+    },
+    "candidate3-management_ux_stage01_review_browser": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\nexus-diagnostics-browser-352yhrdj",
+      "passed": 9,
+      "report": "candidate3-management_ux_stage01_review_browser/report.json",
+      "raw_report_sha256": "e525d5093c95bf34cff01c587cd197f87611b5fa1be36f84405b4a8d520b1746",
+      "report_LF_sha256": "a07950dcb3cf61d7a2a210d288dbd4c671abf41a59d8ba17a4d353ec8c2a1839"
+    },
+    "candidate3-onboarding": {
+      "raw_directory": "G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\management-accounts-ebxgimxa",
+      "passed": 5,
+      "report": "candidate3-onboarding/report.json",
+      "raw_report_sha256": "a4e4f07f82f2eb51d373b25b0f5e6cebee1113607b024e1196909861930b53c1",
+      "report_LF_sha256": "7f40e88c061cfa145788d6163bb730c6e1b723bd0b26c1422dfbb49044838eea"
+    }
+  },
+  "raw_logs": {
+    "candidate3-accounts.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-accounts.log",
+      "sha256": "6a129882c1efc74f64eeb6058c50fbecd58d70cd8b9cce3e80dfa1c1743f3f00"
+    },
+    "candidate3-build.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-build.log",
+      "sha256": "bf835e4ed3c7187dec78518c7a34d56aeb7453b5a6a7f3f798a078fc3684bbb4"
+    },
+    "candidate3-composition-1.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-composition-1.log",
+      "sha256": "446af501acd3e1940fb931701b69e22ae4cd46defefcb2df172d46b731b0f57d"
+    },
+    "candidate3-composition-25.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-composition-25.log",
+      "sha256": "57447c08502daf096b4c29520f0c74a82ac9746f8ff32cc5c41d04ac090e6797"
+    },
+    "candidate3-composition-5.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-composition-5.log",
+      "sha256": "36338fe7ce9ebc9883ef2b2b52774a3f80c59cabe180baf6e9572c6f015a34d9"
+    },
+    "candidate3-install.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-install.log",
+      "sha256": "af36983fdbc4981df68f7257f7421a2b826eb5dc9096f109a86e61e3c762934c"
+    },
+    "candidate3-installed1194.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-installed1194.log",
+      "sha256": "a5c1c7e029ecbeaa54d43e3fc899adf1dbb3a9884712cafecb8fc46a16fd8f18"
+    },
+    "candidate3-management_archive_custody_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_archive_custody_browser.log",
+      "sha256": "375168674a664a3daaae33a4b336bb23c5d9355b81ac844fd30371971a0de2c1"
+    },
+    "candidate3-management_control_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_control_browser.log",
+      "sha256": "54049a408ab12b97659ddd355538ea2f5f109c97a64cecde592ebe74d53adf27"
+    },
+    "candidate3-management_diagnostics_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_diagnostics_browser.log",
+      "sha256": "ca91b40c99be718defbf25ae92318ab9f4832266f4cc585cc696b741221128c1"
+    },
+    "candidate3-management_history_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_history_browser.log",
+      "sha256": "17a9335942beace62a9d62da26a02bd8ea646dc84795a5ce7d5278e7afee10b5"
+    },
+    "candidate3-management_history_recovery_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_history_recovery_browser.log",
+      "sha256": "307e00608c99894a0f6cc9bc201e27164456d79617c50b37434e88968388e8d8"
+    },
+    "candidate3-management_ux_action_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_ux_action_browser.log",
+      "sha256": "7f0b7e8bb799919c63db4e58a0a7a9bc31b6aab75af9b0171e3678083b744a9a"
+    },
+    "candidate3-management_ux_empty_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_ux_empty_browser.log",
+      "sha256": "e379c9129d00941598cab7538af393e984d93f42ebac411baf094b9bcfe2fa02"
+    },
+    "candidate3-management_ux_narrow_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_ux_narrow_browser.log",
+      "sha256": "274f1752a9193f880948506e3df637f4d7e54e228e8b1d822ca493379e84cec9"
+    },
+    "candidate3-management_ux_projection_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_ux_projection_browser.log",
+      "sha256": "ec22654f8f797dfeb51b8df9cd87185bd1ad7a82c688d0255f49dee71ee3bb5f"
+    },
+    "candidate3-management_ux_stage01_review_browser.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-management_ux_stage01_review_browser.log",
+      "sha256": "8c0c99244b15a4740276d95c179d77306a10574033f3b75155ed0c3592a6636b"
+    },
+    "candidate3-onboarding.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-onboarding.log",
+      "sha256": "d7d2afc58c4e17acd39fc3c170c2ffef134ce06b2b30fa1d0209d4456f6fde79"
+    },
+    "candidate3-targeted.log": {
+      "path": "G:\\NexusQualification\\ux-stage02-runtime\\candidate3-targeted.log",
+      "sha256": "ca87a1a3b171f34639579bcf69de164d96a9b99f8065b6842049202e1466998a"
+    }
+  },
+  "artifacts": {
+    "candidate3-accounts/report.json": {
+      "working_sha256": "f0a4a0301fed9cbc2ef5f4a8a6c3a1943242dfd5576a2ccfca58a813f6c62a2f",
+      "git_LF_sha256": "4bdbfdf8fea0dd3b6ab2e45b758e3631e1f2f5639e6dd950d9b013b2075cf7eb"
+    },
+    "candidate3-composition-1/1440x900-normal-1-full.png": {
+      "working_sha256": "60945f74c036d0d43a87a399da57f36984c2482773e213bf20820c25e1e1cba9",
+      "git_LF_sha256": "60945f74c036d0d43a87a399da57f36984c2482773e213bf20820c25e1e1cba9"
+    },
+    "candidate3-composition-1/1440x900-normal-1.png": {
+      "working_sha256": "6c0b77a06cf7df0ae4de5fe2fea73fc2909f331a824c00bb7011e7742facdb5d",
+      "git_LF_sha256": "6c0b77a06cf7df0ae4de5fe2fea73fc2909f331a824c00bb7011e7742facdb5d"
+    },
+    "candidate3-composition-1/320x800-normal-1-full.png": {
+      "working_sha256": "90d49a1592fa2289daa0aa82498426576f7d431dc1b62fcf9de4b39ab5d7464d",
+      "git_LF_sha256": "90d49a1592fa2289daa0aa82498426576f7d431dc1b62fcf9de4b39ab5d7464d"
+    },
+    "candidate3-composition-1/320x800-normal-1.png": {
+      "working_sha256": "634b232c6ed8f5e84d134eed875d0b8a2ec5781945a1e35f94f1ad9645d85bc1",
+      "git_LF_sha256": "634b232c6ed8f5e84d134eed875d0b8a2ec5781945a1e35f94f1ad9645d85bc1"
+    },
+    "candidate3-composition-1/composition.json": {
+      "working_sha256": "1b4650bded67d5acaba8a3724fe0843583253fc4018fda9b025538e147a88e2c",
+      "git_LF_sha256": "f15a1c58ae3502952473b85932fd31d2ed84a9c04de81c86c9238f0173338212"
+    },
+    "candidate3-composition-1/report.json": {
+      "working_sha256": "37b4b22a8aa8e36e78db428e1be29260d9c75845d3e43f85357194f7c6bbfd7d",
+      "git_LF_sha256": "cee5a18726c1c564146057495ed0e538a35618f4155eedba4499ea735682b0a6"
+    },
+    "candidate3-composition-25/1440x900-normal-25-full.png": {
+      "working_sha256": "de40dc3f114459dc71646d65778ffeb7f8fe0e4dd6f479701a77269dd6a4c67d",
+      "git_LF_sha256": "de40dc3f114459dc71646d65778ffeb7f8fe0e4dd6f479701a77269dd6a4c67d"
+    },
+    "candidate3-composition-25/1440x900-normal-25.png": {
+      "working_sha256": "dfc5b70864b4460f430a9e7730b21a6b0ff66399702553655c4c27f8b521d6c3",
+      "git_LF_sha256": "dfc5b70864b4460f430a9e7730b21a6b0ff66399702553655c4c27f8b521d6c3"
+    },
+    "candidate3-composition-25/320x800-normal-25-full.png": {
+      "working_sha256": "58d080a0383b13776e1d05821572611061b14ccde32d3f13f0992beacd543249",
+      "git_LF_sha256": "58d080a0383b13776e1d05821572611061b14ccde32d3f13f0992beacd543249"
+    },
+    "candidate3-composition-25/320x800-normal-25.png": {
+      "working_sha256": "15af7323014735cda9354d7ebbd401bdb1e602f93a62a9dcef6cb7eaf396f401",
+      "git_LF_sha256": "15af7323014735cda9354d7ebbd401bdb1e602f93a62a9dcef6cb7eaf396f401"
+    },
+    "candidate3-composition-25/composition.json": {
+      "working_sha256": "e5eb7f0aa1fef6946ccc428cd43a97b5a247f9eb522fa46df26628cdd089c882",
+      "git_LF_sha256": "85b384d3a399893cabd88b66f0cdb22fba65484990047e05456f873c77c1f4f8"
+    },
+    "candidate3-composition-25/report.json": {
+      "working_sha256": "e1566f5166e1649f0166e1c3b002b43ac8715b31ab543d27b55a89af92e12e1c",
+      "git_LF_sha256": "1649c8e437342482c3bbe51db96ca8ef3347fd34146db4ed309efd64e8cb51f8"
+    },
+    "candidate3-composition-5/1440x900-normal-5-full.png": {
+      "working_sha256": "15246ffd4e30325553537c243b913ff25ad6740ffee6dd44f07f96d95cc082f6",
+      "git_LF_sha256": "15246ffd4e30325553537c243b913ff25ad6740ffee6dd44f07f96d95cc082f6"
+    },
+    "candidate3-composition-5/1440x900-normal-5.png": {
+      "working_sha256": "9b6018796f50e680f40ffb30a575ab6541e2b5eefb780ca6d068eea9fdb1559e",
+      "git_LF_sha256": "9b6018796f50e680f40ffb30a575ab6541e2b5eefb780ca6d068eea9fdb1559e"
+    },
+    "candidate3-composition-5/1920x1080-normal-5-full.png": {
+      "working_sha256": "faab049ca1e2bbc74abd4c2b294e1b24b97b107541fb5fe5292ec4718d613451",
+      "git_LF_sha256": "faab049ca1e2bbc74abd4c2b294e1b24b97b107541fb5fe5292ec4718d613451"
+    },
+    "candidate3-composition-5/1920x1080-normal-5.png": {
+      "working_sha256": "169e4470353be5b286b61b7b9161ddacc2a706c0602a43599eb2854ef340280d",
+      "git_LF_sha256": "169e4470353be5b286b61b7b9161ddacc2a706c0602a43599eb2854ef340280d"
+    },
+    "candidate3-composition-5/320x800-normal-5-full.png": {
+      "working_sha256": "2e0d048768f2d981168561d804b08254764164ed6e6fdc83b9a857b0a530f62d",
+      "git_LF_sha256": "2e0d048768f2d981168561d804b08254764164ed6e6fdc83b9a857b0a530f62d"
+    },
+    "candidate3-composition-5/320x800-normal-5.png": {
+      "working_sha256": "ae7456ddec56b66ec68cfad5ed21ea22d52c574f2df307f91e9334cc7a9a84e2",
+      "git_LF_sha256": "ae7456ddec56b66ec68cfad5ed21ea22d52c574f2df307f91e9334cc7a9a84e2"
+    },
+    "candidate3-composition-5/360x800-normal-5-full.png": {
+      "working_sha256": "dde013e4d8b7adcfe872cc12e0b5912b89788b0d678e1425596da6e4b8bb82ec",
+      "git_LF_sha256": "dde013e4d8b7adcfe872cc12e0b5912b89788b0d678e1425596da6e4b8bb82ec"
+    },
+    "candidate3-composition-5/360x800-normal-5.png": {
+      "working_sha256": "d2f20a7d92663458ba1047b178e4f5cfe869dbeb8cb8185e885ae305d269bb41",
+      "git_LF_sha256": "d2f20a7d92663458ba1047b178e4f5cfe869dbeb8cb8185e885ae305d269bb41"
+    },
+    "candidate3-composition-5/768x1024-normal-5-full.png": {
+      "working_sha256": "3438989389a82f87e09100998612b9c3248867783470056173252a2d05f35461",
+      "git_LF_sha256": "3438989389a82f87e09100998612b9c3248867783470056173252a2d05f35461"
+    },
+    "candidate3-composition-5/768x1024-normal-5.png": {
+      "working_sha256": "c7391e7fdf86a3f6d093595879035412acdf6a4894e38cd90b3a8853a9500f91",
+      "git_LF_sha256": "c7391e7fdf86a3f6d093595879035412acdf6a4894e38cd90b3a8853a9500f91"
+    },
+    "candidate3-composition-5/composition.json": {
+      "working_sha256": "e50c4af8674d464501f0af145a0461aa013bfc7ff9e597ff9cdbde4c56f81ecc",
+      "git_LF_sha256": "d9907be555e4c444bfacbe3e333131a5cc141fb9ba78401a3a2657b3de0e39c9"
+    },
+    "candidate3-composition-5/report.json": {
+      "working_sha256": "8a23df6665a54be6ea911babaac16c0879e3a76686548be70b80a1b1fa116cbc",
+      "git_LF_sha256": "4dbb4b246291b0c6e591013c233353dfbc6e019d75aa73abe54079b3c2f36e8c"
+    },
+    "candidate3-installed1194.log": {
+      "working_sha256": "f1bdb19b803660d0f4b0f8605503acf43400acdedb222d9e3c204deef3a5dcea",
+      "git_LF_sha256": "46eff2c3771aa8edd95b7cc8f1e361185eee9394de05871d9c4bdd9d0bffa713"
+    },
+    "candidate3-management_archive_custody_browser/report.json": {
+      "working_sha256": "1e82e1bd49b0535ca53cae9ad1c091e11b429ea91df6cd68cf273ae1d32de1e4",
+      "git_LF_sha256": "3456bc3a08509cb252a20d696ba32759416d95a9641c3e053c65747b10861757"
+    },
+    "candidate3-management_control_browser/report.json": {
+      "working_sha256": "2b0c936e51de53e89c18efe1fa40a83cd30f5aa3d8ebea5877e37637ff044eaf",
+      "git_LF_sha256": "ff25734b9ab5f57181c338bc8831f4c44f1414ba6e73e40d71cb4b18e8eb2803"
+    },
+    "candidate3-management_diagnostics_browser/report.json": {
+      "working_sha256": "4a9cf5cb953c400ddbbe7f4b5ec8193fd13f2bb01547c133dfbaacdc951f992e",
+      "git_LF_sha256": "49f1848f9ab9644f2788fc9499473b64fefcfe7fb0693edd2a9f9c202bfccb83"
+    },
+    "candidate3-management_history_browser/report.json": {
+      "working_sha256": "bbaf9cb4e509a063cc91c53eb3fe1711caa7173064ff52f0eeb46db6e5e7065d",
+      "git_LF_sha256": "2400aebb8bf28213f5bd1b0ac97be9c85ab47ff44bc748939568dd0861055f71"
+    },
+    "candidate3-management_history_recovery_browser/report.json": {
+      "working_sha256": "b5d4095842967e3a181a839807a7688cc7e67873a1f74bea57961f03bf33922f",
+      "git_LF_sha256": "747082e0748214ae274c2af1cf9d03928f0452323633e368b41fdf17f4f27550"
+    },
+    "candidate3-management_ux_action_browser/action-counterexamples.json": {
+      "working_sha256": "aabee8d9b1950c6557370aabf7b9cb6bf62d0cfffb4daadb035132e432fc7f1d",
+      "git_LF_sha256": "da79ee44c36f3d2616e90bb05ab4e989098f552eb4940707bdb84ce03e3b3cf6"
+    },
+    "candidate3-management_ux_action_browser/report.json": {
+      "working_sha256": "7c639d8e34ee6d433b5d1fd97717ce472e7a4fecad137bcd2c3ce2e56cbe00c7",
+      "git_LF_sha256": "0d94b0b910c59f3c2da4e5a41c97cc0d72964cd34967e0814e141ef27938958f"
+    },
+    "candidate3-management_ux_empty_browser/report.json": {
+      "working_sha256": "f0c5494b8684b224dc75c3fb183aa78e9536661cf8829d838cf9efa24d30b650",
+      "git_LF_sha256": "6381de8252cd06822e3702cb9d84b2bd7750b4b11309a3049580408205aaeed0"
+    },
+    "candidate3-management_ux_narrow_browser/narrow-counterexamples.json": {
+      "working_sha256": "e53fc3850b751f62367ddb3ce8e1fbbedd87c7c2ff44a61480259db88c302037",
+      "git_LF_sha256": "950767ff09873ca1c0ca86a61184180001b14da3e07c89ed4962a35c583de623"
+    },
+    "candidate3-management_ux_narrow_browser/report.json": {
+      "working_sha256": "3045cbe6f8719e0528d84744030c2a5be95d7af1e9d2424fec4346ecd511303e",
+      "git_LF_sha256": "c39b50bda2183432478a07518c6cb2b5ec070696dfbb0cad15a8e0dc1f4508d3"
+    },
+    "candidate3-management_ux_projection_browser/counterexamples.json": {
+      "working_sha256": "8192e52ed5eb7fc38da7e5ecb025a344145337fc2260e8a6618a4cc393b6da47",
+      "git_LF_sha256": "266cad07fc4280457c011970844386fb1983a744ecf98da97139d0aee42fe2c6"
+    },
+    "candidate3-management_ux_projection_browser/report.json": {
+      "working_sha256": "52b1e3319b8d60a965f0010c0196321681e6ff0fde36493ca2edeec6ad64ade3",
+      "git_LF_sha256": "45823fc1fe21f4f05bdd59b647d0364c90807e815b7fca471f1c7f2ec0194851"
+    },
+    "candidate3-management_ux_stage01_review_browser/independent-counterexamples.json": {
+      "working_sha256": "9fe10661329fa2acad466963509a037917c18f8d319c3e69160d5ce83a96bc25",
+      "git_LF_sha256": "ff5905e3331d0f9ea7fdca2450ec844eb76ee67c21ed61a4b5e2804f9181dd2b"
+    },
+    "candidate3-management_ux_stage01_review_browser/report.json": {
+      "working_sha256": "e525d5093c95bf34cff01c587cd197f87611b5fa1be36f84405b4a8d520b1746",
+      "git_LF_sha256": "a07950dcb3cf61d7a2a210d288dbd4c671abf41a59d8ba17a4d353ec8c2a1839"
+    },
+    "candidate3-onboarding/report.json": {
+      "working_sha256": "a4e4f07f82f2eb51d373b25b0f5e6cebee1113607b024e1196909861930b53c1",
+      "git_LF_sha256": "7f40e88c061cfa145788d6163bb730c6e1b723bd0b26c1422dfbb49044838eea"
+    },
+    "candidate3-targeted.log": {
+      "working_sha256": "80668521c27aa973531268fa538eb6d0eeeb96ef0aac24eb239f60e8204a54e7",
+      "git_LF_sha256": "b154fd679653e1158da0d0777774897f41b9279317fdd20972fda3dbc624b128"
+    }
+  }
+}
