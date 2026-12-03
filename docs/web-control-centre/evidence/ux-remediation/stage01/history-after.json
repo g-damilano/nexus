@@ -1,0 +1,108 @@
+{
+  "synthetic_only": true,
+  "scenarios": {
+    "incident_saved_from_runtime_through_authenticated_api": true,
+    "restart_reauth_historical_only_no_recovery_inference": true,
+    "configuration_identity_and_key_preserved": true,
+    "new_process_success_cannot_resolve_prior_incident": true,
+    "configuration_generations_separate_in_actual_ui": true,
+    "corrupt_history_preserved_disclosed_not_auto_reset": true,
+    "restart_reuses_application_schema_and_private_store": true
+  },
+  "captures": [
+    {
+      "name": "360x800-restart-gap",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-restart-gap",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-restart-gap",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-new-generation-sample",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-new-generation-sample",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-new-generation-sample",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-configuration-isolation",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-configuration-isolation",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-configuration-isolation",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-corrupt-history-hold",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-corrupt-history-hold",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-corrupt-history-hold",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+  "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+  "asset_sha256": {
+    "app.js": "b10f2a0a5328a089914c07abee589fca31c40aba3e7aae105fab7876d64f4ffd",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "restart_scope": "Fresh app/runtime-adapter instances and real HTTP listener/session restart in one Python process; private bytes persist, not power-loss/process-kill qualification."
+}

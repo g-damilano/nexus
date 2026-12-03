@@ -1,0 +1,28 @@
+{
+  "base_checkpoint": "1becb49c2b5b1259266e09a5772b172968476526",
+  "custody": "LOCAL_ONLY; coordinator integration/publication pending",
+  "source_sha256": {
+    "src/nexus/management/static/app.js": "bcf143bddddf3d463d0e971e82330650406b2d59a4dd00d37d26c275dadab8e1",
+    "nexus/management/static/app.js": "bcf143bddddf3d463d0e971e82330650406b2d59a4dd00d37d26c275dadab8e1",
+    "scripts/management_ux_projection_browser.py": "b484cfa00a3bc9309d7ccc797a0b5e74495730899efa1427a89400750fe51027",
+    "scripts/management_ux_action_browser.py": "06ae81a505602a0764a2b029972065b068351740f63da4b339713b8f5587a9b7",
+    "scripts/management_ux_empty_browser.py": "cf4b565713f58869237fe54cb40d0cdfc1614661128eb94229299bd7179e3ca8",
+    "scripts/management_ux_custody.py": "98a7eb56dc676b6c61427e831b29caab445eb7d7b5a7cd35ec40b5c57ed29c5f",
+    "scripts/management_ux_installed_tests.py": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+    "scripts/management_ux_oracles.py": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+    "tests/test_management_ux_projection.py": "5c68f57f86bcb24d18f9e680d8b478f19bbc06c76419c60924b063f5ecb7c84a"
+  },
+  "rejected_candidate1_app_sha256": "b9fb1e985c7a8bfeef2377004615c56b2c9f80d29899de12ec1c43b76d74c82e",
+  "reconstruction_patch_sha256": "cf6d20cd1a8e5443a974463dcc7312e095afb2f4f113992a423e36e78fca39d3",
+  "canonical_runtime_assets_unchanged": [
+    "index.html",
+    "style.css",
+    "components.css",
+    "tokens.css",
+    "icons.svg",
+    "nexus-mark.svg"
+  ],
+  "scope": "Only app.js and exact mirror are production changes; all other listed files are qualification tooling/tests",
+  "normalization": "Frozen exact Git LF source; prior mixed working-byte hashes retained in source-manifest-working-bytes.json. Both JS files differ only by CRLF-to-LF normalization.",
+  "rejected_candidate1_line_ending_map": "candidate1-line-endings.json"
+}

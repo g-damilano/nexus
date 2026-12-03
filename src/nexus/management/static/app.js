@@ -185,6 +185,7 @@ function updateReview() {
   $("save-review").textContent = `${$("service-id").value || "Unnamed service"} · local port ${port || "not chosen"} · ${selected.length} explicit members. Save only; no runtime apply or verification.`;
   let blocker = "";
   if (snapshot?.unavailable || configurationConflict) blocker = "Saved configuration is unavailable or inconsistent with control evidence. Draft preserved; refresh evidence before editing or saving.";
+  else if (!accountInventoryFresh) blocker = "Inventory evidence is stale or unavailable. Draft preserved; refresh inventory before selecting or saving.";
   else if (!selected.length) blocker = "Select at least one statically valid profile. Nothing is automatically selected.";
   else if (invalid.length) blocker = "Saved blocked or missing members remain selected. Explicitly remove or replace them before saving.";
   else if (draft.stale) blocker = "Saved configuration changed. Your draft is preserved. Cancel and reopen it against the latest saved revision before saving.";
@@ -214,7 +215,7 @@ function renderEndpoints() {
     locationBox.dataset.selectionKey = `region:${region}`;
     locationBox.checked = valid.length > 0 && selectedValid.length === valid.length;
     locationBox.indeterminate = selectedValid.length > 0 && selectedValid.length < valid.length;
-    locationBox.disabled = valid.length === 0;
+    locationBox.disabled = !accountInventoryFresh || valid.length === 0;
     const title = element("span", undefined, "nx-grow nx-tight");
     title.append(element("strong", region), element("span", `${selectedValid.length} of ${valid.length} statically valid members selected · all connectivity unverified`, "nx-muted"));
     label.append(locationBox, title);
@@ -255,7 +256,7 @@ function endpointRow(item) {
   checkbox.type = "checkbox";
   checkbox.dataset.selectionKey = `endpoint:${item.endpoint_id}`;
   checkbox.checked = draft.selected.has(item.endpoint_id);
-  checkbox.disabled = item.status !== "static_valid" && !checkbox.checked;
+  checkbox.disabled = !accountInventoryFresh || (item.status !== "static_valid" && !checkbox.checked);
   const content = element("span", undefined, "nx-grow nx-tight");
   content.append(element("span", item.endpoint_id), stateLabel(qualification(item), item.status !== "static_valid"));
   label.append(checkbox, content);
@@ -267,15 +268,69 @@ function endpointRow(item) {
   });
   return label;
 }
-function renderServices() {
-  const root = $("services");
-  root.replaceChildren();
-  const services = [...snapshot.services];
+function servicePresentations() {
+  const services = [...(snapshot?.services || [])];
   for (const row of controlProjection?.services || []) {
     if (!services.some((service) => service.service_id === row.service_id)) {
       services.push({...(row.retained_intent || row.applied || {}), service_id: row.service_id, runtimeOnly: true});
     }
   }
+  return services.map((service) => {
+    const controls = (controlProjection?.services || []).filter((row) => row.service_id === service.service_id);
+    const control = service.service_id && controls.length === 1 ? controls[0] : null;
+    const rows = (Array.isArray(statusProjection?.services) ? statusProjection.services : []).filter((row) =>
+      row.port === service.port && row.service_id === service.service_id
+      && row.desired_revision === service.desired_revision);
+    const candidate = rows.length === 1 ? rows[0] : null;
+    // Anonymous legacy identity is usable only when its port is unambiguous.
+    const unique = service.service_id || services.filter((row) => row.port === service.port).length === 1;
+    const revision = statusProjection?.configuration_revision ?? candidate?.last_observation?.configuration_revision;
+    const identityBound = Boolean(candidate && unique && !service.runtimeOnly
+      && !snapshot.unavailable && !configurationConflict);
+    const bound = identityBound && typeof snapshot.revision === "string" && revision === snapshot.revision;
+    // Keep correctly identified historical/storage evidence even without a
+    // current request binding. Its presence never makes availability current.
+    const observation = identityBound ? candidate : null;
+    const event = observation?.last_observation;
+    const eventBound = Boolean(event && service.service_id && controlFresh && control
+      && control.observed?.current_admission === "active" && control.observed?.execution_scope === "live"
+      && !control.operation_pending && !control.cleanup_required
+      && event.configuration_revision === snapshot.revision
+      && event.desired_revision === service.desired_revision
+      && typeof event.generation === "string" && event.generation
+      && event.generation === observation.current_generation
+      && event.evidence === "passive_runtime_request" && event.before_restart !== true
+      && typeof event.observed_at === "number" && Number.isFinite(event.observed_at)
+      && event.availability === observation.availability);
+    const status = observation ? {...observation, availability: eventBound ? observation.availability : "unknown"} : null;
+    const availability = availabilityState(status);
+    const lifecycle = controlFresh ? control?.observed?.lifecycle : null;
+    let summary = "Availability unknown";
+    if (controlFresh && control?.cleanup_required) summary = "Cleanup required — review retained Stop";
+    else if (controlFresh && control?.operation_pending) summary = `Operation pending — ${lifecycle || "refresh evidence"}`;
+    else if (availability === "available") summary = `Last request successful · ${observationTime(event.observed_at)}`;
+    else if (availability === "degraded") summary = `Request incident · ${observationTime(event.observed_at)} · inspect Service status`;
+    else if (lifecycle === "stopped") summary = "Stopped · availability unknown";
+    else if (controlFresh && control?.desired && !control.applied && !control.retained_intent
+      && control.observed?.current_admission === "inactive") summary = "Settings saved — not applied";
+    const blockers = Object.fromEntries(["start", "stop", "reconnect"].map((action) => [action, controlBlocker(control, action)]));
+    const primaryAction = controlFresh && control?.cleanup_required && !blockers.stop ? "stop"
+      : availability === "available" && !blockers.stop ? "stop"
+      : lifecycle === "stopped" && !blockers.start ? "start" : null;
+    return {service, control, observation: status, summary, availability, primaryAction,
+      configuredAddress: !service.runtimeOnly && !snapshot.unavailable
+        && typeof service.configured_address === "string" ? service.configured_address : null,
+      blockers,
+      evidenceReason: !identityBound ? "Status snapshot is unavailable or not bound to this saved service and revision. Refresh evidence."
+        : bound ? "" : "Status revision unconfirmed — retained history only; availability unknown."};
+  });
+}
+function renderServices() {
+  const root = $("services");
+  const active = root.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = active?.dataset.presentationKey;
+  root.replaceChildren();
+  const presentations = servicePresentations();
   $("runtime-summary").textContent = !controlFresh
     ? "Service-control evidence unavailable or stale. Refresh evidence before any runtime action."
     : controlProjection.runtime_binding !== "configured"
@@ -283,29 +338,28 @@ function renderServices() {
       : "Runtime integration bound. Actions require a current server plan and qualification. Saving does not apply changes; lifecycle state alone is not evidence of availability.";
   $("runtime-label").textContent = controlFresh && controlProjection.runtime_binding === "configured" ? "Lifecycle and passive request evidence" : "Runtime control unavailable";
   if (snapshot.unavailable) $("runtime-summary").textContent += " Saved configuration is unavailable, not empty. Retained runtime intent remains available for cleanup.";
-  if (!services.length) {
+  if (!presentations.length) {
     const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
     empty.append(element("h3", snapshot.unavailable ? "Saved configuration unavailable" : "No services configured"), element("p", snapshot.unavailable ? "Refresh evidence to recover desired services. An unavailable configuration is not proof that no runtime resources exist." : "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.", "nx-muted"));
     root.append(empty);
   }
-  for (const service of services) {
-    const control = controlProjection?.services?.find((row) => row.service_id === service.service_id);
+  for (const [index, presentation] of presentations.entries()) {
+    const {service, control, observation} = presentation;
     const card = element("article", undefined, "nx-service");
     const header = element("div", undefined, "nx-row");
     const title = element("div", undefined, "nx-grow nx-tight");
     title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
     header.append(icon("globe"), title);
     card.append(header);
-    // An address is displayed only when supplied by the allowlisted backend
-    // status projection; a listener port does not establish a bind host.
-    const observation = statusProjection && Array.isArray(statusProjection.services)
-      ? statusProjection.services.find((item) => item.port === service.port) : null;
-    const address = observation && observation.configured_address;
+    // The desired snapshot owns configured addresses, never a delayed status row.
+    // It does not establish an observed listener or request availability.
+    const address = presentation.configuredAddress;
     if (typeof address === "string" && address) {
       card.append(element("p", address, "nx-mono nx-address"));
       card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
     } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
-    card.append(healthBadge(observation));
+    card.append(element("p", presentation.summary), healthBadge(observation));
+    if (presentation.evidenceReason) card.append(element("p", presentation.evidenceReason, "nx-muted"));
     if (control) appendControlState(card, control);
     else card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
     if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
@@ -321,7 +375,8 @@ function renderServices() {
       }, "copy"));
     }
     if (service.service_id && !service.runtimeOnly) {
-      const configure = button("Configure", () => openEditor(service), "settings");
+      const configure = button("Configure", () => openEditor(service), "settings",
+        presentation.summary === "Settings saved — not applied");
       configure.dataset.serviceId = service.service_id;
       configure.dataset.blocked = String(Boolean(snapshot.unavailable || configurationConflict));
       configure.disabled = busy || Boolean(snapshot.unavailable || configurationConflict);
@@ -329,21 +384,35 @@ function renderServices() {
     }
     if (service.service_id) {
       for (const action of ["start", "stop", "reconnect"]) {
-        const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action));
-        const blocker = controlBlocker(control, action);
+        const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action),
+          undefined, presentation.primaryAction === action);
+        const blocker = presentation.blockers[action];
         node.dataset.controlAction = action;
         node.dataset.controlServiceId = service.service_id;
         node.dataset.blocked = String(Boolean(blocker));
         node.disabled = busy || Boolean(blocker);
-        if (blocker) node.title = blocker;
         actions.append(node);
+        if (blocker) {
+          const reason = element("p", `${node.textContent}: ${blocker}`, "nx-muted");
+          reason.id = `control-reason-${index}-${action}`;
+          node.setAttribute("aria-describedby", reason.id);
+          card.append(reason);
+        }
       }
     }
+    if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
+    for (const node of actions.querySelectorAll("button")) node.dataset.presentationKey =
+      JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
     const blocker = controlBlocker(control, "start");
     card.append(actions, element("p", blocker || "Controls request a server plan first; qualification or shared-use rules may block execution.", "nx-muted"));
     root.append(card);
   }
   renderAdvanced();
+  if (focusKey) {
+    const restored = [...root.querySelectorAll("button")].find((node) =>
+      node.dataset.presentationKey === focusKey);
+    if (restored && !restored.disabled) restored.focus({preventScroll: true});
+  }
 }
 function appendControlState(card, row) {
   const observed = row.observed || {};
@@ -521,10 +590,8 @@ function scheduleDiagnosticsExpiry() {
     .filter((value) => Number.isFinite(value) && value > 0 && value <= 60000);
   if (!remaining.length) return;
   diagnosticsExpiryTimer = setTimeout(() => {
-    for (const badge of document.querySelectorAll("[data-health-port]")) {
-      const service = statusProjection?.services?.find((item) => String(item.port) === badge.dataset.healthPort);
-      badge.replaceWith(healthBadge(service));
-    }
+    if (!session) return;
+    renderServices();
     renderStatus();
     scheduleDiagnosticsExpiry();
   }, Math.ceil(Math.min(...remaining)) + 1);
@@ -536,18 +603,18 @@ function observationTime(value) {
 function renderStatus() {
   $("status-services").replaceChildren();
   const collected = statusProjection && Array.isArray(statusProjection.services);
-  const services = [...(collected ? statusProjection.services : snapshot.services)];
-  for (const row of controlProjection?.services || []) {
-    if (!services.some((service) => service.service_id === row.service_id)) services.push({service_id: row.service_id});
-  }
+  const presentations = servicePresentations();
+  const services = presentations.map(({service, observation}) => observation || service);
   $("status-summary").textContent = !collected ? "Status projection unavailable — service availability unknown"
     : services.length ? "Passive request observations · not continuous monitoring" : snapshot.unavailable ? "Saved configuration unavailable — availability unknown" : "Unconfigured — no services saved";
   if (!services.length) $("status-services").append(element("p", "No saved services in this projection. No runtime observations have been collected.", "nx-panel nx-empty"));
-  for (const service of services) {
+  for (const presentation of presentations) {
+    const service = presentation.observation || presentation.service;
     const card = element("article", undefined, "nx-service");
     card.append(element("h2", service.service_id || `Legacy listener ${service.port}`),
-      healthBadge(service));
-    const control = controlProjection?.services?.find((row) => row.service_id === service.service_id);
+      healthBadge(presentation.observation));
+    if (presentation.evidenceReason) card.append(element("p", presentation.evidenceReason, "nx-muted"));
+    const control = presentation.control;
     if (control) appendControlState(card, control);
     const storage = {durable: "Private retained history", unavailable: "History storage unavailable · retained file was not reset",
       memory_only: "Process-local history only"}[service.history_storage] || "History storage not reported";

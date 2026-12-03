@@ -1,0 +1,1371 @@
+{
+  "base_checkpoint": "1becb49c2b5b1259266e09a5772b172968476526",
+  "scope": "Local-only FAILED stage 01 checkpoint; 3 independent contradictions retained; no closure/publication claim",
+  "hash_basis": "Exact staged Git blob bytes; prior working-byte hashes separately retained",
+  "source_manifest_inputs_verified": 9,
+  "changed_paths_excluding_this_manifest": 272,
+  "paths": {
+    "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json": {
+      "git_blob": "c148c5ea8f0dc340ff4220629ae71455c9c0ff63",
+      "sha256": "f5e6e141d8bd235180abeb391d3f239a38cd0323ea528e816b3ad65fa987e281",
+      "bytes": 24760
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/README.md": {
+      "git_blob": "c3c31eae5b88292729e298f21b56726d614e20a4",
+      "sha256": "4b642fb2952f6b2127e63cc5fc9cd1d928c31bd94a40a4230d9e21923ac47255",
+      "bytes": 7200
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/control-before.json": {
+      "git_blob": "6753e9469098fb2153a2862787876c620d764087",
+      "sha256": "6be8fbfd4053f15cd2845c694ee8837f33ed9b3e207d82356aa9f788d64f1b8d",
+      "bytes": 9107
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-before-fresh-full.png": {
+      "git_blob": "61329ec4b30a8d7c9e4611915a5b266150f5ea52",
+      "sha256": "348a74eea69e8700bcc42f4f2c514690cbf988283d14e65cee0ddff8b89d7926",
+      "bytes": 119454
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-before-fresh.json": {
+      "git_blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+      "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+      "bytes": 6020
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-before-fresh.png": {
+      "git_blob": "a8b77cec6c76524c633667c5606b41522fee36ca",
+      "sha256": "06ce07c76ac8adadfb5cf6da4327e3bb6bea7cd80df5d20d1a0ff738a8c18d69",
+      "bytes": 67818
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-inventory-outage-full.png": {
+      "git_blob": "a765fb95545d66638440c96d18ea8102ea49d3c5",
+      "sha256": "f2fe144da3af2cba0f925b81ff59244ff0daabb2ca0759b7d504767696224041",
+      "bytes": 185198
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-inventory-outage.json": {
+      "git_blob": "51eb5f6e79020c1dcf95cbc87f055b1a7c71543c",
+      "sha256": "2f4705340a67dd656951177323be6e6df0ea7d7ac40cb7c3dc536f3bcaaa1042",
+      "bytes": 8981
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-inventory-outage.png": {
+      "git_blob": "e92b49f9e01de782c37fa07054b66c5a61e40f31",
+      "sha256": "cd5e6906f87f5e5a5b09a76dfc5d99ac1723fd40446c50b4405565caeeaa89aa",
+      "bytes": 67809
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-reused-port-full.png": {
+      "git_blob": "b4ce5f0cca3613eca9b32b1d1ca720842f71fc1e",
+      "sha256": "51ee890e8cdbf2c19dc2df7c13b6ffbe044f3c5a3cfb8e80a167da2bc694a6a2",
+      "bytes": 119696
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-reused-port.json": {
+      "git_blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+      "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+      "bytes": 6020
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-reused-port.png": {
+      "git_blob": "f1376099ec5ac66039e4785552084ff90bbe24ef",
+      "sha256": "299153597f4306ddc0f569c7dfdd39c98042ff4c6aa56c1a05fcbd4f8199d0c9",
+      "bytes": 68070
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-before-fresh-full.png": {
+      "git_blob": "57d88af64d78cb37fc42a4d2341b1a61f9816f48",
+      "sha256": "4979b9a47d84edb501c4790f0a078693a7678bf85b2948a906684bbdfb094ab2",
+      "bytes": 110462
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-before-fresh.json": {
+      "git_blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+      "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+      "bytes": 6010
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-before-fresh.png": {
+      "git_blob": "6397aab0641f7504c9bdb6cb3060d3038dff4a1c",
+      "sha256": "03f7ff85fea9bb2f20cff42647dce9944d82cbe44cfa8ae73cd1eb20e9ee8f53",
+      "bytes": 35629
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-inventory-outage-full.png": {
+      "git_blob": "0e173f877ed199e6255e62bba0b328021f2aa9bc",
+      "sha256": "d5d13cf091a11208d6d7c5751739451a1294953d64dc8cd8efc5cfd14b522d3c",
+      "bytes": 168699
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-inventory-outage.json": {
+      "git_blob": "4423b29e63f83a8e110db32ae98c12ae8f4e28cf",
+      "sha256": "7a600e84736f88356f629d313f1f94b4487d6297afed37a8f05d17e725cce3cd",
+      "bytes": 8970
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-inventory-outage.png": {
+      "git_blob": "3c80aba81d0f7759dfd95f2d12553def4cd13c65",
+      "sha256": "e6a10bb32c7927f7b7fc837d11090a002cfe785a872d2fb97c6d264fe5e8d627",
+      "bytes": 35606
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-reused-port-full.png": {
+      "git_blob": "cfc80d7d8a6387c02a46bfb0ee562b3d0bdce8e8",
+      "sha256": "07323f515278de95c8bdd9301737954dc8a3531060e5ffe8950703556736fc49",
+      "bytes": 110661
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-reused-port.json": {
+      "git_blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+      "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+      "bytes": 6010
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-reused-port.png": {
+      "git_blob": "a10a13280ff72d4b73ab5f1e7c63c6a9d9c8cd1d",
+      "sha256": "39dfa30215c9a5f30450054bcec3b3f990d8154a64c1a3bc1ff7d9cc51ee4dc9",
+      "bytes": 35741
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-before-fresh-full.png": {
+      "git_blob": "b68787d2b4b39f7e1f3c9741b6a117de502aba0a",
+      "sha256": "7417a1edffca338283561ab749e9af7d0e00f93637a8d8c212ebd8450cd8578a",
+      "bytes": 117328
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-before-fresh.json": {
+      "git_blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+      "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+      "bytes": 6019
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-before-fresh.png": {
+      "git_blob": "41f6dd3df01fdec44d142b4e8699061590d22a30",
+      "sha256": "7f879cb75ba2fba6f1bcd9aba75ca3036567817543ad90d96be741d62cca4818",
+      "bytes": 66236
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-inventory-outage-full.png": {
+      "git_blob": "5f70c03073a3ea66cdb52a620a67bcbfc0b75f5e",
+      "sha256": "041ce8016d5452f3e87ad8cd53f5155f5d3e8cdf5a0548005b87712a66bd91c3",
+      "bytes": 179374
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-inventory-outage.json": {
+      "git_blob": "27d1c6fd8059e4851f5c91d1053c723863c5f162",
+      "sha256": "3f352c3a20ba135b9fe6053e784854891ca26102c9c74ac4fe650497bab21bc9",
+      "bytes": 8980
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-inventory-outage.png": {
+      "git_blob": "3f35ce07a7c1f65af284a6d98e343df2f532735f",
+      "sha256": "3bf05c786c1be48e53c2a470d432377a2755990307e1e8a5c1c928a3a33a1f38",
+      "bytes": 66157
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-reused-port-full.png": {
+      "git_blob": "85ca36f2f38c6db320d6fa5f4619c86ba46b300e",
+      "sha256": "5714b196f8e3882471950a193b563e3d57303201f7d9dbd8f36c422bd9bb4819",
+      "bytes": 117543
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-reused-port.json": {
+      "git_blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+      "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+      "bytes": 6019
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-reused-port.png": {
+      "git_blob": "3619506d47264a7fffd58f351ce3ca51e6a5d29a",
+      "sha256": "1803fdb5518961e41da4244c0326638308099660f2994afab6de7bda103d797f",
+      "bytes": 66470
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/counterexamples.json": {
+      "git_blob": "185bc35274420a27e867ac4fa0a89bbc7f2dd19d",
+      "sha256": "e603107c4f55df5b8c19f03ce1eb92882390b598727fdf51038ae8f2ffd5e879",
+      "bytes": 7590
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/report.json": {
+      "git_blob": "1a8f1ee05f4f876d9d9d2fb2a1dc1b55365dc737",
+      "sha256": "c46551ccb79cdc4badbb59ff1cc59f0fc88c1fed9c4bd441b20a6b36d2209825",
+      "bytes": 2844
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/custody-raw-lf.json": {
+      "git_blob": "19024d0e3b045fb3df75a4c0fbb8aa4660bd94f6",
+      "sha256": "f85b0c321ee286d39082aff344a81ea22852a591cc434a177990e280474aa364",
+      "bytes": 11093
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/custody-working-bytes.json": {
+      "git_blob": "81dbe9bc7f33a6ab83db4eb0111d7f9701139a2f",
+      "sha256": "0299a509cd23c350a1e54f2601f2da84f31b872b525980c8a03523b8c612ebd0",
+      "bytes": 11093
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/diagnostics-before.json": {
+      "git_blob": "348885c4c21c6dfae11912c36899051275a83522",
+      "sha256": "9b7ad15779c5fa8755d59116239807524ae6da14f3e95e5576851e3a33e8cbb4",
+      "bytes": 2822
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "9fa6f1a0176a6eaadce42ceeaeb96d00068e71c1",
+      "sha256": "548b480405c577c760b25c4c148beea99406e33cc59c37e782e28c32205b08df",
+      "bytes": 201146
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-retained-cleanup-read-failures.json": {
+      "git_blob": "db1ca8253dfbf9049d63f65b595114ab5f716555",
+      "sha256": "21586beb5300b5d27027353434808562c0ad1679d43d5f20865db3f4e1e6bbf5",
+      "bytes": 8449
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-retained-cleanup-read-failures.png": {
+      "git_blob": "5837c6a34c554ce89b49add01798490e3544364f",
+      "sha256": "cb403cff9326a2c99e75014b1cac9d18e2107ea840e92552847efec0b594cc2e",
+      "bytes": 71910
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-saved-only-stopped-full.png": {
+      "git_blob": "9c51168872585d9d4a21091648211f383cbc64fd",
+      "sha256": "6dc94330407dcf7a4dea6ef4333bc86e9e3e74d520323e633e8dadf7cbfe83c6",
+      "bytes": 209209
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-saved-only-stopped.json": {
+      "git_blob": "f3bc4ca390afa58159a2e37d6986c7efd323bd0d",
+      "sha256": "0b1362540e02eebb09faa664b9e3c63dd4143c4650b2670de4916edcd8a0954d",
+      "bytes": 10268
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-saved-only-stopped.png": {
+      "git_blob": "cbcf8cbdab9aed3d320242210553cb741df3e1b9",
+      "sha256": "e07fde763be2c1aa0fee716db60d76fcce336d61df5682b2e529670ce817b80f",
+      "bytes": 87302
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "c198f4761d9750a0e9589714779e974d36326e3b",
+      "sha256": "6f110a247b7317ff2400137706d5f23393187db7f83802f503ebc744a2aad166",
+      "bytes": 183241
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-retained-cleanup-read-failures.json": {
+      "git_blob": "7c2022d393da7698561668984c0a79ef91cbc83a",
+      "sha256": "6e4119b1c2d23da63fe195400f617641d7f8fa34d853948fa64d81d2b9cb2ac6",
+      "bytes": 8438
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-retained-cleanup-read-failures.png": {
+      "git_blob": "6492bf3c990681c3c7a00ffd9099e830a89fad02",
+      "sha256": "a8b2752009b5f16531cc8ee4976e71ffc5a1f47568e7bd756a2c70120c4ed318",
+      "bytes": 36808
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-saved-only-stopped-full.png": {
+      "git_blob": "7d84172b219b854b253adf8db116dcda10da60c1",
+      "sha256": "7c2e4995ad08e0f04e6b41b9ddd6d9a043b9d2027452e70bea3c4b0edea89432",
+      "bytes": 205817
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-saved-only-stopped.json": {
+      "git_blob": "4e65e45a726ce0195e7da1ad063c42a3b3206e62",
+      "sha256": "11ed2ba33fb6fac23c037e1057d49a3e6504a93af16ccc4430d3be9642f6b09c",
+      "bytes": 10257
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-saved-only-stopped.png": {
+      "git_blob": "dec7e98b09f655c20d124b313408f5bf7b6b1276",
+      "sha256": "52a11ea01b9531cdcc706a171d961825ec1efa6356e959d83ebd4f61822895d1",
+      "bytes": 36011
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "be47a55884aef5b596a4fa38c9793b9d8bb47895",
+      "sha256": "d0fb2e67dd4aed990157f348632dc96f7dc62714439130525cdab5b78c8f5ac1",
+      "bytes": 196585
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-retained-cleanup-read-failures.json": {
+      "git_blob": "adff11cddd62dfcd1788ccb3a9e07ed348042bf6",
+      "sha256": "fdcf7be14338542e5812a1e30b2642045068608f0ad9275cd169f989df2b42e6",
+      "bytes": 8448
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-retained-cleanup-read-failures.png": {
+      "git_blob": "adb6e4892e79fed3fb8d6ab68cce9f2113ac9d73",
+      "sha256": "3683f6bc133e0d46db6a1e249485ab7b10de3ffb295388a383c2ebc28676a310",
+      "bytes": 69681
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-saved-only-stopped-full.png": {
+      "git_blob": "d11ff351b7b5c6b52a172f426798a65e0c3d0cbf",
+      "sha256": "e505782b78f63bd43bd426bdedc787ec20dd621a341bc492a63adaaaf01d7cab",
+      "bytes": 200243
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-saved-only-stopped.json": {
+      "git_blob": "415c6c2290ad043fc8a1ac6d5bff8cb538fda882",
+      "sha256": "89688112ff1186ad5e5f285a6500c7e51755c80c32f86176421a9d778de09072",
+      "bytes": 10267
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-saved-only-stopped.png": {
+      "git_blob": "15f4a2bab754f0dcfbf58f3ad6e01b8769eaa635",
+      "sha256": "0784540067f620715ce38cd41560fbf11647f04011941da5ab0394a7a808acd3",
+      "bytes": 87131
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/action-counterexamples.json": {
+      "git_blob": "9c61e30b1cd0f5efcf9cfd3d9220e73e9dc26b6c",
+      "sha256": "b639bbfe5cc1ca065fb1bd4759f369e16eaaaf1f3619cd41cb059e921bd6f211",
+      "bytes": 9661
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/report.json": {
+      "git_blob": "39b94402fa48a494149ea27117cbec3933b5110b",
+      "sha256": "4808deec6d5dae38836b738e5e2afc161833418c87f91b53cd6182e1871fd83c",
+      "bytes": 3766
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-config-unavailable-empty-full.png": {
+      "git_blob": "720c20c317de8b45eef99f17b2f405858231a7d0",
+      "sha256": "f4e7a3ad95d29db1d4f397f8deefe3e4fbca5142f60f467af911a345616a1c90",
+      "bytes": 95842
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-config-unavailable-empty.json": {
+      "git_blob": "eadb2c6d29be5b118726f2ba041eb418afcb2d0d",
+      "sha256": "183e42c3ab9158f0a1ca6fd6d0b151176e3e2a533a1e39b91550997cd33a145c",
+      "bytes": 4731
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-config-unavailable-empty.png": {
+      "git_blob": "cd382bd6572e19de04e37564fce9e2fa8404156a",
+      "sha256": "5c4b06f6fa7d405ec16855b8912e66a878653b430d026d283d7b5caf009506b3",
+      "bytes": 76649
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-empty-full.png": {
+      "git_blob": "4cf5730e46062e1a44d8b144fa1c255736633cbf",
+      "sha256": "cc1d7707c3ab8fec183c6e3a240764fda1c39e356ebd715b099a9299513b2ef2",
+      "bytes": 91778
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-empty.json": {
+      "git_blob": "b081b9e35c1298ee9301b9dd49f434245a01eda8",
+      "sha256": "3a6765b84bf9063083e48da1284064d3d7dab4f79edc647c1d58ce54d14a9e72",
+      "bytes": 4732
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-empty.png": {
+      "git_blob": "d622495bd3a7713bbf78cf3a8bf65888d2a8c342",
+      "sha256": "2617700dd455bf7ad0ac9a5d0578a7d57332533abda2a52c17b33ac022954d09",
+      "bytes": 72626
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-config-unavailable-empty-full.png": {
+      "git_blob": "25005b5af618c26b2d2606732caca99b61f4cbc8",
+      "sha256": "0e3467ec90d466693be2455afea00ef5e10bdb707635ade1d134998f404e8e74",
+      "bytes": 88799
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-config-unavailable-empty.json": {
+      "git_blob": "9dc7c8adc777e473334de934e61e6755452c7a1a",
+      "sha256": "11cbb690b45668dcb9542ad6f419543078e3e2da655bedd8e8028ab63806de18",
+      "bytes": 4721
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-config-unavailable-empty.png": {
+      "git_blob": "42d4b6c07c97d6739d362cb102597d9b913656c7",
+      "sha256": "807d08f9143327a58b0887c885410fef90e0aa611da1c6d826285fdce0a5e577",
+      "bytes": 36412
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-empty-full.png": {
+      "git_blob": "8b5a9316e94a10251508738310e6da5d155f5beb",
+      "sha256": "bbff6b2c1f9cbe905275705d1b6957649c6f6561df50adc1e777bb2fecc0738e",
+      "bytes": 85075
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-empty.json": {
+      "git_blob": "de39f93775805a7ae6f361c58ee06d7a7d0f285b",
+      "sha256": "bccb8c594fc88b332fff8691015c1ac0444f0962ac67f61a98d4f7676224cbc0",
+      "bytes": 4722
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-empty.png": {
+      "git_blob": "136a31fe2bb064a1fe6e04e1d4a383a7a28dc27b",
+      "sha256": "4151e9433c1a96fe91589340321b9c75a30dea1aa77ed30c431c3dc1f61d2e01",
+      "bytes": 38276
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-config-unavailable-empty-full.png": {
+      "git_blob": "b15830ec7568ea61e9e547660ea0fe582b6c673f",
+      "sha256": "dbc31ed113ddbdfae531f81866bfa462699b22d429e2f4ca4d96b2126dae53f4",
+      "bytes": 92516
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-config-unavailable-empty.json": {
+      "git_blob": "160850f7622407a82b0693b286f8645d72583c8e",
+      "sha256": "2777a8a0aefb92d12daa500d0889af95d27d10ffc70c96d0324483cddbe51ddc",
+      "bytes": 4730
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-config-unavailable-empty.png": {
+      "git_blob": "edfc3a524d6d8e6ba3bdfaee2e0b330017fdd358",
+      "sha256": "5787f7f95980c0a75a078bc376954bf007a15961e10ee59c99dff1eb5df37853",
+      "bytes": 77358
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-empty-full.png": {
+      "git_blob": "0b6909dff6fb231c97b0cb643d362fd8dca493ad",
+      "sha256": "0cc06ad91004b902fa6ed74d63fea59f5290a3607696cee51c6619c42eea99a2",
+      "bytes": 88372
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-empty.json": {
+      "git_blob": "baa57e38cc46db5d095369f02bacd8f8dc5a8561",
+      "sha256": "e07bece9362a2292f116524ba72e663cc3af469a407ea9d67afda7a4d32c88d8",
+      "bytes": 4731
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-empty.png": {
+      "git_blob": "854c16c43bb3fdaeec5a007756930e7669d29cd8",
+      "sha256": "4b89180df755372aaaee34b12f3d2e17e9f9c60181bea0005bcf824f19c338cf",
+      "bytes": 73767
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/report.json": {
+      "git_blob": "618de9cbfd061e1494235cd753ee55a6308e2b2c",
+      "sha256": "aae9b9991072fe40e7af9f042f619f3f3c2f5fa3061878ab823fa4dc27e9f9d8",
+      "bytes": 2249
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-before-fresh-full.png": {
+      "git_blob": "61329ec4b30a8d7c9e4611915a5b266150f5ea52",
+      "sha256": "348a74eea69e8700bcc42f4f2c514690cbf988283d14e65cee0ddff8b89d7926",
+      "bytes": 119454
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-before-fresh.json": {
+      "git_blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+      "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+      "bytes": 6020
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-before-fresh.png": {
+      "git_blob": "a8b77cec6c76524c633667c5606b41522fee36ca",
+      "sha256": "06ce07c76ac8adadfb5cf6da4327e3bb6bea7cd80df5d20d1a0ff738a8c18d69",
+      "bytes": 67818
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-inventory-outage-full.png": {
+      "git_blob": "a765fb95545d66638440c96d18ea8102ea49d3c5",
+      "sha256": "f2fe144da3af2cba0f925b81ff59244ff0daabb2ca0759b7d504767696224041",
+      "bytes": 185198
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-inventory-outage.json": {
+      "git_blob": "51eb5f6e79020c1dcf95cbc87f055b1a7c71543c",
+      "sha256": "2f4705340a67dd656951177323be6e6df0ea7d7ac40cb7c3dc536f3bcaaa1042",
+      "bytes": 8981
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-inventory-outage.png": {
+      "git_blob": "e92b49f9e01de782c37fa07054b66c5a61e40f31",
+      "sha256": "cd5e6906f87f5e5a5b09a76dfc5d99ac1723fd40446c50b4405565caeeaa89aa",
+      "bytes": 67809
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-reused-port-full.png": {
+      "git_blob": "b4ce5f0cca3613eca9b32b1d1ca720842f71fc1e",
+      "sha256": "51ee890e8cdbf2c19dc2df7c13b6ffbe044f3c5a3cfb8e80a167da2bc694a6a2",
+      "bytes": 119696
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-reused-port.json": {
+      "git_blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+      "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+      "bytes": 6020
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-reused-port.png": {
+      "git_blob": "f1376099ec5ac66039e4785552084ff90bbe24ef",
+      "sha256": "299153597f4306ddc0f569c7dfdd39c98042ff4c6aa56c1a05fcbd4f8199d0c9",
+      "bytes": 68070
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-before-fresh-full.png": {
+      "git_blob": "57d88af64d78cb37fc42a4d2341b1a61f9816f48",
+      "sha256": "4979b9a47d84edb501c4790f0a078693a7678bf85b2948a906684bbdfb094ab2",
+      "bytes": 110462
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-before-fresh.json": {
+      "git_blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+      "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+      "bytes": 6010
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-before-fresh.png": {
+      "git_blob": "6397aab0641f7504c9bdb6cb3060d3038dff4a1c",
+      "sha256": "03f7ff85fea9bb2f20cff42647dce9944d82cbe44cfa8ae73cd1eb20e9ee8f53",
+      "bytes": 35629
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-inventory-outage-full.png": {
+      "git_blob": "0e173f877ed199e6255e62bba0b328021f2aa9bc",
+      "sha256": "d5d13cf091a11208d6d7c5751739451a1294953d64dc8cd8efc5cfd14b522d3c",
+      "bytes": 168699
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-inventory-outage.json": {
+      "git_blob": "4423b29e63f83a8e110db32ae98c12ae8f4e28cf",
+      "sha256": "7a600e84736f88356f629d313f1f94b4487d6297afed37a8f05d17e725cce3cd",
+      "bytes": 8970
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-inventory-outage.png": {
+      "git_blob": "3c80aba81d0f7759dfd95f2d12553def4cd13c65",
+      "sha256": "e6a10bb32c7927f7b7fc837d11090a002cfe785a872d2fb97c6d264fe5e8d627",
+      "bytes": 35606
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-reused-port-full.png": {
+      "git_blob": "cfc80d7d8a6387c02a46bfb0ee562b3d0bdce8e8",
+      "sha256": "07323f515278de95c8bdd9301737954dc8a3531060e5ffe8950703556736fc49",
+      "bytes": 110661
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-reused-port.json": {
+      "git_blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+      "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+      "bytes": 6010
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-reused-port.png": {
+      "git_blob": "a10a13280ff72d4b73ab5f1e7c63c6a9d9c8cd1d",
+      "sha256": "39dfa30215c9a5f30450054bcec3b3f990d8154a64c1a3bc1ff7d9cc51ee4dc9",
+      "bytes": 35741
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-before-fresh-full.png": {
+      "git_blob": "b68787d2b4b39f7e1f3c9741b6a117de502aba0a",
+      "sha256": "7417a1edffca338283561ab749e9af7d0e00f93637a8d8c212ebd8450cd8578a",
+      "bytes": 117328
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-before-fresh.json": {
+      "git_blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+      "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+      "bytes": 6019
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-before-fresh.png": {
+      "git_blob": "41f6dd3df01fdec44d142b4e8699061590d22a30",
+      "sha256": "7f879cb75ba2fba6f1bcd9aba75ca3036567817543ad90d96be741d62cca4818",
+      "bytes": 66236
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-inventory-outage-full.png": {
+      "git_blob": "5f70c03073a3ea66cdb52a620a67bcbfc0b75f5e",
+      "sha256": "041ce8016d5452f3e87ad8cd53f5155f5d3e8cdf5a0548005b87712a66bd91c3",
+      "bytes": 179374
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-inventory-outage.json": {
+      "git_blob": "27d1c6fd8059e4851f5c91d1053c723863c5f162",
+      "sha256": "3f352c3a20ba135b9fe6053e784854891ca26102c9c74ac4fe650497bab21bc9",
+      "bytes": 8980
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-inventory-outage.png": {
+      "git_blob": "3f35ce07a7c1f65af284a6d98e343df2f532735f",
+      "sha256": "3bf05c786c1be48e53c2a470d432377a2755990307e1e8a5c1c928a3a33a1f38",
+      "bytes": 66157
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-reused-port-full.png": {
+      "git_blob": "85ca36f2f38c6db320d6fa5f4619c86ba46b300e",
+      "sha256": "5714b196f8e3882471950a193b563e3d57303201f7d9dbd8f36c422bd9bb4819",
+      "bytes": 117543
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-reused-port.json": {
+      "git_blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+      "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+      "bytes": 6019
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-reused-port.png": {
+      "git_blob": "3619506d47264a7fffd58f351ce3ca51e6a5d29a",
+      "sha256": "1803fdb5518961e41da4244c0326638308099660f2994afab6de7bda103d797f",
+      "bytes": 66470
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/counterexamples.json": {
+      "git_blob": "18fb86044e7e534734988329a7bf82d0fc41495a",
+      "sha256": "e3f85002e863d36ed1a5bd87a76271a2668bd8b026f12692d8cc38aa38654b0a",
+      "bytes": 19444
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/report.json": {
+      "git_blob": "534161ad309530267fef421c5ee53282da74e04e",
+      "sha256": "8cc68d73bfcc9520720ca001f24c22623ca55cb113e66f3e077faece8d79e5c5",
+      "bytes": 3373
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/targeted-before.log": {
+      "git_blob": "cf3e20f6c4227d0de60542f866e9ee4e54379a40",
+      "sha256": "b6072ec3582807fa6061e0004f610fe00bbd0690e3859c96ac77d59b28c07576",
+      "bytes": 2828
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage00/task-trace-before.json": {
+      "git_blob": "d6d60518d4c046a5b8769cf43638d35c7935e615",
+      "sha256": "378c7fe0654af42b898528ec157d503ba0b9355d0e224b1fc73aeb4c97e792f3",
+      "bytes": 21296
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/README.md": {
+      "git_blob": "13c429aaf38d650e9dabef008e148f3946db5fc7",
+      "sha256": "d81de7bd903844d38467ceac40daeda7d5af4c86fea1c0b658bc1ec7a7fd834c",
+      "bytes": 20550
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "00cd48a8375a2ef8ef7e911de85829845f1898b3",
+      "sha256": "ef3214df0e35d0e686e200391ebaa8b7182e5a83a125c50febd93562841f0b92",
+      "bytes": 220964
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-retained-cleanup-read-failures.json": {
+      "git_blob": "b9246542c393792c57407e39b5f9f0df6bd0587d",
+      "sha256": "4f032417c4a34e9de96630aec9ed71676834bde3b77e875216c7901befcd8ae0",
+      "bytes": 8447
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-retained-cleanup-read-failures.png": {
+      "git_blob": "18c33f56a4f64401c0ea5953263cbd1b84e3b874",
+      "sha256": "775acbda7ac28c4d10e1956277ba2c883b68c7e1f34419c5a79f9dbad52d9c7e",
+      "bytes": 72583
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-saved-only-stopped-full.png": {
+      "git_blob": "442747e5278dcf398382f6fa7b5724fdaa191b33",
+      "sha256": "4647391912392d5abf5d273a28e001008a57665c7374d8d7bdbb6bf4f9a6615a",
+      "bytes": 226525
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-saved-only-stopped.json": {
+      "git_blob": "f3bc4ca390afa58159a2e37d6986c7efd323bd0d",
+      "sha256": "0b1362540e02eebb09faa664b9e3c63dd4143c4650b2670de4916edcd8a0954d",
+      "bytes": 10268
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-saved-only-stopped.png": {
+      "git_blob": "39ceca48ceff26f3ad580db76b07d3e2569538eb",
+      "sha256": "ba7d623a816bbb6bbbbff065bea5350a250724b9fc47aedb8d0817d10750ff89",
+      "bytes": 87882
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "4fa483ac4527c66f9d97411775187bccd17fd6fa",
+      "sha256": "72524f796e72d4ccb16c2c9a197218e1014e10ce89e98bbf5cad693fd576ac95",
+      "bytes": 199217
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-retained-cleanup-read-failures.json": {
+      "git_blob": "5da963bfd563211a3449f90213091ff0e43235f0",
+      "sha256": "cd6c404538e6728b10cd3712b6daac230543a75f2d537fb86e783f28a2b543b6",
+      "bytes": 8436
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-retained-cleanup-read-failures.png": {
+      "git_blob": "7808e8a4a94ecf16b588abf9a1ff5fda34c01bf7",
+      "sha256": "44500fa87ebeee8a7eed28bd79f831880d47e56177390cd9b6724af894bcca0c",
+      "bytes": 36771
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-saved-only-stopped-full.png": {
+      "git_blob": "4ba593ae10c25cd63c4cd48a6f4261f401286056",
+      "sha256": "7b42acbec7e1b0727a22b1f983ad17aa8dbb6c3e21633e1805f0a7c3f0ea5baf",
+      "bytes": 224785
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-saved-only-stopped.json": {
+      "git_blob": "4e65e45a726ce0195e7da1ad063c42a3b3206e62",
+      "sha256": "11ed2ba33fb6fac23c037e1057d49a3e6504a93af16ccc4430d3be9642f6b09c",
+      "bytes": 10257
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-saved-only-stopped.png": {
+      "git_blob": "334f9250f7aa7b62a8d685b1b6496771333ae24e",
+      "sha256": "fc5b58f0e0f2f3e187948ddb91ce07cf56804a0064aa284838455b69056203c4",
+      "bytes": 36007
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "7a537c289386bc48888002b39370b08a88b536b8",
+      "sha256": "9445939c3beafdb8b4ffbc755cc841bd7557d78e20d54732e577797d0afaea5f",
+      "bytes": 217475
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-retained-cleanup-read-failures.json": {
+      "git_blob": "7c7fc13a8b112ba7cae17dabfc839280c0ec5164",
+      "sha256": "c05723a801beb2e2bca957ed9d11faeacccf1213e43179bc3a6eb36aaf0ff261",
+      "bytes": 8446
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-retained-cleanup-read-failures.png": {
+      "git_blob": "32e6d0ff813c7de3831b77146c4b55dff589cca8",
+      "sha256": "e2f9a3dfa5474d11337d43fd673817cafbe9f22edad71172af6766ac09524834",
+      "bytes": 71272
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-saved-only-stopped-full.png": {
+      "git_blob": "d9963fbe19f87503a5448c5d9f62f2ef5b4ec03c",
+      "sha256": "33a871a92fce3b79aa0b796a27ab73f7b02934b20e20e54ca4201596ce9e8fe0",
+      "bytes": 218507
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-saved-only-stopped.json": {
+      "git_blob": "415c6c2290ad043fc8a1ac6d5bff8cb538fda882",
+      "sha256": "89688112ff1186ad5e5f285a6500c7e51755c80c32f86176421a9d778de09072",
+      "bytes": 10267
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-saved-only-stopped.png": {
+      "git_blob": "72aaca8426103df3c6f9c227d0b44c21b19fadd4",
+      "sha256": "dfbc952f98212e8d0bdd606849d23ba6c2b58cba6dc6c67838aaa434d11a3315",
+      "bytes": 86628
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/action-counterexamples.json": {
+      "git_blob": "3df9d9dd99901f5e99dd198d68d9705f9012a9cb",
+      "sha256": "da79ee44c36f3d2616e90bb05ab4e989098f552eb4940707bdb84ce03e3b3cf6",
+      "bytes": 9657
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/report.json": {
+      "git_blob": "d502f8c979230d1678ae50da7979cb33e6c87e67",
+      "sha256": "3f9bafe63a418c97337e5192df359bcbf1aa6f69e6b7375c76306220e64e7fb7",
+      "bytes": 3762
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-capacity-freed-full.png": {
+      "git_blob": "1b4d9d2795f5fbd7b0a85ba1665ae33b0fa5693c",
+      "sha256": "bce916fb0bf151665ae785f3ba9554d25b29daead3c4667af4703deed7fa342c",
+      "bytes": 163726
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-capacity-freed.json": {
+      "git_blob": "38298083f4068383ffd07d395f3fe410e25886f6",
+      "sha256": "353719342b4fccbe71fd834e38ba2122a61e265aa6c2c3cabc7eda98fde0050d",
+      "bytes": 4015
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-capacity-freed.png": {
+      "git_blob": "c65f08fd3491ab04c6e18ff8a8e65d6d10542a50",
+      "sha256": "efa7fbc3adedc1f92b620994110bfd242ea5326a077eabd19e155a7a90d50d70",
+      "bytes": 64742
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-review-full.png": {
+      "git_blob": "feac70d5b3564cb90e844ca4b7833718ae6726a3",
+      "sha256": "0de8b05cc71ffef51f4e55ca8c5f6f97cbeaadb0f29c1052be3423805721fd3c",
+      "bytes": 211371
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-review.json": {
+      "git_blob": "eceb3895cfec9d381c909cc8e4d5a652e0de98e4",
+      "sha256": "d12ccd35550fcc17ddcc0165c1010603a877c7cac586051af20feb4caf7b9101",
+      "bytes": 5561
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-review.png": {
+      "git_blob": "51657010c25b9cc809a689c6ced03f258ebde05f",
+      "sha256": "104cbe0b5b9a86a7082845ea117eaef91ff5630092a7c9c6b6d6e8fefc42288d",
+      "bytes": 88189
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-uncertain-full.png": {
+      "git_blob": "b2afe1d26b82bb00afcdc3705480984b503d1533",
+      "sha256": "49520731cd5ea47b951e06769c7eb5fcda1857ccad8374ed3ef702a0451f64d5",
+      "bytes": 172497
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-uncertain.json": {
+      "git_blob": "35b3c7e16b6ec46c187a734ee82cdd09877af70a",
+      "sha256": "9ad728ddeab04f27b47ddfea5aff10a9679945086686a3b93b33216a3d9a3d6f",
+      "bytes": 4287
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-uncertain.png": {
+      "git_blob": "2783cec5f506e0e2d09b61e6063fdb3063bd4440",
+      "sha256": "95ba620ec890cd575a7f126540bcf59d44b74db30657bc9e7246cd703da8e95f",
+      "bytes": 64721
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-historical-repair-complete-full.png": {
+      "git_blob": "1173a9a5398125dd513035f91d8fe987771c5a17",
+      "sha256": "a4976db42201fe61ef1b4d82d743edde2c6ece33b79e58f45b64940f2e386027",
+      "bytes": 144413
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-historical-repair-complete.json": {
+      "git_blob": "79e59aa33fd556f6b9dc3bcbb1f138fdb7411e33",
+      "sha256": "69c5bd84e653cecdf16eb6451626a7f0f1d0ed5db66d75899e12cfaaddfa79a0",
+      "bytes": 3471
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-historical-repair-complete.png": {
+      "git_blob": "2fa758724342932694b1d7f469a3e76f86e68d8e",
+      "sha256": "94770ba305b4216f262fb13a1e499cefc13aa76171df2079347400f1712d06a5",
+      "bytes": 64849
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-repair-preview-full.png": {
+      "git_blob": "8b3515ff785c4eb947167ab56395fcbc737a150f",
+      "sha256": "393b051d44fa996622ccd7134f9f379ca4cef3c5ee6a2627ee2194ea5cb84e7e",
+      "bytes": 157524
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-repair-preview.json": {
+      "git_blob": "8caf24196c5bde35e4bd66e237cf7d78389e9ef5",
+      "sha256": "f48a3985debbceea24702b720757f40321f128bc2ae5fc0e852505c55f8b87c4",
+      "bytes": 3773
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-repair-preview.png": {
+      "git_blob": "f461bc83ee122b58dc3a2c5d8130cecebfb95452",
+      "sha256": "474ca00cd880751e26bf0944375c33b67f70b771ea8a70b387c13a5bd4a8a242",
+      "bytes": 86503
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-uncertain-repair-response-full.png": {
+      "git_blob": "602aa3113fa967f9c4aa7912de692e2a5c94074f",
+      "sha256": "67ffe6122700baa00c27246d3577777fba36a48cbd8ab85ac33a565e2c8f3b16",
+      "bytes": 143753
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-uncertain-repair-response.json": {
+      "git_blob": "79e59aa33fd556f6b9dc3bcbb1f138fdb7411e33",
+      "sha256": "69c5bd84e653cecdf16eb6451626a7f0f1d0ed5db66d75899e12cfaaddfa79a0",
+      "bytes": 3471
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-uncertain-repair-response.png": {
+      "git_blob": "2fa758724342932694b1d7f469a3e76f86e68d8e",
+      "sha256": "94770ba305b4216f262fb13a1e499cefc13aa76171df2079347400f1712d06a5",
+      "bytes": 64849
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-capacity-freed-full.png": {
+      "git_blob": "6e5c7372a8d274dfa4c186c93e518e2011e8c2ef",
+      "sha256": "d43939c93bf0f4f576a4cf778fc859d0929936868d29342f59e3901f894be62c",
+      "bytes": 153290
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-capacity-freed.json": {
+      "git_blob": "ef4ddbff6319fab2555eaa9133f2011e920cf61f",
+      "sha256": "ce6884b0cd048226c69ba4c815fae210c1bc7e074465413cc42b844fbbdd84d4",
+      "bytes": 4013
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-capacity-freed.png": {
+      "git_blob": "a28cf50187c865b279d9ed1f476e4dd79e4cf7ba",
+      "sha256": "6340048a20b779d4da8008e5476febc1d39b116f92a361d9f18dd4c9252ce47b",
+      "bytes": 38948
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-review-full.png": {
+      "git_blob": "994e533c5ccc1a016816c455bf244e3b4232abe8",
+      "sha256": "1c3457ea290fd952b0f68d704b9616103a947aaa67e7929f00d0ce7be43120b7",
+      "bytes": 176484
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-review.json": {
+      "git_blob": "6ed26fc923473277928ad9c0a8f1fff5b56c3e33",
+      "sha256": "67a38fb139fb39690a3458d9d6e3e0546ca463700c0da736a2e11b1c418851a8",
+      "bytes": 5559
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-review.png": {
+      "git_blob": "928c84e10dcf2a8304e336c9ae130a0c19521645",
+      "sha256": "4331f5159cf5b9a990ae5a9e13a1eca8da75f16dd62906b37a957c7567824cf6",
+      "bytes": 41328
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-uncertain-full.png": {
+      "git_blob": "212ab26559e0d1b240251ff85e50ae9e59f2b038",
+      "sha256": "dbb3aa128478164ad1178e08c59f65d586f46f4fda281535b7932140c19211f3",
+      "bytes": 161645
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-uncertain.json": {
+      "git_blob": "fb61a366ca11eb145551f8eb0fe59ebb695ffac2",
+      "sha256": "7e2116737f5ec0f749b35ae1e67c17d17b013408f924ad0e06007015b6ab5a49",
+      "bytes": 4284
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-uncertain.png": {
+      "git_blob": "b678acace6ff7fbf7d310a8b2e8f00a25fa45c5e",
+      "sha256": "3134007a80969b827d6b9621025aea4391a236d984691a3dbe2fa29ab7474a12",
+      "bytes": 38952
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-historical-repair-complete-full.png": {
+      "git_blob": "55b70be20f99cf0cfdffa854b7debd6106c39045",
+      "sha256": "bec99c9d2c249c07e7b46c997d1c8c45e1189e4b2d83a8536d9ffe1962bce184",
+      "bytes": 136294
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-historical-repair-complete.json": {
+      "git_blob": "99d800621ff57ce0851e48cbed14f91a83bb0a9a",
+      "sha256": "c5489bd1926cdd1bdb0c4ae119dddba2f1a237a29d4cc6d7f08d64af98f95e63",
+      "bytes": 3471
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-historical-repair-complete.png": {
+      "git_blob": "4cac3de4f326ad24f42e86205d2db2ae9dafd581",
+      "sha256": "873e78cd84d1b59aac72bec45c6e313d572e8941c78d703e1db6a410014fee25",
+      "bytes": 37967
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-repair-preview-full.png": {
+      "git_blob": "9c3ea64cf908070359da109d92557c8ecb942a5b",
+      "sha256": "49df0acb7862bc3858508b55bcff2006f6da2a698322df1833f25b2309d0083c",
+      "bytes": 133200
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-repair-preview.json": {
+      "git_blob": "0f349847ad6bffb511ed909718345406b5729977",
+      "sha256": "6cbace450f5078bfff59e3e71581c54602d7c5248e3671b122b1f888d83a5961",
+      "bytes": 3773
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-repair-preview.png": {
+      "git_blob": "2eb8c3fa09280989a6fb88028c0123ae1f4e6d58",
+      "sha256": "833af87d33c3c332a384ffafea761e7979d3943756b24b22ee63c7c23cad84c8",
+      "bytes": 41320
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-uncertain-repair-response-full.png": {
+      "git_blob": "1805efd1ce56d2163f13f77701a409b22d899082",
+      "sha256": "99d31607011caddc604d172fb5b61b09991bfaa8b372847fcf65f9e520f858e2",
+      "bytes": 135782
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-uncertain-repair-response.json": {
+      "git_blob": "99d800621ff57ce0851e48cbed14f91a83bb0a9a",
+      "sha256": "c5489bd1926cdd1bdb0c4ae119dddba2f1a237a29d4cc6d7f08d64af98f95e63",
+      "bytes": 3471
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-uncertain-repair-response.png": {
+      "git_blob": "429b501c47ed721a39dd6cec6b29ae912353e850",
+      "sha256": "fa6e2b9b521af16de5109f22919a016d4c6b13cd724e8c587c88b75f657f6068",
+      "bytes": 37969
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-capacity-freed-full.png": {
+      "git_blob": "681784460a21a176150be2bf2b67e55f93d11c1a",
+      "sha256": "d581404caf76607e332e320e94a90826c068e40c5691dc60dc25ce576e24c459",
+      "bytes": 163683
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-capacity-freed.json": {
+      "git_blob": "bdd93205fe7a5e0408529b8e88292889622e2b01",
+      "sha256": "2eb8b6b3694c095f1cae2567dc42d0ee0384a593867779a55b08b48de6c62594",
+      "bytes": 4013
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-capacity-freed.png": {
+      "git_blob": "e49e0dee77d677ed0c5b44a74c08344dcb4ee39f",
+      "sha256": "9403b931b2d6266eec89c376202e03f141a0f31f1dde19da5ee5041a49bf87d8",
+      "bytes": 62819
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-review-full.png": {
+      "git_blob": "c00d2ec56fce7537872e360ae4ec07f38b8e0aba",
+      "sha256": "7a87e6e6b4d18264bd412275d1eb7e272fc818f009afd4c8bcf8ee27572ffb37",
+      "bytes": 195673
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-review.json": {
+      "git_blob": "e2c69a05796554b89535c70a4951250c39c4a011",
+      "sha256": "417fdd41f63c432228ad7c70dbc6da0f8484ee01918b19f82dd60d6e823cf96f",
+      "bytes": 5558
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-review.png": {
+      "git_blob": "50255d0dea8f1886cc76eb587b4ca5b5148983d5",
+      "sha256": "afb6d644ffc36116a8c2fc0f54d43411acdd75fc2d11faa771f72a72149a74eb",
+      "bytes": 72259
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-uncertain-full.png": {
+      "git_blob": "52557ab9a591c9118d4fa87de95d5b0f4ddd94d4",
+      "sha256": "a9823b28019fb4deefdd0f3777db85d25860ba2431696e926c6c6b465cf1d587",
+      "bytes": 171812
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-uncertain.json": {
+      "git_blob": "57e8846faca64538ee8c76b3e018b4401011a0ff",
+      "sha256": "77c2969d6de3e1f243f08813e3ca07509af1d23fd289864ff6876743b7caff1c",
+      "bytes": 4284
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-uncertain.png": {
+      "git_blob": "354fe86caf28465dd6840f98510c80cb72d945ac",
+      "sha256": "b8def74dbe1bbdcb4d53ae50226ab34a49dbe9e5855ef061278efa63844e4818",
+      "bytes": 62841
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-historical-repair-complete-full.png": {
+      "git_blob": "f93d176325f04163e6cc37aa8c068d4e7f3476ac",
+      "sha256": "7f030e6aba8427b2ddddcd7133ac4bbab7e968055a0f662b1dc04ff55792066e",
+      "bytes": 144965
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-historical-repair-complete.json": {
+      "git_blob": "b8ae868c6c1a20867f2e5749f2da2aa4e8d4fd7a",
+      "sha256": "3e1b53c1f76ed288073bf4345e0d4cfecca85fc8998750f7dd73146376b1036c",
+      "bytes": 3471
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-historical-repair-complete.png": {
+      "git_blob": "d39f45965e560a372c83081570489068a8210cff",
+      "sha256": "4e8b7fa1458044660cb999733e021f34a4947353561ae11e5b1b221779eb7dae",
+      "bytes": 62940
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-repair-preview-full.png": {
+      "git_blob": "84243a14b104cd99c9fd79b164b9f838e7c88e6c",
+      "sha256": "ca18479026aac8fb6f7da6bb1b78258e12bee3a7966c685af9603d00a5a6e2d3",
+      "bytes": 147008
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-repair-preview.json": {
+      "git_blob": "8cfb86730dffc2a8b462f54296ac071f45bf706a",
+      "sha256": "d96096bddaaf42db4c856db3a68e4388c814baf18beed735aa10bf33b21ef2b0",
+      "bytes": 3771
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-repair-preview.png": {
+      "git_blob": "aef487d81d53e6266695028249c4bf7a9ef9ee74",
+      "sha256": "07c58da1015c09c6ce149725dbefac0be002036b711d5b269947689545021645",
+      "bytes": 70184
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-uncertain-repair-response-full.png": {
+      "git_blob": "9912714019a437c65e839dbc2f723c0282c64d5f",
+      "sha256": "38ad61330878252dd32a0bd6be75c491920173c92598d12955c6850462a4b1dd",
+      "bytes": 145029
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-uncertain-repair-response.json": {
+      "git_blob": "b8ae868c6c1a20867f2e5749f2da2aa4e8d4fd7a",
+      "sha256": "3e1b53c1f76ed288073bf4345e0d4cfecca85fc8998750f7dd73146376b1036c",
+      "bytes": 3471
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-uncertain-repair-response.png": {
+      "git_blob": "bd507fdf29bf61ebd9735bce6253725caed093bf",
+      "sha256": "b0846324e0e7fcbd049a4fe9607bbe4270b717faf409c07ddf587a0aceaac09f",
+      "bytes": 62929
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/report.json": {
+      "git_blob": "94140a13bf4c34f9e3cf298ea3496c272939f7c8",
+      "sha256": "ff6b90b694c2306610c3449cfc014601c49b3cf986598e2145c1c0b473599e2b",
+      "bytes": 4779
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/candidate1-line-endings.json": {
+      "git_blob": "8e7380d50ecd94562f38b7d717c32ddd05970881",
+      "sha256": "4a56d3bde5a21cb95007e7a90bfe7e529c8303516ee20bddc9ec7df53c97b106",
+      "bytes": 10545
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/candidate3-line-endings.json": {
+      "git_blob": "e358b05de1a1a4fcf774a8455622c3b353b31068",
+      "sha256": "3aad549aceb3b2b5f482956e4a1e6bb81a815e462d479cebcd21bd1a401bee5d",
+      "bytes": 10581
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/custody.json": {
+      "git_blob": "67b0f72703d70bb9651fc56ee12511eedccdba5d",
+      "sha256": "803d09899cdef6d4aa342ac96cd9cadd1a81d885ba9fe654e33cffd942efc532",
+      "bytes": 11187
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/diagnostics-after.json": {
+      "git_blob": "d232f1160e92616c4f55402f93a7a10ab0896334",
+      "sha256": "b6c5dce4efc0e3286ec886990003799bf8ad1d176daa1fefae2f4e3bedf2ef59",
+      "bytes": 2822
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-config-unavailable-empty-full.png": {
+      "git_blob": "720c20c317de8b45eef99f17b2f405858231a7d0",
+      "sha256": "f4e7a3ad95d29db1d4f397f8deefe3e4fbca5142f60f467af911a345616a1c90",
+      "bytes": 95842
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-config-unavailable-empty.json": {
+      "git_blob": "eadb2c6d29be5b118726f2ba041eb418afcb2d0d",
+      "sha256": "183e42c3ab9158f0a1ca6fd6d0b151176e3e2a533a1e39b91550997cd33a145c",
+      "bytes": 4731
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-config-unavailable-empty.png": {
+      "git_blob": "cd382bd6572e19de04e37564fce9e2fa8404156a",
+      "sha256": "5c4b06f6fa7d405ec16855b8912e66a878653b430d026d283d7b5caf009506b3",
+      "bytes": 76649
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-empty-full.png": {
+      "git_blob": "4cf5730e46062e1a44d8b144fa1c255736633cbf",
+      "sha256": "cc1d7707c3ab8fec183c6e3a240764fda1c39e356ebd715b099a9299513b2ef2",
+      "bytes": 91778
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-empty.json": {
+      "git_blob": "b081b9e35c1298ee9301b9dd49f434245a01eda8",
+      "sha256": "3a6765b84bf9063083e48da1284064d3d7dab4f79edc647c1d58ce54d14a9e72",
+      "bytes": 4732
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-empty.png": {
+      "git_blob": "d622495bd3a7713bbf78cf3a8bf65888d2a8c342",
+      "sha256": "2617700dd455bf7ad0ac9a5d0578a7d57332533abda2a52c17b33ac022954d09",
+      "bytes": 72626
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-config-unavailable-empty-full.png": {
+      "git_blob": "25005b5af618c26b2d2606732caca99b61f4cbc8",
+      "sha256": "0e3467ec90d466693be2455afea00ef5e10bdb707635ade1d134998f404e8e74",
+      "bytes": 88799
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-config-unavailable-empty.json": {
+      "git_blob": "9dc7c8adc777e473334de934e61e6755452c7a1a",
+      "sha256": "11cbb690b45668dcb9542ad6f419543078e3e2da655bedd8e8028ab63806de18",
+      "bytes": 4721
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-config-unavailable-empty.png": {
+      "git_blob": "42d4b6c07c97d6739d362cb102597d9b913656c7",
+      "sha256": "807d08f9143327a58b0887c885410fef90e0aa611da1c6d826285fdce0a5e577",
+      "bytes": 36412
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-empty-full.png": {
+      "git_blob": "8b5a9316e94a10251508738310e6da5d155f5beb",
+      "sha256": "bbff6b2c1f9cbe905275705d1b6957649c6f6561df50adc1e777bb2fecc0738e",
+      "bytes": 85075
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-empty.json": {
+      "git_blob": "de39f93775805a7ae6f361c58ee06d7a7d0f285b",
+      "sha256": "bccb8c594fc88b332fff8691015c1ac0444f0962ac67f61a98d4f7676224cbc0",
+      "bytes": 4722
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-empty.png": {
+      "git_blob": "136a31fe2bb064a1fe6e04e1d4a383a7a28dc27b",
+      "sha256": "4151e9433c1a96fe91589340321b9c75a30dea1aa77ed30c431c3dc1f61d2e01",
+      "bytes": 38276
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-config-unavailable-empty-full.png": {
+      "git_blob": "b15830ec7568ea61e9e547660ea0fe582b6c673f",
+      "sha256": "dbc31ed113ddbdfae531f81866bfa462699b22d429e2f4ca4d96b2126dae53f4",
+      "bytes": 92516
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-config-unavailable-empty.json": {
+      "git_blob": "160850f7622407a82b0693b286f8645d72583c8e",
+      "sha256": "2777a8a0aefb92d12daa500d0889af95d27d10ffc70c96d0324483cddbe51ddc",
+      "bytes": 4730
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-config-unavailable-empty.png": {
+      "git_blob": "edfc3a524d6d8e6ba3bdfaee2e0b330017fdd358",
+      "sha256": "5787f7f95980c0a75a078bc376954bf007a15961e10ee59c99dff1eb5df37853",
+      "bytes": 77358
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-empty-full.png": {
+      "git_blob": "0b6909dff6fb231c97b0cb643d362fd8dca493ad",
+      "sha256": "0cc06ad91004b902fa6ed74d63fea59f5290a3607696cee51c6619c42eea99a2",
+      "bytes": 88372
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-empty.json": {
+      "git_blob": "baa57e38cc46db5d095369f02bacd8f8dc5a8561",
+      "sha256": "e07bece9362a2292f116524ba72e663cc3af469a407ea9d67afda7a4d32c88d8",
+      "bytes": 4731
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-empty.png": {
+      "git_blob": "854c16c43bb3fdaeec5a007756930e7669d29cd8",
+      "sha256": "4b89180df755372aaaee34b12f3d2e17e9f9c60181bea0005bcf824f19c338cf",
+      "bytes": 73767
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/report.json": {
+      "git_blob": "99a976987a8faa6d6bde80796c5e49d74f10b210",
+      "sha256": "546f8b6e8d9c1090ad7ef660dd3200fde961c5b119002b08198dddf854c4d169",
+      "bytes": 2249
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/final-to-candidate1.patch": {
+      "git_blob": "afd6b798dfb5a87d2bcd39ec63fa4913a3a402ab",
+      "sha256": "cf6d20cd1a8e5443a974463dcc7312e095afb2f4f113992a423e36e78fca39d3",
+      "bytes": 7169
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/1440x900-ux-inventory-outage-full.png": {
+      "git_blob": "b53b5860a51fbf28c46165f34a72d291f09646e1",
+      "sha256": "eb78078a6c3305a2e1fa0afc5846a31268b5fb185f36a2a2394945f1d53c97ac",
+      "bytes": 195492
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/1440x900-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "3273e30655b0018dca583d21135841034efbe48e",
+      "sha256": "a69896bf34fb64668baa646dc2fc154d81ac5dbb456059fc03198e7455d98399",
+      "bytes": 221059
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/1440x900-ux-reused-port-full.png": {
+      "git_blob": "23e98448435b042212c588c23c9ffd7eba71e9ff",
+      "sha256": "a763c9d582f331e09fa5c5e51e32ef9ed4143e41ae266e7311e75db3a13ded50",
+      "bytes": 131645
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/360x800-ux-inventory-outage-full.png": {
+      "git_blob": "01f0aaa018c95ed4ff3a150241850802ad55fe3d",
+      "sha256": "aafb2a0f1264108e032a882963f3493bb93bceac3fd687de3150580d738f7e71",
+      "bytes": 179342
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/360x800-ux-retained-cleanup-read-failures-full.png": {
+      "git_blob": "fab5c3894e8f721a9a6599d0094efe3a64862680",
+      "sha256": "fcda7d750e4e898e0f9a378582812e0b31ee640194b256f5f6aebf9e681db6c8",
+      "bytes": 199319
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/360x800-ux-reused-port-full.png": {
+      "git_blob": "9fa92cef163cdf2a78f015d5cc8face006df1c83",
+      "sha256": "b2fc37e5b8dbea268e349fd2255f7cdec745895eb10ba58c5b8a84617a379325",
+      "bytes": 120907
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/action-counterexamples.json": {
+      "git_blob": "3df9d9dd99901f5e99dd198d68d9705f9012a9cb",
+      "sha256": "da79ee44c36f3d2616e90bb05ab4e989098f552eb4940707bdb84ce03e3b3cf6",
+      "bytes": 9657
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/action-report.json": {
+      "git_blob": "8a93c0490eb8bf0d6a27fd1aaaaf351be0a94002",
+      "sha256": "d4bb2c8845553a62c896d72e67ee16db7ce45d752da133a341d94770a0ba6462",
+      "bytes": 3762
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/archive-report.json": {
+      "git_blob": "10b27d0d43749847d3dc1881a924336c7b16d4fe",
+      "sha256": "82e781324f87c2971db03b8ed60d2b4e89e700cbe05f54968ef5c94973f77468",
+      "bytes": 4779
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/custody.json": {
+      "git_blob": "eb69cb2117ae6a3816e70fbd58bc47b030e0fbe6",
+      "sha256": "c41fe2a2538e15d8944d065f181849c29c492d47f5c46dbe1979e52d4c8f2a9a",
+      "bytes": 11187
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/diagnostics-report.json": {
+      "git_blob": "37263c1e6e6042b5f9b7831f603220966ddaa906",
+      "sha256": "955e4cef7d84260328cb01580ad4440e39875f420784e18bed926ad31a8c5503",
+      "bytes": 2822
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/empty-report.json": {
+      "git_blob": "75d35f5c8416744fb46c476880f5184460a64ee7",
+      "sha256": "31278f2830ac6912a08d3181bbee484e18a61418d3a051a002843b9125bbf042",
+      "bytes": 2249
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/history-report.json": {
+      "git_blob": "0c9b742db495a9a60e908392ed778ca252ff5f50",
+      "sha256": "881252a96755e353734a69091943e70fa3f1816dd3977d17b162b445d5d453ea",
+      "bytes": 3582
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/installed-tests.log": {
+      "git_blob": "9c1fabb7fdcc6dd4e0c48f3c830226b0532c8d53",
+      "sha256": "1264eaa4c253c74b442c7a2a587b64d7287749ed7ffe7369800c9383e49de24c",
+      "bytes": 5120
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/projection-counterexamples.json": {
+      "git_blob": "9d00fb9a8fea2257b4b89759420e815c8abf9c72",
+      "sha256": "cb0c2c5cb7534f8cf294aededc0b25602e4ef5da6e2f08f544b09557fc94f005",
+      "bytes": 22030
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/projection-report.json": {
+      "git_blob": "ab6d0b40fbd2762e302f1ca7364554a2685f17ca",
+      "sha256": "613319fab026d72f284fbe5f01b3718ed20cf30a884ac305bce1a88e294307e7",
+      "bytes": 3363
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/render-artifact-locators.json": {
+      "git_blob": "7230440917ede952ff980d44315bb277c4a1890a",
+      "sha256": "81d6fe1275268446f2fe97284fbd839b0783294754e4bf2ed1ebd90b28a03d87",
+      "bytes": 21677
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/targeted.log": {
+      "git_blob": "df889d5ee121ed4734b31f5e2a0f507641b59bcc",
+      "sha256": "07aed5cff8004e7514493bcdd640d15f8273f0d6b5f5c3d604ced8f0cff34e70",
+      "bytes": 2828
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/history-after.json": {
+      "git_blob": "2dd425e4b2b71b473292456fd47046dac6bedfd8",
+      "sha256": "8cd8d5e611f4f2e468a5981a73ed89818d9e2d8e9fbffcf6a16574f17763aae8",
+      "bytes": 3582
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/installed-collection.log": {
+      "git_blob": "35fbf8a7fc4e9cb4b05a2b3106e683d31e498dfe",
+      "sha256": "a2e59500d790037142530b1e21449cfb2d983141eb9735c6fbb1b6ce05963dfd",
+      "bytes": 251114
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/installed-tests.log": {
+      "git_blob": "b98fabaf5cac8ec25f673561a43e821469cd6fa9",
+      "sha256": "116c2ce29bdccaf66c9e336f3d098eb318da3795873ed85f88f338546fbdd0cd",
+      "bytes": 5120
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/intermediate-address-regression.json": {
+      "git_blob": "1e1cbdf5d6213ca835cbad50a19feabc206cf623",
+      "sha256": "adb6918ec3b36955bb697ccf98ad9b22eecd813c0125ba97e74e96defd673e2e",
+      "bytes": 9181
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-before-fresh-full.png": {
+      "git_blob": "750673850888a45d79e81024abfa1a8b8c6aebca",
+      "sha256": "23489e9b986e14f897b5f74212b09fd1bf9152cfa8e3e862e278a6c0de120682",
+      "bytes": 126467
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-before-fresh.json": {
+      "git_blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+      "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+      "bytes": 6020
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-before-fresh.png": {
+      "git_blob": "fc63c746f69e6a23ca6e5ff08941e23bde8e91be",
+      "sha256": "88cd3543df618e10ea78f22b8edc922123a930ffbceff867c3da2029411fe731",
+      "bytes": 68828
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-inventory-outage-full.png": {
+      "git_blob": "4092e7b625f7da7b85d239f2d1735ef86aadd20c",
+      "sha256": "22a9a3d2d57d1d817cba31b103360b2938964eb72c6413aa7a9852b131182b26",
+      "bytes": 195372
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-inventory-outage.json": {
+      "git_blob": "b5e94ad736d5e49a19031773bfa9b12f569f3122",
+      "sha256": "1e4c367e52e71681a519c7b777361d4754a796eb6b866f67d54b35b7e9f2cdfc",
+      "bytes": 8978
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-inventory-outage.png": {
+      "git_blob": "2b926910ed4dfd597bb61e62f1a3e23a4ce80e8e",
+      "sha256": "6b6e17032878e5115223338de26a0d6dbc4469677db196a9eb2e9eadcae64972",
+      "bytes": 68793
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-reused-port-full.png": {
+      "git_blob": "23e98448435b042212c588c23c9ffd7eba71e9ff",
+      "sha256": "a763c9d582f331e09fa5c5e51e32ef9ed4143e41ae266e7311e75db3a13ded50",
+      "bytes": 131645
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-reused-port.json": {
+      "git_blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+      "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+      "bytes": 6020
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-reused-port.png": {
+      "git_blob": "0775e078ba75bfc54f7802225ba8455cbea1d5df",
+      "sha256": "bb5333a10aa9caf0d179efbf3114aeb404cab9d147702194ae9b87392f9b417b",
+      "bytes": 67022
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-before-fresh-full.png": {
+      "git_blob": "2ce45195eb39567529792e3238336114bda10856",
+      "sha256": "67a097b178b470c8539d0389a13935d21587194e46ef55ad711853685ddd4bfe",
+      "bytes": 117155
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-before-fresh.json": {
+      "git_blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+      "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+      "bytes": 6010
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-before-fresh.png": {
+      "git_blob": "aeb3ffa4695a8a6c92d37060980b50c7520aa80d",
+      "sha256": "490f0820dfbfec6d2130d932a9cd49b56cbba9833240d2a58cf817ad5d7bdb96",
+      "bytes": 35618
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-inventory-outage-full.png": {
+      "git_blob": "f2fa72787ad95a2d1e0c26b8e14efd887d09bfa5",
+      "sha256": "44027dd13df91e5c95f9b00fe249af3e8cb2d3013dac6ed3ed1312001e2c07c3",
+      "bytes": 179209
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-inventory-outage.json": {
+      "git_blob": "435aa9718e6fd2dc9fa63aecf2254a887a9df83e",
+      "sha256": "42748255255ef3b0205e3221c0c428b06166325819a80357dd3ca155bbd0d31a",
+      "bytes": 8967
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-inventory-outage.png": {
+      "git_blob": "39b75e10bd9cd09bf57c1d162b28bb1ee0f3d019",
+      "sha256": "7694900e51bb6bf7934d3abb3adc8c344ddb51ae3da42ade8a051360d6951434",
+      "bytes": 35608
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-reused-port-full.png": {
+      "git_blob": "9fa92cef163cdf2a78f015d5cc8face006df1c83",
+      "sha256": "b2fc37e5b8dbea268e349fd2255f7cdec745895eb10ba58c5b8a84617a379325",
+      "bytes": 120907
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-reused-port.json": {
+      "git_blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+      "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+      "bytes": 6010
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-reused-port.png": {
+      "git_blob": "17437d85308a8f70f0633014c2c514f5551bbde3",
+      "sha256": "0687fb0e02f1885ea51837eed5e8f0ecba79f20508e5d110365e8c0bcdef2424",
+      "bytes": 35729
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-before-fresh-full.png": {
+      "git_blob": "a42e001b9e3fa45a2e32e78a556a46e430036f44",
+      "sha256": "c90b8687d070a8338e1312cd3af333480b1a38da33489786f312cddf02a19fa3",
+      "bytes": 125395
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-before-fresh.json": {
+      "git_blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+      "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+      "bytes": 6019
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-before-fresh.png": {
+      "git_blob": "a087befaa855d31daf730bd24f6fa5134cee4d21",
+      "sha256": "f38be808eacad889c977d48cf27eba9976dbcaa6cd059a2828ca9d16abd5d99c",
+      "bytes": 64711
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-inventory-outage-full.png": {
+      "git_blob": "e21b95dcb0287a12f48144a4b10ed93c7de640b2",
+      "sha256": "c9bbb89a19433d78f1382926f819b9721c9518a706ac920f573bfa16284913cb",
+      "bytes": 190750
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-inventory-outage.json": {
+      "git_blob": "7162d8a831ab8326ceb28a5fc0e624c88e2d860a",
+      "sha256": "209acfa853e05bcd68e8dc446e101bd325f902d708f896698e2aed3bd1226096",
+      "bytes": 8977
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-inventory-outage.png": {
+      "git_blob": "9571f56f096f83c4d38d94d2430a521f56b7dae0",
+      "sha256": "c35fe1158be219de1b8fdf3d5dd37fed4b211457cecba2a1be4d6a50a465ef1c",
+      "bytes": 64618
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-reused-port-full.png": {
+      "git_blob": "0faea446a80cf1c9a1aa740fc3836b452542e69c",
+      "sha256": "73cf4e0a39360fa1aeee1b258c83eeb0e384fef83844b11e32a3ce96e6a69339",
+      "bytes": 129343
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-reused-port.json": {
+      "git_blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+      "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+      "bytes": 6019
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-reused-port.png": {
+      "git_blob": "3b848a32b745dca953d605cfea4a5bfd4ae927e0",
+      "sha256": "ff780d594ede8f7ceeb94574034ef8b3dcd9b226fc18994c9f05bd14d6679794",
+      "bytes": 65752
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/counterexamples.json": {
+      "git_blob": "2ab4055b86283f38c10b87704b337b77de27f1f5",
+      "sha256": "3546309cb55255b77c201130de85f9d077ec7ec51517c00dd3969a6e764a2d54",
+      "bytes": 20179
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/report.json": {
+      "git_blob": "90da7dabce0918664d1247008025ba4b9e5485c0",
+      "sha256": "e20850d2803714359a394b0f948db7ac5fe2152787eddee8ac4b602ad3a13b94",
+      "bytes": 3363
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/failed-lf-independent-counterexamples.json": {
+      "git_blob": "987f46cee0646af224a3b13c8d6dacfc6d4d3685",
+      "sha256": "ab1e1bf15ef5eaf5930b54203e132def4b151746af238553c13fc001e9abab1a",
+      "bytes": 13424
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json": {
+      "git_blob": "c56e4956d777a179cf8f9c3ffb6097c41a600909",
+      "sha256": "2b0fd19f54f17d64d5dfc279c0f8cbbef55561bab12e0e1ee2309989df2c4b04",
+      "bytes": 11199
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/source-manifest-working-bytes.json": {
+      "git_blob": "f1edbf95ae0ae07ef9bf96a001c9c9ecf0d73a53",
+      "sha256": "c3cd7921d5250267946497b2c73fced6c8176cc45d04d596161089c4464eea4f",
+      "bytes": 1661
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/source-manifest.json": {
+      "git_blob": "093bafcc8fe9585eca4200962dd7a115638786c4",
+      "sha256": "b6fb8d82113bafae31267f20fe8d1a475697a5a8a1ba69396b41f0fa0ac524d0",
+      "bytes": 1919
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/superseded-reverse-patch-cp1252.patch": {
+      "git_blob": "915ab3c82cf6aed056648625244cc00aa94dc44d",
+      "sha256": "050988e98c98c50c41504c6b5f4348194850bdb62786d41e9497baa3d91b5335",
+      "bytes": 7191
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/targeted.log": {
+      "git_blob": "eaf2b035d71e7f1f5b8a4306615010c3effe95f2",
+      "sha256": "cc11ff1c925ad39ac1696a355c8c8c981c9093b4c4a63d19c3b77680c4567cc2",
+      "bytes": 2828
+    },
+    "docs/web-control-centre/evidence/ux-remediation/stage01/task-trace-after.json": {
+      "git_blob": "565bd683d9cfbadbaa990d26ab8ea5e49a48f757",
+      "sha256": "95016fff97a808154759191a759bd142c05b1bcde7cd4e4ef53906dd89014eae",
+      "bytes": 22029
+    },
+    "nexus/management/static/app.js": {
+      "git_blob": "0c9aefe6b6bd984e1f68103a326ca8ed938e0f7c",
+      "sha256": "bcf143bddddf3d463d0e971e82330650406b2d59a4dd00d37d26c275dadab8e1",
+      "bytes": 69550
+    },
+    "scripts/management_ux_action_browser.py": {
+      "git_blob": "5a745f61b5af9edc26c39d9ebe68d213849364e4",
+      "sha256": "06ae81a505602a0764a2b029972065b068351740f63da4b339713b8f5587a9b7",
+      "bytes": 8547
+    },
+    "scripts/management_ux_custody.py": {
+      "git_blob": "a88e4da6cf5a280ff02351fc363b838b4f53f06b",
+      "sha256": "98a7eb56dc676b6c61427e831b29caab445eb7d7b5a7cd35ec40b5c57ed29c5f",
+      "bytes": 2626
+    },
+    "scripts/management_ux_empty_browser.py": {
+      "git_blob": "83945f8c9a11a6d5b7e5edf7a9b10ce007c22136",
+      "sha256": "cf4b565713f58869237fe54cb40d0cdfc1614661128eb94229299bd7179e3ca8",
+      "bytes": 1948
+    },
+    "scripts/management_ux_installed_tests.py": {
+      "git_blob": "5d3a3bce4c0e7bc5253592e717e1a134d9b63fa3",
+      "sha256": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+      "bytes": 1662
+    },
+    "scripts/management_ux_oracles.py": {
+      "git_blob": "18f777dcb7a287ab6630f104ae2d54a25aa62f27",
+      "sha256": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+      "bytes": 408
+    },
+    "scripts/management_ux_projection_browser.py": {
+      "git_blob": "30e5c3151e5e76adcd8c7d75897b5902ed5fc5c1",
+      "sha256": "b484cfa00a3bc9309d7ccc797a0b5e74495730899efa1427a89400750fe51027",
+      "bytes": 10712
+    },
+    "src/nexus/management/static/app.js": {
+      "git_blob": "0c9aefe6b6bd984e1f68103a326ca8ed938e0f7c",
+      "sha256": "bcf143bddddf3d463d0e971e82330650406b2d59a4dd00d37d26c275dadab8e1",
+      "bytes": 69550
+    },
+    "tests/test_management_ux_projection.py": {
+      "git_blob": "a3a9d1863dab2afdd81994d2e3b195369890ef47",
+      "sha256": "5c68f57f86bcb24d18f9e680d8b478f19bbc06c76419c60924b063f5ecb7c84a",
+      "bytes": 1224
+    }
+  },
+  "safety_audit": "Explicit owned path/extension allowlist; no state/profile/key/token/download/build/venv paths staged; reviewer-owned original files excluded",
+  "limits": "Synthetic reviewed evidence only; not an exhaustive automated secret detector"
+}

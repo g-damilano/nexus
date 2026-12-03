@@ -1,0 +1,372 @@
+{
+  "width": 360,
+  "height": 800,
+  "dpr": 1,
+  "pageOverflow": false,
+  "reducedMotion": true,
+  "controls": [
+    {
+      "tag": "A",
+      "id": "",
+      "disabled": false,
+      "width": 131.390625,
+      "height": 48,
+      "name": "Skip to content",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "A",
+      "id": "control-tab",
+      "disabled": false,
+      "width": 150.5,
+      "height": 44,
+      "name": "Control",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "A",
+      "id": "status-tab",
+      "disabled": false,
+      "width": 150.5,
+      "height": 44,
+      "name": "Service status",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "advanced",
+      "disabled": false,
+      "width": 20,
+      "height": 20,
+      "name": "Advanced",
+      "rawTarget44": false,
+      "target44": true,
+      "targetBasis": "associated-label",
+      "labelTarget": {
+        "width": 93.0625,
+        "height": 44
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "refresh",
+      "disabled": false,
+      "width": 161.40625,
+      "height": 44,
+      "name": "Refresh evidence",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "logout",
+      "disabled": false,
+      "width": 79.328125,
+      "height": 44,
+      "name": "Sign out",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "add-service",
+      "disabled": true,
+      "width": 128.125,
+      "height": 44,
+      "name": "Add service",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "disabled": true,
+      "width": 56.234375,
+      "height": 44,
+      "name": "Start",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "disabled": false,
+      "width": 55,
+      "height": 44,
+      "name": "Stop",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "disabled": true,
+      "width": 92.15625,
+      "height": 44,
+      "name": "Reconnect",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "endpoint-search",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "Search locations or endpoints",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "editor-import",
+      "disabled": false,
+      "width": 157.890625,
+      "height": 44,
+      "name": "Import a VPN profile",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "disabled": true,
+      "width": 20,
+      "height": 20,
+      "name": "east1 of 1 statically valid members selected \u00b7 all connectivity unverified",
+      "rawTarget44": false,
+      "target44": true,
+      "targetBasis": "associated-label",
+      "labelTarget": {
+        "width": 279,
+        "height": 71
+      }
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "disabled": true,
+      "width": 20,
+      "height": 20,
+      "name": "east:alphaProfile valid \u2014 connectivity unverified",
+      "rawTarget44": false,
+      "target44": true,
+      "targetBasis": "associated-label",
+      "labelTarget": {
+        "width": 267,
+        "height": 92.1875
+      }
+    },
+    {
+      "tag": "SUMMARY",
+      "id": "",
+      "disabled": false,
+      "width": 253,
+      "height": 44,
+      "name": "Review exact selection",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "service-id",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "Service name / stable identity",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "port",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "Local proxy port",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "save",
+      "disabled": true,
+      "width": 195.5,
+      "height": 44,
+      "name": "Save desired configuration",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "cancel-edit",
+      "disabled": false,
+      "width": 67.859375,
+      "height": 44,
+      "name": "Cancel",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "disabled": false,
+      "width": 20,
+      "height": 20,
+      "name": "east:alphaNo managed account \u00b7 Profile valid \u2014 connectivity unverified",
+      "rawTarget44": false,
+      "target44": true,
+      "targetBasis": "associated-label",
+      "labelTarget": {
+        "width": 279,
+        "height": 95
+      }
+    },
+    {
+      "tag": "INPUT",
+      "id": "account-username",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "New VPN account username",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "account-password",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "New VPN account password",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "account-save",
+      "disabled": true,
+      "width": 165.828125,
+      "height": 44,
+      "name": "Save desired accounts",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "SUMMARY",
+      "id": "import-toggle",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "Import a VPN profile",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "import-region",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "Location label",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "import-file",
+      "disabled": false,
+      "width": 279,
+      "height": 44,
+      "name": "VPN profile (.ovpn)",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "import-managed-account",
+      "disabled": false,
+      "width": 20,
+      "height": 20,
+      "name": "Import for managed account setup",
+      "rawTarget44": false,
+      "target44": true,
+      "targetBasis": "associated-label",
+      "labelTarget": {
+        "width": 279,
+        "height": 44
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "import-submit",
+      "disabled": false,
+      "width": 191.96875,
+      "height": 44,
+      "name": "Inspect and import profile",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    },
+    {
+      "tag": "BUTTON",
+      "id": "return-to-selection",
+      "disabled": false,
+      "width": 207.375,
+      "height": 44,
+      "name": "Return to endpoint selection",
+      "rawTarget44": true,
+      "target44": true,
+      "targetBasis": "element",
+      "labelTarget": null
+    }
+  ]
+}

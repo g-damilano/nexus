@@ -1,0 +1,108 @@
+--- final/src/nexus/management/static/app.js
++++ candidate1/src/nexus/management/static/app.js
+@@ -278,19 +278,17 @@
+   return services.map((service) => {
+     const controls = (controlProjection?.services || []).filter((row) => row.service_id === service.service_id);
+     const control = service.service_id && controls.length === 1 ? controls[0] : null;
+-    const rows = (Array.isArray(statusProjection?.services) ? statusProjection.services : []).filter((row) =>
++    const rows = (statusProjection?.services || []).filter((row) =>
+       row.port === service.port && row.service_id === service.service_id
+       && row.desired_revision === service.desired_revision);
+     const candidate = rows.length === 1 ? rows[0] : null;
+     // Anonymous legacy identity is usable only when its port is unambiguous.
+     const unique = service.service_id || services.filter((row) => row.port === service.port).length === 1;
+     const revision = statusProjection?.configuration_revision ?? candidate?.last_observation?.configuration_revision;
+-    const identityBound = Boolean(candidate && unique && !service.runtimeOnly
+-      && !snapshot.unavailable && !configurationConflict);
+-    const bound = identityBound && typeof snapshot.revision === "string" && revision === snapshot.revision;
+-    // Keep correctly identified historical/storage evidence even without a
+-    // current request binding. Its presence never makes availability current.
+-    const observation = identityBound ? candidate : null;
++    const bound = Boolean(candidate && unique && !service.runtimeOnly
++      && !snapshot.unavailable && !configurationConflict
++      && typeof snapshot.revision === "string" && revision === snapshot.revision);
++    const observation = bound ? candidate : null;
+     const event = observation?.last_observation;
+     const eventBound = Boolean(event && service.service_id && controlFresh && control
+       && control.observed?.current_admission === "active" && control.observed?.execution_scope === "live"
+@@ -313,22 +311,15 @@
+     else if (lifecycle === "stopped") summary = "Stopped · availability unknown";
+     else if (controlFresh && control?.desired && !control.applied && !control.retained_intent
+       && control.observed?.current_admission === "inactive") summary = "Settings saved — not applied";
+-    const blockers = Object.fromEntries(["start", "stop", "reconnect"].map((action) => [action, controlBlocker(control, action)]));
+-    const primaryAction = controlFresh && control?.cleanup_required && !blockers.stop ? "stop"
+-      : availability === "available" && !blockers.stop ? "stop"
+-      : lifecycle === "stopped" && !blockers.start ? "start" : null;
+-    return {service, control, observation: status, summary, availability, primaryAction,
+-      configuredAddress: !service.runtimeOnly && !snapshot.unavailable
+-        && typeof service.configured_address === "string" ? service.configured_address : null,
+-      blockers,
+-      evidenceReason: !identityBound ? "Status snapshot is unavailable or not bound to this saved service and revision. Refresh evidence."
+-        : bound ? "" : "Status revision unconfirmed — retained history only; availability unknown."};
++    return {service, control, observation: status, summary,
++      blockers: Object.fromEntries(["start", "stop", "reconnect"].map((action) => [action, controlBlocker(control, action)])),
++      evidenceReason: bound ? "" : "Status snapshot is unavailable or not bound to this saved service and revision. Refresh evidence."};
+   });
+ }
+ function renderServices() {
+   const root = $("services");
+   const active = root.contains(document.activeElement) ? document.activeElement : null;
+-  const focusKey = active?.dataset.presentationKey;
++  const focus = active ? {service: active.dataset.controlServiceId || active.dataset.serviceId, action: active.dataset.controlAction} : null;
+   root.replaceChildren();
+   const presentations = servicePresentations();
+   $("runtime-summary").textContent = !controlFresh
+@@ -351,9 +342,9 @@
+     title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
+     header.append(icon("globe"), title);
+     card.append(header);
+-    // The desired snapshot owns configured addresses, never a delayed status row.
+-    // It does not establish an observed listener or request availability.
+-    const address = presentation.configuredAddress;
++    // An address is displayed only when supplied by the allowlisted backend
++    // status projection; a listener port does not establish a bind host.
++    const address = observation && observation.configured_address;
+     if (typeof address === "string" && address) {
+       card.append(element("p", address, "nx-mono nx-address"));
+       card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
+@@ -375,8 +366,7 @@
+       }, "copy"));
+     }
+     if (service.service_id && !service.runtimeOnly) {
+-      const configure = button("Configure", () => openEditor(service), "settings",
+-        presentation.summary === "Settings saved — not applied");
++      const configure = button("Configure", () => openEditor(service), "settings");
+       configure.dataset.serviceId = service.service_id;
+       configure.dataset.blocked = String(Boolean(snapshot.unavailable || configurationConflict));
+       configure.disabled = busy || Boolean(snapshot.unavailable || configurationConflict);
+@@ -384,8 +374,7 @@
+     }
+     if (service.service_id) {
+       for (const action of ["start", "stop", "reconnect"]) {
+-        const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action),
+-          undefined, presentation.primaryAction === action);
++        const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action));
+         const blocker = presentation.blockers[action];
+         node.dataset.controlAction = action;
+         node.dataset.controlServiceId = service.service_id;
+@@ -400,17 +389,15 @@
+         }
+       }
+     }
+-    if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
+-    for (const node of actions.querySelectorAll("button")) node.dataset.presentationKey =
+-      JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
+     const blocker = controlBlocker(control, "start");
+     card.append(actions, element("p", blocker || "Controls request a server plan first; qualification or shared-use rules may block execution.", "nx-muted"));
+     root.append(card);
+   }
+   renderAdvanced();
+-  if (focusKey) {
++  if (focus?.service) {
+     const restored = [...root.querySelectorAll("button")].find((node) =>
+-      node.dataset.presentationKey === focusKey);
++      (node.dataset.controlServiceId || node.dataset.serviceId) === focus.service
++      && node.dataset.controlAction === focus.action);
+     if (restored && !restored.disabled) restored.focus({preventScroll: true});
+   }
+ }

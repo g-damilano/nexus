@@ -1,7 +1,18 @@
 {
   "schema_version": 1,
   "baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
-  "scope": "Planned acceptance obligations; no execution or acceptance claimed. All cases critical to their stated scope; unimplemented optional feature cases HOLD, not PASS. Record actual source, artifact, fixture, environment, expected/observed result, evidence, reviewer and status per case; not a runnable test suite.",
+  "scope": "Acceptance obligations with scoped stage 00/01 execution records. PASS_SCOPED is synthetic installed-app execution only, not independent review, human acceptance, publication or full-stage/product closure. All later cases remain NOT_RUN. All cases critical to their stated scope; unimplemented optional feature cases HOLD, not PASS.",
+  "execution_records": {
+    "UX-00-01-LOCAL": {
+      "receipt": "../evidence/ux-remediation/stage01/README.md",
+      "source_manifest": "../evidence/ux-remediation/stage01/source-manifest.json",
+      "artifact": "../evidence/ux-remediation/stage01/custody.json",
+      "scope": "Actual isolated installed Python 3.12/Chrome UI and canonical authenticated HTTP, synthetic admission/qualification/request execution, no VPN",
+      "reviewer": "Independent review reproduced 3 contradictory-projection failures in 9 new assertions; original author positive populations independently replayed",
+      "closure": "HOLD: S01/S02 current FAIL after independent review; bounded repair and unchanged independent replay required before coordinator integration/publication",
+      "limits": "No stages 02–09 implementation, full accessibility, real 200% zoom in this line, human usability, Linux host install, live service or native-method certification"
+    }
+  },
   "statuses": [
     "NOT_RUN",
     "PASS_SCOPED",
@@ -25,7 +36,10 @@
       ],
       "scenario": "Recover exact head, frozen source/import/mirror/dependency/test population; run reviewed baseline and record known failure.",
       "oracle": "No undocumented drift, exclusions or failed custody; exact environment and baseline results recorded.",
-      "status": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage00/custody-raw-lf.json", "../evidence/ux-remediation/stage00/README.md"],
+      "observed": "Coordinator exact raw-LF baseline: 1866 passed, sole retained Windows failure, 5 skipped, 4 deselected, zero guard events; 201 historical source hashes match. UX line verifies 91 source/root-mirror/wheel/installed pairs and actual installed baseline."
     },
     {
       "id": "B01",
@@ -48,7 +62,10 @@
       ],
       "scenario": "Reproduce affected baseline screens/tasks on installed synthetic app.",
       "oracle": "Each finding classified with actual source/render or explicit not-reproduced/hold, no invented baseline.",
-      "status": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage00/README.md", "../evidence/ux-remediation/stage00/raw-projection-before/report.json", "../evidence/ux-remediation/stage00/raw-action-before/report.json", "../evidence/ux-remediation/stage00/raw-empty-before/report.json"],
+      "observed": "UX01–UX11 individually classified from current source and actual affected installed screens; unexecuted later workflow/human/platform scopes explicitly held. Negative baseline assertions retained, not waived."
     },
     {
       "id": "S01",
@@ -63,7 +80,13 @@
       ],
       "scenario": "Saved-only, stopped, fresh success/incident, pending, stale, dry-run, missing status and unavailable config.",
       "oracle": "Correct separate facts; no false ready/green, no missing-as-empty/stopped or uptime claim.",
-      "status": "NOT_RUN"
+      "status": "FAIL",
+      "execution_history": [{"status": "PASS_SCOPED", "scope": "Original author synthetic installed populations, independently replayed successfully; not the expanded contradictory-authority matrix"}],
+      "review_findings": ["UX-S01-IR2"],
+      "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/report.json", "../evidence/ux-remediation/stage01/empty-after/report.json", "../evidence/ux-remediation/stage01/diagnostics-after.json", "../evidence/ux-remediation/stage01/history-after.json"],
+      "observed": "Original execution: saved-only, confirmed stopped, observed success/incident, pending/cleanup, stale/dry-run, missing status, confirmed empty and unavailable configuration remain distinct. Correct configured addresses and historical/storage evidence retained. Expanded independent review: missing/unconfigured runtime-binding authority still allowed a positive retained row, contradicting the unavailable-control header; current case FAIL."
     },
     {
       "id": "S02",
@@ -77,7 +100,13 @@
       ],
       "scenario": "Reuse a port for another service; feed delayed mismatched identity/revision/generation and expired observation.",
       "oracle": "No other-service or stale health/address assertion; unprovable binding unknown.",
-      "status": "NOT_RUN"
+      "status": "FAIL",
+      "execution_history": [{"status": "PASS_SCOPED", "scope": "Original author synthetic identity/revision/generation matrix, independently replayed successfully; expanded envelope/runtime-authority cases subsequently failed"}],
+      "review_findings": ["UX-S01-IR1", "UX-S01-IR2"],
+      "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage00/raw-projection-before/counterexamples.json", "../evidence/ux-remediation/stage01/projection-after/counterexamples.json"],
+      "observed": "Original execution: reused port, old configured address, same-ID desired revision mismatch, configuration revision mismatch, generation mismatch, historical event and elapsed freshness are fenced; address comes from actual current desired snapshot. Expanded independent review: optional conflicting envelope revision and missing/unconfigured runtime-binding authority produced 3 positive-health contradictions in 9 assertions; current case FAIL. Optional envelope input is defensive scope, not a claim about current backend emission."
     },
     {
       "id": "S03",
@@ -91,7 +120,10 @@
       ],
       "scenario": "Plan blocked, plan target mismatch, stop/reconnect peer impact, cancellation, revision/token expiration.",
       "oracle": "No unauthorized action; exactly matching reviewed plan; cancel sends no mutation.",
-      "status": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/action-counterexamples.json", "../evidence/ux-remediation/stage01/installed-tests.log"],
+      "observed": "Existing plan/action authority unchanged; blocked qualification, target/service/action/control-revision mismatch, cancellation, stale revisions and changed-impact token invalidation cause no unauthorized runtime execution. Existing impact token is context-bound, not wall-clock-expiring; no new TTL policy inferred."
     },
     {
       "id": "S04",
@@ -105,7 +137,10 @@
       ],
       "scenario": "Retained service with failed/corrupt config, inventory or status but fresh allowed control.",
       "oracle": "Stop visible/reachable with valid authority, start/reconnect fenced as required; no unsafe cleanup.",
-      "status": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/action-counterexamples.json"],
+      "observed": "Real canonical retained Stop survives corrupt/unavailable desired configuration and simultaneous configuration/inventory/status read failures with fresh control. Start/Reconnect stay fenced; cancel and exact reviewed Stop operate normally."
     },
     {
       "id": "S05",
@@ -119,7 +154,10 @@
       ],
       "scenario": "Pending action and transport loss after action; refresh and session expiry.",
       "oracle": "No duplicate/automatic replay; precise uncertain outcome; stale authorization invalidated.",
-      "status": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/action-after/action-counterexamples.json"],
+      "observed": "Pending operations/reviews exclude duplicates. Both HTTP failure and actual synthetic transport rejection after completed server mutation produce uncertainty and no replay on refresh. Session expiry/re-authentication sends no automatic action."
     },
     {
       "id": "S06",
@@ -135,7 +173,10 @@
       ],
       "scenario": "Inventory refresh fails while old rows remain; fresh control allows retained Stop.",
       "oracle": "Old inventory identified as stale; no new selection/save based on stale evidence; draft and allowed Stop retained.",
-      "status": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/projection-after/counterexamples.json", "../evidence/ux-remediation/stage01/action-after/action-counterexamples.json"],
+      "observed": "Actual failed inventory refresh retains exact selected ID/dirty port, labels stale evidence, disables selection and Save, recovers without widening, and leaves independently authorized retained Stop reachable. Projection tasks send zero HTTP mutations and preserve exact configuration bytes."
     },
     {
       "id": "S07",
@@ -149,7 +190,10 @@
       ],
       "scenario": "Keyboard/touch on blocked actions; check reason and next action without hover.",
       "oracle": "Relevant explanation accessible; no fake enabled control, no critical action hidden.",
-      "status": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-00-01-LOCAL",
+      "evidence": ["../evidence/ux-remediation/stage01/projection-after/counterexamples.json", "../evidence/ux-remediation/stage01/action-after/report.json"],
+      "observed": "Every disabled runtime action has visible inline reason with exact aria-describedby binding. Keyboard cancellation restores Stop focus; expiry preserves Configure focus. Actual 360/768/1440 renders have no reported overflow, unnamed controls or sub-44px targets. Full accessibility/narrow/zoom qualification remains separate."
     },
     {
       "id": "C01",
