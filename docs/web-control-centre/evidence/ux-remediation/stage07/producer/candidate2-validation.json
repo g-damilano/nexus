@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_CANONICAL_RAW_GIT_CORRECTION; NOT_BROAD_OR_FINAL_QUALIFICATION",
+  "source_commit": "c340b54c5ea18a89bcdcc7ca1692c30cd63e2ac4",
+  "application": "../candidate2-custody.json",
+  "source_blob_proof": "candidate2-source-blob-proof.json",
+  "raw_git_prebuild_file_count": 2537,
+  "all92_all5_before_after": true,
+  "candidate1_all_recorded_logs_reports_captures_and_source_package_wheel_unchanged": true,
+  "source_suite_replayed": false,
+  "prior_source262_scope": "Original c340 committed-content source cohort only; not relabelled as candidate2 execution",
+  "minimum_task_commands": "PYTHON -P scripts/management_status_raw_smoke.py --source CANDIDATE2_SOURCE --installed CANDIDATE2_INSTALLED --browser CHROME --case status|recovery; frozen c340 task/guard/runner imported from source snapshot",
+  "build_command": "G:/NexusQualification/ux-runtime/venv/Scripts/python.exe -P -m pip wheel CANDIDATE2_BUILD_SOURCE --no-deps --no-build-isolation --no-index --no-cache-dir --wheel-dir CANDIDATE2_ARTIFACTS",
+  "install_command": "G:/NexusQualification/ux-runtime/venv/Scripts/python.exe -P -m pip install --no-deps --no-index --no-compile --target CANDIDATE2_INSTALLED WHEEL",
+  "capacity": {
+    "scripts/management_status_custody.py": "91741f1f89c16bc7e20e34f0a6d732370ef6e4dff84eec6096d8944ebb6606db",
+    "scripts/management_status_raw_smoke.py": "878d0b80735b018c1fc1ff5167be43ff709e5de4dd762684e290203e807c3ff0"
+  },
+  "strict_custody_controls": "5 pass: raw positive; same-normalized CRLF rejected; missing/extra path rejected; existing candidate overwrite fenced. Separate capacity, not source262 or broad task coverage.",
+  "independent_baseline_delta": {
+    "path": "G:\\NexusQualification\\ux-stage07-independent-v1\\review.json",
+    "sha256": "c4f6300ec96d883eacb5afd5428d4c79d1c076698c1c84e01d98e8b0169256a4",
+    "disposition": "EARLY_ORACLES_AND_BASELINE_CAPACITY_ONLY; D01\u2013D04 NOT_QUALIFIED",
+    "source": "4681c5fb735d1074554402190245174887d58490",
+    "oracle_freeze_sha256": "dd4c7e472fe322397e2480ad2bf8f0f180fdd8c657b360f536b7cdae76704579",
+    "preparation_exposure": "No Stage07 candidate implementation/rationale/progress or working-copy register read. Only exact468 objects. Prior Stage06 exposure remains historical and disclosed, not new Stage07 design exposure.",
+    "already_correct_named_facts": {
+      "status": [
+        "empty_observations_truthfully_unknown",
+        "actual_observer503_HTTP_UI_scoped_incident",
+        "explicit_Advanced_reaches_ledger_and_honest_logs_unavailable",
+        "generic_Control_followup_opens_exact_saved_service",
+        "navigation_no_probe_activation_or_write",
+        "same_generation_actual_request_recovery_not_uptime",
+        "canonical_clock_stale_unknown_keeps_discrete_history",
+        "known_configuration_generation_change_no_current_adoption",
+        "missing_active_runtime_not_reported_as_current_health",
+        "no_extra_traffic_or_private_payload",
+        "identity_key_unchanged"
+      ],
+      "repair": [
+        "default_history_task_hidden_until_disclosure",
+        "actual_encrypted_backup_no_key_or_clear_service_export",
+        "corrupt_history_preserved_honest_storage_hold",
+        "real_preview200_readonly_exact_impact_and_safe_focus",
+        "preview_does_not_mutate_protected_files_or_archive_inventory",
+        "native_Cancel200_no_confirm_and_exact_return_focus",
+        "cancel_preserves_exact_bytes_no_archives_or_runtime_action"
+      ]
+    },
+    "interpretation": "18 actual baseline facts and4 independent strict controls, not whole D01-D04 acceptance or Stage07 candidate inspection. Backend freshness/history rights, generic exact-service Control, hidden default recovery disclosure and honest prior log absence were already correct. New composition is a contextual/information-hierarchy improvement only."
+  },
+  "attempts": [
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-materialize.log",
+      "sha256": "2fe76177318b5db643e677a7bbe272c648a95729fed766613bb085ab0a3fb260"
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-build.log",
+      "sha256": "023ea7845b47cb19163358046698675e78eb9d51cf149770b5c2cbada677504e"
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-install.log",
+      "sha256": "b97d28069c5d5eb847e0cf0d850f8d420b3e4b6610b4a018a37be475179cac4c"
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-custody-controls.log",
+      "sha256": "9ff559d539fd9d49537e9f9733698c363cb17faf12c49f3b965f47305580ea2d"
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-custody-before.log",
+      "sha256": "c745968991b2c64e9d0b1d9bcec60fa0f0a3732de23914094b6e473aefd87b1c"
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-status.log",
+      "sha256": "abd174823c08bca58f7cacf3e9d1cf36fb9d63d5017a8a77ca103f6a8142e8a1",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-c4lw3ejc",
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "no_observations_means_unknown_not_stopped_or_healthy": true,
+          "actual_passive_request_incident_not_confirmed_VPN_outage": true,
+          "aggregate_includes_incident_and_unobserved_service": true,
+          "raw_control_revision_ledger_not_default_status": true,
+          "incident_has_exact_service_control_handoff": true,
+          "contextual_control_handoff_same_B_D_no_runtime_request": true,
+          "aggregate_success_never_hides_unobserved_service": true,
+          "actual_recovery_is_completed_request_not_continuous_health": true,
+          "expired_request_remains_history_and_unknown": true,
+          "aggregate_recomputes_unknown_coverage": true,
+          "advanced_has_actual_unavailable_logs_statement_not_fake_controls": true,
+          "authorized_status_detour_retains_exact_original_B_D": true,
+          "configuration_identity_key_exactly_unchanged": true,
+          "no_service_write_plan_activation_or_active_probe_from_navigation": true
+        },
+        "captures": [
+          {
+            "name": "360x800-incident-status",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-incident-status",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-incident-status",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "360x800-stale-status-advanced",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-stale-status-advanced",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-stale-status-advanced",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "task": {
+        "baseline": false,
+        "case": "status",
+        "results": {
+          "no_observations_means_unknown_not_stopped_or_healthy": true,
+          "actual_passive_request_incident_not_confirmed_VPN_outage": true,
+          "aggregate_includes_incident_and_unobserved_service": true,
+          "raw_control_revision_ledger_not_default_status": true,
+          "incident_has_exact_service_control_handoff": true,
+          "contextual_control_handoff_same_B_D_no_runtime_request": true,
+          "aggregate_success_never_hides_unobserved_service": true,
+          "actual_recovery_is_completed_request_not_continuous_health": true,
+          "expired_request_remains_history_and_unknown": true,
+          "aggregate_recomputes_unknown_coverage": true,
+          "advanced_has_actual_unavailable_logs_statement_not_fake_controls": true,
+          "authorized_status_detour_retains_exact_original_B_D": true,
+          "configuration_identity_key_exactly_unchanged": true,
+          "no_service_write_plan_activation_or_active_probe_from_navigation": true
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          }
+        ],
+        "history_server_calls": []
+      },
+      "served_raw_assets": {
+        "source": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source",
+        "case": "status",
+        "before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        },
+        "after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        },
+        "installed": {
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "original_frozen_task_population": 14
+      },
+      "retained_artifacts": {
+        "1440x900-incident-status-full.png": "ad0882a413ba75e282eabb34b599c0dd7d04aaadf45c47ad8ce2eadbcd0122d7",
+        "1440x900-incident-status.json": "bf2719885c6332971b540cc024394097d5624617f5df31c52ddf6d32b82f69e2",
+        "1440x900-incident-status.png": "553cd394ab78d60768014f857684ac41231e0d226e1d6f2b95409ff6477d5502",
+        "1440x900-stale-status-advanced-full.png": "811a9e15149d71ebcc9965fdad4648dac31f429b841c9d68bde4b95336373bde",
+        "1440x900-stale-status-advanced.json": "a7cf117e0dd0649eb42a9051d8c272ff95c6318bdaae2a199abf78e974a9f701",
+        "1440x900-stale-status-advanced.png": "12d162582b6462afad7fbff8807cb6bd64fa5184de60f6faa8277e81ceff1d0a",
+        "360x800-incident-status-full.png": "719a901a7b0bb12903a6bd39b712b8284648e9fd9540dfd632c1843c8eb066dd",
+        "360x800-incident-status.json": "ce0e9f5c75e99ef49f7559f85ac73a002425ab7481cf863b5ae67a70a897fc20",
+        "360x800-incident-status.png": "7db5ade537fdf4600bcc1e2b8b31abf74d80d0c2c8140908dc76afd667b8e7ac",
+        "360x800-stale-status-advanced-full.png": "9f89e84a89fdf47b3ee7f829862a797c28edadcd9569168e06f1e18c2a99206a",
+        "360x800-stale-status-advanced.json": "5662c9d9160b3c610f33fd923617b9ebe1b9757a9b25ff9c8753df430519e6b9",
+        "360x800-stale-status-advanced.png": "a198034b3104250469b3437eec313fcaa017a658675386fc55f1437fe08803ec",
+        "768x1024-incident-status-full.png": "eaaf5df0094d89cc9b8bb9170e94e17ae7142fd5cc5d07e27c0dda0ccbded262",
+        "768x1024-incident-status.json": "9e3e39a7449537dca0e824e0892d5f030d8777c3e16b42afb88f4016b1adf736",
+        "768x1024-incident-status.png": "da100f0e55ee3ff49178eab983736fe01c6b824a871f4b2bcf5d16db91a8e7f5",
+        "768x1024-stale-status-advanced-full.png": "3a678eb8eab061aa0923a4030ee708832308a2e580db3b24061ccf4361590830",
+        "768x1024-stale-status-advanced.json": "a38c51da65837d4838989d5fd305aef485d82a52309d318badedfd01721f7bcf",
+        "768x1024-stale-status-advanced.png": "c2c5ae6060c07d02629f79d71b5b27d98c7f1f1893f30afc4d262ffac0528512",
+        "report.json": "75dfe5e3d5950b3b936fb1b2b6f5cdb5b6429ffec7826d93aad61d148a680062",
+        "served-raw-custody.json": "ebf860341759a938b8537782b93a8ed5263f25007759e188d961fa0417527424",
+        "status-task.json": "54b3ad23014554bd7b9526d0d9acdeeed9fdaa44177d363bf9c8bc270909752a"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-recovery.log",
+      "sha256": "0f18cdac182bc4b0ee53bc1b98e5ddcdf1196b735ca486a4f15cd20474b7249f",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-8rh58qwp",
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "no_observations_means_unknown_not_stopped_or_healthy": true,
+          "actual_passive_request_incident_not_confirmed_VPN_outage": true,
+          "recovery_overview_does_not_expose_unrelated_long_forms": true,
+          "actual_encrypted_history_download_not_asserted_durably_saved": true,
+          "canonical_repair_preview_cancels_without_write_or_replay": true,
+          "cancel_preserves_exact_history_bytes": true,
+          "cancel_restores_native_repair_focus": true,
+          "recovery_exit_returns_to_status_without_losing_service_draft": true,
+          "authorized_status_detour_retains_exact_original_B_D": true,
+          "configuration_identity_key_exactly_unchanged": true,
+          "no_service_write_plan_activation_or_active_probe_from_navigation": true
+        },
+        "captures": [
+          {
+            "name": "360x800-repair-preview",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-repair-preview",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-repair-preview",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "task": {
+        "baseline": false,
+        "case": "recovery",
+        "results": {
+          "no_observations_means_unknown_not_stopped_or_healthy": true,
+          "actual_passive_request_incident_not_confirmed_VPN_outage": true,
+          "recovery_overview_does_not_expose_unrelated_long_forms": true,
+          "actual_encrypted_history_download_not_asserted_durably_saved": true,
+          "canonical_repair_preview_cancels_without_write_or_replay": true,
+          "cancel_preserves_exact_history_bytes": true,
+          "cancel_restores_native_repair_focus": true,
+          "recovery_exit_returns_to_status_without_losing_service_draft": true,
+          "authorized_status_detour_retains_exact_original_B_D": true,
+          "configuration_identity_key_exactly_unchanged": true,
+          "no_service_write_plan_activation_or_active_probe_from_navigation": true
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/history/backup",
+            "method": "POST",
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "method": "POST",
+            "status": 200
+          },
+          {
+            "path": "/api/history/cancel",
+            "method": "POST",
+            "status": 200
+          }
+        ],
+        "history_server_calls": [
+          {
+            "path": "/api/history/backup",
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "status": 200
+          },
+          {
+            "path": "/api/history/cancel",
+            "status": 200
+          }
+        ]
+      },
+      "served_raw_assets": {
+        "source": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source",
+        "case": "recovery",
+        "before": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        },
+        "after": {
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        },
+        "installed": {
+          "/app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "/": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "/style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "original_frozen_task_population": 11
+      },
+      "retained_artifacts": {
+        "1440x900-repair-preview-full.png": "3b9de04591ff3bfb99358a2e52f3c3554241bd648592abe87e325aae1ca6ff6e",
+        "1440x900-repair-preview.json": "39ce3bae61a2e9aea840289e29daf4456d38af575ace126251d37f2259a778d2",
+        "1440x900-repair-preview.png": "ce3d925b48daa87255b9c03f14075f4b61326e84fca9a9d042b54877436eae5a",
+        "360x800-repair-preview-full.png": "e63cf0a443f34acc0456240993f799f84ad65071a267e569afd8448094ffc426",
+        "360x800-repair-preview.json": "fe950570755768bedfeb12831187846c4607fca820dc9585e6ef375c282f26f2",
+        "360x800-repair-preview.png": "6d69acf54ecf5d0d9941539d3d078cd20f0da69ef0d11f71149020e30ee434ce",
+        "768x1024-repair-preview-full.png": "6d5477e537df5e9404ae5257ca7e06aca786f0d33b334b63099de7e466a765e6",
+        "768x1024-repair-preview.json": "0d7e8fafe0b221da20cc8bcfb52280a455b218e7dabc8a112ef228e2665815d5",
+        "768x1024-repair-preview.png": "4496305a6460780e866fa4264f6e603eabdf41001e7c6b7c377b53e38ad72b9d",
+        "report.json": "d385f1eac1249dc5eb0baf2aece7073827b71b0fa5830164940c6f86dc3f11c4",
+        "served-raw-custody.json": "a4860188eebeb79216a8ef53fd11eaacbf1167b8aa090bbe8c30d85d2d16a647",
+        "status-task.json": "60505f07d733680a81a2aae3efda574715ce28aa80e27e7b5f0ef6feebfdfbd7"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-custody-after.log",
+      "sha256": "c745968991b2c64e9d0b1d9bcec60fa0f0a3732de23914094b6e473aefd87b1c"
+    }
+  ],
+  "holds": [
+    "D01-D04 broader affected/independent final qualification",
+    "Full logs backend delivery",
+    "Native/full-method/G00/G17, ordinary installation/live/full-product/human",
+    "Parent final2499/full/Docker/genuine zoom/publication"
+  ]
+}
