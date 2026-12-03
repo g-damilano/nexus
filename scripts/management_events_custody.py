@@ -7,12 +7,17 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-def verify(runtime, root):
-    source, installed = runtime / "candidate1-source", runtime / "candidate1-installed"
-    wheel = runtime / "candidate1-artifacts/nexus_router-0.1.0-py3-none-any.whl"
-    proof_path = runtime / "candidate1-source-blob-proof.json"
+def verify(runtime, root, candidate="candidate1"):
+    expected = {
+        "candidate1": "ca232ca3b3ac746d3326d710ff2cffcd95047755",
+        "candidate2": "954098bcf491e68b70cab5493152608186e69a1d",
+    }
+    assert candidate in expected
+    source, installed = runtime / f"{candidate}-source", runtime / f"{candidate}-installed"
+    wheel = runtime / f"{candidate}-artifacts/nexus_router-0.1.0-py3-none-any.whl"
+    proof_path = runtime / f"{candidate}-source-blob-proof.json"
     proof = json.loads(proof_path.read_bytes())
-    assert proof["source_commit"] == "ca232ca3b3ac746d3326d710ff2cffcd95047755"
+    assert proof["source_commit"] == expected[candidate]
     assert proof["raw_Git_prebuild_verified"] is True
     assert proof["archive_configs"] == {"core.autocrlf": "false", "core.eol": "lf"}
     assert {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()} == set(proof["files"])
@@ -20,8 +25,9 @@ def verify(runtime, root):
         raw = (source / name).read_bytes()
         assert sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == row["git_blob"], name
         assert sha256(raw).hexdigest() == row["sha256"], name
+    manifest = "repair-candidate2-source.json" if candidate == "candidate2" else "core-validation.json"
     core = json.loads((source /
-        "docs/web-control-centre/evidence/management-events-core-v1/core-validation.json").read_bytes())
+        "docs/web-control-centre/evidence/management-events-core-v1" / manifest).read_bytes())
     package = core["raw_LF_package_sha256"]
     assert len(package) == 93
     assert {p.relative_to(installed).as_posix() for p in (installed / "nexus").rglob("*")
@@ -56,5 +62,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", required=True, type=Path)
     parser.add_argument("--root", required=True, type=Path)
+    parser.add_argument("--candidate", choices=("candidate1", "candidate2"), default="candidate1")
     args = parser.parse_args()
-    print(json.dumps(verify(args.runtime.resolve(), args.root.resolve()), indent=2))
+    print(json.dumps(verify(args.runtime.resolve(), args.root.resolve(), args.candidate), indent=2))

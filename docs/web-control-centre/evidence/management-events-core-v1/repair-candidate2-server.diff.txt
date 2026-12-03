@@ -1,0 +1,52 @@
+diff --git a/nexus/management/server.py b/nexus/management/server.py
+index 1f7f9155..0102cd67 100644
+--- a/nexus/management/server.py
++++ b/nexus/management/server.py
+@@ -453,9 +453,18 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
+                     if key in filters or len(request.headers.getall(name)) != 1:
+                         raise EventRequestError
+                     filters[key] = request.headers[name]
+-            # No raw configuration projection is returned/echoed by this API.
+-            services = {row["service_id"] for row in manager.store.snapshot()["services"]
+-                        if safe_service(row["service_id"])}
++            # Reading retained evidence must not depend on current configuration.
++            # Only a valid service filter needs fresh canonical membership.
++            services = ()
++            if "service" in filters:
++                if set(filters) - manager.events.HEADERS or not safe_service(filters["service"]):
++                    raise EventRequestError
++                try:
++                    services = {row["service_id"] for row in manager.store.snapshot()["services"]
++                                if safe_service(row["service_id"])}
++                except Exception:
++                    raise web.HTTPServiceUnavailable(
++                        text="Management event service filter context unavailable.") from None
+             page = manager.events.page(filters, services=services)
+         except EventRequestError:
+             raise web.HTTPBadRequest(text="Invalid management event filters.") from None
+diff --git a/src/nexus/management/server.py b/src/nexus/management/server.py
+index 1f7f9155..0102cd67 100644
+--- a/src/nexus/management/server.py
++++ b/src/nexus/management/server.py
+@@ -453,9 +453,18 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
+                     if key in filters or len(request.headers.getall(name)) != 1:
+                         raise EventRequestError
+                     filters[key] = request.headers[name]
+-            # No raw configuration projection is returned/echoed by this API.
+-            services = {row["service_id"] for row in manager.store.snapshot()["services"]
+-                        if safe_service(row["service_id"])}
++            # Reading retained evidence must not depend on current configuration.
++            # Only a valid service filter needs fresh canonical membership.
++            services = ()
++            if "service" in filters:
++                if set(filters) - manager.events.HEADERS or not safe_service(filters["service"]):
++                    raise EventRequestError
++                try:
++                    services = {row["service_id"] for row in manager.store.snapshot()["services"]
++                                if safe_service(row["service_id"])}
++                except Exception:
++                    raise web.HTTPServiceUnavailable(
++                        text="Management event service filter context unavailable.") from None
+             page = manager.events.page(filters, services=services)
+         except EventRequestError:
+             raise web.HTTPBadRequest(text="Invalid management event filters.") from None

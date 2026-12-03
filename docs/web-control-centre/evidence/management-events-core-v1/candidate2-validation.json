@@ -1,0 +1,1985 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_EARLY_CANDIDATE2_REPAIR; NO_BROADER_EXTENSION",
+  "source_commit": "954098bcf491e68b70cab5493152608186e69a1d",
+  "parent": "df7b2a286c9e0c2da1f85a7996c505844ff53aa0",
+  "source_manifest": "repair-candidate2-source.json",
+  "artifact": "candidate2-custody.json",
+  "production_diff": "repair-candidate2-server.diff.txt",
+  "production_diff_sha256": "3bdc7341f73be7366073e365583b68e2747aada451550d580585aae57fdd8bf3",
+  "parent_original_failure": {
+    "path": "G:\\NexusQualification\\events-config-failure-observation-v1\\test_events_during_configuration_failure.py",
+    "sha256": "3648c06ebc9f1b0951a082093a38a9c629f0a054b3fd26c8a0d2c797cb1e7525",
+    "execution_path": "G:\\NexusQualification\\events-config-failure-observation-v1\\execution.json",
+    "execution_sha256": "ce54fa63498aaf4aa47eb5d9c8c2a8518b83c9b9cad5b9afe13d5bcba3492852",
+    "parent_result": "2 failed in9.34s; zero audit events; immutable ca232 source",
+    "private_log_path": "G:\\NexusQualification\\events-config-failure-observation-v1\\first-result.log",
+    "private_log_sha256": "22e1d48e26ee906f97996207a294ecc32366894ec16068bccf81c14c0783dee9"
+  },
+  "parent_cache_history": {
+    "path": "G:\\NexusQualification\\events-config-failure-observation-v1\\cache-recovery.json",
+    "sha256": "5fafa348b20bc16e8be2fcd67851a28e47075f1af3aafe36d9cb7339c883b266",
+    "observed": {
+      "scope": "Parent own cache contamination and exact source recovery, not untouched-source claim",
+      "cause": "Parent omitted explicit outside-source pytest cache_dir; pytest added .pytest_cache to frozen source",
+      "ownership": "Retained nodeids contains only the two parent original config-failure counterexamples",
+      "operation": "Moved only that owned .pytest_cache directory to parent observation source-cache-retained, preserving every cache byte; no delete/reset/other-owner source edit",
+      "all2756_original_files_and_hashes_match": true,
+      "extra_source_paths_after_recovery": [],
+      "future_requirement": "Every source replay must set -o cache_dir=<fresh G outside immutable source> before running"
+    },
+    "producer_followup_all2756_population_and_hashes_match": true,
+    "retained_cache_exists": true,
+    "source_untouched_claim": false
+  },
+  "candidate1_final_followup_population2756_and_hashes_match": true,
+  "candidate1_followup_not_untouched_claim": true,
+  "actual_execution_order": [
+    "candidate2-parent-source",
+    "candidate2-core-source",
+    "candidate2-parent-installed",
+    "candidate2-core-installed"
+  ],
+  "original_test_unchanged_before_and_after": true,
+  "attempts": [
+    {
+      "name": "candidate2-parent-source",
+      "log": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-parent-source.log",
+      "sha256": "14de4aedace3ec5a804292a26c216127622f3775f3fbfba992592748e82f7590",
+      "summary": "2 passed,1 existing warning in8.00s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\candidate2-source::test_authenticated_unfiltered_events_remain_readable_when_configuration_is_corrupt[/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source::test_authenticated_unfiltered_events_remain_readable_when_configuration_is_corrupt[/api/events/export]",
+          "outcome": "PASSED"
+        }
+      ],
+      "cache_dir": "G:\\NexusQualification\\management-events-core-runtime\\cache\\candidate2-parent-source"
+    },
+    {
+      "name": "candidate2-core-source",
+      "log": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-core-source.log",
+      "sha256": "c4f8e72e6f5ba0b153ee1cc68a739783c76daacac6e8f243020098d4ce0f8f65",
+      "summary": "227 passed,1 existing warning in22.66s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_exact_schema_UTC_monotonic_sequence_and_defensive_copy",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_512_retention_page_limit_eviction_and_current_cursor",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_restart_new_generation_discloses_gap_even_empty",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_combined_canonical_service_severity_time_pagination_no_loss",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters9]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters10]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters11]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters12]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters13]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters14]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters15]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters16]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters17]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters18]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters19]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters20]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters21]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters22]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters23]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters24]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters25]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters26]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_future_current_generation_cursor_is_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[../secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[https://secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[SECRET]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_append_failure_is_delivery_loss_not_operation_failure",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[secret-saved-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-secret-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-True-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-600-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[action-applied-200-secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_no_query_credentials_no_mutation_CSRF_regression_no_poll_feedback",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_delivery_failure_preserves_exact_result_no_operation_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_record_wrapper_failure_also_cannot_change_operation_response",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_cancellation_is_uncertain_no_invented_HTTP_result_or_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_duplicate_filter_headers_and_authenticated_empty_origin_still_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[error_details]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[raw_duplicate]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[oversize_body]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[malicious_id]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[secret_alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[body_fields]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_bounded_export_eviction_filters_and_GET_do_not_touch_state_or_control",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[SECRET_ALIAS_CANARY]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[../private-secret-alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[private-secret-aliasprivate-secret-aliasprivate-secret-aliasprivate-secret-alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[allowed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[denied]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[failed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_minimal_public_health_and_shell_protected_apis",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_login_cookie_empty_state_inventory_and_logout",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[attacker.test:8765-http://127.0.0.1:8765-headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[localhost:8765-http://127.0.0.1:8765-headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-https://evil.example-headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-null-headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_real_inventory_and_guided_create_edit_revision_conflict",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_auth_expiry_rate_limit_restart_and_redacted_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_security_headers_and_generic_unexpected_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_console_entrypoint_delegates_without_launching",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_service_identity_pattern_escapes_literal_hyphen",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_status_never_infers_availability_from_saved_applied_revision",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_canonical_visual_assets_are_public_but_no_private_files_are_served",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_snapshot_requires_auth_and_status_contract_is_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_control_error_protocol",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_factory_receives_canonical_store_and_rejects_different_store",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_default_application_has_no_runtime_binding_or_startup",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[True]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-missing-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-missing-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-corrupt-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-corrupt-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-read_denied-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-read_denied-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[../PRIVATE_ALIAS-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[../PRIVATE_ALIAS-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[PRIVATE_ALIAS-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[PRIVATE_ALIAS-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_and_auth_reject_never_read_config_service_filter_reads_once[/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_and_auth_reject_never_read_config_service_filter_reads_once[/api/events/export]",
+          "outcome": "PASSED"
+        }
+      ],
+      "cache_dir": "G:\\NexusQualification\\management-events-core-runtime\\cache\\candidate2-core-source"
+    },
+    {
+      "name": "candidate2-parent-installed",
+      "log": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-parent-installed.log",
+      "sha256": "8cf42ea97a223c82466f1fb5c2cf70ceb70cd395d0b4e9a7c2b3524e6e3bcb85",
+      "summary": "2 passed,1 existing warning in7.83s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\candidate2-source::test_authenticated_unfiltered_events_remain_readable_when_configuration_is_corrupt[/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source::test_authenticated_unfiltered_events_remain_readable_when_configuration_is_corrupt[/api/events/export]",
+          "outcome": "PASSED"
+        }
+      ],
+      "cache_dir": "G:\\NexusQualification\\management-events-core-runtime\\cache\\candidate2-parent-installed"
+    },
+    {
+      "name": "candidate2-core-installed",
+      "log": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-core-installed.log",
+      "sha256": "ec4ee27c52e1bda323fd8444c73d6bfb0c437b7e30f31055fe8ab169d7962a7c",
+      "summary": "227 passed,1 existing warning in21.72s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_exact_schema_UTC_monotonic_sequence_and_defensive_copy",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_512_retention_page_limit_eviction_and_current_cursor",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_restart_new_generation_discloses_gap_even_empty",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_combined_canonical_service_severity_time_pagination_no_loss",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters9]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters10]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters11]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters12]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters13]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters14]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters15]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters16]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters17]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters18]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters19]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters20]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters21]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters22]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters23]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters24]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters25]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_strict_filter_types_bounds_no_reflection[filters26]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_future_current_generation_cursor_is_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[../secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[https://secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[SECRET]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[identity5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_unsafe_identity_is_never_stringified[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_append_failure_is_delivery_loss_not_operation_failure",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[secret-saved-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-secret-200-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-True-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[create-saved-600-None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events.py::test_internal_enums_do_not_accept_arbitrary_messages[action-applied-200-secret]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers0-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers1-401-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers2-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers3-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers4-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers5-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_protected_GET_no_auth_or_origin_exception_and_no_events[headers6-403-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_no_query_credentials_no_mutation_CSRF_regression_no_poll_feedback",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers7]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_GET_filters_fail400_safely_without_echo[headers8]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_delivery_failure_preserves_exact_result_no_operation_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_record_wrapper_failure_also_cannot_change_operation_response",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_cancellation_is_uncertain_no_invented_HTTP_result_or_retry",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_duplicate_filter_headers_and_authenticated_empty_origin_still_rejected",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[error_details]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[raw_duplicate]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[oversize_body]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[malicious_id]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[secret_alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[body_fields]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_bounded_export_eviction_filters_and_GET_do_not_touch_state_or_control",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[SECRET_ALIAS_CANARY]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[../private-secret-alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[private-secret-aliasprivate-secret-aliasprivate-secret-aliasprivate-secret-alias]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[allowed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[denied]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[failed]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_minimal_public_health_and_shell_protected_apis",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_login_cookie_empty_state_inventory_and_logout",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[attacker.test:8765-http://127.0.0.1:8765-headers0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[localhost:8765-http://127.0.0.1:8765-headers1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-https://evil.example-headers2]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-null-headers3]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers4]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_host_origin_rebinding_and_cross_site_rejected[127.0.0.1:8765-http://127.0.0.1:8765-headers5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_real_inventory_and_guided_create_edit_revision_conflict",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_auth_expiry_rate_limit_restart_and_redacted_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_security_headers_and_generic_unexpected_errors",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_console_entrypoint_delegates_without_launching",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_service_identity_pattern_escapes_literal_hyphen",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_status_never_infers_availability_from_saved_applied_revision",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_server.py::test_canonical_visual_assets_are_public_but_no_private_files_are_served",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers0-401-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers1-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers2-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers3-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers4-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_security_precedes_control_body_read[headers5-403-/api/service-control/action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_snapshot_requires_auth_and_status_contract_is_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\\xff-400-headers3-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_control_error_protocol",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_factory_receives_canonical_store_and_rejects_different_store",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_default_application_has_no_runtime_binding_or_startup",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_cleanup_awaits_shutdown_and_propagates_failure[True]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-missing-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-missing-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-corrupt-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-corrupt-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-read_denied-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-read_denied-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[../PRIVATE_ALIAS-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[../PRIVATE_ALIAS-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[PRIVATE_ALIAS-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[PRIVATE_ALIAS-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_and_auth_reject_never_read_config_service_filter_reads_once[/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate2-source\\tests\\test_management_events_config_failure.py::test_unfiltered_and_auth_reject_never_read_config_service_filter_reads_once[/api/events/export]",
+          "outcome": "PASSED"
+        }
+      ],
+      "cache_dir": "G:\\NexusQualification\\management-events-core-runtime\\cache\\candidate2-core-installed"
+    }
+  ],
+  "population": {
+    "prior205_same_nodes_assertions_and_pass_outcomes": true,
+    "new_config_failure_cases": 22,
+    "core": 227,
+    "unchanged_external_parent_cases_separate": 2,
+    "unique_across_core_and_external": 229,
+    "no_added_skip_xfail_or_deselection": true
+  },
+  "source_installed_same_population": true,
+  "all2763_raw_source_files_and93_package_files5_entries_before_after_equal": true,
+  "wheel_sha256": "207c0bd074930c469d854251dd5f6915e5792b8ae3c14addf165a6de49bf0348",
+  "package_manifest_sha256": "45e0e104bcd40a55b4935e88fb2f7f76af5ef936dc4b7746b6e3fe78ab3a6bd3",
+  "source_proof_sha256": "182cf6c9f756932e7a9e8252dfa3e8b95f6715559757c5b7cacbd03a49622d76",
+  "candidate2_source_custody_freeze": "Both core.autocrlf=false and core.eol=lf; every archived file raw Git blob identity checked before isolated build copy. No old candidate reused or overwritten. Explicit fresh external cache each run, no bytecode.",
+  "installed_replay": "F:/GitHub/nexus/.venv/Scripts/python.exe -P CANDIDATE2_SOURCE/scripts/management_events_installed_core.py --source CANDIDATE2_SOURCE --installed CANDIDATE2_INSTALLED --runtime RUNTIME --cache-dir FRESH_G_CACHE_OUTSIDE_SOURCE --repair-config-availability [--counterexample ORIGINAL_PARENT_TEST]",
+  "source_replay": "F:/GitHub/nexus/.venv/Scripts/python.exe -P CANDIDATE2_SOURCE/scripts/safe_pytest.py ORIGINAL_PARENT_TEST_OR_FIVE_DECLARED_CORE_FILES -p scripts.egress_diagnostic_test_cleanup -o cache_dir=FRESH_G_CACHE_OUTSIDE_SOURCE -o addopts= -v -ra --tb=short",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "versions": {
+      "aiohttp": "3.14.5",
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0",
+      "setuptools": "NOT_INSTALLED_IN_TEST_INTERPRETER"
+    },
+    "PYTHONPATH": "G:\\NexusQualification\\management-events-core-v1",
+    "LOCALAPPDATA": "G:\\NexusQualification\\management-events-core-runtime",
+    "TEMP": "G:\\NexusQualification\\management-events-core-runtime\\tmp",
+    "TMP": "G:\\NexusQualification\\management-events-core-runtime\\tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "build_install": "Existing G:/NexusQualification/ux-runtime/venv/Scripts/python.exe; pip wheel --no-deps --no-build-isolation --no-index --no-cache-dir; pip install --no-deps --no-index --no-compile --target new candidate2-installed; no dependency/global install",
+  "custody_helper_sha256": "f2c8f776a154564ee3918913acc5c3b3c9cac43fc83be9359c038aa66fe5f1bd",
+  "additional_external_logs": [
+    {
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-build.log",
+      "sha256": "c9fde99a1da6cce6ad703f12c32b37e368156149f66ccbf64f5a52bc2606f9e3"
+    },
+    {
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-custody-after-installed.log",
+      "sha256": "43b6a0eda6415877fde8e04b40d2ed9bc0e02520cb61def73ba3c353412865fd"
+    },
+    {
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-custody-before-installed.log",
+      "sha256": "43b6a0eda6415877fde8e04b40d2ed9bc0e02520cb61def73ba3c353412865fd"
+    },
+    {
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-install.log",
+      "sha256": "8154d8a52ee8ba147cb4a1906e579baa821571a41c8367706eb35dfb0c88800c"
+    },
+    {
+      "path": "G:\\NexusQualification\\management-events-core-runtime\\candidate2-materialize.log",
+      "sha256": "1d75808d52eff2e02b3429d9eeb62e0b2cfb3cbc682c39145bf7ee127376d589"
+    }
+  ],
+  "limits": [
+    "Candidate1 original205 source/installed and parent2FAIL preserved; no blanket previous-sufficiency claim",
+    "Only protected event read availability and explicit canonical service-filter context repaired; ring, auth, runtime, config writer and frontend unchanged",
+    "No separate broad112 baseline; common protected HTTP cases retained within authorized existing205 affected core",
+    "No full2534/2539/old1194/native114/browser/Docker/other-agent work/push/main/release",
+    "Full D02/A07 UI/runtime events, actual VPN/live/human/ordinary installation/native/G00/G17/G16 remote holds unchanged"
+  ]
+}
