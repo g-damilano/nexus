@@ -1,0 +1,361 @@
+{
+  "base": "fa00724cb81ea055ccc1dc876acd5e3b444b9799",
+  "status": "EARLY_SECURITY_SOURCE_CHECKPOINT_NOT_FULL_UI_OR_ACTUAL_TOKEN_QUALIFICATION",
+  "frozen_source": "G:\\NexusQualification\\first-access-private-v1\\raw-source-v1",
+  "raw_git_and_overlay_files": 2052,
+  "archive_options": {
+    "core.autocrlf": false,
+    "core.eol": "lf"
+  },
+  "source": {
+    "scripts/first-access-v1/FirstAccess.ps1": {
+      "sha256": "18814a9c5c33e1a06c40254de45d61cc4405dc02e2859eb36018cb7a6e529e22",
+      "git_blob": "b60b63a5870b5be95bb6ce478e003ab6998a4aea"
+    },
+    "scripts/first-access-v1/LaunchFirstAccess.vbs": {
+      "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+      "git_blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f"
+    },
+    "scripts/first-access-v1/NativeFirstAccess.cs": {
+      "sha256": "1d9083387f3962a5e25e4718c67141e604200247a07a335bd830861b60225e18",
+      "git_blob": "f7aa9e2755df8102ea88ad6dfaa9d384908a10c7"
+    },
+    "scripts/first-access-v1/New-FirstAccessCandidate.ps1": {
+      "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+      "git_blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d"
+    },
+    "tests/first_access_authority.ps1": {
+      "sha256": "a878e811a294a170c6bc2fcd2dade4c5c82c369e933c7af2c0d0e3e3f87950dc",
+      "git_blob": "ef697aada2705926196a9fcb3e8d8482e196a523"
+    },
+    "tests/first_access_native_control.ps1": {
+      "sha256": "0a0c7303ff9f2e29a89337726373106f758cc3f5b0caaa6298c3c23611f1627e",
+      "git_blob": "106fe0669ad57de8ae3f62334fc17839ad3a3b5b"
+    },
+    "tests/first_access_orchestration.ps1": {
+      "sha256": "e6031e3b586ec99ed67f8fdf904e3e3aa40061f10b32f6e64c5ff5f3f3b4f5e5",
+      "git_blob": "fa4c7501ff5548536dbc5b917e5c3ae6bf7b7e83"
+    },
+    "tests/first_access_private_pipe.ps1": {
+      "sha256": "66eaa194e0804083ea8ad3e8dce57615d28e9cb1b042329ed974bd7c0878b42a",
+      "git_blob": "c1d809d1012d5e3c1b91ac2946eb313e010ca282"
+    },
+    "tests/first_access_scan.py": {
+      "sha256": "4e87bafbe9b886506456322306d16a0a47040ad19b73cb91c4265d3a4a4bd189",
+      "git_blob": "47b8a1a8fc702e31530bb37906129f57e52c1acd"
+    },
+    "tests/test_first_access_contract.py": {
+      "sha256": "26a979de491f407567a7085283a577c59022077a7d520de095e45a7ccd6d7e3e",
+      "git_blob": "6e6e6df1bad22b66a27af11bdb7b7553f95bc13c"
+    }
+  },
+  "unchanged_manager_sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+  "unchanged_core_sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+  "original70_test_sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+  "application_files_and_root_mirrors_verified": 92,
+  "new_native_pipe": {
+    "outcome": "PASS",
+    "cases": 12,
+    "results": [
+      {
+        "case": "valid",
+        "code": "code_read_private",
+        "pass": true
+      },
+      {
+        "case": "expired",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      },
+      {
+        "case": "future",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      },
+      {
+        "case": "stdout_overflow",
+        "code": "private_reader_uncertain",
+        "pass": true
+      },
+      {
+        "case": "stderr_overflow",
+        "code": "private_reader_uncertain",
+        "pass": true
+      },
+      {
+        "case": "bad_utf8",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "empty",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "wrong_length",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "bad_character",
+        "code": "code_format_rejected",
+        "pass": true
+      },
+      {
+        "case": "timeout",
+        "code": "private_reader_uncertain",
+        "pass": true
+      },
+      {
+        "case": "stderr",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      },
+      {
+        "case": "exit",
+        "code": "code_unavailable_or_stale",
+        "pass": true
+      }
+    ],
+    "docker_token_browser_clipboard_calls": 0,
+    "scope": "Real isolated synthetic anonymous child pipes; not app authentication"
+  },
+  "new_owned_native_control": {
+    "outcome": "PASS",
+    "own_control_messages_blocked_before_base": 4,
+    "key_routes_blocked_before_base": 7,
+    "readonly_mask_reveal_clear": true,
+    "clipboard_api_calls": 0,
+    "scope": "Hidden owned native control with synthetic non-auth code; not human/browser/DPI acceptance"
+  },
+  "new_orchestration_mocks": {
+    "outcome": "PASS",
+    "cases": 15,
+    "results": [
+      {
+        "case": "valid",
+        "secret_reads": 1,
+        "presented": 1,
+        "pass": true
+      },
+      {
+        "case": "no_consent",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "headless",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "bad_authority",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "stopped",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "unhealthy",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "before_race",
+        "secret_reads": 0,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "after_race",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "changed_authority",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "missing",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "consumed",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "expired",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "timeout",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "overflow",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      },
+      {
+        "case": "invalid",
+        "secret_reads": 1,
+        "presented": 0,
+        "pass": true
+      }
+    ],
+    "actual_token_docker_gui_browser_clipboard_calls": 0,
+    "scope": "Orchestration mocks only"
+  },
+  "new_capsule_authority_mocks": {
+    "outcome": "PASS",
+    "cases": 10,
+    "results": [
+      {
+        "case": "valid",
+        "refused": false,
+        "pass": true
+      },
+      {
+        "case": "missing_capsule",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "bad_mac",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "foreign_id",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "foreign_nonce",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "manifest_digest",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "extra_field",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "missing_file",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "extra_file",
+        "refused": true,
+        "pass": true
+      },
+      {
+        "case": "source_tamper",
+        "refused": true,
+        "pass": true
+      }
+    ],
+    "actual_docker_token_browser_clipboard_calls": 0,
+    "scope": "New capsule MAC/source gate; original owned authority mocked, not an adoption test"
+  },
+  "new_guarded_python": {
+    "passed": 23,
+    "seconds": 0.11,
+    "blocked_events": []
+  },
+  "new_powershell_parse": [
+    {
+      "errors": 0,
+      "file": "FirstAccess.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "New-FirstAccessCandidate.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "first_access_authority.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "first_access_native_control.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "first_access_orchestration.ps1"
+    },
+    {
+      "errors": 0,
+      "file": "first_access_private_pipe.ps1"
+    }
+  ],
+  "post_process_synthetic_sentinel_scan": {
+    "outcome": "PASS",
+    "files_scanned": 2096,
+    "findings": 0
+  },
+  "scanner_negative_canaries": [
+    "utf8",
+    "utf16le",
+    "utf16be",
+    "in_memory_detection_and_fixed_output"
+  ],
+  "reader_limits": {
+    "stdout_bytes": 256,
+    "stderr_bytes": 256,
+    "production_deadline_ms": 10000
+  },
+  "secret_transport": "Private redirected child pipe only; no public raw payload/property or logging Docker path.",
+  "no_copy_feature_or_clipboard_calls": true,
+  "actual_new_docker_instances": 0,
+  "actual_application_token_reads": 0,
+  "actual_browser_or_clipboard_calls": 0,
+  "actual_login": "NOT_RUN",
+  "complete_dialog_render_focus_cancel_timeout_dpi": "NOT_RUN; owned hidden control is not complete-dialog acceptance",
+  "graphical_entry_wsh_shortcut": "SOURCE_ONLY/NOT_RUN; local bundle only, no Start Menu/Desktop or installation",
+  "static_child_issuance_code": "15 pure in-memory filesystem/module cases; actual container execution NOT_RUN",
+  "sidecar_source_authentication": "New capsule gate only; original authority mocked in new tests, old implementation unchanged.",
+  "copy_feature": "NOT_IMPLEMENTED; separate future proposal required",
+  "independent_agent_review": "NOT_RUN by this owner",
+  "same_user_docker_administrator": "Outside confidentiality/integrity boundary",
+  "managed_string_zeroization": "Not promised; controls cleared/mutable buffers cleared, residual string copies possible.",
+  "image_pin": "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f",
+  "image_ui_lineage": "stage02/975, not stage04cf/stage05/latest",
+  "unchanged_native114_and_full_suite": "NOT_RERUN; no shared source changes",
+  "failures_retained": [
+    "python-v1: missing G guard-temp parent; no test collection",
+    "python-v2: 7 pass/1 fail scanning live locked pytest capture temp; zero guard events",
+    "python-v3: 7 pass/1 fail scanner module import under isolated sys.path; zero guard events",
+    "Correction: scanner runs after process exit; explicit source import and pure in-memory canaries, no unreadable skips"
+  ],
+  "private_evidence": "G:\\NexusQualification\\first-access-private-v1",
+  "source_manifest_sha256": "9776774eda2c192e27402d5c8f68b585134a94c832f0dd6db255e1a6f0af7fdc",
+  "qualification_ceiling": "Manual43-character entry burden; not ordinary installation/access completion or human acceptance."
+}
