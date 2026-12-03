@@ -1,0 +1,81 @@
+{
+  "commit": "4f71cdbdae25c84a6d8b0a85e1870bf903de5a8e",
+  "requirements_sha256": "85f042f51a13fd07a446fa85e3cd278cd91c8df58de8998ec1db8c904068045a",
+  "files": {
+    "docs/web-control-centre/evidence/first-access-worker-v1/qualification.json": {
+      "sha256": "f9044229849432702305ebe6f5e85002eaa37679afc2dbf2b4a82c84fe242c0f",
+      "bytes": 16103,
+      "supplied_snapshot_present": false
+    },
+    "docs/web-control-centre/first-access-worker-v1.md": {
+      "sha256": "796eb2888ebdf9fc59402510ef434057f21c76325102e934e0796b5079309707",
+      "bytes": 9011,
+      "supplied_snapshot_present": false
+    },
+    "scripts/first-access-v1/FirstAccess.ps1": {
+      "sha256": "f0452651f612873cb7c2643a190f85ed5d8f1daa36857e8f2696d3c6302882d2",
+      "bytes": 23108,
+      "supplied_snapshot_present": true
+    },
+    "scripts/first-access-v1/NativeFirstAccess.cs": {
+      "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+      "bytes": 16418,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_preflight.ps1": {
+      "sha256": "3f51715e8704628653bafc58ef593a76c2d5775e402768b2bd8230b865cab5d7",
+      "bytes": 3806,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_worker.ps1": {
+      "sha256": "2564077a5285e7e23b745e3de44a88b48fe81c023d3c4844cec00850ecc6acd7",
+      "bytes": 11431,
+      "supplied_snapshot_present": true
+    },
+    "tests/test_first_access_contract.py": {
+      "sha256": "aa06fa2ac8adb88235a322c6f263fa95e6d049587d361f4b29a765dfd1000098",
+      "bytes": 9142,
+      "supplied_snapshot_present": true
+    },
+    "scripts/first-access-v1/LaunchFirstAccess.vbs": {
+      "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+      "bytes": 1485,
+      "supplied_snapshot_present": true
+    },
+    "scripts/first-access-v1/New-FirstAccessCandidate.ps1": {
+      "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+      "bytes": 5787,
+      "supplied_snapshot_present": true
+    },
+    "scripts/Manage-NexusManagementCandidate.ps1": {
+      "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+      "bytes": 24668,
+      "supplied_snapshot_present": true
+    },
+    "scripts/Start-NexusManagementCandidate.ps1": {
+      "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+      "bytes": 23709,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_native_control.ps1": {
+      "sha256": "0a0c7303ff9f2e29a89337726373106f758cc3f5b0caaa6298c3c23611f1627e",
+      "bytes": 3168,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_private_pipe.ps1": {
+      "sha256": "66eaa194e0804083ea8ad3e8dce57615d28e9cb1b042329ed974bd7c0878b42a",
+      "bytes": 3311,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_orchestration.ps1": {
+      "sha256": "e6031e3b586ec99ed67f8fdf904e3e3aa40061f10b32f6e64c5ff5f3f3b4f5e5",
+      "bytes": 3408,
+      "supplied_snapshot_present": true
+    },
+    "tests/first_access_scan.py": {
+      "sha256": "4e87bafbe9b886506456322306d16a0a47040ad19b73cb91c4265d3a4a4bd189",
+      "bytes": 974,
+      "supplied_snapshot_present": true
+    }
+  }
+}

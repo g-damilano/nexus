@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**First-access worker startup HOLD:** [FA-WORKER-IR-01](first-access-worker-hold-20261203.md).
+Cancellation subset passes, but two allocation-fault probes expose lost permit/
+runspace custody before startup catch. Minimal repair underway; actual-token
+lab remains closed. Later worker bytes are not covered by Stage05's frozen full run.
+
 **Stage05 qualified scoped outcome:** [conflict/uncertain-save recovery](ux-stage05-qualified-20261203.md).
 R01–R07 pass named independent/combined scopes; final raw full2475 pass/one
 unchanged known failure preserves all2408 prior outcomes plus73. Actual Docker

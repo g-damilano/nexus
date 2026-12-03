@@ -1,0 +1,84 @@
+{
+  "status": "HOLD_FA-WORKER-IR-01_STARTUP_ALLOCATION_CUSTODY; CANCELLATION_SUBSET_PASS_SCOPED",
+  "candidate": "4f71cdbdae25c84a6d8b0a85e1870bf903de5a8e",
+  "parent": "39282ebd9653736d8d3790200cc75e1b66de4ad0",
+  "requirements_and_source": {
+    "order": "Read original independent future-worker-oracles first; copied its exact bytes to requirements-freeze.md before implementation review. Then exact Git helper/C#/tests/receipt/qualification; no changing owner worktree or Stage05 source.",
+    "requirements_sha256": "85f042f51a13fd07a446fa85e3cd278cd91c8df58de8998ec1db8c904068045a",
+    "helper_sha256": "f0452651f612873cb7c2643a190f85ed5d8f1daa36857e8f2696d3c6302882d2",
+    "native_sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+    "worker_test_sha256": "2564077a5285e7e23b745e3de44a88b48fe81c023d3c4844cec00850ecc6acd7",
+    "source_manifest": "source-manifest.json",
+    "source_manifest_sha256": "1fbe2bb9211f6f8b2f7f44fd36ce1e08742ee1634c5adb60a63c5475e4cd62b0",
+    "custody": "All copied script/test/core/manager bytes equal exact commit and supplied raw-worker-source-v2. Two later docs absent in raw snapshot recovered directly from exact commit. Declared source SHA256/Git blobs, unchanged lifecycle/creator/VBS and canonical asset hashes independently verified. Copied source hashes rechecked after execution.",
+    "method": "Bounded source-grounded independent security/native counterexamples; original private/native method ceiling retained. No native-method certification/human/product acceptance."
+  },
+  "material_finding": {
+    "id": "FA-WORKER-IR-01",
+    "classification": "Observed exception-safety/resource-custody gap before worker startup; not an observed secret leak/auth bypass/orphan child",
+    "source": "FirstAccess.ps1:211-215; UI346-350/final cleanup393",
+    "observation": "FromUi permit, runspace allocation/property setup and PowerShell.Create precede the try. If a later allocation throws, earlier allocations bypass the catch's Cancel/Finish/Dispose. No job is returned, so form state remains null and normal close cannot recover those allocations.",
+    "independent_native_counterexample": {
+      "script": "startup-allocation-fault.ps1",
+      "sha256": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a",
+      "seam": "Clone exact frozen factory scriptblock, substituting only four allocation/BeginInvoke call expressions with observing/failing factories. All product control flow, catches/cleanup, real Operation/Runspace/PowerShell types and assertions intact. Not a physical host resource-exhaustion test.",
+      "runspace_create_failure": "Throws, returns no job; real already-created Operation is uncancelled/unfinished and Check succeeds.",
+      "powershell_create_failure": "Throws, returns no job; Operation remains checkable/uncancelled, real earlier runspace can still Open after failure, proving it was not disposed.",
+      "positive_control": "Injected BeginInvoke-call failure occurs inside existing try: permit cancelled/finished, runspace no longer openable, captured PowerShell rejects AddScript as disposed. This controlled failure starts no scheduled pipeline.",
+      "actual_exit": 1,
+      "error": "startup_allocations_not_reclaimed",
+      "interpretation": "Expected-safety assertions expose two failures; never relabelled a passing startup test. Same script retained for future repair replay.",
+      "fixture_custody": "Zero worker pipelines, private processes or secret reads in fault tests. Reviewer explicitly released all captured synthetic allocations after observation, not attributed to product. No indefinitely retained-resource or actual native-handle leak duration quantified; GC reclamation is not deterministic product cleanup."
+    },
+    "impact": "Failure returns without explicit custody of partially created resources/active permit. Normal UI catches failure with Job null and may allow browser work; source's successful/no-job close is not proof those allocations were cancelled/disposed.",
+    "minimum_originating_layer_action": "Owner should place every created allocation/property/open/start step under exception-safe ownership with null-aware cleanup, preserving nonblocking/UNCERTAIN rules if a pipeline may have begun. Return explicit custody/uncertainty rather than lose objects. No reviewer product repair made.",
+    "gate": "HOLD startup resource safety and actual-token-lab gate until immutable repaired inputs and affected failure-path proof. Complete GUI and actual access gates also remain separate."
+  },
+  "source_security_review": {
+    "permit": "FromUi requires original STA/input desktop and captures process/SID/UI thread/deadline. Worker Check verifies same process/SID plus cancellation, not an MTA grant. Tested MTA worker rejects its own FromUi request.",
+    "generation_and_secret": "Form maintains operation generation and one-shot Read; pending Read/Reveal/Browser disabled. Closing increments generation, cancels and clears before disposal. Worker Complete hands private SecretResult into opaque Operation, not PS output/job raw payload. UI Present checks original thread/control/completion/cancel/uncertainty/child count and expiry, then disposes result.",
+    "canonical_authority": "Original authenticated capsule/source/current host/owned-ID/security/StartedAt/PID/restart/health required before one read and after. New source hashes require fresh bundle; creator has no old-manifest adoption path. No app-key reading/reissue/restart/login/CSRF change.",
+    "runspace_boundary": "Worker-local global function overrides affect nested runspace only, not parent's manager/logging functions. Observation wrapper permits inspect/version, not exec/start/stop. Separate static saved-ID/nonroot private exec uses256-byte stdout AND stderr bounds; strict format/expiry, no logged token wrapper.",
+    "health": "Proxy/redirect disabled, bounded header/body waits/2049-byte cap/checks and owned request Abort/Dispose. Current independent subset does not execute actual HTTP stalls or claim their cancellation bound.",
+    "child_custody": "Native Execute tracks/kills only exact own Process object, closes/drains its redirected streams with bounded waits and marks uncertainty if unproved. No daemon/container/process-tree/global termination. Operation rejects late completion after cancel.",
+    "streams_errors_memory": "Worker output suppressed, native secret result exposes no payload property, fixed result/error codes, UI-only presentation; private strings/arrays stay in-process. No forensic managed/native heap zeroization promise or hostile same-user/admin/accessibility protection. No real secret tested.",
+    "join": "Unfinished3000ms join returns false/UNCERTAIN without blocking Stop/Dispose. Later completed cleanup does not promote prior uncertainty to PASS. Independently tested uncooperative synthetic case preserves that boundary.",
+    "clipboard": "No Clipboard API/global typing path introduced. Frozen current CodeBox retains transfer interception before base; independent actual own-handle/native command-key tests preserve all4 message and7 keyboard protections."
+  },
+  "actual_scoped_replays": {
+    "environment": "Windows64/System32 Windows PowerShell5.1 -NoProfile -NonInteractive -STA. New G root, child-only G TEMP/TMP/LOCALAPPDATA/module-cache/compiler temps. No execution-policy/global setting/framework change. Tests inspected before execute; all actual forms/controls/processes synthetic and owned.",
+    "worker_subset": {
+      "command": "frozen/tests/first_access_worker.ps1 -Helper exact frozen FirstAccess.ps1 -Root fresh worker5 -Cases preauthority,private,postread,late,join_uncertain",
+      "result": "5/5 expected outcomes PASS, exit0",
+      "preauthority": "Zero private reads, pending actions disabled, MTA cannot grant UI permit, clear/masked/disposed form and worker drained; close-and-join94ms.",
+      "private": "One synthetic private child/read, cancellation drains exact child/worker and disposes private result; no presentation, close-and-join57ms.",
+      "postread": "One private read, cancel during post-read proof disposes result and prevents presentation; close-and-join80ms.",
+      "late": "Worker completion queued before Close; generation invalidation prevents late presentation and private result retained nowhere; close-and-join22ms.",
+      "join_uncertain": "Uncooperative4.2s nonsecret authority fixture exceeds join proof budget; reports UNCERTAIN, not confirmed cleanup. Eventually test boundedly drains/disposes; remains uncertain. Aggregate close-and-drain4216ms is not a UI response PASS.",
+      "timing_limit": "Recorded close-and-join values are not independently measured scheduled-to-handler delivery latencies. No busy60s or real-health-stall guarantee inferred.",
+      "seams": "Exact owner's factory cloning with worker-local synthetic authority/health, forbidden Docker sentinel, real own anonymous-pipe child and UI timer-driven own controls. Not OS sandbox; no actual Docker/token/browser/clipboard/global input.",
+      "counts": "One read max, zero for preauthority/uncertain; zero browser calls. Nested synthetic NEXUS_STATE_DIR unchanged, no operator application state loaded."
+    },
+    "native_control": {
+      "command": "frozen/tests/first_access_native_control.ps1 -Source exact frozen NativeFirstAccess.cs -Root fresh control",
+      "result": "4 native COPY/CUT/PASTE/CONTEXTMENU and7 keyboard routes blocked before base; readonly/mask/reveal/clear PASS, exit0",
+      "boundary": "Messages only to owned hidden control; reflected command-key calls. Zero Clipboard API calls, not real user keyboard/clipboard or full GUI acceptance."
+    },
+    "retained_reviewer_setup_failure": "First startup fault-script attempt was a PowerShell parser error in a multiline hash expression before any source invocation. Original script/log/exit retained. Corrected syntax only; safety expectations unchanged. Corrected script then produced actual two custody failures and covered-catch positive control, exit1.",
+    "postprocess_scan": "37 own files scanned after native processes close; zero synthetic sentinel findings, unreadable files still fail. Not all-secret-leak proof.",
+    "not_run": ["Whole worker9 repeat", "Busy60-second deadline", "Standalone health/browser-phase worker cases", "Actual HTTP stall", "Remaining seven complete GUI/shortcut async owner unit", "Real token/Linux reader/health/browser/consume/restart", "12pipe/15legacy sync/10capsule/25Python repeat", "Old native114/full suite/Docker", "Stage05 source/progress/tests"],
+    "historical_credit": "Old1c security37/control and3922021ms known failure remain exact historical cohorts. Legacy sync15 is not asynchronous worker proof; no blanket transfer of earlier PASS."
+  },
+  "evidence": {
+    "file": "observations.json",
+    "sha256": "de2b62adfac7fb1caafdfdcc2521907fd2cd1af9e0acedcc9dc2afd6005a1f02",
+    "contents": "Exact source/requirements/test/log/exit hashes, actual5 cancellation results, guarded control facts, startup-fault observations/positive control and retained parser failure; synthetic allowlist only.",
+    "privacy": "No real code/token, raw private host log, account/key, process environment payload or clipboard value read/exported."
+  },
+  "handoff": {
+    "outcome": "FA-WORKER-IR-01 routed to parent; no owner fix by reviewer. Actual-token lab stays CLOSED.",
+    "next": "Owner supplies explicit immutable startup-ownership repair; replay unchanged independent failure oracle and affected startup controls. Preserve passing cancellation subset but do not call it complete GUI/security/installation acceptance.",
+    "remaining_holds": ["Startup allocation custody", "Complete GUI/shortcut/failure/expiry/race/focus", "Real HTTP/daemon stall", "Actual-token access gate", "Manual43-character burden/human accessibility", "Normal installer", "Native-method/full-product/live/release"],
+    "writes": "Only G:/NexusQualification/first-access-worker-independent-v1; no Git/owner/register/source writes or push, no Stage05 paths, old resources, real browser/token/Docker/clipboard/global input."
+  }
+}

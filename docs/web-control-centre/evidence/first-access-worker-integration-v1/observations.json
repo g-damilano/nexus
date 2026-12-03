@@ -1,0 +1,221 @@
+{
+  "candidate": "4f71cdbdae25c84a6d8b0a85e1870bf903de5a8e",
+  "status": "HOLD_FA_WORKER_IR_01_STARTUP_ALLOCATION_CUSTODY",
+  "exact_source_and_blob_hashes_rechecked": true,
+  "unchanged_assets": {
+    "docs/web-control-centre/design-system/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "docs/web-control-centre/design-system/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "worker_subset": {
+    "outcome": "PASS",
+    "cases": 5,
+    "results": [
+      {
+        "case": "preauthority",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 94,
+        "elapsed_seconds": 0.63
+      },
+      {
+        "case": "private",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 57,
+        "elapsed_seconds": 0.37
+      },
+      {
+        "case": "postread",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 80,
+        "elapsed_seconds": 0.31
+      },
+      {
+        "case": "late",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 1,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": true,
+        "cleanup_uncertain_truthfully_reported": false,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 22,
+        "elapsed_seconds": 0.27
+      },
+      {
+        "case": "join_uncertain",
+        "pass": true,
+        "worker_mta": true,
+        "private_reads": 0,
+        "pending_controls_disabled": true,
+        "presented": false,
+        "closed_clear_remasked": true,
+        "exact_child_and_worker_drained": false,
+        "cleanup_uncertain_truthfully_reported": true,
+        "no_private_result_remaining": true,
+        "synthetic_private_buffer_disposed": true,
+        "nested_runspace_environment_unchanged": true,
+        "close_and_join_ms": 4216,
+        "elapsed_seconds": 4.39
+      }
+    ],
+    "actual_docker_token_browser_clipboard_calls": 0,
+    "scope": "Actual own Form, nested MTA runspace, opaque handoff and synthetic bounded private child; authority/health seams synthetic"
+  },
+  "native_control": {
+    "outcome": "PASS",
+    "own_control_messages_blocked_before_base": 4,
+    "key_routes_blocked_before_base": 7,
+    "readonly_mask_reveal_clear": true,
+    "clipboard_api_calls": 0,
+    "scope": "Hidden owned native control with synthetic non-auth code; not human/browser/DPI acceptance"
+  },
+  "startup_failure": {
+    "scope": "Exact frozen factory control flow with only allocation-expression fault seams",
+    "results": [
+      {
+        "case": "runspace_create",
+        "startup_threw": true,
+        "returned_job": false,
+        "operation_cancelled": false,
+        "operation_finished": false,
+        "permit_still_checkable_after_failure": true,
+        "created_runspace_still_openable_after_failure": false,
+        "captured_powershell_disposed": null,
+        "expected_all_created_resources_cancelled_disposed": true,
+        "startup_cleanup_defect_reproduced": true,
+        "covered_catch_positive_control": false
+      },
+      {
+        "case": "powershell_create",
+        "startup_threw": true,
+        "returned_job": false,
+        "operation_cancelled": false,
+        "operation_finished": false,
+        "permit_still_checkable_after_failure": true,
+        "created_runspace_still_openable_after_failure": true,
+        "captured_powershell_disposed": null,
+        "expected_all_created_resources_cancelled_disposed": true,
+        "startup_cleanup_defect_reproduced": true,
+        "covered_catch_positive_control": false
+      },
+      {
+        "case": "begininvoke",
+        "startup_threw": true,
+        "returned_job": false,
+        "operation_cancelled": true,
+        "operation_finished": true,
+        "permit_still_checkable_after_failure": false,
+        "created_runspace_still_openable_after_failure": false,
+        "captured_powershell_disposed": true,
+        "expected_all_created_resources_cancelled_disposed": true,
+        "startup_cleanup_defect_reproduced": false,
+        "covered_catch_positive_control": true
+      }
+    ],
+    "worker_pipeline_child_or_secret_reads": 0,
+    "reviewer_cleanup_after_observation": true
+  },
+  "startup_safety_oracle_exit": 1,
+  "startup_result": "Observed expected-safety failure, not same-test PASS",
+  "sentinel_scan": {
+    "outcome": "PASS",
+    "files_scanned": 37,
+    "findings": 0
+  },
+  "files": {
+    "source-manifest.json": {
+      "sha256": "1fbe2bb9211f6f8b2f7f44fd36ce1e08742ee1634c5adb60a63c5475e4cd62b0",
+      "bytes": 3224
+    },
+    "requirements-freeze.md": {
+      "sha256": "85f042f51a13fd07a446fa85e3cd278cd91c8df58de8998ec1db8c904068045a",
+      "bytes": 4493
+    },
+    "startup-allocation-fault.ps1": {
+      "sha256": "653539bf3a620cfa491c9f7176bb364a5afd4242db57e252e6aaa4f75bb67d5a",
+      "bytes": 4832
+    },
+    "startup-allocation-fault-ready.log": {
+      "sha256": "c7f6a63e92c51bff91536b18a6a2524507a71cf591ef93a08cc8423fedb1a62c",
+      "bytes": 6494
+    },
+    "startup-allocation-fault-ready.exit.txt": {
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    "startup-allocation-fault-parser-before.ps1": {
+      "sha256": "eec119bb23ecf3dcf536d3127ac93d17926bd94c2430348982e9785ccda45ebd",
+      "bytes": 4848
+    },
+    "startup-allocation-fault.log": {
+      "sha256": "43bf35e93cfc684a1f5d01a177cd225f668d149988e1cbb51773940beff0c574",
+      "bytes": 4222
+    },
+    "startup-allocation-fault.exit.txt": {
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    "worker5.log": {
+      "sha256": "6820751f3ff7697df45f95c294f2f9ba2556badf010cf1974d158ca1b6e604d8",
+      "bytes": 8932
+    },
+    "worker5/result.json": {
+      "sha256": "56ac2e29b9f97cb3a4173c5a1119be37b25be1f15ee0dae9fbb8932550bd10dd",
+      "bytes": 4465
+    },
+    "worker5.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "control.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "control/result.json": {
+      "sha256": "5b8c9bf39a49e8d5ef84901f2594970d8cc7c6652d11851d1038a9552affb5a1",
+      "bytes": 309
+    },
+    "control.exit.txt": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "sentinel-scan.json": {
+      "sha256": "6cd1c2ef125caaeb3b17bdd788c8e51a364957929d2ed6557430a7a8b3947f9c",
+      "bytes": 116
+    }
+  },
+  "limits": "No real token/Docker/browser/clipboard/global input; not OS sandbox, no full GUI/shortcut/HTTP-stall/deadline qualification."
+}
