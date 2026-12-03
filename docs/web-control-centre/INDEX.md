@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Acceptance currentness (A09):** [append-only per-case/cohort disposition](acceptance-currentness-20261203.md).
+All41 original cases/statuses/oracles remain unchanged. Stage05/06 exact
+publication pointers resolve old pending custody wording; no historical pass is
+blanket-current. A01/A02 follow-up scopes and remaining D/H/Q holds are explicit.
+
 **Creation modal repair and request-shadow HOLD:** [exact source and failures](graphical-creation-modal-repair-v1.md).
 Owner `3dd2fef8` integrated unchanged as `a9a9e135`. Single-modal repair is
 implemented but CA-GUI-01 replay stopped before the fault; not qualified.

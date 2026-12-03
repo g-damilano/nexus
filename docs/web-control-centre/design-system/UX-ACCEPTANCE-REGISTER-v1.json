@@ -1,6 +1,62 @@
 {
   "schema_version": 1,
   "baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
+  "currentness_record": {
+    "id": "A09-CURRENTNESS-20261203",
+    "receipt": "../acceptance-currentness-20261203.md",
+    "reviewed_through": "805d1bae6426b358fe0b2c37fcb4637d690f1dc8",
+    "rule": "Every PASS_SCOPED below belongs only to its linked historical execution cohort, never automatically to this or a future HEAD. Old observed/closure pending text is retained; append-only publication/current-disposition records qualify it.",
+    "case_disposition_values": {
+      "historical_scope": "Retain named passing cohort; current integrated replay/carry-forward requires affected source and actual evidence, not blanket inference.",
+      "reopened_composition": "Historical functional result retained; expanded A01 composition scope reopened, not a claim that prior safety tests failed.",
+      "usability_followup": "Historical functional scope retained; A02 layout/decision-economy hypothesis needs paired task evidence.",
+      "hold": "Existing unqualified scope remains held.",
+      "not_run": "Required product/end-to-end scope not executed; narrower evidence does not close it."
+    },
+    "per_case": {
+      "B00": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
+      "B01": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
+      "S01": {"disposition": "historical_scope", "record": "UX-01-INTEGRATED-20261203"},
+      "S02": {"disposition": "historical_scope", "record": "UX-01-INTEGRATED-20261203"},
+      "S03": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
+      "S04": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
+      "S05": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
+      "S06": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
+      "S07": {"disposition": "reopened_composition", "record": "UX-00-01-LOCAL", "audit": "A01; retain Stop safety, do not hide distinct blockers"},
+      "C01": {"disposition": "reopened_composition", "record": "UX-02-INTEGRATED-20261203", "audit": "A01"},
+      "C02": {"disposition": "historical_scope", "record": "UX-02-INTEGRATED-20261203"},
+      "C03": {"disposition": "reopened_composition", "record": "UX-02-INTEGRATED-20261203", "audit": "A01"},
+      "E01": {"disposition": "usability_followup", "record": "UX-03-INTEGRATED-20261203", "audit": "A02"},
+      "E02": {"disposition": "historical_scope", "record": "UX-03-INTEGRATED-20261203"},
+      "E03": {"disposition": "historical_scope", "record": "UX-03-INTEGRATED-20261203"},
+      "E04": {"disposition": "usability_followup", "record": "UX-03-INTEGRATED-20261203", "audit": "A02"},
+      "P01": {"disposition": "historical_scope", "record": "UX-04-INTEGRATED-20261203"},
+      "P02": {"disposition": "historical_scope", "record": "UX-04-INTEGRATED-20261203"},
+      "P03": {"disposition": "historical_scope", "record": "UX-04-INTEGRATED-20261203"},
+      "P04": {"disposition": "historical_scope", "record": "UX-04-INTEGRATED-20261203"},
+      "P05": {"disposition": "usability_followup", "record": "UX-04-INTEGRATED-20261203", "audit": "A02"},
+      "P06": {"disposition": "historical_scope", "record": "UX-04-INTEGRATED-20261203"},
+      "R01": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
+      "R02": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
+      "R03": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
+      "R04": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
+      "R05": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
+      "R06": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
+      "R07": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
+      "L01": {"disposition": "historical_scope", "record": "UX-06-INTEGRATED-20261203"},
+      "L02": {"disposition": "usability_followup", "record": "UX-06-INTEGRATED-20261203", "audit": "A02; retain exact targets and secret-clearing behavior"},
+      "L03": {"disposition": "hold", "record": "UX-06-INTEGRATED-20261203", "audit": "A08; batch remains unimplemented"},
+      "D01": {"disposition": "hold", "audit": "A03; canonical candidate2 independent/integrated replay pending"},
+      "D02": {"disposition": "hold", "audit": "A03/A07; honest log absence does not deliver logs"},
+      "D03": {"disposition": "hold", "audit": "A03; history repair/archive exact protections and final independent/integrated replay pending"},
+      "D04": {"disposition": "hold", "audit": "A03; final contextual recovery and custody qualification pending"},
+      "H01": {"disposition": "not_run", "audit": "A06; narrower management/IO scopes do not qualify ordinary installation"},
+      "H02": {"disposition": "not_run", "audit": "A06; complete applicable recovery/update journey pending"},
+      "Q01": {"disposition": "not_run", "audit": "A09; frozen final full/installed/critical-case qualification pending, narrower prior suites retained"},
+      "Q02": {"disposition": "not_run", "audit": "A10; full human/assistive/end-to-end acceptance pending"},
+      "Q03": {"disposition": "not_run", "audit": "A10; paired task outcomes and human review are not historical suite totals"}
+    }
+  },
   "scope": "Acceptance obligations with scoped stage00–06 execution records. PASS_SCOPED identifies named actual installed/test evidence, not human acceptance or full-product closure. Historical producer observations/failures/HOLDs remain recorded; current disposition is the linked execution_record. Promotion requires exact source/default-index publication. Stage06 L03 and stages07–09 remain NOT_RUN/HOLD. All cases critical to their stated scope.",
   "execution_records": {
     "UX-00-01-LOCAL": {
@@ -68,6 +124,13 @@
       "closure": "HOLD; not stage 01 acceptance or stage 02 authorization"
     },
     "UX-06-INTEGRATED-20261203": {
+      "current_publication": {
+        "qualified_feature": "4681c5fb735d1074554402190245174887d58490",
+        "main_README_only_index": "f6288a333279030789edc16d15409ba407036292",
+        "exact_readback": "../evidence/acceptance-currentness-v1/stage06-source-readback.json",
+        "main_readback": "../evidence/acceptance-currentness-v1/stage06-main-readback.json",
+        "scope": "Resolves historical publication-pending wording for the named source/artifact only; not automatic qualification of later HEADs."
+      },
       "receipt": "../ux-stage06-qualified-20261203.md",
       "source_checkpoint": "7f1bb6cef8744a7af7fd0737f043970fb83665e5",
       "source_manifest": "../evidence/ux-remediation/stage06/integration-final/population.json",
@@ -78,6 +141,13 @@
       "limits": "2493 pass/one unchanged known failure/5 skips/4 deselections; all2481 prior outcomes retained plus18. Evaluator/fixture/driver failures and cohorts retained. Batch/archive/optional refinements, full assistive/human, ordinary installation/native/live/full product remain held."
     },
     "UX-05-INTEGRATED-20261203": {
+      "current_publication": {
+        "qualified_feature": "a2bf7131b14e4ef0156f4db7af5561e517b4713f",
+        "main_README_only_index": "dcd88dcbd1aea589ec10693e4143f3557effbddb",
+        "exact_readback": "../evidence/acceptance-currentness-v1/stage05-source-readback.json",
+        "main_readback": "../evidence/acceptance-currentness-v1/stage05-main-readback.json",
+        "scope": "Resolves historical publication-pending wording for the named composite review/full/artifact cohort only; global identity/method/human limits unchanged."
+      },
       "receipt": "../ux-stage05-qualified-20261203.md",
       "source_checkpoint": "67b5f5058bf2cf9ec41d20abe05012e50a4bcbd8",
       "source_manifest": "../evidence/ux-remediation/stage05/integration-final/population.json",

@@ -1,0 +1,38 @@
+{
+  "outcome": "PASS_METADATA_ONLY",
+  "requirements_array_unchanged": true,
+  "all41_ids_and_statuses_unchanged": true,
+  "existing_execution_record_fields_unchanged": true,
+  "currentness_map_complete": true,
+  "all_record_links_resolve": true,
+  "status_counts": {
+    "PASS_SCOPED": 31,
+    "HOLD": 5,
+    "NOT_RUN": 5
+  },
+  "copied_remote_readbacks": [
+    {
+      "path": "stage05-source-readback.json",
+      "sha256": "90f90049094d16c7a28a654403376007dc16ce2542404bf9ed4a1b299a9eaf0e",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "stage05-main-readback.json",
+      "sha256": "bad5c6f2a37eef41724c2a62762ce19bcd80e3ef5b39cf9a3e962e666611b17d",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "stage06-source-readback.json",
+      "sha256": "92d1152528d916b8634fd69a89e0f157902b9c38a5de0a8ee183a0bbdbf8b1ba",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "stage06-main-readback.json",
+      "sha256": "46900993e56a3168e2f02e35507a44dc30ae8061d1e9a99e1444add2074af57c",
+      "exact_original_bytes": true
+    }
+  ],
+  "retained_validation_failure": "Initial locale-default text reader produced Unicode-only apparent mismatches in B01 observed/Q02 scenario; explicit UTF8 read proves exact semantic preservation. No file/oracle change or application rerun.",
+  "application_test_reruns": 0,
+  "scope": "Append-only currentness/pub pointers; not new source/UX/runtime acceptance"
+}
