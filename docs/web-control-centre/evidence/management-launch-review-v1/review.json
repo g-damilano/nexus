@@ -1,0 +1,57 @@
+{
+  "status": "HOLD_CLEANUP_CUSTODY_PROOF; ORIGINAL_NATIVE54_PASS",
+  "scope": "Independent frozen-source/receipt review and actual Windows PowerShell mocked assertions only; not independent Docker qualification.",
+  "commit": "d1b4565e46e0d68b5de11f040c386fc8529f2f88",
+  "parent": "91a764608f7241fdeceee7f8c0d13b26901a0f08",
+  "source_custody": {
+    "method": "Exact Git show object bytes copied to fresh reviewer-owned G-drive snapshot; changing owner worktree not read.",
+    "adapter_sha256": "e338c10648461acbc4a3f7fab33c09b8e8f85dc8e215fc98cb9fb41cea5de761",
+    "native_test_sha256": "20df5fc161adb7125450c537e21bf68ec6c9c1ad1f1618cabd8f8df88a88c450",
+    "static_test_sha256": "fa42128a2a24abc0389f49cc1aeee7c1933ce3554b3e8b7aa8b88b6bede4d674",
+    "receipt_sha256": "feff1746f8eab81bcd7150789c8b83a2771e92906dfbf232ac8f946a7580b259",
+    "qualification_sha256": "f0ce33268ce1374ca6fe86a9faa2333f40802c1ab389a8287dd4b21f46bdb345",
+    "manifest": "source-manifest.json",
+    "manifest_sha256": "0da013c22adb88892e301cc0b00972784dc053890f51a70dc4a8e447a0c930fa"
+  },
+  "safe_execution_review": {
+    "dot_source": "Adapter dot-source defines functions and skips CLI invocation. Frozen harness replaces every external seam before invoking workflows.",
+    "mocked": ["Invoke-NexusDocker including child Docker process", "Test-NexusCandidateStorage including registry/native compilation/drive checks", "Test-NexusLoopbackPort", "Test-NexusManagementHealth", "Open-NexusCandidateBrowser", "Start-Sleep"],
+    "remaining_effects": "Only synthetic event files below fresh explicit G-drive test roots. No real Docker/socket/health/browser/clipboard/native compilation call.",
+    "host": "Windows64, PowerShell5.1.26100.9818",
+    "invocation": "System32 WindowsPowerShell powershell.exe -NoProfile -NonInteractive -File frozen/management_launch_candidate_offline.ps1 -Adapter frozen/Start-NexusManagementCandidate.ps1 -Root fresh G native54 child",
+    "environment": "Child/process-only G TEMP/TMP/LOCALAPPDATA; DOCKER_HOST cleared only for mock positive controls. No execution-policy flag, global configuration or dependency change.",
+    "original_native_result": "54/54 PASS, exit0",
+    "original_native_log_sha256": "ce2e0830e2e3eedde3f2669401896e26261401deb0e3fc9efb49864b785e922d",
+    "static_Python5_or_other_suites": "NOT_RUN; source inspection sufficient, no duplicate46/full suite",
+    "real_Docker_browser_network_executions": 0
+  },
+  "material_finding": {
+    "id": "LAUNCH-IR-01",
+    "classification": "Reproducible false cleanup/nonrunning custody claim, not a false management-health success or demonstrated operator-container incident",
+    "source": "Start-NexusManagementCandidate.ps1:363-368",
+    "observed_logic": "Cleanup uses if(current.State.Running) and then not after.State.Running without requiring boolean presence/type. In PowerShell a missing Running property becomes null, which skips stop and satisfies not null.",
+    "contrast": "The pre-start binding validator correctly requires Running -is [bool] and false at190. Cleanup does not retain that proof standard.",
+    "native_counterexample": "Reuse exact frozen mock definitions without rerunning54. Start normally, fail all40 mocked health calls, and return syntactically valid exact-owned container inspection JSON with Running omitted only during cleanup. No resource is absent, ID/image/label remain correct, and no external seam is enabled.",
+    "expected": "cleanup unknown_or_refused_requires_owned_resource_review; missing liveness proof cannot establish stopped state",
+    "actual": "outcome BLOCKED / management_health_unverified, but cleanup owned_container_nonrunning_retained while simulated container remains running and mocked stop count=0",
+    "actual_reproduction": true,
+    "counterexample_source": "cleanup-proof-canary.ps1",
+    "counterexample_source_sha256": "07a04f4fb963c9a708b13742b7611b0ff814e32020614f1ef1caaac21bd78284",
+    "counterexample_log_sha256": "53733629b28d1f5cbb4f1b4495e82036c97d56d1a3be1c2413fd43d48390cfd0",
+    "minimal_originating_layer_repair": "Before deciding whether to stop, require strict boolean current liveness. After cleanup require exact expected ID and strict boolean false liveness, otherwise retain unknown/refused custody. Preserve existing exact name/image/nonce/ID ownership fences, no retry/deletion and no new lifecycle/adoption feature.",
+    "qualification_needed": "Add this missing-proof negative to the owner's native mock population plus positive strict-false cleanup control; retain original54 protections. No Docker reexecution requested by this review."
+  },
+  "other_scoped_observations": {
+    "consent": "Plan/no-consent exits before Docker, explicit creation authorization precedes stateful creation; existing names/evidence refuse adoption/resume.",
+    "authority": "Fixed qualified image, explicit local context, Linux/amd64, canonical named state and exact stopped binding/security verified before starting exact ID; unknown/raw inspection errors are not absence.",
+    "uncertainty": "No create/start retry, anonymous fallback, state deletion or invented new resource name; exact owned cleanup only, subject to the liveness gap above.",
+    "health_vs_persistence": "Success means management health and still-required protected login; persistence remains false, browser handling is only a token-free request after health. No real-browser result inferred.",
+    "token_privacy": "Adapter has no token read/exec/copy/login/clipboard path; reports only the existing private container-file fallback. No token value or private config/key/profile inspected by reviewer.",
+    "event_order": "Frozen native positive asserts consent then stopped-binding verification then health then result. Owner actual receipt records16 Docker calls and source-before-start/health-after-start; static recorded evidence, not reviewer Docker replay.",
+    "image_lineage": "033746... and recorded975 lineage are stage02 UI, explicitly not a stage03 launcher qualification. No new pull/build claimed.",
+    "retained_resources": "Owner receipt records one stopped retained container, named volume and bridge; no reviewer inspection/adoption/restart/deletion of those resources. Ports18772/18780 never bound, connected or queried by reviewer.",
+    "delivery_limits": "Fresh-state Windows candidate only; protected token handoff, ordinary installer completion, persistence/lifecycle, update/uninstall, other hosts, release/live/human/native/full-product gates remain held."
+  },
+  "disposition": "Return LAUNCH-IR-01 to parent/owner before treating cleanup custody as qualified for integration. Original54 pass is valid but does not cover this missing-proof branch.",
+  "ownership": "All writes restricted to G:/NexusQualification/launch-adapter-review-v1. No source/producer/coordinator/register/Git edits. Stage04 capacity remains untouched during this launcher review."
+}

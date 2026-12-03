@@ -53,6 +53,12 @@ pass; integrated new5 contract cases pass. Fixed image is stage02 lineage,
 not the stage03 image. Ordinary installation, simplified first access, actual
 browser, lifecycle/persistence and live/release qualification remain held.
 
+**Launcher review correction required:** [LAUNCH-IR-01](management-launch-review-hold-20261203.md).
+Independent native54 pass, but an added native canary reproduces false
+nonrunning cleanup custody when liveness proof is absent. Affected recovery
+assurance HOLD; owner repair and independent replay required. No real Docker
+incident or false management-health success inferred; stage04 remains independent.
+
 **Reusable actual-zoom validation:** [capacity and retained counterexamples](browser-zoom-qualification-20261203.md),
 `scripts/management_browser_zoom.py`. Exact reviewed helper, 43 passing offline
 cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
