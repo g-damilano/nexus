@@ -1,0 +1,30 @@
+{
+  "scope": "Exact parent full replay outputs and package equality; no new installed/browser/live claim",
+  "files": [
+    {
+      "path": "execution.json",
+      "sha256": "50a1a0ebadba63aa0b9e2ed6bbb3766dcfe4cd823e379353eab5104b298f0e9d",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "population-comparison.json",
+      "sha256": "a020f08c7c8c4166a940e0ddf4636570ec1c60a33d8022ff3b3c7415e1e216ab",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "regression.log",
+      "sha256": "02f2194f8daae18512d6ac958ddcb8c61ea1a00f93f9c793b9325fbf43ebb64c",
+      "exact_original_bytes": true
+    },
+    {
+      "path": "run-egress-truth-final-full.py",
+      "sha256": "0a617c7888a85aa86f727664ce64f206b81d47edccf3103fdd7b47abf10ec94a",
+      "exact_original_bytes": true
+    }
+  ],
+  "package_pairs": 92,
+  "current_HEAD_package_equals_frozen_A05_candidate1": true,
+  "qualifier_raw_source_manifest_sha256": "f840e17835ba039ac13cda53b8120931b54ca988659076e58cb998b421b00719",
+  "full_source_files_verified": 2744,
+  "original_wrapper_dependency": "../../ux-remediation/stage07/integration-final/run-stage05-final-full.py"
+}

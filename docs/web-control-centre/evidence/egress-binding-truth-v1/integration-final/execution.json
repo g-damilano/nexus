@@ -1,0 +1,21 @@
+{
+  "source_commit": "baa0ca7a28a3bdb841dbac5df32a0bef8a3e939f",
+  "stage": "G:\\NexusQualification\\egress-truth-raw-full-2d231337df5b",
+  "raw_files_verified": 2744,
+  "package_pairs": 92,
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests",
+    "-o",
+    "addopts=",
+    "-v",
+    "-ra",
+    "--tb=short"
+  ],
+  "status": "COMPLETED",
+  "exit": 0,
+  "wall_seconds": 257.3,
+  "log_sha256": "02f2194f8daae18512d6ac958ddcb8c61ea1a00f93f9c793b9325fbf43ebb64c"
+}

@@ -1,5 +1,14 @@
 # Recoverable development index
 
+**A05 final guarded regression:** [diagnostic-truth scope and exact population](egress-binding-truth-qualified-20261203.md).
+2534P/5S/4D, zero guard events;2510 preceding outcomes unchanged, one explicitly
+strengthened capability-fixtureFAIL->PASS,28 new passes. Original failures retained.
+Actual supported-host binding/live, independent and whole-product gates held.
+**Creation diagnostic:** [returned emergency modal and parent cleanup](creation-emergency-phase-parent-20261203.md).
+Twelve phase markers locate progress, not the blocking instruction or product
+release. Exact retained test host/sole console helper absent after one parent-only
+cleanup. Further phase-only diagnosis, no source repair/actual creation authority.
+
 **A05 diagnostic-truth source integrated:** [additive evidence contract and unchanged parent counterexample](egress-binding-truth-integration-v1.md).
 Best-effort IP no longer implies verified egress or runtime `leak=clear`;
 legacy routing/result meanings and strict namespace path remain unchanged.

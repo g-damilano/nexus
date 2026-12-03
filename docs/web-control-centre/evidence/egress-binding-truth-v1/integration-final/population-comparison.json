@@ -1,0 +1,92 @@
+{
+  "status": "PASS_PRESERVATION_WITH_EXPLICIT_FIXTURE_CORRECTION",
+  "prior_source": "a033942af48a89038035368a77144cbd6ee51ffc",
+  "current_source": "baa0ca7a28a3bdb841dbac5df32a0bef8a3e939f",
+  "prior_selected": 2511,
+  "current_selected": 2539,
+  "unchanged_prior_outcomes": 2510,
+  "missing_prior": [],
+  "intentional_change": {
+    "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface": [
+      "FAILED",
+      "PASSED"
+    ]
+  },
+  "change_authority": "Original unsupported-platform fixture body/hash/failure retained; explicit simulated binding capability plus retained connector and added actual fake setsockopt assertions. No host-capability claim.",
+  "added_nodes": [
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[binding_status]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[http_success]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[identity_verified]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[legacy_only]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[probe_binding]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[skipped]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[socket_count]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[truthy_flag]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[unverified_reason]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[valid]",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[verification_scope]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[denied-interface_binding_failed-unbound]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[http_error-http_success_unverified-bound]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[missing_option-binding_option_unavailable-unbound]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[no_interface-missing_interface-unbound]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[not_invoked-binding_not_observed-unknown]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[request_binding_error-interface_binding_failed-unbound]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unknown_expected-expected_ip_unknown-bound]",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unsupported-binding_unsupported-unbound]",
+    "tests/test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_conflict-conflicting_observations]",
+    "tests/test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_fallback-interface_binding_failed]",
+    "tests/test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[connector_typeerror-unexpected_exception-probe_error]",
+    "tests/test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[mismatch-ip_mismatch-ip_mismatch]",
+    "tests/test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[request_error-egress_unverified-egress_unverified]",
+    "tests/test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[dry_run]",
+    "tests/test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_connection]",
+    "tests/test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_probes]",
+    "tests/test_egress_binding_truth.py::test_supported_success_requires_actual_fake_socket_binding_and_HTTP_match"
+  ],
+  "new_outcomes": {
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[binding_status]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[http_success]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[identity_verified]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[legacy_only]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[probe_binding]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[skipped]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[socket_count]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[truthy_flag]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[unverified_reason]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[valid]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_actual_runtime_warmup_consumer_rejects_missing_or_false_verification_evidence[verification_scope]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[denied-interface_binding_failed-unbound]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[http_error-http_success_unverified-bound]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[missing_option-binding_option_unavailable-unbound]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[no_interface-missing_interface-unbound]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[not_invoked-binding_not_observed-unknown]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[request_binding_error-interface_binding_failed-unbound]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unknown_expected-expected_ip_unknown-bound]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_matching_observation_never_verifies_without_required_evidence[unsupported-binding_unsupported-unbound]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_conflict-conflicting_observations]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_mixed_probe_order_first_IP_and_same_URL_fallback_preserved[mixed_fallback-interface_binding_failed]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[connector_typeerror-unexpected_exception-probe_error]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[mismatch-ip_mismatch-ip_mismatch]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_original_error_and_mismatch_flags_preserved_without_verified_claim[request_error-egress_unverified-egress_unverified]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[dry_run]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_connection]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_skipped_and_unobserved_cases_have_explicit_nonverification[no_probes]": "PASSED",
+    "tests/test_egress_binding_truth.py::test_supported_success_requires_actual_fake_socket_binding_and_HTTP_match": "PASSED"
+  },
+  "timestamp_label_normalization": {
+    "pattern": "^(tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked\\[(?:checked_at|expires_at))-\\d+\\.\\d+(-qualification_stale\\])$",
+    "labels_by_cohort": [
+      {
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796337756.5695121-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-<COLLECTION_TIME_OFFSET>-qualification_stale]",
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796335756.5695121-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-<COLLECTION_TIME_OFFSET>-qualification_stale]"
+      },
+      {
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796339238.113046-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-<COLLECTION_TIME_OFFSET>-qualification_stale]",
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796337238.113046-qualification_stale]": "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-<COLLECTION_TIME_OFFSET>-qualification_stale]"
+      }
+    ],
+    "unchanged_source_sha256": "b479a60f46f8d05e800c0d202da19fa82297003a38bdd534536f6c6ee5fd38b1"
+  },
+  "summary": "2534 passed,5 skipped,4 deselected;2539 selected/2543 collected;zero guard events",
+  "scope": "Frozen guarded Windows source regression, not actual supported-host binding or human/operational acceptance"
+}
