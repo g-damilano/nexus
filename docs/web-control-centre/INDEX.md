@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**A05 diagnostic-truth source integrated:** [additive evidence contract and unchanged parent counterexample](egress-binding-truth-integration-v1.md).
+Best-effort IP no longer implies verified egress or runtime `leak=clear`;
+legacy routing/result meanings and strict namespace path remain unchanged.
+Producer source30/installed30/affected216 pass in overlapping populations;
+parent original log-truth predicate1/1 passes. Final full replay pending,
+supported-host binding/live and independent qualification remain held.
+
 **Stage07 scoped qualification:** [D01/D03/D04 and exact independent source packet](ux-stage07-qualified-20261203.md).
 Canonical2 status/history core has composite producer/independent/parent evidence;
 D02 full logs stay HOLD. All41 case IDs/oracles/history preserved:34 scoped

@@ -1,0 +1,25 @@
+{
+  "scope": "Coordinator replay of original unchanged counterexample, not a separately frozen independent review",
+  "source_commit": "ef55842c75b401aedaf327fa194ca68d44ced0ff",
+  "executor_runtime_raw_bytes_equal_integrated_HEAD": true,
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\egress-binding-observation-v1\\test_unbound_diagnostic_truth.py",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup",
+    "-o",
+    "addopts=",
+    "-q",
+    "-ra",
+    "--tb=short"
+  ],
+  "exit": 0,
+  "test_sha256": "65e39c2cbc822cacc1d62f7de81066f4ae21c5402f26cf63abc9b08a44c39efe",
+  "log_sha256": "012a52f9f3d61a4a594d14d1f54e9c2780a11d2cda4d5accd35c7f39e7978341",
+  "original_predicate_unchanged": true,
+  "test_cleanup_plugin": "Closes only own test-process logger sinks; original first failed baseline preserved",
+  "retained_setup_failure": "Initial attempt stopped before test when in-progress full-run pointer was not yet created. Use immutable canonical source rather than retrying racing pointer; no test rerun erased.",
+  "outcome": "PASS"
+}
