@@ -1,0 +1,71 @@
+{
+  "files": {
+    "src/nexus/management/static/app.js": {
+      "working_sha256": "cf62bd9a41a475f39d0d6f492f8b3bca32cd81113f20594ca8f4cab1c02d840b",
+      "LF_sha256": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+      "owner": "producer or unchanged baseline"
+    },
+    "src/nexus/management/static/index.html": {
+      "working_sha256": "4b7cd14dee63ac464516cd2e00f73396bc524c77ccf7551fc6fcf01be4a5fc14",
+      "LF_sha256": "5df55d1ad29b94127762daf7508b367c896d4f41fbfdadd9ed42f09b582f3901",
+      "owner": "producer or unchanged baseline"
+    },
+    "nexus/management/static/app.js": {
+      "working_sha256": "cf62bd9a41a475f39d0d6f492f8b3bca32cd81113f20594ca8f4cab1c02d840b",
+      "LF_sha256": "fb0d9cb5eecd438fe7f8a85e9a2c89912d15bf152b1c8a46f395738a575c7845",
+      "owner": "producer or unchanged baseline"
+    },
+    "nexus/management/static/index.html": {
+      "working_sha256": "4b7cd14dee63ac464516cd2e00f73396bc524c77ccf7551fc6fcf01be4a5fc14",
+      "LF_sha256": "5df55d1ad29b94127762daf7508b367c896d4f41fbfdadd9ed42f09b582f3901",
+      "owner": "producer or unchanged baseline"
+    },
+    "scripts/management_composition_browser.py": {
+      "working_sha256": "7ba5c50202a7fedbe851a5aa476f02781a270362fdaf2b643b89c06944f71fb8",
+      "LF_sha256": "7ba5c50202a7fedbe851a5aa476f02781a270362fdaf2b643b89c06944f71fb8",
+      "owner": "producer or unchanged baseline"
+    },
+    "scripts/management_composition_compatibility.py": {
+      "working_sha256": "c8bbfd38a0d9b4b875c6c71f861e92e200a475d3f7f2f94ce5eaa36d499d5ffb",
+      "LF_sha256": "c8bbfd38a0d9b4b875c6c71f861e92e200a475d3f7f2f94ce5eaa36d499d5ffb",
+      "owner": "producer or unchanged baseline"
+    },
+    "tests/test_management_composition.py": {
+      "working_sha256": "6f7e13237379b4e354b392670b476fcb8cf2a84c56d0187d5dc2be94be710ba5",
+      "LF_sha256": "6f7e13237379b4e354b392670b476fcb8cf2a84c56d0187d5dc2be94be710ba5",
+      "owner": "producer or unchanged baseline"
+    },
+    "scripts/safe_pytest.py": {
+      "working_sha256": "3c6a07c9a682505cbd1bc2229741fb2bc6569523bba6c83cba413f7553f88ed4",
+      "LF_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "owner": "producer or unchanged baseline"
+    },
+    "scripts/management_ux_installed_tests.py": {
+      "working_sha256": "e75c32a0e4fbe3a1e448194b8e07f1cbd3957a11753173d890d9bd545457802b",
+      "LF_sha256": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+      "owner": "producer or unchanged baseline"
+    },
+    "scripts/management_ux_stage02_review_browser.py": {
+      "working_sha256": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+      "LF_sha256": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+      "owner": "reviewer/coordinator; read-only"
+    },
+    "tests/test_management_ux_stage02_review.py": {
+      "working_sha256": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9",
+      "LF_sha256": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9",
+      "owner": "reviewer/coordinator; read-only"
+    },
+    "tests/test_management_ux_stage02_capacity_counterexamples.py": {
+      "working_sha256": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+      "LF_sha256": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+      "owner": "reviewer/coordinator; read-only"
+    },
+    "pyproject.toml": {
+      "working_sha256": "e5a892c8d131f4f95fbe46ced40e735884f5ee3a48e46f9a36a9d815082d71f5",
+      "LF_sha256": "78c8446b20faa7243bd9a4854b02c871438768d4ed75b8d6df890a57dd7f0588",
+      "owner": "producer or unchanged baseline"
+    }
+  },
+  "register_preservation": "All non-stage02 fields and all obligation definitions unchanged; only C01-C03 status/evidence/observed changed.",
+  "unchanged_guard_selection_metadata": true
+}

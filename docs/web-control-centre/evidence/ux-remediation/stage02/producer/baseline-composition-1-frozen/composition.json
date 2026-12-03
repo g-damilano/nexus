@@ -1,0 +1,275 @@
+{
+  "results": {
+    "all_expected_stable_cards_present": true,
+    "all_runtime_actions_remain_direct": true,
+    "C01_normal_ledger_not_exposed": false,
+    "C01_state_before_configured_address": false,
+    "C01_details_for_every_service": false,
+    "C02_account_form_not_default": false,
+    "blocked_reasons_visible_outside_details": true,
+    "normal_viewports_no_overflow_or_small_targets": true,
+    "C03_last_card_configure_exact_target": true,
+    "configure_keeps_exact_members": true,
+    "C03_configure_cancel_focus": true,
+    "C03_exact_configured_copy_API_argument": true,
+    "copy_does_not_claim_listener_verification": true,
+    "copy_failure_preserves_truthful_fallback": true,
+    "details_reveal_bound_ledger_and_exact_members": false,
+    "details_open_survives_refresh": false,
+    "details_open_survives_modes_without_forcing_others": false,
+    "C02_library_opens_existing_form": true,
+    "C02_library_returns_to_entry": false,
+    "editor_import_reaches_existing_field": true,
+    "library_return_preserves_exact_dirty_draft": true,
+    "composition_tasks_zero_mutations": true,
+    "composition_tasks_configuration_bytes_unchanged": true,
+    "expiry_has_positive_available_DOM_before_timer": true,
+    "expiry_without_refresh_removes_positive_availability": true,
+    "details_open_and_summary_focus_survive_actual_expiry": false,
+    "exact_action_focus_survives_expiry_rerender": true,
+    "C03_retained_stop_direct_under_read_failures": true,
+    "retained_cleanup_warning_outside_details": true,
+    "retained_stop_cancel_zero_action_exact_focus": true,
+    "retained_stop_confirm_exactly_once_no_peer_scope_change": true,
+    "logout_clears_disclosure_and_library_state": false
+  },
+  "evidence": {
+    "initial": {
+      "ids": [
+        "service-01"
+      ],
+      "exposedLedgers": 1,
+      "stateBeforeAddress": false,
+      "details": 0,
+      "actionCount": 3,
+      "accountVisible": true,
+      "reasons": [
+        {
+          "name": "Stop",
+          "described": true,
+          "outsideDetails": true
+        },
+        {
+          "name": "Reconnect",
+          "described": true,
+          "outsideDetails": true
+        }
+      ],
+      "focus": "control-title",
+      "overflow": false
+    },
+    "normal_final": {
+      "ids": [
+        "service-01"
+      ],
+      "exposedLedgers": 1,
+      "stateBeforeAddress": false,
+      "details": 0,
+      "actionCount": 3,
+      "accountVisible": true,
+      "reasons": [
+        {
+          "name": "Stop",
+          "described": true,
+          "outsideDetails": true
+        },
+        {
+          "name": "Reconnect",
+          "described": true,
+          "outsideDetails": true
+        }
+      ],
+      "focus": "endpoint-search",
+      "overflow": false
+    },
+    "requests": [
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/inventory",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 500
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/service-control/plan",
+        "method": "POST",
+        "service_id": "service-01",
+        "action": "stop",
+        "expected_configuration_revision": "18b63757566e04da369ae6fc97334afa7cdd45efe95a100204b3f32606123cee",
+        "expected_control_revision": 2,
+        "status": 200
+      },
+      {
+        "path": "/api/service-control/plan",
+        "method": "POST",
+        "service_id": "service-01",
+        "action": "stop",
+        "expected_configuration_revision": "18b63757566e04da369ae6fc97334afa7cdd45efe95a100204b3f32606123cee",
+        "expected_control_revision": 2,
+        "status": 200
+      },
+      {
+        "path": "/api/service-control/action",
+        "method": "POST",
+        "service_id": "service-01",
+        "action": "stop",
+        "expected_configuration_revision": "18b63757566e04da369ae6fc97334afa7cdd45efe95a100204b3f32606123cee",
+        "expected_control_revision": 2,
+        "status": 200
+      },
+      {
+        "path": "/api/configuration",
+        "method": "GET",
+        "status": 500
+      },
+      {
+        "path": "/api/service-control",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/accounts",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/logout",
+        "method": "POST",
+        "status": 200
+      }
+    ],
+    "trace": [
+      {
+        "activate": "button[data-service-id=\"service-01\"]"
+      },
+      {
+        "activate": "#cancel-edit"
+      },
+      {
+        "activate": "#services > article:last-child button"
+      },
+      {
+        "activate": "#services > article:last-child button"
+      },
+      {
+        "activate": "button[data-service-id=\"service-01\"]"
+      },
+      {
+        "activate": "#editor-import"
+      },
+      {
+        "activate": "#return-to-selection"
+      },
+      {
+        "activate": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+      },
+      {
+        "activate": "button[data-control-service-id=\"service-01\"][data-control-action=\"stop\"]"
+      },
+      {
+        "activate": "#control-confirm"
+      },
+      {
+        "activate": "#logout"
+      }
+    ],
+    "expected_ids": [
+      "service-01"
+    ],
+    "setup_and_task_adapter_calls": [
+      {
+        "action": "start",
+        "service_id": "service-01"
+      },
+      {
+        "action": "stop",
+        "service_id": "service-01"
+      }
+    ],
+    "runtime_http_requests": [
+      {
+        "path": "/api/service-control/plan",
+        "action": "stop",
+        "service_id": "service-01",
+        "impact_acknowledged": false,
+        "status": 200
+      },
+      {
+        "path": "/api/service-control/plan",
+        "action": "stop",
+        "service_id": "service-01",
+        "impact_acknowledged": false,
+        "status": 200
+      },
+      {
+        "path": "/api/service-control/action",
+        "action": "stop",
+        "service_id": "service-01",
+        "impact_acknowledged": true,
+        "status": 200
+      }
+    ],
+    "configuration_sha256": "4d35924d9f8f702ef7ad125f387d7b08cdce35d13ba428131be7a2c909040d32",
+    "clipboard_scope": "Actual DOM handler/API-argument boundary; host clipboard never read/written"
+  },
+  "count": 1,
+  "baseline": true
+}

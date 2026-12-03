@@ -1,0 +1,39 @@
+python.exe : G:\NexusQualification\ux-runtime\venv\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:230
++ ... TECODE='1'; & 'G:/NexusQualification/ux-runtime/venv/Scripts/python.e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (G:\NexusQualifi...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+....................................F.F................................. [ 76%]
+.................................................................        [100%]
+================================== FAILURES ===================================
+_ test_stage02_preserves_baseline_authority_function[servicePresentations-91be492042ac6bf0df5c0d97a1c9a03713ebddeb83efe9d7be8277e1ef36ea9d] _
+..\..\..\..\ux-stage02-v1\tests\test_management_composition.py:25: in test_stage02_preserves_baseline_authority_function
+    assert hashlib.sha256(section.encode()).hexdigest() == expected
+E   AssertionError: assert '9d0c314b2cc3...11582bad393c1' == '91be492042ac...277e1ef36ea9d'
+E     
+E     - 91be492042ac6bf0df5c0d97a1c9a03713ebddeb83efe9d7be8277e1ef36ea9d
+E     + 9d0c314b2cc36ee601aa6d58946cfb064527c8c1e1548f352ff11582bad393c1
+_ test_stage02_preserves_baseline_authority_function[requestControl-911d69322bb1f7c4494545c719d06019b8a30949d4a9738ecf35aa6272113b99] _
+..\..\..\..\ux-stage02-v1\tests\test_management_composition.py:25: in test_stage02_preserves_baseline_authority_function
+    assert hashlib.sha256(section.encode()).hexdigest() == expected
+E   AssertionError: assert '72c3de18bb46...f051bc9319fb0' == '911d69322bb1...5aa6272113b99'
+E     
+E     - 911d69322bb1f7c4494545c719d06019b8a30949d4a9738ecf35aa6272113b99
+E     + 72c3de18bb46cc9880b6e3eab363cd6f1a821cffe95897c9565f051bc9319fb0
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\ux-stage02-v1\tests\test_management_composition.py::test_stage02_preserves_baseline_authority_function[servicePresentations-91be492042ac6bf0df5c0d97a1c9a03713ebddeb83efe9d7be8277e1ef36ea9d]
+FAILED ..\..\..\..\ux-stage02-v1\tests\test_management_composition.py::test_stage02_preserves_baseline_authority_function[requestControl-911d69322bb1f7c4494545c719d06019b8a30949d4a9738ecf35aa6272113b99]
+2 failed, 279 passed in 15.14s
+Offline guard blocked events: []

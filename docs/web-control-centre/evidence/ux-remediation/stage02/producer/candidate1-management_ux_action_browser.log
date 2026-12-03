@@ -1,0 +1,65 @@
+python.exe : Traceback (most recent call last):
+At line:1 char:587
++ ... rowser')) { & 'G:/NexusQualification/ux-runtime/venv/Scripts/python.e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "G:\NexusQualification\ux-runtime\venv\Lib\site-packages\aiohttp\client_ws.py", line 543, in receive_json
+    data = await self.receive_str(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-runtime\venv\Lib\site-packages\aiohttp\client_ws.py", line 498, in receive_str
+    msg = await self.receive(timeout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-runtime\venv\Lib\site-packages\aiohttp\client_ws.py", line 427, in receive
+    msg = await self._reader.read()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "aiohttp/_websocket/reader_py.py", line 140, in read
+    raise
+  File "aiohttp/_websocket/reader_py.py", line 137, in aiohttp._websocket.reader_c.WebSocketDataQueue.read
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_ux_action_browser.py", line 165, in <module>
+    print(asyncio.run(run(args, fixture_class=Fixture, exercise_case=exercise)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in 
+run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_diagnostics_browser.py", line 168, in run
+    scenarios, captures = await exercise_case(cdp, fixture, output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_ux_action_browser.py", line 39, in exercise
+    await refresh()
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_ux_action_browser.py", line 20, in refresh
+    await cdp.settle("!busy")
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_browser_smoke.py", line 87, in settle
+    if await self.evaluate(expression):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_browser_smoke.py", line 79, in evaluate
+    result = await self.call("Runtime.evaluate", expression=expression,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_browser_smoke.py", line 63, in call
+    message = await asyncio.wait_for(self.socket.receive_json(), 15)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError

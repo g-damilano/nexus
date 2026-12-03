@@ -43,7 +43,7 @@
            <span class="nx-state nx-unknown"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-unknown"></use></svg><span id="runtime-label">Runtime control unavailable</span></span>
         </div>
         <div id="runtime-summary" class="nx-note">Saved configuration is desired intent only. Loading runtime binding evidence; service availability is unknown.</div>
-        <div class="nx-row nx-between"><h2>Your services</h2><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div>
+        <div class="nx-row nx-between"><h2>Your services</h2><div class="nx-row"><button id="library-open" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div></div>
         <div id="services" class="nx-columns"></div>
         <section id="editor" class="nx-panel nx-form nx-stack" aria-labelledby="editor-title" hidden>
           <div class="nx-tight"><h2 id="editor-title" tabindex="-1">Add a service</h2><p class="nx-muted">Choose endpoints first, then review the local listener. No automatic selection or activation.</p></div>
@@ -71,6 +71,11 @@
         <section id="library" class="nx-panel nx-tight" aria-labelledby="library-title">
           <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-folder"></use></svg><h2 id="library-title">VPN library &amp; account setup</h2></div>
           <p id="library-summary" class="nx-muted">Loading profile inventory…</p>
+          <details id="library-tasks">
+          <summary>Manage accounts &amp; import profiles</summary>
+          <div class="nx-stack">
+          <h3 id="library-task-title" tabindex="-1">VPN library tasks</h3>
+          <div><button id="library-close" class="nx-btn nx-btn-quiet" type="button">Close library</button></div>
           <p class="nx-muted">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>
           <form id="account-form" class="nx-form nx-stack" autocomplete="off">
             <fieldset id="account-fields" class="nx-stack" disabled>
@@ -100,6 +105,8 @@
               <p id="import-result" class="nx-note" role="status" aria-live="polite" hidden></p>
               <div><button id="return-to-selection" class="nx-btn" type="button" hidden>Return to endpoint selection</button></div>
             </form>
+          </details>
+          </div>
           </details>
         </section>
       </section>
