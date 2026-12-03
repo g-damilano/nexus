@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
-  "scope": "Acceptance obligations with scoped stage00/01/02 execution records. PASS_SCOPED identifies only named actual installed/test evidence, not human acceptance, publication or full-product closure. Historical failures/HOLDs remain recorded. Promotion requires applicable critical cases, independent review, combined qualification and exact source/default-index publication. Stages03–09 remain NOT_RUN/HOLD. All cases critical to their stated scope.",
+  "scope": "Acceptance obligations with scoped stage00–03 execution records. PASS_SCOPED identifies only named actual installed/test evidence, not human acceptance, publication or full-product closure. Historical failures/HOLDs remain recorded. Promotion requires applicable critical cases, independent review, combined qualification and exact source/default-index publication. Stages04–09 remain NOT_RUN/HOLD. All cases critical to their stated scope.",
   "execution_records": {
     "UX-00-01-LOCAL": {
       "receipt": "../evidence/ux-remediation/stage01/README.md",
@@ -38,6 +38,16 @@
       "scope": "FinalUI candidate3 paired32/32 at1/5/25, independent final9, installed1194 and compatibility populations; actual combined Docker desired create/edit, persisted exact intent, HTTP/lifecycle and genuine200% zoom. Synthetic fixtures; no VPN.",
       "closure": "Execution PASS_SCOPED; promotion pending combined feature readback and README-only default index. Native/full-product/human gates remain held.",
       "limits": "Combined2136 passed/one unchanged known failure/5 skipped/4 deselected, zero guard events; all2071 prior cases plus71 retained. Independent final9 execution differs from static combined evidence review. No full accessibility, host clipboard, normal installation/update/rollback, live service or native-method certification."
+    },
+    "UX-03-INTEGRATED-20261203": {
+      "receipt": "../ux-stage03-qualified-20261203.md",
+      "source_checkpoint": "04dd99d8d702e71376c9239fac75f25aa0060173",
+      "source_manifest": "../evidence/ux-remediation/stage03/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage03/integration-container/qualification.json",
+      "independent_execution": "../evidence/ux-remediation/stage03/independent-review.json",
+      "scope": "Focused single draft, Back/Resume/library, explicit save/discard, auth-loss clearing and cleanup; producer48+36+5, independent final11, installed1194, combined actual Docker mixed desired create/edit and genuine100/200% editor/library. Synthetic fixtures; no VPN.",
+      "closure": "Execution PASS_SCOPED; final source/default-index readback required before promotion. Stage05 conflict reconciliation remains mandatory; native/full-product/human gates remain held.",
+      "limits": "Combined2335 passed/one unchanged known failure/5 skips/4 deselections;2341 selected retain2142 prior semantic cases plus199. Original failures and recorder repairs retained, no full test rerun. No full accessibility, normal installation/update/rollback, live service or native-method certification."
     },
     "UX-01-REPAIR-LOCAL": {
       "receipt": "../evidence/ux-remediation/stage01/review-remediation/README.md",
@@ -317,9 +327,11 @@
       ],
       "scenario": "Open editor from specific service, edit port, navigate status and resume.",
       "oracle": "One draft and target preserved, irrelevant forms hidden, no mutation on navigation.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer candidate5 passes48; independent final, combined genuine200%, integrated regression/publication pending."}],
       "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/candidate5-custody.json", "../evidence/ux-remediation/stage03/producer/validation.json"],
-      "observed": "Producer final installed candidate5 matrix passes48, including exact same draft/target/fields/members/base revision through Status, Back/Resume and library, native hidden overview plus actual AX tree and keyboard checks, zero navigation mutations. Independent final artifact, combined genuine200%, integration/publication remain separate gates. No full focused-editor or stage05 closure."
+      "observed": "Producer48 and independent final11 confirm same draft/target/fields/exact members/base revision through Status, Back/Resume/library, hidden overview/forms and zero navigation mutations. Actual combined editor/library100/200% preserves draft/focus and unchanged authoritative config on discard. Raw integrated2335 pass/one unchanged known failure. Final source/default-index readback required; no full focused-editor or stage05 closure."
     },
     {
       "id": "E02",
@@ -334,9 +346,11 @@
       ],
       "scenario": "Dirty draft, Back, Cancel, another editor, session expiry/sign-out.",
       "oracle": "No silent discard; explicit choice and safe authorized scope; secret/previews cleared, no replay.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer auth36/server5005 and discard/read/conflict checks pass; independent/integration/publication pending."}],
       "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
-      "observed": "Actual producer dirty discard rejection/acceptance, real409, read failure, retained Stop reachability and transport failure tasks pass. Six real auth-boundary flows pass36 checks; actual server500 passes5 including exact draft/config preservation and no duplicate save. Auth loss centrally clears drafts/fields/secrets/previews with generic visible loss notice; no unproved cross-reauth restoration. Original unsafe-retention assertion failure retained separately from stronger policy-adapted compatibility. Independent/integration/publication pending; stage05 reconciliation remains mandatory."
+      "observed": "Producer auth36/server5005 and independent actual discard/500/409/auth401/read-failure cleanup cases pass: exact authorized draft/base survives failures without hidden retry; explicit discard decisions honored; auth loss clears protected draft/secrets/previews with generic visible loss notice and no unproved restoration/replay. Original unsafe-retention failure and stronger policy adaptation retained. Full integrated population preserved; final publication required. Stage05 reconciliation remains mandatory."
     },
     {
       "id": "E03",
@@ -351,9 +365,11 @@
       ],
       "scenario": "Simple edit and guided new service; inspect save and HTTP calls.",
       "oracle": "No redundant required steps; review exact intent; no runtime action on save; port suggestion not false OS claim.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer actual POST/PUT/CAS/mixed persisted intent and1194 pass; independent/combined/publication pending."}],
       "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
-      "observed": "Candidate5 actual canonical HTTP exact PUT/POST/CAS bodies and persisted mixed membership pass, with unrelated desired fields preserved and zero activation. Simple port edit stays on one existing form with explicit Save, no wizard/activation screen. Original smoke/editor source assertions pass unchanged, with3 extra persisted/runtime checks. All92 package pairs and all5 correct console registrations verified; installed1194 passes. Independent/combined/publication gates pending."
+      "observed": "Producer and combined actual Docker DOM create/edit use exact POST then PUT /api/services bodies/CAS, persist the exact mixed-location selection and changed port, preserve unrelated services/keys/profiles and send no runtime action. Simple edits stay on one form with explicit Save; suggestions remain saved-config only. All92 package files and all5 registrations independently bound before/after;1194 installed and final integrated populations pass in named scope apart from unchanged known failure. Final publication required."
     },
     {
       "id": "E04",
@@ -366,9 +382,11 @@
       ],
       "scenario": "Keyboard and mobile editor with contextual import/recovery.",
       "oracle": "Focus logical, hidden forms not focusable, Save/Cancel reachable, exact origin/fallback return.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
+      "execution_record": "UX-03-INTEGRATED-20261203",
+      "execution_history": [{"status": "HOLD", "scope": "Producer320/360/768/1440, Tab/AX/Enter/hidden-submit/return checks pass; genuine200% and full source parent-owned."}],
       "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
-      "observed": "Installed 320/360/768/1440 short/long editor renders pass names/44px targets/overflow; actual Tab walk, AX exclusion, field Enter rejection, hidden form submission rejection, visible Back/Resume/import return and Save/Cancel exact target checks pass. Retained cleanup stays reachable after Back under failed reads. Frozen prior assertions retained with documented visible navigation adaptations where inline layout no longer applies. Parent owns genuine200% and full integrated source; full accessibility/human acceptance not inferred."
+      "observed": "Producer installed320/360/768/1440 short/long renders, actual Tab/AX exclusion/field Enter/hidden-submit/Back/Resume/import-return/Save/Cancel checks pass; independent final cases retain exact origin and hidden-control/retained-Stop protections. Combined real100/200% editor/library tasks pass focus containment, named44px targets and no overflow with exact draft return. Full source2335 pass/one unchanged known failure, final publication required. Full assistive/physical-pointer/human acceptance remains unqualified."
     },
     {
       "id": "P01",
