@@ -1,0 +1,62 @@
+Frozen source tree: dbb0e7558dcf36fe7103ce3c534152e93cd73b0c
+Command: python -P scripts/safe_pytest.py tests -o addopts= -q -ra --tb=short
+Packaged imports: <repo>/src/nexus; offline guard active
+....................................F................................... [ 10%]
+...........sss...........s.............................................. [ 21%]
+........................................................................ [ 31%]
+........................................................................ [ 42%]
+........................................................................ [ 52%]
+........................................................................ [ 63%]
+......s................................................................. [ 74%]
+........................................................................ [ 84%]
+........................................................................ [ 95%]
+..F..............................                                        [100%]
+================================== FAILURES ===================================
+_________________ test_probe_egress_identity_binds_interface __________________
+..\nexus-round08-integrated-pu2qq7ut\tests\test_connection_executor.py:1100: in test_probe_egress_identity_binds_interface
+    assert connectors and getattr(connectors[0], "socket_factory") is not None
+E   assert ([])
+_________ test_direct_and_redistributed_dispatch_share_one_generation _________
+..\..\..\Programs\Python\Python312\Lib\asyncio\tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\locks.py:212: in wait
+    await fut
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+..\nexus-round08-integrated-pu2qq7ut\tests\test_shared_controller_lifecycle.py:533: in test_direct_and_redistributed_dispatch_share_one_generation
+    await bounded(entered.wait())
+..\nexus-round08-integrated-pu2qq7ut\tests\test_shared_controller_lifecycle.py:19: in bounded
+    return await asyncio.wait_for(awaitable, 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\tasks.py:519: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\timeouts.py:115: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+============================== warnings summary ===============================
+tests/test_connection_executor.py::test_execute_connection_uses_connection_dns
+tests/test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers
+tests/test_connection_executor.py::test_execute_connection_handles_resolver_failure
+tests/test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails
+tests/test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing
+  <frozen-repo>\src\nexus\executors\connection_executor.py:794: DeprecationWarning: BasicAuth is deprecated and will be removed in aiohttp 4.0; use aiohttp.encode_basic_auth() with headers={'Authorization': ...} instead
+    auth = BasicAuth(*creds) if creds else None
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [3] ..\nexus-round08-integrated-pu2qq7ut\tests\test_failure_simulation.py: Failure simulation scenarios executed in later stages
+SKIPPED [1] ..\nexus-round08-integrated-pu2qq7ut\tests\test_management_bootstrap.py:74: POSIX mode bits do not prove Windows DACL protection
+SKIPPED [1] ..\nexus-round08-integrated-pu2qq7ut\tests\test_profile_library.py:360: POSIX permission semantics only
+FAILED ..\nexus-round08-integrated-pu2qq7ut\tests\test_connection_executor.py::test_probe_egress_identity_binds_interface
+FAILED ..\nexus-round08-integrated-pu2qq7ut\tests\test_shared_controller_lifecycle.py::test_direct_and_redistributed_dispatch_share_one_generation
+2 failed, 674 passed, 5 skipped, 4 deselected, 5 warnings in 17.46s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

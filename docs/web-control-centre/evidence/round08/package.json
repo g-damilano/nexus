@@ -1,0 +1,19 @@
+{
+  "frozen_tree": "180b6cb95241e835cba437c9197c51a6bbee1f5f",
+  "wheel_sha256": "fbf92d300a3b2bf64e0a7533d6f61118ba5a777dcb3d6f3f639d32975e615f0a",
+  "installed_bytes": "PASS",
+  "installed_test_exit": 0,
+  "installed_test_population": [
+    "tests/test_shared_controller_lifecycle.py",
+    "tests/test_service_connection_ownership.py",
+    "tests/test_service_ownership_review.py",
+    "tests/test_lifecycle_owner_counterexamples.py",
+    "tests/test_service_queue_lifecycle.py",
+    "tests/test_service_routing.py",
+    "tests/test_service_routing_review.py",
+    "tests/test_service_connection_controller.py",
+    "tests/test_connection_controller.py"
+  ],
+  "guard_entry": "scripts/safe_pytest.py main; ROOT=frozen checkout, SRC=isolated installed target, then explicit test population",
+  "scope": "isolated developer wheel lifecycle with fake processes/requests; not live VPN or deployment qualification"
+}

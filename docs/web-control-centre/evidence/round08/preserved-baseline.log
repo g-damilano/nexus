@@ -1,0 +1,13 @@
+Base: 62d0d6ab8dfdf6752d80a4a77ff4869dd55d435c
+Overlays: {"src/nexus/controllers/base_controller.py": "0d0251eed1d8299a0461feeca8ee383146162c75eadb5fb80149f452f77893a7", "src/nexus/controllers/connection_controller.py": "1f856f96e0a553ccaa70e4c01fc48ec2de898b261f917396b687d8c2d05f15cb", "src/nexus/controllers/transaction_controller.py": "723d98792a1f7ef95e43309785117fe189369ed33e556925d4220dd3e1c64996", "src/nexus/executors/connection_executor.py": "d30680aee6c6d7304cc335492e2c9b921d6dce8899effcbcda18b20ef6497f94", "src/nexus/proxy/proxy_listener.py": "30095760928cdf160d9988aae0ee01975124e4a165790d82ea48f1cedc0310dc", "src/nexus/utils/async_tools.py": "be156ee9fe58662d011548b34ae9b60112ab5e4a14e8a757ecdff01743693754", "tests/test_service_connection_ownership.py": "0ec109e87aa6bd5ee3e9eca89eb6104c926062a345852f64f551ca23053cd542", "tests/test_service_ownership_review.py": "501cc0030e394c40d2d32a9138e144ae3301067c1d74fd4aae0d96be6d0db53e", "tests/test_service_queue_lifecycle.py": "ea339ebee9871aee30fec627c820c1fdea3b0f1139e727cb012c5551ac9272db"}
+Command: python -P scripts/safe_pytest.py tests/test_service_connection_ownership.py tests/test_service_queue_lifecycle.py tests/test_service_ownership_review.py -o addopts= -q -ra --tb=short
+Packaged imports: <repo>/src/nexus; offline guard active
+...................................................................      [100%]
+67 passed in 7.42s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=0

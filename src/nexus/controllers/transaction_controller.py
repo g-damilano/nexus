@@ -10,7 +10,7 @@ from nexus.controllers.base_controller import BaseController
 from nexus.executors.transaction_executor import TransactionExecutor
 from nexus.logger import get_logger
 from nexus.tracers.transaction_tracer import TransactionTracer
-from nexus.utils.async_tools import QueuePolicy
+from nexus.utils.async_tools import QueuePolicy, cancel_queued_call, serve_queued_calls
 from nexus.utils.structured_error import StructuredError, build_structured_error
 
 
@@ -24,7 +24,8 @@ class TransactionController(BaseController):
         transaction_tracer: Optional[TransactionTracer] = None,
         dry_run: bool = True,
     ) -> None:
-        super().__init__(queue_policy=self.queue_policy, dry_run=dry_run)
+        super().__init__(queue_policy=self.queue_policy, dry_run=dry_run,
+                         cancel_payload=cancel_queued_call)
         self.logger = get_logger(self.__class__.__name__, dry_run=dry_run)
         self.transaction_executor = transaction_executor or TransactionExecutor(dry_run=dry_run)
         self.transaction_tracer = transaction_tracer or TransactionTracer(dry_run=dry_run)
@@ -32,43 +33,33 @@ class TransactionController(BaseController):
         self._workers_started = False
 
     async def start(self) -> None:
-        if self._workers_started:
-            return
-        await self.transaction_tracer.start()
-
-        async def worker() -> None:
-            while True:
-                async with self._queue.worker() as item:
-                    transaction, future = item
-                    try:
-                        result = await self._process_transaction(transaction)
-                    except Exception as exc:  # pragma: no cover - escalated upstream
-                        if not future.done():
-                            future.set_exception(exc)
-                    else:
-                        if not future.done():
-                            future.set_result(result)
-
-        task = asyncio.create_task(worker(), name="TransactionController-worker")
-        self.track_task(task)
-        self._workers_started = True
+        await super().start()
+        async with self._lifecycle_lock:
+            await super().start()
+            if self._workers_started:
+                return
+            await self.transaction_tracer.start()
+            await super().start()
+            task = asyncio.create_task(
+                serve_queued_calls(self._queue, self._process_transaction),
+                name="TransactionController-worker",
+            )
+            self.track_task(task)
+            self._workers_started = True
 
     async def receive_wrapped_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         await self.start()
         loop = asyncio.get_running_loop()
         future: asyncio.Future[Dict[str, Any]] = loop.create_future()
-        accepted = await self.submit((transaction, future))
-        if not accepted:
-            error = build_structured_error(
-                endpoint=None,
-                status_code=429,
-                message="Transaction queue drop",
-                retry_count=0,
-                transaction_id=transaction.get("transaction_id"),
-                origin_module=self.__class__.__name__,
-            )
-            future.set_exception(RuntimeError(error.message))
-        return await future
+        self.track_future(future)
+        try:
+            accepted = await self.submit((transaction, future))
+            if not accepted:
+                raise RuntimeError("Transaction queue drop")
+            return await future
+        finally:
+            if not future.done():
+                future.cancel()
 
     async def _process_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         metadata = transaction.get("wrap_metadata", {})

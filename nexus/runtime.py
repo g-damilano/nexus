@@ -19,6 +19,7 @@ from nexus.utilities.credentials_store import CredentialsStore
 from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 from nexus.utilities.logger import Logger
 from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.controllers.connection_controller import ConnectionController
 from nexus.database.db_handler import DBHandler, DBMapper
 from nexus.wrappers.http_wrapper import HTTPWrapper
 from nexus.wrappers.https_wrapper import HTTPSWrapper
@@ -120,35 +121,39 @@ class NexusRuntime:
 
         self._connection_tracers: Dict[str, ConnectionTracer] = {}
         self._controllers: Dict[int, ProxyController] = {}
+        self._service_connection_controllers: Dict[str, ConnectionController] = {}
         self._listeners: Dict[int, ProxyListener] = {}
         self._metrics_task: Optional[asyncio.Task[None]] = None
         self._shutdown_event = asyncio.Event()
         self._started = False
+        self._cleanup_incomplete = False
+        self._runtime_lifecycle_lock = asyncio.Lock()
 
     # ------------------------------------------------------------------
     # Lifecycle helpers
     async def start(self) -> None:
+        async with self._runtime_lifecycle_lock:
+            if self._cleanup_incomplete:
+                raise RuntimeError("Runtime cleanup is incomplete; retry stop before starting")
+            if self._started:
+                return
+            if self._controllers or self._listeners or self._service_connection_controllers:
+                raise RuntimeError("Runtime cleanup is incomplete; retry stop before starting")
+            try:
+                await self._start_runtime()
+            except BaseException:
+                await self._finish_stop()
+                raise
+
+    async def _start_runtime(self) -> None:
         if self._started:
             return
 
         for service in self.services.values():
             service.validate_activation()
+        self._shutdown_event.clear()
         for port, region in self.port_map.items():
-            controller = ProxyController(
-                wrapper_registry={
-                    "http": HTTPWrapper(dry_run=self.dry_run),
-                    "https": HTTPSWrapper(dry_run=self.dry_run),
-                },
-                vpn_registry=self.vpn_registry,
-                connection_executor=self.connection_executor,
-                transaction_tracer=self.transaction_tracer,
-                connection_tracer_factory=self._connection_tracer_for_region,
-                port_redistribution=self.port_redistribution,
-                vpn_pool_roles=self.vpn_pool_roles,
-                services=self.services,
-                ingress_port=port,
-                dry_run=self.dry_run,
-            )
+            controller = self._create_proxy_controller(port)
             listener = ProxyListener(
                 host=self.host,
                 port=port,
@@ -161,7 +166,6 @@ class NexusRuntime:
         await asyncio.gather(*(listener.start() for listener in self._listeners.values()))
         await self._warm_initial_connections()
         self._metrics_task = asyncio.create_task(self._metrics_loop(), name="nexus-metrics-loop")
-        self._started = True
         if self.enable_metrics_server and self.prometheus_collector:
             self._metrics_server = MetricsServer(
                 self.prometheus_collector,
@@ -171,6 +175,7 @@ class NexusRuntime:
             port = await self._metrics_server.start_http_server()
             self.logger.info("Metrics server listening", host=self.metrics_server_host, port=port)
 
+        self._started = True
         self.logger.info(
             "Nexus runtime started",
             host=self.host,
@@ -183,8 +188,30 @@ class NexusRuntime:
         await self._shutdown_event.wait()
 
     async def stop(self) -> None:
-        if not self._started:
+        async with self._runtime_lifecycle_lock:
+            await self._finish_stop()
+
+    async def _finish_stop(self) -> None:
+        cleanup = asyncio.create_task(self._stop_runtime(), name="nexus-runtime-stop")
+        cancelled = False
+        while not cleanup.done():
+            try:
+                await asyncio.shield(cleanup)
+            except asyncio.CancelledError:
+                cancelled = True
+            except Exception:
+                break
+        cleanup.result()
+        if cancelled:
+            raise asyncio.CancelledError
+
+    async def _stop_runtime(self) -> None:
+        if not (
+            self._started or self._controllers or self._listeners
+            or self._service_connection_controllers or self._metrics_server
+        ):
             return
+        self._cleanup_incomplete = True
         self._shutdown_event.set()
         if self._metrics_task:
             self._metrics_task.cancel()
@@ -195,13 +222,19 @@ class NexusRuntime:
             await self._metrics_server.stop()
             self._metrics_server = None
 
-        await asyncio.gather(*(listener.stop() for listener in self._listeners.values()), return_exceptions=True)
+        results = await asyncio.gather(
+            *(listener.stop() for listener in self._listeners.values()), return_exceptions=True
+        )
+        if any(isinstance(result, BaseException) for result in results):
+            raise RuntimeError("Listener shutdown incomplete; retry stop before releasing runtime")
 
         # Shutdown controllers and any spawned connection controllers
+        connections = set(self._service_connection_controllers.values())
         for controller in self._controllers.values():
             await controller.transaction_controller.shutdown()
-            for connection_controller in controller.connection_controllers.values():
-                await connection_controller.shutdown()
+            connections.update(controller.connection_controllers.values())
+        for connection_controller in connections:
+            await connection_controller.shutdown()
 
         await self.connection_executor.shutdown()
         if self._connection_flow_tracer:
@@ -209,13 +242,33 @@ class NexusRuntime:
             self._connection_flow_tracer.detach()
             self._connection_flow_tracer = None
         self._controllers.clear()
+        self._service_connection_controllers.clear()
         self._listeners.clear()
         self._connection_tracers.clear()
         self._started = False
+        self._cleanup_incomplete = False
         self.logger.info("Nexus runtime stopped")
 
     # ------------------------------------------------------------------
     # Internal helpers
+    def _create_proxy_controller(self, port: int) -> ProxyController:
+        return ProxyController(
+            wrapper_registry={
+                "http": HTTPWrapper(dry_run=self.dry_run),
+                "https": HTTPSWrapper(dry_run=self.dry_run),
+            },
+            vpn_registry=self.vpn_registry,
+            connection_executor=self.connection_executor,
+            transaction_tracer=self.transaction_tracer,
+            connection_tracer_factory=self._connection_tracer_for_region,
+            port_redistribution=self.port_redistribution,
+            vpn_pool_roles=self.vpn_pool_roles,
+            services=self.services,
+            service_controllers=self._service_connection_controllers,
+            ingress_port=port,
+            dry_run=self.dry_run,
+        )
+
     def _connection_tracer_for_region(self, region: str) -> ConnectionTracer:
         tracer = self._connection_tracers.get(region)
         if tracer is None:
@@ -235,14 +288,14 @@ class NexusRuntime:
         # Keep legacy warmup once per region. Explicit services use their own
         # saved membership, including mixed-location and disjoint same-region sets.
         scopes = [
-            (region, None)
+            (region, None, None)
             for region in sorted({
                 region for port, region in self.port_map.items()
                 if region and port not in self.services
             })
         ]
         scopes.extend(
-            (self.port_map[port], service)
+            (self.port_map[port], service, port)
             for port, service in sorted(self.services.items())
         )
         if not scopes:
@@ -253,7 +306,7 @@ class NexusRuntime:
             count=len(scopes),
         )
 
-        for region, service in scopes:
+        for region, service, service_port in scopes:
             endpoints = (
                 list(self.vpn_registry.resolve_selected_endpoints(service.endpoint_ids).endpoints)
                 if service is not None and service.endpoint_ids is not None
@@ -284,7 +337,15 @@ class NexusRuntime:
                 attempts = attempt
                 seen_endpoint_ids.add(endpoint.endpoint_id)
                 try:
-                    await self.connection_executor.connect(endpoint)
+                    if service is None:
+                        await self.connection_executor.connect(endpoint)
+                    else:
+                        port = service_port
+                        proxy = self._controllers.get(port) or self._create_proxy_controller(port)
+                        controller = proxy._connection_controller_for_transaction(
+                            {"ingress_port": port, "proxy_port_route": port}
+                        )
+                        await controller.warm_endpoint(endpoint)
                 except Exception as exc:  # pragma: no cover - logged for diagnostics
                     last_error = exc
                     self.logger.error(

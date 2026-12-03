@@ -13,7 +13,7 @@ import socket
 import subprocess
 import tempfile
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Tuple
 
@@ -51,6 +51,32 @@ _LEGACY_CIPHER_DIRECTIVE = re.compile(
 _PING_AVG_LATENCY = re.compile(r"=\s*[^/=]+/([^/]+)/", re.IGNORECASE)
 _DEFAULT_DATA_CIPHERS: tuple[str, ...] = ("AES-256-GCM", "AES-128-GCM")
 _CAP_NET_ADMIN_BIT = 1 << 12
+
+
+@dataclass(frozen=True, eq=False, slots=True)
+class OwnerToken:
+    """Opaque capability; only tokens registered by this executor are accepted."""
+
+
+@dataclass(frozen=True, slots=True)
+class ReleaseResult:
+    """Physical endpoint disposition after releasing this owner's claims."""
+
+    released: tuple[str, ...]
+    retained: tuple[str, ...]
+
+
+@dataclass(slots=True)
+class _ServiceOwner:
+    service_id: str
+    config_revision: int
+    closing: bool = False
+    closed: bool = False
+    claims: set[str] = field(default_factory=set)
+    pending_releases: set[str] = field(default_factory=set)
+    tasks: Dict[asyncio.Task, int] = field(default_factory=dict)
+    pins: Dict[str, int] = field(default_factory=dict)
+    idle: asyncio.Event = field(default_factory=asyncio.Event)
 
 
 @dataclass(slots=True)
@@ -259,6 +285,14 @@ class ConnectionExecutor(BaseExecutor):
         self.credentials_store = credentials_store or default_credentials_store
         self._connections: Dict[str, _VPNConnection] = {}
         self._connection_locks: Dict[str, asyncio.Lock] = {}
+        # Event-loop-local bookkeeping: no await occurs while modifying records.
+        self._owners: Dict[OwnerToken, _ServiceOwner] = {}
+        self._legacy_claims: set[str] = set()
+        self._active_pins: Dict[str, int] = {}
+        self._ownership_tasks: Dict[asyncio.Task, int] = {}
+        self._ownership_idle = asyncio.Event()
+        self._ownership_idle.set()
+        self._ownership_shutdown = False
         self._connection_start_timeout = 45.0
         self._fallback_dns_servers: Tuple[str, ...] = ()
         self._region_fallback_dns: Dict[str, Tuple[str, ...]] = {}
@@ -646,6 +680,23 @@ class ConnectionExecutor(BaseExecutor):
         self,
         transaction: Dict[str, Any],
         endpoint: EndpointInfo,
+        *,
+        owner: Optional[OwnerToken] = None,
+    ) -> Dict[str, Any]:
+        task = self._pin(endpoint.endpoint_id, owner)
+        if owner is None:
+            self._legacy_claims.add(endpoint.endpoint_id)
+        try:
+            return await self._perform_connection(transaction, endpoint, owner=owner)
+        finally:
+            await self._finish_operation(endpoint.endpoint_id, owner, task)
+
+    async def _perform_connection(
+        self,
+        transaction: Dict[str, Any],
+        endpoint: EndpointInfo,
+        *,
+        owner: Optional[OwnerToken],
     ) -> Dict[str, Any]:
         transaction_id = transaction.get("transaction_id", "-")
         if self.dry_run:
@@ -671,7 +722,12 @@ class ConnectionExecutor(BaseExecutor):
             return result
 
         async def _run() -> Dict[str, Any]:
-            await self._ensure_connection(endpoint)
+            if owner is None:
+                await self._ensure_connection(endpoint)
+            else:
+                # The outer request owns admission and its pin across retries.
+                # Graceful close blocks new calls, not this admitted operation.
+                await self._connect_admitted(endpoint, owner)
             result = await self._execute_connection(transaction, endpoint)
             result.setdefault("headers", {})
             return result
@@ -1015,7 +1071,173 @@ class ConnectionExecutor(BaseExecutor):
     async def inject_credentials(self, endpoint: EndpointInfo, username: str, password: str) -> None:
         self.credentials_store.set_credentials(endpoint.endpoint_id, username, password)
 
-    async def connect(self, endpoint: EndpointInfo) -> None:
+    def register_owner(self, service_id: str, config_revision: int) -> OwnerToken:
+        """Register one applied generation; close it before replacing it."""
+        if self._ownership_shutdown:
+            raise RuntimeError("Executor is shut down")
+        if not isinstance(service_id, str) or not service_id.strip():
+            raise ValueError("service_id must be non-empty")
+        if type(config_revision) is not int or config_revision < 0:
+            raise ValueError("config_revision must be a non-negative integer")
+        if any(
+            state.service_id == service_id and not state.closed
+            for state in self._owners.values()
+        ):
+            raise RuntimeError("Close the previous service generation before registering another")
+        token = OwnerToken()
+        self._owners[token] = _ServiceOwner(service_id, config_revision)
+        self._owners[token].idle.set()
+        return token
+
+    def _owner(self, owner: OwnerToken, *, require_open: bool = False) -> _ServiceOwner:
+        state = self._owners.get(owner)
+        if state is None:
+            raise ValueError("Unknown owner token")
+        if require_open and (state.closing or self._ownership_shutdown):
+            raise RuntimeError("Service owner is closing or closed")
+        return state
+
+    def _pin(self, endpoint_id: str, owner: Optional[OwnerToken]) -> asyncio.Task:
+        if self._ownership_shutdown:
+            raise RuntimeError("Executor is shut down")
+        state = self._owner(owner, require_open=True) if owner is not None else None
+        task = asyncio.current_task()
+        assert task is not None
+        self._active_pins[endpoint_id] = self._active_pins.get(endpoint_id, 0) + 1
+        self._ownership_tasks[task] = self._ownership_tasks.get(task, 0) + 1
+        self._ownership_idle.clear()
+        if state is not None:
+            state.tasks[task] = state.tasks.get(task, 0) + 1
+            state.pins[endpoint_id] = state.pins.get(endpoint_id, 0) + 1
+            state.idle.clear()
+        return task
+
+    def _unpin(self, endpoint_id: str, owner: Optional[OwnerToken], task: asyncio.Task) -> None:
+        mappings = [(self._active_pins, endpoint_id), (self._ownership_tasks, task)]
+        if owner is not None:
+            state = self._owner(owner)
+            mappings.extend(((state.tasks, task), (state.pins, endpoint_id)))
+        for mapping, key in mappings:
+            mapping[key] -= 1
+            if not mapping[key]:
+                del mapping[key]
+        if owner is not None and not state.tasks:
+            state.idle.set()
+        if not self._ownership_tasks:
+            self._ownership_idle.set()
+
+    async def _finish_operation(
+        self, endpoint_id: str, owner: Optional[OwnerToken], task: asyncio.Task
+    ) -> None:
+        state = self._owner(owner) if owner is not None else None
+        if state is not None:
+            # Publish responsibility before signalling idle: a concurrent close
+            # must find this endpoint even when its claim was already released.
+            state.pending_releases.add(endpoint_id)
+        self._unpin(endpoint_id, owner, task)
+        await self._release_unused(endpoint_id)
+        if state is not None:
+            state.pending_releases.discard(endpoint_id)
+
+    def _endpoint_in_use(self, endpoint_id: str) -> bool:
+        return (
+            endpoint_id in self._legacy_claims
+            or bool(self._active_pins.get(endpoint_id))
+            or any(endpoint_id in state.claims for state in self._owners.values())
+        )
+
+    async def _release_unused(self, endpoint_id: str) -> bool:
+        async with self._lock_for(endpoint_id):
+            if self._endpoint_in_use(endpoint_id):
+                return False
+            existing = self._connections.get(endpoint_id)
+            if existing is not None:
+                await self._terminate_tracked_connection(endpoint_id, existing)
+            return True
+
+    async def _terminate_tracked_connection(self, endpoint_id: str, connection: _VPNConnection) -> None:
+        """Caller holds the endpoint lock; cancellation must not orphan a process."""
+        cleanup = asyncio.create_task(self._terminate_connection(endpoint_id, connection))
+        cancelled = False
+        while not cleanup.done():
+            try:
+                await asyncio.shield(cleanup)
+            except asyncio.CancelledError:
+                cancelled = True
+        cleanup.result()
+        if self._connections.get(endpoint_id) is connection:
+            self._connections.pop(endpoint_id, None)
+        if cancelled:
+            raise asyncio.CancelledError
+
+    async def release_endpoint(self, owner: OwnerToken, endpoint_id: str) -> ReleaseResult:
+        """Drop only this claim; active operations and other claims retain it."""
+        state = self._owner(owner)
+        # Cleanup responsibility is not a claim: it must not retain a shared
+        # tunnel, but must survive a failed/cancelled teardown for close retry.
+        state.pending_releases.add(endpoint_id)
+        state.claims.discard(endpoint_id)
+        released = await self._release_unused(endpoint_id)
+        state.pending_releases.discard(endpoint_id)
+        return ReleaseResult((endpoint_id,) if released else (), () if released else (endpoint_id,))
+
+    async def close_owner(self, owner: OwnerToken, *, drain_timeout: float) -> ReleaseResult:
+        """Reject new work, drain, cancel overdue work, then release claims.
+
+        drain_timeout is the grace period, not a hard cleanup deadline. A task
+        suppressing cancellation must finish before its tunnel can be released.
+        """
+        if drain_timeout < 0:
+            raise ValueError("drain_timeout must be non-negative")
+        state = self._owner(owner)
+        if asyncio.current_task() in state.tasks:
+            raise RuntimeError("Cannot close an owner from its active operation")
+        state.closing = True
+        endpoints = set(state.claims) | set(state.pins) | set(state.pending_releases)
+        if state.tasks:
+            try:
+                await asyncio.wait_for(state.idle.wait(), timeout=drain_timeout)
+            except asyncio.TimeoutError:
+                pending = set(state.tasks)
+                for task in pending:
+                    task.cancel()
+                # Wait for operation cleanup, not completion of callers which
+                # may continue doing unrelated work after their request returns.
+                await state.idle.wait()
+        released, retained = [], []
+        for endpoint_id in sorted(endpoints | state.claims | state.pending_releases):
+            result = await self.release_endpoint(owner, endpoint_id)
+            released.extend(result.released)
+            retained.extend(result.retained)
+        state.closed = True
+        return ReleaseResult(tuple(released), tuple(retained))
+
+    async def connect(
+        self, endpoint: EndpointInfo, *, owner: Optional[OwnerToken] = None
+    ) -> None:
+        task = self._pin(endpoint.endpoint_id, owner)
+        try:
+            await self._connect_admitted(endpoint, owner)
+        finally:
+            await self._finish_operation(endpoint.endpoint_id, owner, task)
+
+    async def _connect_admitted(self, endpoint: EndpointInfo, owner: Optional[OwnerToken]) -> None:
+        """Reuse existing admission; never infer permission for a new public call."""
+        if self._ownership_shutdown:
+            raise RuntimeError("Executor is shut down")
+        state = self._owner(owner) if owner is not None else None
+        if state is not None and (
+            not state.tasks.get(asyncio.current_task())
+            or not state.pins.get(endpoint.endpoint_id)
+        ):
+            raise RuntimeError("Connection requires an admitted owner operation")
+        await self._connect(endpoint)
+        if state is None:
+            self._legacy_claims.add(endpoint.endpoint_id)
+        else:
+            state.claims.add(endpoint.endpoint_id)
+
+    async def _connect(self, endpoint: EndpointInfo) -> None:
         if self.dry_run:
             self.logger.debug("Dry-run connect skipped", endpoint=endpoint.endpoint_id)
             return
@@ -1072,12 +1294,21 @@ class ConnectionExecutor(BaseExecutor):
             self.logger.info("VPN connection established", endpoint=endpoint.endpoint_id)
 
     async def disconnect(self, endpoint: EndpointInfo) -> None:
+        self._legacy_claims.discard(endpoint.endpoint_id)
         lock = self._lock_for(endpoint.endpoint_id)
         async with lock:
-            existing = self._connections.pop(endpoint.endpoint_id, None)
+            # Legacy-only calls retain their destructive behavior. In mixed mode
+            # legacy callers cannot destroy another service's claim/request.
+            if any(
+                endpoint.endpoint_id in state.claims
+                or state.pins.get(endpoint.endpoint_id)
+                for state in self._owners.values()
+            ):
+                return
+            existing = self._connections.get(endpoint.endpoint_id)
             if not existing:
                 return
-            await self._terminate_connection(endpoint.endpoint_id, existing)
+            await self._terminate_tracked_connection(endpoint.endpoint_id, existing)
             self.logger.info("VPN connection terminated", endpoint=endpoint.endpoint_id)
 
     def _hydrate_connection_state(
@@ -2018,6 +2249,21 @@ class ConnectionExecutor(BaseExecutor):
         return result
 
     async def shutdown(self) -> None:
+        if asyncio.current_task() in self._ownership_tasks:
+            raise RuntimeError("Cannot shut down executor from its active operation")
+        self._ownership_shutdown = True
+        for state in self._owners.values():
+            state.closing = True
+        tasks = set(self._ownership_tasks) - {asyncio.current_task()}
+        for task in tasks:
+            task.cancel()
+        # Callers may handle operation cancellation and continue unrelated work.
+        # Only admitted operations, not their caller lifetimes, belong to us.
+        await self._ownership_idle.wait()
+        self._legacy_claims.clear()
+        for state in self._owners.values():
+            state.claims.clear()
+            state.closed = True
         endpoints = list(self._connections.keys())
         for endpoint_id in endpoints:
             endpoint_info = EndpointInfo(
@@ -2028,6 +2274,11 @@ class ConnectionExecutor(BaseExecutor):
             )
             # Reuse disconnect logic with existing handle.
             await self.disconnect(endpoint_info)
+        for state in self._owners.values():
+            state.pending_releases.clear()
+        # Preserve the legacy executor's reuse after runtime shutdown. Existing
+        # scoped tokens remain closed; a restarted service needs a fresh token.
+        self._ownership_shutdown = False
 
     async def _spawn_openvpn(
         self,

@@ -41,6 +41,9 @@ def main() -> int:
         (isolated / "regions").mkdir()
         os.environ["NEXUS_REGIONS_DIR"] = str(isolated / "regions")
         os.environ["VPN_LIBRARY_PATH"] = str(isolated / "regions")
+        # Default executor construction must not read the operator's shared
+        # temporary DNS cache while replaying synthetic runtime lifecycles.
+        os.environ["NEXUS_DNS_STATE"] = str(isolated / "dns-state.json")
         os.chdir(isolated)
         blocked: list[str] = []
         # Windows implements asyncio's self-wakeup socketpair over loopback TCP.

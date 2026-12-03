@@ -9,11 +9,11 @@ from random import Random
 from typing import Any, Deque, Dict, List, Optional
 
 from nexus.controllers.base_controller import BaseController
-from nexus.executors.connection_executor import ConnectionExecutor
+from nexus.executors.connection_executor import ConnectionExecutor, OwnerToken
 from nexus.logger import get_logger
 from nexus.runtime_config import RoleCounts
 from nexus.tracers.connection_tracer import ConnectionTracer
-from nexus.utils.async_tools import QueuePolicy
+from nexus.utils.async_tools import QueuePolicy, cancel_queued_call, serve_queued_calls
 from nexus.utils.structured_error import StructuredError, build_structured_error
 from nexus.utilities.vpn_registry import EndpointInfo, VPNRegistry
 
@@ -35,13 +35,20 @@ class ConnectionController(BaseController):
         dry_run: bool = True,
         rng: Optional[Random] = None,
         endpoint_ids: Optional[tuple[str, ...]] = None,
+        service_id: Optional[str] = None,
+        config_revision: int = 0,
     ) -> None:
         controller_name = pool_key or f"{region}:pool"
-        super().__init__(name=f"ConnectionController[{controller_name}]", queue_policy=self.queue_policy, dry_run=dry_run)
+        super().__init__(name=f"ConnectionController[{controller_name}]", queue_policy=self.queue_policy,
+                         dry_run=dry_run, cancel_payload=cancel_queued_call)
         self.region = region
         self.pool_key = controller_name
         # None retains the legacy regional pool; an explicit empty set is closed.
         self.endpoint_ids = endpoint_ids
+        self.service_id = service_id
+        self.config_revision = config_revision
+        self._owner_token: Optional[OwnerToken] = None
+        self._owner_lifecycle_lock = asyncio.Lock()
         self.vpn_registry = vpn_registry
         self.connection_executor = connection_executor
         self.connection_tracer = connection_tracer or ConnectionTracer(dry_run=dry_run)
@@ -56,53 +63,86 @@ class ConnectionController(BaseController):
         self._seed_pools()
 
     async def start(self) -> None:
-        if self._workers_started:
-            return
-        await self.connection_tracer.start()
+        async with self._owner_lifecycle_lock:
+            await self._start_workers()
 
-        async def worker() -> None:
-            while True:
-                async with self._queue.worker() as item:
-                    transaction, future = item
-                    try:
-                        result = await self._process_transaction(transaction)
-                    except Exception as exc:  # pragma: no cover - escalation
-                        if not future.done():
-                            future.set_exception(exc)
-                    else:
-                        if not future.done():
-                            future.set_result(result)
-
-        task = asyncio.create_task(
-            worker(),
-            name=f"ConnectionController-{self.pool_key}-worker",
-        )
-        self.track_task(task)
-        self._workers_started = True
-
-        if self.rotation_interval > 0:
-            rotation_task = asyncio.create_task(
-                self._rotation_loop(),
-                name=f"ConnectionController-{self.pool_key}-rotation",
+    def _register_owner(self) -> None:
+        if self.service_id is not None and self._owner_token is None:
+            self._owner_token = self.connection_executor.register_owner(
+                self.service_id, self.config_revision
             )
-            self.track_task(rotation_task)
+
+    def _execution_owner(self) -> dict:
+        if self.service_id is None:
+            return {}
+        if self._owner_token is None:
+            raise RuntimeError("Service controller must be started before dispatch")
+        return {"owner": self._owner_token}
+
+    async def _start_workers(self) -> None:
+        await super().start()
+        async with self._lifecycle_lock:
+            await super().start()
+            if self._workers_started:
+                return
+            self._register_owner()
+            await self.connection_tracer.start()
+            await super().start()
+            task = asyncio.create_task(
+                serve_queued_calls(self._queue, self._process_transaction),
+                name=f"ConnectionController-{self.pool_key}-worker",
+            )
+            self.track_task(task)
+            self._workers_started = True
+
+            if self.rotation_interval > 0:
+                rotation_task = asyncio.create_task(
+                    self._rotation_loop(),
+                    name=f"ConnectionController-{self.pool_key}-rotation",
+                )
+                self.track_task(rotation_task)
+
+    async def warm_endpoint(self, endpoint: EndpointInfo) -> None:
+        """Warm selected intent with the same capability used by request dispatch."""
+        async with self._owner_lifecycle_lock:
+            await super().start()
+            if not any(endpoint is item for item in self._candidate_endpoints()):
+                raise ValueError("Warm-up endpoint is outside current service membership")
+            self._register_owner()
+            owner = self._execution_owner()
+        await self.connection_executor.connect(endpoint, **owner)
+
+    async def _shutdown_impl(self, *, graceful: bool, timeout: float) -> None:
+        # Do not release claims on cancellation/timeout: an incomplete queue stop
+        # is not proof that admitted work has unwound. A later stop can retry.
+        await super()._shutdown_impl(graceful=graceful, timeout=timeout)
+        await asyncio.wait_for(self._owner_lifecycle_lock.acquire(), timeout)
+        try:
+            if self._owner_token is not None:
+                result = await asyncio.wait_for(
+                    self.connection_executor.close_owner(self._owner_token, drain_timeout=0),
+                    timeout,
+                )
+                self._state.details["endpoint_release"] = {
+                    "released": list(result.released), "retained": list(result.retained)
+                }
+                self._owner_token = None
+        finally:
+            self._owner_lifecycle_lock.release()
 
     async def queue_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
         await self.start()
         loop = asyncio.get_running_loop()
         future: asyncio.Future[Dict[str, Any]] = loop.create_future()
-        accepted = await self.submit((transaction, future))
-        if not accepted:
-            error = build_structured_error(
-                endpoint=None,
-                status_code=429,
-                message="Connection queue drop",
-                retry_count=0,
-                transaction_id=transaction.get("transaction_id"),
-                origin_module=self.__class__.__name__,
-            )
-            future.set_exception(RuntimeError(error.message))
-        return await future
+        self.track_future(future)
+        try:
+            accepted = await self.submit((transaction, future))
+            if not accepted:
+                raise RuntimeError("Connection queue drop")
+            return await future
+        finally:
+            if not future.done():
+                future.cancel()
 
     # ------------------------------------------------------------------
     async def _process_transaction(self, transaction: Dict[str, Any]) -> Dict[str, Any]:
@@ -171,7 +211,9 @@ class ConnectionController(BaseController):
             start_wall = datetime.now(timezone.utc)
             transaction["vpn_endpoint"] = endpoint.endpoint_id
             try:
-                result = await self.connection_executor.perform_connection(transaction, endpoint)
+                result = await self.connection_executor.perform_connection(
+                    transaction, endpoint, **self._execution_owner()
+                )
             except Exception as exc:
                 latency_ms = round((time.perf_counter() - start_perf) * 1000, 3)
                 last_error = await self._record_failure(
@@ -283,7 +325,18 @@ class ConnectionController(BaseController):
         return result.get("status") == "success" and result.get("endpoint", endpoint.endpoint_id) == endpoint.endpoint_id
 
     async def restart_or_swap_endpoint(self, endpoint: EndpointInfo) -> None:
-        if not self.connection_executor.dry_run:
+        if self.service_id is not None:
+            if self._owner_token is None:
+                raise RuntimeError("Service controller has no active owner")
+            result = await self.connection_executor.release_endpoint(
+                self._owner_token, endpoint.endpoint_id
+            )
+            self._state.details["endpoint_recovery"] = {
+                "endpoint_id": endpoint.endpoint_id,
+                "disposition": "retained" if result.retained else "released",
+                "physical_reconnect": "not_performed" if result.retained else "eligible_on_next_use",
+            }
+        elif not self.connection_executor.dry_run:
             await self.connection_executor.disconnect(endpoint)
         self.vpn_registry.update_scoring_metrics(
             endpoint.endpoint_id,
@@ -602,13 +655,13 @@ class ConnectionController(BaseController):
             "backup": [self._backup.endpoint_id] if self._backup else [],
             "discovery": [self._discovery.endpoint_id] if self._discovery else [],
         }
-        self._state.details = {
+        self._state.details.update({
             "region": self.region,
             "pool_key": self.pool_key,
             "role_counts": self.role_counts.to_dict(),
             "rotation_interval": self.rotation_interval,
             "pools": pools,
-        }
+        })
 
     def _choose_from_top(self, candidates: List[EndpointInfo]) -> EndpointInfo:
         ordered = sorted(candidates, key=lambda endpoint: endpoint.current_score, reverse=True)

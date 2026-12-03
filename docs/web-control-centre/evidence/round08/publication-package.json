@@ -1,0 +1,19 @@
+{
+  "frozen_tree": "8b77375e2e1623669f6cf726a674b4de813568c2",
+  "wheel_sha256": "cd472818bd8a4a10b35f555272b26b19bf76255db02eb5029efce75f5b7d90fd",
+  "installed_bytes": "PASS",
+  "installed_test_exit": 0,
+  "installed_test_population": [
+    "tests/test_shared_controller_lifecycle.py",
+    "tests/test_service_connection_ownership.py",
+    "tests/test_service_ownership_review.py",
+    "tests/test_lifecycle_owner_counterexamples.py",
+    "tests/test_service_queue_lifecycle.py",
+    "tests/test_service_routing.py",
+    "tests/test_service_routing_review.py",
+    "tests/test_service_connection_controller.py",
+    "tests/test_connection_controller.py"
+  ],
+  "guard_entry": "scripts/safe_pytest.py main; ROOT=frozen checkout, SRC=isolated installed target, explicit test population",
+  "scope": "isolated developer wheel; fake VPN processes/requests and listener transport; not live VPN, Linux interface or deployment acceptance"
+}

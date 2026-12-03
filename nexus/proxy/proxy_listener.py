@@ -15,7 +15,10 @@ from multidict import CIMultiDict
 
 from nexus.logger import get_logger
 from nexus.proxy.proxy_controller import ProxyController
-from nexus.utils.async_tools import AsyncQueue, BackpressureRetry, QueuePolicy
+from nexus.utils.async_tools import (
+    AsyncQueue, BackpressureRetry, QueueClosed, QueuePolicy,
+    cancel_queued_call, serve_queued_calls,
+)
 from nexus.utils.structured_error import StructuredError, build_structured_error
 
 
@@ -101,6 +104,9 @@ class ProxyListener:
         self.queue_policy = queue_policy or self.__class__.queue_policy
         self._queue = AsyncQueue(self.queue_policy, name=f"listener-{port}")
         self._workers: set[asyncio.Task[Any]] = set()
+        self._pending_futures: set[asyncio.Future[Any]] = set()
+        self._lifecycle_lock = asyncio.Lock()
+        self._stop_requests = 0
         self._app: Optional[web.Application] = None
         self._server: Optional[web.Server] = None
         self._runner: Optional[web.BaseRunner] = None
@@ -117,24 +123,100 @@ class ProxyListener:
             task.set_name(f"listener-{self.port}-dry" if value else f"listener-{self.port}")
 
     async def start(self) -> None:
-        if not self._dry_run:
-            await self._start_http_server()
-        await self._ensure_workers()
-        self.logger.info("ProxyListener started", port=self.port, dry_run=self._dry_run)
+        """Start explicitly; a pending stop wins and requires a later retry."""
+        async with self._lifecycle_lock:
+            if self._stop_requests:
+                raise QueueClosed("Listener stop is pending; retry start after stop completes")
+            if self._queue.closed:
+                if self._workers or self._runner is not None:
+                    raise RuntimeError("Listener workers or server cleanup have not stopped")
+                self._queue.reopen()
+            if not self._dry_run and self._runner is None:
+                await self._start_http_server()
+            await self._ensure_workers()
+            self.logger.info("ProxyListener started", port=self.port, dry_run=self._dry_run)
 
-    async def stop(self) -> None:
-        for task in list(self._workers):
-            task.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await task
-        self._workers.clear()
-        if self._runner:
-            await self._runner.cleanup()
-            self._runner = None
-            self._server = None
-            self._app = None
-            self._site = None
-        self.logger.info("ProxyListener stopped", port=self.port)
+    async def stop(self, *, graceful: bool = False, timeout: float = 5.0) -> None:
+        """Close admission; drain within the budget or cancel accepted requests.
+
+        Each drain/worker/server phase is bounded by timeout. Restart is explicit
+        via start(), never an incidental request received after stop().
+        Caller cancellation is deferred through cleanup; cleanup failures take
+        precedence. A timeout retains workers/server state for a later stop.
+        """
+        if timeout <= 0:
+            raise ValueError("stop timeout must be positive")
+        self._stop_requests += 1
+        self._queue.close()
+        # The caller may abandon stop, but must not abandon its cleanup task.
+        cleanup = asyncio.create_task(
+            self._stop_impl(graceful=graceful, timeout=timeout),
+            name=f"listener-{self.port}-stop",
+        )
+        cancelled = False
+        try:
+            while not cleanup.done():
+                try:
+                    await asyncio.shield(cleanup)
+                except asyncio.CancelledError:
+                    cancelled = True
+                except Exception:
+                    break
+            cleanup.result()
+            if cancelled:
+                raise asyncio.CancelledError
+        finally:
+            self._stop_requests -= 1
+
+    async def _stop_impl(self, *, graceful: bool, timeout: float) -> None:
+        """Owned teardown; stop keeps admission closed until this task exits."""
+
+        def cancel_pending() -> None:
+            for item in self._queue.take_pending():
+                cancel_queued_call(item)
+            for future in tuple(self._pending_futures):
+                future.cancel()
+
+        try:
+            await asyncio.wait_for(self._lifecycle_lock.acquire(), timeout)
+        except BaseException:
+            cancel_pending()
+            for task in tuple(self._workers):
+                task.cancel()
+            raise
+        try:
+            cancelled = False
+            if graceful:
+                try:
+                    await asyncio.wait_for(self._queue.join(), timeout)
+                except asyncio.TimeoutError:
+                    self.logger.warning("Listener drain timed out; cancelling", port=self.port)
+                except asyncio.CancelledError:
+                    cancelled = True
+            cancel_pending()
+            tasks = tuple(self._workers)
+            for task in tasks:
+                task.cancel()
+            if tasks:
+                done, pending = await asyncio.wait(tasks, timeout=timeout)
+                await asyncio.gather(*done, return_exceptions=True)
+                if pending:
+                    raise asyncio.TimeoutError("Listener workers did not stop")
+            self._workers.clear()
+            await asyncio.wait_for(self._queue.join(), timeout)
+            if self._site:
+                await asyncio.wait_for(self._site.stop(), timeout)
+            if self._runner:
+                await asyncio.wait_for(self._runner.cleanup(), timeout)
+                self._runner = None
+                self._server = None
+                self._app = None
+                self._site = None
+            self.logger.info("ProxyListener stopped", port=self.port)
+            if cancelled:
+                raise asyncio.CancelledError
+        finally:
+            self._lifecycle_lock.release()
 
     async def _start_http_server(self) -> None:
         # Use the low-level web.Server so that aiohttp will dispatch CONNECT
@@ -148,24 +230,16 @@ class ProxyListener:
         await self._site.start()
 
     async def _ensure_workers(self) -> None:
+        if self._queue.closed:
+            raise QueueClosed("Listener is stopped; start required")
         if self._workers:
             return
 
-        async def worker_loop() -> None:
-            while True:
-                async with self._queue.worker() as item:
-                    raw_request, future = item
-                    try:
-                        response_bytes = await self._process(raw_request)
-                    except Exception as exc:  # pragma: no cover - error path
-                        if not future.done():
-                            future.set_exception(exc)
-                    else:
-                        if not future.done():
-                            future.set_result(response_bytes)
-
         for _ in range(self.queue_policy.concurrency):
-            task = asyncio.create_task(worker_loop(), name=f"listener-worker-{self.port}")
+            task = asyncio.create_task(
+                serve_queued_calls(self._queue, self._process),
+                name=f"listener-worker-{self.port}",
+            )
             self._workers.add(task)
             task.add_done_callback(self._workers.discard)
 
@@ -197,6 +271,8 @@ class ProxyListener:
         return await self.send_response(response_bytes)
 
     async def _handle_connect(self, request: web.Request) -> web.StreamResponse:
+        if self._queue.closed:
+            raise web.HTTPServiceUnavailable(reason="Proxy listener is stopped")
         if self.controller.requires_scoped_connect(self.port):
             raise web.HTTPServiceUnavailable(
                 reason="VPN-bound CONNECT is not yet qualified for selected endpoints"
@@ -481,31 +557,30 @@ class ProxyListener:
     async def on_request_received(self, raw_request: Dict[str, Any]) -> bytes:
         loop = asyncio.get_running_loop()
         future: asyncio.Future[bytes] = loop.create_future()
+        self._pending_futures.add(future)
+        future.add_done_callback(self._pending_futures.discard)
         try:
-            accepted = await self._queue.put((raw_request, future))
-        except BackpressureRetry:
-            error = build_structured_error(
-                endpoint=None,
-                status_code=503,
-                message="Proxy queue saturated",
-                retry_count=0,
-                transaction_id=None,
-                origin_module=self.__class__.__name__,
-            )
-            self.logger.warning("Proxy queue saturated", port=self.port)
-            return self._error_response(error)
-        if not accepted:
-            error = build_structured_error(
-                endpoint=None,
-                status_code=503,
-                message="Proxy queue drop",
-                retry_count=0,
-                transaction_id=None,
-                origin_module=self.__class__.__name__,
-            )
-            self.logger.warning("Proxy queue dropped request", port=self.port)
-            return self._error_response(error)
-        return await future
+            try:
+                accepted = await self._queue.put((raw_request, future))
+                message = "Proxy queue drop"
+            except (BackpressureRetry, QueueClosed) as exc:
+                accepted = False
+                message = "Proxy listener stopped" if isinstance(exc, QueueClosed) else "Proxy queue saturated"
+            if not accepted:
+                error = build_structured_error(
+                    endpoint=None,
+                    status_code=503,
+                    message=message,
+                    retry_count=0,
+                    transaction_id=None,
+                    origin_module=self.__class__.__name__,
+                )
+                self.logger.warning(message, port=self.port)
+                return self._error_response(error)
+            return await future
+        finally:
+            if not future.done():
+                future.cancel()
 
     async def _process(self, raw_request: Dict[str, Any]) -> bytes:
         self.logger.debug(

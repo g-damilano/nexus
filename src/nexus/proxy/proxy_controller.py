@@ -41,6 +41,7 @@ class ProxyController(BaseController):
         port_redistribution: Optional[Dict[int, Iterable[int]]] = None,
         vpn_pool_roles: Optional[Dict[str, RegionRoleSettings]] = None,
         services: Optional[Dict[int, ServiceConfig]] = None,
+        service_controllers: Optional[Dict[str, ConnectionController]] = None,
         ingress_port: Optional[int] = None,
         redistribution_selector: Optional[Callable[[Sequence[int]], int]] = None,
         dry_run: bool = True,
@@ -56,6 +57,9 @@ class ProxyController(BaseController):
         self.transaction_tracer = transaction_tracer or TransactionTracer(dry_run=dry_run)
         self._connection_tracer_factory = connection_tracer_factory
         self._connection_controllers: Dict[str, ConnectionController] = {}
+        # The runtime shares explicit service controllers across ingress paths,
+        # including redistribution. Legacy regional caches remain local.
+        self._service_controllers = service_controllers if service_controllers is not None else {}
         self._port_redistribution: Dict[int, Sequence[int]] = {
             int(ingress): tuple(int(port) for port in targets)
             for ingress, targets in (port_redistribution or PROXY_PORT_REDISTRIBUTION).items()
@@ -283,6 +287,16 @@ class ProxyController(BaseController):
         role_counts, rotation_interval, policy_region = self._resolve_role_settings(region, port_hint)
         controller_key = self._controller_key(region, port_hint)
         controller = self._connection_controllers.get(controller_key)
+        if controller is None and service is not None:
+            controller = self._service_controllers.get(service.service_id)
+            if controller is not None:
+                if (
+                    controller.connection_executor is not self.connection_executor
+                    or controller.config_revision != service.desired_revision
+                    or controller.endpoint_ids != service.endpoint_ids
+                ):
+                    raise RuntimeError("Service controller generation does not match configuration")
+                self._connection_controllers[controller_key] = controller
         if controller is None:
             tracer_key = f"service:{service.service_id}" if service is not None else region
             tracer = self._connection_tracer_factory(tracer_key) if self._connection_tracer_factory else None
@@ -295,9 +309,13 @@ class ProxyController(BaseController):
                 role_counts=role_counts,
                 rotation_interval=rotation_interval,
                 endpoint_ids=service.endpoint_ids if service is not None else None,
+                service_id=service.service_id if service is not None else None,
+                config_revision=service.desired_revision if service is not None else 0,
                 dry_run=self.dry_run,
             )
             self._connection_controllers[controller_key] = controller
+            if service is not None:
+                self._service_controllers[service.service_id] = controller
             self._controller_metadata[controller_key] = {
                 "region": region,
                 "port": port_hint,
