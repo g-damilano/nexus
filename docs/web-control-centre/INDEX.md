@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**First-access complete-dialog blocker:** [actual form and graphical-entry replay](first-access-dialog-v1.md).
+Six of seven complete-form cases pass, but busy Read delayed100ms Cancel
+until2021ms. `HOLD_BUSY_CANCEL`; idle60.10s timeout does not prove busy deadline.
+Real-token lab remains closed. Cancellable off-UI repair is the next bounded unit;
+early security PASS does not qualify message scheduling.
+
 **Protected first-access security subset:** [early integration](first-access-security-integration-20261203.md).
 Clipboard-free native candidate, private bounded read and exact-owned authority
 pass scoped independent synthetic tests. Complete GUI/shortcut, real token
