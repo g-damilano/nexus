@@ -1,0 +1,192 @@
+--- a/tests/test_namespace_probe_review.py
++++ b/tests/test_namespace_probe_review.py
+@@ -96,136 +96,53 @@
+-    """Replace originals after real private-bundle validation, before connect."""
+-    from nexus.executors import connection_executor
+-    from nexus.utilities.profile_inventory import ProfileInventory
+-
+-    endpoint, record, approved, dependency, request = profile_request(tmp_path)
+-    consumed, private_paths, replaced = [], [], []
+-    inspect = ProfileInventory.inspect
+-
+-    def inspect_then_replace(inventory, selected):
+-        result = inspect(inventory, selected)
+-        if selected.ovpn_path != endpoint.ovpn_path:
+-            assert result.status == "static_valid"
+-            assert result.evidence_sha256 == record.evidence_sha256
+-            endpoint.ovpn_path.write_text(
+-                "client\nscript-security 2\nup unexpected-command\n", encoding="utf-8")
+-            dependency.write_bytes(b"UNAPPROVED REPLACEMENT KEY")
+-            replaced.append(True)
+-        return result
+-
+-    class Executor:
+-        def __init__(self, **kwargs):
+-            pass
+-
+-        async def connect(self, selected):
+-            assert replaced == [True]
+-            assert selected.ovpn_path != endpoint.ovpn_path
+-            consumed.append((selected.ovpn_path.read_bytes(),
+-                             (selected.ovpn_path.parent / "material/client.key").read_bytes()))
+-            private_paths.append(selected.ovpn_path)
+-            raise RuntimeError("offline-stop-before-any-process")
+-
+-        async def shutdown(self):
+-            pass
+-
+-    monkeypatch.setattr(ProfileInventory, "inspect", inspect_then_replace)
+-    monkeypatch.setattr(connection_executor, "ConnectionExecutor", Executor)
+-    monkeypatch.setattr(worker, "_isolated", lambda _: True)
+-    with pytest.raises(RuntimeError, match="offline-stop"):
+-        asyncio.run(worker._run(request, lambda _: None))
+-    assert consumed == [(approved, b"SYNTHETIC PRIVATE KEY")]
+-    assert all(not path.exists() for path in private_paths)
+-
+-
+-def profile_request(tmp_path):
+-    """Use actual registry dataclasses and inventory hashes, not invented proof."""
+-    from nexus.utilities.profile_inventory import ProfileInventory
+-    from nexus.utilities.vpn_registry import VPNRegistry
+-
+-    root = tmp_path / "profiles"
+-    region = root / "Unclassified"
+-    material = region / "material"
+-    material.mkdir(parents=True)
+-    (material / "ca.pem").write_bytes(b"SYNTHETIC CA")
+-    (material / "client.pem").write_bytes(b"SYNTHETIC CERTIFICATE")
+-    dependency = material / "client.key"
+-    dependency.write_bytes(b"SYNTHETIC PRIVATE KEY")
+-    approved = (b"client\ndev tun\nproto udp\nremote vpn.example.invalid 1194\n"
+-                b"ca material/ca.pem\ncert material/client.pem\n"
+-                b"key material/client.key\nauth-user-pass\n")
+-    profile = region / "endpoint.ovpn"
+-    profile.write_bytes(approved)
+-    registry = VPNRegistry(regions_dir=root, dry_run=True)
+-    endpoint, = registry.get_endpoints("*", ordered=False)
+-    record = ProfileInventory(registry, allow_managed_auth=True).inspect(endpoint)
+-    assert record.status == "static_valid"
+-    assert len(record.dependencies) == 3
+-    request = {
+-        "namespace_identity": [1, 2], "expires_at": time.time() + 60,
+-        "destination": vars(driver(tmp_path).destination),
+-        "profiles_path": str(root), "endpoint_id": endpoint.endpoint_id,
+-        "profile_fingerprint": record.evidence_sha256,
+-        "credentials": ["synthetic-user", "synthetic-password"],
+-        "nonce": "synthetic-nonce",
+-    }
+-    return endpoint, record, approved, dependency, request
+-
+-
+-@pytest.mark.parametrize("change", ["profile", "dependency"])
+-def test_precopy_hash_mutation_rejected_before_executor(monkeypatch, tmp_path, change):
+-    from nexus.executors import connection_executor
+-
+-    endpoint, _record, _approved, dependency, request = profile_request(tmp_path)
+-    freeze = worker._freeze_profile
+-    constructed = []
+-
+-    def mutate_then_freeze(*args):
+-        path = endpoint.ovpn_path if change == "profile" else dependency
+-        path.write_bytes(b"UNAPPROVED REPLACEMENT")
+-        return freeze(*args)
+-
+-    class Executor:
+-        def __init__(self, **kwargs):
+-            constructed.append(True)
+-            raise AssertionError("Executor must not receive changed source")
+-
+-    monkeypatch.setattr(worker, "_freeze_profile", mutate_then_freeze)
+-    monkeypatch.setattr(worker, "_isolated", lambda _: True)
+-    monkeypatch.setattr(connection_executor, "ConnectionExecutor", Executor)
+-    with pytest.raises(ValueError, match="probe_profile_changed"):
+-        asyncio.run(worker._run(request, lambda _: None))
+-    assert constructed == []
+-
+-
+-def test_worker_connect_cancellation_shuts_down_and_removes_private_bundle(monkeypatch, tmp_path):
+-    from nexus.executors import connection_executor
+-
+-    _endpoint, _record, _approved, _dependency, request = profile_request(tmp_path)
+-    private_paths, calls, replies = [], [], []
+-
+-    async def exercise():
+-        entered = asyncio.Event()
+-
+-        class Executor:
+-            def __init__(self, **kwargs):
+-                pass
+-
+-            async def connect(self, selected):
+-                private_paths.append(selected.ovpn_path)
+-                entered.set()
+-                await asyncio.Future()
+-
+-            async def shutdown(self):
+-                calls.append("shutdown")
+-
+-        monkeypatch.setattr(connection_executor, "ConnectionExecutor", Executor)
+-        monkeypatch.setattr(worker, "_isolated", lambda _: True)
+-        task = asyncio.create_task(worker._run(request, replies.append))
+-        await entered.wait()
+-        task.cancel()
+-        with pytest.raises(asyncio.CancelledError):
+-            await task
+-
+-    asyncio.run(exercise())
+-    assert calls == ["shutdown"]
+-    assert replies == []
+-    assert len(private_paths) == 1 and not private_paths[0].exists()
++    """Deterministically place a concurrent edit between inventory and connect."""
++    from nexus.executors import connection_executor
++    from nexus.utilities import profile_inventory, vpn_registry
++
++    profile = tmp_path / "endpoint.ovpn"
++    approved = "client\n"
++    changed = "client\nscript-security 2\nup unexpected-command\n"
++    profile.write_text(approved, encoding="utf-8")
++    endpoint = SimpleNamespace(endpoint_id="endpoint", ovpn_path=profile)
++    consumed = []
++
++    class Registry:
++        def __init__(self, **kwargs):
++            pass
++
++        def get_endpoints(self, *args, **kwargs):
++            return [endpoint]
++
++    class Inventory:
++        def __init__(self, *args, **kwargs):
++            pass
++
++        def inspect(self, selected):
++            # The read was valid; another writer replaces the bytes immediately.
++            assert selected.ovpn_path.read_text(encoding="utf-8") == approved
++            selected.ovpn_path.write_text(changed, encoding="utf-8")
++            return SimpleNamespace(status="static_valid", evidence_sha256="approved")
++
++    class Executor:
++        def __init__(self, **kwargs):
++            pass
++
++        async def connect(self, selected):
++            consumed.append(selected.ovpn_path.read_text(encoding="utf-8"))
++            raise RuntimeError("offline-stop-before-any-process")
++
++        async def shutdown(self):
++            pass
++
++    monkeypatch.setattr(vpn_registry, "VPNRegistry", Registry)
++    monkeypatch.setattr(profile_inventory, "ProfileInventory", Inventory)
++    monkeypatch.setattr(connection_executor, "ConnectionExecutor", Executor)
++    monkeypatch.setattr(worker, "_isolated", lambda _: True)
++    request = {
++        "namespace_identity": [1, 2], "expires_at": time.time() + 60,
++        "destination": vars(driver(tmp_path).destination),
++        "profiles_path": str(tmp_path), "endpoint_id": "endpoint",
++        "profile_fingerprint": "approved", "credentials": ["synthetic-user", "synthetic-password"],
++        "nonce": "synthetic-nonce",
++    }
++    with pytest.raises(RuntimeError, match="offline-stop"):
++        asyncio.run(worker._run(request, lambda _: None))
++    assert consumed == [approved], "Executor consumed unapproved profile bytes"

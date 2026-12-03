@@ -1,0 +1,66 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_______________ test_spawn_uses_refreshed_not_superseded_permit _______________
+<repo>\tests\test_namespace_probe_review.py:52: in test_spawn_uses_refreshed_not_superseded_permit
+    asyncio.run(exercise())
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+<repo>\tests\test_namespace_probe_review.py:50: in exercise
+    assert captured == [permits[1]]
+E   AssertionError: assert [NamespacePer...horized=True)] == [NamespacePer...horized=True)]
+E     
+E     At index 0 diff: NamespacePermit(target=ProbeTarget(intent=ServiceIntent(service_id='service', configuration_revision='configuration', desired_revision=1, port=8080, endpoint_ids=('endpoint',), region='*'), endpoint_id='endpoint', profile_fingerprint='approved', account_revision='account', environment_revision='environment', started_at=100.0), namespace_identity=(1, 2), expires_at=300.0, authorized=True) != NamespacePermit(target=ProbeTarget(intent=ServiceIntent(service_id='service', configuration_revision='configuration', desired_revision=1, port=8080, endpoint_ids=('e...
+E     
+E     ...Full output truncated, use '-vv' to show
+__________________ test_cleanup_rejects_residual_ipv6_route ___________________
+<repo>\tests\test_namespace_probe_review.py:83: in test_cleanup_rejects_residual_ipv6_route
+    asyncio.run(exercise())
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+<repo>\tests\test_namespace_probe_review.py:81: in exercise
+    assert receipt.complete is False, f"Residual IPv6 route missed; inspected {inspected}"
+E   AssertionError: Residual IPv6 route missed; inspected [('netns', 'pids', 'nexus-probe-review'), ('-n', 'nexus-probe-review', '-j', 'link', 'show'), ('-n', 'nexus-probe-review', '-j', 'route', 'show', 'table', 'all'), ('netns', 'pids', 'nexus-probe-review'), ('-n', 'nexus-probe-review', '-j', 'link', 'show'), ('-n', 'nexus-probe-review', '-j', 'route', 'show', 'table', 'all')]
+E   assert True is False
+E    +  where True = ProbeCleanup(target=ProbeTarget(intent=ServiceIntent(service_id='service', configuration_revision='configuration', des...ngerprint='approved', account_revision='account', environment_revision='environment', started_at=100.0), complete=True).complete
+_____________ test_dns_rejects_truncated_declared_answer_section ______________
+<repo>\tests\test_namespace_probe_review.py:92: in test_dns_rejects_truncated_declared_answer_section
+    assert worker._dns_answer(packet, 123, "example.test", "192.0.2.80") is False
+E   AssertionError: assert True is False
+E    +  where True = <function _dns_answer at 0x0000024837F3F7E0>(b'\x00{\x81\x80\x00\x01\x00\x02\x00\x00\x00\x00\x07example\x04test\x00\x00\x01\x00\x01\xc0\x0c\x00\x01\x00\x01\x00\x00\x00<\x00\x04\xc0\x00\x02P', 123, 'example.test', '192.0.2.80')
+E    +    where <function _dns_answer at 0x0000024837F3F7E0> = worker._dns_answer
+____________ test_profile_changed_after_inspection_is_not_consumed ____________
+<repo>\tests\test_namespace_probe_review.py:148: in test_profile_changed_after_inspection_is_not_consumed
+    assert consumed == [approved], "Executor consumed unapproved profile bytes"
+E   AssertionError: Executor consumed unapproved profile bytes
+E   assert ['client\nscr...ed-command\n'] == ['client\n']
+E     
+E     At index 0 diff: 'client\nscript-security 2\nup unexpected-command\n' != 'client\n'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED <repo>\tests\test_namespace_probe_review.py::test_spawn_uses_refreshed_not_superseded_permit
+FAILED <repo>\tests\test_namespace_probe_review.py::test_cleanup_rejects_residual_ipv6_route
+FAILED <repo>\tests\test_namespace_probe_review.py::test_dns_rejects_truncated_declared_answer_section
+FAILED <repo>\tests\test_namespace_probe_review.py::test_profile_changed_after_inspection_is_not_consumed
+4 failed in 5.89s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

@@ -1,0 +1,22 @@
+{
+  "purpose": "Replay recoverability only; not a new product review or platform acceptance.",
+  "test_path": "tests/test_namespace_probe_review.py",
+  "encoding": "UTF-8 without BOM, LF line endings, final LF",
+  "current_test_sha256": "d847f12db3b412b7508988cfeea69aadc7a436a4b2f3dc405571ad06c4edf281",
+  "original_test_sha256": "8ae4b36fa73ad9f6f88e1e42d45e81dc71c39f947b15342baef328def314d91f",
+  "original_test_lines": 148,
+  "original_test_cases": 4,
+  "current_test_cases": 7,
+  "reverse_patch": "review-before.reverse.patch",
+  "reverse_patch_sha256": "2eae5e9ba9685ba3bc51df53abf35d977b33f6e8763c23196d3e75aafe97a5c0",
+  "direction": "Current seven-case test source to original four-case source; first three tests unchanged.",
+  "apply_command": "git -c core.autocrlf=false -c core.safecrlf=false apply --unidiff-zero <absolute-path-to-review-before.reverse.patch>",
+  "verification": {
+    "scope": "Disposable directory under operator-approved temporary storage; only git apply ran, no test or production execution.",
+    "check_then_apply": "PASS",
+    "restored_bytes_match_reconstructed_original": "PASS",
+    "reverse_apply_restores_current_bytes_exactly": "PASS",
+    "existing_test_file_unchanged": "PASS"
+  },
+  "qualification_hold": "Worker shutdown exception/cancellation can skip local bundle cleanup. Parent-owned removal remains conditional on confirmed namespace cleanup. Linux/native execution and acceptance remain unqualified."
+}

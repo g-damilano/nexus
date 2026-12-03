@@ -1,0 +1,116 @@
+--- a/src/nexus/management/namespace_probe.py
++++ b/src/nexus/management/namespace_probe.py
+@@ -54,2 +54 @@
+-            if (address.is_unspecified or address.is_multicast or address.is_loopback
+-                    or int(address) == 0xFFFFFFFF):
++            if address.is_unspecified or address.is_multicast or address.is_loopback:
+@@ -156,4 +155 @@
+-        for command in (("link", "show"), ("address", "show"),
+-                        ("-4", "route", "show", "table", "all"),
+-                        ("-6", "route", "show", "table", "all"),
+-                        ("-4", "rule", "show"), ("-6", "rule", "show")):
++        for command in (("link", "show"), ("route", "show", "table", "all")):
+@@ -180 +176 @@
+-            permit = self._authorize(target, identity)
++            self._authorize(target, identity)
+@@ -261,3 +256,0 @@
+-        self.driver._authorize(self.target, self.identity)
+-        if self.driver._namespace_identity() != self.identity:
+-            raise NamespaceProbeError("namespace_identity_changed")
+@@ -306 +298,0 @@
+-                self.driver._inspections.clear()
+--- a/src/nexus/management/namespace_worker.py
++++ b/src/nexus/management/namespace_worker.py
+@@ -11,3 +10,0 @@
+-from contextlib import chdir
+-from dataclasses import replace
+-from hashlib import sha256
+@@ -18 +14,0 @@
+-from pathlib import Path
+@@ -122 +118 @@
+-    tx, flags, questions, answers, authority, additional = struct.unpack("!6H", packet[:12])
++    tx, flags, questions, answers, _, _ = struct.unpack("!6H", packet[:12])
+@@ -129,17 +125,11 @@
+-    if answers + authority + additional > 128:
+-        return False
+-    matched = False
+-    try:
+-        for index in range(answers + authority + additional):
+-            name, offset = _dns_name(packet, offset)
+-            kind, klass, _, size = struct.unpack("!HHIH", packet[offset:offset + 10])
+-            offset += 10
+-            if offset + size > len(packet):
+-                return False
+-            if (index < answers and name == hostname.lower() and kind == klass == 1 and size == 4
+-                    and packet[offset:offset + 4] == ipaddress.IPv4Address(address).packed):
+-                matched = True
+-            offset += size
+-    except (ValueError, struct.error, UnicodeError):
+-        return False
+-    return matched and offset == len(packet)
++    for _ in range(answers):
++        name, offset = _dns_name(packet, offset)
++        kind, klass, _, size = struct.unpack("!HHIH", packet[offset:offset + 10])
++        offset += 10
++        if offset + size > len(packet):
++            return False
++        if (name == hostname.lower() and kind == klass == 1 and size == 4
++                and packet[offset:offset + 4] == ipaddress.IPv4Address(address).packed):
++            return True
++        offset += size
++    return False
+@@ -181,26 +170,0 @@
+-
+-
+-def _freeze_profile(inventory, endpoint, record, directory):
+-    """Copy approved profile/dependency bytes; execute only that private bundle."""
+-    from nexus.utilities.profile_inventory import ProfileInventory
+-    from nexus.utilities.vpn_registry import VPNRegistry
+-    root = inventory.registry.regions_dir.absolute()
+-    relative = endpoint.ovpn_path.absolute().relative_to(root)
+-    files = [(relative, record.profile_sha256)]
+-    files.extend((Path(dep.relative_path), dep.sha256) for dep in record.dependencies)
+-    destination = Path(directory)
+-    for name, expected in files:
+-        data = inventory._read(root / name)
+-        if sha256(data).hexdigest() != expected:
+-            raise ValueError("probe_profile_changed")
+-        path = destination / name
+-        path.parent.mkdir(parents=True, exist_ok=True)
+-        with path.open("xb") as stream:
+-            stream.write(data)
+-        path.chmod(0o400)
+-    selected = replace(endpoint, ovpn_path=destination / relative)
+-    copied = ProfileInventory(VPNRegistry(regions_dir=destination, dry_run=True),
+-                              allow_managed_auth=True).inspect(selected)
+-    if copied.status != "static_valid" or copied.evidence_sha256 != record.evidence_sha256:
+-        raise ValueError("probe_profile_changed")
+-    return selected
+@@ -238,2 +202,6 @@
+-    bundle = tempfile.TemporaryDirectory(prefix="nexus-probe-profiles-")
+-    executor = None
++    store = CredentialsStore(dry_run=False)
++    store.set_credentials(endpoint.endpoint_id, *credentials)
++    # Only this verified child namespace may accept a pushed default route.
++    # The canonical runtime's host-safe default is unchanged.
++    executor = ConnectionExecutor(credentials_store=store, dry_run=False,
++                                  ignore_redirect_gateway=False)
+@@ -242,7 +209,0 @@
+-        selected = _freeze_profile(inventory, endpoint, record, bundle.name)
+-        store = CredentialsStore(dry_run=False)
+-        store.set_credentials(endpoint.endpoint_id, *credentials)
+-        # Pushed defaults are permitted ONLY inside the verified child netns.
+-        # The canonical runtime's host-safe default is unchanged.
+-        executor = ConnectionExecutor(credentials_store=store, dry_run=False,
+-                                      ignore_redirect_gateway=False)
+@@ -250,4 +211 @@
+-        # OpenVPN resolves relative certificate paths from its process cwd.
+-        # Only the short-lived worker changes cwd; the main runtime never does.
+-        with chdir(selected.ovpn_path.parent):
+-            await executor.connect(selected)
++        await executor.connect(endpoint)
+@@ -277,3 +235 @@
+-        if executor is not None:
+-            await executor.shutdown()
+-        bundle.cleanup()
++        await executor.shutdown()

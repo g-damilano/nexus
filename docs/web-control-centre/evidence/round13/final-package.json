@@ -1,0 +1,40 @@
+{
+  "frozen_tree": "a82879f78c20c59b427286754f0c659364fc3f5f",
+  "wheel_sha256": "ca3cd0cb17be98d11c8c88a4ba7a8b8462d4f4aa06962392c2508ac6e060587c",
+  "package_files": 75,
+  "mirror_pairs": 75,
+  "source_manifest_inputs": 161,
+  "raw_Git_frozen_wheel_installed_bytes": "PASS; exact bytes, no newline conversion",
+  "installed_test_population": [
+    "tests/test_managed_credential_profiles.py",
+    "tests/test_management_credential_onboarding_http.py",
+    "tests/test_qualification_acquisition.py",
+    "tests/test_qualification_review.py",
+    "tests/test_credential_qualification_integration.py",
+    "tests/test_management_integration.py",
+    "tests/test_management_accounts.py",
+    "tests/test_management_accounts_http.py",
+    "tests/test_management_accounts_integration.py",
+    "tests/test_managed_service_control.py",
+    "tests/test_managed_service_control_integration.py",
+    "tests/test_managed_runtime_adapter.py",
+    "tests/test_management_service_control_http.py",
+    "tests/test_management_server.py",
+    "tests/test_management_security_review.py",
+    "tests/test_management_visual_contract.py",
+    "tests/test_namespace_probe.py",
+    "tests/test_namespace_probe_review.py"
+  ],
+  "installed_test_exit": 0,
+  "unchanged_static_asset_blobs": {
+    "src/nexus/management/static/app.js": "a5c4095e7efbe3d884fa3f532a7094a0f8a22cb3",
+    "src/nexus/management/static/components.css": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+    "src/nexus/management/static/icons.svg": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+    "src/nexus/management/static/index.html": "c6d24ff77818aa666e5a579f0416701a488c0542",
+    "src/nexus/management/static/nexus-mark.svg": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+    "src/nexus/management/static/style.css": "c51b30e5ff9da87456b4c29524c4ee5dbded86e6",
+    "src/nexus/management/static/tokens.css": "b6857fdc7da4acc1f7a28007498404b3883b61ca"
+  },
+  "browser_replay": "not repeated; no UI assets changed, prior round12 browser evidence retained without new credit",
+  "scope": "concrete Linux driver code packaged; all process/namespace/socket operations replaced; actual Linux/kernel/OpenVPN/isolation and privileged deployment NOT_RUN"
+}

@@ -1,0 +1,14 @@
+{
+  "reconstruction": "PASS",
+  "expected_sha256": {
+    "src/nexus/management/namespace_probe.py": "6491401530cdc90876e21bb467c36c399e35150c99ab855b994a11594e6e6ee2",
+    "src/nexus/management/namespace_worker.py": "304e6ddb3c9c7f3871a1dfa9558e64ce0ba895b81b10375579965e6de1e0a917"
+  },
+  "observed_sha256": {
+    "src/nexus/management/namespace_probe.py": "6491401530cdc90876e21bb467c36c399e35150c99ab855b994a11594e6e6ee2",
+    "src/nexus/management/namespace_worker.py": "304e6ddb3c9c7f3871a1dfa9558e64ce0ba895b81b10375579965e6de1e0a917"
+  },
+  "patch_sha256": "3fc462e986a5c20b99f4c7088fc98a0aae3cee927665ac3019784ef48d3de5a4",
+  "command": "git -c core.autocrlf=false -c core.eol=lf apply --unidiff-zero candidate-before.reverse.patch",
+  "scope": "disposable source reconstruction only; failed candidate not executed here"
+}
