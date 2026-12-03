@@ -1,0 +1,175 @@
+{
+  "outcome": "PASS_SCOPED_MINIMUM_ACTUAL_FIRST_ACCESS_IO",
+  "source_commit": "d3d8708705aecf8cf7a5df238b737c33cd9c0d45",
+  "source_sha256": {
+    "FirstAccess.ps1": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f",
+    "NativeFirstAccess.cs": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e",
+    "New-FirstAccessCandidate.ps1": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf",
+    "LaunchFirstAccess.vbs": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e",
+    "Manage-NexusManagementCandidate.ps1": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "Start-NexusManagementCandidate.ps1": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "private_source_snapshot": "G:\\NexusQualification\\first-access-actual-private-v1\\source",
+  "qualifier_inputs_sha256": {
+    "freeze_inputs.py": "6efba71b9c64b8c91ded2021f2391186b1ad9334ef7127348a2ed34ba5b0cbaf",
+    "qualify_actual.ps1": "4ddbedf52bc17cc6c3b167ac8350f1bfe8d51c75985a9c44b835bb3617c95f02",
+    "ActualIoQualifier.cs": "7997279a5b91b46712fcfba25ec4581e6c5c0aed10c8f3f1af4edb4370e6df47"
+  },
+  "final_verifier_sha256": "7aff10180d91e30017ba2deb6a40f909bb9a0cb6c1a4a2bbd3246f3644a8b41e",
+  "image": "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f",
+  "ui_lineage": "Old stage02/975, not latest UI; no retarget/build/pull",
+  "port": 18792,
+  "g_storage_and_local_prerequisites_passed": true,
+  "private_g_root_owner_only": true,
+  "actual_fresh_creates": {
+    "container": 1,
+    "volume": 1,
+    "network": 1
+  },
+  "stateful_calls": {
+    "fresh_start": 1,
+    "final_stop": 1,
+    "helper": 0
+  },
+  "helper_zero_state_call_basis": "Exact immutable worker permits inspect/version plus fixed private exec; no state-call path. No OS-wide process trace claimed.",
+  "actual_cases": [
+    {
+      "case": "positive",
+      "initial_empty": true,
+      "masked_presented": true,
+      "unavailable_after_consumption": false,
+      "read_attempts": 1,
+      "one_shot": true,
+      "same_boot_before_after": true,
+      "cleared_remasked_disposed": true,
+      "worker_and_private_child_drained": true,
+      "actual_browser_calls": 0
+    },
+    {
+      "case": "consumed",
+      "initial_empty": true,
+      "masked_presented": false,
+      "unavailable_after_consumption": true,
+      "read_attempts": 1,
+      "one_shot": true,
+      "same_boot_before_after": true,
+      "cleared_remasked_disposed": true,
+      "worker_and_private_child_drained": true,
+      "actual_browser_calls": 0
+    }
+  ],
+  "separate_canonical_qualifier": {
+    "login200_authenticated": true,
+    "session_csrf_origin_protected_get200": true,
+    "original_code_reuse401": true,
+    "http_counts": {
+      "login_post": 2,
+      "protected_get": 1
+    },
+    "gui_helper_login_calls": 0,
+    "raw_token_session_export": false,
+    "code_access": "Only production private pipe -> actual masked control -> private C# qualifier method locals; no PowerShell secret getter or host file"
+  },
+  "protected_state_equal": true,
+  "empty_profiles": true,
+  "metadata_key_differs_from_decoded_app_key": true,
+  "private_fingerprints_or_key_values_published": false,
+  "private_fingerprint_exec_count": 2,
+  "ownership_metadata_equal": true,
+  "source_before_after_equal": true,
+  "same_exact_id_and_boot_until_final_stop": true,
+  "final_exact_owned_boolean_false_readback": true,
+  "final_capsule_source_authority_valid": true,
+  "retained": {
+    "stopped_containers": 1,
+    "named_volumes": 1,
+    "bridges": 1
+  },
+  "command_shapes": [
+    [
+      "powershell",
+      "-STA",
+      "-File",
+      "New-FirstAccessCandidate.ps1",
+      "-BundleDirectory",
+      "<NEW_G_BUNDLE>",
+      "-EvidenceDirectory",
+      "<NEW_G_EVIDENCE>",
+      "-InstanceName",
+      "<NEW_NAME>",
+      "-StateVolume",
+      "<NEW_VOLUME>",
+      "-Port",
+      "18792",
+      "-ApproveCreation"
+    ],
+    [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "container",
+      "start",
+      "<EXACT_OWNED_ID>"
+    ],
+    [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "container",
+      "exec",
+      "--user",
+      "10001:10001",
+      "<EXACT_OWNED_ID>",
+      "python",
+      "-I",
+      "-B",
+      "-c",
+      "<FIXED_PRODUCTION_AUTH_TOKEN_READER>"
+    ],
+    [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "container",
+      "exec",
+      "--user",
+      "10001:10001",
+      "<EXACT_OWNED_ID>",
+      "python",
+      "-I",
+      "-B",
+      "-c",
+      "<PRIVATE_FIXED_PROTECTED_STATE_DIGEST_READER>"
+    ],
+    [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "container",
+      "stop",
+      "--time",
+      "10",
+      "<EXACT_OWNED_ID>"
+    ]
+  ],
+  "actual_browser_clipboard_sendkeys_code_screenshots": 0,
+  "restart_reissue_delete_recreate_adopt_autostart_policy_changes": 0,
+  "native_backend_auth_policy_or_app_changes": 0,
+  "actual_expiry_clock_chmod_simultaneous_consume_restart_or_daemon_stall": "NOT_RUN",
+  "actual_short_read_cancel": "NOT_RUN; synthetic exact-child cancellation is separate, no fake real-daemon fault",
+  "ordinary_installer_shipping_entry_human43char_dpi_browser_live_native_full_product": "HELD",
+  "independent_actual_replay": "NOT_RUN by this owner",
+  "private_evidence": "G:\\NexusQualification\\first-access-actual-private-v1",
+  "private_locators": [
+    "actual-result-private.json",
+    "final-readback-private.json",
+    "launch-evidence",
+    "bundle",
+    "ActualIoQualifier.cs",
+    "qualify_actual.ps1"
+  ],
+  "raw_logs_ids_nonces_fingerprints_code_session_key_bytes_exported": false,
+  "scope": "One authorized fresh management-only instance, actual production reader/worker/control and separate private canonical HTTP qualifier"
+}
