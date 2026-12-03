@@ -1,0 +1,25 @@
+Installed imports: site-packages/nexus; offline guard active
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_encrypted_backup_preview_corrupt_repair_and_historical_projection ____
+/qualification/tests/test_history_recovery.py:36: in test_encrypted_backup_preview_corrupt_repair_and_historical_projection
+    preview = d.recovery.preview(backup, "operator")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/nexus/management/history_recovery.py:165: in preview
+    raise ControlError(400, "history_backup_rejected") from None
+E   nexus.management.service_control.ControlError: history_backup_rejected
+---------------------------- Captured stdout setup -----------------------------
+READ_FILE_EXCEPTION FileNotFoundError [Errno 2] No such file or directory: '<isolated-temp>' mode None
+READ_FILE_EXCEPTION FileNotFoundError [Errno 2] No such file or directory: '<isolated-temp>' mode None
+----------------------------- Captured stdout call -----------------------------
+READ_FILE_EXCEPTION HistoryError history_file_rejected mode 0o644
+=========================== short test summary info ============================
+FAILED ../../qualification/tests/test_history_recovery.py::test_encrypted_backup_preview_corrupt_repair_and_historical_projection
+1 failed, 19 deselected in 1.45s
+Offline guard blocked events: []
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

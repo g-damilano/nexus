@@ -1,0 +1,1557 @@
+{
+  "source_commit": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+  "archive_sha256": "3b199791356f8e894e2598775b4d73339c32ae674738abf73584efaa4871437f",
+  "verified_total_archive_blobs": 1393,
+  "files": {
+    "README.md": {
+      "git_blob": "9949060bb39d5871dcde687ac572a47a0fc842ca",
+      "sha256": "9e2c30f6778c4cae014f89846488958e52f266fac19338caecac4d07a7867d65",
+      "CRLF_count": 0
+    },
+    "docker/compose.management.yaml": {
+      "git_blob": "d57c42e9eb73334e3b20a408e01b04eca6338d3e",
+      "sha256": "bc36357bb9a92094ee9b118bd2315eb4a1db6680edd8e536d45bace8427c86de",
+      "CRLF_count": 0
+    },
+    "docker/management.Dockerfile": {
+      "git_blob": "bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd",
+      "sha256": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77",
+      "CRLF_count": 0
+    },
+    "docker/management.Dockerfile.dockerignore": {
+      "git_blob": "d6abeeb35e61263c440d3d069a00f4d49e17c412",
+      "sha256": "6ef7d64a0fee5b8b73dc9e74eeadad4fd59f698bd876433a25a1d63a05aafdfe",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/README.md": {
+      "git_blob": "b9161690d00dc7d1ca62f6c8d7ab2b8983fc6583",
+      "sha256": "d0eb7057129b57becda66a862445bfe4674a2553c5fa84a35927b3152adeed45",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json": {
+      "git_blob": "51d3ee889c0d634a1863f1e7c1f83f2d961b4a57",
+      "sha256": "6b0b3f057ac061231347e711b13267089ac95950ee586f92a92f59dfb39b0c31",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md": {
+      "git_blob": "16b4dff375ea5dcb2583a7a85fcbaa1aa24ed8f1",
+      "sha256": "8eb3256f41ad3b318ad4a0d9d738a0bbf43e2e39eee70be285784bf4bc2e85b6",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/UX-IMPROVEMENT-REVIEW-v1.md": {
+      "git_blob": "28a138403bb5854af7f472f7e6aa2796b44b9335",
+      "sha256": "aa9ea7cf3f35d64dc2d423bf25f71b4d61a4e1c0b627532234392dab5cf8b33a",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/components.css": {
+      "git_blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/endpoint-picker-qualification.md": {
+      "git_blob": "9bc41ce4c96cbe8146f5a58c60b5314b0f991b31",
+      "sha256": "e4bbde7c153d9c1382b45f21e8c0c22fe395fda6d45828b487da2151d71913e8",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/endpoint-picker.js": {
+      "git_blob": "851927bcbf65d83ce6e8cc70a18526cc09728012",
+      "sha256": "ed6814e2bccaaf4ffd4b21ed19327d158aa79eb53237734d9c9f9909f1036bb1",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/evidence/picker-report.json": {
+      "git_blob": "e32f406e85bb850006de0caf37283945b6db018a",
+      "sha256": "4f6e23296967934d0fd8638478ab14a84570c73e36410209a58c2b060fca63ac",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/evidence/render-after.json": {
+      "git_blob": "e3648cae135aed211bdd7c14bd10ac3413462503",
+      "sha256": "98f70d276d3ea2045c5c30a173946fe0274f32826b3a2d4eee981f4235f2d3e2",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/evidence/render-before.json": {
+      "git_blob": "ab4bd2f5c68c905425e997c3cbfc95ade62f9795",
+      "sha256": "96249885da8bb19c7a66239fd0dd7f67adf84bcf10769df4ff0a4b0bb7a59f63",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/icons.svg": {
+      "git_blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/nexus-mark.svg": {
+      "git_blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/reference.html": {
+      "git_blob": "cd17f352c7743c2a742c74b793b0c84329739064",
+      "sha256": "21830cada6e211257ebf8fa3d49124046f431c344eebcaaa31d34762a9e02118",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/round-06-render-qualification.md": {
+      "git_blob": "53704e6e637cd8c63f9dbb1f46f890c47de1f544",
+      "sha256": "b803e7a39607e02037b9ddc554885eb75f6ce849bdebc9992005adf43b2746d3",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/tokens.css": {
+      "git_blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/validate_picker.py": {
+      "git_blob": "348acaeffcb7e64fd61dbfb60787b294e60a02a6",
+      "sha256": "c6b1e08db69842d4a7eaf9c6b1ffe54b46e08870a7b1d786de91515365debfab",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/validate_reference.py": {
+      "git_blob": "ef4ca3c0f2cea3b2910af73e73b080a428851232",
+      "sha256": "bc725dd05dec5ecf3c59c5927ffc420ff4742929728a4db6971b152b53be37c8",
+      "CRLF_count": 0
+    },
+    "docs/web-control-centre/design-system/validation.json": {
+      "git_blob": "d07c67b19e8b9e9239fbe4aff979e58dbf6f04b9",
+      "sha256": "e489e963ea463d3e55ed481db54732b46febcf1504b84412a92f52b2075e1c3f",
+      "CRLF_count": 0
+    },
+    "nexus/__init__.py": {
+      "git_blob": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+      "sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+      "CRLF_count": 0
+    },
+    "nexus/cli.py": {
+      "git_blob": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+      "sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2",
+      "CRLF_count": 0
+    },
+    "nexus/config.py": {
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "CRLF_count": 0
+    },
+    "nexus/connection_pool.py": {
+      "git_blob": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+      "sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450",
+      "CRLF_count": 0
+    },
+    "nexus/controllers/__init__.py": {
+      "git_blob": "70f74a637d9613926b711c68f08a61e4077df443",
+      "sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561",
+      "CRLF_count": 0
+    },
+    "nexus/controllers/base_controller.py": {
+      "git_blob": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+      "sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805",
+      "CRLF_count": 0
+    },
+    "nexus/controllers/connection_controller.py": {
+      "git_blob": "b69a30de3788df7785da051ea241fce1c4fad7df",
+      "sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a",
+      "CRLF_count": 0
+    },
+    "nexus/controllers/transaction_controller.py": {
+      "git_blob": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+      "sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757",
+      "CRLF_count": 0
+    },
+    "nexus/database/db_handler.py": {
+      "git_blob": "2d654a3e818afea7f03e41839081773e45c1aba1",
+      "sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545",
+      "CRLF_count": 0
+    },
+    "nexus/debug/__init__.py": {
+      "git_blob": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+      "sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a",
+      "CRLF_count": 0
+    },
+    "nexus/debug/connection_flow_tracer.py": {
+      "git_blob": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+      "sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85",
+      "CRLF_count": 0
+    },
+    "nexus/executors/__init__.py": {
+      "git_blob": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+      "sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f",
+      "CRLF_count": 0
+    },
+    "nexus/executors/base_executor.py": {
+      "git_blob": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+      "sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+      "CRLF_count": 0
+    },
+    "nexus/executors/connection_executor.py": {
+      "git_blob": "8a9625a25dce81d86061e70dc2c6220198b5e0b9",
+      "sha256": "075b6c1186bb3e659a4b6dafdb888efb206e34d3f894b835344a3b95c56d6256",
+      "CRLF_count": 0
+    },
+    "nexus/executors/transaction_executor.py": {
+      "git_blob": "3613e1c3163cef146e77c25505d89506a6bb1252",
+      "sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e",
+      "CRLF_count": 0
+    },
+    "nexus/log_compat.py": {
+      "git_blob": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+      "sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659",
+      "CRLF_count": 0
+    },
+    "nexus/logger.py": {
+      "git_blob": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+      "sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+      "CRLF_count": 0
+    },
+    "nexus/management/__init__.py": {
+      "git_blob": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+      "sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+      "CRLF_count": 0
+    },
+    "nexus/management/accounts.py": {
+      "git_blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+      "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "CRLF_count": 0
+    },
+    "nexus/management/archive_custody.py": {
+      "git_blob": "7697a275bdfeb3e74258b1b11d8dc3105dd69195",
+      "sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0",
+      "CRLF_count": 0
+    },
+    "nexus/management/bootstrap.py": {
+      "git_blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "CRLF_count": 0
+    },
+    "nexus/management/configuration.py": {
+      "git_blob": "939fa29eade2291e357cd65f5a4940df4a6a1032",
+      "sha256": "58bf7d01e1f68c8ef710675f96bb46c1bcadf734218982d0d01df4de725e2e16",
+      "CRLF_count": 0
+    },
+    "nexus/management/container_transport.py": {
+      "git_blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+      "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "CRLF_count": 0
+    },
+    "nexus/management/diagnostic_history.py": {
+      "git_blob": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+      "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+      "CRLF_count": 0
+    },
+    "nexus/management/diagnostics.py": {
+      "git_blob": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+      "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+      "CRLF_count": 0
+    },
+    "nexus/management/history_recovery.py": {
+      "git_blob": "27d1f939e49c1328d2734e8fb1fe0187f37692c5",
+      "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+      "CRLF_count": 0
+    },
+    "nexus/management/integration.py": {
+      "git_blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+      "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+      "CRLF_count": 0
+    },
+    "nexus/management/namespace_probe.py": {
+      "git_blob": "43ec4bc6dfa10495c96a37202b9aa5a801f9a5b8",
+      "sha256": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064",
+      "CRLF_count": 0
+    },
+    "nexus/management/namespace_worker.py": {
+      "git_blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+      "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+      "CRLF_count": 0
+    },
+    "nexus/management/probe_broker.py": {
+      "git_blob": "17830ee1887f65c84489da35bc9ed60d329934c0",
+      "sha256": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+      "CRLF_count": 0
+    },
+    "nexus/management/probe_custody.py": {
+      "git_blob": "4bed1d3cb97b325787c814019c83c1cdbd53949f",
+      "sha256": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+      "CRLF_count": 0
+    },
+    "nexus/management/probe_service.py": {
+      "git_blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+      "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+      "CRLF_count": 0
+    },
+    "nexus/management/probe_socket.py": {
+      "git_blob": "b8f2e8106b20ccc9131124416e8131cd09827d91",
+      "sha256": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+      "CRLF_count": 0
+    },
+    "nexus/management/probe_supervisor.py": {
+      "git_blob": "ff0677d3c406336655be4ea080feaaedfb6e211d",
+      "sha256": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9",
+      "CRLF_count": 0
+    },
+    "nexus/management/profile_library.py": {
+      "git_blob": "41ee6f5a1bd0beb3619e876291a68d1945fce8d7",
+      "sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+      "CRLF_count": 0
+    },
+    "nexus/management/qualification.py": {
+      "git_blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+      "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+      "CRLF_count": 0
+    },
+    "nexus/management/runtime_adapter.py": {
+      "git_blob": "03e61f87116150016c548ca42c0406098cbdba12",
+      "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f",
+      "CRLF_count": 0
+    },
+    "nexus/management/server.py": {
+      "git_blob": "c39169775697a8ec0beac7f8e58830713e50f0a2",
+      "sha256": "8537d268103957b1dfa506ec5cf0caa785c0d6d5ad30aac86092bd09c1cb7ad7",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_assets/nexus-management.service": {
+      "git_blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+      "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_assets/nexus-probe.service": {
+      "git_blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+      "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_assets/nexus-probe.socket": {
+      "git_blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+      "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_assets/nexus.sysusers": {
+      "git_blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+      "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_assets/probe-policy.disabled.json": {
+      "git_blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+      "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_assets/service-contract.json": {
+      "git_blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+      "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_control.py": {
+      "git_blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+      "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+      "CRLF_count": 0
+    },
+    "nexus/management/service_packaging.py": {
+      "git_blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+      "CRLF_count": 0
+    },
+    "nexus/management/static/app.js": {
+      "git_blob": "8060ad1582a0f6f9f2be10832038e5d7e6289f5b",
+      "sha256": "927f954a6b3067129050835c7da75f79aee5ae146f41ef97d4db4d18028c02ce",
+      "CRLF_count": 0
+    },
+    "nexus/management/static/components.css": {
+      "git_blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "CRLF_count": 0
+    },
+    "nexus/management/static/icons.svg": {
+      "git_blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "CRLF_count": 0
+    },
+    "nexus/management/static/index.html": {
+      "git_blob": "ab8174e481a2faee19cd973c0fb1ceace464385e",
+      "sha256": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+      "CRLF_count": 0
+    },
+    "nexus/management/static/nexus-mark.svg": {
+      "git_blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "CRLF_count": 0
+    },
+    "nexus/management/static/style.css": {
+      "git_blob": "c51b30e5ff9da87456b4c29524c4ee5dbded86e6",
+      "sha256": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "CRLF_count": 0
+    },
+    "nexus/management/static/tokens.css": {
+      "git_blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "CRLF_count": 0
+    },
+    "nexus/nexus_config.sample.json": {
+      "git_blob": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+      "sha256": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed",
+      "CRLF_count": 0
+    },
+    "nexus/observability/__init__.py": {
+      "git_blob": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+      "sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906",
+      "CRLF_count": 0
+    },
+    "nexus/observability/metrics_server.py": {
+      "git_blob": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+      "sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c",
+      "CRLF_count": 0
+    },
+    "nexus/observability/prometheus.py": {
+      "git_blob": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+      "sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532",
+      "CRLF_count": 0
+    },
+    "nexus/proxy/__init__.py": {
+      "git_blob": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+      "sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf",
+      "CRLF_count": 0
+    },
+    "nexus/proxy/proxy_controller.py": {
+      "git_blob": "7298185bf535a46194786295432d0fc8f5543a68",
+      "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208",
+      "CRLF_count": 0
+    },
+    "nexus/proxy/proxy_executor.py": {
+      "git_blob": "542b7ab57961412d6849d7654884e93240209d07",
+      "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea",
+      "CRLF_count": 0
+    },
+    "nexus/proxy/proxy_listener.py": {
+      "git_blob": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+      "sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3",
+      "CRLF_count": 0
+    },
+    "nexus/runtime.py": {
+      "git_blob": "80a9e8e7beca6d6d8ecec6245aff0954bfe59c30",
+      "sha256": "5a61d25a8a8db04b65d418b17770049740b6bf7857891bfe9d590eda51578db4",
+      "CRLF_count": 0
+    },
+    "nexus/runtime_config.py": {
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "CRLF_count": 0
+    },
+    "nexus/runtime_service.py": {
+      "git_blob": "6aeb027887399a50020b41050134f1858f6285a2",
+      "sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a",
+      "CRLF_count": 0
+    },
+    "nexus/testing_cli.py": {
+      "git_blob": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+      "sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee",
+      "CRLF_count": 0
+    },
+    "nexus/tracers/__init__.py": {
+      "git_blob": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+      "sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2",
+      "CRLF_count": 0
+    },
+    "nexus/tracers/base_tracer.py": {
+      "git_blob": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+      "sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457",
+      "CRLF_count": 0
+    },
+    "nexus/tracers/connection_tracer.py": {
+      "git_blob": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+      "sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f",
+      "CRLF_count": 0
+    },
+    "nexus/tracers/transaction_tracer.py": {
+      "git_blob": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+      "sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/__init__.py": {
+      "git_blob": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+      "sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/config_tools.py": {
+      "git_blob": "1084570213fc98fe402b185acc5e8481efc717d5",
+      "sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/credentials_store.py": {
+      "git_blob": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+      "sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/endpoint_selection.py": {
+      "git_blob": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+      "sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/logger.py": {
+      "git_blob": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+      "sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/profile_inventory.py": {
+      "git_blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/secret_tools.py": {
+      "git_blob": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+      "sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/secrets.py": {
+      "git_blob": "4231d416c9a4727d188e829eb8e04e00dde16195",
+      "sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/vpn_populator.py": {
+      "git_blob": "452be28d923ae50b519ac86b14dec62949cfef7f",
+      "sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2",
+      "CRLF_count": 0
+    },
+    "nexus/utilities/vpn_registry.py": {
+      "git_blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+      "sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+      "CRLF_count": 0
+    },
+    "nexus/utils/__init__.py": {
+      "git_blob": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+      "sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69",
+      "CRLF_count": 0
+    },
+    "nexus/utils/async_tools.py": {
+      "git_blob": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+      "sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278",
+      "CRLF_count": 0
+    },
+    "nexus/utils/credentials_store.py": {
+      "git_blob": "34f404288017cfe4192b04676c66a4700e5e3fab",
+      "sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a",
+      "CRLF_count": 0
+    },
+    "nexus/utils/policies.py": {
+      "git_blob": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+      "sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e",
+      "CRLF_count": 0
+    },
+    "nexus/utils/structured_error.py": {
+      "git_blob": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+      "sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a",
+      "CRLF_count": 0
+    },
+    "nexus/utils/vpn_populator.py": {
+      "git_blob": "5eea2e076930663b49af7dc04e43c62d92d85407",
+      "sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f",
+      "CRLF_count": 0
+    },
+    "nexus/utils/vpn_registry.py": {
+      "git_blob": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+      "sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259",
+      "CRLF_count": 0
+    },
+    "nexus/utils/vpn_scoring.py": {
+      "git_blob": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+      "sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab",
+      "CRLF_count": 0
+    },
+    "nexus/vpn_loader.py": {
+      "git_blob": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+      "sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0",
+      "CRLF_count": 0
+    },
+    "nexus/wrappers/__init__.py": {
+      "git_blob": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+      "sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1",
+      "CRLF_count": 0
+    },
+    "nexus/wrappers/base_wrapper.py": {
+      "git_blob": "a945352de44f2331c9e5688c27a10861b1273840",
+      "sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad",
+      "CRLF_count": 0
+    },
+    "nexus/wrappers/http_wrapper.py": {
+      "git_blob": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+      "sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30",
+      "CRLF_count": 0
+    },
+    "nexus/wrappers/https_wrapper.py": {
+      "git_blob": "9c3148279712d4d2fef986469dc237fafab148e2",
+      "sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584",
+      "CRLF_count": 0
+    },
+    "pyproject.toml": {
+      "git_blob": "a1c1fa2bab2acab28a065297ac639ad37ba6fa27",
+      "sha256": "78c8446b20faa7243bd9a4854b02c871438768d4ed75b8d6df890a57dd7f0588",
+      "CRLF_count": 0
+    },
+    "scripts/debug_vpn_flow.py": {
+      "git_blob": "b7ee9b72305be7aaa299e7c07bb270ff2f901661",
+      "sha256": "7e581472041b2c07c608cb9efe82d232b17306a51bfc78099d5eb916f98398d9",
+      "CRLF_count": 0
+    },
+    "scripts/management_accounts_browser.py": {
+      "git_blob": "cc4551a401f455b30e33bf31eaae5ef3654b5373",
+      "sha256": "91182e6f1ab41e332bef32a8a21ed2ba9a8584908bd2c19e6be9071ed92f1290",
+      "CRLF_count": 0
+    },
+    "scripts/management_archive_custody_browser.py": {
+      "git_blob": "55e3b73f425d8c35f3e7458816fe41188eaa9c29",
+      "sha256": "5dc2fb64810d2e922ec193c9a35df262632a70d8ddddf48861ac10355d6b2ad7",
+      "CRLF_count": 0
+    },
+    "scripts/management_browser_smoke.py": {
+      "git_blob": "34dbf7a4ca9c502151b44460a1197b829cc9063b",
+      "sha256": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+      "CRLF_count": 0
+    },
+    "scripts/management_container_qualify.py": {
+      "git_blob": "edd99975137948ec818c2acaecf88443f0012c13",
+      "sha256": "479b20d766ff7e188a028eaac22925d9a0f77983ff01d45ee2da276062df8279",
+      "CRLF_count": 0
+    },
+    "scripts/management_control_browser.py": {
+      "git_blob": "fbcfe757c6f3c8cf4fba914d5deb5af827ed973b",
+      "sha256": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+      "CRLF_count": 0
+    },
+    "scripts/management_diagnostics_browser.py": {
+      "git_blob": "80d60f914187120dd08e3413df88ce424e37c4d3",
+      "sha256": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+      "CRLF_count": 0
+    },
+    "scripts/management_history_browser.py": {
+      "git_blob": "4ed6682b060603e9a1b6d2f70186b55e6b8755c6",
+      "sha256": "c08941bae2c7d6f71a76e7ef0bf4517dd8a40407b9477d5f0803725b68b932ec",
+      "CRLF_count": 0
+    },
+    "scripts/management_history_process.py": {
+      "git_blob": "8aa1a4f540c27cda335115ba8140939ba36f2ce2",
+      "sha256": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+      "CRLF_count": 0
+    },
+    "scripts/management_history_recovery_browser.py": {
+      "git_blob": "51bfb0d4a3168596d633fc9dc7a5b5675f580ba4",
+      "sha256": "6cae0e9562380992e57d6e459475b4a17e316e12dfeb627a52682eab8cf77084",
+      "CRLF_count": 0
+    },
+    "scripts/management_onboarding_browser.py": {
+      "git_blob": "58c2bb797d92e0db604d9e43cc78a8f8dd48327b",
+      "sha256": "408979ed574185cb871e6c830d8ab39968fd91fcef502f0f57f881aa7cffc4c2",
+      "CRLF_count": 0
+    },
+    "scripts/ovpn_tester.py": {
+      "git_blob": "4452ada1354f093c92042545792819f4d0aa0fb7",
+      "sha256": "2d25ded528423fbf7ee77328cdcb4cf9f485604ae9f35f7c6fc2fceb0eccc1a1",
+      "CRLF_count": 0
+    },
+    "scripts/replay_management_candidate.py": {
+      "git_blob": "cbea6ab6bf5dc81fc76496ebbd81c0ef22bb01ff",
+      "sha256": "6b3f94e57e7c42b988ac40f201ec532712f14471c8e7af7c9abde9fa2d857e0d",
+      "CRLF_count": 0
+    },
+    "scripts/safe_pytest.py": {
+      "git_blob": "55fd07a71d2a2cd978e1592e8d4922a4e83cd3da",
+      "sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "CRLF_count": 0
+    },
+    "scripts/start_docker.sh": {
+      "git_blob": "78df5b07bd38a64194211446b71c825ded41e616",
+      "sha256": "13bcb3a2fce4f84a630e91214bd2fffa3f00181353059be719677546820e390f",
+      "CRLF_count": 0
+    },
+    "scripts/verify_github_checkpoint.py": {
+      "git_blob": "81d01a4a17ad78271c683359ad86ced5d3011f26",
+      "sha256": "dc27a19d8807336612c33f4be6bb3449269a9f40a1996ee4d3c1582547058489",
+      "CRLF_count": 0
+    },
+    "src/nexus/__init__.py": {
+      "git_blob": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+      "sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+      "CRLF_count": 0
+    },
+    "src/nexus/cli.py": {
+      "git_blob": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+      "sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2",
+      "CRLF_count": 0
+    },
+    "src/nexus/config.py": {
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "CRLF_count": 0
+    },
+    "src/nexus/connection_pool.py": {
+      "git_blob": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+      "sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450",
+      "CRLF_count": 0
+    },
+    "src/nexus/controllers/__init__.py": {
+      "git_blob": "70f74a637d9613926b711c68f08a61e4077df443",
+      "sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561",
+      "CRLF_count": 0
+    },
+    "src/nexus/controllers/base_controller.py": {
+      "git_blob": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+      "sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805",
+      "CRLF_count": 0
+    },
+    "src/nexus/controllers/connection_controller.py": {
+      "git_blob": "b69a30de3788df7785da051ea241fce1c4fad7df",
+      "sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a",
+      "CRLF_count": 0
+    },
+    "src/nexus/controllers/transaction_controller.py": {
+      "git_blob": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+      "sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757",
+      "CRLF_count": 0
+    },
+    "src/nexus/database/db_handler.py": {
+      "git_blob": "2d654a3e818afea7f03e41839081773e45c1aba1",
+      "sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545",
+      "CRLF_count": 0
+    },
+    "src/nexus/debug/__init__.py": {
+      "git_blob": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+      "sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a",
+      "CRLF_count": 0
+    },
+    "src/nexus/debug/connection_flow_tracer.py": {
+      "git_blob": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+      "sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85",
+      "CRLF_count": 0
+    },
+    "src/nexus/executors/__init__.py": {
+      "git_blob": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+      "sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f",
+      "CRLF_count": 0
+    },
+    "src/nexus/executors/base_executor.py": {
+      "git_blob": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+      "sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+      "CRLF_count": 0
+    },
+    "src/nexus/executors/connection_executor.py": {
+      "git_blob": "8a9625a25dce81d86061e70dc2c6220198b5e0b9",
+      "sha256": "075b6c1186bb3e659a4b6dafdb888efb206e34d3f894b835344a3b95c56d6256",
+      "CRLF_count": 0
+    },
+    "src/nexus/executors/transaction_executor.py": {
+      "git_blob": "3613e1c3163cef146e77c25505d89506a6bb1252",
+      "sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e",
+      "CRLF_count": 0
+    },
+    "src/nexus/log_compat.py": {
+      "git_blob": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+      "sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659",
+      "CRLF_count": 0
+    },
+    "src/nexus/logger.py": {
+      "git_blob": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+      "sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/__init__.py": {
+      "git_blob": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+      "sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/accounts.py": {
+      "git_blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+      "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/archive_custody.py": {
+      "git_blob": "7697a275bdfeb3e74258b1b11d8dc3105dd69195",
+      "sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/bootstrap.py": {
+      "git_blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/configuration.py": {
+      "git_blob": "939fa29eade2291e357cd65f5a4940df4a6a1032",
+      "sha256": "58bf7d01e1f68c8ef710675f96bb46c1bcadf734218982d0d01df4de725e2e16",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/container_transport.py": {
+      "git_blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+      "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/diagnostic_history.py": {
+      "git_blob": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+      "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/diagnostics.py": {
+      "git_blob": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+      "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/history_recovery.py": {
+      "git_blob": "27d1f939e49c1328d2734e8fb1fe0187f37692c5",
+      "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/integration.py": {
+      "git_blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+      "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/namespace_probe.py": {
+      "git_blob": "43ec4bc6dfa10495c96a37202b9aa5a801f9a5b8",
+      "sha256": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/namespace_worker.py": {
+      "git_blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+      "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/probe_broker.py": {
+      "git_blob": "17830ee1887f65c84489da35bc9ed60d329934c0",
+      "sha256": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/probe_custody.py": {
+      "git_blob": "4bed1d3cb97b325787c814019c83c1cdbd53949f",
+      "sha256": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/probe_service.py": {
+      "git_blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+      "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/probe_socket.py": {
+      "git_blob": "b8f2e8106b20ccc9131124416e8131cd09827d91",
+      "sha256": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/probe_supervisor.py": {
+      "git_blob": "ff0677d3c406336655be4ea080feaaedfb6e211d",
+      "sha256": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/profile_library.py": {
+      "git_blob": "41ee6f5a1bd0beb3619e876291a68d1945fce8d7",
+      "sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/qualification.py": {
+      "git_blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+      "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/runtime_adapter.py": {
+      "git_blob": "03e61f87116150016c548ca42c0406098cbdba12",
+      "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/server.py": {
+      "git_blob": "c39169775697a8ec0beac7f8e58830713e50f0a2",
+      "sha256": "8537d268103957b1dfa506ec5cf0caa785c0d6d5ad30aac86092bd09c1cb7ad7",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_assets/nexus-management.service": {
+      "git_blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+      "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_assets/nexus-probe.service": {
+      "git_blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+      "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_assets/nexus-probe.socket": {
+      "git_blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+      "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_assets/nexus.sysusers": {
+      "git_blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+      "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_assets/probe-policy.disabled.json": {
+      "git_blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+      "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_assets/service-contract.json": {
+      "git_blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+      "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_control.py": {
+      "git_blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+      "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/service_packaging.py": {
+      "git_blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/static/app.js": {
+      "git_blob": "8060ad1582a0f6f9f2be10832038e5d7e6289f5b",
+      "sha256": "927f954a6b3067129050835c7da75f79aee5ae146f41ef97d4db4d18028c02ce",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/static/components.css": {
+      "git_blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/static/icons.svg": {
+      "git_blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/static/index.html": {
+      "git_blob": "ab8174e481a2faee19cd973c0fb1ceace464385e",
+      "sha256": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/static/nexus-mark.svg": {
+      "git_blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/static/style.css": {
+      "git_blob": "c51b30e5ff9da87456b4c29524c4ee5dbded86e6",
+      "sha256": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "CRLF_count": 0
+    },
+    "src/nexus/management/static/tokens.css": {
+      "git_blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "CRLF_count": 0
+    },
+    "src/nexus/nexus_config.sample.json": {
+      "git_blob": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+      "sha256": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed",
+      "CRLF_count": 0
+    },
+    "src/nexus/observability/__init__.py": {
+      "git_blob": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+      "sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906",
+      "CRLF_count": 0
+    },
+    "src/nexus/observability/metrics_server.py": {
+      "git_blob": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+      "sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c",
+      "CRLF_count": 0
+    },
+    "src/nexus/observability/prometheus.py": {
+      "git_blob": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+      "sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532",
+      "CRLF_count": 0
+    },
+    "src/nexus/proxy/__init__.py": {
+      "git_blob": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+      "sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf",
+      "CRLF_count": 0
+    },
+    "src/nexus/proxy/proxy_controller.py": {
+      "git_blob": "7298185bf535a46194786295432d0fc8f5543a68",
+      "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208",
+      "CRLF_count": 0
+    },
+    "src/nexus/proxy/proxy_executor.py": {
+      "git_blob": "542b7ab57961412d6849d7654884e93240209d07",
+      "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea",
+      "CRLF_count": 0
+    },
+    "src/nexus/proxy/proxy_listener.py": {
+      "git_blob": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+      "sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3",
+      "CRLF_count": 0
+    },
+    "src/nexus/runtime.py": {
+      "git_blob": "80a9e8e7beca6d6d8ecec6245aff0954bfe59c30",
+      "sha256": "5a61d25a8a8db04b65d418b17770049740b6bf7857891bfe9d590eda51578db4",
+      "CRLF_count": 0
+    },
+    "src/nexus/runtime_config.py": {
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "CRLF_count": 0
+    },
+    "src/nexus/runtime_service.py": {
+      "git_blob": "6aeb027887399a50020b41050134f1858f6285a2",
+      "sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a",
+      "CRLF_count": 0
+    },
+    "src/nexus/testing_cli.py": {
+      "git_blob": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+      "sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee",
+      "CRLF_count": 0
+    },
+    "src/nexus/tracers/__init__.py": {
+      "git_blob": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+      "sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2",
+      "CRLF_count": 0
+    },
+    "src/nexus/tracers/base_tracer.py": {
+      "git_blob": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+      "sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457",
+      "CRLF_count": 0
+    },
+    "src/nexus/tracers/connection_tracer.py": {
+      "git_blob": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+      "sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f",
+      "CRLF_count": 0
+    },
+    "src/nexus/tracers/transaction_tracer.py": {
+      "git_blob": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+      "sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/__init__.py": {
+      "git_blob": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+      "sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/config_tools.py": {
+      "git_blob": "1084570213fc98fe402b185acc5e8481efc717d5",
+      "sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/credentials_store.py": {
+      "git_blob": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+      "sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/endpoint_selection.py": {
+      "git_blob": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+      "sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/logger.py": {
+      "git_blob": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+      "sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/profile_inventory.py": {
+      "git_blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/secret_tools.py": {
+      "git_blob": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+      "sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/secrets.py": {
+      "git_blob": "4231d416c9a4727d188e829eb8e04e00dde16195",
+      "sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/vpn_populator.py": {
+      "git_blob": "452be28d923ae50b519ac86b14dec62949cfef7f",
+      "sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2",
+      "CRLF_count": 0
+    },
+    "src/nexus/utilities/vpn_registry.py": {
+      "git_blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+      "sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/__init__.py": {
+      "git_blob": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+      "sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/async_tools.py": {
+      "git_blob": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+      "sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/credentials_store.py": {
+      "git_blob": "34f404288017cfe4192b04676c66a4700e5e3fab",
+      "sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/policies.py": {
+      "git_blob": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+      "sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/structured_error.py": {
+      "git_blob": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+      "sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/vpn_populator.py": {
+      "git_blob": "5eea2e076930663b49af7dc04e43c62d92d85407",
+      "sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/vpn_registry.py": {
+      "git_blob": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+      "sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259",
+      "CRLF_count": 0
+    },
+    "src/nexus/utils/vpn_scoring.py": {
+      "git_blob": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+      "sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab",
+      "CRLF_count": 0
+    },
+    "src/nexus/vpn_loader.py": {
+      "git_blob": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+      "sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0",
+      "CRLF_count": 0
+    },
+    "src/nexus/wrappers/__init__.py": {
+      "git_blob": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+      "sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1",
+      "CRLF_count": 0
+    },
+    "src/nexus/wrappers/base_wrapper.py": {
+      "git_blob": "a945352de44f2331c9e5688c27a10861b1273840",
+      "sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad",
+      "CRLF_count": 0
+    },
+    "src/nexus/wrappers/http_wrapper.py": {
+      "git_blob": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+      "sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30",
+      "CRLF_count": 0
+    },
+    "src/nexus/wrappers/https_wrapper.py": {
+      "git_blob": "9c3148279712d4d2fef986469dc237fafab148e2",
+      "sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584",
+      "CRLF_count": 0
+    },
+    "tests/__init__.py": {
+      "git_blob": "37e49d0b63fbdb524bdf4b42cb8f0a576912e075",
+      "sha256": "4388ec4acdc30cde808e37344bf99abdf6e52dada05568f5cb93320804bf4210",
+      "CRLF_count": 0
+    },
+    "tests/docker_installed_safe_pytest.py": {
+      "git_blob": "fd0114e5f11f7eae402c1f7d2750444830ca20ff",
+      "sha256": "06186fe12854325b4cb3164aa0ff79360b107c17bc953f696d14c5bb2e894ec4",
+      "CRLF_count": 0
+    },
+    "tests/nexus.code-workspace": {
+      "git_blob": "9e68e72b877121bb7310b9c8f0e56ca7abcf8331",
+      "sha256": "9fba694d225f6b1759617d97d8a8c95ab375e45d0976ff9063ebb37375de4b69",
+      "CRLF_count": 0
+    },
+    "tests/test_archive_custody.py": {
+      "git_blob": "5492a671d20e1ec6acc15a7bd0d4da19df31d078",
+      "sha256": "1f8e48aa938bb474a847572a22b4f92e8afac06ba80563a14f82d6b09e6e9f7a",
+      "CRLF_count": 0
+    },
+    "tests/test_archive_custody_review.py": {
+      "git_blob": "537ed7fd1c1ef841b4ebcf77bc0db0bf3f195f94",
+      "sha256": "27211d74a1651956d52e74e170e79373978cb579d7dbfc301d28f50b1bce293b",
+      "CRLF_count": 0
+    },
+    "tests/test_async_flow.py": {
+      "git_blob": "dde9f957521b89e8e583e1e2dd62e45669374417",
+      "sha256": "56e248fc4996e7a8306df446e59fd34241c2d02b11a9ff4ffa5a18a5c05c0728",
+      "CRLF_count": 0
+    },
+    "tests/test_cli.py": {
+      "git_blob": "32fe6d7f6c4ef5d57c33b1019be292b23f626af5",
+      "sha256": "b9288c7a63d53f1e9959a04949b7c745f8cc4ebb9c91f52df144e8b49d329b82",
+      "CRLF_count": 0
+    },
+    "tests/test_config_tools.py": {
+      "git_blob": "e0f62603ccc7dbc2933f0ccab01698ad90dca9fb",
+      "sha256": "6d8b289b55048aa718bf91b511e1a512dc47f999c221fc7930edb46b53ca0382",
+      "CRLF_count": 0
+    },
+    "tests/test_connection_controller.py": {
+      "git_blob": "376fc79189c866b4c1fa7732decb44cd18abed89",
+      "sha256": "372bf8fded39238979d0251881ee48930d94b9c7cee84ec4fa26067acdb7ab86",
+      "CRLF_count": 0
+    },
+    "tests/test_connection_executor.py": {
+      "git_blob": "a4444352f70290768cff2584eb0275b581457e81",
+      "sha256": "0e9399b5229ec2378da7481d39658b63b6cd920519f665e2d24823837cd3f03e",
+      "CRLF_count": 0
+    },
+    "tests/test_connection_flow_tracer.py": {
+      "git_blob": "609c66061a891199cb61a8e8db7f8f61be7c22f0",
+      "sha256": "00838100981bfb22052250c0d0f14e39e041498457e47e65c4c4a4e073138de2",
+      "CRLF_count": 0
+    },
+    "tests/test_credential_qualification_integration.py": {
+      "git_blob": "f5ea5dfb99f94d4597c690f2fec6ad4f6d4e2f1d",
+      "sha256": "c847dc52dc86ccd7f285b1fa1ab1f860404fe8a0832c2310f8c1758271f86968",
+      "CRLF_count": 0
+    },
+    "tests/test_db_handler.py": {
+      "git_blob": "6f39fff98fb41d10ecf34e8bceddca1cabebad4c",
+      "sha256": "e089fccb6022cdfffcd9a739eb4752ed94dc6aa099c44a739b07a7cc55ccea31",
+      "CRLF_count": 0
+    },
+    "tests/test_debug_vpn_flow.py": {
+      "git_blob": "43b1cbbbd067acb15b33a934b307f69af0ecec28",
+      "sha256": "86e23c7b0f9d5e0971b6e0e60f9d70f9375267e5c28b74e65b6cee1223c0b570",
+      "CRLF_count": 0
+    },
+    "tests/test_diagnostic_history.py": {
+      "git_blob": "e1f5adc0045dc0191d7cbd81f825a8061000cb73",
+      "sha256": "1a7183bf7d677c43464142d2812444e9f03ffe964df7ec1edba7c0a07f1c31a5",
+      "CRLF_count": 0
+    },
+    "tests/test_diagnostic_history_review.py": {
+      "git_blob": "8769f5c3d0998e1fc824ea2feaae519836125037",
+      "sha256": "ec8efa9b4d8714a1fabfa873f9cf528f777ac9bf58110f092c1158d2abd0e559",
+      "CRLF_count": 0
+    },
+    "tests/test_docker_qualification_runner.py": {
+      "git_blob": "5fac09ba3e6d7fbb8cb4c83cc6c314a984f9e8a7",
+      "sha256": "fd5a136f00bc414803c22782564674659c9e0e4911cc7b841eb7ff09b8e8704f",
+      "CRLF_count": 0
+    },
+    "tests/test_endpoint_selection.py": {
+      "git_blob": "01b2d35e9b63cdf34c1db4bcddae1f8d57be4498",
+      "sha256": "ed84af2527603f83a75402c8d5d49160fbcf75be63306440c6bf1c0a89cea0fb",
+      "CRLF_count": 0
+    },
+    "tests/test_endpoint_selection_registry.py": {
+      "git_blob": "46e450c01e05ed9b520e60a28aafaf9bc89fd059",
+      "sha256": "7c1662a4e7dbb86d82d8d39c907258330d821e4738b5617a5801df533c9657c2",
+      "CRLF_count": 0
+    },
+    "tests/test_failure_simulation.py": {
+      "git_blob": "2430574883789e630fabc73c9189135ba3c3b740",
+      "sha256": "a7d5e899d527c6edad2969300e38b3323158095f7831b0422622be4ee2890178",
+      "CRLF_count": 0
+    },
+    "tests/test_history_process.py": {
+      "git_blob": "5ec8eba10a506b86553b84e3143ca13017f59476",
+      "sha256": "a5b7a67a2aec78e50a8d6a22b39a30f2dd5b53df219d490fe82e1f6114ae41e9",
+      "CRLF_count": 0
+    },
+    "tests/test_history_process_review.py": {
+      "git_blob": "e94eac81292e1ddb0363a186d29bd7a97550c4ab",
+      "sha256": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d",
+      "CRLF_count": 0
+    },
+    "tests/test_history_recovery.py": {
+      "git_blob": "60a2975a755e41a955b6a9d6c8cd12707dcfd9f5",
+      "sha256": "52d7595f5b824243a2eeb985bb0de37496d28dceed32cb6836a56b0105845754",
+      "CRLF_count": 0
+    },
+    "tests/test_history_recovery_review.py": {
+      "git_blob": "5a59d667630a261729f7f8497ea47dd287e720ce",
+      "sha256": "7fc7ccbc6553354a05b616612cadb22ad511f6f4832b788c2a08977d70f064da",
+      "CRLF_count": 0
+    },
+    "tests/test_integration.py": {
+      "git_blob": "c4d29a5e50278b2c7bf9aa69922e1038da6a013e",
+      "sha256": "42275f0bd3eefa615bd94c483c74d36ddf5a58814eff35f3ec73d54518b01eee",
+      "CRLF_count": 0
+    },
+    "tests/test_lifecycle_owner_counterexamples.py": {
+      "git_blob": "5cad5214582a0cd1744efe550ac50d6afeba9bc2",
+      "sha256": "acc75d7a26f9100065bf2fcd51e6aeaff19a333fd35255a81550d6a2e5c68511",
+      "CRLF_count": 0
+    },
+    "tests/test_managed_control_review.py": {
+      "git_blob": "825efe5d770fce645242cc042181c1d458582cec",
+      "sha256": "c48016fd096f5eda35914b1e38a9f17d721c6225ba0c76f9abd47b1491ccfb72",
+      "CRLF_count": 0
+    },
+    "tests/test_managed_credential_profiles.py": {
+      "git_blob": "08b467e5b2a4f82e0452b4f4d42e6ee9583d8d82",
+      "sha256": "d0c510f8768ee1374d21c6fe6a5999a8199cb12f9484607f86b1277fb9724559",
+      "CRLF_count": 0
+    },
+    "tests/test_managed_runtime_adapter.py": {
+      "git_blob": "cbc5a46511410881c35d2b34acd06b051ad5ebcb",
+      "sha256": "68816efa67b647284ee589c70fb07932b5b906dde6a8bcd31039e1674a3dd825",
+      "CRLF_count": 0
+    },
+    "tests/test_managed_service_control.py": {
+      "git_blob": "f61da9bddf1cb1ccb4d954a8c8f8a58dd51f1131",
+      "sha256": "f478177d8c3fbdadef36c57a2649e26f5d91f21d5c84f30023cb4d12ddb34684",
+      "CRLF_count": 0
+    },
+    "tests/test_managed_service_control_integration.py": {
+      "git_blob": "0e4ce24dfdfc1cb9b266e28343c199a0ded85638",
+      "sha256": "57798134067e4480fdfb66783d4f2704e19755893d386c2f26c3c05bde759aea",
+      "CRLF_count": 0
+    },
+    "tests/test_management_accounts.py": {
+      "git_blob": "6950fc10c8216b9f124cad4a5d66c2ea60cf5dc3",
+      "sha256": "7d26f256ba53c8ad4115b8f82e8a1807955c06e5611e4760aed03d056832a3f3",
+      "CRLF_count": 0
+    },
+    "tests/test_management_accounts_http.py": {
+      "git_blob": "f2be77261c31075eb44af0b8ee49a032a1242445",
+      "sha256": "302d92740dbf63111dc12cbb7d612ae4c8171eee56982972badf051fb1519f9a",
+      "CRLF_count": 0
+    },
+    "tests/test_management_accounts_integration.py": {
+      "git_blob": "66ce1dbf327e48866697f3171878ef59c0026519",
+      "sha256": "0ff0a18f4266c456f53d4da59dae4f58b7c2ce0af7d5701428cbeb0b4e826dd7",
+      "CRLF_count": 0
+    },
+    "tests/test_management_accounts_review.py": {
+      "git_blob": "c834e41396a0bef0f3f26496610733885fd12b9a",
+      "sha256": "0893fef7780b1cd71f42975e87ac9a44ffcb20e149ea6aa6e0ead1c680952f9c",
+      "CRLF_count": 0
+    },
+    "tests/test_management_bootstrap.py": {
+      "git_blob": "2aa9b530ddd6b38f17b9aa512297b8649a21140b",
+      "sha256": "bca03e6402dc674f69167126bd2b3f0484bd1f1d87b95fddff0732db865e9481",
+      "CRLF_count": 0
+    },
+    "tests/test_management_browser_smoke.py": {
+      "git_blob": "257b1e1bf05c6d35a97e77066f489ba54923d0e3",
+      "sha256": "9bc625762278ab557f0a7a3fc1cb6c0f2c88f6cf92a9b21b4b6559f2f9490d93",
+      "CRLF_count": 0
+    },
+    "tests/test_management_candidate_replay.py": {
+      "git_blob": "ff9348bccc91b5b8c93447a65fcd5a6c4886f15d",
+      "sha256": "ba483df2bfd961809189abd4d655e0489868f9347c28ab73d989fca24ecf5b41",
+      "CRLF_count": 0
+    },
+    "tests/test_management_configuration.py": {
+      "git_blob": "5c797faafd14d8587fccc1639b248f249b9fa2fc",
+      "sha256": "02202a0a3b7a90df4b30baaf48b5d2cf562ce05753e6ccc6d67de2cf039fff30",
+      "CRLF_count": 0
+    },
+    "tests/test_management_configuration_review.py": {
+      "git_blob": "4aef9414348e6067fb519fde8c6430183a428f35",
+      "sha256": "38304ffd9a65dc70e5f82ab7ea1e3e4ab9e00b5ca38891f590d65c1e9adc88d3",
+      "CRLF_count": 0
+    },
+    "tests/test_management_container.py": {
+      "git_blob": "71ed326c912caafd6571293ae001cfe1558b6322",
+      "sha256": "e1b8d4a8c0010683bc67e7b014c84c8313ca3f4158d5dac928194f3db16a365c",
+      "CRLF_count": 0
+    },
+    "tests/test_management_container_review.py": {
+      "git_blob": "cde6470944ac4551a745b45b9e2ed75190b199c4",
+      "sha256": "34291d9af23c98b3b461904156ddad58ad0667b3f7319ffc338c4dddffe57e48",
+      "CRLF_count": 0
+    },
+    "tests/test_management_control_browser.py": {
+      "git_blob": "82256aafce340f7e1bd3412f09338037df768a39",
+      "sha256": "328b01b42e3b927caa705f0e668309d1289e6b5d8ae9710feb26b67c2d8a408f",
+      "CRLF_count": 0
+    },
+    "tests/test_management_credential_onboarding_http.py": {
+      "git_blob": "010f6b65e81db14edfc620fa29993df1eb33f437",
+      "sha256": "adf4824886760a537885a54b096592327fbf15b2fc237183eb6ef252d885171f",
+      "CRLF_count": 0
+    },
+    "tests/test_management_integration.py": {
+      "git_blob": "236da3e956beee9706d97e333f4a4b0aee1b5b97",
+      "sha256": "b479a60f46f8d05e800c0d202da19fa82297003a38bdd534536f6c6ee5fd38b1",
+      "CRLF_count": 0
+    },
+    "tests/test_management_packaging.py": {
+      "git_blob": "980217f840c328c8a8203c95af30cc80aa754ae3",
+      "sha256": "9c872c43df7788afdc46e03d48a379ace2548d685c311572b56d1cf27c9d28eb",
+      "CRLF_count": 0
+    },
+    "tests/test_management_profile_upload.py": {
+      "git_blob": "cf74f101825b8440bf067eaf6add310a156cf4d1",
+      "sha256": "520bec81b8f4930b2ad897e8ec2482d0f8c535aedb867a03ef12e1486daac941",
+      "CRLF_count": 0
+    },
+    "tests/test_management_security_review.py": {
+      "git_blob": "291436e1771b302207e41fa95c9fed74c420d2ce",
+      "sha256": "c2e824b9f2fe1386ab067bec0487097324c8b26e7f18e4749600abee1addab40",
+      "CRLF_count": 0
+    },
+    "tests/test_management_server.py": {
+      "git_blob": "727848254ae30d5e3a6f2d41657f488c554af40f",
+      "sha256": "df88bd9f55334fb81966c642dddeb60c3d2108568c755fb2cf600c5c1bd4a515",
+      "CRLF_count": 0
+    },
+    "tests/test_management_service_control_http.py": {
+      "git_blob": "4217ec6a8c1f745f6e07515e70f3fb38aa9206ce",
+      "sha256": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+      "CRLF_count": 0
+    },
+    "tests/test_management_visual_contract.py": {
+      "git_blob": "a5a9b059365245dc3ecba6713c12bf591cd87976",
+      "sha256": "8f2a6e473d79d06f85edf83911a0413b2983a19285647547cde4bbb0f917786a",
+      "CRLF_count": 0
+    },
+    "tests/test_namespace_probe.py": {
+      "git_blob": "427b26190a8ed8df5fd35a698fc7c1be5b46b7ea",
+      "sha256": "ce3e52a2da5234c9662c9f51726ae7d78fe16c1c61de2b295f6fc45cab0a9a6f",
+      "CRLF_count": 0
+    },
+    "tests/test_namespace_probe_review.py": {
+      "git_blob": "c24cd8d0bc572705cbe87e60605bfaaaed101845",
+      "sha256": "d847f12db3b412b7508988cfeea69aadc7a436a4b2f3dc405571ad06c4edf281",
+      "CRLF_count": 0
+    },
+    "tests/test_observability.py": {
+      "git_blob": "920deb546901f556c9dd15856483c6b7b0ecc8cc",
+      "sha256": "bd04708f931186c36de57a695e69bf540ccd62538df218adbb0bd10e9b2fff24",
+      "CRLF_count": 0
+    },
+    "tests/test_probe_broker.py": {
+      "git_blob": "4012a03c1a21988bc9764c7193c521d5aaa08baa",
+      "sha256": "fa2583622d9e63629fc79bd8fbbce64ca2e45eb06ec2b5e6c2935fc08bfe48a6",
+      "CRLF_count": 0
+    },
+    "tests/test_probe_broker_review.py": {
+      "git_blob": "f4fb18a2a353194464f1eb6a1f411fdf43c69da0",
+      "sha256": "ad2b8757742158abcae5039cff5dee35e74d73be728f1f67ee80c0cc02b9341b",
+      "CRLF_count": 0
+    },
+    "tests/test_probe_custody.py": {
+      "git_blob": "24645f64d96991058802120a97e0be9fe28cff1f",
+      "sha256": "2c05ebe5f1d31a93a9af9402d5efbdd024edce7175b07eb0ef8e187a361c3054",
+      "CRLF_count": 0
+    },
+    "tests/test_probe_service.py": {
+      "git_blob": "236af81cf33401f993df01247ec7a9479c3addb9",
+      "sha256": "68af0a3c9d3656ce95d5c1a12775130be74e70941a272f6f392e5dfcd7049688",
+      "CRLF_count": 0
+    },
+    "tests/test_probe_socket.py": {
+      "git_blob": "6df9ed6ff557faeeabe57c826dd5ab42680544b9",
+      "sha256": "6220e529e651474bec6ca45bb7edff15ff1d5eaabd75430785ffd03ffebae908",
+      "CRLF_count": 0
+    },
+    "tests/test_probe_supervisor.py": {
+      "git_blob": "3ee5225eca671aa5282ddb181f6e2ea12ea2c59d",
+      "sha256": "37c0b2569bf5f38b74ea849391493be1b4f22bc1c4f48e04ba16e0796aa2e437",
+      "CRLF_count": 0
+    },
+    "tests/test_probe_supervisor_review.py": {
+      "git_blob": "c9a8ebec6bab6980d1f543cebdad200bbb951cb3",
+      "sha256": "cc75a560c2f4c24aea9d994ce4b924852ce31e78cd4439144855590ae5f87dbc",
+      "CRLF_count": 0
+    },
+    "tests/test_profile_inventory.py": {
+      "git_blob": "d672aed321db9841fa4dc81c0fa85f2e5a0e4c82",
+      "sha256": "c40a83622873ba81a39abbffeac987e600c9873ace395899e4ad1c4cf95f57cc",
+      "CRLF_count": 0
+    },
+    "tests/test_profile_library.py": {
+      "git_blob": "cdfd1fe1595836b7ff7a291da4d9e226da9d549f",
+      "sha256": "28b91592af40231dc54836967e09e4ce0dff3534361808e3421b2ae4f8425ebe",
+      "CRLF_count": 0
+    },
+    "tests/test_proxy_controller.py": {
+      "git_blob": "9813ab410ce5d344ed5127512c8837ed2725d023",
+      "sha256": "0813eda2613398d6860649cc38b6691cf6cee79f1d8461221052906013e6f67a",
+      "CRLF_count": 0
+    },
+    "tests/test_proxy_executor.py": {
+      "git_blob": "2f487152e9ce5b150c7736793535d0c8c78a34d4",
+      "sha256": "77251245bb21cd8f57d0a3ba81e9ff747ac50e0c4b6702f38bb2dbf37cde7185",
+      "CRLF_count": 0
+    },
+    "tests/test_proxy_listener.py": {
+      "git_blob": "26bc03f259d7eea44e2d651d5d0e10bdceacbb1d",
+      "sha256": "734e57d91d21cf174f543039377fa95447e93dabc0b265b354ff3093848e344d",
+      "CRLF_count": 0
+    },
+    "tests/test_qualification_acquisition.py": {
+      "git_blob": "891b6c8b7c658119eab453de4e0ef5236b54693e",
+      "sha256": "50e0b54573b938b3b4f9147c811ed780acf67c0a253b0933f5e5a256c1677b71",
+      "CRLF_count": 0
+    },
+    "tests/test_qualification_review.py": {
+      "git_blob": "bed9974e25ea7559a8f8fd2ea6b7d73b069f8231",
+      "sha256": "dff84a5e91ae1e6b0f66e87b8700b0ec25b176b358aa68ed687a8abd80825498",
+      "CRLF_count": 0
+    },
+    "tests/test_runtime.py": {
+      "git_blob": "9c18bef83a161b370857e1ecdb518685a12d15bd",
+      "sha256": "6c08b16e2bd4a774b00f090fb90f917a16b03f6b1d1e58d06cb7af327cbd7dfc",
+      "CRLF_count": 0
+    },
+    "tests/test_runtime_config.py": {
+      "git_blob": "5588aa3d985ba5dc68bac25faf600840ca4bb3a4",
+      "sha256": "d0332e84130350f44e8d5a6674d6a324e7d6709634ee3e0f40681b63e905be86",
+      "CRLF_count": 0
+    },
+    "tests/test_service_config.py": {
+      "git_blob": "a012e58c7f5539a6be4069195fd9e8a44538ccf0",
+      "sha256": "82ece3926e12819337b6b3148caecf16c77720f041dcecb83469aeede6c297a0",
+      "CRLF_count": 0
+    },
+    "tests/test_service_connection_controller.py": {
+      "git_blob": "f4f950ea0f787123f65fbd13af46ef78f29a72aa",
+      "sha256": "ab06a7f3afa3161376cba3338f6fba76d6f45642ba7606ba8212f822f1e175f2",
+      "CRLF_count": 0
+    },
+    "tests/test_service_connection_ownership.py": {
+      "git_blob": "f65a5effb12fe9ba6a0ab2827cbd97e50c0738bf",
+      "sha256": "0ec109e87aa6bd5ee3e9eca89eb6104c926062a345852f64f551ca23053cd542",
+      "CRLF_count": 0
+    },
+    "tests/test_service_diagnostics.py": {
+      "git_blob": "882b611e83db58667096067af60e64414c774543",
+      "sha256": "5e515430e1bb324905aa1aa4a5b0e17b347e56cdf9e08823a68212f403ddfa11",
+      "CRLF_count": 0
+    },
+    "tests/test_service_diagnostics_review.py": {
+      "git_blob": "5f3d1ee25f97c5372832d59fe982d54d6337ef03",
+      "sha256": "d5cdec126c184bd137b8489124780f4aa87f25b0717a5da9a8d2686781c89420",
+      "CRLF_count": 0
+    },
+    "tests/test_service_ownership_review.py": {
+      "git_blob": "bbb8dd938db509577779a00985a8f3a3d4c9d846",
+      "sha256": "501cc0030e394c40d2d32a9138e144ae3301067c1d74fd4aae0d96be6d0db53e",
+      "CRLF_count": 0
+    },
+    "tests/test_service_packaging.py": {
+      "git_blob": "af9e57da0100e262c7c31c6fc42102830d011aa6",
+      "sha256": "8c2f1b2b9df835785a0fdb2d376821ace39b8af590b9915b06c5bc83d148c090",
+      "CRLF_count": 0
+    },
+    "tests/test_service_packaging_review.py": {
+      "git_blob": "2535adcf1bc95c6e4b3510ef48e6e414bf743346",
+      "sha256": "9ec68ed28a92dd2b57f024309775c42ae9f11e4bf1353ef139cc80e0518b4416",
+      "CRLF_count": 0
+    },
+    "tests/test_service_queue_lifecycle.py": {
+      "git_blob": "b1f9b5256daf1301bd33e3a393ae51c75ae9fa4e",
+      "sha256": "b830d9c49d50645ea3620c996c48f1f6fc6ac8599a7c7d4b4848d83cd5dacd71",
+      "CRLF_count": 0
+    },
+    "tests/test_service_routing.py": {
+      "git_blob": "e5d218511147649d54dfc09fe35d162c07a9462f",
+      "sha256": "5575ae5dca77e7c81f26547abd365cde1048a52af0ef7a0b002da5ca4a573edd",
+      "CRLF_count": 0
+    },
+    "tests/test_service_routing_review.py": {
+      "git_blob": "6b6459c4392f8020bdb308784e8e4a3c93e851be",
+      "sha256": "cdeefa047c56dfb6ebcce3936e4423f9b939085c37ac678521b8697d11b773e9",
+      "CRLF_count": 0
+    },
+    "tests/test_shared_controller_lifecycle.py": {
+      "git_blob": "f9e93c53516b16a8c9b172966cc34e46ae699a47",
+      "sha256": "61e531118dfc1bd8c5641046becd686195525d34c711d31455d8f0489a348ff0",
+      "CRLF_count": 0
+    },
+    "tests/test_testing_cli.py": {
+      "git_blob": "b4265d21613183159c837be9c3fbef1d2f1ddd8a",
+      "sha256": "a8f667802bfb9cccf197357bd3f5eb94f96dbf860ddf8f688ebd38cba06863d2",
+      "CRLF_count": 0
+    },
+    "tests/test_transaction_controller.py": {
+      "git_blob": "328350abf396b302fa2b6f043eddfdccf5f2515b",
+      "sha256": "32c2b88aa8be8a14dd228c0d0cd6a218051a1841fa101b6027ee37a4c4a9251b",
+      "CRLF_count": 0
+    },
+    "tests/test_verify_github_checkpoint.py": {
+      "git_blob": "11eb01530c7ef0eb07b44b72ca83645f629fbddf",
+      "sha256": "6a9d13b348e1cbc156c307bf081724d5a6c47648a6c50270e394c4a55fc2ed6d",
+      "CRLF_count": 0
+    },
+    "tests/test_vpn_utils.py": {
+      "git_blob": "fc32fa5c7140e2f089190b959cd4d0ab2658706c",
+      "sha256": "27d5fc4ba820ed1c770336eeee007c8f60fe109543785ce36de7e884b2b4aa1e",
+      "CRLF_count": 0
+    },
+    "tests/test_wrappers.py": {
+      "git_blob": "3e3cb42715a424047bf2ee6c374ec411a30f1eb2",
+      "sha256": "be35f8e3419353145082db9be73872feb6dbbdbe971b5e0110868c9be932d99a",
+      "CRLF_count": 0
+    }
+  }
+}

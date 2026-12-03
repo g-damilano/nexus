@@ -162,3 +162,11 @@ This is a line-ending-only source difference verified across every installed
 Python file, not byte identity between different artifacts. **Exact raw-Git LF
 combined rebuild/replay remains HOLD**, owned by the coordinator. No semantic
 or byte-equivalence wording here substitutes for that artifact-specific replay.
+
+### Later exact-source replay
+
+The [raw-Git follow-up](round-23-raw-git-docker-qualification.md) now records a
+separate LF-built artifact from `d93fd7dd`, with exact installed-byte proof and
+73 passing scoped tests. It preserves, rather than replaces, this CRLF-candidate
+receipt. Full installed Linux regression remains HOLD: 1,899 passed, five
+explicitly retained failures, four skips and four unchanged deselections.
