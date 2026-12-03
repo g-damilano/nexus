@@ -1,0 +1,352 @@
+{
+  "synthetic_only": true,
+  "scope": "Real installed UI/HTTP/coordinator; simulated adapter and trusted claims; no VPN",
+  "import_path": "installed/nexus/__init__.py",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.45",
+    "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.4"
+  },
+  "scenarios": {
+    "default_no_adapter_controls_disabled": true,
+    "blocked_qualification_no_action": true,
+    "start_plan_action_unknown_availability": true,
+    "keyboard_escape_cancel_focus_no_action": true,
+    "pending_review_disables_duplicate_actions_and_edits": true,
+    "reconnect_exact_target_impact_confirmed": true,
+    "stale_control_rejected_then_refresh_no_retry": true,
+    "stale_configuration_rejected_then_refresh_no_retry": true,
+    "failed_action_no_retry": true,
+    "lost_success_response_no_retry": true,
+    "expired_session_reauth_no_replay_dirty_draft_retained": true,
+    "last_applied_current_admission_separated": true,
+    "desired_removed_retained_stop_reachable": true,
+    "corrupt_configuration_retained_stop_reachable": true,
+    "configuration_fetch_failure_fresh_control_stop_reachable": true
+  },
+  "captures": [
+    {
+      "name": "360x800-control",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-control",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-control",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-stop-review",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-stop-review",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-stop-review",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 409
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 409
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 503
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200,
+      "delivered_status": 502
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 401
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    }
+  ],
+  "adapter_calls": [
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    }
+  ],
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "asset_sha256": {
+    "index.html": "b48553d5651583d2fdb42769affc4789b81c76f76be00e14c893ca130be1b714",
+    "app.js": "7b1ca1a85366f6704bfc7ff6b82f052f3d07099e6c9b08e5b6252dfb5a70ebda",
+    "style.css": "3006c6260f77bcef1707fcde05a64aa28adfd0e808bc8b60f0dd6c76931c04e5"
+  },
+  "frozen_tree": "aff17919035f7f87a3d1767221585c5415485de6",
+  "wheel_sha256": "495863baed269bb3aaaeb5808299fec5eef14657028f07d19ec8e94e6ff28b3c",
+  "replay_command": "python -m scripts.management_control_browser --installed <isolated-install-outside-checkout> --browser <Chromium-family-executable>",
+  "actual_browser_zoom_200": "NOT_RUN; no viewport/scale substitution"
+}

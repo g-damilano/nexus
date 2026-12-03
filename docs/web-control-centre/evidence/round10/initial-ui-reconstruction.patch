@@ -1,0 +1,60 @@
+--- a/src/nexus/management/static/app.js
++++ b/src/nexus/management/static/app.js
+@@ -525,11 +525,10 @@
+   }
+   renderServices();
+   renderStatus();
+-  if (importRefreshPending && !inventory.unavailable) {
++  if (importRefreshPending) {
+     showImportResult("Inventory refreshed. Imported profiles remain unselected unless you chose them. Connectivity is unverified.");
+     importRefreshPending = false;
+   }
+-  return {inventoryAvailable: !inventory.unavailable};
+ }
+ async function openWorkspace() {
+   $("login").hidden = true;
+@@ -611,13 +610,7 @@
+     });
+     $("import-file").value = "";
+     showImportResult("Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.");
+-    try {
+-      const refreshed = await refresh();
+-      if (!refreshed.inventoryAvailable) {
+-        importRefreshPending = true;
+-        showImportResult("Profile imported, but inventory refresh failed. Your draft is preserved. Refresh evidence before selecting the new endpoint.", true);
+-      }
+-    }
++    try { await refresh(); }
+     catch (error) {
+       importRefreshPending = true;
+       if (error.status === 401) {
+--- a/nexus/management/static/app.js
++++ b/nexus/management/static/app.js
+@@ -525,11 +525,10 @@
+   }
+   renderServices();
+   renderStatus();
+-  if (importRefreshPending && !inventory.unavailable) {
++  if (importRefreshPending) {
+     showImportResult("Inventory refreshed. Imported profiles remain unselected unless you chose them. Connectivity is unverified.");
+     importRefreshPending = false;
+   }
+-  return {inventoryAvailable: !inventory.unavailable};
+ }
+ async function openWorkspace() {
+   $("login").hidden = true;
+@@ -611,13 +610,7 @@
+     });
+     $("import-file").value = "";
+     showImportResult("Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.");
+-    try {
+-      const refreshed = await refresh();
+-      if (!refreshed.inventoryAvailable) {
+-        importRefreshPending = true;
+-        showImportResult("Profile imported, but inventory refresh failed. Your draft is preserved. Refresh evidence before selecting the new endpoint.", true);
+-      }
+-    }
++    try { await refresh(); }
+     catch (error) {
+       importRefreshPending = true;
+       if (error.status === 401) {

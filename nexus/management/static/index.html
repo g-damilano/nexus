@@ -34,15 +34,15 @@
     </section>
     <div id="workspace" class="nx-stack" hidden>
       <div class="nx-row nx-between">
-        <p class="nx-muted">Management does not start or observe VPN routing.</p>
+        <p class="nx-muted">Saved intent, runtime lifecycle and service availability are separate evidence.</p>
         <div class="nx-row"><button class="nx-btn nx-btn-quiet" id="refresh" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-refresh"></use></svg>Refresh evidence</button><button class="nx-btn nx-btn-quiet" id="logout" type="button">Sign out</button></div>
       </div>
       <section id="control" class="nx-stack" aria-labelledby="control-title">
         <div class="nx-row nx-between">
           <div class="nx-tight"><h1 id="control-title" tabindex="-1">Control</h1><p class="nx-muted">Your services, with explicit endpoint membership</p></div>
-          <span class="nx-state nx-unknown"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-unknown"></use></svg>Runtime not observed</span>
+           <span class="nx-state nx-unknown"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-unknown"></use></svg><span id="runtime-label">Runtime control unavailable</span></span>
         </div>
-        <div class="nx-note">Saved configuration is desired intent only. This management process does not apply changes or start VPNs. Service availability is unknown.</div>
+        <div id="runtime-summary" class="nx-note">Saved configuration is desired intent only. Loading runtime binding evidence; service availability is unknown.</div>
         <div class="nx-row nx-between"><h2>Your services</h2><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div>
         <div id="services" class="nx-columns"></div>
         <section id="editor" class="nx-panel nx-form nx-stack" aria-labelledby="editor-title" hidden>
@@ -98,9 +98,15 @@
         <h2 id="advanced-title">Advanced · saved revisions</h2>
         <p class="nx-muted">Explicit local display preference, not an additional privilege level. Recorded applied revisions are saved claims, not runtime observations.</p>
         <div id="advanced-services" class="nx-tight"></div>
-        <p class="nx-muted">Runtime logs, traces and diagnostic export are not available here. No log or lifecycle controls are exposed without working backend operations.</p>
+        <p class="nx-muted">Runtime logs, traces and diagnostic export are not available here. Applied records are process-local history, not continuous health evidence.</p>
       </section>
     </div>
   </main>
+  <dialog id="control-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="control-review-title" aria-describedby="control-review-help">
+    <h2 id="control-review-title">Review runtime action</h2>
+    <p id="control-review-help" class="nx-muted">Review the exact server target and peer impact. Cancel or Escape sends no action.</p>
+    <div id="control-review" class="nx-stack"></div>
+    <div class="nx-row"><button id="control-cancel" class="nx-btn" type="button">Cancel</button><button id="control-confirm" class="nx-btn nx-btn-danger" type="button">Confirm action</button></div>
+  </dialog>
 </body>
 </html>

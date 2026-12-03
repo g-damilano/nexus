@@ -1,0 +1,21 @@
+{
+  "frozen_tree": "9b58d39aaf41694d36a7718079453b93303c3b4f",
+  "package_build_tree": "545840b0c74120839d7266152de5e6c858f7efaf",
+  "wheel_sha256": "c435cdb8842efa8f1baaa06891934d5790d9b0a266e333a3137d5612da3afa3d",
+  "installed_bytes": "PASS; every wheel nexus file compared and all 70 tracked frozen src/nexus files matched installed copy",
+  "installed_test_population": [
+    "tests/test_managed_service_control.py",
+    "tests/test_managed_service_control_integration.py",
+    "tests/test_managed_runtime_adapter.py",
+    "tests/test_managed_control_review.py",
+    "tests/test_management_service_control_http.py",
+    "tests/test_management_server.py",
+    "tests/test_management_security_review.py",
+    "tests/test_shared_controller_lifecycle.py",
+    "tests/test_management_control_browser.py",
+    "tests/test_management_visual_contract.py"
+  ],
+  "installed_test_exit": 0,
+  "guard_entry": "unchanged frozen safe_pytest main; ROOT=frozen checkout, SRC=isolated installation; explicit files",
+  "scope": "installed backend/control and UI adoption contracts; synthetic qualification/adapter boundaries, no live VPN or deployment"
+}

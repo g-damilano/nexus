@@ -120,7 +120,7 @@ def test_style_is_composition_not_new_palette_and_retains_responsive_baseline():
     assert "transition:none!important" in components
 
 
-def test_client_source_auth_status_and_no_unsupported_operation_controls():
+def test_client_source_auth_status_and_only_canonical_operation_endpoints():
     script = (STATIC / "app.js").read_text(encoding="utf-8")
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert '"X-Nexus-Session": session' in script
@@ -141,6 +141,25 @@ def test_client_source_auth_status_and_no_unsupported_operation_controls():
     for tag, attrs in document().tags:
         if tag == "button":
             assert attrs.get("id") not in {"start", "stop", "reconnect", "import", "logs"}
+
+
+def test_control_review_has_native_modal_structure_and_named_explicit_buttons():
+    """Markup adoption, not proof of focus trapping or functional safety."""
+    doc = document()
+    tag, attrs = doc.ids["control-dialog"]
+    assert tag == "dialog"
+    assert attrs["aria-labelledby"] == "control-review-title"
+    assert attrs["aria-describedby"] == "control-review-help"
+    for identity in ("control-confirm", "control-cancel"):
+        tag, attrs = doc.ids[identity]
+        assert tag == "button" and attrs["type"] == "button"
+    assert "control-review" in doc.ids
+    script = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert 'api("/api/service-control")' in script
+    assert 'api("/api/service-control/plan", "POST", body)' in script
+    assert 'api("/api/service-control/action", "POST", body)' in script
+    assert "dataset.controlServiceId" in script
+    assert "dataset.controlAction" in script
 
 
 def test_draft_membership_is_explicit_and_not_derived_from_filtered_dom():

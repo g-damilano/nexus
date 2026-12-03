@@ -4,6 +4,10 @@ let session = sessionStorage.getItem("nexus.management.session") || "";
 let snapshot = null;
 let endpoints = [];
 let statusProjection = null;
+let controlProjection = null;
+let controlFresh = false;
+let configurationConflict = false;
+let cancelControlReview = null;
 let draft = null;
 let busy = false;
 let importRefreshPending = false;
@@ -47,6 +51,9 @@ function message(text, error = false) {
   $("message").classList.toggle("nx-note-error", error);
 }
 function signedOut() {
+  if (cancelControlReview) cancelControlReview();
+  controlProjection = null;
+  controlFresh = false;
   csrf = "";
   session = "";
   mode = "control";
@@ -149,7 +156,8 @@ function updateReview() {
   const port = $("port").value;
   $("save-review").textContent = `${$("service-id").value || "Unnamed service"} · local port ${port || "not chosen"} · ${selected.length} explicit members. Save only; no runtime apply or verification.`;
   let blocker = "";
-  if (!selected.length) blocker = "Select at least one statically valid profile. Nothing is automatically selected.";
+  if (snapshot?.unavailable || configurationConflict) blocker = "Saved configuration is unavailable or inconsistent with control evidence. Draft preserved; refresh evidence before editing or saving.";
+  else if (!selected.length) blocker = "Select at least one statically valid profile. Nothing is automatically selected.";
   else if (invalid.length) blocker = "Saved blocked or missing members remain selected. Explicitly remove or replace them before saving.";
   else if (draft.stale) blocker = "Saved configuration changed. Your draft is preserved. Cancel and reopen it against the latest saved revision before saving.";
   $("save-blocker").textContent = blocker;
@@ -234,12 +242,26 @@ function endpointRow(item) {
 function renderServices() {
   const root = $("services");
   root.replaceChildren();
-  if (!snapshot.services.length) {
+  const services = [...snapshot.services];
+  for (const row of controlProjection?.services || []) {
+    if (!services.some((service) => service.service_id === row.service_id)) {
+      services.push({...(row.retained_intent || row.applied || {}), service_id: row.service_id, runtimeOnly: true});
+    }
+  }
+  $("runtime-summary").textContent = !controlFresh
+    ? "Service-control evidence unavailable or stale. Refresh evidence before any runtime action."
+    : controlProjection.runtime_binding !== "configured"
+      ? "No runtime integration is bound. Start, stop and reconnect are unavailable. Saving configuration does not start VPNs."
+      : "Runtime integration bound. Actions require a current server plan and qualification. Saving does not apply changes; service availability remains unknown.";
+  $("runtime-label").textContent = controlFresh && controlProjection.runtime_binding === "configured" ? "Lifecycle evidence only" : "Runtime control unavailable";
+  if (snapshot.unavailable) $("runtime-summary").textContent += " Saved configuration is unavailable, not empty. Retained runtime intent remains available for cleanup.";
+  if (!services.length) {
     const empty = element("div", undefined, "nx-panel nx-empty nx-tight");
-    empty.append(element("h3", "No services configured"), element("p", "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.", "nx-muted"));
+    empty.append(element("h3", snapshot.unavailable ? "Saved configuration unavailable" : "No services configured"), element("p", snapshot.unavailable ? "Refresh evidence to recover desired services. An unavailable configuration is not proof that no runtime resources exist." : "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.", "nx-muted"));
     root.append(empty);
   }
-  for (const service of snapshot.services) {
+  for (const service of services) {
+    const control = controlProjection?.services?.find((row) => row.service_id === service.service_id);
     const card = element("article", undefined, "nx-service");
     const header = element("div", undefined, "nx-row");
     const title = element("div", undefined, "nx-grow nx-tight");
@@ -255,8 +277,10 @@ function renderServices() {
       card.append(element("p", address, "nx-mono nx-address"));
       card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
     } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
-    card.append(stateLabel("Unknown · runtime not observed"));
-    card.append(element("p", "Saved desired configuration · not started by management", "nx-muted"));
+    card.append(stateLabel("Availability unknown · not monitored"));
+    if (control) appendControlState(card, control);
+    else card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
+    if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
     card.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
     card.append(element("hr", undefined, "nx-rule"));
     const actions = element("div", undefined, "nx-row");
@@ -268,15 +292,157 @@ function renderServices() {
         } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
       }, "copy"));
     }
-    if (service.service_id) {
+    if (service.service_id && !service.runtimeOnly) {
       const configure = button("Configure", () => openEditor(service), "settings");
       configure.dataset.serviceId = service.service_id;
+      configure.dataset.blocked = String(Boolean(snapshot.unavailable || configurationConflict));
+      configure.disabled = busy || Boolean(snapshot.unavailable || configurationConflict);
       actions.append(configure);
     }
-    card.append(actions, element("p", "Start, stop and reconnect require runtime integration; this interface does not operate VPNs.", "nx-muted"));
+    if (service.service_id) {
+      for (const action of ["start", "stop", "reconnect"]) {
+        const node = button(action[0].toUpperCase() + action.slice(1), () => requestControl(service.service_id, action));
+        const blocker = controlBlocker(control, action);
+        node.dataset.controlAction = action;
+        node.dataset.controlServiceId = service.service_id;
+        node.dataset.blocked = String(Boolean(blocker));
+        node.disabled = busy || Boolean(blocker);
+        if (blocker) node.title = blocker;
+        actions.append(node);
+      }
+    }
+    const blocker = controlBlocker(control, "start");
+    card.append(actions, element("p", blocker || "Controls request a server plan first; qualification or shared-use rules may block execution.", "nx-muted"));
     root.append(card);
   }
   renderAdvanced();
+}
+function appendControlState(card, row) {
+  const observed = row.observed || {};
+  const freshness = controlFresh ? "" : "Stale last snapshot — current lifecycle, admission and execution scope unconfirmed. ";
+  card.append(element("p", `${freshness}Lifecycle: ${observed.lifecycle || "unknown"} · ${controlFresh ? "current admission" : "last snapshot admission"}: ${observed.current_admission || "unknown"} · execution scope: ${observed.execution_scope || "unverified"}`, "nx-muted"));
+  card.append(element("p", `Desired revision: ${row.desired?.desired_revision ?? "none"} · last applied: ${row.applied?.desired_revision ?? "none"} · retained: ${row.retained_intent?.desired_revision ?? "none"} · currently runtime-applied: ${controlFresh && row.runtime_applied === true ? "yes" : "not confirmed"}`, "nx-muted"));
+  if (typeof observed.observed_at === "number" && Number.isFinite(observed.observed_at)) card.append(element("p", `Last lifecycle observation: ${new Date(observed.observed_at * 1000).toLocaleString()} · not a health check`, "nx-muted"));
+  if (row.cleanup_required) card.append(stateLabel("Cleanup required · retained intent must be reviewed", true));
+  if (observed.reason) card.append(element("p", controlReason(observed.reason), "nx-muted"));
+}
+function controlBlocker(row, action) {
+  if (!controlFresh) return "Refresh evidence before runtime control. No action will be replayed.";
+  if (controlProjection.runtime_binding !== "configured") return "Runtime integration is not bound. Start, stop and reconnect are unavailable.";
+  if (!row) return "No managed control record. Legacy listeners require explicit membership before control.";
+  if (row.operation_pending) return "A server operation is pending. Refresh evidence after it settles.";
+  if (action !== "stop" && (snapshot.unavailable || configurationConflict)) return "Saved configuration is unavailable or changed during refresh. Refresh consistent evidence before starting or reconnecting. Retained Stop remains separate.";
+  if (action === "start" && !row.desired) return "No saved desired service to start. Retained intent may still be stopped.";
+  if (action !== "start" && !row.retained_intent) return "No retained runtime intent to stop or reconnect.";
+  return "";
+}
+function controlReason(reason) {
+  const reasons = {
+    live_runtime_unavailable: "A live runtime integration is unavailable; dry-run or unverified execution cannot start service.",
+    qualification_unavailable: "Current authentication, tunnel, DNS and traffic qualification is unavailable.",
+    qualification_stale: "Live qualification expired. Refreshing this page does not create qualification.",
+    shared_physical_reconnect_blocked: "Reconnect is blocked because a physical tunnel is shared. Peer services must not be interrupted.",
+    stop_required_before_apply: "Stop the retained runtime intent before starting the saved desired revision.",
+    impact_unavailable: "The server could not establish peer impact. No action is permitted.",
+    service_not_managed: "No retained managed intent is available for this operation.",
+    configuration_changed: "Saved configuration changed. Refresh evidence before another action.",
+    control_revision_changed: "Runtime control state changed. Refresh evidence before another action.",
+    operation_failed: "The runtime operation failed. Refresh evidence to inspect lifecycle and cleanup requirements."
+  };
+  return reasons[reason] || "The server could not authorize or confirm this operation. Review configuration and runtime evidence before continuing.";
+}
+function invalidateControl() {
+  controlFresh = false;
+  if (snapshot) {
+    renderServices();
+    renderStatus();
+  }
+}
+function reviewControl(plan) {
+  const dialog = $("control-dialog");
+  $("control-review-title").textContent = `Review ${plan.action}`;
+  const target = plan.target;
+  const content = $("control-review");
+  content.replaceChildren(
+    element("p", `Target service: ${target.service_id} · port ${target.port} · desired revision ${target.desired_revision}`, "nx-note"),
+    element("p", `Target configuration revision: ${target.configuration_revision}`, "nx-mono"),
+    element("p", "This interrupts the target service. Availability is unknown. Reconnect releases and restarts retained intent, not a newer saved configuration."),
+    element("h3", "Exact target endpoints")
+  );
+  const members = element("ul", undefined, "nx-review");
+  for (const id of target.endpoint_ids) members.append(element("li", id));
+  content.append(members);
+  for (const [key, label] of [["shared_endpoint_services", "Shared endpoint services"], ["routing_dependents", "Affected routing dependents"]]) {
+    content.append(element("h3", label));
+    const ids = plan.impact?.[key] || [];
+    const list = element("ul", undefined, "nx-review");
+    for (const id of ids) list.append(element("li", id));
+    content.append(ids.length ? list : element("p", "None reported by the server.", "nx-muted"));
+  }
+  if (plan.impact?.untracked_shared_use) content.append(element("p", "The server reports untracked shared use.", "nx-note"));
+  $("control-confirm").textContent = `Confirm ${plan.action}`;
+  return new Promise((resolve) => {
+    const finish = (accepted) => {
+      dialog.removeEventListener("cancel", cancel);
+      $("control-cancel").onclick = null;
+      $("control-confirm").onclick = null;
+      cancelControlReview = null;
+      dialog.close();
+      resolve(accepted);
+    };
+    const cancel = (event) => { event.preventDefault(); finish(false); };
+    cancelControlReview = () => finish(false);
+    dialog.addEventListener("cancel", cancel);
+    $("control-cancel").onclick = () => finish(false);
+    $("control-confirm").onclick = () => finish(true);
+    dialog.showModal();
+    $("control-cancel").focus();
+  });
+}
+async function requestControl(serviceId, action) {
+  const row = controlProjection?.services?.find((item) => item.service_id === serviceId);
+  if (busy || controlBlocker(row, action)) return;
+  const body = {
+    service_id: serviceId, action,
+    // Stop remains possible with retained intent after desired configuration loss.
+    expected_configuration_revision: controlProjection.configuration_revision ?? "",
+    expected_control_revision: controlProjection.control_revision
+  };
+  setBusy(true);
+  let actionSent = false;
+  try {
+    message(`Checking ${action} plan for ${serviceId}…`);
+    const plan = await api("/api/service-control/plan", "POST", body);
+    if (plan.allowed !== true) {
+      message(`${action} blocked: ${controlReason(plan.blocker)} No action was sent.`, true);
+      return;
+    }
+    if (plan.service_id !== serviceId || plan.action !== action || plan.control_revision !== body.expected_control_revision
+        || !plan.target || plan.target.service_id !== serviceId || !Array.isArray(plan.target.endpoint_ids)) {
+      throw new Error("Server plan did not match the requested target and revision.");
+    }
+    if (action !== "start" && !await reviewControl(plan)) {
+      message("Runtime action cancelled. No action was sent.");
+      return;
+    }
+    if (!session) return;
+    // Only the opaque token returned by this exact server plan is forwarded.
+    if (plan.impact_token != null) body.impact_token = plan.impact_token;
+    actionSent = true;
+    await api("/api/service-control/action", "POST", body);
+    controlFresh = false;
+    await refresh();
+    message(`${action} completed according to the server. Review lifecycle and admission; service availability remains unknown.`);
+  } catch (error) {
+    invalidateControl();
+    message(`${actionSent ? "Action outcome may be uncertain; do not repeat it." : "Plan could not be confirmed; no action was sent."} ${controlReason(error.message)} ${error.status === 401 ? "Session ended. Sign in again; no action will be replayed." : "Refresh evidence before another runtime action."}`, true);
+  } finally {
+    setBusy(false);
+    const origin = [...$("services").querySelectorAll("button[data-control-action]")].find((node) => node.dataset.controlServiceId === serviceId && node.dataset.controlAction === action);
+    if (!session) $("token").focus();
+    else if (origin && !origin.disabled) origin.focus();
+    else $("refresh").focus();
+  }
 }
 function renderAdvanced() {
   $("advanced-services").replaceChildren();
@@ -284,20 +450,37 @@ function renderAdvanced() {
   for (const service of snapshot.services) {
     const row = element("div", undefined, "nx-tight");
     row.append(element("h3", service.service_id || `Legacy port ${service.port}`));
-    row.append(element("p", `Desired: ${service.desired_revision ?? "legacy / unspecified"} · recorded applied: ${service.recorded_applied_revision ?? "not recorded"} · runtime applied: not observed`, "nx-mono"));
+    row.append(element("p", `Desired: ${service.desired_revision ?? "legacy / unspecified"} · recorded applied: ${service.recorded_applied_revision ?? "not recorded"} · runtime applied: see separate process-lifetime ledger`, "nx-mono"));
     $("advanced-services").append(row);
+  }
+  for (const row of controlProjection?.services || []) {
+    const details = element("section", undefined, "nx-tight");
+    details.append(element("h3", `${row.service_id} · process-lifetime control ledger`));
+    appendControlState(details, row);
+    for (const [key, label] of [["desired", "Desired"], ["applied", "Last successfully applied"], ["retained_intent", "Retained cleanup intent"]]) {
+      const intent = row[key];
+      details.append(element("p", intent
+        ? `${label}: configuration ${intent.configuration_revision ?? controlProjection.configuration_revision} · revision ${intent.desired_revision} · port ${intent.port} · endpoints: ${(intent.endpoint_ids || []).join(", ")}`
+        : `${label}: none`, "nx-mono"));
+    }
+    $("advanced-services").append(details);
   }
 }
 function renderStatus() {
   $("status-services").replaceChildren();
   const collected = statusProjection && Array.isArray(statusProjection.services);
-  const services = collected ? statusProjection.services : snapshot.services;
+  const services = [...(collected ? statusProjection.services : snapshot.services)];
+  for (const row of controlProjection?.services || []) {
+    if (!services.some((service) => service.service_id === row.service_id)) services.push({service_id: row.service_id});
+  }
   $("status-summary").textContent = !collected ? "Status projection unavailable — service availability unknown"
-    : services.length ? "Service availability unknown — runtime observations not collected" : "Unconfigured — no services saved";
+    : services.length ? "Service availability unknown — health observations not collected" : snapshot.unavailable ? "Saved configuration unavailable — availability unknown" : "Unconfigured — no services saved";
   if (!services.length) $("status-services").append(element("p", "No saved services in this projection. No runtime observations have been collected.", "nx-panel nx-empty"));
   for (const service of services) {
     const card = element("article", undefined, "nx-service");
-    card.append(element("h2", service.service_id || `Legacy listener ${service.port}`), stateLabel("Unknown · no runtime observations"));
+    card.append(element("h2", service.service_id || `Legacy listener ${service.port}`), stateLabel("Availability unknown · health not monitored"));
+    const control = controlProjection?.services?.find((row) => row.service_id === service.service_id);
+    if (control) appendControlState(card, control);
     card.append(element("p", "History unavailable — no observed interval", "nx-history-empty"));
     if (collected && service.reason) card.append(element("p", service.reason, "nx-muted"));
     card.append(element("p", "Saved intent is not evidence of availability, an outage, or an intentionally stopped service.", "nx-muted"));
@@ -308,9 +491,20 @@ function renderStatus() {
     : "Status projection unavailable. No runtime history or incident observations can be shown.";
 }
 async function refresh() {
-  const [inventory, configuration, status] = await Promise.all([
-    api("/api/inventory"), api("/api/configuration"),
+  invalidateControl();
+  const [inventory, configuration, status, control] = await Promise.all([
+    api("/api/inventory").catch((error) => {
+      if (error.status === 401) throw error;
+      return {endpoints, unavailable: true};
+    }), api("/api/configuration").catch((error) => {
+      if (error.status === 401) throw error;
+      return {revision: null, services: [], unavailable: true};
+    }),
     api("/api/status").catch((error) => {
+      if (error.status === 401) throw error;
+      return null;
+    }),
+    api("/api/service-control").catch((error) => {
       if (error.status === 401) throw error;
       return null;
     })
@@ -318,17 +512,24 @@ async function refresh() {
   endpoints = inventory.endpoints;
   snapshot = configuration;
   statusProjection = status;
+  controlProjection = control;
+  controlFresh = Boolean(control);
+  configurationConflict = Boolean(control && control.configuration_revision !== configuration.revision);
+  $("add-service").dataset.blocked = String(Boolean(configuration.unavailable || configurationConflict));
+  $("add-service").disabled = busy || $("add-service").dataset.blocked === "true";
   $("library-summary").textContent = `${endpoints.length} existing profile${endpoints.length === 1 ? "" : "s"} inspected · ${endpoints.filter((item) => item.status !== "static_valid").length} blocked or missing · all connectivity unverified`;
+  if (inventory.unavailable) $("library-summary").textContent = "Inventory refresh unavailable. Previous profile evidence may be stale; no new qualification is established. Retained runtime cleanup remains separate.";
   if (draft) {
     draft.stale = draft.revision !== snapshot.revision;
     renderEndpoints();
   }
   renderServices();
   renderStatus();
-  if (importRefreshPending) {
+  if (importRefreshPending && !inventory.unavailable) {
     showImportResult("Inventory refreshed. Imported profiles remain unselected unless you chose them. Connectivity is unverified.");
     importRefreshPending = false;
   }
+  return {inventoryAvailable: !inventory.unavailable};
 }
 async function openWorkspace() {
   $("login").hidden = true;
@@ -340,14 +541,14 @@ async function openWorkspace() {
 }
 function setBusy(value) {
   busy = value;
-  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection"]) $(id).disabled = value;
+  for (const id of ["save", "add-service", "cancel-edit", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("service-form").setAttribute("aria-busy", String(value));
   $("workspace").setAttribute("aria-busy", String(value));
-  for (const fieldset of $("service-form").querySelectorAll("fieldset")) fieldset.disabled = value;
+  for (const fieldset of $("service-form").querySelectorAll("fieldset")) fieldset.disabled = value || Boolean(snapshot?.unavailable || configurationConflict);
   $("import-fields").disabled = value;
   $("import-form").setAttribute("aria-busy", String(value));
   $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
-  for (const node of $("services").querySelectorAll("button")) node.disabled = value;
+  for (const node of $("services").querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
   $("save").textContent = value ? "Saving…" : "Save desired configuration";
   updateReview();
 }
@@ -410,7 +611,13 @@ $("import-form").addEventListener("submit", async (event) => {
     });
     $("import-file").value = "";
     showImportResult("Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.");
-    try { await refresh(); }
+    try {
+      const refreshed = await refresh();
+      if (!refreshed.inventoryAvailable) {
+        importRefreshPending = true;
+        showImportResult("Profile imported, but inventory refresh failed. Your draft is preserved. Refresh evidence before selecting the new endpoint.", true);
+      }
+    }
     catch (error) {
       importRefreshPending = true;
       if (error.status === 401) {
@@ -441,7 +648,7 @@ $("login-form").addEventListener("submit", async (event) => {
     session = result.session;
     sessionStorage.setItem("nexus.management.session", session);
     await openWorkspace();
-    message("Signed in locally. VPN routing is not started or observed by management.");
+    message("Signed in locally. No runtime action was sent. Service availability remains unknown.");
     $("control-title").focus();
   } catch (error) { message(error.message, true); }
   finally { setBusy(false); }
@@ -459,6 +666,7 @@ $("service-form").addEventListener("submit", async (event) => {
   setBusy(true);
   try {
     snapshot = await api("/api/services", method, body);
+    controlFresh = false;
     savedServiceId = body.service_id;
     // A successful save is not retried if a subsequent evidence refresh fails.
     draft = null;
@@ -469,6 +677,7 @@ $("service-form").addEventListener("submit", async (event) => {
     try { await refresh(); } catch (_) { message("Desired configuration saved; refreshing evidence failed. Refresh evidence before another edit.", true); }
   } catch (error) {
     if (error.status === 409) draft.stale = true;
+    invalidateControl();
     message(error.message + " Your draft selection is preserved.", true);
   } finally {
     setBusy(false);
@@ -481,7 +690,7 @@ $("refresh").addEventListener("click", async () => {
   try {
     await refresh();
     message(draft && draft.stale ? "Configuration changed. Your unsaved draft is preserved; cancel and reopen to use the latest saved revision." : "Evidence refreshed. Draft membership is unchanged; all connectivity remains unverified.");
-  } catch (error) { message(error.message, true); }
+  } catch (error) { invalidateControl(); message("Evidence refresh failed. Runtime control is locked until a successful refresh.", true); }
   finally { setBusy(false); }
 });
 $("logout").addEventListener("click", async () => {

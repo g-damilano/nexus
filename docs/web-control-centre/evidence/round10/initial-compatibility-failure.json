@@ -1,0 +1,10 @@
+{
+  "command": "python scripts/replay_management_candidate.py --stage <frozen-wheel-stage> --state <new-private-synthetic-state> --browser <Edge> --port 19765 --exercise-upload",
+  "exit": 1,
+  "phase": "upload-refresh-failure-and-retry",
+  "observation": "Actual existing installed browser regression expected successful import plus failed inventory refresh disclosure; recovery-friendly refresh swallowed inventory failure and hid the existing warning.",
+  "package_manifest": "initial-package.json",
+  "originating_level": "UI integration",
+  "correction": "Return inventory refresh availability separately; retain control evidence and disclose pending import refresh without repeating upload.",
+  "scope": "synthetic authenticated import/editor workflow, no VPN"
+}

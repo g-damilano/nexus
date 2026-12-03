@@ -21,6 +21,8 @@
 .nx #message {scroll-margin-top:var(--nx-space-4)}
 .nx input[readonly] {background:var(--nx-neutral-bg)}
 .nx-input[type=number] {max-width:100%}
+.nx .nx-control-review {width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;color:var(--nx-text)}
+.nx .nx-control-review:not([open]) {display:none}
 @media (max-width:720px) {
   .nx-top {padding-inline:var(--nx-space-4)}
   .nx-indent {padding-inline-start:var(--nx-space-3)}
