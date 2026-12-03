@@ -1,9 +1,10 @@
 """Counterexamples for the focused zoom evidence evaluator."""
 from copy import deepcopy
+import asyncio
 
 import pytest
 
-from scripts.management_workspace_zoom import qualify_views
+from scripts.management_workspace_zoom import qualify_views, verify_asset
 
 
 def proof():
@@ -28,6 +29,21 @@ def proof():
 
 def test_complete_focused_zoom_proof():
     assert qualify_views(proof())
+
+
+@pytest.mark.parametrize("observed", ["a" * 64, "b" * 64, None])
+def test_asset_boundary_rejects_changed_or_missing_hash(observed):
+    class ReadOnlyCDP:
+        async def evaluate(self, expression):
+            assert "fetch('/app.js')" in expression
+            assert "crypto.subtle.digest" in expression
+            return observed
+
+    if observed == "a" * 64:
+        asyncio.run(verify_asset(ReadOnlyCDP(), "a" * 64))
+    else:
+        with pytest.raises(ValueError):
+            asyncio.run(verify_asset(ReadOnlyCDP(), "a" * 64))
 
 
 @pytest.mark.parametrize("field", [

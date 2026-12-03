@@ -65,6 +65,16 @@ SETUP = r"""(()=>{
 })()"""
 
 
+async def verify_asset(cdp, expected):
+    observed = await cdp.evaluate("""(async()=>{
+      const r=await fetch('/app.js');if(!r.ok)throw Error('Asset unavailable');
+      const d=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());
+      return [...new Uint8Array(d)].map(n=>n.toString(16).padStart(2,'0')).join('');
+    })()""")
+    if observed != expected:
+        raise ValueError("Wrong installed asset at focused navigation boundary.")
+
+
 async def exercise(cdp, args, rows):
     metrics = await cdp.evaluate(zoom.METRICS)
     factor = metrics["devicePixelRatio"]
@@ -139,14 +149,9 @@ async def run(args):
         async def evaluate(self, expression):
             if expression == zoom.METRICS and self.pending:
                 self.pending = False
-                asset = await super().evaluate("""(async()=>{
-                  const r=await fetch('/app.js');if(!r.ok)throw Error('Asset unavailable');
-                  const d=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());
-                  return [...new Uint8Array(d)].map(n=>n.toString(16).padStart(2,'0')).join('');
-                })()""")
-                if asset != args.app_js_sha256:
-                    raise ValueError("Wrong installed asset before focused navigation.")
+                await verify_asset(self, args.app_js_sha256)
                 await exercise(self, args, rows)
+                await verify_asset(self, args.app_js_sha256)
             return await super().evaluate(expression)
 
     zoom.RecordedCDP = FocusedCDP

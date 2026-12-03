@@ -45,7 +45,8 @@ pinch or emulated-viewport substitution. This is a bounded validation capacity,
 not Q02 closure or evidence that the major UX defects are already corrected.
 
 **Stage-03 focused zoom capacity:** [bounded evaluator qualification](ux-stage03-zoom-capacity-20261203.md).
-34 new plus 29 retained zoom tests pass. The wrapper reuses the same guarded
+37 focused plus 29 retained zoom tests pass after asset-boundary refinement.
+The wrapper reuses the same guarded
 genuine-zoom runner; installed candidate execution remains NOT_RUN. This is
 neither E01–E04 acceptance nor focused-editor completion.
 

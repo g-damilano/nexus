@@ -86,3 +86,31 @@ readback and README-only default index; publication does not promote product
 acceptance. Next: independently review this capacity, bind to the immutable
 installed stage-03 candidate, run genuine zoom and integrated regression, retain
 actual failures, and publish product evidence separately.
+
+## Follow-up — independent static review and asset-boundary precision
+
+An independent reviewer inspected the original pinned capacity without running
+duplicate tests or browser workloads. No material blocker was found in its
+declared scope. The reviewer correctly noted that the inherited runner's final
+reported app.js hash was fetched after 100%, not after 200%. The original
+receipt's phrase “after replay” must not be read as a fresh post-200% fetch.
+The original source/hashes and 63-case result above remain historical evidence.
+
+The wrapper now explicitly fetches and verifies app.js immediately before and
+after each focused task, including 200%, without changing the inherited runner.
+Three new async component cases exercise matching, changed and missing digests;
+they use a read-only CDP stub, not an actual-browser claim. Same scoped command:
+**66 passed, 6.50s, zero offline guard events** (37 focused plus 29 retained).
+New wrapper SHA-256:
+`221e4ef0ad2a75a60228230f732daa638998b8516b73c6064d296886db055453`;
+new test SHA-256:
+`138c9cc12cc19ffa32998aacb52fc4f41f75f3f99215d55e3cd561b2bd7e8b70`.
+The new boundary correction is coordinator-reviewed, not independently
+reexecuted. Full package/HTML/CSS custody and actual candidate execution remain
+separate requirements. Product qualification and all earlier holds are unchanged.
+
+The prior capacity checkpoint `a9633f7e5a730e4da5711515e92b29f4c164d06a`
+was verified by exact remote bytes for all four changed paths; README-only
+main index `34172ed2814236d31a1f04583bf1789921cab6a4` was independently read
+back and compared. Readback derivatives are retained at the approved external
+`G:/NexusQualification/stage03-zoom-publication`.
