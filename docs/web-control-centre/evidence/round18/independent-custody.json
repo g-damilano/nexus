@@ -1,0 +1,111 @@
+{
+  "review": "round18-independent-published-custody",
+  "result": "PASS_SCOPED",
+  "scope": "Read-only authenticated GitHub metadata/archive/blob retrieval, raw local Git comparison, static evidence inspection and in-memory reverse-patch reconstruction. No application, test, browser, network probe, service or VPN execution.",
+  "feature": {
+    "repository": "g-damilano/nexus",
+    "branch": "feature/web-control-centre-v01",
+    "commit": "0525a2a824a491da714efdcd1f4ac27043687c9c",
+    "parent": "eac83897993c43f50f90fc05da8bac163f090589",
+    "tree": "02c4726e76490b08eaed4524f27c057a6e4783ca",
+    "remote_branch_head_matches": true,
+    "changed_paths_exact_remote_vs_raw_git_bytes": 77,
+    "changed_unique_blobs": 72,
+    "archive_files_matching_raw_git_blob_identities": 967,
+    "comparison": "GitHub commit-pinned tarball in memory; all member identities compared with raw Git tree objects; changed paths additionally compared byte-for-byte using cat-file --batch, not newline-converting local archives."
+  },
+  "frozen_inputs": {
+    "tree": "1877d1abd07ae322ee720e58156a6416d8725bb0",
+    "manifest": "docs/web-control-centre/evidence/round18/final-population.json",
+    "source_git_blob_matches": 190,
+    "source_sha256_matches": 190,
+    "manifest_matches_frozen_tree": true,
+    "remote_source_root_mirror_pairs_equal": 89,
+    "unchanged_static_bootstrap_blobs_matching_parent": 7
+  },
+  "browser_evidence": {
+    "report": "docs/web-control-centre/evidence/round18/browser-final/report.json",
+    "report_sha256": "b790e24a24027f24cd3836319b66e096cf0b755232d067a83c2807ee0abc778f",
+    "true_scenarios": 7,
+    "captures": 12,
+    "png_sha256_matches": 24,
+    "ui_asset_sha256_matches": 7,
+    "guard_events": 0,
+    "blocked_page_requests": 0,
+    "page_errors": 0,
+    "capture_overflow_unnamed_controls_small_targets": "Reported zero/false across all 12 captures.",
+    "scope": "Recorded installed application/runtime observer, authenticated HTTP API and rendered UI. Fresh application/runtime-adapter objects and real HTTP listener/session restarts within ONE Python process. Admission and terminal execution synthetic; no live VPN.",
+    "qualification_limit": "The new_process_success scenario key is not evidence of an OS-process restart. No process-kill, power-loss, full accessibility, human acceptance or live availability qualification."
+  },
+  "recorded_execution_results": {
+    "independently_rerun_in_this_custody_pass": false,
+    "full": {
+      "selected": 1687,
+      "passed": 1681,
+      "failed": 1,
+      "skipped": 5,
+      "deselected": 4,
+      "retained_failure": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface",
+      "classification": "Retained Windows failure, not a clean full-suite pass.",
+      "guard_events": 0
+    },
+    "installed": {
+      "files": 32,
+      "passed": 1008,
+      "failed": 0,
+      "guard_events": 0
+    },
+    "new_test_populations": {
+      "tests/test_diagnostic_history.py": 19,
+      "tests/test_diagnostic_history_review.py": 34
+    },
+    "earlier_independent_execution": "independent-review.json remains scoped to its recorded earlier hashes and actual 34-test replay, not the final source execution."
+  },
+  "negative_evidence_recovery": {
+    "execution_repeated": false,
+    "pre_compatibility": {
+      "recorded_failed": 144,
+      "recorded_passed": 1537,
+      "classification": "143 optional-adapter compatibility regressions plus retained Windows failure; corrected optional lookup without weakening existing account/control tests.",
+      "input_blob_matches_after_reverse_patch": 190,
+      "reverse_patch_sha256": "e5fd9e4e1f8b64c1b66b53ec1c510579e8ebfe6d1ef929c85bf144ec4d126027"
+    },
+    "independent_outdated_contract": {
+      "original_file_sha256_matches_after_reverse_patch": 5,
+      "reverse_patch_sha256": "c63d7f7083de6aec1fb1f97b74188323fba77e492245f581479fc79597663084",
+      "classification": "Earlier 77-pass/1-fail second-empty-writer assumption became outdated after missing-snapshot protection; subsequent corrected combined replay 79 passed. Not a production defect."
+    },
+    "initial_parent_fixture": {
+      "original_file_sha256_matches_after_reverse_patch": 1,
+      "reverse_patch_sha256": "9074c670664271073a475bac0ad4c4b02ed25209a35fbe5f26847ca744f03f7d",
+      "classification": "Hardlink fixture placed target at management root; existing bootstrap correctly rejected it. Moving only the target fixture location preserved the intended check."
+    },
+    "method": "Applied published unified reverse patches to verified raw final bytes in memory; checked patch hashes, source-line matches and resulting original identities against published reconstruction manifests."
+  },
+  "default_branch_index": {
+    "commit": "6fdb027b249d70018d4fcb1ba851b83eac8f44a1",
+    "parent": "0f4ddd579d89a0ad149f57a7fe5816e4ee661b22",
+    "tree": "50c32c648f3605dcf19104ec1bcfd17fbaddcad9",
+    "remote_main_head_matches": true,
+    "changed_paths": ["README.md"],
+    "readme_blob": "ca6acfe071aaf5f5fcdd6febf96a830b6346ea55",
+    "readme_sha256": "6a992ba318be042e914df8c743809f3b77a5856135c3080bad99325c3f7a2a30",
+    "immutable_link_commit": "0525a2a824a491da714efdcd1f4ac27043687c9c",
+    "immutable_link_paths_verified_as_file_blobs": [
+      "docs/web-control-centre/INDEX.md",
+      "docs/web-control-centre/round-18-durable-history.md",
+      "docs/web-control-centre/evidence/round18/final-regression.log",
+      "docs/web-control-centre/evidence/round18/final-installed.log",
+      "docs/web-control-centre/evidence/round18/browser-final/report.json",
+      "docs/web-control-centre/evidence/round18/browser-final/360x800-restart-gap-full.png",
+      "docs/web-control-centre/evidence/round18/pre-compatibility-regression.log"
+    ],
+    "runtime_merge_into_main": false
+  },
+  "holds": {
+    "source_and_index_readback": "PASS_SCOPED",
+    "this_receipt_publication_and_readback": "PENDING",
+    "native_G00_full_G17": "UNCHANGED HOLD",
+    "linux_posix_power_loss_normal_installation_live_vpn_whole_product_acceptance": "NOT_QUALIFIED"
+  }
+}
