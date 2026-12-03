@@ -38,6 +38,13 @@ four skipped, four deselected); ordinary deployment, UX, live service and
 whole-product acceptance remain HOLD. See the [recovery publication](ux-remediation-recovery-publication-20261203.md)
 for the separately verified baseline/index custody.
 
+**Wrong/missing Docker state declarations:** [bounded integration](deployment-mount-integration-20261203.md)
+and [actual observations/pure preflight](deployment-mount-preflight-v1.md).
+Docker-injected anonymous state can boot despite missing/wrong declarations;
+recreation selects new state while retaining the old volume. No deletion claim.
+Owner scoped 71 and fresh integrated 50 cases pass; preflight is not yet an
+ordinary installer or enforcement. A fresh-state launch adapter is next.
+
 **Reusable actual-zoom validation:** [capacity and retained counterexamples](browser-zoom-qualification-20261203.md),
 `scripts/management_browser_zoom.py`. Exact reviewed helper, 43 passing offline
 cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
