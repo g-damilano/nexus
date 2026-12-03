@@ -399,7 +399,9 @@
       ],
       "scenario": "UK a,b,c valid; filter a; group select; deselect b; add DE d.",
       "oracle": "Sets {a,b,c}, {a,c}, {a,c,d}; correct indeterminate and clear group scope.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/candidate1-custody.json", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Producer installed candidate1 mixed matrix35 passes, preserving already-correct exact ABC/AC/ACD selection and native/actual AX mixed checkbox state. New separate disclosure and whole-location/eligible/selected/search-match counts pass. Candidate immutable92 pairs/all5 entries verified; independent final artifact, combined genuinezoom/full integration and publication pending."
     },
     {
       "id": "P02",
@@ -413,7 +415,9 @@
       ],
       "scenario": "Refresh adds f, removes c, search hides selected rows, collapse.",
       "oracle": "Membership unchanged; selected missing/blocked visible and removable; no silent expansion/replacement.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Actual profile additions/deletions retain exact set; missing-member visibility/removal is preserved, not claimed as a new repair. Selected blocked removal executes to exact AD with unchanged base/target/port/config and zero HTTP. Problems remain outside filter/collapse and exact-selection disclosure; expansion/focus survives real refresh. Independent/integration/publication gates remain held."
     },
     {
       "id": "P03",
@@ -427,7 +431,9 @@
       ],
       "scenario": "Static_valid but unverified, blocked/missing/unknown records, group with zero eligible.",
       "oracle": "Saved-intent-only wording, no live-ready inference; no new ineligible selection; correct disabled/indeterminate.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Canonical static_valid desired-save eligibility and freshness projection are unchanged. Real blocked/zero-eligible group stays disabled; unknown-status client-boundary counterfactual remains unselectable/not Ready. Current vs stale evidence is explicit; no connection/account/dry-run readiness promotion. New native group disclosure does not select members. Independent final and combined/publication qualification pending."
     },
     {
       "id": "P04",
@@ -441,7 +447,9 @@
       ],
       "scenario": "Explicit remove c; save; forge blocked endpoint through HTTP; stale revision.",
       "oracle": "Exact {a,d} sent and persisted for valid save, blocked/invalid server reject; no activation.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Actual explicit removal yields AD; exact ordered draft POST/PUT bodies, distinct correct CAS revisions, persisted AD/port and unchanged old service/unrelated fields pass. Real forged US:e400 and stale-CAS409 leave bytes unchanged. Zero runtime plans/actions from selection/save; original authority already passed A0 and remains intact. Independent/combined/publication pending."
     },
     {
       "id": "P05",
@@ -455,7 +463,9 @@
       ],
       "scenario": "0/1/large inventory, duplicate labels, long IDs, keyboard, filter/collapse.",
       "oracle": "Stable exact ID selection, focus and no overflow; no HTML injection or geographic guess.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Installed0/1/72 populations pass7/8/9, including single-endpoint actual save, selected large-group initial collapse and exact72 IDs. Same-basename DE:a/UK:a and mixed-case ID toggles preserve exact identity. Native keyboard/AX controls and 320/360/768/1440 long-label geometry/names/44px targets pass. Source456 includes own34/reviewer28, installed1194 passes. Genuinezoom/full source parent-owned; full accessibility/human unqualified."
     },
     {
       "id": "P06",
@@ -471,7 +481,9 @@
       ],
       "scenario": "Refresh fails during selection then succeeds.",
       "oracle": "Draft unchanged; stale selection/save prevented, explicit valid recovery; retained cleanup unaffected.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "observed": "Already-correct stale/new-selection/save fencing and exact draft retention are preserved with unchanged refresh logic. Baseline and candidate cleanup5 both pass: independent failed reads, visible enabled retained Stop, actual plan/cancel with exact focus/no action, Resume same draft/base/fields and save fenced. Recovery does not add new members. Independent final, combinedzoom/integration/publication pending."
     },
     {
       "id": "R01",

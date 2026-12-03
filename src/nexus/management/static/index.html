@@ -57,9 +57,15 @@
             <fieldset class="nx-stack">
               <legend>1 · Choose endpoints</legend>
               <div class="nx-field"><label for="endpoint-search">Search locations or endpoints</label><input id="endpoint-search" class="nx-input" type="search" autocomplete="off" aria-describedby="selection-help"></div>
-              <p id="selection-help" class="nx-muted">Location selection affects all currently statically valid members of that location, including search-hidden rows. Connectivity is unverified. Refresh never adds members to your draft.</p>
+              <p id="selection-help" class="nx-muted">Location selection affects all currently statically valid members of that location, including search-hidden rows. Whole-location deselection removes eligible members only; selected problems require explicit removal. Connectivity is unverified. Refresh never adds members to your draft.</p>
+              <p id="selection-evidence" class="nx-muted" role="status"></p>
               <div class="nx-row"><button id="editor-import" class="nx-btn" type="button">Import a VPN profile</button><button id="editor-library" class="nx-btn nx-btn-quiet" type="button">VPN library &amp; accounts</button></div>
               <div id="endpoints" class="nx-tight"></div>
+              <section id="selection-problems" class="nx-note nx-tight" aria-labelledby="selection-problems-title" hidden>
+                <h3 id="selection-problems-title">Selected profiles needing review</h3>
+                <p>These remain selected regardless of search or collapsed locations. Remove explicitly to change this draft; no replacement is automatic.</p>
+                <ul id="selection-problem-list" class="nx-review nx-tight"></ul>
+              </section>
               <div class="nx-selected nx-tight">
                 <h3 id="selected-count" aria-live="polite">0 endpoints selected</h3>
                 <details><summary>Review exact selection</summary><ul id="selection-review" class="nx-review"></ul></details>

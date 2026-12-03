@@ -211,6 +211,9 @@ function clearDraft() {
   $("endpoint-search").value = "";
   $("endpoints").replaceChildren();
   $("selection-review").replaceChildren();
+  $("selection-problem-list").replaceChildren();
+  $("selection-problems").hidden = true;
+  $("selection-evidence").textContent = "";
   $("save-review").textContent = "";
   $("save-blocker").textContent = "";
   $("selected-count").textContent = "0 endpoints selected";
@@ -281,6 +284,24 @@ function qualification(record) {
   }
   return `${record.status === "missing" ? "Missing" : "Blocked"} — ${(record.reasons || []).join(", ") || "profile qualification required"}`;
 }
+function endpointQualification(record) {
+  if (!accountInventoryFresh) return "Stale profile evidence — current eligibility unknown; refresh before new selection or saving. Connectivity unverified.";
+  if (record && !["static_valid", "blocked", "missing"].includes(record.status)) return "Profile eligibility unknown — not selectable; refresh evidence. Connectivity unverified.";
+  return qualification(record);
+}
+function endpointFocusKey() {
+  const active = document.activeElement;
+  if (active === $("endpoint-search")) return "search";
+  return $("endpoints").contains(active) || $("selection-problems").contains(active)
+    ? active.dataset.selectionKey : null;
+}
+function restoreEndpointFocus(key) {
+  if (!key || busy || !draft || !session || mode !== "control" || controlView !== "editor") return;
+  const node = key === "search" ? $("endpoint-search")
+    : [...$("editor").querySelectorAll("[data-selection-key]")].find((item) => item.dataset.selectionKey === key);
+  if (node && !node.disabled && node.getClientRects().length) node.focus({preventScroll: true});
+  else $("endpoint-search").focus({preventScroll: true});
+}
 function updateReview() {
   updateDraftContext();
   $("return-to-selection").hidden = !draft;
@@ -288,6 +309,29 @@ function updateReview() {
   const selected = [...draft.selected];
   const records = new Map(endpoints.map((record) => [record.endpoint_id, record]));
   const invalid = selected.filter((id) => !records.has(id) || records.get(id).status !== "static_valid");
+  $("selection-evidence").textContent = accountInventoryFresh
+    ? "Profile inventory inspected for desired configuration only. Connectivity is unverified."
+    : "Inventory evidence is stale or unavailable. Previous profile facts are not current eligibility; refresh before new selection or saving. Your exact draft is retained.";
+  const problems = accountInventoryFresh ? invalid : selected;
+  $("selection-problems").hidden = problems.length === 0;
+  $("selection-problems-title").textContent = "Missing saved members or other selected-profile problems";
+  const problemList = $("selection-problem-list");
+  problemList.replaceChildren();
+  for (const id of problems) {
+    const row = element("li", undefined, "nx-row nx-between");
+    const description = element("div", undefined, "nx-grow nx-tight");
+    description.append(element("p", id), element("p", endpointQualification(records.get(id)), "nx-muted"));
+    const remove = button("Remove from draft", () => {
+      if (!draft) return;
+      draft.selected.delete(id);
+      draft.dirty = true;
+      renderEndpoints();
+    });
+    remove.dataset.selectionKey = `remove:${id}`;
+    remove.setAttribute("aria-label", `Remove ${id} from draft`);
+    row.append(description, remove);
+    problemList.append(row);
+  }
   $("selected-count").textContent = `${selected.length} endpoint${selected.length === 1 ? "" : "s"} selected`;
   $("selection-review").replaceChildren();
   if (!selected.length) $("selection-review").append(element("li", "No endpoints selected."));
@@ -311,8 +355,8 @@ function updateReview() {
 function renderEndpoints() {
   if (!draft) return;
   const root = $("endpoints");
-  const focus = document.activeElement;
-  const focusKey = focus && root.contains(focus) ? focus.dataset.selectionKey : null;
+  const focusKey = endpointFocusKey();
+  if (!draft.endpointExpansion) draft.endpointExpansion = new Map();
   root.replaceChildren();
   const query = $("endpoint-search").value.trim().toLocaleLowerCase();
   const locations = [...new Set(endpoints.map((item) => item.region))].sort();
@@ -324,19 +368,42 @@ function renderEndpoints() {
     visible += matches.length;
     const valid = all.filter((item) => item.status === "static_valid");
     const selectedValid = valid.filter((item) => draft.selected.has(item.endpoint_id));
+    const selectedProblems = all.filter((item) => draft.selected.has(item.endpoint_id) && item.status !== "static_valid");
+    if (!draft.endpointExpansion.has(region)) {
+      draft.endpointExpansion.set(region, selectedValid.length > 0 && all.length <= 12);
+    }
+    const open = Boolean(query) || draft.endpointExpansion.get(region);
     const group = element("section", undefined, "nx-region nx-tight");
-    const label = element("label", undefined, "nx-check");
+    const header = element("div", undefined, "nx-row nx-between");
+    const label = element("label", undefined, "nx-check nx-grow");
     const locationBox = element("input");
     locationBox.type = "checkbox";
     locationBox.dataset.selectionKey = `region:${region}`;
     locationBox.checked = valid.length > 0 && selectedValid.length === valid.length;
     locationBox.indeterminate = selectedValid.length > 0 && selectedValid.length < valid.length;
     locationBox.disabled = !accountInventoryFresh || valid.length === 0;
-    const title = element("span", undefined, "nx-grow nx-tight");
-    title.append(element("strong", region), element("span", `${selectedValid.length} of ${valid.length} statically valid members selected · all connectivity unverified`, "nx-muted"));
-    label.append(locationBox, title);
-    group.append(label);
+    label.append(locationBox, element("span", `Select entire location ${region} (${valid.length}${accountInventoryFresh ? "" : " last-known"} profiles)`, "nx-grow"));
+    const rows = element("div", undefined, "nx-indent nx-tight");
+    rows.id = "endpoint-members-" + [...region].map((c) => c.codePointAt(0).toString(16)).join("-");
+    rows.hidden = !open;
+    const toggle = button(open ? "Collapse" : "Expand", () => {
+      draft.endpointExpansion.set(region, !draft.endpointExpansion.get(region));
+      renderEndpoints();
+    }, "chevron");
+    toggle.dataset.selectionKey = `expand:${region}`;
+    toggle.setAttribute("aria-label", `${open ? "Collapse" : "Expand"} ${region}`);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-controls", rows.id);
+    toggle.dataset.blocked = String(Boolean(query));
+    toggle.disabled = busy || Boolean(query);
+    if (query) toggle.title = "Search expands matching locations. Clear search to restore your disclosure choice.";
+    const counts = element("p", `${selectedValid.length} selected of ${valid.length} ${accountInventoryFresh ? "eligible for desired configuration" : "last-known eligible; current eligibility unknown"} · ${matches.length} search match${matches.length === 1 ? "" : "es"} of ${all.length} profiles · ${selectedProblems.length} selected requiring review · connectivity unverified`, "nx-muted");
+    counts.id = rows.id + "-counts";
+    locationBox.setAttribute("aria-describedby", counts.id);
+    header.append(label, toggle);
+    group.append(header, counts);
     locationBox.addEventListener("change", () => {
+      if (busy || !accountInventoryFresh) return;
       // Resolve the full current location explicitly, never a search result.
       for (const item of valid) {
         if (locationBox.checked) draft.selected.add(item.endpoint_id);
@@ -345,26 +412,14 @@ function renderEndpoints() {
       draft.dirty = true;
       renderEndpoints();
     });
-    const rows = element("div", undefined, "nx-indent nx-tight");
     for (const item of matches) rows.append(endpointRow(item));
     group.append(rows);
-    root.append(group);
-  }
-  const missing = [...draft.selected].filter((id) => !endpoints.some((item) => item.endpoint_id === id));
-  if (missing.length) {
-    const group = element("section", undefined, "nx-region nx-tight");
-    group.append(element("h3", "Missing saved members"), element("p", "These stay selected regardless of search. Remove them explicitly to change membership.", "nx-muted"));
-    for (const id of missing) group.append(endpointRow({endpoint_id: id, status: "missing", reasons: []}));
     root.append(group);
   }
   if (!endpoints.length) root.append(element("p", "No VPN profiles found. Import an existing .ovpn profile to begin. Importing does not select it or start routing.", "nx-muted"));
   else if (!visible) root.append(element("p", "No matching endpoints. Your draft selection is unchanged.", "nx-muted"));
   updateReview();
-  if (focusKey) {
-    const restored = [...root.querySelectorAll("input[data-selection-key]")].find((node) => node.dataset.selectionKey === focusKey);
-    if (restored && !restored.disabled) restored.focus();
-    else $("endpoint-search").focus();
-  }
+  restoreEndpointFocus(focusKey);
 }
 function endpointRow(item) {
   const label = element("label", undefined, "nx-check nx-endpoint");
@@ -374,9 +429,10 @@ function endpointRow(item) {
   checkbox.checked = draft.selected.has(item.endpoint_id);
   checkbox.disabled = !accountInventoryFresh || (item.status !== "static_valid" && !checkbox.checked);
   const content = element("span", undefined, "nx-grow nx-tight");
-  content.append(element("span", item.endpoint_id), stateLabel(qualification(item), item.status !== "static_valid"));
+  content.append(element("span", item.endpoint_id), stateLabel(endpointQualification(item), item.status !== "static_valid"));
   label.append(checkbox, content);
   checkbox.addEventListener("change", () => {
+    if (busy || !accountInventoryFresh) return;
     if (checkbox.checked && item.status === "static_valid") draft.selected.add(item.endpoint_id);
     else if (!checkbox.checked) draft.selected.delete(item.endpoint_id);
     draft.dirty = true;
@@ -864,6 +920,7 @@ async function openWorkspace() {
   await refresh();
 }
 function setBusy(value) {
+  if (value && draft) draft.pendingSelectionFocus = endpointFocusKey();
   busy = value;
   for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
@@ -879,8 +936,14 @@ function setBusy(value) {
   $("import-form").setAttribute("aria-busy", String(value));
   $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
   for (const node of $("services").querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
+  for (const node of $("editor").querySelectorAll("#endpoints button, #selection-problems button")) node.disabled = value || node.dataset.blocked === "true";
   $("save").textContent = value ? "Saving…" : "Save configuration";
   updateReview();
+  if (!value && draft?.pendingSelectionFocus) {
+    const key = draft.pendingSelectionFocus;
+    delete draft.pendingSelectionFocus;
+    if (document.activeElement === document.body || endpointFocusKey()) restoreEndpointFocus(key);
+  }
 }
 $("control-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("control", true); });
 $("status-tab").addEventListener("click", (event) => { event.preventDefault(); showMode("status", true); });
