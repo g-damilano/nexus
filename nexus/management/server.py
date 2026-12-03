@@ -17,7 +17,7 @@ from nexus.utilities.profile_inventory import ProfileInventory
 from nexus.utilities.vpn_registry import VPNRegistry
 from .bootstrap import BootstrapState
 from .accounts import AccountStore
-from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict
+from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict, IdentityConflict, IDENTITY_PROTOCOL
 from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
 from .service_control import ControlError, ManagedServiceControl
 from .diagnostics import ServiceDiagnostics
@@ -200,6 +200,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
                 {**exc.details, "error": exc.reason, "reason": exc.reason},
                 status=exc.status,
             )
+        except IdentityConflict as exc:
+            response = web.json_response({"error": str(exc), "reason": "service_identity_changed"}, status=409)
         except RevisionConflict as exc:
             response = web.json_response({"error": str(exc)}, status=409)
         except ConfigurationError as exc:
@@ -322,8 +324,15 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
             status=status[result["outcome"]],
         )
 
+    def identity_protocol(request):
+        declared = request.headers.get("X-Nexus-Configuration-Protocol")
+        if declared is not None and declared != IDENTITY_PROTOCOL:
+            raise ConfigurationError("Unsupported configuration protocol.")
+        return declared is not None
+
     async def configuration(request):
-        return web.json_response(manager.store.snapshot())
+        return web.json_response(manager.store.management_snapshot()
+            if identity_protocol(request) else manager.store.snapshot())
 
     def account_metadata(snapshot):
         # Explicit projection: trusted credential loading is never an HTTP API.
@@ -454,7 +463,17 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
 
     async def save_service(request):
         body = await _json(request)
+        fenced = identity_protocol(request)
         allowed = {"expected_revision", "service_id", "port", "endpoint_ids", "region"}
+        if fenced:
+            allowed.add("expected_incarnation")
+            if "expected_incarnation" not in body:
+                raise ConfigurationError("The declared protocol requires an original identity precondition.")
+            if request.method == "POST":
+                if body.pop("expected_incarnation") is not None:
+                    raise ConfigurationError("A new service must explicitly request a new identity.")
+            elif not manager.store.valid_incarnation(body["expected_incarnation"]):
+                raise ConfigurationError("A valid original service incarnation is required.")
         if set(body) - allowed or not {"expected_revision", "service_id", "port", "endpoint_ids"} <= set(body):
             raise ValueError
         members = body["endpoint_ids"]
@@ -466,12 +485,14 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
                 raise ConfigurationError("Selected endpoints are missing or blocked. Refresh inventory before saving.")
             if int(body["port"]) == port:
                 raise ConfigurationError("The management port cannot also be a service listener.")
-            if request.method == "POST":
-                result = manager.store.create_service(**body)
-            else:
-                result = manager.store.edit_service(**body)
+            with manager.store._lock:
+                if request.method == "POST":
+                    result = manager.store.create_service(**body)
+                else:
+                    result = manager.store.edit_service(**body)
+                projection = manager.store.management_snapshot() if fenced else result["snapshot"]
         # Browser does not expose store-local rollback capabilities in this slice.
-        return web.json_response(result["snapshot"])
+        return web.json_response(projection)
 
     async def cleanup(application):
         await manager.control.shutdown()

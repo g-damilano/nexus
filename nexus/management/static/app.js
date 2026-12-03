@@ -114,7 +114,8 @@ function signedOut(reason = "expired") {
 async function api(path, method = "GET", body) {
   const response = await fetch(path, {
     method, credentials: "omit",
-    headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session},
+    headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session,
+      ...(["/api/configuration", "/api/services"].includes(path) ? {"X-Nexus-Configuration-Protocol": "incarnation-v1"} : {})},
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   if (response.status === 401) signedOut();
@@ -124,6 +125,7 @@ async function api(path, method = "GET", body) {
   if (!response.ok) {
     const error = new Error(value.error || "Local management request failed.");
     error.status = response.status;
+    error.reason = value.reason;
     error.reasons = Array.isArray(value.reasons) ? value.reasons : [];
     throw error;
   }
@@ -247,7 +249,8 @@ function openEditor(service = null) {
     port: service ? service.port : proposed.port, region: service ? service.region : "*",
     endpoint_ids: Object.freeze([...(service?.endpoint_ids || [])])
   };
-  const base = Object.freeze({...initial, desired_revision: service?.desired_revision ?? null, revision: snapshot.revision});
+  const base = Object.freeze({...initial, incarnation: service?.incarnation ?? null,
+    desired_revision: service?.desired_revision ?? null, revision: snapshot.revision});
   draft = {
     selected: new Set(service ? (service.endpoint_ids || []) : []), dirty: false,
     values: {service_id: initial.service_id, port: String(initial.port), region: initial.region}
@@ -319,7 +322,7 @@ function currentIntent() {
   return serviceIntent({...draft.values, endpoint_ids: [...draft.selected]});
 }
 function latestConfigurationReadable() {
-  if (!snapshot || snapshot.unavailable || configurationConflict || typeof snapshot.revision !== "string"
+  if (!snapshot || snapshot.identity_protocol !== "incarnation-v1" || snapshot.unavailable || configurationConflict || typeof snapshot.revision !== "string"
     || !snapshot.revision || !Array.isArray(snapshot.services)) return false;
   const ids = new Set(), ports = new Set();
   return snapshot.services.every((row) => {
@@ -327,6 +330,7 @@ function latestConfigurationReadable() {
     ports.add(row.port);
     if (row.service_id === null) return true; // Legacy listener still owns its port.
     if (typeof row.service_id !== "string" || !row.service_id || ids.has(row.service_id)
+      || typeof row.incarnation !== "string" || !/^[0-9a-f]{32}$/.test(row.incarnation)
       || typeof row.region !== "string" || !Array.isArray(row.endpoint_ids)
       || !row.endpoint_ids.every((id) => typeof id === "string" && id)
       || new Set(row.endpoint_ids).size !== row.endpoint_ids.length
@@ -338,7 +342,7 @@ function latestConfigurationReadable() {
 function recoveryHold() {
   if (draft.saveUncertain && draft.reconcileReadRequired) return "Save outcome not confirmed. A fresh authoritative read after this attempt is required before review or another mutation. Your draft is retained; use Refresh evidence.";
   if (!latestConfigurationReadable()) return "Latest saved settings are unavailable or inconsistent. Your draft is retained and locked. Refresh evidence; Back to Control keeps independent cleanup reachable.";
-  if (draft.targetLost) return "The original target was observed deleted or its revision regressed. Identity continuity cannot be established. This draft cannot overwrite or recreate that target. Explicitly discard and choose a new service.";
+  if (draft.targetLost) return "The original service identity changed, was observed deleted, or its revision regressed. This draft cannot overwrite, rebind or recreate that target. Explicitly discard and choose a current service.";
   if (draft.service && !snapshot.services.some((row) => row.service_id === draft.service.service_id)) return "The original service was deleted. This draft cannot silently recreate it. Explicitly discard and choose a new service.";
   return "";
 }
@@ -372,14 +376,16 @@ function renderComparison() {
   for (const row of review.rows) {
     const section = element("fieldset", undefined, "nx-stack");
     section.append(element("legend", label[row.field]));
-    for (const [name, value] of [["Original base", draft.base], ["Your draft", review.current], ["Latest saved", review.latest]]) {
+    const bases = review.base === draft.base ? [["Original base (comparison base)", review.base]]
+      : [["Original base (context only)", draft.base], ["Comparison base (last accepted saved settings)", review.base]];
+    for (const [name, value] of [...bases, ["Your draft", review.current], ["Latest saved", review.latest]]) {
       section.append(element("p", `${name}: ${describe(row.field, value[row.field])}`));
     }
     if (row.field === "endpoint_ids") {
       for (const [name, value] of [["Draft", review.current], ["Latest", review.latest]]) {
         const added = value.endpoint_ids.filter((id) => !review.base.endpoint_ids.includes(id));
         const removed = review.base.endpoint_ids.filter((id) => !value.endpoint_ids.includes(id));
-        section.append(element("p", `${name} additions: ${added.join(", ") || "(none)"} · removals: ${removed.join(", ") || "(none)"}`, "nx-muted"));
+        section.append(element("p", `${name} additions from comparison base: ${added.join(", ") || "(none)"} · removals: ${removed.join(", ") || "(none)"}`, "nx-muted"));
       }
     }
     section.append(element("p", row.state, "nx-muted"));
@@ -1069,7 +1075,8 @@ async function refresh() {
     if (draft.saveUncertain && latestConfigurationReadable()) draft.reconcileReadRequired = false;
     if (latestConfigurationReadable() && draft.service) {
       const latest = snapshot.services.find((row) => row.service_id === draft.service.service_id);
-      if (!latest || latest.desired_revision < (draft.observedDesiredRevision || draft.base.desired_revision)) draft.targetLost = true;
+      if (!latest || latest.incarnation !== draft.base.incarnation
+        || latest.desired_revision < (draft.observedDesiredRevision || draft.base.desired_revision)) draft.targetLost = true;
       if (latest) draft.observedDesiredRevision = Math.max(draft.observedDesiredRevision || 0, latest.desired_revision);
     }
     if (draft.comparison && (draft.comparison.revision !== snapshot.revision || !latestConfigurationReadable())) {
@@ -1563,6 +1570,7 @@ $("service-form").addEventListener("submit", async (event) => {
   captureDraftFields();
   const body = {
     expected_revision: draft.revision, service_id: draft.values.service_id,
+    expected_incarnation: draft.service ? draft.base.incarnation : null,
     port: Number(draft.values.port), endpoint_ids: [...draft.selected],
     region: draft.values.region
   };
@@ -1587,6 +1595,7 @@ $("service-form").addEventListener("submit", async (event) => {
     } catch (_) { message("Desired configuration saved; refreshing evidence failed. Refresh evidence before another edit. No second save was sent.", true); }
   } catch (error) {
     if (draft) {
+      if (error.reason === "service_identity_changed") draft.targetLost = true;
       if (error.status === 409) draft.stale = true;
       else if (!error.status || error.status >= 500) {
         draft.saveUncertain = true;

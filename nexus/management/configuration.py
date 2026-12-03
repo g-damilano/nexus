@@ -31,6 +31,13 @@ class RevisionConflict(ConfigurationError):
     """The entire saved document changed since the caller's snapshot."""
 
 
+class IdentityConflict(RevisionConflict):
+    """The opted-in original canonical service incarnation is no longer current."""
+
+
+IDENTITY_PROTOCOL = "incarnation-v1"
+
+
 _LOCKS: dict[str, threading.RLock] = {}
 _LOCKS_GUARD = threading.Lock()
 _UNSET = object()
@@ -76,12 +83,20 @@ class ConfigurationStore:
             self._lock = _LOCKS.setdefault(os.path.normcase(str(self.path)), threading.RLock())
         # Tokens are store-local, single-use, and contain no file bytes.
         self._rollbacks: dict[str, tuple[str, bytes]] = {}
+        # Same-store/process canonical lineage only; never persisted or field-derived.
+        self._identity_revision: str | None = None
+        self._incarnations: dict[str, str] = {}
 
     def _read(self) -> tuple[bytes, dict]:
         try:
             content = self.path.read_bytes()
         except OSError:
+            self._identity_revision = None
             raise ConfigurationError("Unable to read configuration file.") from None
+        if self._identity_revision is not None and self._identity_revision != _revision(content):
+            # Read-only observation invalidates trust, not tokens. Restoring an
+            # older digest cannot resurrect it; mint only at projection/commit.
+            self._identity_revision = None
         try:
             document = json.loads(content, object_pairs_hook=_unique_object)
         except (ValueError, UnicodeError):
@@ -184,6 +199,35 @@ class ConfigurationStore:
         with self._lock:
             return self._snapshot(*self._read())
 
+    def _record_identity(self, snapshot: dict, *, retain: bool) -> None:
+        """Record only a successful commit or an explicit management observation."""
+        old = self._incarnations if retain else {}
+        self._incarnations = {
+            row["service_id"]: old.get(row["service_id"]) or uuid.uuid4().hex
+            for row in snapshot["services"] if row["service_id"] is not None
+        }
+        self._identity_revision = snapshot["revision"]
+
+    def management_snapshot(self) -> dict:
+        """Opt-in additive projection; default snapshot and file schema stay exact.
+
+        An observed revision not recorded by this store invalidates all lineage.
+        Unobserved byte-identical external ABA cannot be detected by this protocol.
+        """
+        with self._lock:
+            snapshot = self._snapshot(*self._read())
+            self._record_identity(snapshot, retain=self._identity_revision == snapshot["revision"])
+            snapshot["identity_protocol"] = IDENTITY_PROTOCOL
+            for row in snapshot["services"]:
+                if row["service_id"] is not None:
+                    row["incarnation"] = self._incarnations[row["service_id"]]
+            return snapshot
+
+    @staticmethod
+    def valid_incarnation(value: Any) -> bool:
+        return (isinstance(value, str) and len(value) == 32
+                and all(c in "0123456789abcdef" for c in value))
+
     @staticmethod
     def _check_revision(content: bytes, expected_revision: str) -> None:
         if not isinstance(expected_revision, str) or _revision(content) != expected_revision:
@@ -227,10 +271,20 @@ class ConfigurationStore:
             except OSError:
                 pass
 
-    def _transact(self, expected_revision: str, mutation: Any) -> dict:
+    def _transact(
+        self, expected_revision: str, mutation: Any, *,
+        expected_identity: tuple[str, str] | None = None,
+    ) -> dict:
         with self._lock:
             previous, original = self._read()
             self._check_revision(previous, expected_revision)
+            known_identity = self._identity_revision == _revision(previous)
+            if expected_identity is not None:
+                service_id, incarnation = expected_identity
+                if not self.valid_incarnation(incarnation):
+                    raise ConfigurationError("A valid original service incarnation is required.")
+                if not known_identity or self._incarnations.get(service_id) != incarnation:
+                    raise IdentityConflict("Original service identity changed or continuity is unavailable. Discard this draft and explicitly choose a current target.")
             document = copy.deepcopy(original)
             config = self._validate(document)
             mutation(document, config)
@@ -241,6 +295,7 @@ class ConfigurationStore:
                 raise ConfigurationError("Configuration cannot be represented safely as JSON.") from None
             snapshot = self._snapshot(content, document)
             self._replace(content, expected_revision)
+            self._record_identity(snapshot, retain=known_identity)
             token = uuid.uuid4().hex
             # Only the most recent mutation on this store is rollbackable.
             self._rollbacks = {token: (snapshot["revision"], previous)}
@@ -291,6 +346,7 @@ class ConfigurationStore:
     def edit_service(
         self, *, expected_revision: str, service_id: str,
         port: Any = _UNSET, endpoint_ids: Any = _UNSET, region: Any = _UNSET,
+        expected_incarnation: Any = _UNSET,
     ) -> dict:
         """Edit by stable ID, increment desired revision, preserve recorded applied revision."""
         def mutation(document: dict, config: RuntimeConfig) -> None:
@@ -316,7 +372,8 @@ class ConfigurationStore:
             document["services"][str(new_port)] = service.to_dict()
             if new_port != old_port:
                 self._move_redistribution(document, old_port, new_port)
-        return self._transact(expected_revision, mutation)
+        return self._transact(expected_revision, mutation, expected_identity=(
+            None if expected_incarnation is _UNSET else (service_id, expected_incarnation)))
 
     @staticmethod
     def _find(config: RuntimeConfig, service_id: str) -> tuple[int, ServiceConfig]:
@@ -369,5 +426,8 @@ class ConfigurationStore:
             document = json.loads(previous)
             snapshot = self._snapshot(previous, document)
             self._replace(previous, expected_revision)
+            # Rollback restores bytes, never the old identity history.
+            self._identity_revision = None
+            self._incarnations.clear()
             del self._rollbacks[rollback_token]
             return snapshot
