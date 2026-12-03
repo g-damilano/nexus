@@ -15,6 +15,10 @@ and [method authority](method-authority-recovery.md).
 | Desired configuration / canonical management editor | `42f69f369cc571b22401e462b7bab4324bcef03b`; `src/nexus/management/configuration.py`, blob `9a4ce9f1a6a4ce7ab03c835ce867a29929fbecc0` | `ConfigurationStore`; SHA-256 `ebcd5f9b8132f8698ab75c344dbdb30f1ebc022ec8f68de1376cd8ec3bc0d973`. [Round 05](round-05-configuration-store.md), 89 passing offline tests. Desired-only persistence; no atomic live apply or restart-durable rollback. |
 | Protected bootstrap and guided browser management / same application | This index checkpoint; `src/nexus/management/bootstrap.py`, `server.py`, `static/` and `pyproject.toml` | [Round 06](round-06-bootstrap-work.md), [202 passing offline tests, one platform skip](evidence/round06-current-corrected-management.log), installed canonical developer-wheel DOM-handler replay and responsive captures in `evidence/round06-qualified-render/`. Management-only saved configuration; clean installation, runtime apply, full accessibility and release qualification remain HOLD. |
 
+Round 06 source is `07d4cdc087276bb9280c861c2167a08e36278cc7`; see the
+[publication receipt](round-06-publication.md) for exact source and README-only
+main readback, frozen replay, preserved work and current qualification ceiling.
+
 The first three published source increments were verified by exact GitHub byte
 readback, with independent README-only main index commits recorded in subsequent
 receipts. Root `nexus/` mirrors remain alongside packaged `src/nexus`; do not
