@@ -1,0 +1,111 @@
+{
+  "source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+  "app_js_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+  "package_pairs": 92,
+  "installed_population": {
+    "files": 38,
+    "passed": 1193,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 0,
+    "seconds": 71.06,
+    "guard_events": [],
+    "retained_incomplete_first_attempt": true
+  },
+  "browser_populations": {
+    "projection": {
+      "passed": 17,
+      "failed": 0,
+      "captures": 9,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "17d021409865cd3c4cca074005c4eedbcb6cdd129af1f472047a2d8b4b06e838"
+    },
+    "action": {
+      "passed": 29,
+      "failed": 0,
+      "captures": 6,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "d79c53763ec9690b603e7e7748f26ce1a6309aab76402706481eb068e4cd061a"
+    },
+    "empty": {
+      "passed": 3,
+      "failed": 0,
+      "captures": 6,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "bd0dd14cf648bf0a30726bc76473e65048f55dd28a751ac5d98bd29275271ae2"
+    },
+    "reviewer-cases-producer-replay": {
+      "passed": 9,
+      "failed": 0,
+      "captures": 0,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "db49433c7136ccb642d12546d2d2c48fd1e7c01629d8e5cededbbdb680458871"
+    },
+    "diagnostics": {
+      "passed": 8,
+      "failed": 0,
+      "captures": 9,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "741582af921d8b01fff3efb6d65a5922d51e1576cd533ce47c6a5087e778f7e9"
+    },
+    "history": {
+      "passed": 7,
+      "failed": 0,
+      "captures": 12,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "cf8c4ac280c222f159c87856c096928e97a9f4a1a994968227dfb4b81387af4c"
+    },
+    "archive": {
+      "passed": 15,
+      "failed": 0,
+      "captures": 18,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "eb22eb9a5d572e76eb0461cfe08f59299f3b20d70b3e1fc6d2ed3d32f77912df"
+    },
+    "narrow-320": {
+      "passed": 4,
+      "failed": 0,
+      "captures": 2,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "raw_report_sha256": "ebdbe4c20c26b627233de712f5bbd81ce2091143466adb33f906950560be9a32"
+    }
+  },
+  "source_recheck": {
+    "tracked_archive_files": 1750,
+    "changed": [],
+    "all_92_installed_package_sources_rehashed": "PASS",
+    "external_reviewer_harness_unchanged": "PASS"
+  },
+  "status": "PASS_SCOPED producer combined installed qualification only",
+  "holds": [
+    "Coordinator case closure and G16/publication",
+    "Stages 02-09",
+    "Native/full G17, full accessibility/human acceptance, live VPN and supported deployment"
+  ],
+  "not_run_by_this_line": [
+    "Full source regression",
+    "Docker execution",
+    "Real zoom"
+  ],
+  "evidence_processing_notes": [
+    "blocked_page_requests is the existing integer counter 0, not an event list; an initial derivative-parser schema assumption was corrected without changing replay/oracles",
+    "PowerShell redirected logs have UTF-16 BOM; raw bytes/hashes retained at G locators and public UTF-8/LF derivatives declared explicitly"
+  ]
+}

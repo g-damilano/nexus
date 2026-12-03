@@ -44,6 +44,22 @@ cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
 pinch or emulated-viewport substitution. This is a bounded validation capacity,
 not Q02 closure or evidence that the major UX defects are already corrected.
 
+**Combined stage-01 frontier:** [projection/control integration](ux-stage01-integration-20261203.md).
+The repaired UX owner source, Docker management transport and Linux fixture
+correction are integrated at `c74c543ee9200582b2ff2d1b6a5c1245f13f3a55`
+before this evidence publication. Fresh full Windows: 1972 passed, sole
+unchanged failure, five skips/four deselections; all 1941 preceding selected
+cases retained plus 37 additions. Actual combined installed Windows population:
+1194 passed. Corrected installed Linux fixtures: 1908 passed, four existing
+skips/four unchanged deselections, resolving the five historical fixture failures
+above without changing production or the general offline guard.
+Actual raw-LF Docker image, all 92 installed package bytes, host HTTP security/
+persistence, mixed-location DOM create/edit with exact real save trace and
+persisted intent, and real 200% zoom pass in management-only synthetic scope.
+Stage-01 independent negative evidence and original failures remain retained.
+Stage 02 promotion awaits this checkpoint's exact feature/owner readback and
+README-only default index; no human/native/deployment/live acceptance inferred.
+
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |
 | Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |

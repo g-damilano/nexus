@@ -1,0 +1,55 @@
+{
+  "runtime_source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "test_fixture_commit": "c74c543ee9200582b2ff2d1b6a5c1245f13f3a55",
+  "scope": "Immutable test-only follow-up on identical reused runtime; no convergence/publication claim",
+  "evidence_files_excluding_manifest": {
+    "collection.log": {
+      "sha256_working_bytes": "17d20119b0eae814721cc44e40e551da79ea6981083237a2fdaaaa87c7886c42",
+      "sha256_lf_normalized_git_text": "17d20119b0eae814721cc44e40e551da79ea6981083237a2fdaaaa87c7886c42",
+      "bytes": 124435
+    },
+    "fixture-custody.json": {
+      "sha256_working_bytes": "3c4b1de4db44358610cbb58a4fadba192886e6ceea839e932e4cc99e4853aa8f",
+      "sha256_lf_normalized_git_text": "3c4b1de4db44358610cbb58a4fadba192886e6ceea839e932e4cc99e4853aa8f",
+      "bytes": 7987
+    },
+    "installed-tests.log": {
+      "sha256_working_bytes": "67f84989f5b6a93aa1cd48964026d63d70637bb9c5dc60ba2c8a417062521967",
+      "sha256_lf_normalized_git_text": "67f84989f5b6a93aa1cd48964026d63d70637bb9c5dc60ba2c8a417062521967",
+      "bytes": 2525
+    },
+    "package-equality.json": {
+      "sha256_working_bytes": "c826b03b4e6d17b060191debda97696bb3602ed59f5e23473755dc6eb31eaa47",
+      "sha256_lf_normalized_git_text": "c826b03b4e6d17b060191debda97696bb3602ed59f5e23473755dc6eb31eaa47",
+      "bytes": 9202
+    },
+    "prior-evidence-preservation.json": {
+      "sha256_working_bytes": "d9946ba0c04cc8adff09962af503db5350376229981810b5e73b1fdde919027b",
+      "sha256_lf_normalized_git_text": "d9946ba0c04cc8adff09962af503db5350376229981810b5e73b1fdde919027b",
+      "bytes": 560
+    },
+    "README.md": {
+      "sha256_working_bytes": "2f80d18dccbfab6bc9d38c12faed767c51cc8f4b017207192f369d3367833158",
+      "sha256_lf_normalized_git_text": "2f80d18dccbfab6bc9d38c12faed767c51cc8f4b017207192f369d3367833158",
+      "bytes": 3900
+    },
+    "results.json": {
+      "sha256_working_bytes": "3a95dae3499f56eb1de3f3d1724542466f513b7bb6bcc3e5934d7a69dd58beb9",
+      "sha256_lf_normalized_git_text": "3a95dae3499f56eb1de3f3d1724542466f513b7bb6bcc3e5934d7a69dd58beb9",
+      "bytes": 2109
+    },
+    "reviewed-test-diff.patch": {
+      "sha256_working_bytes": "fe1252c06146050a78112ca4c7c5a816653a75b9b3b937a1532b4a29021a06f1",
+      "sha256_lf_normalized_git_text": "fe1252c06146050a78112ca4c7c5a816653a75b9b3b937a1532b4a29021a06f1",
+      "bytes": 8436
+    }
+  },
+  "authorized_parent_readme_delta": {
+    "original_prefix_bytes": 6309,
+    "original_prefix_sha256": "adc672de55c5812f28d17182de4850675bc0e38692420099bbee74bfbef31306",
+    "current_working_sha256": "badbaccb4dfbbd1b5bf9afb0d2771b4971d96e28a639277c25ec9fd27f54d3ca",
+    "current_lf_normalized_sha256": "badbaccb4dfbbd1b5bf9afb0d2771b4971d96e28a639277c25ec9fd27f54d3ca",
+    "original_evidence_manifest": "../evidence-manifest.json retains historical pre-append README identity; every other original entry remains unchanged"
+  },
+  "safety": "No screenshots, profiles, encrypted downloads, raw application logs, tokens, credentials or state copied; only bounded source/custody/test-log derivatives"
+}

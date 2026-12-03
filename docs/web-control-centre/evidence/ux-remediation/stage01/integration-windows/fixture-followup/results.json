@@ -1,0 +1,45 @@
+{
+  "runtime_source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "test_fixture_commit": "c74c543ee9200582b2ff2d1b6a5c1245f13f3a55",
+  "scope": "Producer Windows installed test-fixture follow-up only; same runtime binary and no browser/build replay",
+  "reused_wheel": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\artifacts\\nexus_router-0.1.0-py3-none-any.whl",
+  "reused_installed": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\installed",
+  "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+  "app_js_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+  "identical_packaged_source_root_pairs": 92,
+  "historical_file_population": 38,
+  "collected": 1194,
+  "passed": 1194,
+  "failed": 0,
+  "skipped": 0,
+  "deselected": 0,
+  "seconds": 155.49,
+  "guard_events": [],
+  "attempts": {
+    "collection": 1,
+    "full_population": 1
+  },
+  "new_case": "tests/test_history_recovery.py::test_pending_history_permissions_follow_platform_contract",
+  "platform_scope": "Windows canonical private-writer/DACL positive branch; no POSIX acceptance claim",
+  "source_inputs_after_replay": {
+    "tracked_archive_files_verified": 1759,
+    "changed": [],
+    "reused_wheel_and_all92_installed_package_hashes": "PASS",
+    "original1193_evidence_except_authorized_readme_append": "unchanged",
+    "original_readme_prefix": "exact bytes/hash preserved"
+  },
+  "raw_full_log": {
+    "locator": "G:\\NexusQualification\\ux-runtime\\combined-stage01-c74c543e-fixture\\installed-tests.log",
+    "sha256": "92aaf05bad47884693e2a9d462bd536789b6dd4dd1bcfd71cf49330b71b0f22e",
+    "encoding": "UTF-16 BOM"
+  },
+  "public_full_log": "UTF-8/LF derivative; no content redaction",
+  "status": "PASS_SCOPED test-input delta; not convergence, coordinator closure or publication",
+  "not_repeated": [
+    "Wheel build",
+    "Browser populations",
+    "Full source regression",
+    "Docker/zoom"
+  ],
+  "permissions": "No source/register/index/other-report/Git writes; only fixture-followup evidence and authorized README append"
+}

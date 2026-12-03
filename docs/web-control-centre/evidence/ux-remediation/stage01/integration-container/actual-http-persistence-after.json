@@ -1,0 +1,15 @@
+{
+  "storage_drive": "G:",
+  "default_C_vhd_count": 0,
+  "image_id": "sha256:12197b8ac37758472e5fd283077aa534f451c1d302a5ff3f86263e9076110aaa",
+  "scope": "Actual Docker Linux management-only installation, HTTP, restart/recreate and idle SIGKILL; no live VPN",
+  "checks": {
+    "protected_first_access_and_desired_configuration": true,
+    "nonroot_readonly_no_capabilities_or_vpn": true,
+    "restart_preserves_state_and_revokes_session": true,
+    "recreate_preserves_state_and_revokes_session": true,
+    "idle_sigkill_preserves_state_and_revokes_session": true,
+    "dedicated_bridge_and_host_loopback_publication": true
+  },
+  "outcome": "PASS"
+}

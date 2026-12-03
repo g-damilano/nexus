@@ -1,0 +1,72 @@
+{
+  "results": {
+    "baseline_fresh_request_available": true,
+    "conflicting_status_envelope_revision_unknown": true,
+    "missing_control_runtime_binding_unknown": true,
+    "unconfigured_control_runtime_binding_unknown": true,
+    "missing_live_admission_unknown": true,
+    "dryrun_control_scope_unknown": true,
+    "duplicate_bound_status_rows_unknown": true,
+    "duplicate_control_rows_unknown": true,
+    "zero_runtime_mutations": true
+  },
+  "observed": {
+    "baseline_fresh_request_available": {
+      "expected": "available",
+      "actual": {
+        "availability": "available",
+        "reason": ""
+      }
+    },
+    "conflicting_status_envelope_revision_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "reason": "Status revision unconfirmed — retained history only; availability unknown."
+      }
+    },
+    "missing_control_runtime_binding_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "reason": ""
+      }
+    },
+    "unconfigured_control_runtime_binding_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "reason": ""
+      }
+    },
+    "missing_live_admission_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "reason": ""
+      }
+    },
+    "dryrun_control_scope_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "reason": ""
+      }
+    },
+    "duplicate_bound_status_rows_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "reason": "Status snapshot is unavailable or not bound to this saved service and revision. Refresh evidence."
+      }
+    },
+    "duplicate_control_rows_unknown": {
+      "expected": "unknown",
+      "actual": {
+        "availability": "unknown",
+        "reason": ""
+      }
+    }
+  },
+  "synthetic_only": true
+}

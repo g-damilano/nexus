@@ -1,0 +1,2262 @@
+[
+  {
+    "branch": "work/ux-remediation-v1",
+    "base": "1becb49c2b5b1259266e09a5772b172968476526",
+    "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+    "commits": [
+      "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+      "829573287ea91f151d16c2f70345291f67c042d8"
+    ],
+    "changed_paths": [
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+        "blob": "c148c5ea8f0dc340ff4220629ae71455c9c0ff63",
+        "sha256": "f5e6e141d8bd235180abeb391d3f239a38cd0323ea528e816b3ad65fa987e281",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/README.md",
+        "blob": "c3c31eae5b88292729e298f21b56726d614e20a4",
+        "sha256": "4b642fb2952f6b2127e63cc5fc9cd1d928c31bd94a40a4230d9e21923ac47255",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/control-before.json",
+        "blob": "6753e9469098fb2153a2862787876c620d764087",
+        "sha256": "6be8fbfd4053f15cd2845c694ee8837f33ed9b3e207d82356aa9f788d64f1b8d",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-before-fresh-full.png",
+        "blob": "61329ec4b30a8d7c9e4611915a5b266150f5ea52",
+        "sha256": "348a74eea69e8700bcc42f4f2c514690cbf988283d14e65cee0ddff8b89d7926",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-before-fresh.json",
+        "blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+        "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-before-fresh.png",
+        "blob": "a8b77cec6c76524c633667c5606b41522fee36ca",
+        "sha256": "06ce07c76ac8adadfb5cf6da4327e3bb6bea7cd80df5d20d1a0ff738a8c18d69",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-inventory-outage-full.png",
+        "blob": "a765fb95545d66638440c96d18ea8102ea49d3c5",
+        "sha256": "f2fe144da3af2cba0f925b81ff59244ff0daabb2ca0759b7d504767696224041",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-inventory-outage.json",
+        "blob": "51eb5f6e79020c1dcf95cbc87f055b1a7c71543c",
+        "sha256": "2f4705340a67dd656951177323be6e6df0ea7d7ac40cb7c3dc536f3bcaaa1042",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-inventory-outage.png",
+        "blob": "e92b49f9e01de782c37fa07054b66c5a61e40f31",
+        "sha256": "cd5e6906f87f5e5a5b09a76dfc5d99ac1723fd40446c50b4405565caeeaa89aa",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-reused-port-full.png",
+        "blob": "b4ce5f0cca3613eca9b32b1d1ca720842f71fc1e",
+        "sha256": "51ee890e8cdbf2c19dc2df7c13b6ffbe044f3c5a3cfb8e80a167da2bc694a6a2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-reused-port.json",
+        "blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+        "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/1440x900-ux-reused-port.png",
+        "blob": "f1376099ec5ac66039e4785552084ff90bbe24ef",
+        "sha256": "299153597f4306ddc0f569c7dfdd39c98042ff4c6aa56c1a05fcbd4f8199d0c9",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-before-fresh-full.png",
+        "blob": "57d88af64d78cb37fc42a4d2341b1a61f9816f48",
+        "sha256": "4979b9a47d84edb501c4790f0a078693a7678bf85b2948a906684bbdfb094ab2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-before-fresh.json",
+        "blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+        "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-before-fresh.png",
+        "blob": "6397aab0641f7504c9bdb6cb3060d3038dff4a1c",
+        "sha256": "03f7ff85fea9bb2f20cff42647dce9944d82cbe44cfa8ae73cd1eb20e9ee8f53",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-inventory-outage-full.png",
+        "blob": "0e173f877ed199e6255e62bba0b328021f2aa9bc",
+        "sha256": "d5d13cf091a11208d6d7c5751739451a1294953d64dc8cd8efc5cfd14b522d3c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-inventory-outage.json",
+        "blob": "4423b29e63f83a8e110db32ae98c12ae8f4e28cf",
+        "sha256": "7a600e84736f88356f629d313f1f94b4487d6297afed37a8f05d17e725cce3cd",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-inventory-outage.png",
+        "blob": "3c80aba81d0f7759dfd95f2d12553def4cd13c65",
+        "sha256": "e6a10bb32c7927f7b7fc837d11090a002cfe785a872d2fb97c6d264fe5e8d627",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-reused-port-full.png",
+        "blob": "cfc80d7d8a6387c02a46bfb0ee562b3d0bdce8e8",
+        "sha256": "07323f515278de95c8bdd9301737954dc8a3531060e5ffe8950703556736fc49",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-reused-port.json",
+        "blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+        "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/360x800-ux-reused-port.png",
+        "blob": "a10a13280ff72d4b73ab5f1e7c63c6a9d9c8cd1d",
+        "sha256": "39dfa30215c9a5f30450054bcec3b3f990d8154a64c1a3bc1ff7d9cc51ee4dc9",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-before-fresh-full.png",
+        "blob": "b68787d2b4b39f7e1f3c9741b6a117de502aba0a",
+        "sha256": "7417a1edffca338283561ab749e9af7d0e00f93637a8d8c212ebd8450cd8578a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-before-fresh.json",
+        "blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+        "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-before-fresh.png",
+        "blob": "41f6dd3df01fdec44d142b4e8699061590d22a30",
+        "sha256": "7f879cb75ba2fba6f1bcd9aba75ca3036567817543ad90d96be741d62cca4818",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-inventory-outage-full.png",
+        "blob": "5f70c03073a3ea66cdb52a620a67bcbfc0b75f5e",
+        "sha256": "041ce8016d5452f3e87ad8cd53f5155f5d3e8cdf5a0548005b87712a66bd91c3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-inventory-outage.json",
+        "blob": "27d1c6fd8059e4851f5c91d1053c723863c5f162",
+        "sha256": "3f352c3a20ba135b9fe6053e784854891ca26102c9c74ac4fe650497bab21bc9",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-inventory-outage.png",
+        "blob": "3f35ce07a7c1f65af284a6d98e343df2f532735f",
+        "sha256": "3bf05c786c1be48e53c2a470d432377a2755990307e1e8a5c1c928a3a33a1f38",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-reused-port-full.png",
+        "blob": "85ca36f2f38c6db320d6fa5f4619c86ba46b300e",
+        "sha256": "5714b196f8e3882471950a193b563e3d57303201f7d9dbd8f36c422bd9bb4819",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-reused-port.json",
+        "blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+        "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/768x1024-ux-reused-port.png",
+        "blob": "3619506d47264a7fffd58f351ce3ca51e6a5d29a",
+        "sha256": "1803fdb5518961e41da4244c0326638308099660f2994afab6de7bda103d797f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/counterexamples.json",
+        "blob": "185bc35274420a27e867ac4fa0a89bbc7f2dd19d",
+        "sha256": "e603107c4f55df5b8c19f03ce1eb92882390b598727fdf51038ae8f2ffd5e879",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/counterexamples-before/report.json",
+        "blob": "1a8f1ee05f4f876d9d9d2fb2a1dc1b55365dc737",
+        "sha256": "c46551ccb79cdc4badbb59ff1cc59f0fc88c1fed9c4bd441b20a6b36d2209825",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/custody-raw-lf.json",
+        "blob": "19024d0e3b045fb3df75a4c0fbb8aa4660bd94f6",
+        "sha256": "f85b0c321ee286d39082aff344a81ea22852a591cc434a177990e280474aa364",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/custody-working-bytes.json",
+        "blob": "81dbe9bc7f33a6ab83db4eb0111d7f9701139a2f",
+        "sha256": "0299a509cd23c350a1e54f2601f2da84f31b872b525980c8a03523b8c612ebd0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/diagnostics-before.json",
+        "blob": "348885c4c21c6dfae11912c36899051275a83522",
+        "sha256": "9b7ad15779c5fa8755d59116239807524ae6da14f3e95e5576851e3a33e8cbb4",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-retained-cleanup-read-failures-full.png",
+        "blob": "9fa6f1a0176a6eaadce42ceeaeb96d00068e71c1",
+        "sha256": "548b480405c577c760b25c4c148beea99406e33cc59c37e782e28c32205b08df",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-retained-cleanup-read-failures.json",
+        "blob": "db1ca8253dfbf9049d63f65b595114ab5f716555",
+        "sha256": "21586beb5300b5d27027353434808562c0ad1679d43d5f20865db3f4e1e6bbf5",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-retained-cleanup-read-failures.png",
+        "blob": "5837c6a34c554ce89b49add01798490e3544364f",
+        "sha256": "cb403cff9326a2c99e75014b1cac9d18e2107ea840e92552847efec0b594cc2e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-saved-only-stopped-full.png",
+        "blob": "9c51168872585d9d4a21091648211f383cbc64fd",
+        "sha256": "6dc94330407dcf7a4dea6ef4333bc86e9e3e74d520323e633e8dadf7cbfe83c6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-saved-only-stopped.json",
+        "blob": "f3bc4ca390afa58159a2e37d6986c7efd323bd0d",
+        "sha256": "0b1362540e02eebb09faa664b9e3c63dd4143c4650b2670de4916edcd8a0954d",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/1440x900-ux-saved-only-stopped.png",
+        "blob": "cbcf8cbdab9aed3d320242210553cb741df3e1b9",
+        "sha256": "e07fde763be2c1aa0fee716db60d76fcce336d61df5682b2e529670ce817b80f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-retained-cleanup-read-failures-full.png",
+        "blob": "c198f4761d9750a0e9589714779e974d36326e3b",
+        "sha256": "6f110a247b7317ff2400137706d5f23393187db7f83802f503ebc744a2aad166",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-retained-cleanup-read-failures.json",
+        "blob": "7c2022d393da7698561668984c0a79ef91cbc83a",
+        "sha256": "6e4119b1c2d23da63fe195400f617641d7f8fa34d853948fa64d81d2b9cb2ac6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-retained-cleanup-read-failures.png",
+        "blob": "6492bf3c990681c3c7a00ffd9099e830a89fad02",
+        "sha256": "a8b2752009b5f16531cc8ee4976e71ffc5a1f47568e7bd756a2c70120c4ed318",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-saved-only-stopped-full.png",
+        "blob": "7d84172b219b854b253adf8db116dcda10da60c1",
+        "sha256": "7c2e4995ad08e0f04e6b41b9ddd6d9a043b9d2027452e70bea3c4b0edea89432",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-saved-only-stopped.json",
+        "blob": "4e65e45a726ce0195e7da1ad063c42a3b3206e62",
+        "sha256": "11ed2ba33fb6fac23c037e1057d49a3e6504a93af16ccc4430d3be9642f6b09c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/360x800-ux-saved-only-stopped.png",
+        "blob": "dec7e98b09f655c20d124b313408f5bf7b6b1276",
+        "sha256": "52a11ea01b9531cdcc706a171d961825ec1efa6356e959d83ebd4f61822895d1",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-retained-cleanup-read-failures-full.png",
+        "blob": "be47a55884aef5b596a4fa38c9793b9d8bb47895",
+        "sha256": "d0fb2e67dd4aed990157f348632dc96f7dc62714439130525cdab5b78c8f5ac1",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-retained-cleanup-read-failures.json",
+        "blob": "adff11cddd62dfcd1788ccb3a9e07ed348042bf6",
+        "sha256": "fdcf7be14338542e5812a1e30b2642045068608f0ad9275cd169f989df2b42e6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-retained-cleanup-read-failures.png",
+        "blob": "adb6e4892e79fed3fb8d6ab68cce9f2113ac9d73",
+        "sha256": "3683f6bc133e0d46db6a1e249485ab7b10de3ffb295388a383c2ebc28676a310",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-saved-only-stopped-full.png",
+        "blob": "d11ff351b7b5c6b52a172f426798a65e0c3d0cbf",
+        "sha256": "e505782b78f63bd43bd426bdedc787ec20dd621a341bc492a63adaaaf01d7cab",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-saved-only-stopped.json",
+        "blob": "415c6c2290ad043fc8a1ac6d5bff8cb538fda882",
+        "sha256": "89688112ff1186ad5e5f285a6500c7e51755c80c32f86176421a9d778de09072",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/768x1024-ux-saved-only-stopped.png",
+        "blob": "15f4a2bab754f0dcfbf58f3ad6e01b8769eaa635",
+        "sha256": "0784540067f620715ce38cd41560fbf11647f04011941da5ab0394a7a808acd3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/action-counterexamples.json",
+        "blob": "9c61e30b1cd0f5efcf9cfd3d9220e73e9dc26b6c",
+        "sha256": "b639bbfe5cc1ca065fb1bd4759f369e16eaaaf1f3619cd41cb059e921bd6f211",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-action-before/report.json",
+        "blob": "39b94402fa48a494149ea27117cbec3933b5110b",
+        "sha256": "4808deec6d5dae38836b738e5e2afc161833418c87f91b53cd6182e1871fd83c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-config-unavailable-empty-full.png",
+        "blob": "720c20c317de8b45eef99f17b2f405858231a7d0",
+        "sha256": "f4e7a3ad95d29db1d4f397f8deefe3e4fbca5142f60f467af911a345616a1c90",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-config-unavailable-empty.json",
+        "blob": "eadb2c6d29be5b118726f2ba041eb418afcb2d0d",
+        "sha256": "183e42c3ab9158f0a1ca6fd6d0b151176e3e2a533a1e39b91550997cd33a145c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-config-unavailable-empty.png",
+        "blob": "cd382bd6572e19de04e37564fce9e2fa8404156a",
+        "sha256": "5c4b06f6fa7d405ec16855b8912e66a878653b430d026d283d7b5caf009506b3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-empty-full.png",
+        "blob": "4cf5730e46062e1a44d8b144fa1c255736633cbf",
+        "sha256": "cc1d7707c3ab8fec183c6e3a240764fda1c39e356ebd715b099a9299513b2ef2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-empty.json",
+        "blob": "b081b9e35c1298ee9301b9dd49f434245a01eda8",
+        "sha256": "3a6765b84bf9063083e48da1284064d3d7dab4f79edc647c1d58ce54d14a9e72",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/1440x900-ux-empty.png",
+        "blob": "d622495bd3a7713bbf78cf3a8bf65888d2a8c342",
+        "sha256": "2617700dd455bf7ad0ac9a5d0578a7d57332533abda2a52c17b33ac022954d09",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-config-unavailable-empty-full.png",
+        "blob": "25005b5af618c26b2d2606732caca99b61f4cbc8",
+        "sha256": "0e3467ec90d466693be2455afea00ef5e10bdb707635ade1d134998f404e8e74",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-config-unavailable-empty.json",
+        "blob": "9dc7c8adc777e473334de934e61e6755452c7a1a",
+        "sha256": "11cbb690b45668dcb9542ad6f419543078e3e2da655bedd8e8028ab63806de18",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-config-unavailable-empty.png",
+        "blob": "42d4b6c07c97d6739d362cb102597d9b913656c7",
+        "sha256": "807d08f9143327a58b0887c885410fef90e0aa611da1c6d826285fdce0a5e577",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-empty-full.png",
+        "blob": "8b5a9316e94a10251508738310e6da5d155f5beb",
+        "sha256": "bbff6b2c1f9cbe905275705d1b6957649c6f6561df50adc1e777bb2fecc0738e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-empty.json",
+        "blob": "de39f93775805a7ae6f361c58ee06d7a7d0f285b",
+        "sha256": "bccb8c594fc88b332fff8691015c1ac0444f0962ac67f61a98d4f7676224cbc0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/360x800-ux-empty.png",
+        "blob": "136a31fe2bb064a1fe6e04e1d4a383a7a28dc27b",
+        "sha256": "4151e9433c1a96fe91589340321b9c75a30dea1aa77ed30c431c3dc1f61d2e01",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-config-unavailable-empty-full.png",
+        "blob": "b15830ec7568ea61e9e547660ea0fe582b6c673f",
+        "sha256": "dbc31ed113ddbdfae531f81866bfa462699b22d429e2f4ca4d96b2126dae53f4",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-config-unavailable-empty.json",
+        "blob": "160850f7622407a82b0693b286f8645d72583c8e",
+        "sha256": "2777a8a0aefb92d12daa500d0889af95d27d10ffc70c96d0324483cddbe51ddc",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-config-unavailable-empty.png",
+        "blob": "edfc3a524d6d8e6ba3bdfaee2e0b330017fdd358",
+        "sha256": "5787f7f95980c0a75a078bc376954bf007a15961e10ee59c99dff1eb5df37853",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-empty-full.png",
+        "blob": "0b6909dff6fb231c97b0cb643d362fd8dca493ad",
+        "sha256": "0cc06ad91004b902fa6ed74d63fea59f5290a3607696cee51c6619c42eea99a2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-empty.json",
+        "blob": "baa57e38cc46db5d095369f02bacd8f8dc5a8561",
+        "sha256": "e07bece9362a2292f116524ba72e663cc3af469a407ea9d67afda7a4d32c88d8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/768x1024-ux-empty.png",
+        "blob": "854c16c43bb3fdaeec5a007756930e7669d29cd8",
+        "sha256": "4b89180df755372aaaee34b12f3d2e17e9f9c60181bea0005bcf824f19c338cf",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-empty-before/report.json",
+        "blob": "618de9cbfd061e1494235cd753ee55a6308e2b2c",
+        "sha256": "aae9b9991072fe40e7af9f042f619f3f3c2f5fa3061878ab823fa4dc27e9f9d8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-before-fresh-full.png",
+        "blob": "61329ec4b30a8d7c9e4611915a5b266150f5ea52",
+        "sha256": "348a74eea69e8700bcc42f4f2c514690cbf988283d14e65cee0ddff8b89d7926",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-before-fresh.json",
+        "blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+        "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-before-fresh.png",
+        "blob": "a8b77cec6c76524c633667c5606b41522fee36ca",
+        "sha256": "06ce07c76ac8adadfb5cf6da4327e3bb6bea7cd80df5d20d1a0ff738a8c18d69",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-inventory-outage-full.png",
+        "blob": "a765fb95545d66638440c96d18ea8102ea49d3c5",
+        "sha256": "f2fe144da3af2cba0f925b81ff59244ff0daabb2ca0759b7d504767696224041",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-inventory-outage.json",
+        "blob": "51eb5f6e79020c1dcf95cbc87f055b1a7c71543c",
+        "sha256": "2f4705340a67dd656951177323be6e6df0ea7d7ac40cb7c3dc536f3bcaaa1042",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-inventory-outage.png",
+        "blob": "e92b49f9e01de782c37fa07054b66c5a61e40f31",
+        "sha256": "cd5e6906f87f5e5a5b09a76dfc5d99ac1723fd40446c50b4405565caeeaa89aa",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-reused-port-full.png",
+        "blob": "b4ce5f0cca3613eca9b32b1d1ca720842f71fc1e",
+        "sha256": "51ee890e8cdbf2c19dc2df7c13b6ffbe044f3c5a3cfb8e80a167da2bc694a6a2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-reused-port.json",
+        "blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+        "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/1440x900-ux-reused-port.png",
+        "blob": "f1376099ec5ac66039e4785552084ff90bbe24ef",
+        "sha256": "299153597f4306ddc0f569c7dfdd39c98042ff4c6aa56c1a05fcbd4f8199d0c9",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-before-fresh-full.png",
+        "blob": "57d88af64d78cb37fc42a4d2341b1a61f9816f48",
+        "sha256": "4979b9a47d84edb501c4790f0a078693a7678bf85b2948a906684bbdfb094ab2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-before-fresh.json",
+        "blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+        "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-before-fresh.png",
+        "blob": "6397aab0641f7504c9bdb6cb3060d3038dff4a1c",
+        "sha256": "03f7ff85fea9bb2f20cff42647dce9944d82cbe44cfa8ae73cd1eb20e9ee8f53",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-inventory-outage-full.png",
+        "blob": "0e173f877ed199e6255e62bba0b328021f2aa9bc",
+        "sha256": "d5d13cf091a11208d6d7c5751739451a1294953d64dc8cd8efc5cfd14b522d3c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-inventory-outage.json",
+        "blob": "4423b29e63f83a8e110db32ae98c12ae8f4e28cf",
+        "sha256": "7a600e84736f88356f629d313f1f94b4487d6297afed37a8f05d17e725cce3cd",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-inventory-outage.png",
+        "blob": "3c80aba81d0f7759dfd95f2d12553def4cd13c65",
+        "sha256": "e6a10bb32c7927f7b7fc837d11090a002cfe785a872d2fb97c6d264fe5e8d627",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-reused-port-full.png",
+        "blob": "cfc80d7d8a6387c02a46bfb0ee562b3d0bdce8e8",
+        "sha256": "07323f515278de95c8bdd9301737954dc8a3531060e5ffe8950703556736fc49",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-reused-port.json",
+        "blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+        "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/360x800-ux-reused-port.png",
+        "blob": "a10a13280ff72d4b73ab5f1e7c63c6a9d9c8cd1d",
+        "sha256": "39dfa30215c9a5f30450054bcec3b3f990d8154a64c1a3bc1ff7d9cc51ee4dc9",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-before-fresh-full.png",
+        "blob": "b68787d2b4b39f7e1f3c9741b6a117de502aba0a",
+        "sha256": "7417a1edffca338283561ab749e9af7d0e00f93637a8d8c212ebd8450cd8578a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-before-fresh.json",
+        "blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+        "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-before-fresh.png",
+        "blob": "41f6dd3df01fdec44d142b4e8699061590d22a30",
+        "sha256": "7f879cb75ba2fba6f1bcd9aba75ca3036567817543ad90d96be741d62cca4818",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-inventory-outage-full.png",
+        "blob": "5f70c03073a3ea66cdb52a620a67bcbfc0b75f5e",
+        "sha256": "041ce8016d5452f3e87ad8cd53f5155f5d3e8cdf5a0548005b87712a66bd91c3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-inventory-outage.json",
+        "blob": "27d1c6fd8059e4851f5c91d1053c723863c5f162",
+        "sha256": "3f352c3a20ba135b9fe6053e784854891ca26102c9c74ac4fe650497bab21bc9",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-inventory-outage.png",
+        "blob": "3f35ce07a7c1f65af284a6d98e343df2f532735f",
+        "sha256": "3bf05c786c1be48e53c2a470d432377a2755990307e1e8a5c1c928a3a33a1f38",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-reused-port-full.png",
+        "blob": "85ca36f2f38c6db320d6fa5f4619c86ba46b300e",
+        "sha256": "5714b196f8e3882471950a193b563e3d57303201f7d9dbd8f36c422bd9bb4819",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-reused-port.json",
+        "blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+        "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/768x1024-ux-reused-port.png",
+        "blob": "3619506d47264a7fffd58f351ce3ca51e6a5d29a",
+        "sha256": "1803fdb5518961e41da4244c0326638308099660f2994afab6de7bda103d797f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/counterexamples.json",
+        "blob": "18fb86044e7e534734988329a7bf82d0fc41495a",
+        "sha256": "e3f85002e863d36ed1a5bd87a76271a2668bd8b026f12692d8cc38aa38654b0a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/raw-projection-before/report.json",
+        "blob": "534161ad309530267fef421c5ee53282da74e04e",
+        "sha256": "8cc68d73bfcc9520720ca001f24c22623ca55cb113e66f3e077faece8d79e5c5",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/targeted-before.log",
+        "blob": "cf3e20f6c4227d0de60542f866e9ee4e54379a40",
+        "sha256": "b6072ec3582807fa6061e0004f610fe00bbd0690e3859c96ac77d59b28c07576",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage00/task-trace-before.json",
+        "blob": "d6d60518d4c046a5b8769cf43638d35c7935e615",
+        "sha256": "378c7fe0654af42b898528ec157d503ba0b9355d0e224b1fc73aeb4c97e792f3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/README.md",
+        "blob": "13c429aaf38d650e9dabef008e148f3946db5fc7",
+        "sha256": "d81de7bd903844d38467ceac40daeda7d5af4c86fea1c0b658bc1ec7a7fd834c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-retained-cleanup-read-failures-full.png",
+        "blob": "00cd48a8375a2ef8ef7e911de85829845f1898b3",
+        "sha256": "ef3214df0e35d0e686e200391ebaa8b7182e5a83a125c50febd93562841f0b92",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-retained-cleanup-read-failures.json",
+        "blob": "b9246542c393792c57407e39b5f9f0df6bd0587d",
+        "sha256": "4f032417c4a34e9de96630aec9ed71676834bde3b77e875216c7901befcd8ae0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-retained-cleanup-read-failures.png",
+        "blob": "18c33f56a4f64401c0ea5953263cbd1b84e3b874",
+        "sha256": "775acbda7ac28c4d10e1956277ba2c883b68c7e1f34419c5a79f9dbad52d9c7e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-saved-only-stopped-full.png",
+        "blob": "442747e5278dcf398382f6fa7b5724fdaa191b33",
+        "sha256": "4647391912392d5abf5d273a28e001008a57665c7374d8d7bdbb6bf4f9a6615a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-saved-only-stopped.json",
+        "blob": "f3bc4ca390afa58159a2e37d6986c7efd323bd0d",
+        "sha256": "0b1362540e02eebb09faa664b9e3c63dd4143c4650b2670de4916edcd8a0954d",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/1440x900-ux-saved-only-stopped.png",
+        "blob": "39ceca48ceff26f3ad580db76b07d3e2569538eb",
+        "sha256": "ba7d623a816bbb6bbbbff065bea5350a250724b9fc47aedb8d0817d10750ff89",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-retained-cleanup-read-failures-full.png",
+        "blob": "4fa483ac4527c66f9d97411775187bccd17fd6fa",
+        "sha256": "72524f796e72d4ccb16c2c9a197218e1014e10ce89e98bbf5cad693fd576ac95",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-retained-cleanup-read-failures.json",
+        "blob": "5da963bfd563211a3449f90213091ff0e43235f0",
+        "sha256": "cd6c404538e6728b10cd3712b6daac230543a75f2d537fb86e783f28a2b543b6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-retained-cleanup-read-failures.png",
+        "blob": "7808e8a4a94ecf16b588abf9a1ff5fda34c01bf7",
+        "sha256": "44500fa87ebeee8a7eed28bd79f831880d47e56177390cd9b6724af894bcca0c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-saved-only-stopped-full.png",
+        "blob": "4ba593ae10c25cd63c4cd48a6f4261f401286056",
+        "sha256": "7b42acbec7e1b0727a22b1f983ad17aa8dbb6c3e21633e1805f0a7c3f0ea5baf",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-saved-only-stopped.json",
+        "blob": "4e65e45a726ce0195e7da1ad063c42a3b3206e62",
+        "sha256": "11ed2ba33fb6fac23c037e1057d49a3e6504a93af16ccc4430d3be9642f6b09c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/360x800-ux-saved-only-stopped.png",
+        "blob": "334f9250f7aa7b62a8d685b1b6496771333ae24e",
+        "sha256": "fc5b58f0e0f2f3e187948ddb91ce07cf56804a0064aa284838455b69056203c4",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-retained-cleanup-read-failures-full.png",
+        "blob": "7a537c289386bc48888002b39370b08a88b536b8",
+        "sha256": "9445939c3beafdb8b4ffbc755cc841bd7557d78e20d54732e577797d0afaea5f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-retained-cleanup-read-failures.json",
+        "blob": "7c7fc13a8b112ba7cae17dabfc839280c0ec5164",
+        "sha256": "c05723a801beb2e2bca957ed9d11faeacccf1213e43179bc3a6eb36aaf0ff261",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-retained-cleanup-read-failures.png",
+        "blob": "32e6d0ff813c7de3831b77146c4b55dff589cca8",
+        "sha256": "e2f9a3dfa5474d11337d43fd673817cafbe9f22edad71172af6766ac09524834",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-saved-only-stopped-full.png",
+        "blob": "d9963fbe19f87503a5448c5d9f62f2ef5b4ec03c",
+        "sha256": "33a871a92fce3b79aa0b796a27ab73f7b02934b20e20e54ca4201596ce9e8fe0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-saved-only-stopped.json",
+        "blob": "415c6c2290ad043fc8a1ac6d5bff8cb538fda882",
+        "sha256": "89688112ff1186ad5e5f285a6500c7e51755c80c32f86176421a9d778de09072",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/768x1024-ux-saved-only-stopped.png",
+        "blob": "72aaca8426103df3c6f9c227d0b44c21b19fadd4",
+        "sha256": "dfbc952f98212e8d0bdd606849d23ba6c2b58cba6dc6c67838aaa434d11a3315",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/action-counterexamples.json",
+        "blob": "3df9d9dd99901f5e99dd198d68d9705f9012a9cb",
+        "sha256": "da79ee44c36f3d2616e90bb05ab4e989098f552eb4940707bdb84ce03e3b3cf6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/action-after/report.json",
+        "blob": "d502f8c979230d1678ae50da7979cb33e6c87e67",
+        "sha256": "3f9bafe63a418c97337e5192df359bcbf1aa6f69e6b7375c76306220e64e7fb7",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-capacity-freed-full.png",
+        "blob": "1b4d9d2795f5fbd7b0a85ba1665ae33b0fa5693c",
+        "sha256": "bce916fb0bf151665ae785f3ba9554d25b29daead3c4667af4703deed7fa342c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-capacity-freed.json",
+        "blob": "38298083f4068383ffd07d395f3fe410e25886f6",
+        "sha256": "353719342b4fccbe71fd834e38ba2122a61e265aa6c2c3cabc7eda98fde0050d",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-capacity-freed.png",
+        "blob": "c65f08fd3491ab04c6e18ff8a8e65d6d10542a50",
+        "sha256": "efa7fbc3adedc1f92b620994110bfd242ea5326a077eabd19e155a7a90d50d70",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-review-full.png",
+        "blob": "feac70d5b3564cb90e844ca4b7833718ae6726a3",
+        "sha256": "0de8b05cc71ffef51f4e55ca8c5f6f97cbeaadb0f29c1052be3423805721fd3c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-review.json",
+        "blob": "eceb3895cfec9d381c909cc8e4d5a652e0de98e4",
+        "sha256": "d12ccd35550fcc17ddcc0165c1010603a877c7cac586051af20feb4caf7b9101",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-review.png",
+        "blob": "51657010c25b9cc809a689c6ced03f258ebde05f",
+        "sha256": "104cbe0b5b9a86a7082845ea117eaef91ff5630092a7c9c6b6d6e8fefc42288d",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-uncertain-full.png",
+        "blob": "b2afe1d26b82bb00afcdc3705480984b503d1533",
+        "sha256": "49520731cd5ea47b951e06769c7eb5fcda1857ccad8374ed3ef702a0451f64d5",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-uncertain.json",
+        "blob": "35b3c7e16b6ec46c187a734ee82cdd09877af70a",
+        "sha256": "9ad728ddeab04f27b47ddfea5aff10a9679945086686a3b93b33216a3d9a3d6f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-archive-removal-uncertain.png",
+        "blob": "2783cec5f506e0e2d09b61e6063fdb3063bd4440",
+        "sha256": "95ba620ec890cd575a7f126540bcf59d44b74db30657bc9e7246cd703da8e95f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-historical-repair-complete-full.png",
+        "blob": "1173a9a5398125dd513035f91d8fe987771c5a17",
+        "sha256": "a4976db42201fe61ef1b4d82d743edde2c6ece33b79e58f45b64940f2e386027",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-historical-repair-complete.json",
+        "blob": "79e59aa33fd556f6b9dc3bcbb1f138fdb7411e33",
+        "sha256": "69c5bd84e653cecdf16eb6451626a7f0f1d0ed5db66d75899e12cfaaddfa79a0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-historical-repair-complete.png",
+        "blob": "2fa758724342932694b1d7f469a3e76f86e68d8e",
+        "sha256": "94770ba305b4216f262fb13a1e499cefc13aa76171df2079347400f1712d06a5",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-repair-preview-full.png",
+        "blob": "8b3515ff785c4eb947167ab56395fcbc737a150f",
+        "sha256": "393b051d44fa996622ccd7134f9f379ca4cef3c5ee6a2627ee2194ea5cb84e7e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-repair-preview.json",
+        "blob": "8caf24196c5bde35e4bd66e237cf7d78389e9ef5",
+        "sha256": "f48a3985debbceea24702b720757f40321f128bc2ae5fc0e852505c55f8b87c4",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-repair-preview.png",
+        "blob": "f461bc83ee122b58dc3a2c5d8130cecebfb95452",
+        "sha256": "474ca00cd880751e26bf0944375c33b67f70b771ea8a70b387c13a5bd4a8a242",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-uncertain-repair-response-full.png",
+        "blob": "602aa3113fa967f9c4aa7912de692e2a5c94074f",
+        "sha256": "67ffe6122700baa00c27246d3577777fba36a48cbd8ab85ac33a565e2c8f3b16",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-uncertain-repair-response.json",
+        "blob": "79e59aa33fd556f6b9dc3bcbb1f138fdb7411e33",
+        "sha256": "69c5bd84e653cecdf16eb6451626a7f0f1d0ed5db66d75899e12cfaaddfa79a0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/1440x900-uncertain-repair-response.png",
+        "blob": "2fa758724342932694b1d7f469a3e76f86e68d8e",
+        "sha256": "94770ba305b4216f262fb13a1e499cefc13aa76171df2079347400f1712d06a5",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-capacity-freed-full.png",
+        "blob": "6e5c7372a8d274dfa4c186c93e518e2011e8c2ef",
+        "sha256": "d43939c93bf0f4f576a4cf778fc859d0929936868d29342f59e3901f894be62c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-capacity-freed.json",
+        "blob": "ef4ddbff6319fab2555eaa9133f2011e920cf61f",
+        "sha256": "ce6884b0cd048226c69ba4c815fae210c1bc7e074465413cc42b844fbbdd84d4",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-capacity-freed.png",
+        "blob": "a28cf50187c865b279d9ed1f476e4dd79e4cf7ba",
+        "sha256": "6340048a20b779d4da8008e5476febc1d39b116f92a361d9f18dd4c9252ce47b",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-review-full.png",
+        "blob": "994e533c5ccc1a016816c455bf244e3b4232abe8",
+        "sha256": "1c3457ea290fd952b0f68d704b9616103a947aaa67e7929f00d0ce7be43120b7",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-review.json",
+        "blob": "6ed26fc923473277928ad9c0a8f1fff5b56c3e33",
+        "sha256": "67a38fb139fb39690a3458d9d6e3e0546ca463700c0da736a2e11b1c418851a8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-review.png",
+        "blob": "928c84e10dcf2a8304e336c9ae130a0c19521645",
+        "sha256": "4331f5159cf5b9a990ae5a9e13a1eca8da75f16dd62906b37a957c7567824cf6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-uncertain-full.png",
+        "blob": "212ab26559e0d1b240251ff85e50ae9e59f2b038",
+        "sha256": "dbb3aa128478164ad1178e08c59f65d586f46f4fda281535b7932140c19211f3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-uncertain.json",
+        "blob": "fb61a366ca11eb145551f8eb0fe59ebb695ffac2",
+        "sha256": "7e2116737f5ec0f749b35ae1e67c17d17b013408f924ad0e06007015b6ab5a49",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-archive-removal-uncertain.png",
+        "blob": "b678acace6ff7fbf7d310a8b2e8f00a25fa45c5e",
+        "sha256": "3134007a80969b827d6b9621025aea4391a236d984691a3dbe2fa29ab7474a12",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-historical-repair-complete-full.png",
+        "blob": "55b70be20f99cf0cfdffa854b7debd6106c39045",
+        "sha256": "bec99c9d2c249c07e7b46c997d1c8c45e1189e4b2d83a8536d9ffe1962bce184",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-historical-repair-complete.json",
+        "blob": "99d800621ff57ce0851e48cbed14f91a83bb0a9a",
+        "sha256": "c5489bd1926cdd1bdb0c4ae119dddba2f1a237a29d4cc6d7f08d64af98f95e63",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-historical-repair-complete.png",
+        "blob": "4cac3de4f326ad24f42e86205d2db2ae9dafd581",
+        "sha256": "873e78cd84d1b59aac72bec45c6e313d572e8941c78d703e1db6a410014fee25",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-repair-preview-full.png",
+        "blob": "9c3ea64cf908070359da109d92557c8ecb942a5b",
+        "sha256": "49df0acb7862bc3858508b55bcff2006f6da2a698322df1833f25b2309d0083c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-repair-preview.json",
+        "blob": "0f349847ad6bffb511ed909718345406b5729977",
+        "sha256": "6cbace450f5078bfff59e3e71581c54602d7c5248e3671b122b1f888d83a5961",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-repair-preview.png",
+        "blob": "2eb8c3fa09280989a6fb88028c0123ae1f4e6d58",
+        "sha256": "833af87d33c3c332a384ffafea761e7979d3943756b24b22ee63c7c23cad84c8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-uncertain-repair-response-full.png",
+        "blob": "1805efd1ce56d2163f13f77701a409b22d899082",
+        "sha256": "99d31607011caddc604d172fb5b61b09991bfaa8b372847fcf65f9e520f858e2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-uncertain-repair-response.json",
+        "blob": "99d800621ff57ce0851e48cbed14f91a83bb0a9a",
+        "sha256": "c5489bd1926cdd1bdb0c4ae119dddba2f1a237a29d4cc6d7f08d64af98f95e63",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/360x800-uncertain-repair-response.png",
+        "blob": "429b501c47ed721a39dd6cec6b29ae912353e850",
+        "sha256": "fa6e2b9b521af16de5109f22919a016d4c6b13cd724e8c587c88b75f657f6068",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-capacity-freed-full.png",
+        "blob": "681784460a21a176150be2bf2b67e55f93d11c1a",
+        "sha256": "d581404caf76607e332e320e94a90826c068e40c5691dc60dc25ce576e24c459",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-capacity-freed.json",
+        "blob": "bdd93205fe7a5e0408529b8e88292889622e2b01",
+        "sha256": "2eb8b6b3694c095f1cae2567dc42d0ee0384a593867779a55b08b48de6c62594",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-capacity-freed.png",
+        "blob": "e49e0dee77d677ed0c5b44a74c08344dcb4ee39f",
+        "sha256": "9403b931b2d6266eec89c376202e03f141a0f31f1dde19da5ee5041a49bf87d8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-review-full.png",
+        "blob": "c00d2ec56fce7537872e360ae4ec07f38b8e0aba",
+        "sha256": "7a87e6e6b4d18264bd412275d1eb7e272fc818f009afd4c8bcf8ee27572ffb37",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-review.json",
+        "blob": "e2c69a05796554b89535c70a4951250c39c4a011",
+        "sha256": "417fdd41f63c432228ad7c70dbc6da0f8484ee01918b19f82dd60d6e823cf96f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-review.png",
+        "blob": "50255d0dea8f1886cc76eb587b4ca5b5148983d5",
+        "sha256": "afb6d644ffc36116a8c2fc0f54d43411acdd75fc2d11faa771f72a72149a74eb",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-uncertain-full.png",
+        "blob": "52557ab9a591c9118d4fa87de95d5b0f4ddd94d4",
+        "sha256": "a9823b28019fb4deefdd0f3777db85d25860ba2431696e926c6c6b465cf1d587",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-uncertain.json",
+        "blob": "57e8846faca64538ee8c76b3e018b4401011a0ff",
+        "sha256": "77c2969d6de3e1f243f08813e3ca07509af1d23fd289864ff6876743b7caff1c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-archive-removal-uncertain.png",
+        "blob": "354fe86caf28465dd6840f98510c80cb72d945ac",
+        "sha256": "b8def74dbe1bbdcb4d53ae50226ab34a49dbe9e5855ef061278efa63844e4818",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-historical-repair-complete-full.png",
+        "blob": "f93d176325f04163e6cc37aa8c068d4e7f3476ac",
+        "sha256": "7f030e6aba8427b2ddddcd7133ac4bbab7e968055a0f662b1dc04ff55792066e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-historical-repair-complete.json",
+        "blob": "b8ae868c6c1a20867f2e5749f2da2aa4e8d4fd7a",
+        "sha256": "3e1b53c1f76ed288073bf4345e0d4cfecca85fc8998750f7dd73146376b1036c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-historical-repair-complete.png",
+        "blob": "d39f45965e560a372c83081570489068a8210cff",
+        "sha256": "4e8b7fa1458044660cb999733e021f34a4947353561ae11e5b1b221779eb7dae",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-repair-preview-full.png",
+        "blob": "84243a14b104cd99c9fd79b164b9f838e7c88e6c",
+        "sha256": "ca18479026aac8fb6f7da6bb1b78258e12bee3a7966c685af9603d00a5a6e2d3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-repair-preview.json",
+        "blob": "8cfb86730dffc2a8b462f54296ac071f45bf706a",
+        "sha256": "d96096bddaaf42db4c856db3a68e4388c814baf18beed735aa10bf33b21ef2b0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-repair-preview.png",
+        "blob": "aef487d81d53e6266695028249c4bf7a9ef9ee74",
+        "sha256": "07c58da1015c09c6ce149725dbefac0be002036b711d5b269947689545021645",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-uncertain-repair-response-full.png",
+        "blob": "9912714019a437c65e839dbc2f723c0282c64d5f",
+        "sha256": "38ad61330878252dd32a0bd6be75c491920173c92598d12955c6850462a4b1dd",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-uncertain-repair-response.json",
+        "blob": "b8ae868c6c1a20867f2e5749f2da2aa4e8d4fd7a",
+        "sha256": "3e1b53c1f76ed288073bf4345e0d4cfecca85fc8998750f7dd73146376b1036c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/768x1024-uncertain-repair-response.png",
+        "blob": "bd507fdf29bf61ebd9735bce6253725caed093bf",
+        "sha256": "b0846324e0e7fcbd049a4fe9607bbe4270b717faf409c07ddf587a0aceaac09f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/archive-after/report.json",
+        "blob": "94140a13bf4c34f9e3cf298ea3496c272939f7c8",
+        "sha256": "ff6b90b694c2306610c3449cfc014601c49b3cf986598e2145c1c0b473599e2b",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/candidate1-line-endings.json",
+        "blob": "8e7380d50ecd94562f38b7d717c32ddd05970881",
+        "sha256": "4a56d3bde5a21cb95007e7a90bfe7e529c8303516ee20bddc9ec7df53c97b106",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/candidate3-line-endings.json",
+        "blob": "e358b05de1a1a4fcf774a8455622c3b353b31068",
+        "sha256": "3aad549aceb3b2b5f482956e4a1e6bb81a815e462d479cebcd21bd1a401bee5d",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/custody.json",
+        "blob": "67b0f72703d70bb9651fc56ee12511eedccdba5d",
+        "sha256": "803d09899cdef6d4aa342ac96cd9cadd1a81d885ba9fe654e33cffd942efc532",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/diagnostics-after.json",
+        "blob": "d232f1160e92616c4f55402f93a7a10ab0896334",
+        "sha256": "b6c5dce4efc0e3286ec886990003799bf8ad1d176daa1fefae2f4e3bedf2ef59",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-config-unavailable-empty-full.png",
+        "blob": "720c20c317de8b45eef99f17b2f405858231a7d0",
+        "sha256": "f4e7a3ad95d29db1d4f397f8deefe3e4fbca5142f60f467af911a345616a1c90",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-config-unavailable-empty.json",
+        "blob": "eadb2c6d29be5b118726f2ba041eb418afcb2d0d",
+        "sha256": "183e42c3ab9158f0a1ca6fd6d0b151176e3e2a533a1e39b91550997cd33a145c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-config-unavailable-empty.png",
+        "blob": "cd382bd6572e19de04e37564fce9e2fa8404156a",
+        "sha256": "5c4b06f6fa7d405ec16855b8912e66a878653b430d026d283d7b5caf009506b3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-empty-full.png",
+        "blob": "4cf5730e46062e1a44d8b144fa1c255736633cbf",
+        "sha256": "cc1d7707c3ab8fec183c6e3a240764fda1c39e356ebd715b099a9299513b2ef2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-empty.json",
+        "blob": "b081b9e35c1298ee9301b9dd49f434245a01eda8",
+        "sha256": "3a6765b84bf9063083e48da1284064d3d7dab4f79edc647c1d58ce54d14a9e72",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/1440x900-ux-empty.png",
+        "blob": "d622495bd3a7713bbf78cf3a8bf65888d2a8c342",
+        "sha256": "2617700dd455bf7ad0ac9a5d0578a7d57332533abda2a52c17b33ac022954d09",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-config-unavailable-empty-full.png",
+        "blob": "25005b5af618c26b2d2606732caca99b61f4cbc8",
+        "sha256": "0e3467ec90d466693be2455afea00ef5e10bdb707635ade1d134998f404e8e74",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-config-unavailable-empty.json",
+        "blob": "9dc7c8adc777e473334de934e61e6755452c7a1a",
+        "sha256": "11cbb690b45668dcb9542ad6f419543078e3e2da655bedd8e8028ab63806de18",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-config-unavailable-empty.png",
+        "blob": "42d4b6c07c97d6739d362cb102597d9b913656c7",
+        "sha256": "807d08f9143327a58b0887c885410fef90e0aa611da1c6d826285fdce0a5e577",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-empty-full.png",
+        "blob": "8b5a9316e94a10251508738310e6da5d155f5beb",
+        "sha256": "bbff6b2c1f9cbe905275705d1b6957649c6f6561df50adc1e777bb2fecc0738e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-empty.json",
+        "blob": "de39f93775805a7ae6f361c58ee06d7a7d0f285b",
+        "sha256": "bccb8c594fc88b332fff8691015c1ac0444f0962ac67f61a98d4f7676224cbc0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/360x800-ux-empty.png",
+        "blob": "136a31fe2bb064a1fe6e04e1d4a383a7a28dc27b",
+        "sha256": "4151e9433c1a96fe91589340321b9c75a30dea1aa77ed30c431c3dc1f61d2e01",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-config-unavailable-empty-full.png",
+        "blob": "b15830ec7568ea61e9e547660ea0fe582b6c673f",
+        "sha256": "dbc31ed113ddbdfae531f81866bfa462699b22d429e2f4ca4d96b2126dae53f4",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-config-unavailable-empty.json",
+        "blob": "160850f7622407a82b0693b286f8645d72583c8e",
+        "sha256": "2777a8a0aefb92d12daa500d0889af95d27d10ffc70c96d0324483cddbe51ddc",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-config-unavailable-empty.png",
+        "blob": "edfc3a524d6d8e6ba3bdfaee2e0b330017fdd358",
+        "sha256": "5787f7f95980c0a75a078bc376954bf007a15961e10ee59c99dff1eb5df37853",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-empty-full.png",
+        "blob": "0b6909dff6fb231c97b0cb643d362fd8dca493ad",
+        "sha256": "0cc06ad91004b902fa6ed74d63fea59f5290a3607696cee51c6619c42eea99a2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-empty.json",
+        "blob": "baa57e38cc46db5d095369f02bacd8f8dc5a8561",
+        "sha256": "e07bece9362a2292f116524ba72e663cc3af469a407ea9d67afda7a4d32c88d8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/768x1024-ux-empty.png",
+        "blob": "854c16c43bb3fdaeec5a007756930e7669d29cd8",
+        "sha256": "4b89180df755372aaaee34b12f3d2e17e9f9c60181bea0005bcf824f19c338cf",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/empty-after/report.json",
+        "blob": "99a976987a8faa6d6bde80796c5e49d74f10b210",
+        "sha256": "546f8b6e8d9c1090ad7ef660dd3200fde961c5b119002b08198dddf854c4d169",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/final-to-candidate1.patch",
+        "blob": "afd6b798dfb5a87d2bcd39ec63fa4913a3a402ab",
+        "sha256": "cf6d20cd1a8e5443a974463dcc7312e095afb2f4f113992a423e36e78fca39d3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/1440x900-ux-inventory-outage-full.png",
+        "blob": "b53b5860a51fbf28c46165f34a72d291f09646e1",
+        "sha256": "eb78078a6c3305a2e1fa0afc5846a31268b5fb185f36a2a2394945f1d53c97ac",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/1440x900-ux-retained-cleanup-read-failures-full.png",
+        "blob": "3273e30655b0018dca583d21135841034efbe48e",
+        "sha256": "a69896bf34fb64668baa646dc2fc154d81ac5dbb456059fc03198e7455d98399",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/1440x900-ux-reused-port-full.png",
+        "blob": "23e98448435b042212c588c23c9ffd7eba71e9ff",
+        "sha256": "a763c9d582f331e09fa5c5e51e32ef9ed4143e41ae266e7311e75db3a13ded50",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/360x800-ux-inventory-outage-full.png",
+        "blob": "01f0aaa018c95ed4ff3a150241850802ad55fe3d",
+        "sha256": "aafb2a0f1264108e032a882963f3493bb93bceac3fd687de3150580d738f7e71",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/360x800-ux-retained-cleanup-read-failures-full.png",
+        "blob": "fab5c3894e8f721a9a6599d0094efe3a64862680",
+        "sha256": "fcda7d750e4e898e0f9a378582812e0b31ee640194b256f5f6aebf9e681db6c8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/360x800-ux-reused-port-full.png",
+        "blob": "9fa92cef163cdf2a78f015d5cc8face006df1c83",
+        "sha256": "b2fc37e5b8dbea268e349fd2255f7cdec745895eb10ba58c5b8a84617a379325",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/action-counterexamples.json",
+        "blob": "3df9d9dd99901f5e99dd198d68d9705f9012a9cb",
+        "sha256": "da79ee44c36f3d2616e90bb05ab4e989098f552eb4940707bdb84ce03e3b3cf6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/action-report.json",
+        "blob": "8a93c0490eb8bf0d6a27fd1aaaaf351be0a94002",
+        "sha256": "d4bb2c8845553a62c896d72e67ee16db7ce45d752da133a341d94770a0ba6462",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/archive-report.json",
+        "blob": "10b27d0d43749847d3dc1881a924336c7b16d4fe",
+        "sha256": "82e781324f87c2971db03b8ed60d2b4e89e700cbe05f54968ef5c94973f77468",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/custody.json",
+        "blob": "eb69cb2117ae6a3816e70fbd58bc47b030e0fbe6",
+        "sha256": "c41fe2a2538e15d8944d065f181849c29c492d47f5c46dbe1979e52d4c8f2a9a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/diagnostics-report.json",
+        "blob": "37263c1e6e6042b5f9b7831f603220966ddaa906",
+        "sha256": "955e4cef7d84260328cb01580ad4440e39875f420784e18bed926ad31a8c5503",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/empty-report.json",
+        "blob": "75d35f5c8416744fb46c476880f5184460a64ee7",
+        "sha256": "31278f2830ac6912a08d3181bbee484e18a61418d3a051a002843b9125bbf042",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/history-report.json",
+        "blob": "0c9b742db495a9a60e908392ed778ca252ff5f50",
+        "sha256": "881252a96755e353734a69091943e70fa3f1816dd3977d17b162b445d5d453ea",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/installed-tests.log",
+        "blob": "9c1fabb7fdcc6dd4e0c48f3c830226b0532c8d53",
+        "sha256": "1264eaa4c253c74b442c7a2a587b64d7287749ed7ffe7369800c9383e49de24c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/projection-counterexamples.json",
+        "blob": "9d00fb9a8fea2257b4b89759420e815c8abf9c72",
+        "sha256": "cb0c2c5cb7534f8cf294aededc0b25602e4ef5da6e2f08f544b09557fc94f005",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/projection-report.json",
+        "blob": "ab6d0b40fbd2762e302f1ca7364554a2685f17ca",
+        "sha256": "613319fab026d72f284fbe5f01b3718ed20cf30a884ac305bce1a88e294307e7",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/render-artifact-locators.json",
+        "blob": "7230440917ede952ff980d44315bb277c4a1890a",
+        "sha256": "81d6fe1275268446f2fe97284fbd839b0783294754e4bf2ed1ebd90b28a03d87",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/frozen-lf/targeted.log",
+        "blob": "df889d5ee121ed4734b31f5e2a0f507641b59bcc",
+        "sha256": "07aed5cff8004e7514493bcdd640d15f8273f0d6b5f5c3d604ced8f0cff34e70",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/history-after.json",
+        "blob": "2dd425e4b2b71b473292456fd47046dac6bedfd8",
+        "sha256": "8cd8d5e611f4f2e468a5981a73ed89818d9e2d8e9fbffcf6a16574f17763aae8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/increment-manifest.json",
+        "blob": "21794392b93af5480c95de0de1ca4108b7ec9740",
+        "sha256": "52c000ea3e8b76d0aac0f625bb34339cc74538ddf40bf3f34fc03bc988875c6c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/installed-collection.log",
+        "blob": "35fbf8a7fc4e9cb4b05a2b3106e683d31e498dfe",
+        "sha256": "a2e59500d790037142530b1e21449cfb2d983141eb9735c6fbb1b6ce05963dfd",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/installed-tests.log",
+        "blob": "b98fabaf5cac8ec25f673561a43e821469cd6fa9",
+        "sha256": "116c2ce29bdccaf66c9e336f3d098eb318da3795873ed85f88f338546fbdd0cd",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/intermediate-address-regression.json",
+        "blob": "1e1cbdf5d6213ca835cbad50a19feabc206cf623",
+        "sha256": "adb6918ec3b36955bb697ccf98ad9b22eecd813c0125ba97e74e96defd673e2e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-before-fresh-full.png",
+        "blob": "750673850888a45d79e81024abfa1a8b8c6aebca",
+        "sha256": "23489e9b986e14f897b5f74212b09fd1bf9152cfa8e3e862e278a6c0de120682",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-before-fresh.json",
+        "blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+        "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-before-fresh.png",
+        "blob": "fc63c746f69e6a23ca6e5ff08941e23bde8e91be",
+        "sha256": "88cd3543df618e10ea78f22b8edc922123a930ffbceff867c3da2029411fe731",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-inventory-outage-full.png",
+        "blob": "4092e7b625f7da7b85d239f2d1735ef86aadd20c",
+        "sha256": "22a9a3d2d57d1d817cba31b103360b2938964eb72c6413aa7a9852b131182b26",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-inventory-outage.json",
+        "blob": "b5e94ad736d5e49a19031773bfa9b12f569f3122",
+        "sha256": "1e4c367e52e71681a519c7b777361d4754a796eb6b866f67d54b35b7e9f2cdfc",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-inventory-outage.png",
+        "blob": "2b926910ed4dfd597bb61e62f1a3e23a4ce80e8e",
+        "sha256": "6b6e17032878e5115223338de26a0d6dbc4469677db196a9eb2e9eadcae64972",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-reused-port-full.png",
+        "blob": "23e98448435b042212c588c23c9ffd7eba71e9ff",
+        "sha256": "a763c9d582f331e09fa5c5e51e32ef9ed4143e41ae266e7311e75db3a13ded50",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-reused-port.json",
+        "blob": "1864b6c09ebf089aa926902d845d72098ca3d4bf",
+        "sha256": "d454abfdc8237be24dc76584c88e33553e9387204430cd376d6905c3705ee71a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/1440x900-ux-reused-port.png",
+        "blob": "0775e078ba75bfc54f7802225ba8455cbea1d5df",
+        "sha256": "bb5333a10aa9caf0d179efbf3114aeb404cab9d147702194ae9b87392f9b417b",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-before-fresh-full.png",
+        "blob": "2ce45195eb39567529792e3238336114bda10856",
+        "sha256": "67a097b178b470c8539d0389a13935d21587194e46ef55ad711853685ddd4bfe",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-before-fresh.json",
+        "blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+        "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-before-fresh.png",
+        "blob": "aeb3ffa4695a8a6c92d37060980b50c7520aa80d",
+        "sha256": "490f0820dfbfec6d2130d932a9cd49b56cbba9833240d2a58cf817ad5d7bdb96",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-inventory-outage-full.png",
+        "blob": "f2fa72787ad95a2d1e0c26b8e14efd887d09bfa5",
+        "sha256": "44027dd13df91e5c95f9b00fe249af3e8cb2d3013dac6ed3ed1312001e2c07c3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-inventory-outage.json",
+        "blob": "435aa9718e6fd2dc9fa63aecf2254a887a9df83e",
+        "sha256": "42748255255ef3b0205e3221c0c428b06166325819a80357dd3ca155bbd0d31a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-inventory-outage.png",
+        "blob": "39b75e10bd9cd09bf57c1d162b28bb1ee0f3d019",
+        "sha256": "7694900e51bb6bf7934d3abb3adc8c344ddb51ae3da42ade8a051360d6951434",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-reused-port-full.png",
+        "blob": "9fa92cef163cdf2a78f015d5cc8face006df1c83",
+        "sha256": "b2fc37e5b8dbea268e349fd2255f7cdec745895eb10ba58c5b8a84617a379325",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-reused-port.json",
+        "blob": "9e6ad92fcb37e364c4ec4dd239ace64882705781",
+        "sha256": "8334931363a8174b252412c91e7fbd62faed5645eecbbb15a22352aacc0afabe",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/360x800-ux-reused-port.png",
+        "blob": "17437d85308a8f70f0633014c2c514f5551bbde3",
+        "sha256": "0687fb0e02f1885ea51837eed5e8f0ecba79f20508e5d110365e8c0bcdef2424",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-before-fresh-full.png",
+        "blob": "a42e001b9e3fa45a2e32e78a556a46e430036f44",
+        "sha256": "c90b8687d070a8338e1312cd3af333480b1a38da33489786f312cddf02a19fa3",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-before-fresh.json",
+        "blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+        "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-before-fresh.png",
+        "blob": "a087befaa855d31daf730bd24f6fa5134cee4d21",
+        "sha256": "f38be808eacad889c977d48cf27eba9976dbcaa6cd059a2828ca9d16abd5d99c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-inventory-outage-full.png",
+        "blob": "e21b95dcb0287a12f48144a4b10ed93c7de640b2",
+        "sha256": "c9bbb89a19433d78f1382926f819b9721c9518a706ac920f573bfa16284913cb",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-inventory-outage.json",
+        "blob": "7162d8a831ab8326ceb28a5fc0e624c88e2d860a",
+        "sha256": "209acfa853e05bcd68e8dc446e101bd325f902d708f896698e2aed3bd1226096",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-inventory-outage.png",
+        "blob": "9571f56f096f83c4d38d94d2430a521f56b7dae0",
+        "sha256": "c35fe1158be219de1b8fdf3d5dd37fed4b211457cecba2a1be4d6a50a465ef1c",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-reused-port-full.png",
+        "blob": "0faea446a80cf1c9a1aa740fc3836b452542e69c",
+        "sha256": "73cf4e0a39360fa1aeee1b258c83eeb0e384fef83844b11e32a3ce96e6a69339",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-reused-port.json",
+        "blob": "6b46f0d3e38a86cf363b47fe29a2624d8e7039b5",
+        "sha256": "0b456322c8be88643c079d97e6b57758bfc99d325a922940aae27231e11f5477",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/768x1024-ux-reused-port.png",
+        "blob": "3b848a32b745dca953d605cfea4a5bfd4ae927e0",
+        "sha256": "ff780d594ede8f7ceeb94574034ef8b3dcd9b226fc18994c9f05bd14d6679794",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/counterexamples.json",
+        "blob": "2ab4055b86283f38c10b87704b337b77de27f1f5",
+        "sha256": "3546309cb55255b77c201130de85f9d077ec7ec51517c00dd3969a6e764a2d54",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/projection-after/report.json",
+        "blob": "90da7dabce0918664d1247008025ba4b9e5485c0",
+        "sha256": "e20850d2803714359a394b0f948db7ac5fe2152787eddee8ac4b602ad3a13b94",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/failed-lf-independent-counterexamples.json",
+        "blob": "987f46cee0646af224a3b13c8d6dacfc6d4d3685",
+        "sha256": "ab1e1bf15ef5eaf5930b54203e132def4b151746af238553c13fc001e9abab1a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
+        "blob": "c56e4956d777a179cf8f9c3ffb6097c41a600909",
+        "sha256": "2b0fd19f54f17d64d5dfc279c0f8cbbef55561bab12e0e1ee2309989df2c4b04",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/source-manifest-working-bytes.json",
+        "blob": "f1edbf95ae0ae07ef9bf96a001c9c9ecf0d73a53",
+        "sha256": "c3cd7921d5250267946497b2c73fced6c8176cc45d04d596161089c4464eea4f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/source-manifest.json",
+        "blob": "093bafcc8fe9585eca4200962dd7a115638786c4",
+        "sha256": "b6fb8d82113bafae31267f20fe8d1a475697a5a8a1ba69396b41f0fa0ac524d0",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/superseded-reverse-patch-cp1252.patch",
+        "blob": "915ab3c82cf6aed056648625244cc00aa94dc44d",
+        "sha256": "050988e98c98c50c41504c6b5f4348194850bdb62786d41e9497baa3d91b5335",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/targeted.log",
+        "blob": "eaf2b035d71e7f1f5b8a4306615010c3effe95f2",
+        "sha256": "cc11ff1c925ad39ac1696a355c8c8c981c9093b4c4a63d19c3b77680c4567cc2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/task-trace-after.json",
+        "blob": "565bd683d9cfbadbaa990d26ab8ea5e49a48f757",
+        "sha256": "95016fff97a808154759191a759bd142c05b1bcde7cd4e4ef53906dd89014eae",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "nexus/management/static/app.js",
+        "blob": "0c9aefe6b6bd984e1f68103a326ca8ed938e0f7c",
+        "sha256": "bcf143bddddf3d463d0e971e82330650406b2d59a4dd00d37d26c275dadab8e1",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "scripts/management_ux_action_browser.py",
+        "blob": "5a745f61b5af9edc26c39d9ebe68d213849364e4",
+        "sha256": "06ae81a505602a0764a2b029972065b068351740f63da4b339713b8f5587a9b7",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "scripts/management_ux_custody.py",
+        "blob": "a88e4da6cf5a280ff02351fc363b838b4f53f06b",
+        "sha256": "98a7eb56dc676b6c61427e831b29caab445eb7d7b5a7cd35ec40b5c57ed29c5f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "scripts/management_ux_empty_browser.py",
+        "blob": "83945f8c9a11a6d5b7e5edf7a9b10ce007c22136",
+        "sha256": "cf4b565713f58869237fe54cb40d0cdfc1614661128eb94229299bd7179e3ca8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "scripts/management_ux_installed_tests.py",
+        "blob": "5d3a3bce4c0e7bc5253592e717e1a134d9b63fa3",
+        "sha256": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "scripts/management_ux_oracles.py",
+        "blob": "18f777dcb7a287ab6630f104ae2d54a25aa62f27",
+        "sha256": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "scripts/management_ux_projection_browser.py",
+        "blob": "30e5c3151e5e76adcd8c7d75897b5902ed5fc5c1",
+        "sha256": "b484cfa00a3bc9309d7ccc797a0b5e74495730899efa1427a89400750fe51027",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "src/nexus/management/static/app.js",
+        "blob": "0c9aefe6b6bd984e1f68103a326ca8ed938e0f7c",
+        "sha256": "bcf143bddddf3d463d0e971e82330650406b2d59a4dd00d37d26c275dadab8e1",
+        "readback": "PASS"
+      },
+      {
+        "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+        "path": "tests/test_management_ux_projection.py",
+        "blob": "a3a9d1863dab2afdd81994d2e3b195369890ef47",
+        "sha256": "5c68f57f86bcb24d18f9e680d8b478f19bbc06c76419c60924b063f5ecb7c84a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+        "blob": "74cb86094794e318b6a16099f6d2605c18d1c9eb",
+        "sha256": "2d82c8209f82b1f21417d0d0502e67bb571fb366665a54c31274608b0821ae59",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/README.md",
+        "blob": "976b9c6e9326b4938510dd275ca739ee5194eb9d",
+        "sha256": "180e588520e847a3b956e34aba8c4771c147508e2fd40b65a766b6989fb4ffd2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/README.md",
+        "blob": "c4ecf256095fbc95be3aa9be782668d35f89d86e",
+        "sha256": "ed4378accf510125b1916502e9fdf9c3edeb6bf5df509d4effb60ca3d367abab",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/action-after.json",
+        "blob": "ed07dbddd13f55dd2f23e9f14a46fa1ff50ac71d",
+        "sha256": "604a6da9fc309ab51387008508cb1154b06891921c69397d0954e056bfa729b4",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/archive-after.json",
+        "blob": "afe6a6446d59cb5c9e34faf7de39ebf50af207f1",
+        "sha256": "52304bb923be2be3074e7aa9cd23f39c3a89ca55d803eb3fca6e53959a10921a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/custody.json",
+        "blob": "4ed5bcc989f9d4fc3d1f68a7e98c594d1cce2fb8",
+        "sha256": "b919076be1831d83916397faca11204b2e63df3a19c46afb23b1ac86083c2040",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/empty-after.json",
+        "blob": "a4272ff7c5c6f3257b0cd4d1de42a29d6e7c2f4d",
+        "sha256": "b13c570fd7a1daa6822a7e9efad0acccb110d19aa2ae55cc3bc866a2ec6b36bf",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/history-after.json",
+        "blob": "25e51a8880ad9973e62c8906b3a8e7d65c1d8d03",
+        "sha256": "9b76aeecbfe5fe92f43c2a188db8304fe693ca2877caff537fa807786fc2903e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/increment-manifest-after.json",
+        "blob": "0c51d6ed0905d5bd3fe4bbf60b88fdf9d7d5d652",
+        "sha256": "76c35ac4c446510444ed6f116e49dd50928f170c0d4d31804ff686dc82d07c6b",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/installed-tests.log",
+        "blob": "f4a5df7903e5f5902d5444efaf215082eadc6ca9",
+        "sha256": "2ce34debf45dadf87d69b625ed950ea3c8911a72bdc4af99bc06d4406a0f6659",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/320x800-narrow-long-service-editor-full.png",
+        "blob": "44a23b9bee4015760059325f3e780968e06d9b38",
+        "sha256": "f798c3cc18405a5ef426ba4bacf544eddb81e3ca294a178533bd3b3e176e0776",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/320x800-narrow-long-service-editor.json",
+        "blob": "ed393266cfc7184414109b8593f13dca05cfcc3d",
+        "sha256": "d20316c82c542249b229a69caba6e1388d48633c65ed2f9c765431ab0842cc65",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/320x800-narrow-long-service-editor.png",
+        "blob": "a260ae668d4818a8a1e62c434e1718f90b8fee52",
+        "sha256": "10d6de18906d7f6ac758e2b3264942ee693db0e71a87384bfcb37b4b5add5fbf",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/320x800-narrow-long-service-full.png",
+        "blob": "4ba35bf57148d37d99c54546ce77cf14ce98647e",
+        "sha256": "71b59c1ccd88b63caf109e82f2a8db24373cf5ccfe5fb2b03f6534c617b44270",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/320x800-narrow-long-service.json",
+        "blob": "9a1904a6e498910adb69a64bb990254a36b0174d",
+        "sha256": "3cdfc1249623304737bde078d49f23ea96b634efe0a91256a6693106088be65a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/320x800-narrow-long-service.png",
+        "blob": "5517d213068df29e3e44ea732ede954c75cb57ec",
+        "sha256": "667c4f781fb03cf76e983c652bf827140475ba65d85cf59ea4128f7666360c9b",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/narrow-counterexamples.json",
+        "blob": "bea0157540e3da50128b8d3b16e11b1c403ea306",
+        "sha256": "950767ff09873ca1c0ca86a61184180001b14da3e07c89ed4962a35c583de623",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-after/report.json",
+        "blob": "5d422deb10e28d9e5258dee0e7a6cfb1f7dd840f",
+        "sha256": "c0f11b2da93e13c2a1f56797fa7505b8d97bc11508a67dfa960d2cb280d9cdec",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/320x800-narrow-long-service-editor-full.png",
+        "blob": "891b1c6f871e6f0120ed7445cefd82fa81f5be78",
+        "sha256": "8976e36ed6b754dfad31e8533946d01df908dbb004c8b8b95591fd585ea4d22a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/320x800-narrow-long-service-editor.json",
+        "blob": "ed393266cfc7184414109b8593f13dca05cfcc3d",
+        "sha256": "d20316c82c542249b229a69caba6e1388d48633c65ed2f9c765431ab0842cc65",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/320x800-narrow-long-service-editor.png",
+        "blob": "124858a617c0802a1696560772b8d50d4a00ff5e",
+        "sha256": "c52bc08198020c7aadc354611c29b9e2f60da5d45290f3b8bc69142f91abc6d9",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/320x800-narrow-long-service-full.png",
+        "blob": "9b569f6073f7401fffade7482bb57dbb16e76120",
+        "sha256": "8f63d90f1b3494662cc9434b5baece4027aba25dcf7a94e09d3f5ba0f422bf93",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/320x800-narrow-long-service.json",
+        "blob": "9a1904a6e498910adb69a64bb990254a36b0174d",
+        "sha256": "3cdfc1249623304737bde078d49f23ea96b634efe0a91256a6693106088be65a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/320x800-narrow-long-service.png",
+        "blob": "e30347eece27632a60c8987493870fceac1ef76a",
+        "sha256": "dcc5e69dfb5ff9be34508e01dc155b2a9c2564f83688ed058782c630d315bf53",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/narrow-counterexamples.json",
+        "blob": "bea0157540e3da50128b8d3b16e11b1c403ea306",
+        "sha256": "950767ff09873ca1c0ca86a61184180001b14da3e07c89ed4962a35c583de623",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/narrow-before/report.json",
+        "blob": "5e83c32f74c19768d82ad4d9f819278cb0b5e013",
+        "sha256": "1845a2f188b2e7a1dee30d7c3aabe23f8158e3f16af5c25b8780a9c9eb5819d8",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/projection-after.json",
+        "blob": "677dcb3d4417fbc03685fcc4ddf72480515ce5f2",
+        "sha256": "34dca7f544796d940cde745ae394cdd00ed042f21c60471f83be99b99009e091",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/render-artifact-locators-after.json",
+        "blob": "9c55f7195d0282173b3e08bdc3c2c76f19cca8a4",
+        "sha256": "89493f2749e0fd3fc449d00bb905872a819d1d012cbc52b3dde10a2e366d064a",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/source-manifest-after.json",
+        "blob": "cdf20cd2afeecd016e9d59bbe524fb17c2e22c58",
+        "sha256": "f4b0d302860d615af34a95365bf6f0aa0b500e8d334d9a3c806ef15136aa8fbb",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/targeted.log",
+        "blob": "9a5b92eb90d6298e838df89f4a6e711c2f715592",
+        "sha256": "19b50ecfd74880dc72a10fa293d9316dc4be460104a4d396d5f35bddbeeb995e",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/unchanged-review-cases-after.json",
+        "blob": "fcfc8a6f0b1bd768dd58f33646b0635436c194b8",
+        "sha256": "8c0ff2af565a9e80b4c423aef4ef1d094c7b053358284c81f154d37c0a613618",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/unchanged-review-report-after.json",
+        "blob": "53f29e6374f6428313061ef9fb5a4ea7b39b28f3",
+        "sha256": "229021286d3773b4d3cf5799d78128d1382d3ab271b4f4f93186d363817e1b2d",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "nexus/management/static/app.js",
+        "blob": "9b60207b66290c2f6ba709670df4d28070e8b243",
+        "sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "scripts/management_ux_narrow_browser.py",
+        "blob": "da27c1a50b0aacabae41dfcc0dd01e50b3ec71bb",
+        "sha256": "946ecfb81b00d8a9436090a5a44466e0aa698acac0046b1fdc6fab83784507ce",
+        "readback": "PASS"
+      },
+      {
+        "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+        "path": "src/nexus/management/static/app.js",
+        "blob": "9b60207b66290c2f6ba709670df4d28070e8b243",
+        "sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+        "readback": "PASS"
+      }
+    ],
+    "unique_remote_blobs": 239,
+    "outcome": "VERIFIED_REMOTE",
+    "scope": "Owner source custody only; not new execution or index acceptance"
+  },
+  {
+    "branch": "work/docker-round23-v1",
+    "base": "17559b5336e7d0a5127dc088768cb714136c6b84",
+    "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+    "commits": [
+      "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d"
+    ],
+    "changed_paths": [
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/evidence/round23/linux-fixture-direct-initial-failure.json",
+        "blob": "d171d952c8b641296e427456b621b41c6a8eeddb",
+        "sha256": "26e6629c729000ce8f1ba0663bbab82ef812909743949b4a59cc098901a7d092",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/evidence/round23/linux-fixture-direct-installed.json",
+        "blob": "35e5cd5ea62505e7ec6f51f46d1dddb2ad48d2e4",
+        "sha256": "2d7926b9c34a988bb7d55cf163a6d9fb87d46455abcbc3954cdddf9942ec624f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/evidence/round23/linux-fixture-full-linux.log",
+        "blob": "8b8fb3fe3b5b21ae2b991d5d502c896500da821c",
+        "sha256": "a4d3ac69083c8f9aca6725f61aa1bc6ca10a66e2c3684b29703fa110cc699570",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/evidence/round23/linux-fixture-full-nodeids.json",
+        "blob": "38adeb1a6a029142161b9a3310aa850387bb460f",
+        "sha256": "64643745721d4e66b2df99e990d7468a3d44bab349ef5857fd03603c5bbc8ee2",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/evidence/round23/linux-fixture-image.json",
+        "blob": "ba4012d3c3f698d5bab6bd65c8a934c9cd0a4af2",
+        "sha256": "d1caf16820a732994bba04e0f23b83c3d694c028467bb5f37659f05423d76c44",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/evidence/round23/linux-fixture-scoped-windows.log",
+        "blob": "6c2eec5d4b9b266c4a31b6af2bed30eb74c15b50",
+        "sha256": "629e0c7a2d3f7a3c332c2280cf6ded25aa9a80417878251e4c36f2b5b9dcc193",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/evidence/round23/linux-fixture-source-and-population-proof.json",
+        "blob": "9fd50454bd0fe8e458504c7ac4cd35c6cbba6992",
+        "sha256": "8863527832c1f3404af61e823acabed4d7c7b50500bb2bda984739996e80ed19",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "docs/web-control-centre/round-23-linux-fixture-qualification.md",
+        "blob": "8944f435a02001d28f343f389c09bc1ca032afb3",
+        "sha256": "aef551c760be5d5403fd2a3f5338ba496cf6af17d68088c7e02efebae745b4c5",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "scripts/management_linux_fixture_qualify.py",
+        "blob": "1115f0cae075f6676a342f15a20c864f8934c3e8",
+        "sha256": "4279c2eece2c00efbddc72988dbe7acf079e87b136b63137e9b8b056e8456b47",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "tests/test_history_recovery.py",
+        "blob": "ff37e9b774c5c8e1dd76d0a2ec04ce904da652a8",
+        "sha256": "2dfefe627ff7f875662e8f29d1e1eeab9874ba9de5df9b4c8dd09df5da92a55f",
+        "readback": "PASS"
+      },
+      {
+        "commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+        "path": "tests/test_testing_cli.py",
+        "blob": "3a5389f064e472384a0d4357fa4fbec4b077083a",
+        "sha256": "4ee7d72379cd3b774323e51388f33653fda660ebc4ef8b132cb8e5a2a211a216",
+        "readback": "PASS"
+      }
+    ],
+    "unique_remote_blobs": 11,
+    "outcome": "VERIFIED_REMOTE",
+    "scope": "Owner source custody only; not new execution or index acceptance"
+  }
+]

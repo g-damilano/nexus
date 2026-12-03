@@ -1,0 +1,57 @@
+{
+  "outcome": "FAIL",
+  "ui_failure_type": "ValueError",
+  "scope": "Actual installed synthetic desired create/edit plus real browser zoom; no VPN",
+  "no_runtime_or_configuration_mutations_requested": false,
+  "configuration_mutations_expected": 2,
+  "editor_mutation_trace_qualified": false,
+  "functional_editor_http": {
+    "app_asset_before_mutation": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "result": {
+      "service_id": "service-1",
+      "selected_members": [
+        "Qualification:endpoint",
+        "Secondary:secondary"
+      ],
+      "port": 8001,
+      "created_revision": 1,
+      "edited_revision": 2,
+      "hidden_search_membership_preserved": true,
+      "runtime_applied": false,
+      "scope": "real DOM handlers and saved API intent; synthetic only"
+    },
+    "mutations": [
+      {
+        "method": "POST",
+        "path": "/api/services",
+        "status": 200,
+        "body": {
+          "expected_revision": "68fe2ac5837eccbf10bccad34d59ec27edaa908fb5fc9a04ce40c27c1108d6db",
+          "service_id": "service-1",
+          "port": 8000,
+          "endpoint_ids": [
+            "Qualification:endpoint",
+            "Secondary:secondary"
+          ],
+          "region": "*"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/api/services",
+        "status": 200,
+        "body": {
+          "expected_revision": "c293db9e6914aa2ffba3c37d3097c621237a57ab6b184852c06f41cf749f6270",
+          "service_id": "service-1",
+          "port": 8001,
+          "endpoint_ids": [
+            "Qualification:endpoint",
+            "Secondary:secondary"
+          ],
+          "region": "*"
+        }
+      }
+    ],
+    "oracle": "NOT_QUALIFIED"
+  }
+}

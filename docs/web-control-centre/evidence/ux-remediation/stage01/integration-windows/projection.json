@@ -1,0 +1,179 @@
+{
+  "producer_role": "Combined Windows qualification; not independent review or coordinator closure",
+  "source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+  "installed": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\installed",
+  "tool": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\source\\scripts\\management_ux_projection_browser.py",
+  "tool_sha256": "b484cfa00a3bc9309d7ccc797a0b5e74495730899efa1427a89400750fe51027",
+  "raw_report_locator": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\Temp\\opencode\\nexus-diagnostics-browser-nr2o8s6q\\report.json",
+  "raw_report_sha256": "17d021409865cd3c4cca074005c4eedbcb6cdd129af1f472047a2d8b4b06e838",
+  "scenarios": {
+    "S07_blockers_have_visible_accessible_reasons": true,
+    "S02_reused_port_no_other_service_success": true,
+    "S02_reused_port_no_old_address": true,
+    "S02_current_desired_address_preserved": true,
+    "S02_same_id_revision_mismatch_unknown": true,
+    "S02_generation_mismatch_unknown": true,
+    "S02_historical_event_not_current_health": true,
+    "S02_configuration_revision_mismatch_unknown": true,
+    "S06_stale_inventory_save_fenced": true,
+    "S06_exact_draft_preserved": true,
+    "S06_stale_new_selection_fenced": true,
+    "S06_inventory_recovery_exact_draft": true,
+    "S01_expiry_without_refresh_unknown": true,
+    "S07_expiry_preserves_configure_focus": true,
+    "projection_tasks_zero_runtime_mutations": true,
+    "projection_tasks_zero_http_mutations": true,
+    "projection_tasks_configuration_bytes_preserved": true
+  },
+  "captures": [
+    {
+      "name": "360x800-ux-before-fresh",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-ux-before-fresh",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-ux-before-fresh",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-ux-reused-port",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-ux-reused-port",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-ux-reused-port",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-ux-inventory-outage",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-ux-inventory-outage",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-ux-inventory-outage",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "asset_sha256": {
+    "app.js": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "qualification_limit": "Synthetic trusted admission/request outcomes; no VPN, Docker execution, zoom, full accessibility or human acceptance",
+  "additional_evidence": {
+    "mutation_requests": [],
+    "configuration_sha256_before": "93086ab342f75507a36588753810727ff22ec45da4975e1f6a600764f28930d1",
+    "configuration_sha256_after": "93086ab342f75507a36588753810727ff22ec45da4975e1f6a600764f28930d1",
+    "task_trace": {
+      "events": [
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "button[data-service-id=\"browser-service\"]"
+        },
+        {
+          "event": "field_entry",
+          "control": "#port",
+          "value": "19099"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        },
+        {
+          "event": "activate",
+          "control": "#refresh"
+        }
+      ],
+      "focus_at_snapshots": {
+        "fresh": "control-title",
+        "reused_port": "control-title",
+        "revision_mismatch": "control-title",
+        "generation_mismatch": "control-title",
+        "historical_event": "control-title",
+        "configuration_revision_mismatch": "control-title",
+        "inventory_outage": "editor-title",
+        "expired": ""
+      },
+      "scripted_activations": 11,
+      "field_entries": 1,
+      "mode_switches": 0,
+      "elapsed_automated_seconds_including_captures": 21.803669400000217,
+      "scroll_distance": "Not measured; screenshot capture resets scroll, not an operator trial",
+      "human_decisions_cognitive_effort_time": "NOT_MEASURED; no human acceptance inferred"
+    }
+  }
+}

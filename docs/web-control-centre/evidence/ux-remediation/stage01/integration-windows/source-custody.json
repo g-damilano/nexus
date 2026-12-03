@@ -1,0 +1,622 @@
+{
+  "scope": "Producer combined Windows installed qualification only; no independent-review, stage closure, deployment or live VPN claim",
+  "source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "archive_options": [
+    "core.autocrlf=false",
+    "core.eol=lf"
+  ],
+  "archive_sha256": "3950802008367a9ae3d83b4ed3e95f8d6b8f1d3b0b4a5594ec2a6a5215622e32",
+  "source": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\source",
+  "build_source": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\build-source",
+  "installed": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\installed",
+  "wheel": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\artifacts\\nexus_router-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+  "wheel_crc_record_sha256": "PASS for every member",
+  "package_files": 92,
+  "git_source_root_mirror_wheel_installed": "92 exact raw-LF pairs PASS",
+  "canonical_assets": 4,
+  "package": {
+    "nexus/__init__.py": {
+      "sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+      "git_blob": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+      "bytes": 1007
+    },
+    "nexus/cli.py": {
+      "sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2",
+      "git_blob": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+      "bytes": 17854
+    },
+    "nexus/config.py": {
+      "sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "bytes": 2643
+    },
+    "nexus/connection_pool.py": {
+      "sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450",
+      "git_blob": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+      "bytes": 1417
+    },
+    "nexus/controllers/__init__.py": {
+      "sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561",
+      "git_blob": "70f74a637d9613926b711c68f08a61e4077df443",
+      "bytes": 140
+    },
+    "nexus/controllers/base_controller.py": {
+      "sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805",
+      "git_blob": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+      "bytes": 10835
+    },
+    "nexus/controllers/connection_controller.py": {
+      "sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a",
+      "git_blob": "b69a30de3788df7785da051ea241fce1c4fad7df",
+      "bytes": 28577
+    },
+    "nexus/controllers/transaction_controller.py": {
+      "sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757",
+      "git_blob": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+      "bytes": 10891
+    },
+    "nexus/database/db_handler.py": {
+      "sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545",
+      "git_blob": "2d654a3e818afea7f03e41839081773e45c1aba1",
+      "bytes": 7218
+    },
+    "nexus/debug/__init__.py": {
+      "sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a",
+      "git_blob": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+      "bytes": 173
+    },
+    "nexus/debug/connection_flow_tracer.py": {
+      "sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85",
+      "git_blob": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+      "bytes": 5261
+    },
+    "nexus/executors/__init__.py": {
+      "sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f",
+      "git_blob": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+      "bytes": 130
+    },
+    "nexus/executors/base_executor.py": {
+      "sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+      "git_blob": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+      "bytes": 7734
+    },
+    "nexus/executors/connection_executor.py": {
+      "sha256": "075b6c1186bb3e659a4b6dafdb888efb206e34d3f894b835344a3b95c56d6256",
+      "git_blob": "8a9625a25dce81d86061e70dc2c6220198b5e0b9",
+      "bytes": 107648
+    },
+    "nexus/executors/transaction_executor.py": {
+      "sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e",
+      "git_blob": "3613e1c3163cef146e77c25505d89506a6bb1252",
+      "bytes": 2832
+    },
+    "nexus/log_compat.py": {
+      "sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659",
+      "git_blob": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+      "bytes": 110
+    },
+    "nexus/logger.py": {
+      "sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+      "git_blob": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+      "bytes": 274
+    },
+    "nexus/management/__init__.py": {
+      "sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+      "git_blob": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+      "bytes": 57
+    },
+    "nexus/management/accounts.py": {
+      "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "git_blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+      "bytes": 10031
+    },
+    "nexus/management/archive_custody.py": {
+      "sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0",
+      "git_blob": "7697a275bdfeb3e74258b1b11d8dc3105dd69195",
+      "bytes": 7988
+    },
+    "nexus/management/bootstrap.py": {
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "git_blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+      "bytes": 11841
+    },
+    "nexus/management/configuration.py": {
+      "sha256": "58bf7d01e1f68c8ef710675f96bb46c1bcadf734218982d0d01df4de725e2e16",
+      "git_blob": "939fa29eade2291e357cd65f5a4940df4a6a1032",
+      "bytes": 17029
+    },
+    "nexus/management/container_transport.py": {
+      "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "git_blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+      "bytes": 4618
+    },
+    "nexus/management/diagnostic_history.py": {
+      "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+      "git_blob": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+      "bytes": 9970
+    },
+    "nexus/management/diagnostics.py": {
+      "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+      "git_blob": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+      "bytes": 14174
+    },
+    "nexus/management/history_recovery.py": {
+      "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+      "git_blob": "27d1f939e49c1328d2734e8fb1fe0187f37692c5",
+      "bytes": 12946
+    },
+    "nexus/management/integration.py": {
+      "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+      "git_blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+      "bytes": 11273
+    },
+    "nexus/management/namespace_probe.py": {
+      "sha256": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064",
+      "git_blob": "43ec4bc6dfa10495c96a37202b9aa5a801f9a5b8",
+      "bytes": 15175
+    },
+    "nexus/management/namespace_worker.py": {
+      "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+      "git_blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+      "bytes": 12924
+    },
+    "nexus/management/probe_broker.py": {
+      "sha256": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+      "git_blob": "17830ee1887f65c84489da35bc9ed60d329934c0",
+      "bytes": 15577
+    },
+    "nexus/management/probe_custody.py": {
+      "sha256": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+      "git_blob": "4bed1d3cb97b325787c814019c83c1cdbd53949f",
+      "bytes": 3821
+    },
+    "nexus/management/probe_service.py": {
+      "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+      "git_blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+      "bytes": 11297
+    },
+    "nexus/management/probe_socket.py": {
+      "sha256": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+      "git_blob": "b8f2e8106b20ccc9131124416e8131cd09827d91",
+      "bytes": 6293
+    },
+    "nexus/management/probe_supervisor.py": {
+      "sha256": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9",
+      "git_blob": "ff0677d3c406336655be4ea080feaaedfb6e211d",
+      "bytes": 16906
+    },
+    "nexus/management/profile_library.py": {
+      "sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+      "git_blob": "41ee6f5a1bd0beb3619e876291a68d1945fce8d7",
+      "bytes": 11795
+    },
+    "nexus/management/qualification.py": {
+      "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+      "git_blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+      "bytes": 17300
+    },
+    "nexus/management/runtime_adapter.py": {
+      "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f",
+      "git_blob": "03e61f87116150016c548ca42c0406098cbdba12",
+      "bytes": 7744
+    },
+    "nexus/management/server.py": {
+      "sha256": "8537d268103957b1dfa506ec5cf0caa785c0d6d5ad30aac86092bd09c1cb7ad7",
+      "git_blob": "c39169775697a8ec0beac7f8e58830713e50f0a2",
+      "bytes": 25373
+    },
+    "nexus/management/service_assets/nexus-management.service": {
+      "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783",
+      "git_blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+      "bytes": 822
+    },
+    "nexus/management/service_assets/nexus-probe.service": {
+      "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c",
+      "git_blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+      "bytes": 1174
+    },
+    "nexus/management/service_assets/nexus-probe.socket": {
+      "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59",
+      "git_blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+      "bytes": 305
+    },
+    "nexus/management/service_assets/nexus.sysusers": {
+      "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+      "git_blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+      "bytes": 72
+    },
+    "nexus/management/service_assets/probe-policy.disabled.json": {
+      "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f",
+      "git_blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+      "bytes": 30
+    },
+    "nexus/management/service_assets/service-contract.json": {
+      "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd",
+      "git_blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+      "bytes": 117
+    },
+    "nexus/management/service_control.py": {
+      "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+      "git_blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+      "bytes": 19282
+    },
+    "nexus/management/service_packaging.py": {
+      "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+      "git_blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "bytes": 16454
+    },
+    "nexus/management/static/app.js": {
+      "sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+      "git_blob": "9b60207b66290c2f6ba709670df4d28070e8b243",
+      "bytes": 69619
+    },
+    "nexus/management/static/components.css": {
+      "sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "git_blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "bytes": 7656
+    },
+    "nexus/management/static/icons.svg": {
+      "sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "git_blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "bytes": 5090
+    },
+    "nexus/management/static/index.html": {
+      "sha256": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+      "git_blob": "ab8174e481a2faee19cd973c0fb1ceace464385e",
+      "bytes": 17491
+    },
+    "nexus/management/static/nexus-mark.svg": {
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "git_blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "bytes": 587
+    },
+    "nexus/management/static/style.css": {
+      "sha256": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "git_blob": "c51b30e5ff9da87456b4c29524c4ee5dbded86e6",
+      "bytes": 1873
+    },
+    "nexus/management/static/tokens.css": {
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "git_blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "bytes": 1397
+    },
+    "nexus/nexus_config.sample.json": {
+      "sha256": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed",
+      "git_blob": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+      "bytes": 1141
+    },
+    "nexus/observability/__init__.py": {
+      "sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906",
+      "git_blob": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+      "bytes": 179
+    },
+    "nexus/observability/metrics_server.py": {
+      "sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c",
+      "git_blob": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+      "bytes": 1980
+    },
+    "nexus/observability/prometheus.py": {
+      "sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532",
+      "git_blob": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+      "bytes": 4364
+    },
+    "nexus/proxy/__init__.py": {
+      "sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf",
+      "git_blob": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+      "bytes": 62
+    },
+    "nexus/proxy/proxy_controller.py": {
+      "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208",
+      "git_blob": "7298185bf535a46194786295432d0fc8f5543a68",
+      "bytes": 23144
+    },
+    "nexus/proxy/proxy_executor.py": {
+      "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea",
+      "git_blob": "542b7ab57961412d6849d7654884e93240209d07",
+      "bytes": 2139
+    },
+    "nexus/proxy/proxy_listener.py": {
+      "sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3",
+      "git_blob": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+      "bytes": 29975
+    },
+    "nexus/runtime.py": {
+      "sha256": "5a61d25a8a8db04b65d418b17770049740b6bf7857891bfe9d590eda51578db4",
+      "git_blob": "80a9e8e7beca6d6d8ecec6245aff0954bfe59c30",
+      "bytes": 34456
+    },
+    "nexus/runtime_config.py": {
+      "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "bytes": 21075
+    },
+    "nexus/runtime_service.py": {
+      "sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a",
+      "git_blob": "6aeb027887399a50020b41050134f1858f6285a2",
+      "bytes": 723
+    },
+    "nexus/testing_cli.py": {
+      "sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee",
+      "git_blob": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+      "bytes": 19286
+    },
+    "nexus/tracers/__init__.py": {
+      "sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2",
+      "git_blob": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+      "bytes": 120
+    },
+    "nexus/tracers/base_tracer.py": {
+      "sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457",
+      "git_blob": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+      "bytes": 3427
+    },
+    "nexus/tracers/connection_tracer.py": {
+      "sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f",
+      "git_blob": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+      "bytes": 5319
+    },
+    "nexus/tracers/transaction_tracer.py": {
+      "sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988",
+      "git_blob": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+      "bytes": 4519
+    },
+    "nexus/utilities/__init__.py": {
+      "sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e",
+      "git_blob": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+      "bytes": 508
+    },
+    "nexus/utilities/config_tools.py": {
+      "sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306",
+      "git_blob": "1084570213fc98fe402b185acc5e8481efc717d5",
+      "bytes": 14136
+    },
+    "nexus/utilities/credentials_store.py": {
+      "sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2",
+      "git_blob": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+      "bytes": 1834
+    },
+    "nexus/utilities/endpoint_selection.py": {
+      "sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c",
+      "git_blob": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+      "bytes": 1966
+    },
+    "nexus/utilities/logger.py": {
+      "sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+      "git_blob": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+      "bytes": 4741
+    },
+    "nexus/utilities/profile_inventory.py": {
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "git_blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "bytes": 15277
+    },
+    "nexus/utilities/secret_tools.py": {
+      "sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8",
+      "git_blob": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+      "bytes": 1368
+    },
+    "nexus/utilities/secrets.py": {
+      "sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb",
+      "git_blob": "4231d416c9a4727d188e829eb8e04e00dde16195",
+      "bytes": 1285
+    },
+    "nexus/utilities/vpn_populator.py": {
+      "sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2",
+      "git_blob": "452be28d923ae50b519ac86b14dec62949cfef7f",
+      "bytes": 8205
+    },
+    "nexus/utilities/vpn_registry.py": {
+      "sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+      "git_blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+      "bytes": 19657
+    },
+    "nexus/utils/__init__.py": {
+      "sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69",
+      "git_blob": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+      "bytes": 384
+    },
+    "nexus/utils/async_tools.py": {
+      "sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278",
+      "git_blob": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+      "bytes": 8011
+    },
+    "nexus/utils/credentials_store.py": {
+      "sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a",
+      "git_blob": "34f404288017cfe4192b04676c66a4700e5e3fab",
+      "bytes": 501
+    },
+    "nexus/utils/policies.py": {
+      "sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e",
+      "git_blob": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+      "bytes": 364
+    },
+    "nexus/utils/structured_error.py": {
+      "sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a",
+      "git_blob": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+      "bytes": 2512
+    },
+    "nexus/utils/vpn_populator.py": {
+      "sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f",
+      "git_blob": "5eea2e076930663b49af7dc04e43c62d92d85407",
+      "bytes": 2641
+    },
+    "nexus/utils/vpn_registry.py": {
+      "sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259",
+      "git_blob": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+      "bytes": 3479
+    },
+    "nexus/utils/vpn_scoring.py": {
+      "sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab",
+      "git_blob": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+      "bytes": 1230
+    },
+    "nexus/vpn_loader.py": {
+      "sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0",
+      "git_blob": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+      "bytes": 1576
+    },
+    "nexus/wrappers/__init__.py": {
+      "sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1",
+      "git_blob": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+      "bytes": 139
+    },
+    "nexus/wrappers/base_wrapper.py": {
+      "sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad",
+      "git_blob": "a945352de44f2331c9e5688c27a10861b1273840",
+      "bytes": 3050
+    },
+    "nexus/wrappers/http_wrapper.py": {
+      "sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30",
+      "git_blob": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+      "bytes": 2404
+    },
+    "nexus/wrappers/https_wrapper.py": {
+      "sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584",
+      "git_blob": "9c3148279712d4d2fef986469dc237fafab148e2",
+      "bytes": 532
+    }
+  },
+  "tool_source_sha256": {
+    "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "scripts/management_ux_installed_tests.py": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+    "scripts/management_ux_projection_browser.py": "b484cfa00a3bc9309d7ccc797a0b5e74495730899efa1427a89400750fe51027",
+    "scripts/management_ux_action_browser.py": "06ae81a505602a0764a2b029972065b068351740f63da4b339713b8f5587a9b7",
+    "scripts/management_ux_empty_browser.py": "cf4b565713f58869237fe54cb40d0cdfc1614661128eb94229299bd7179e3ca8",
+    "scripts/management_ux_narrow_browser.py": "946ecfb81b00d8a9436090a5a44466e0aa698acac0046b1fdc6fab83784507ce",
+    "scripts/management_ux_oracles.py": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+    "scripts/management_diagnostics_browser.py": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+    "scripts/management_history_browser.py": "c08941bae2c7d6f71a76e7ef0bf4517dd8a40407b9477d5f0803725b68b932ec",
+    "scripts/management_history_recovery_browser.py": "6cae0e9562380992e57d6e459475b4a17e316e12dfeb627a52682eab8cf77084",
+    "scripts/management_archive_custody_browser.py": "5dc2fb64810d2e922ec193c9a35df262632a70d8ddddf48861ac10355d6b2ad7",
+    "scripts/management_control_browser.py": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+    "scripts/management_browser_smoke.py": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+    "scripts/management_history_process.py": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab"
+  },
+  "external_reviewer_harness": {
+    "locator": "G:\\NexusQualification\\ux-remediation-v1\\scripts\\management_ux_stage01_review_browser.py",
+    "sha256": "8f30701f01c67197cd43db5927957cd58c3d966ac6cafd16a75349cfa68c263f",
+    "unchanged": true,
+    "ownership": "reviewer/coordinator; invoked read-only externally"
+  },
+  "historical_installed_population": [
+    "tests/test_managed_credential_profiles.py",
+    "tests/test_management_credential_onboarding_http.py",
+    "tests/test_qualification_acquisition.py",
+    "tests/test_qualification_review.py",
+    "tests/test_credential_qualification_integration.py",
+    "tests/test_management_integration.py",
+    "tests/test_management_accounts.py",
+    "tests/test_management_accounts_http.py",
+    "tests/test_management_accounts_integration.py",
+    "tests/test_managed_service_control.py",
+    "tests/test_managed_service_control_integration.py",
+    "tests/test_managed_runtime_adapter.py",
+    "tests/test_management_service_control_http.py",
+    "tests/test_management_server.py",
+    "tests/test_management_security_review.py",
+    "tests/test_management_visual_contract.py",
+    "tests/test_namespace_probe.py",
+    "tests/test_namespace_probe_review.py",
+    "tests/test_probe_broker.py",
+    "tests/test_probe_socket.py",
+    "tests/test_probe_broker_review.py",
+    "tests/test_probe_supervisor.py",
+    "tests/test_probe_custody.py",
+    "tests/test_probe_supervisor_review.py",
+    "tests/test_probe_service.py",
+    "tests/test_service_packaging.py",
+    "tests/test_service_packaging_review.py",
+    "tests/test_management_packaging.py",
+    "tests/test_service_diagnostics.py",
+    "tests/test_service_diagnostics_review.py",
+    "tests/test_diagnostic_history.py",
+    "tests/test_diagnostic_history_review.py",
+    "tests/test_history_recovery.py",
+    "tests/test_history_recovery_review.py",
+    "tests/test_archive_custody.py",
+    "tests/test_archive_custody_review.py",
+    "tests/test_history_process.py",
+    "tests/test_history_process_review.py"
+  ],
+  "test_source_sha256": {
+    "tests/test_managed_credential_profiles.py": "d0c510f8768ee1374d21c6fe6a5999a8199cb12f9484607f86b1277fb9724559",
+    "tests/test_management_credential_onboarding_http.py": "adf4824886760a537885a54b096592327fbf15b2fc237183eb6ef252d885171f",
+    "tests/test_qualification_acquisition.py": "50e0b54573b938b3b4f9147c811ed780acf67c0a253b0933f5e5a256c1677b71",
+    "tests/test_qualification_review.py": "dff84a5e91ae1e6b0f66e87b8700b0ec25b176b358aa68ed687a8abd80825498",
+    "tests/test_credential_qualification_integration.py": "c847dc52dc86ccd7f285b1fa1ab1f860404fe8a0832c2310f8c1758271f86968",
+    "tests/test_management_integration.py": "b479a60f46f8d05e800c0d202da19fa82297003a38bdd534536f6c6ee5fd38b1",
+    "tests/test_management_accounts.py": "7d26f256ba53c8ad4115b8f82e8a1807955c06e5611e4760aed03d056832a3f3",
+    "tests/test_management_accounts_http.py": "302d92740dbf63111dc12cbb7d612ae4c8171eee56982972badf051fb1519f9a",
+    "tests/test_management_accounts_integration.py": "0ff0a18f4266c456f53d4da59dae4f58b7c2ce0af7d5701428cbeb0b4e826dd7",
+    "tests/test_managed_service_control.py": "f478177d8c3fbdadef36c57a2649e26f5d91f21d5c84f30023cb4d12ddb34684",
+    "tests/test_managed_service_control_integration.py": "57798134067e4480fdfb66783d4f2704e19755893d386c2f26c3c05bde759aea",
+    "tests/test_managed_runtime_adapter.py": "68816efa67b647284ee589c70fb07932b5b906dde6a8bcd31039e1674a3dd825",
+    "tests/test_management_service_control_http.py": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+    "tests/test_management_server.py": "df88bd9f55334fb81966c642dddeb60c3d2108568c755fb2cf600c5c1bd4a515",
+    "tests/test_management_security_review.py": "c2e824b9f2fe1386ab067bec0487097324c8b26e7f18e4749600abee1addab40",
+    "tests/test_management_visual_contract.py": "8f2a6e473d79d06f85edf83911a0413b2983a19285647547cde4bbb0f917786a",
+    "tests/test_namespace_probe.py": "ce3e52a2da5234c9662c9f51726ae7d78fe16c1c61de2b295f6fc45cab0a9a6f",
+    "tests/test_namespace_probe_review.py": "d847f12db3b412b7508988cfeea69aadc7a436a4b2f3dc405571ad06c4edf281",
+    "tests/test_probe_broker.py": "fa2583622d9e63629fc79bd8fbbce64ca2e45eb06ec2b5e6c2935fc08bfe48a6",
+    "tests/test_probe_socket.py": "6220e529e651474bec6ca45bb7edff15ff1d5eaabd75430785ffd03ffebae908",
+    "tests/test_probe_broker_review.py": "ad2b8757742158abcae5039cff5dee35e74d73be728f1f67ee80c0cc02b9341b",
+    "tests/test_probe_supervisor.py": "37c0b2569bf5f38b74ea849391493be1b4f22bc1c4f48e04ba16e0796aa2e437",
+    "tests/test_probe_custody.py": "2c05ebe5f1d31a93a9af9402d5efbdd024edce7175b07eb0ef8e187a361c3054",
+    "tests/test_probe_supervisor_review.py": "cc75a560c2f4c24aea9d994ce4b924852ce31e78cd4439144855590ae5f87dbc",
+    "tests/test_probe_service.py": "68af0a3c9d3656ce95d5c1a12775130be74e70941a272f6f392e5dfcd7049688",
+    "tests/test_service_packaging.py": "8c2f1b2b9df835785a0fdb2d376821ace39b8af590b9915b06c5bc83d148c090",
+    "tests/test_service_packaging_review.py": "9ec68ed28a92dd2b57f024309775c42ae9f11e4bf1353ef139cc80e0518b4416",
+    "tests/test_management_packaging.py": "9c872c43df7788afdc46e03d48a379ace2548d685c311572b56d1cf27c9d28eb",
+    "tests/test_service_diagnostics.py": "5e515430e1bb324905aa1aa4a5b0e17b347e56cdf9e08823a68212f403ddfa11",
+    "tests/test_service_diagnostics_review.py": "d5cdec126c184bd137b8489124780f4aa87f25b0717a5da9a8d2686781c89420",
+    "tests/test_diagnostic_history.py": "1a7183bf7d677c43464142d2812444e9f03ffe964df7ec1edba7c0a07f1c31a5",
+    "tests/test_diagnostic_history_review.py": "ec8efa9b4d8714a1fabfa873f9cf528f777ac9bf58110f092c1158d2abd0e559",
+    "tests/test_history_recovery.py": "52d7595f5b824243a2eeb985bb0de37496d28dceed32cb6836a56b0105845754",
+    "tests/test_history_recovery_review.py": "7fc7ccbc6553354a05b616612cadb22ad511f6f4832b788c2a08977d70f064da",
+    "tests/test_archive_custody.py": "1f8e48aa938bb474a847572a22b4f92e8afac06ba80563a14f82d6b09e6e9f7a",
+    "tests/test_archive_custody_review.py": "27211d74a1651956d52e74e170e79373978cb579d7dbfc301d28f50b1bce293b",
+    "tests/test_history_process.py": "a5b7a67a2aec78e50a8d6a22b39a30f2dd5b53df219d490fe82e1f6114ae41e9",
+    "tests/test_history_process_review.py": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d"
+  },
+  "tracked_source_files_snapshotted": 1750,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "G:\\NexusQualification\\ux-runtime\\venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": {
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "attrs": "26.1.0",
+    "cffi": "2.1.1",
+    "colorama": "0.4.6",
+    "cryptography": "51.0.0",
+    "frozenlist": "1.8.0",
+    "httptools": "0.9.0",
+    "idna": "3.20",
+    "iniconfig": "2.3.1",
+    "loguru": "0.8.0",
+    "multidict": "7.2.1",
+    "packaging": "26.4",
+    "pip": "25.0.1",
+    "pluggy": "1.7.0",
+    "propcache": "0.5.4",
+    "pycparser": "3.12",
+    "Pygments": "2.21.0",
+    "pytest": "9.2.0",
+    "pytest-asyncio": "1.5.0",
+    "setuptools": "84.2.1",
+    "typing_extensions": "4.16.0",
+    "wheel": "0.48.0",
+    "win32_setctime": "1.2.1",
+    "yarl": "1.25.1"
+  },
+  "child_environment": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5",
+    "TEMP": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\tmp",
+    "TMP": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\tmp",
+    "PYTHONPATH": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\source",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "known_full_baseline_failure_retained": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface; outside this unchanged 38-file population; coordinator owns full integration replay"
+}

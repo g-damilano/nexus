@@ -1,0 +1,96 @@
+{
+  "producer_role": "Combined Windows qualification; not independent review or coordinator closure",
+  "source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+  "installed": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\installed",
+  "tool": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\source\\scripts\\management_diagnostics_browser.py",
+  "tool_sha256": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+  "raw_report_locator": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\Temp\\opencode\\nexus-diagnostics-browser-li3xzv13\\report.json",
+  "raw_report_sha256": "741582af921d8b01fff3efb6d65a5922d51e1576cd533ce47c6a5087e778f7e9",
+  "scenarios": {
+    "empty_history_not_healthy": true,
+    "runtime_to_http_to_incident_ui": true,
+    "request_recovery_not_vpn_outage_claim": true,
+    "stale_history_preserved_unknown_gaps": true,
+    "dry_run_mode_never_live_health": true,
+    "external_stop_invalidates_health": true,
+    "keyboard_mode_navigation": true,
+    "browser_timer_expires_without_refresh": true
+  },
+  "captures": [
+    {
+      "name": "360x800-degraded",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-degraded",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-degraded",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-available",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-available",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-available",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-stale-history",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-stale-history",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-stale-history",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "asset_sha256": {
+    "app.js": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "qualification_limit": "Synthetic trusted admission/request outcomes; no VPN, Docker execution, zoom, full accessibility or human acceptance"
+}

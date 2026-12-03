@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "review_type": "Independent read-only integration evidence review, not independent reexecution of combined Docker UI",
+  "outcome": "PASS_SCOPED for consistency of the named artifact, trace, persistence, zoom and preserved-negative records; no new critical contradiction identified",
+  "authority": {
+    "new_tests_browser_docker_application_network_or_git_actions": "NONE",
+    "writes": "Only this new reviewer-owned report",
+    "prior_independent_execution": "This reviewer previously executed candidate5 installed stage-01 review9/projection17/action29/empty3/diagnostics8/narrow4 and the final 66 pure/mocked runner cases. Those executions remain distinct from this static combined-artifact evidence review.",
+    "not_authorized_or_claimed": "Stage 02 implementation, G16 closure, production merge/deployment, live VPN/service, normal installer delivery, full accessibility, human acceptance, native-method certification or whole-product convergence"
+  },
+  "qualified_identity": {
+    "producer_runtime_source_commit": "c74c543ee9200582b2ff2d1b6a5c1245f13f3a55",
+    "runtime_image": "sha256:12197b8ac37758472e5fd283077aa534f451c1d302a5ff3f86263e9076110aaa",
+    "raw_LF_app_js_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "ui_helper_sha256": "3c2195cb74b759e82c054ec07e1e68351466134ea986bff6308725b6474518e6",
+    "zoom_helper_sha256": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+    "final_full_regression_frozen_tree": "51917a8c9d76c23cdcaddf48f53531c0abad529e",
+    "working_copy_distinction": {
+      "observed_working_app_js_sha256": "6009bdf5fc5316991b19f4e4e3dbd6b199318e0c6a783af275cb27fceec448ff",
+      "CRLF_count": 1197,
+      "LF_count": 1197,
+      "LF_normalized_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+      "interpretation": "Working CRLF bytes are not the qualified raw-LF artifact. Normalized equality explains the difference; it is not substituted for raw artifact identity or exact index custody."
+    }
+  },
+  "checks": {
+    "package_records": {
+      "installed_files": 92,
+      "installed_site_packages": true,
+      "reported_uid": 10001,
+      "raw_archive_entries": 1759,
+      "installed_vs_raw_manifest_hash_mismatches": 0,
+      "installed_vs_final_frozen_package_hash_mismatches": 0,
+      "app_hash_equals_independently_reviewed_candidate5": true,
+      "limits": "Compared supplied file-hash records, not a new container readback. Image/container/source attachment remains producer execution evidence."
+    },
+    "actual_intent_trace": {
+      "mutations": 2,
+      "methods_and_paths": [
+        ["POST", "/api/services"],
+        ["PUT", "/api/services"]
+      ],
+      "both_statuses": 200,
+      "same_exact_body_service_id": true,
+      "distinct_nonempty_CAS_revisions": true,
+      "port_change": [8000, 8001],
+      "same_exact_two_location_membership": true,
+      "readback_created_and_edited_desired_revisions": [1, 2],
+      "runtime_applied": false,
+      "trace_equals_separate_phase_record": true,
+      "scope": "Traced editor phase after authentication/profile setup, not every mutation in the entire instance lifetime. No extra/retry/runtime-plan/runtime-action appears within that recorded phase."
+    },
+    "persisted_intent_and_protected_state": {
+      "GUI_result_matches_recorded_persisted_service": true,
+      "reported_configuration_changed_as_requested": true,
+      "reported_prior_services_unchanged": true,
+      "reported_instance_key_and_profile_bytes_unchanged": true,
+      "reported_profile_import_preserved_prior_membership_and_configuration": true,
+      "limits": "Protected-state comparisons are producer booleans by design. Reviewer did not read private keys/configuration/profile bytes or recompute private before/after digests."
+    },
+    "installed_asset_binding": {
+      "before_mutation_app_hash_matches_raw_package": true,
+      "after_app_hash_matches_raw_package": true,
+      "helper_execution_hashes_match_latest_independent_66_case_review": true,
+      "metadata_says_configuration_mutations_requested": true,
+      "editor_trace_qualified": true
+    },
+    "zoom_and_guard": {
+      "normal": {"innerWidth": 1424, "innerHeight": 805, "outerWidth": 1440, "outerHeight": 900, "devicePixelRatio": 1},
+      "enlarged": {"innerWidth": 712, "innerHeight": 402, "outerWidth": 1440, "outerHeight": 900, "devicePixelRatio": 2},
+      "both_profiles": "Numeric visualScale 1; root/body CSS zoom string 1",
+      "recorded_method_sessions": 2,
+      "recorded_methods": 77,
+      "forbidden_emulation_methods": 0,
+      "both_session_first_methods": ["Fetch.enable", "Page.enable", "Page.navigate"],
+      "both_negative_controls": {"blocked_delta": 1, "errorText": "net::ERR_BLOCKED_BY_CLIENT"},
+      "guard_events": [],
+      "blocked_application_requests": 0,
+      "captures": "Control and Status at both factors",
+      "four_screenshot_bytes_match_recorded_hashes": true,
+      "reported_layouts": "All four report no page overflow, unnamed controls or sub-44px target heuristic failures",
+      "visual_read": "Inspected actual recorded 200-percent Control PNG; no screenshot-based human usability or full-accessibility acceptance inferred.",
+      "limits": "Existing guards, measured geometry and recorded methods support real zoom in this producer execution. This reviewer did not launch or independently drive the combined browser."
+    },
+    "HTTP_and_lifecycle": "Separate same-image expert report records protected first access, no capabilities/VPN/TUN, restart/recreate/idle-SIGKILL persistence, prior-session revocation and loopback publication PASS. Reviewed as producer evidence, not independently rerun."
+  },
+  "regression_and_population_review": {
+    "windows_installed": "1193 PASS, then separately retained 1194 PASS after one test-fixture addition on the same byte-identical wheel. Not added together or called two convergence rounds.",
+    "same_package_between_fixture_checkpoints": "Reported 92 identical packaged Git blobs between 5250a5c5 and c74c543e; runtime artifact reused for the 1194 follow-up.",
+    "combined_browser_producer_scopes": "17 projection, 29 action, 3 empty, 9 unchanged reviewer, 8 diagnostics, 7 history, 15 archive, 4 narrow; records retain execution ownership and qualification limits.",
+    "full_windows": {
+      "record_available_and_complete_during_review": true,
+      "selected": 1978,
+      "passed": 1972,
+      "failed": 1,
+      "skipped": 5,
+      "deselected": 4,
+      "exit_code": 1,
+      "guard_events": [],
+      "known_failure": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface",
+      "frozen_source_test_script_docker_hash_entries": 222,
+      "prior_66_runner_node_ids_present_in_final_population": 66,
+      "prior_66_missing": 0,
+      "removed_previous_nodeids": [],
+      "limits": "Read the completed log and population, not a new regression execution. Exact index verification is coordinator-owned; no Git operation performed by reviewer. This is not an all-green full-suite result."
+    },
+    "Linux": "Separate fixture qualification is referenced by receipt; this review does not independently reexecute or certify its Linux population."
+  },
+  "negative_preservation_and_receipt_review": {
+    "original_frontend_cases": "Public original independent before-case derivative still records 6 PASS/3 FAIL; repaired derivative records 9 PASS. Input-contract classifications remain intact: optional envelope injection is defensive scope, not a canonical backend defect.",
+    "trace_oracle_negatives": "Original source and assertion bodies retained. Reused CAS and unchanged-port negatives now pass on the repaired qualifier; positive canonical fixture prevents wrong-URI rejection from masquerading as protection.",
+    "actual_API_contract_failure": "Actual failed old-helper trace is retained with successful canonical POST/PUT results but overall FAIL. Diagnosis correctly assigns the guessed URI to validation capacity, not backend/UI. Fresh corrected execution is a separate artifact.",
+    "other_incomplete_attempts": "Combined Windows receipt keeps timed-out population and DevToolsActivePort startup failures separate from completed passes.",
+    "current_receipt": "No new critical factual contradiction identified in ux-stage01-integration-20261203.md. It retains the sole Windows failure, artifact-specific source identity, synthetic scope, corrected API contract and publication/method/product holds.",
+    "register": "S01-S07 PASS_SCOPED is supported only for the named synthetic installed projection/action and combined host-authenticated desired-intent/zoom evidence. Historical HOLD/FAIL records and later NOT_RUN/HOLD cases are retained.",
+    "owner_readback_record": "Reviewed producer readback record: UX two commits/308 path records and Docker fixture one commit/11 path records all marked PASS. This is record review, not reviewer network/Git readback."
+  },
+  "read_artifact_sha256": {
+    "combined_private_ui_phase_state": "a278b37aa4d05375edb61ef3c43b31ebeff1891c597e14ff05ad675a16177e06",
+    "integration-container/actual-ui-after.json": "18fbe360585a7edbe4066ed09b4e2b2cd48bcaaaf50f8f745d0d27002b34dcfc",
+    "integration-container/actual-persisted-intent-after.json": "864a56b4d181c037c87a89ff8c883d9a2dfbd935098b310614b4787e2756fed9",
+    "integration-container/actual-http-persistence-after.json": "68d5824b3beed711816ffae750906ebc2beeb1a5160be6f293350b0328e13302",
+    "integration-container/installed-package-proof.json": "d6e281d7db16ebd8d19b20275cfd623c134800811f9e0c7ffdcbc00cc45880aa",
+    "integration-container/raw-source-manifest.json": "2d17e3fa27c6d843aea5fb5f05845158fab8790fcafd724656b2ab905b255f6b",
+    "integration-container/artifact-sha256.json": "eae1ca07c50fd59c6adc73f171d6b1d28caf736c627ce5ea66c6767cf7792fff",
+    "integration-container/api-contract-before.json": "fa2d4f17e0abb347fcd46d56ff33a0f41f42a0c7c38515b58312e95919a8bae3",
+    "integration-container/api-contract-diagnosis.json": "95a5a423deff1481ce7ce74abbfeb1b8633cbd4fe4522f46ab2e1bded33aa3ff",
+    "integration-windows/results.json": "0290d644e6892982423e5782af32ef0b79627d29cd899193df853021b3571ff0",
+    "integration-windows/fixture-followup/results.json": "3a95dae3499f56eb1de3f3d1724542466f513b7bb6bcc3e5934d7a69dd58beb9",
+    "integration-windows/fixture-followup/package-equality.json": "c826b03b4e6d17b060191debda97696bb3602ed59f5e23473755dc6eb31eaa47",
+    "integration-final/population.json": "6ae1753000a70e712e7d7d741a605bb424d1be974f8b51fac9f96e0dd00a4883",
+    "integration-final/full-windows.log": "0c25a8260a1454257e7684a7087935c064663eb62c6a7b4f4794ae68393a85ca",
+    "owner-remote-readback.json": "b1da116914a20d1b317b4f2932d944d880f48a73411a35f20e11aba6a6cd6dba",
+    "independent-before-cases.json": "36889f9f9cdcb4a0651c4ca55f8c7876247dd74c7acba098f07b8ba4962700ed",
+    "independent-after-cases.json": "a0397141d736e2fb121459b51fac896afeb71562324ee81b0ea34ed5c9c526df",
+    "prior_candidate5_independent_review": "3be3781dd5093256d587b9b181eec50df02eb8556901f6cbc639b15adc51ff65",
+    "latest_container_ui_runner_review": "10b501e7248eaffc35ac6b076a39b30ad02827746f5b5f6507d2ce68fd7014ac",
+    "current_acceptance_register": "33de7e3f281ab2142a147e845e4d7b292b63ae4da83547f0464c503b78c55240",
+    "current_integration_receipt": "356bf2a22cb0bb0667c3bb45d619efd5c53dd8798b2415a82080086c0962adc3"
+  },
+  "screenshot_sha256": {
+    "100-percent-control.png": "7cf5acca427ab67e2721639a65db60c661abc61f1df1013cee6440865cff7e7a",
+    "100-percent-status.png": "a83af08f82383f919a5539bff2215346f339055873fd22043b71358f2bc95558",
+    "200-percent-control.png": "faf967779325e55119b54d5904abea5fd66eac5fe396240f147ede4116c6ccb0",
+    "200-percent-status.png": "ca20a3ba4aa9e1bf11eb115b98c75932e7f07fa19bd0b75959c99b7792175f31"
+  },
+  "public_custody": {
+    "container_inventory": "All 14 listed public container evidence hashes independently checked against artifact-sha256.json.",
+    "phase_derivative": "Public persisted-intent derivative replaces the private absolute report locator with an owned-artifact placeholder. Assertions and allowlisted trace/persisted fields remain available; private raw resources, credentials, keys/profile bytes and logs are not reproduced here.",
+    "no_new_execution": "Only existing evidence/source reads, deterministic record/hash comparisons and this report creation."
+  },
+  "final_receipt_addendum": {
+    "scope": "Review only of the two receipt-only additions; no new execution or expanded qualification",
+    "receipt": "docs/web-control-centre/ux-stage01-integration-20261203.md",
+    "first_reviewed_receipt_sha256_retained": "356bf2a22cb0bb0667c3bb45d619efd5c53dd8798b2415a82080086c0962adc3",
+    "final_reviewed_receipt_sha256": "7eadb897d0260e04839d540817b08ab615c627a2b2048b65c70902192c88c6ca",
+    "custody_paragraph": "Consistent with the prior review: exact Git/index versus CRLF materialization and explicit UTF-8 decoding are distinguished. The 222 frozen identities and 41 ordered definitions are coordinator prepublication-check statements, not new checks by this reviewer. Prior 1969-pass population remains separate from the changed final population; no convergence inflation.",
+    "visual_paragraph": "Consistent with recorded viewport evidence and qualification limits: no false-live claim; repeated unknown/revision ledgers and notices remain stage-02 work. The 200-percent viewport does not establish offscreen completeness, keyboard/screen-reader coverage or human/aesthetic acceptance.",
+    "disposition": "No new critical misstatement identified. Existing PASS_SCOPED evidence-review outcome and all publication, later-stage, native-method, full-accessibility and human-acceptance limits remain unchanged.",
+    "actions": "Receipt read/hash and this append only; no other file changes, tests, browser, network, Docker or Git actions."
+  },
+  "new_critical_findings": [],
+  "remaining_gates": [
+    "Coordinator feature/source/evidence publication and exact remote/default-branch documentation-index readback; this review does not perform or close G16",
+    "One unchanged Windows full-suite failure remains open; narrower installed/UI passes do not compensate for it",
+    "No stage 02 transition before coordinator's required publication/dependency gate",
+    "Full accessibility/Q02, assistive technology/touch/contrast matrix and human usability remain unqualified",
+    "Later UX stages, supported installation/update/rollback and real isolated VPN/live service remain pending",
+    "Current native-method applicability/certification, full G17 and whole-product sufficiency/convergence remain held"
+  ]
+}

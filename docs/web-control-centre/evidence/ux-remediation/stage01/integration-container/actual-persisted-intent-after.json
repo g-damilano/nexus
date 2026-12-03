@@ -1,0 +1,58 @@
+{
+  "scope": "Actual installed combined Docker UI; synthetic desired intent only; no VPN",
+  "image": "sha256:12197b8ac37758472e5fd283077aa534f451c1d302a5ff3f86263e9076110aaa",
+  "source_commit": "c74c543ee9200582b2ff2d1b6a5c1245f13f3a55",
+  "outcome": "PASS",
+  "phase": "complete",
+  "profile_import_preserves_exact_membership_and_configuration": true,
+  "ui_helper_sha256": "3c2195cb74b759e82c054ec07e1e68351466134ea986bff6308725b6474518e6",
+  "zoom_helper_sha256": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+  "browser_exit": 0,
+  "actual_http_mutations": [
+    {
+      "method": "POST",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "68fe2ac5837eccbf10bccad34d59ec27edaa908fb5fc9a04ce40c27c1108d6db",
+        "service_id": "service-1",
+        "port": 8000,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/services",
+      "status": 200,
+      "body": {
+        "expected_revision": "c293db9e6914aa2ffba3c37d3097c621237a57ab6b184852c06f41cf749f6270",
+        "service_id": "service-1",
+        "port": 8001,
+        "endpoint_ids": [
+          "Qualification:endpoint",
+          "Secondary:secondary"
+        ],
+        "region": "*"
+      }
+    }
+  ],
+  "canonical_configuration_changed_as_requested": true,
+  "instance_key_and_profile_bytes_unchanged": true,
+  "previous_desired_services_unchanged": true,
+  "persisted_service": {
+    "service_id": "service-1",
+    "port": 8001,
+    "endpoint_ids": [
+      "Qualification:endpoint",
+      "Secondary:secondary"
+    ],
+    "desired_revision": 2
+  },
+  "runtime_applied": false,
+  "actual_browser_zoom_200": "PASS_SCOPED",
+  "report": "<owned-combined-ui>\\AppData\\Temp\\opencode\\combined-ui\\ui-report.json"
+}

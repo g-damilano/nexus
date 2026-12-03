@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline": "feca1d7fc4af062230985352da5a5e91cdf94431",
-  "scope": "Acceptance obligations with scoped stage 00/01 execution records. PASS_SCOPED is synthetic installed-app execution only, not independent review, human acceptance, publication or full-stage/product closure. All later cases remain NOT_RUN. All cases critical to their stated scope; unimplemented optional feature cases HOLD, not PASS.",
+  "scope": "Acceptance obligations with scoped stage 00/01 execution records. PASS_SCOPED identifies only the named actual installed-app/test evidence, not human acceptance, publication or full-product closure. Historical independent failures remain recorded. Stage-01 promotion requires combined qualification, independent evidence review and verified source/default-index publication. All later cases remain NOT_RUN/HOLD. All cases critical to their stated scope.",
   "execution_records": {
     "UX-00-01-LOCAL": {
       "receipt": "../evidence/ux-remediation/stage01/README.md",
@@ -11,6 +11,15 @@
       "reviewer": "Independent review reproduced 3 original failures; bounded repair passes producer replay of unchanged 9 cases; independent repaired-artifact replay pending",
       "closure": "HOLD: S01/S02 repaired-artifact independent replay and coordinator integration/publication pending; original 3 failures retained",
       "limits": "No stages 02–09 implementation, full accessibility, real 200% zoom in this line, human usability, Linux host install, live service or native-method certification"
+    },
+    "UX-01-INTEGRATED-20261203": {
+      "receipt": "../ux-stage01-integration-20261203.md",
+      "source_manifest": "../evidence/ux-remediation/stage01/integration-final/population.json",
+      "artifact": "../evidence/ux-remediation/stage01/integration-container/installed-package-proof.json",
+      "scope": "Combined Windows installed projection/control/history/archive/narrow replay and actual installed Docker mixed-location desired create/edit, persisted intent, HTTP security/lifecycle and real 200% Chromium zoom; no VPN",
+      "reviewer": "Independent candidate5 repaired-artifact replay passes unchanged 9 cases; combined Windows replay passes 17/29/3/9, diagnostics8/history7/archives15/narrow4. Guarded actual trace capacity independently reviewed:66 passing offline cases. Combined artifact evidence review recorded separately, not independent Docker reexecution.",
+      "closure": "Execution PASS_SCOPED; promotion pending exact owner/feature source readback and README-only main index. Later publication receipt resolves custody; native/full-product gates remain held.",
+      "limits": "Full Windows:1972 passed/one unchanged known failure/5 skipped/4 deselected, zero guard events. Windows installed1194 passed. Linux installed1908 passed/4 existing skips/4 unchanged deselections before new host-side trace cases. No full accessibility, human acceptance, normal installation/update/rollback, live service or native-method certification."
     },
     "UX-01-REPAIR-LOCAL": {
       "receipt": "../evidence/ux-remediation/stage01/review-remediation/README.md",
@@ -88,17 +97,18 @@
       ],
       "scenario": "Saved-only, stopped, fresh success/incident, pending, stale, dry-run, missing status and unavailable config.",
       "oracle": "Correct separate facts; no false ready/green, no missing-as-empty/stopped or uptime claim.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
       "execution_history": [
         {"status": "PASS_SCOPED", "scope": "Original author synthetic installed populations, independently replayed successfully; not the expanded contradictory-authority matrix"},
         {"status": "FAIL", "scope": "Independent original artifact and producer exact-LF failed-checkpoint replay: missing/unconfigured runtime binding contradicted positive row"},
-        {"status": "PASS_SCOPED", "scope": "Producer replay of unchanged independent 9-case harness and unchanged author cases on repaired candidate5; independent rerun pending"}
+        {"status": "PASS_SCOPED", "scope": "Producer replay of unchanged independent 9-case harness and unchanged author cases on repaired candidate5; independent rerun pending"},
+        {"status": "PASS_SCOPED", "scope": "Later independent candidate5 replay passes unchanged9; combined Windows installed17/29/3/9 and diagnostics8 pass. Exact paired raw Docker artifact and saved intent/HTTP/real200% zoom pass. Native/product/publication limits remain separate."}
       ],
       "review_findings": ["UX-S01-IR2"],
       "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
-      "execution_record": "UX-01-REPAIR-LOCAL",
+      "execution_record": "UX-01-INTEGRATED-20261203",
       "evidence": ["../evidence/ux-remediation/stage01/action-after/report.json", "../evidence/ux-remediation/stage01/empty-after/report.json", "../evidence/ux-remediation/stage01/diagnostics-after.json", "../evidence/ux-remediation/stage01/history-after.json"],
-      "observed": "Original positives and expanded independent failures are retained. Minimal repair requires recognized configured runtime authority before positive event binding; unchanged 9 reviewer cases and 17/29/3 author cases pass producer replay on candidate5. History/storage, desired configured addresses and valid retained Stop remain intact. Current HOLD awaits independent repaired-artifact replay."
+      "observed": "Original positives and expanded independent failures are retained. Minimal repair requires recognized configured runtime authority before positive event binding. Independent repaired-artifact9 and combined Windows17/29/3/9 pass; history/storage, desired configured addresses and valid retained Stop remain intact. See integrated execution record for exact combined artifact/installed regression and publication limits."
     },
     {
       "id": "S02",
@@ -112,17 +122,18 @@
       ],
       "scenario": "Reuse a port for another service; feed delayed mismatched identity/revision/generation and expired observation.",
       "oracle": "No other-service or stale health/address assertion; unprovable binding unknown.",
-      "status": "HOLD",
+      "status": "PASS_SCOPED",
       "execution_history": [
         {"status": "PASS_SCOPED", "scope": "Original author synthetic identity/revision/generation matrix, independently replayed successfully; expanded envelope/runtime-authority cases subsequently failed"},
         {"status": "FAIL", "scope": "Original 9-case independent matrix: conflicting optional envelope and missing/unconfigured runtime authority produced 3 failures"},
-        {"status": "PASS_SCOPED", "scope": "Producer replay of the same unchanged 9 cases on candidate5: 9 PASS; independent repaired-artifact rerun pending"}
+        {"status": "PASS_SCOPED", "scope": "Producer replay of the same unchanged 9 cases on candidate5: 9 PASS; independent repaired-artifact rerun pending"},
+        {"status": "PASS_SCOPED", "scope": "Later independent replay of candidate5 and combined installed Windows replay each pass the same unchanged9; false-availability counterexamples remain retained with before/after source custody."}
       ],
       "review_findings": ["UX-S01-IR1", "UX-S01-IR2"],
       "review_evidence": "../evidence/ux-remediation/stage01/review-remediation/reviewer-report-before.json",
-      "execution_record": "UX-01-REPAIR-LOCAL",
+      "execution_record": "UX-01-INTEGRATED-20261203",
       "evidence": ["../evidence/ux-remediation/stage00/raw-projection-before/counterexamples.json", "../evidence/ux-remediation/stage01/projection-after/counterexamples.json"],
-      "observed": "Original 3 failures remain retained; optional envelope input is defensive scope, not a claim about current backend emission. Minimal repair uses the already computed consistent bound plus configured runtime authority for positive availability, leaving historical identity binding separate. Candidate5 passes producer replay of all 9 unchanged review assertions, old positives and historical/archive regressions. Current HOLD awaits independent repaired-artifact rerun."
+      "observed": "Original3 failures retained; optional envelope input is defensive scope, not a claim about current backend emission. Repair uses consistent bound plus configured runtime authority for positive availability, leaving historical identity binding separate. Candidate5 independent9 and combined Windows9 pass unchanged assertions, alongside old positives and history/archive regressions. Source/default-index publication remains a separate gate."
     },
     {
       "id": "S03",

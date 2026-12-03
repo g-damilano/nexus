@@ -1,0 +1,52 @@
+{
+  "producer_role": "Combined Windows qualification; not independent review or coordinator closure",
+  "source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+  "installed": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\installed",
+  "tool": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\source\\scripts\\management_ux_narrow_browser.py",
+  "tool_sha256": "946ecfb81b00d8a9436090a5a44466e0aa698acac0046b1fdc6fab83784507ce",
+  "raw_report_locator": "G:\\NexusQualification\\ux-runtime\\combined-stage01-5250a5c5\\Temp\\opencode\\nexus-diagnostics-browser-g3lqopik\\report.json",
+  "raw_report_sha256": "ebdbe4c20c26b627233de712f5bbd81ce2091143466adb33f906950560be9a32",
+  "scenarios": {
+    "actual_320_viewport_without_page_overflow": true,
+    "long_identity_kept_as_exact_text": true,
+    "exact_prefilled_draft_no_overflow": true,
+    "no_runtime_mutation": true
+  },
+  "captures": [
+    {
+      "name": "320x800-narrow-long-service",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "320x800-narrow-long-service-editor",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "asset_sha256": {
+    "app.js": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "qualification_limit": "Synthetic trusted admission/request outcomes; no VPN, Docker execution, zoom, full accessibility or human acceptance",
+  "long_synthetic_service_id": "service-with-a-long-label-endpoint-endpoint-endpoint-endpoint-",
+  "runtime_requests": []
+}

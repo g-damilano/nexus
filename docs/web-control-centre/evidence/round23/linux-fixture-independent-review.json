@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "receipt": "NEXUS-LINUX-FIXTURE-INDEPENDENT-REVIEW-20261203-01",
+  "date": "2026-12-03",
+  "scope": "Independent static fixture/oracle/custody review plus expressly authorized offline Windows replay of the two changed test modules. No Docker, browser, real CLI, diagnostic proof runner, network, VPN or host-service workload.",
+  "reviewed_commit": "ddbf5ee667c9aad1620ce2671fd08fda7bd41f1d",
+  "sole_parent": "17559b5336e7d0a5127dc088768cb714136c6b84",
+  "tree": "5c14fcc60323c0fd2285306d0acd09b2c3df8296",
+  "qualified_production_source": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+  "changed_scope": {
+    "paths": 11,
+    "modified_test_modules": ["tests/test_history_recovery.py", "tests/test_testing_cli.py"],
+    "new_fixed_proof_script": "scripts/management_linux_fixture_qualify.py",
+    "remaining_paths": "Eight new documentation/evidence records.",
+    "production_packaging_docker_offline_guard_diff": [],
+    "test_oracle_original_assertions_removed": [],
+    "assertion_review_method": "Compare AST forms of every original assert within its original function against the new same-name function; all retained. Also inspect exact immutable diff for changed setup, fixtures, calls and decorators.",
+    "working_vs_committed_bytes": "Independent Windows run uses author worktree files, whose CRLF-to-LF bytes were checked equal to the named committed source for both test modules and unchanged safe_pytest. Frozen build-exact override bytes match committed LF test/proof-script bytes exactly."
+  },
+  "immutable_input_sha256": {
+    "tests/test_history_recovery.py": "2dfefe627ff7f875662e8f29d1e1eeab9874ba9de5df9b4c8dd09df5da92a55f",
+    "tests/test_testing_cli.py": "4ee7d72379cd3b774323e51388f33653fda660ebc4ef8b132cb8e5a2a211a216",
+    "scripts/management_linux_fixture_qualify.py": "4279c2eece2c00efbddc72988dbe7acf079e87b136b63137e9b8b056e8456b47",
+    "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "docs/web-control-centre/round-23-linux-fixture-qualification.md": "aef551c760be5d5403fd2a3f5338ba496cf6af17d68088c7e02efebae745b4c5",
+    "docs/web-control-centre/evidence/round23/linux-fixture-source-and-population-proof.json": "8863527832c1f3404af61e823acabed4d7c7b50500bb2bda984739996e80ed19",
+    "docs/web-control-centre/evidence/round23/linux-fixture-full-nodeids.json": "64643745721d4e66b2df99e990d7468a3d44bab349ef5857fd03603c5bbc8ee2",
+    "docs/web-control-centre/evidence/round23/linux-fixture-full-linux.log": "a4d3ac69083c8f9aca6725f61aa1bc6ca10a66e2c3684b29703fa110cc699570",
+    "docs/web-control-centre/evidence/round23/linux-fixture-direct-installed.json": "2d7926b9c34a988bb7d55cf163a6d9fb87d46455abcbc3954cdddf9942ec624f",
+    "docs/web-control-centre/evidence/round23/linux-fixture-direct-initial-failure.json": "26e6629c729000ce8f1ba0663bbab82ef812909743949b4a59cc098901a7d092",
+    "docs/web-control-centre/evidence/round23/linux-fixture-image.json": "d1caf16820a732994bba04e0f23b83c3d694c028467bb5f37659f05423d76c44",
+    "docs/web-control-centre/evidence/round23/linux-fixture-scoped-windows.log": "629e0c7a2d3f7a3c332c2280cf6ded25aa9a80417878251e4c36f2b5b9dcc193"
+  },
+  "oracle_assessment": {
+    "private_history_positive": {
+      "finding": "PASS_SCOPED",
+      "reason": "The interrupted-history positive fixture now satisfies the existing private-file contract via canonical private_write(create_only=True), asserts exact pending bytes and POSIX 0600, and retains original recovery/encryption/history/canonical-file/one-use assertions. Production rejection was not relaxed."
+    },
+    "private_history_negative": {
+      "finding": "PASS_SCOPED_WITH_PLATFORM_LIMIT",
+      "reason": "New POSIX counterexample deliberately changes the pending file to 0644, requires production preview rejection, no recovery archive, and unchanged history/pending bytes. On Windows it instead exercises canonical DACL-protected positive preview without pretending mode bits prove a DACL.",
+      "limit": "This review ran the Windows branch only; POSIX rejection is statically reviewed and covered by completed producer Linux evidence, not independently rerun here. The new negative explicitly checks history/pending bytes; original positive retains broader canonical-file checks."
+    },
+    "platform_metadata_units": {
+      "finding": "PASS_SCOPED",
+      "reason": "Only three metadata-consuming unit tests receive a platform.platform provider fixture. Original assertions remain, with exact supplied metadata propagation and one provider call asserted. This is legitimate consumer isolation only because real unmocked installed collection/formatting/diagnostics is separately evidenced.",
+      "limit": "Green unit tests alone do not qualify the real platform provider. No mocked interface is presented as a functioning replacement product."
+    },
+    "expert_container_units": {
+      "finding": "PASS_SCOPED_WITH_INSTALLED_LIMIT",
+      "reason": "Explicit temporary developer checkout contains canonical Dockerfile bytes; fixture-only ROOT_DIR and explicit --dockerfile clarify command-construction scope. Original assertions remain; exact build/run argv, build exit 7, run exit 9 and missing-file rejection before any command strengthen boundary checks.",
+      "limit": "Installed default developer Dockerfile remains absent. The actual installed expert container command still returns 1 without Docker execution. Unit success cannot close that packaging/capability limitation or ordinary installation."
+    },
+    "no_false_green_assessment": "No material weakening found in the reviewed fixture repair when these unit, real-provider and installed-CLI scopes remain separate. Production and original offline guard are unchanged; earlier five failures remain in immutable prior evidence."
+  },
+  "population_review": {
+    "old_selected_unique": 1908,
+    "new_selected_unique": 1912,
+    "old_logical_selected_cases_removed": [],
+    "new_cases": [
+      "tests/test_history_recovery.py::test_pending_history_permissions_follow_platform_contract",
+      "tests/test_testing_cli.py::test_cli_container_missing_dockerfile_rejects_before_commands",
+      "tests/test_testing_cli.py::test_cli_container_propagates_command_failure[0-9-2]",
+      "tests/test_testing_cli.py::test_cli_container_propagates_command_failure[7-0-1]"
+    ],
+    "normalization": "Only the two previously reviewed collection-time numeric timestamp fields in unchanged test_proof_context_and_freshness_remain_checked node IDs normalized for identity comparison; original raw IDs retained. No executable parameter or assertion normalization.",
+    "all_original_five_failed_nodeids_present_and_recorded_passed": true,
+    "old_and_new_skipped_nodeid_sets_identical": true,
+    "recorded_test_modules": 84,
+    "recorded_collected": 1916,
+    "recorded_selected": 1912,
+    "recorded_linux_outcomes": {"PASSED": 1908, "SKIPPED": 4},
+    "unchanged_deselections": [
+      "tests/test_observability.py::test_metrics_server_serves_collector_output",
+      "tests/test_runtime.py::test_runtime_proxies_upstream_response",
+      "tests/test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default",
+      "tests/test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag"
+    ],
+    "new_skip_xfail_or_guard_allowlist_changes": false,
+    "review_result": "PASS_SCOPED"
+  },
+  "fixed_real_provider_proof_review": {
+    "executed_by_this_reviewer": false,
+    "recorded_execution": "Nonroot Linux container; 92 installed package hashes verified; actual stdlib metadata, formatter and diagnostics CLI succeeded; exactly one literal uname -p fallback; actual installed expert container command returned 1 without Docker execution.",
+    "source_identity_check": "Frozen proof script equals committed hash; its frozen source-manifest expected hashes match all 92 prior qualified installed-package proof entries. External Dockerfile extends the previously qualified image and copies only two test overrides plus separate /proof script/manifest.",
+    "fixture_source_record": "Completed stopped-container proof records 1393 fixtures: 1391 unchanged raw-Git files plus exactly two LF test overrides. This reviewer checked frozen overrides/manifest consistency, not a new extraction.",
+    "external_hardening_record": "UID/GID 10001; network none; read-only root; ALL capabilities dropped; no-new-privileges; 128 PIDs, 1 GiB memory, two CPUs and bounded noexec/nosuid tmpfs.",
+    "separate_guard": "Not safe_pytest. For the fixed trusted proof calls, permits subprocess.Popen only for executable uname, argv [uname,-p], cwd None, env None; rejects other Popen, listed socket network and os.system/posix_spawn events; asserts exactly one metadata command afterward.",
+    "security_boundary": "The in-script Linux/.dockerenv/nonroot check does not prove external hardening. PATH/image trust and verified container setup remain prerequisites. Its audit hook is not a universal arbitrary-code process/network sandbox; do not generalize permission beyond the fixed qualified image/calls or invoke on host.",
+    "initial_failed_attempt_retained": "Read-only /qualification logging cwd failed before collection; same script/image later used bounded writable /tmp, without weakening filesystem permissions or guard.",
+    "remaining_installed_limits": [
+      "Diagnostics currently require a writable logging cwd.",
+      "Installed developer container-builder default Dockerfile is not shipped.",
+      "No Docker command, live VPN, runtime smoke or ordinary installer qualification."
+    ],
+    "review_result": "PASS_SCOPED_DOCUMENTARY_AND_STATIC"
+  },
+  "independent_windows_replay": {
+    "interpreter": "Existing supported Python 3.12 at F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "cwd": "Authorized isolated Docker owner worktree",
+    "command": "python -P scripts/safe_pytest.py tests/test_history_recovery.py tests/test_testing_cli.py -o addopts= -q -ra --tb=short",
+    "isolation": "New qualification-only G-drive LOCALAPPDATA, TEMP and TMP; PYTHONDONTWRITEBYTECODE=1; unchanged offline guard and packaged-source import authority.",
+    "first_attempt": {
+      "exit_code": 1,
+      "stage": "Before collection",
+      "cause": "New LOCALAPPDATA lacked required Temp/opencode parent directory.",
+      "disposition": "Created only the missing isolated temporary parent and repeated same command; no source/test/guard change."
+    },
+    "completed_attempt": {
+      "exit_code": 0,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "seconds": 6.15,
+      "offline_guard_blocked_events": [],
+      "warning": "Existing pytest-asyncio unset asyncio_default_fixture_loop_scope deprecation.",
+      "review_result": "PASS_SCOPED"
+    },
+    "limit": "Two changed Windows modules only; not independent Linux/full-suite, installed Docker or direct-provider execution."
+  },
+  "privacy_and_preservation": {
+    "changed_committed_files_scanned": 11,
+    "private_key_token_personal_path_pattern_findings": [],
+    "synthetic_fixture_bytes": "Literal PRIVATE pending bytes and synthetic-platform are declared test fixtures, not operator credentials.",
+    "prior_negative_records_modified": false,
+    "author_files_or_runner_edited": false,
+    "owned_counterexample_test_added": false,
+    "git_stage_commit_push_performed": false,
+    "preview_services_or_state_touched": false,
+    "limit": "Bounded permitted-record scan, not universal secret certification."
+  },
+  "gates": {
+    "fixture_oracle_review": "PASS_SCOPED",
+    "independent_windows_32_cases": "PASS_SCOPED",
+    "completed_producer_linux_evidence": "1908 passed, 4 existing skips, 4 unchanged deselections, zero blocked guard events; not independently rerun here.",
+    "installed_expert_container_builder": "LIMITATION_RETAINED",
+    "G16": "PENDING_COORDINATOR_INTEGRATION_PUBLICATION_AND_EXACT_READBACK",
+    "newer_combined_ux_artifact": "NOT_QUALIFIED_BY_THIS_REVIEW",
+    "G00_native_authority_full_G17_live_install_human": "HOLD_UNCHANGED",
+    "convergence_credit": 0
+  },
+  "handoff": "No material fixture/oracle blocker found within declared scope. Coordinator may integrate the exact bounded test/proof/evidence change while retaining installed developer-CLI/logging limitations, original failures and separate unit/provider evidence. Validate actual combined artifact and publish exact source/receipt/readback; do not equate full guarded test success with product, live-service or human acceptance."
+}

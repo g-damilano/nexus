@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "report_path": "docs/web-control-centre/evidence/ux-remediation/container-ui-runner-review.json",
+  "scope": "Independent bounded validation-capacity review of combined installed container UI/zoom runner",
+  "outcome": "HOLD for two retained pure trace-oracle counterexamples; existing 61 offline cases pass",
+  "not_claimed": [
+    "Actual combined container/UI/browser execution or qualification",
+    "Backend CAS bypass, invalid real saved configuration or observed live UI failure",
+    "Normal launcher/installer capability, stage 02 authorization, full accessibility or human acceptance",
+    "Native-method current applicability/certification or whole-product convergence"
+  ],
+  "review_authority": {
+    "changes_by_reviewer": "Only new owned pure counterexample tests and this report; private approved G-drive snapshots/logs",
+    "parent_source_tests_zoom_helper_register_unchanged": true,
+    "git_stage_commit_push": false,
+    "browser_docker_application_network_process_workloads": "NOT_RUN",
+    "temporary_storage": "New private approved G-drive review directory; child-only LOCALAPPDATA/TEMP/TMP, bytecode and pytest cache disabled",
+    "guard": "Existing safe_pytest audit guard unchanged, supported repository Python 3.12 venv with -P"
+  },
+  "source_custody": {
+    "snapshotted_before_counterexamples": true,
+    "reviewed_hashes_rechecked_after_replay": true,
+    "sha256": {
+      "scripts/management_container_ui_browser.py": "5877da30104551708494306b9b9354e5e73f62b3b105e3871bfd51e163d20a8d",
+      "tests/test_management_container_ui_browser.py": "6789951bd6c7b2980f421cf4ab12dba944adf81f72b9b4805d27996fbd50cd95",
+      "tests/test_management_container_ui_browser_review.py": "387c7facc0ad0588cc940f8dabda8984e491a91be50bb392d9b5e297f9c5cf54",
+      "scripts/management_browser_zoom.py": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+      "tests/test_management_browser_zoom.py": "64fd162a17f88e4805394f36e76e1e3d6685372f453883ec1b20dc4cdb9765d8",
+      "tests/test_management_browser_zoom_review.py": "cd57e7b68160f72748f2354db0f679bd6a3077d903278265a5d49485683b68b4",
+      "tests/test_management_browser_smoke.py": "119c6de30c3e9d5aea84a7a94d100d4338084d6c7dd46ef37195ede921687cb9"
+    }
+  },
+  "offline_replays": [
+    {
+      "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_container_ui_browser.py tests/test_management_browser_zoom.py tests/test_management_browser_zoom_review.py tests/test_management_browser_smoke.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "population": {
+        "new_parent_container_ui": 18,
+        "existing_parent_zoom": 29,
+        "existing_owned_zoom_review": 4,
+        "existing_smoke": 10
+      },
+      "collected": 61,
+      "passed": 61,
+      "failed": 0,
+      "duration_seconds": 3.43,
+      "exit_code": 0,
+      "audit_blocked_events": []
+    },
+    {
+      "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_container_ui_browser_review.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "collected": 2,
+      "passed": 0,
+      "failed": 2,
+      "duration_seconds": 2.54,
+      "exit_code": 1,
+      "audit_blocked_events": [],
+      "failure_type": "Both expected ValueError but qualifier returned True"
+    }
+  ],
+  "static_safety_review": {
+    "zoom_guard_reuse": "Exact reviewed e2cae7... zoom helper unchanged. Subclass overrides evaluate, not call/Fetch policy; inherited method recording and pre-qualification forbidden-emulation check remain.",
+    "asset_boundary": "First metrics interception reads installed app.js SHA-256 before service-intent exercise; mismatch raises before exercise. Base asset readback must also match afterward.",
+    "mutation_visibility": "Trace is appended before awaiting original fetch; only allowlisted intent-body fields recorded, no headers/session/CSRF. Current canonical application uses URL/options fetch form. Runtime or retry mutations increase the trace beyond exactly two and fail existing tests.",
+    "failure_custody": "Failed exercise attempts to preserve collected trace; module class replacement restored in finally. Existing-stage precheck rejects before any write; wrapper writes reports only after owned CDP construction.",
+    "claim_metadata": "Wrapper sets no_runtime_or_configuration_mutations_requested false, expected configuration mutation count two, and editor trace qualification in both report files.",
+    "limits": "Single standalone call only; not reentrant. Static review and mocked/pure tests do not replace actual final artifact execution or external container/image/state custody checks."
+  },
+  "findings": [
+    {
+      "id": "CONTAINER-UI-IR1",
+      "severity": "medium within trace-oracle consistency scope",
+      "status": "REPRODUCED with pure synthetic data",
+      "location": "scripts/management_container_ui_browser.py:qualify_editor_http",
+      "test": "tests/test_management_container_ui_browser_review.py::test_create_and_edit_cannot_reuse_the_same_configuration_revision",
+      "input": "Valid parent-style two-mutation trace, but PUT expected_revision is changed to the exact POST pre-create revision; both retain recorded HTTP 200.",
+      "expected": "ValueError: successful create changes canonical configuration, so subsequent successful edit cannot use the same pre-create CAS revision",
+      "observed": "Qualifier returns True because it checks only that each expected_revision is a nonempty string.",
+      "recommendation": "Require consistent create-to-edit revision progression in the trace. If stronger exact revision readbacks are added, keep them allowlisted and preserve real canonical server CAS.",
+      "ceiling": "This deliberately contradictory trace is not evidence that an honest canonical server accepted a stale revision. Actual DOM exercise/server checks remain additional protection; the new oracle alone did not reject the claimed wrong-revision case."
+    },
+    {
+      "id": "CONTAINER-UI-IR2",
+      "severity": "low within create/port-edit evidence scope",
+      "status": "REPRODUCED with pure synthetic data",
+      "location": "scripts/management_container_ui_browser.py:qualify_editor_http",
+      "test": "tests/test_management_container_ui_browser_review.py::test_port_edit_evidence_must_show_an_actual_port_change",
+      "input": "PUT port and readback port are both changed to the POST-created port; all other parent-style result and trace fields remain valid.",
+      "expected": "ValueError: the declared exercise specifically changes a service port, so unchanged port is not port-edit evidence",
+      "observed": "Qualifier returns True because it compares edited port only with final readback, not with the created port already present in the trace.",
+      "recommendation": "Qualify a real changed port using the existing created/edit trace values, preserving final authoritative readback equality.",
+      "ceiling": "Existing exercise_editor normally selects a different unused port. This is an oracle negative, not an observed failure of that real DOM workflow."
+    }
+  ],
+  "followup_after_parent_oracle_fix": {
+    "latest_outcome": "PASS_SCOPED: unchanged two owned counterexamples and existing 61 offline cases all pass",
+    "historical_record": "Original HOLD, two failing assertions, inputs, expected/observed values and original source hashes above retained unchanged.",
+    "source_custody": {
+      "fixed_helper_sha256": "5bd55ee8276d3c6fef80451d6d50c881f89717b37b85a4bb6e000f34ee6533c5",
+      "parent_test_sha256_unchanged": "6789951bd6c7b2980f421cf4ab12dba944adf81f72b9b4805d27996fbd50cd95",
+      "owned_test_sha256_unchanged": "387c7facc0ad0588cc940f8dabda8984e491a91be50bb392d9b5e297f9c5cf54",
+      "zoom_helper_sha256_unchanged": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+      "retained_public_before_helper": "docs/web-control-centre/evidence/ux-remediation/stage01/integration-container/ui-trace-oracle-before.py.txt",
+      "retained_public_before_sha256_verified": "5877da30104551708494306b9b9354e5e73f62b3b105e3871bfd51e163d20a8d",
+      "fixed_source_snapshotted_before_replay": true,
+      "source_and_test_hashes_rechecked_after_replay": true,
+      "runner_body_exact_byte_unchanged": "Independently compared original and repaired source from async def run(args) through EOF; identical. Repair is confined to the pure trace qualifier, not guards, tracing, mutation execution or report ownership.",
+      "private_replay_capture_sha256": "1471a7ed53ad61669c019dd8018cae9017e31beb7c190b7eaef8c195d3f0259b"
+    },
+    "finding_resolution": [
+      {
+        "id": "CONTAINER-UI-IR1",
+        "status": "RESOLVED for unchanged reused-CAS-revision counterexample",
+        "observation": "Qualifier explicitly rejects equal create/edit expected_revision values. Existing canonical CAS/backend remains untouched.",
+        "limit": "Distinct revision strings alone are not an independent proof of arbitrary server state; actual canonical UI/HTTP/readback execution remains required."
+      },
+      {
+        "id": "CONTAINER-UI-IR2",
+        "status": "RESOLVED for unchanged no-port-change counterexample",
+        "observation": "Qualifier rejects equal created/edited port while retaining exact final readback equality."
+      }
+    ],
+    "additional_static_review": "Repaired qualifier also requires nonempty string service identity, exact int HTTP status 200, and exact int ports from 1 through 65535. These are stricter validation-capacity checks, not changed application/backend/schema policy. No additional independent typed-port/status counterexamples were added or claimed executed.",
+    "replay": {
+      "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_container_ui_browser_review.py tests/test_management_container_ui_browser.py tests/test_management_browser_zoom.py tests/test_management_browser_zoom_review.py tests/test_management_browser_smoke.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "population": {
+        "unchanged_owned_container_ui_review": 2,
+        "unchanged_parent_container_ui": 18,
+        "unchanged_parent_zoom": 29,
+        "unchanged_owned_zoom_review": 4,
+        "unchanged_smoke": 10
+      },
+      "collected": 63,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "xfail": 0,
+      "xpass": 0,
+      "duration_seconds": 2.46,
+      "exit_code": 0,
+      "audit_blocked_events": [],
+      "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning"
+    },
+    "remaining": [
+      "No actual Chrome, Docker, application-network or process workload executed by reviewer",
+      "Actual combined installed UI/mixed-intent/persistence/real-zoom replay on exact frozen tool and application artifact remains parent-owned and pending",
+      "No normal-launcher delivery, stage 02 authorization, full accessibility, human acceptance or native-method certification",
+      "No source/image/runtime claim inferred solely from these pure/mocked offline passes"
+    ]
+  },
+  "followup_canonical_api_contract_repair": {
+    "latest_outcome": "PASS_SCOPED: 66 offline cases on canonical API fixture, including new positive control and unchanged original negative function bodies",
+    "historical_record": "Original failures, 61/63-case results, source versions and earlier scoped claims remain retained. Earlier fixtures shared a wrong PUT URI assumption; their passes did not establish canonical real-route correctness.",
+    "originating_error": "Validation harness and reviewer fixture guessed PUT /api/services/{id}. The protected canonical server instead uses PUT /api/services with target service_id in the request body. This was a harness contract error, not a backend/UI failure.",
+    "actual_failure_evidence_not_reexecution": {
+      "diagnosis": "docs/web-control-centre/evidence/ux-remediation/stage01/integration-container/api-contract-diagnosis.json",
+      "diagnosis_sha256": "95a5a423deff1481ce7ce74abbfeb1b8633cbd4fe4522f46ab2e1bded33aa3ff",
+      "reported_parent_observation": "Real DOM create/edit returned HTTP 200, desired revisions 1/2, exact mixed membership and changed port; old helper then rejected the canonical PUT URI. Retained failed execution is not a complete PASS.",
+      "reviewer_actual_browser_or_docker_execution": false
+    },
+    "canonical_source_authority": {
+      "path": "src/nexus/management/server.py",
+      "reviewed_working_sha256": "c5289849e005497ed7786f34f3a5fce12353e7e1e64674c19bf78c6463805d83",
+      "locators": "create_app route registration lines 501-502",
+      "routes": [
+        ["POST", "/api/services"],
+        ["PUT", "/api/services"]
+      ],
+      "target_identity": "Exact service_id in both request bodies",
+      "backend_or_permissions_changed_by_reviewer": false
+    },
+    "owned_fixture_repair": {
+      "before_public_source": "docs/web-control-centre/evidence/ux-remediation/stage01/integration-container/ui-trace-review-fixture-before.py.txt",
+      "before_public_source_sha256": "387c7facc0ad0588cc940f8dabda8984e491a91be50bb392d9b5e297f9c5cf54",
+      "before_byte_equality_verified_against_original_owned_test": true,
+      "after_owned_test_sha256": "c423ad0522834fb429160c4b798fa0fd2ca4766886e3472e697c58f7435fa835",
+      "data_changes_only": [
+        "TRACE[1].path changed from guessed /api/services/synthetic-service to canonical /api/services",
+        "TRACE[1].body.service_id added with exact synthetic-service target"
+      ],
+      "new_positive_control": "tests/test_management_container_ui_browser_review.py::test_canonical_create_and_port_edit_fixture_is_accepted",
+      "positive_oracle": "qualify_editor_http(RESULT, TRACE) is True",
+      "original_negative_functions_byte_identical": [
+        "test_create_and_edit_cannot_reuse_the_same_configuration_revision",
+        "test_port_edit_evidence_must_show_an_actual_port_change"
+      ],
+      "independent_verification": "Compared before and after test text from first original negative function through EOF; byte-identical. New positive control precedes them. No original negative assertion, expected exception, CAS mutation or no-port-change mutation weakened.",
+      "why_positive_control_matters": "The common canonical baseline now qualifies before applying either negative variation, preventing an incorrect URI or missing body identity from masquerading as CAS/port protection."
+    },
+    "source_freeze": {
+      "helper_sha256": "3c2195cb74b759e82c054ec07e1e68351466134ea986bff6308725b6474518e6",
+      "parent_test_sha256": "3758845150b56ace399e0ee8ba208472a3fff339da7eebe3751da1f4c30f5a62",
+      "owned_test_sha256": "c423ad0522834fb429160c4b798fa0fd2ca4766886e3472e697c58f7435fa835",
+      "zoom_helper_sha256_unchanged": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+      "helper_privately_snapshotted_before_replay": true,
+      "hashes_rechecked_after_replay": true,
+      "qualifier_review": "Both POST and PUT must use canonical fixed URI and exact body service_id; distinct CAS revisions, actual port change, membership, status and readback checks remain enforced."
+    },
+    "replay": {
+      "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_container_ui_browser_review.py tests/test_management_container_ui_browser.py tests/test_management_browser_zoom.py tests/test_management_browser_zoom_review.py tests/test_management_browser_smoke.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "population": {
+        "owned_container_ui_review_with_positive_control": 3,
+        "parent_container_ui_with_two_body_identity_negatives": 20,
+        "unchanged_parent_zoom": 29,
+        "unchanged_owned_zoom_review": 4,
+        "unchanged_smoke": 10
+      },
+      "collected": 66,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0,
+      "xfail": 0,
+      "xpass": 0,
+      "duration_seconds": 1.67,
+      "exit_code": 0,
+      "audit_blocked_events": [],
+      "private_execution_capture_sha256": "1f856bce738394fefc247f60cab7a3875e41fa4869f6b73476793c483305d824",
+      "exact_node_population": "Separate unchanged-argument collect-only replay retained all 66 expanded node IDs privately; exit 0 and no blocked audit events.",
+      "private_collection_capture_sha256": "27f47b3d1eb3b97796621a3b24b917f4566b023bda54157c9434da489232efea",
+      "changed_case_node_ids": [
+        "tests/test_management_container_ui_browser_review.py::test_canonical_create_and_port_edit_fixture_is_accepted",
+        "tests/test_management_container_ui_browser_review.py::test_create_and_edit_cannot_reuse_the_same_configuration_revision",
+        "tests/test_management_container_ui_browser_review.py::test_port_edit_evidence_must_show_an_actual_port_change",
+        "tests/test_management_container_ui_browser.py::test_fixed_uri_still_requires_exact_body_service_identity[0]",
+        "tests/test_management_container_ui_browser.py::test_fixed_uri_still_requires_exact_body_service_identity[1]"
+      ],
+      "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning"
+    },
+    "execution_boundary": "Only supported offline replay, collection, source reads, owned fixture correction, before-source preservation and report append. No actual browser/Docker/application-network workloads or Git stage/commit/push by reviewer.",
+    "remaining": "Parent must execute exact corrected helper against a fresh owned combined artifact/state and retain the earlier real-contract failure. Full native-method, human, accessibility, later UX stages and integrated release gates remain separate holds."
+  },
+  "handoff": {
+    "next": "Repair originating trace qualifier without changing retained counterexample assertions, then replay affected offline cases before the separately authorized actual combined artifact run.",
+    "negative_custody": "Original module/test snapshots and private exact failure outputs retained on approved G-drive storage; owned tests contain all synthetic counterexample inputs and expected outcomes.",
+    "no_gate_compensation": "61 existing passes do not compensate for the two failing new oracle negatives. Actual source/image/runtime claims remain unqualified until execution."
+  }
+}

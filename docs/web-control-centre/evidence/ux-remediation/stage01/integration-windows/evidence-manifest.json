@@ -1,0 +1,125 @@
+{
+  "source_commit": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+  "scope": "Producer combined Windows installed evidence only; no Git writes, coordinator closure or independent review claimed",
+  "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+  "app_js_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+  "evidence_files_excluding_manifest": {
+    "action.json": {
+      "sha256_working_bytes": "8045cb42a154733d9c76ed14d123ceff51223e7390fe04723e674914a9e7d39a",
+      "bytes": 4861,
+      "sha256_lf_normalized_git_text": "35839d0c12ccce085e25f7ac21707f41192dabadcf0dbd10359054325d1791ea",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "archive.json": {
+      "sha256_working_bytes": "6896c1b0c048dec65c8816fc236163b1392474480a76b5e7dfab49c04291af47",
+      "bytes": 5661,
+      "sha256_lf_normalized_git_text": "8fb243d196d2408e066512b8f7b78ee4648f4c70868d343e895df81aaca094ff",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "diagnostics.json": {
+      "sha256_working_bytes": "9899fab093851d64bf66d1244340eedc36d3ee567c0c568beafe4b10c58cb899",
+      "bytes": 3639,
+      "sha256_lf_normalized_git_text": "200b878c1692d17d65dcb243b3b17345d5578d622dbd7de4463731231f754b81",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "empty.json": {
+      "sha256_working_bytes": "b201c52e3d9d3bc4cbbc38ccc611fff316985e56373de62c9317bef0a9d148d0",
+      "bytes": 3040,
+      "sha256_lf_normalized_git_text": "32285289a66ef57540f077b05ccedae6a1e3d067cedc67fc9d780cb77004c9b2",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "guard.log": {
+      "sha256_working_bytes": "322b640f1e3ebc3f18f0bd8daccf6e507b23979040f3e2c72cdfd5cde18d9bc8",
+      "bytes": 117,
+      "sha256_lf_normalized_git_text": "322b640f1e3ebc3f18f0bd8daccf6e507b23979040f3e2c72cdfd5cde18d9bc8",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "history.json": {
+      "sha256_working_bytes": "e5bd48dcfda4b4fa0241a3ef1ad77327845180628cc27fc5c6a64f33a6e62da5",
+      "bytes": 4226,
+      "sha256_lf_normalized_git_text": "ca1398e0ebca0c36f06ac541341959566336b3e6e59e861ea3408a458d7fa9bf",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "installed-tests-replay2.log": {
+      "sha256_working_bytes": "0c367e677546cf360590eefef3c5a0c3b13621475ac3fdd916513336c9fbd611",
+      "bytes": 2524,
+      "sha256_lf_normalized_git_text": "0c367e677546cf360590eefef3c5a0c3b13621475ac3fdd916513336c9fbd611",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "installed-tests-timeout120.log": {
+      "sha256_working_bytes": "5af8f6019a31b1c9938d9a7181724d8f5cc8112f045c96cd2fdb2a456201b706",
+      "bytes": 2379,
+      "sha256_lf_normalized_git_text": "5af8f6019a31b1c9938d9a7181724d8f5cc8112f045c96cd2fdb2a456201b706",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "interrupted-attempts.json": {
+      "sha256_working_bytes": "7adb0f9d3b44e2147623eb80e47faa19bddab5cd75289e0249e533b0c079beb2",
+      "bytes": 3427,
+      "sha256_lf_normalized_git_text": "5d1cf06033d30ba8f9551adcd7e46889c8a1fe5911128175b36dcc6027ca2d29",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "narrow-320-editor-full.png": {
+      "sha256_working_bytes": "f798c3cc18405a5ef426ba4bacf544eddb81e3ca294a178533bd3b3e176e0776",
+      "bytes": 179300,
+      "image_dimensions": [
+        320,
+        4325
+      ],
+      "hash_basis": "binary; exact bytes retained"
+    },
+    "narrow-320.json": {
+      "sha256_working_bytes": "7c4290fdd8b353bb1d28cc8544d8fc82b0980469645cb54a5f6a651294600586",
+      "bytes": 2643,
+      "sha256_lf_normalized_git_text": "15ff2fe5608339f660949320c13740e5c63a66913ecadc1fe95aec4a8d6bce99",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "projection.json": {
+      "sha256_working_bytes": "383a20bbbfcf1f7040d12cfa540f47454335ded43753c13ad3a74967e07f5a41",
+      "bytes": 6382,
+      "sha256_lf_normalized_git_text": "feddca31839bdc996495ec1bb7a1cb8823b49499a8bf9f33aeefb6383eb61452",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "raw-artifact-locators.json": {
+      "sha256_working_bytes": "06ce2c62737c2e56c695dd9c27a02962932a93d10501cb8faab400d6cbb11f20",
+      "bytes": 25526,
+      "sha256_lf_normalized_git_text": "e49da5660328399d8633f9952fc353810697d70803815280181dc2ce14a969e5",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "README.md": {
+      "sha256_working_bytes": "adc672de55c5812f28d17182de4850675bc0e38692420099bbee74bfbef31306",
+      "bytes": 6309,
+      "sha256_lf_normalized_git_text": "adc672de55c5812f28d17182de4850675bc0e38692420099bbee74bfbef31306",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "results.json": {
+      "sha256_working_bytes": "0290d644e6892982423e5782af32ef0b79627d29cd899193df853021b3571ff0",
+      "bytes": 3640,
+      "sha256_lf_normalized_git_text": "7881e69f1cd4fc147a67e9cb5d88afae57943681f4d2721c7f6c1845ce108ab2",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "retained-cleanup-360-full.png": {
+      "sha256_working_bytes": "e783524b3ca1abdec0e487c1f0c59e19de1b21d4f16b454afdd2202df00d5a0d",
+      "bytes": 199151,
+      "image_dimensions": [
+        360,
+        4311
+      ],
+      "hash_basis": "binary; exact bytes retained"
+    },
+    "reviewer-cases-producer-replay.json": {
+      "sha256_working_bytes": "6af2d276d22b482b0728011bd3300a9ac93413b386904854f9fa305250d2c135",
+      "bytes": 3825,
+      "sha256_lf_normalized_git_text": "b7df21fbab66c3eecda0d6dfeb9c72b3af017867f0a989073a737fce379f8c33",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    },
+    "source-custody.json": {
+      "sha256_working_bytes": "b86d8c4bf55b7db5b4c3d97c04114cf49a3982f41b95bca992c6ee9864e4dc85",
+      "bytes": 30919,
+      "sha256_lf_normalized_git_text": "aa730e4462ca983fd153a863981eb1ffda41cf7d9d9872dc5afdf7f629f5a856",
+      "hash_basis": "Working bytes plus explicit LF-normalized text hash for later coordinator Git custody"
+    }
+  },
+  "safety_audit": "Exactly two allowlisted PNGs and bounded JSON/UTF-8 test-log/receipt derivatives; no nested private state, profile, key, token, encrypted download or raw application-log files",
+  "proof": "All 1750 tracked raw archive files, 92 installed package files and external unchanged review harness rechecked after executions; all completed replay assertions/guards validated",
+  "limitations": "Initial 120-second timeout and three pre-auth Chrome sharing failures remain separately NOT_COMPLETED; producer replay is not stage closure"
+}

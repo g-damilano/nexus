@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "receipt": "NEXUS-UX-STAGE01-OWNER-STATIC-CUSTODY-20261203-01",
+  "date": "2026-12-03",
+  "review_kind": "Independent delegated local immutable Git, artifact-byte, obligation-preservation and bounded privacy review",
+  "scope": "Static custody only. No pytest, browser, Docker, real application/network, VPN, remote publication or reviewer-workload polling.",
+  "owner_branch": "work/ux-remediation-v1",
+  "local_history": [
+    {
+      "commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+      "sole_parent": "1becb49c2b5b1259266e09a5772b172968476526",
+      "tree": "2862e12997a1fab58f692704c34295b2e7eaf9cf",
+      "meaning": "Failed-source checkpoint and retained original/expanded review evidence."
+    },
+    {
+      "commit": "829573287ea91f151d16c2f70345291f67c042d8",
+      "sole_parent": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+      "tree": "f14c95a06adaa317e7813eff9635b81bd6aab570",
+      "meaning": "Candidate5 minimal repair and producer replay, with independent repaired-artifact acceptance still held at authorship."
+    }
+  ],
+  "changed_path_audit": {
+    "base": "1becb49c2b5b1259266e09a5772b172968476526",
+    "candidate": "829573287ea91f151d16c2f70345291f67c042d8",
+    "cumulative_changed_paths": 304,
+    "extensions": {".png": 152, ".json": 129, ".log": 8, ".py": 8, ".md": 3, ".patch": 2, ".js": 2},
+    "count_clarification": "Full cumulative immutable diff is 304 paths, not approximately 64; scope assessed from actual Git identities.",
+    "production_paths": ["src/nexus/management/static/app.js", "nexus/management/static/app.js"],
+    "new_nonproduction_paths": [
+      "scripts/management_ux_action_browser.py",
+      "scripts/management_ux_custody.py",
+      "scripts/management_ux_empty_browser.py",
+      "scripts/management_ux_installed_tests.py",
+      "scripts/management_ux_narrow_browser.py",
+      "scripts/management_ux_oracles.py",
+      "scripts/management_ux_projection_browser.py",
+      "tests/test_management_ux_projection.py"
+    ],
+    "remaining_paths": "Documentation, acceptance execution metadata and permitted evidence under docs/web-control-centre/.",
+    "server_auth_schema_engine_css_docker_core_changes": [],
+    "source_identity_basis": "Exact raw immutable Git bytes, not current author working-tree newline conversion or untracked files.",
+    "review_result": "PASS_SCOPED"
+  },
+  "source_and_artifact_identity": {
+    "candidate_app_js_blob": "9b60207b66290c2f6ba709670df4d28070e8b243",
+    "candidate_app_js_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "candidate_app_js_bytes": 69619,
+    "both_committed_app_js_copies_exact": true,
+    "wheel_sha256": "ca48de1abcac6ce9de2fcc26df197a897c614dc7ddc8a63881be9e2e77a70731",
+    "wheel_hash_independently_checked": true,
+    "source_mirror_wheel_installed_pairs_checked": 91,
+    "exact_pair_mismatches": [],
+    "method": "Read private candidate5 wheel as ZIP data and installed files without importing/executing code; compare every recorded packaged source file against src/nexus and root mirror at exact candidate commit and custody SHA-256 map.",
+    "custody_locator": "829573287ea91f151d16c2f70345291f67c042d8:docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/custody.json",
+    "source_manifest_locator": "829573287ea91f151d16c2f70345291f67c042d8:docs/web-control-centre/evidence/ux-remediation/stage01/review-remediation/source-manifest-after.json",
+    "execution_limit": "Exact local developer wheel/source custody is not clean-host installation, combined Docker artifact or functional acceptance.",
+    "review_result": "PASS_SCOPED"
+  },
+  "failed_source_reconstruction": {
+    "failed_commit": "de4f820ab27554f2ae8f386034f8edbb4e0a2b2c",
+    "failed_raw_lf_sha256": "bcf143bddddf3d463d0e971e82330650406b2d59a4dd00d37d26c275dadab8e1",
+    "original_reviewed_working_sha256": "b10f2a0a5328a089914c07abee589fca31c40aba3e7aae105fab7876d64f4ffd",
+    "line_map": "docs/web-control-centre/evidence/ux-remediation/stage01/candidate3-line-endings.json",
+    "reconstruction": "Restore CRLF only at recorded 1-based line numbers of exact failed-commit LF app.js, in memory. Recomputed SHA-256 equals original b10f identity exactly.",
+    "source_or_files_rewritten": false,
+    "interpretation": "Original reviewed bytes remain reproducible; mixed line-ending materialization is distinguished from actual logic changes.",
+    "review_result": "PASS_SCOPED"
+  },
+  "bounded_source_review": {
+    "base_to_failed_candidate": "Adds shared service presentation/binding projection, identity/revision/generation/freshness checks, desired configured-address ownership, accessible blockers/focus restoration, stale inventory selection/save fence and expiry-driven rerender. Reuses existing canonical controlBlocker and server plan/action contract; this static review does not establish every behavior correct.",
+    "failed_to_repaired_candidate": "Only production delta adds existing bound condition and controlProjection.runtime_binding === configured to eventBound, mirrored exactly. Identity-bound historical/storage evidence remains separate from current request availability.",
+    "repair_scope": "Reject positive request availability under conflicting/unconfirmed status revision or absent/unconfigured runtime authority; no new server endpoint, permission, schema, stylesheet or routing mechanism.",
+    "optional_revision_limit": "Original optional envelope-revision case is defensive fault-injection scope, not proof current canonical backend emits that field or permitted unauthorized action.",
+    "assurance": "Narrow source change is consistent with retained reviewer counterexamples; independent functional reviewer owns actual repaired-artifact replay and broader impact assessment."
+  },
+  "register_preservation": {
+    "path": "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+    "requirement_count": 41,
+    "all_ordered_definitions_exactly_preserved": true,
+    "definition_fields_compared": ["id", "stage", "findings", "invariants", "scenario", "oracle"],
+    "status_counts": {"PASS_SCOPED": 7, "HOLD": 2, "NOT_RUN": 32},
+    "held_ids": ["S01", "S02"],
+    "held_execution_history": "Original author PASS_SCOPED, expanded independent FAIL, repaired producer PASS_SCOPED, current HOLD awaiting independent replay; all phases remain distinct.",
+    "negative_cases_retained": [
+      "conflicting_status_envelope_revision_unknown",
+      "missing_control_runtime_binding_unknown",
+      "unconfigured_control_runtime_binding_unknown"
+    ],
+    "failed_checkpoint_matrix": {"passed": 6, "failed": 3, "cases": 9},
+    "repaired_producer_matrix": {"passed": 9, "failed": 0, "cases": 9},
+    "original_copied_review_report_unchanged_across_two_commits": true,
+    "no_retrospective_failure_promotion": true,
+    "review_result": "PASS_SCOPED",
+    "limit": "Existing scoped PASS labels are author evidence claims, not independently granted stage acceptance by this static review."
+  },
+  "harness_and_evidence_scope": {
+    "result_gate": "qualify_cases rejects empty populations and any result not literally True outside explicit baseline-negative mode. Tests cover false/missing/truthy values, uncompensated critical failure and preserved baseline negatives.",
+    "installed_adapter": "Checks source/installed bytes before choosing historical final-package installed population; changes existing safe launcher's SRC only. Does not substitute installed subset for coordinator full regression.",
+    "recorded_producer_results_not_rerun_here": {
+      "unchanged_reviewer_cases_after_repair": 9,
+      "author_projection": 17,
+      "author_action": 29,
+      "author_empty": 3,
+      "targeted_tests": 180,
+      "installed_tests": 1193,
+      "history": 7,
+      "archive": 15,
+      "narrow_320_before_and_after": "4 cases and 2 captures each"
+    },
+    "synthetic_boundary": "Real installed application/HTTP/UI records use synthetic admission/execution fixtures. Reports explicitly deny actual zoom, full accessibility, platform-install and live-availability acceptance.",
+    "reviewer_owned_dependency": {
+      "path": "scripts/management_ux_stage01_review_browser.py",
+      "recorded_sha256": "8f30701f01c67197cd43db5927957cd58c3d966ac6cafd16a75349cfa68c263f",
+      "status": "Declared external reviewer-owned dependency, not committed in these two author checkpoints.",
+      "disposition": "Coordinator/reviewer must freeze and publish exact script and independent functional report separately; evolving untracked originals were not read as immutable candidate promises or modified by this reviewer."
+    },
+    "gate_limit": "Producer execution of independently authored tests is not independent repaired-artifact acceptance. No duplicate test run or convergence credit."
+  },
+  "image_and_privacy_review": {
+    "png_files": 152,
+    "all_png_sha256_values_present_in_committed_json_manifests": true,
+    "image_header_dimensions_checked": true,
+    "representative_render": "320x800 narrow-after long-service viewport inspected; synthetic service context and no credential-bearing content observed.",
+    "text_files_scanned": 152,
+    "scan_categories": [
+      "Private-key headers",
+      "GitHub token formats",
+      "Personal Windows user and home paths",
+      "Literal private capability/credential digest fields",
+      "Literal nonredacted token, session, CSRF, password or authorization JSON values"
+    ],
+    "material_matches": [],
+    "private_authority_source_paths_added": [],
+    "generic_qualification_locators": "Authorized generic qualification artifact locators retained for reconstruction; distinguished from personal user/home paths.",
+    "source_variable_names": "Generic token/session/password variable references in test/harness source are not treated as leaked actual values.",
+    "limits": "Bounded static pattern/content and representative-image review, not exhaustive visual OCR or universal proof of secret absence. No raw private authority, operator logs/state or credential files opened or published.",
+    "review_result": "PASS_SCOPED"
+  },
+  "gate_disposition": {
+    "local_source_artifact_custody": "PASS_SCOPED",
+    "obligation_and_negative_evidence_preservation": "PASS_SCOPED",
+    "G16_owner_remote": "PENDING_PUBLICATION_AND_EXACT_READBACK",
+    "G16_feature_and_default_index": "PENDING_COORDINATOR_PUBLICATION_AND_EXACT_READBACK",
+    "S01_S02_and_stage_closure": "HOLD_PENDING_INDEPENDENT_FUNCTIONAL_AND_COMBINED_ARTIFACT_VALIDATION",
+    "G00_native_authority": "HOLD_UNCHANGED",
+    "G17_full_native_and_integrated_product": "HOLD",
+    "live_human_full_accessibility_acceptance": "HOLD",
+    "convergence_credit": 0
+  },
+  "handoff": "No new material static publication blocker found within named scope. Coordinator must preserve both local commits, publish exact reviewer dependency and independent repaired-artifact result separately, reconcile Docker/UX owned paths, build/replay the exact combined artifact and verify owner/feature/default-index bytes before any scoped closure. Only this new integration-side receipt was written; no author/reviewer file, Git index, process workload or running result was modified or polled."
+}

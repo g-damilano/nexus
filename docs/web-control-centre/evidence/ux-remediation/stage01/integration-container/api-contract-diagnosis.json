@@ -1,0 +1,18 @@
+{
+  "originating_layer": "Validation harness API-contract assumption, not backend/UI failure",
+  "actual_canonical_routes": [
+    [
+      "POST",
+      "/api/services"
+    ],
+    [
+      "PUT",
+      "/api/services"
+    ]
+  ],
+  "identity_location": "service_id in body on both methods",
+  "source_locator": "src/nexus/management/server.py lines 501?502 at c74c543ee9200582b2ff2d1b6a5c1245f13f3a55",
+  "observed": "Both actual GUI mutations returned HTTP200; create revision1/edit revision2/mixed membership readback succeeded. Harness rejected PUT because it guessed /api/services/{id}.",
+  "oracle_repair": "Require the exact shared URI and exact body service_id on BOTH requests, distinct CAS revisions and actual port change; no server/permission or assertion weakening.",
+  "preservation": "Original helper bytes, failed trace and independent assertions retained. Fresh state required for complete replay."
+}
