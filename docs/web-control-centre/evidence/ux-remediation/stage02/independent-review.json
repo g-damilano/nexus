@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "status": "VALIDATION_CAPACITY_AND_BASELINE_ONLY; WAITING_FOR_EXPLICIT_FROZEN_CANDIDATE",
+  "scope": "Small independent stage-02 subset, not author's full 1/5/25 population, real zoom or broad compatibility suite",
+  "authority": {
+    "parent_reported_published_preparation_base": "2745eeb5b0cb149206b4197d05cf77e202639eca",
+    "production_tests_harnesses_register_or_other_owner_files_changed": false,
+    "owned_files": [
+      "scripts/management_ux_stage02_review_browser.py",
+      "tests/test_management_ux_stage02_review.py",
+      "docs/web-control-centre/evidence/ux-remediation/stage02/independent-baseline/observations.json",
+      "docs/web-control-centre/evidence/ux-remediation/stage02/independent-review.json"
+    ],
+    "author_changing_application_assets_inspected_or_executed": false,
+    "candidate_selected_implicitly": false,
+    "Docker_VPN_operator_state_Git_write_push_actions": "NONE",
+    "execution_boundary": "Existing exact-owned-Chrome/numeric fresh-loopback audit and CDP Fetch guards unchanged. Installed baseline on isolated synthetic fixtures only.",
+    "temporary_storage": "Fresh private approved G-drive independent-stage02 workspace; child-only LOCALAPPDATA/TEMP/TMP/PYTHONPATH; bytecode/cache disabled."
+  },
+  "baseline_custody_before_capacity": {
+    "source_of_installed_path": "Read existing stage01/integration-windows/source-custody.json; did not guess a target or build from changing author source.",
+    "artifact_source_checkpoint": "5250a5c53fec7f2e333ac658fac0ff61c6a4ef67",
+    "relationship": "Published preparation base carries the same packaged application; later c74 fixture checkpoint is package-identical per prior custody. This review froze the independently verified installed baseline, not an uncommitted author candidate.",
+    "wheel_sha256": "5daacf4a22f1862fcd4d71af681fc14738f459756e97240cf934a9810f18d155",
+    "source_root_mirror_wheel_installed_pairs_verified": 92,
+    "canonical_assets_verified": 4,
+    "all_92_installed_file_hashes_rechecked_after_runs": true,
+    "installed_package_hash_changes": 0,
+    "raw_app_js_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126",
+    "raw_index_html_sha256": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+    "raw_style_css_sha256": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "baseline_assets_and_shared_seams_snapshotted_before_new_assertions": true,
+    "private_custody_report_sha256": "81de9c525a8feb21aa1570102d21279159e3a0917b110daae1f6aea2920a2f51"
+  },
+  "owned_fixed_capacity": {
+    "harness_sha256": "ad09e7c9e0685a8e31da40e2c0482c774b42d56068b1e6d2f07a0b744bef13b7",
+    "pure_test_sha256": "7b06202e9b4e81cbc2c664c8aa4c80a26f903bf44b63b0a9b3814e25190ab129",
+    "snapshotted_before_latest_baseline_replay": true,
+    "hashes_rechecked_after_replay": true,
+    "projection_case_ids": [
+      "normal_ledger_disclosed_exact_details",
+      "expiry_refresh_keeps_details_and_focus",
+      "configured_copy_is_not_live_evidence",
+      "normal_library_roundtrip_keeps_draft",
+      "auth_boundary_clears_details_and_secrets",
+      "no_incidental_intent_or_runtime_mutations"
+    ],
+    "cleanup_case_ids": [
+      "retained_stop_direct_under_read_failures",
+      "hidden_stop_negative_control_rejected",
+      "stop_cancel_keeps_exact_focus_and_sends_no_action"
+    ],
+    "sampling": "Real installed DOM text/visibility, native disclosure handlers, stable target/focus metadata, actual canonical HTTP and fixture records. No static replacement page or fake action result.",
+    "details": "Detect native summary/details or named aria-expanded technical/details control; inspect exact desired revision, admission and scope values. Compare ordinary visible text independently of the reported technical-visible flag.",
+    "continuity": "Shorten a genuine status row's existing freshness budget, execute the application's real expiry timer/re-render and refresh seam, require same open disclosure and exact Configure focus. No invented positive health.",
+    "copy": "Invoke actual copy handler with a controlled clipboard sink, compare exact configured address and non-probe feedback; inspect raw visible card text for affirmative verified/live-listener claims even if an extractor flag falsely says false.",
+    "library": "Discover an explicit visible normal-mode library/manage entry, reach existing account/import affordances, attempt focusing hidden fields, return and preserve exact dirty membership/port. No account/import save is performed in this subset.",
+    "auth": "Explicit synthetic signout/discard decision, actual logout and same-owned-instance token renewal/reauthentication; check protected workspace/secret clearing and no restored open details. Does not claim all expiry/operator-switch policies.",
+    "cleanup": "Existing simulated adapter through actual canonical Start, then retained cleanup under configuration/inventory/status failures. Require direct visible enabled Stop, reject an actual DOM-hidden enabled Stop, native Escape cancel and exact focus with zero additional action.",
+    "failure_gate": "Exact nonempty case population and strict boolean true required for candidate qualification. False, null/NOT_RUN, integer 1, PASS strings, missing or extra cases cannot qualify. Baseline mode retains failures and never returns candidate PASS_SCOPED.",
+    "bounded_runtime": "Existing browser/fixture teardown reused; whole run has a 120-second deadline. No new general network/process allowance."
+  },
+  "pure_evaluator_replay": {
+    "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_ux_stage02_review.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+    "collected": 66,
+    "passed": 66,
+    "failed": 0,
+    "duration_seconds": 0.53,
+    "exit_code": 0,
+    "audit_blocked_events": [],
+    "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning",
+    "private_log_sha256": "3ef5dde50f25c78f91ce4903694b8a5df657c9b9164277b29e1a6cf1d22f1b85",
+    "meaning": "New stage-02 pure evaluator tests, not the earlier 66 container/zoom cases and not installed candidate qualification.",
+    "negative_controls": [
+      "Default-visible ledger, absent details, wrong exact revision/admission/scope",
+      "Wrong service focus after expiry/refresh and lost open-state",
+      "Wrong copied address, affirmative verified/live address text, missing configured-only/non-probe qualification",
+      "Exposed default forms, hidden focusable fields, lost task access/return/draft",
+      "Retained secrets, visible protected workspace or restored open details after signout",
+      "Hidden/disabled/wrong-target/wrong-action/disclosure-dependent Stop",
+      "Raw text canaries defeat a falsely reassuring extractor flag; missing text fails closed",
+      "Non-boolean, empty, omitted or compensated critical outcomes cannot qualify"
+    ]
+  },
+  "actual_baseline_replay": {
+    "command_template": "PYTHON -P scripts/management_ux_stage02_review_browser.py --installed IMMUTABLE_INSTALLED_BASELINE --browser EXISTING_CHROME --case projection|cleanup --baseline",
+    "outcome": "BASELINE_NOT_QUALIFIED",
+    "projection": {
+      "named_cases": 6,
+      "passed": 2,
+      "failed": 2,
+      "not_run": 2,
+      "failures": "Ordinary card exposes technical ledger and has no details disclosure; full account form is exposed without an explicit normal library task entry.",
+      "preserved": "Exact configured copy with no live claim, dirty nonsecret membership/port, credential clearing on explicit signout, and zero incidental intent/runtime mutations.",
+      "not_run_reason": "Details-dependent continuity and disclosure auth-reset cannot execute on a baseline with no service-details disclosure; null is retained as NOT_RUN, not PASS.",
+      "private_expected_observed_sha256": "79c8d6a38ac4824a0d5f027f5bf744d387b092840f82c28246c32793ebb85dd5",
+      "private_guard_report_sha256": "5610745ee9c928ac25289f53d912a9dd8c1b10936c629ff8086afe404b2f82fc"
+    },
+    "cleanup": {
+      "named_cases": 3,
+      "passed": 3,
+      "failed": 0,
+      "not_run": 0,
+      "actual_extraction_negative": "Genuine allowed Stop is visible and enabled. Hide that exact DOM element without changing permission or enabled state: extracted visibility becomes false and evaluator rejects it. Restore before the real cancel/focus check.",
+      "private_expected_observed_sha256": "1278ef9debea410228fe81760dfb66912ccbe06b47f3ebfeabaa5425c257b6cb",
+      "private_guard_report_sha256": "32f329b4bea5daab736a43c0ddbf23f36125fe386e49a8a8d5d329809cae3cb9"
+    },
+    "both_completed_runs": {
+      "CLI_exit": 0,
+      "CLI_exit_meaning": "Baseline evidence collection completed, not stage-02 acceptance",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "installed_app_js_sha256": "699ef646b8ad47be510b8a004a81b26d31b4d94aa5b403365ba72de00df12126"
+    },
+    "public_allowlisted_observations": "independent-baseline/observations.json",
+    "development_history_retained": {
+      "first_capacity_harness_sha256": "c3360d7a9c8716702c7c82f9b82ea85436b86f9cf4b906bc5dac865426d49653",
+      "first_pure_test_sha256": "5ef7e38c96308dad357228f82959b265fd641f6045192bf76218d6d76413aea3",
+      "first_pure_replay": "49 passed in 0.51s, zero audit events",
+      "first_baseline": "Same 2 PASS/2 FAIL/2 NOT_RUN projection and 3 PASS cleanup; private source/output snapshots retained.",
+      "capacity_increment": "Strengthened raw-text ledger/verified-listener canaries so a false extractor boolean cannot qualify, retaining prior assertion protections; reran baseline under the final frozen capacity. No author asset or product change, no convergence claim."
+    }
+  },
+  "followup_coordinator_capacity_counterexamples": {
+    "latest_status": "PURE_CAPACITY_REPAIR_PASS_SCOPED; actual repaired extractor still awaits an explicit frozen candidate",
+    "historical_record": "Earlier 66 pure passes, original sampler hashes, actual baseline observations and baseline NOT_RUN cases remain unchanged. Coordinator's three missing-proof failures are retained, not reclassified as production defects.",
+    "retained_before": {
+      "public_failure_metadata": "capacity-coordinator-review/before.json",
+      "public_failure_metadata_sha256": "a2ec21f8818d1bd371d4f52855681ce34e247044dac4020d844a359b15cb978f",
+      "public_failure_log": "capacity-coordinator-review/before.log",
+      "public_failure_log_sha256": "7c2482cd746789e1536cd3fa5d9c7c33b5766a031ed2447a8f9ce59e2888f489",
+      "original_harness_sha256": "ad09e7c9e0685a8e31da40e2c0482c774b42d56068b1e6d2f07a0b744bef13b7",
+      "original_owned_tests_sha256": "7b06202e9b4e81cbc2c664c8aa4c80a26f903bf44b63b0a9b3814e25190ab129",
+      "coordinator_counterexample_source_sha256_unchanged": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+      "observed": "3 failed in 2.94s; all three wrongly returned True; zero audit events",
+      "private_source_snapshots": "Exact original harness, owned tests and coordinator counterexamples retained before repair."
+    },
+    "repaired_gaps": [
+      {
+        "id": "STAGE02-CAPACITY-IR1",
+        "status": "Pure missing-rerender negative now rejected; actual sampler proof pending candidate",
+        "old_gap": "A computed availability query could expire with elapsed time even if the card never re-rendered.",
+        "repair": "Begin from current bound available projection plus visible successful-request evidence. Mark the original connected card object. Arm the existing expiry timer with the shortened genuine row budget, then wait for that original node to disconnect, a different connected card to be found, and actual visible availability to become unknown without a positive claim. No manual renderServices call.",
+        "recorded_proof": "expiry_rerender_observed is strict true only when the recorded before-bound-available, DOM-replaced and visibly-unknown checks are all true. Expiry settlement failure cannot be replaced by computed expiry.",
+        "refresh": "Mark a separate connected pre-refresh card, await the actual refresh seam and observe replacement. refresh_rerender_observed is independently required as strict true.",
+        "preservation": "Existing open-state and stable-service focus strings remain required; new proof does not substitute for them."
+      },
+      {
+        "id": "STAGE02-CAPACITY-IR2",
+        "status": "Pure wrong-action-focus negative now rejected; actual sampler proof pending candidate",
+        "old_gap": "Any focused element with the same service ID could satisfy focusService.",
+        "repair": "Record exact_configure_focus_after_expiry and exact_configure_focus_after_refresh from the actual active element: visible enabled button, type button, exact stable service binding, Configure accessible action name, no runtime-action identity, contained in the current target card.",
+        "oracle": "Both exact-action fields must be strict true, in addition to the preserved service-identity string fields."
+      },
+      {
+        "id": "STAGE02-CAPACITY-IR3",
+        "status": "Pure task-still-open negative now rejected; actual sampler proof pending candidate",
+        "old_gap": "Focus after clicking an entry twice did not prove the library task/forms closed.",
+        "repair": "Prefer an actual visible Close library / contextual return affordance. Reuse the opener only if it is a genuinely expanded native disclosure or aria-expanded toggle; an ordinary opener is not treated as a close action. Record the chosen return control and actual post-return visibility.",
+        "oracle": "Require forms_hidden_after_return strict true and hidden_fields_focusable_after_return strict false, as well as exact draft retention and focus return. Try focusing actual credential/import fields and restore prior focus without altering the observed return result.",
+        "locator_boundary": "Return-control discovery is an evaluator locator, not a requirement for a particular toggle implementation. An evidenced locator correction after the candidate freeze must preserve closure, focus and draft/secret oracles."
+      }
+    ],
+    "latest_owned_source_freeze": {
+      "scripts/management_ux_stage02_review_browser.py": "92ed27c719e4db9cd2e10ececbb9e09744e28d543a72f4b3cc04520fd208eaa4",
+      "tests/test_management_ux_stage02_review.py": "36e95d5da2ba430a91c1b4885c2a5c9acd608344c245732c991740eee023efc9",
+      "tests/test_management_ux_stage02_capacity_counterexamples.py": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac",
+      "snapshotted_before_replay_and_rechecked_after": true,
+      "original_assertion_preservation": "AST comparison confirms all ten original owned test-function bodies unchanged. Positive fact fixtures gained required proofs; negative parameter coverage was extended, not weakened.",
+      "expanded_population_preservation": "Separate collect-only comparison: original 66 expanded case names all present in current 93; zero removed.",
+      "parent_assertion_file": "Entire coordinator counterexample file unchanged; no parent assertion/data edit."
+    },
+    "pure_replay": {
+      "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_ux_stage02_review.py tests/test_management_ux_stage02_capacity_counterexamples.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "population": {
+        "original_owned_expanded_cases_retained": 66,
+        "new_owned_missing_strict_DOM_proof_cases": 24,
+        "unchanged_coordinator_counterexamples": 3
+      },
+      "collected": 93,
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0,
+      "xfail": 0,
+      "duration_seconds": 0.57,
+      "exit_code": 0,
+      "audit_blocked_events": [],
+      "private_replay_log_sha256": "2b4dfd24ea4ed053a063e86bb14218f098be430e04adf016eec2038ed3830cf8",
+      "private_collection_log_sha256": "3cfad1d61540e59c39f47362446ff490f5aa474b56ab5a364ff2e76e6491f836",
+      "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning"
+    },
+    "intermediate_repair_replay_retained": {
+      "harness_sha256": "960f34b083fe639145400bdbbd0f8e7e3bd0add4e1effa9845c16778c894c84b",
+      "result": "Same 93 cases passed in 0.51s; zero audit events",
+      "private_log_sha256": "4c34db433f03a8a96ecf26f78627eb3b967dba74ce41b94c4bd4ba08a796df6e",
+      "final_sampler_refinement": "Explicitly require the replacement card itself to be connected in both DOM-transition waits and proof fields. A removed original card with no replacement must not be described as a successful re-render. Final frozen source replay above supersedes this intermediate source, not an additional convergence round."
+    },
+    "actual_execution_boundary": {
+      "new_browser_or_baseline_run": "NONE",
+      "reason": "Immutable baseline has no service-details disclosure or explicit library task entry; it cannot qualify the repaired expiry/open-state or close-return positive paths. Avoided redundant browser work.",
+      "baseline_evidence": "Earlier baseline remains versioned evidence: projection 2 PASS/2 FAIL/2 NOT_RUN, cleanup3 PASS under original sampler. It is not attributed to the repaired extractor.",
+      "future_requirement": "Only actual extraction on an explicitly frozen installed candidate can prove the new DOM transition, exact focus and close-return fields. Pure True fact fixtures and this source review are not actual re-render evidence.",
+      "candidate_assets_read_or_executed": false,
+      "other_owner_files_or_Git_changed": false
+    }
+  },
+  "candidate_replay": {
+    "status": "NOT_RUN",
+    "required_next_input": "Explicit immutable installed candidate, matching source/wheel/custody and frozen hashes from parent/author",
+    "policy": "Do not read or execute half-written author assets. Replay fixed critical cases unchanged on the frozen artifact. If semantic locator/label extraction is stale, retain the original failure and correct only an evidenced locator without weakening protected values or outcomes.",
+    "locator_limits": "Initial sampler recognizes named Details/Technical disclosures and Library/Manage entry controls, canonical service/action data attributes and existing detail field labels. These are evaluator locators, not requirements for one implementation/framework.",
+    "remaining_limits": [
+      "No candidate case or C01-C03 closure",
+      "Details continuity/auth-reset actual positive path awaits a candidate with that capability",
+      "Author owns paired 1/5/25 and broad account/import/history compatibility; this subset does not replace them",
+      "No new real-200%/viewport matrix or full accessibility/human usability claim; author/parent own that execution",
+      "No normal deployment, VPN/live operation, native-method certification or whole-product convergence"
+    ]
+  }
+}

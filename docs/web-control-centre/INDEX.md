@@ -62,6 +62,15 @@ feature/owner readback and README-only main index: stage 01 PASS_SCOPED within
 the named synthetic installed scope; bounded stage 02 may proceed.
 No human/native/deployment/live acceptance inferred.
 
+**Stage-02 validation capacity, not candidate acceptance:**
+[independent baseline and evaluator repair](ux-stage02-validation-capacity-20261203.md).
+The actual installed baseline reproduces the ledger/library defects while
+preserving retained cleanup. Ninety-three pure evaluator cases include three
+coordinator-discovered missing-proof failures and their retained repairs.
+Actual repaired-extractor replay awaits an explicit frozen candidate; C01–C03
+are not closed by these tests. The separate UX author and Docker startup
+diagnostic owner retain independent source scopes.
+
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |
 | Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |

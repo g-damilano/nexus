@@ -1,0 +1,13 @@
+{
+  "scope": "Coordinator pure negative review of independent stage02 capacity, not a product defect or candidate qualification",
+  "source_sha256": {
+    "scripts/management_ux_stage02_review_browser.py": "ad09e7c9e0685a8e31da40e2c0482c774b42d56068b1e6d2f07a0b744bef13b7",
+    "tests/test_management_ux_stage02_review.py": "7b06202e9b4e81cbc2c664c8aa4c80a26f903bf44b63b0a9b3814e25190ab129",
+    "tests/test_management_ux_stage02_capacity_counterexamples.py": "4465c7127fa0691513d7ac34b6d456185ed9132eced96f3a228a9f535af0b0ac"
+  },
+  "expected": "All three contradictory/missing-proof cases rejected",
+  "observed_exit_code": 1,
+  "assertion_bodies_frozen": true,
+  "no_candidate_source_read_or_execution": true,
+  "guard_events": []
+}

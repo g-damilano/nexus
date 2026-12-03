@@ -1,0 +1,28 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+____________ test_continuity_requires_an_observed_expiry_rerender _____________
+..\..\..\..\..\ux-stage02-v1\tests\test_management_ux_stage02_capacity_counterexamples.py:29: in test_continuity_requires_an_observed_expiry_rerender
+    assert assess_continuity(facts) is False
+E   AssertionError: assert True is False
+E    +  where True = assess_continuity({'expected_service': 'browser-service', 'opened_before': True, 'open_after_expiry': True, 'open_after_refresh': True, ...})
+________ test_same_service_identity_does_not_prove_exact_action_focus _________
+..\..\..\..\..\ux-stage02-v1\tests\test_management_ux_stage02_capacity_counterexamples.py:35: in test_same_service_identity_does_not_prove_exact_action_focus
+    assert assess_continuity(facts) is False
+E   AssertionError: assert True is False
+E    +  where True = assess_continuity({'expected_service': 'browser-service', 'opened_before': True, 'open_after_expiry': True, 'open_after_refresh': True, ...})
+__________ test_focused_library_entry_does_not_prove_the_task_closed __________
+..\..\..\..\..\ux-stage02-v1\tests\test_management_ux_stage02_capacity_counterexamples.py:49: in test_focused_library_entry_does_not_prove_the_task_closed
+    assert assess_library(facts) is False
+E   AssertionError: assert True is False
+E    +  where True = assess_library({'explicit_entry': True, 'default_forms_hidden': True, 'hidden_fields_focusable': False, 'account_form_reached': True, ...})
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\..\ux-stage02-v1\tests\test_management_ux_stage02_capacity_counterexamples.py::test_continuity_requires_an_observed_expiry_rerender
+FAILED ..\..\..\..\..\ux-stage02-v1\tests\test_management_ux_stage02_capacity_counterexamples.py::test_same_service_identity_does_not_prove_exact_action_focus
+FAILED ..\..\..\..\..\ux-stage02-v1\tests\test_management_ux_stage02_capacity_counterexamples.py::test_focused_library_entry_does_not_prove_the_task_closed
+3 failed in 2.94s
+Offline guard blocked events: []
+<supported-interpreter-repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
