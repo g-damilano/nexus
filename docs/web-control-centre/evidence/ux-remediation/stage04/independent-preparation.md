@@ -1,0 +1,17 @@
+# Stage04 independent requirement/oracle freeze
+
+Baseline `09b7d0fee0dbb645a7b744c7fe170c814234fdef`; reuse immutable stage03 candidate5 installed/wheel, not changing author assets. Read plan §8/P01–P06, INV01–10 and mandatory design. Exact layouts/labels are locators, not requirements.
+
+Small population, frozen before author rationale:
+
+1. Search shows UK:a only; whole-UK native selection resolves exactly UK:a,b,c, not visible-only. Remove b -> a,c with native group indeterminate; add DE:d -> a,c,d. Search/refresh adding UK:f never widens/reset selection or original base/dirty port.
+2. Selected UK:c disappears. Retain c visibly flagged outside an unrelated search and collapsed group, with an explicit exact-member removal. Group deselection affects eligible scope only and retains invalid selected c; explicit c removal leaves only DE:d. Restore explicit UK:a -> exact a,d. Missing new problem/disclosure affordances are NOT_RUN, not a pass from private model manipulation.
+3. Separate native expand control and whole-group checkbox: actual collapse/reopen preserves selected set/base, correct expanded/checked/indeterminate semantics, keyboard focus and hidden-field unfocusability. Native activation, not synthesized check-state flags.
+4. Actual canonical POST and PUT `/api/services`, exact target/expected revision/mixed IDs/port, successful server result, persisted desired revision and exact selected membership, unrelated service preserved and zero runtime activation. Basic roundtrip stands independently if new problem-review task is absent; do not pretend it completed that task.
+5. Failed inventory read explicitly labels previous evidence stale, prevents attempted new selection and Save, retains exact dirty draft/base/members. Back to overview exposes valid retained Stop under independent config/status read failures with fresh control; native cancel sends no action, Resume retains exact draft.
+6. Same profile basename in distinct regions keeps stable IDs distinct; one-endpoint save is exact. Unknown frontend eligibility fails closed; forged blocked/unknown membership rejected by canonical server. Unknown projection injection, if used, is an explicitly synthetic failure seam, never a new eligibility authority.
+7. Focused selector detours through search, library/import, Status, Back/Resume preserve exact draft; native search Enter never saves. Auth401 clears selector/draft/credential DOM with truthful loss notice and no replay/storage/URL/string-console marker leakage. No full stage03 suite rerun or operator-continuity inference.
+
+Qualifiers require strict actual proofs, exact sets/draft/target/base/request bodies and persisted revision, never compensated totals. Missing actual mutation/persistence proof, visible-only group selection, autogrowth/drop, readiness inflation/stale evidence, hidden Stop, wrong focus and unreviewed mutation must fail negative controls; explicit positive controls required. Native/browser facts are not emulated in Python.
+
+Use existing installed runner/Fixture/SafetyGuard/CDP Fetch seams. Trace attempts before await, including transport rejection. Fresh G-drive private profiles/state/logs, child-only temp and supported Python/Chrome; numeric-loopback synthetic fixtures only. No production/register/producer/coordinator edits, Docker/VPN/operator state, broad baseline/full/zoom reruns, push or current author asset inspection. Candidate execution waits for explicit immutable inputs. No stage04, native-method, accessibility/human or full-product acceptance.
