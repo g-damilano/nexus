@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "scope": "Stage 00/01 independent source and installed synthetic application review; no stage 02 authorization",
+  "outcome": "HOLD for reproduced contradictory-projection presentation cases; original author scopes independently PASS_SCOPED",
+  "review_basis": {
+    "integration_base": "1becb49c2b5b1259266e09a5772b172968476526",
+    "instructions_read": [
+      "AGENTS.md",
+      "docs/web-control-centre/OPENCODE-GOAL.txt",
+      "docs/web-control-centre/design-system/README.md",
+      "docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md",
+      "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+      "docs/web-control-centre/evidence/ux-remediation/stage01/README.md",
+      "docs/web-control-centre/evidence/ux-remediation/stage01/source-manifest.json"
+    ],
+    "method": "Source-grounded structured-English review and executable independent counterexamples; not native-method certification",
+    "native_authority": "Partial/current applicability HOLD remains coordinator-owned",
+    "reviewer_changes": "Only the owned independent browser harness and this receipt; no author source, tests, register, reports, production or Git staging/commit/push changes",
+    "execution_safety": "Existing exact-owned-Chrome subprocess and numeric fresh-loopback audit guard plus unchanged Fetch CDP guard. Synthetic private fixture state and mocked admission/execution only; no VPN, Docker or preview instance access.",
+    "data_custody": "All new fixtures, profiles, screenshots, private logs and temporary data under approved G-drive independent-review workspace; child-only LOCALAPPDATA/TEMP/TMP.",
+    "baseline_limit": "Did not repeat the full baseline or 1193 installed population. Earlier known failures and all whole-product/deployment/UX holds remain separate."
+  },
+  "frozen_artifact": {
+    "app_js_sha256": "b10f2a0a5328a089914c07abee589fca31c40aba3e7aae105fab7876d64f4ffd",
+    "mirror_app_js_sha256": "b10f2a0a5328a089914c07abee589fca31c40aba3e7aae105fab7876d64f4ffd",
+    "wheel_sha256": "5b176c1d183efbaae35b60405ad04d0d2890f244fbff6206d920a3d4fe5a9b1a",
+    "source_mirror_wheel_installed_pairs_independently_verified": 91,
+    "canonical_design_assets_independently_verified": 4,
+    "source_snapshots_before_replay": "All nine author manifest entries byte-verified and privately snapshotted",
+    "installed_app_hash_rechecked_after_replay": true,
+    "concurrent_source_change": "Working app.js changed after the frozen-candidate experiments. No claim that later source passed or failed these executions. Installed candidate3 retained original b10f2a... hash; original source snapshot is preserved.",
+    "source_fixture_role": "Raw-LF reconstruction supplies custody comparisons only. Actual browser pages/assets and Nexus imports came from separate installed wheel target, not source-tree UI or static reference."
+  },
+  "independent_replays": [
+    {
+      "scope": "Unchanged author projection harness",
+      "harness": "scripts/management_ux_projection_browser.py",
+      "explicit_assertions": 17,
+      "passed": 17,
+      "captures": 9,
+      "exit_code": 0,
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "private_report_sha256": "0efefc3a46a48ab2e2d837da56000e81dabed98ea8c6f2be9e40a16c9ddd9472"
+    },
+    {
+      "scope": "Unchanged author action harness, including existing canonical control cases",
+      "harness": "scripts/management_ux_action_browser.py",
+      "explicit_assertions": 29,
+      "passed": 29,
+      "captures": 6,
+      "exit_code": 0,
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "private_report_sha256": "67145af34f7cf238be72c13c341901224bc84f846962f2789bc69d114d2d08a2"
+    },
+    {
+      "scope": "Unchanged author empty/unavailable harness",
+      "harness": "scripts/management_ux_empty_browser.py",
+      "explicit_assertions": 3,
+      "passed": 3,
+      "captures": 6,
+      "exit_code": 0,
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "private_report_sha256": "891e24dc7370d67590cd5615e5227b697301f237ab304e44fd89e1fde9949496"
+    },
+    {
+      "scope": "Original pure non-compensatory case-gate tests",
+      "command": "PYTHON -P scripts/safe_pytest.py tests/test_management_ux_projection.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "passed": 10,
+      "failed": 0,
+      "duration_seconds": 0.04,
+      "exit_code": 0,
+      "audit_blocked_events": [],
+      "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning"
+    },
+    {
+      "scope": "Independent contradictory-projection browser negatives",
+      "harness": "scripts/management_ux_stage01_review_browser.py",
+      "explicit_assertions": 9,
+      "passed": 6,
+      "failed": 3,
+      "exit_code": 1,
+      "runtime_mutations": 0,
+      "private_expected_observed_evidence_sha256": "8c3e86d2b7a77e88e79db66168336aa8aaf40dc1347d039e70286fafc8513e37",
+      "input_contract": "Preserve actual authenticated fixture responses and their events, then inject one contradictory or missing projection field at a time. Installed application, actual HTTP origin, rendering, refresh and unchanged CDP guard remain in use.",
+      "startup_fixture_negative": "First independent attempt failed before authentication/assertions with Windows DevToolsActivePort PermissionError. One unchanged isolated rerun reached the expected material assertions; both private outputs retained. No product failure or relaxed readiness/guard claim."
+    }
+  ],
+  "findings": [
+    {
+      "id": "UX-S01-IR1",
+      "severity": "medium within defensive presentation scope",
+      "status": "OBSERVED in actual installed UI under explicitly injected optional envelope metadata; not a canonical-backend defect",
+      "obligation": "S02 / INV03 / INV04",
+      "case": "conflicting_status_envelope_revision_unknown",
+      "expected": "Availability unknown when the presentation's own envelope-revision binding is false",
+      "observed": "availability remains available and both Control and Service status show Available / last request successful while simultaneously displaying Status revision unconfirmed — retained history only; availability unknown.",
+      "source_cause": "servicePresentations computes bound using envelope configuration_revision, but eventBound does not require bound and drives availability.",
+      "contract_limit": "Today's canonical status server does not emit top-level configuration_revision. This counterexample adds that optional field; it is not evidence the backend currently emits a stale/conflicting envelope. The frontend explicitly reads the field and changes evidenceReason, making the observed contradictory label a defensive consistency gap.",
+      "bounded_recommendation": "Use one consistent qualified binding for positive availability and its reason while retaining legitimate historical/storage evidence independently. Do not add backend metadata or remove history merely to satisfy this injected field."
+    },
+    {
+      "id": "UX-S01-IR2",
+      "severity": "medium within missing/conflicting authority presentation scope",
+      "status": "OBSERVED in actual installed UI under fault-injected control projection; no unauthorized backend action demonstrated",
+      "obligation": "S01 / S02 / INV03 / INV04 / INV05",
+      "cases": [
+        "missing_control_runtime_binding_unknown",
+        "unconfigured_control_runtime_binding_unknown"
+      ],
+      "expected": "Missing or unconfigured authoritative runtime binding must not produce a current positive availability claim",
+      "observed": "Control states runtime integration is not bound and all runtime actions are unavailable, but Control and Service status still show Available / last request successful from the retained positive row.",
+      "source_cause": "eventBound checks live/active row observation and controlFresh, but not the recognized top-level runtime_binding used by canonical controlBlocker.",
+      "contract_limit": "runtime_binding is a recognized canonical control field. These tests delete it or change it to unconfigured while preserving genuine earlier row evidence. No claim that the unchanged backend emits such inconsistent combinations. Runtime permissions remain server-plan gated and no action was executed.",
+      "bounded_recommendation": "Fence positive presentation on established configured runtime authority without forking or weakening existing action permission checks. Keep retained Stop independent where actual valid authority supports it."
+    }
+  ],
+  "additional_independent_negatives_that_passed": [
+    "Genuine current fixture request remains positively displayed",
+    "Missing row live admission becomes unknown",
+    "Dry-run execution scope becomes unknown",
+    "Duplicate matching status rows become unknown",
+    "Duplicate service-control rows become unknown",
+    "All independent projection tasks send zero runtime mutations"
+  ],
+  "reviewed_frozen_source_sha256": {
+    "src/nexus/management/static/app.js": "b10f2a0a5328a089914c07abee589fca31c40aba3e7aae105fab7876d64f4ffd",
+    "nexus/management/static/app.js": "b10f2a0a5328a089914c07abee589fca31c40aba3e7aae105fab7876d64f4ffd",
+    "scripts/management_ux_projection_browser.py": "b484cfa00a3bc9309d7ccc797a0b5e74495730899efa1427a89400750fe51027",
+    "scripts/management_ux_action_browser.py": "06ae81a505602a0764a2b029972065b068351740f63da4b339713b8f5587a9b7",
+    "scripts/management_ux_empty_browser.py": "cf4b565713f58869237fe54cb40d0cdfc1614661128eb94229299bd7179e3ca8",
+    "scripts/management_ux_custody.py": "98a7eb56dc676b6c61427e831b29caab445eb7d7b5a7cd35ec40b5c57ed29c5f",
+    "scripts/management_ux_installed_tests.py": "cf34b954eaa77c5dc84dc3ed66d9440c69f2a74f01d9dd35e574417a4c5b4ae6",
+    "scripts/management_ux_oracles.py": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+    "tests/test_management_ux_projection.py": "5c68f57f86bcb24d18f9e680d8b478f19bbc06c76419c60924b063f5ecb7c84a",
+    "scripts/management_ux_stage01_review_browser.py": "8f30701f01c67197cd43db5927957cd58c3d966ac6cafd16a75349cfa68c263f",
+    "scripts/management_diagnostics_browser.py": "7f308b2b4dd03ba1115b5735219eff886034edff2577f69798a54bb0aedd7edf",
+    "scripts/management_control_browser.py": "f09e8601353b29849b3a56732cb70a555d1cc26da613721d03120cc69260501e",
+    "scripts/management_browser_smoke.py": "8fb85d488253717dbfdcb59186f31fff8c2668d87c9c67cb2aa510fb42814b64"
+  },
+  "handoff": {
+    "next": "Originating author reviews the exact input-contract classifications, repairs applicable bounded presentation inconsistencies, preserves original expected/observed negatives and rebuilds a separately identified installed candidate for unchanged independent replay.",
+    "hold": "Do not promote stage 01 or begin stage 02 based only on original author positives or this scoped review.",
+    "remaining": "No full accessibility, actual zoom, human cognitive-effort/usability, broader UX01-UX11 closure, live routing, platform deployment, native-method certification or integrated-product convergence claimed."
+  }
+}

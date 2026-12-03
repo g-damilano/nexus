@@ -1,0 +1,149 @@
+{
+  "results": {
+    "S02_reused_port_no_other_service_success": false,
+    "S02_reused_port_no_old_address": false,
+    "S06_stale_inventory_save_fenced": false,
+    "S06_exact_draft_preserved": true,
+    "S06_stale_new_selection_fenced": false,
+    "S06_inventory_recovery_exact_draft": true,
+    "projection_tasks_zero_runtime_mutations": true
+  },
+  "evidence": {
+    "fresh": {
+      "services": "browser-service\n\neast\n\nhttp://127.0.0.1:19080\n\nConfigured address only \u2014 not an observed running listener\n\nAvailable \u00b7 last observed request\n\nLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: live\n\nDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed\n\n1 explicit endpoint \u00b7 connectivity unverified\n\nCopy configured address\nConfigure\nStart\nStop\nReconnect\n\nControls request a server plan first; qualification or shared-use rules may block execution.",
+      "status": "browser-serviceAvailable \u00b7 last observed requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 11:53:36 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+      "focus": "control-title",
+      "controls": [
+        {
+          "name": "Copy configured address",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Configure",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Start",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Stop",
+          "disabled": true,
+          "title": "No retained runtime intent to stop or reconnect.",
+          "describedby": null
+        },
+        {
+          "name": "Reconnect",
+          "disabled": true,
+          "title": "No retained runtime intent to stop or reconnect.",
+          "describedby": null
+        }
+      ],
+      "saveDisabled": false,
+      "selected": null
+    },
+    "reused_port": {
+      "services": "replacement-service\n\neast\n\nhttp://127.0.0.1:19080\n\nConfigured address only \u2014 not an observed running listener\n\nAvailable \u00b7 last observed request\n\nLifecycle: unknown \u00b7 current admission: inactive \u00b7 execution scope: live\n\nDesired revision: 2 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed\n\n1 explicit endpoint \u00b7 connectivity unverified\n\nCopy configured address\nConfigure\nStart\nStop\nReconnect\n\nControls request a server plan first; qualification or shared-use rules may block execution.",
+      "status": "browser-serviceAvailable \u00b7 last observed requestPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 11:53:36 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.replacement-serviceAvailability unknown \u00b7 no fresh bound requestLifecycle: unknown \u00b7 current admission: inactive \u00b7 execution scope: liveDesired revision: 2 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedHistory storage not reportedHistory unavailable \u2014 no observed intervalSaved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+      "focus": "control-title",
+      "controls": [
+        {
+          "name": "Copy configured address",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Configure",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Start",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Stop",
+          "disabled": true,
+          "title": "No retained runtime intent to stop or reconnect.",
+          "describedby": null
+        },
+        {
+          "name": "Reconnect",
+          "disabled": true,
+          "title": "No retained runtime intent to stop or reconnect.",
+          "describedby": null
+        }
+      ],
+      "saveDisabled": false,
+      "selected": null
+    },
+    "inventory_outage": {
+      "services": "browser-service\n\neast\n\nhttp://127.0.0.1:19080\n\nConfigured address only \u2014 not an observed running listener\n\nAvailable \u00b7 last observed request\n\nLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: live\n\nDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmed\n\n1 explicit endpoint \u00b7 connectivity unverified\n\nCopy configured address\nConfigure\nStart\nStop\nReconnect\n\nControls request a server plan first; qualification or shared-use rules may block execution.",
+      "status": "browser-serviceAvailable \u00b7 last observed requestLifecycle: unknown \u00b7 current admission: active \u00b7 execution scope: liveDesired revision: 1 \u00b7 last applied: none \u00b7 retained: none \u00b7 currently runtime-applied: not confirmedPrivate retained history \u00b7 seven-day eligibility, bounded samplesRecent request observations \u00b7 not uptime03/12/2026, 11:53:36 \u00b7 Request completed \u00b7 saved revision 1Showing 1 of 1 retained samples. Gaps are unknown, not healthy intervals.Last completed live runtime request; not continuous monitoring or uptime.Saved intent is not evidence of availability, an outage, or an intentionally stopped service.",
+      "focus": "editor-title",
+      "controls": [
+        {
+          "name": "Copy configured address",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Configure",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Start",
+          "disabled": false,
+          "title": "",
+          "describedby": null
+        },
+        {
+          "name": "Stop",
+          "disabled": true,
+          "title": "No retained runtime intent to stop or reconnect.",
+          "describedby": null
+        },
+        {
+          "name": "Reconnect",
+          "disabled": true,
+          "title": "No retained runtime intent to stop or reconnect.",
+          "describedby": null
+        }
+      ],
+      "saveDisabled": false,
+      "selected": [
+        "east:alpha"
+      ]
+    },
+    "runtime_requests": [],
+    "configuration": {
+      "host": "127.0.0.1",
+      "port_map": {
+        "19080": "east"
+      },
+      "services": {
+        "19080": {
+          "service_id": "browser-service",
+          "desired_revision": 1,
+          "endpoint_ids": [
+            "east:alpha"
+          ]
+        }
+      }
+    },
+    "synthetic_only": true
+  }
+}

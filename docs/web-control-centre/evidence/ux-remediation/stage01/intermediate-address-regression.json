@@ -1,0 +1,352 @@
+{
+  "results": {
+    "default_no_adapter_controls_disabled": true,
+    "blocked_qualification_no_action": true,
+    "start_plan_action_unknown_availability": true,
+    "account_metadata_failure_retained_stop_reachable": true,
+    "keyboard_escape_cancel_focus_no_action": true,
+    "pending_review_disables_duplicate_actions_and_edits": true,
+    "reconnect_exact_target_impact_confirmed": true,
+    "stale_control_rejected_then_refresh_no_retry": true,
+    "stale_configuration_rejected_then_refresh_no_retry": true,
+    "failed_action_no_retry": true,
+    "lost_success_response_no_retry": true,
+    "expired_session_reauth_no_replay_dirty_draft_retained": true,
+    "last_applied_current_admission_separated": true,
+    "desired_removed_retained_stop_reachable": true,
+    "corrupt_configuration_retained_stop_reachable": true,
+    "configuration_fetch_failure_fresh_control_stop_reachable": true,
+    "S01_confirmed_stopped_summary": true,
+    "S01_pending_comes_from_operation_evidence": true,
+    "S01_saved_only_not_applied_summary": true,
+    "S01_saved_only_bound_configured_address_preserved": false,
+    "S03_mismatching_plan_target_no_action": true,
+    "S03_mismatching_plan_service_id_no_action": true,
+    "S03_mismatching_plan_action_no_action": true,
+    "S03_mismatching_plan_control_revision_no_action": true,
+    "S01_cleanup_summary_explicit": true,
+    "S04_S06_independent_read_failures_retained_stop": true,
+    "S07_keyboard_cancel_retained_stop_focus": true
+  },
+  "requests": [
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 409
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "reconnect",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 409
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 503
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200,
+      "delivered_status": 502
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 401
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "start",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/plan",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": false,
+      "status": 200
+    },
+    {
+      "path": "/api/service-control/action",
+      "action": "stop",
+      "service_id": "browser-service",
+      "impact_acknowledged": true,
+      "status": 200
+    }
+  ],
+  "adapter_calls": [
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "start",
+      "service_id": "browser-service"
+    },
+    {
+      "action": "stop",
+      "service_id": "browser-service"
+    }
+  ],
+  "synthetic_only": true
+}
