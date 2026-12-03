@@ -1,0 +1,123 @@
+{
+  "round": 21,
+  "role": "separate-session independent functional reviewer",
+  "parent_checkpoint": "0a4f07fcfc379b0fe2c5dad8f8689706cc72f22e",
+  "branch": "feature/web-control-centre-v01",
+  "authorship": "Reviewer authored tests/test_history_process_review.py; producer owns production correction and actual separate-process execution.",
+  "authority": {
+    "directive_sha256": "8e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7",
+    "directive_custody": "Authorized private local recovery; exact pinned hash verified. No private source published.",
+    "native_authority": "Recovered original RVR_CALR and CALR_ROUTE file hashes independently checked against method-authority-recovery.md. Current/complete native authority remains unresolved; this is bounded counterexample review, not native method certification."
+  },
+  "scope": "Offline safe_pytest against packaged src; synthetic private files only. No worker launcher execution, application listener, external socket, browser, VPN, Linux, service or deployment qualification.",
+  "fixture_side_effect": "Existing application logging appended to tracked nexus_debug.log and nexus_info.log during offline fixture execution. Reviewer did not edit, stage, revert or publish those logs; producer must keep private logs out of publication.",
+  "test_population": 29,
+  "replay_command": ".venv/Scripts/python.exe scripts/safe_pytest.py tests/test_history_process_review.py -q",
+  "baseline": {
+    "production_sha256": "5cdb01930e8b5a2526dd2d389e173b8fa4f6861b2a3c5e6a3b5f6e61706071b4",
+    "launcher_sha256": "2969ff3aae813fcbc97062c4e9be739b0f788a6b7655347695826dabebb7e5d5",
+    "safe_pytest_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "review_tests_sha256": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d",
+    "passed": 21,
+    "failed": 8,
+    "errors": 0,
+    "skipped": 0,
+    "blocked_guard_events": [],
+    "finding": "A single canonical generated .restore-hex32 file blocks preview even with a valid backup. Eight repair/CAS/preservation tests stop at this existing production hold. Unsafe/ambiguous file holds and all nine exact worker-command mutation cases pass.",
+    "private_evidence": "Approved Temp/opencode/round21-independent-review/baseline2-hashes.json, baseline2.xml, baseline2.log",
+    "retained_initial_probe": "before-hashes.json, before.xml, before.log retain the earlier 12 pass / 17 fail run. Nine additional failures were review setup using venv executable after concurrent producer change to explicit base Python; review setup corrected to command()[0], with all rejection assertions retained. This is not a production regression."
+  },
+  "coverage": [
+    "Canonical scratch alone and with one history pending: preview counts, no preview mutation, exact encrypted evidence, no scratch adoption, canonical config/identity/key unchanged.",
+    "Malformed length, alphabet, case, suffix and legacy restore names; multiple restores; multiple history pending.",
+    "Canonical-named directory, hardlink and oversized file remain held.",
+    "Changed bytes, replacement inode, added pending and removed pending invalidate the single-use preview before archive/replacement.",
+    "Archive write or sync failure prevents installation and scratch unlink.",
+    "Exact executable, argv, argument order/count, script, cwd, environment and Windows command-line string matching."
+  ],
+  "post_correction": {
+    "status": "NOT_RUN",
+    "next_action": "Await producer bounded correction, snapshot exact source/harness hashes again, replay same 29 assertions unchanged.",
+    "historical_record": "This was the pre-correction pending state; subsequent results are appended below."
+  },
+  "post_correction_replays": [
+    {
+      "date": "2026-12-03",
+      "status": "PASS_SCOPED",
+      "python": "3.12.10; repository .venv/Scripts/python.exe",
+      "population": 29,
+      "passed": 29,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "blocked_guard_events": [],
+      "production_sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+      "launcher_sha256": "0f590ec20e15691f45c5de20de7336ea999b1e850a7359f8c9ac6ff1e4101168",
+      "review_tests_sha256": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d",
+      "tests_unchanged_from_baseline2": true,
+      "observation": "All original assertions pass, including exact encrypted scratch preservation and unsafe-file/CAS/failure counterexamples. The shell wrapper reported exit 1 after PowerShell classified pytest-asyncio deprecation output as a native error; JUnit records 29 passed. An explicit Python exit-code confirmation follows.",
+      "private_evidence": "Approved Temp/opencode/round21-independent-review/corrected-before-hashes.json, corrected.xml, corrected.log"
+    },
+    {
+      "date": "2026-12-03",
+      "purpose": "Resolve shell-wrapper ambiguity by recording Python LASTEXITCODE explicitly; not convergence credit.",
+      "status": "PASS_SCOPED",
+      "population": 29,
+      "passed": 29,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "python_exit_code": 0,
+      "blocked_guard_events": [],
+      "before_after_hashes_equal": true,
+      "production_sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+      "launcher_sha256": "2452a867cca865aa352bdb0b3ee85ce675896606c4f39cbecb988250d0ca2b9c",
+      "safe_pytest_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "review_tests_sha256": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d",
+      "tests_unchanged_from_baseline2": true,
+      "private_evidence": "Approved Temp/opencode/round21-independent-review/exit-confirmation-before-hashes.json, exit-confirmation-after-hashes.json, exit-confirmation.xml, exit-confirmation.stdout, exit-confirmation.stderr, python-exit-code.txt",
+      "static_harness_followup": "Producer now also asserts each normal result pid equals child.pid. Actual separate-process replay remains producer evidence, not independently executed here.",
+      "publication_frontier": "Historical root mirror remains baseline SHA-256 5cdb01930e8b5a2526dd2d389e173b8fa4f6861b2a3c5e6a3b5f6e61706071b4 at this replay. Producer must restore mirror equality before publication; reviewer has no authority to edit it."
+    }
+  ],
+  "producer_harness_review": [
+    {
+      "status": "CORRECTED_STATIC_REVIEW_ONLY",
+      "location": "scripts/management_history_process.py probe incident assertion",
+      "finding": "state != open is weaker than the requested coverage_lost contract: an incorrectly resolved incident would pass. Require coverage_lost and unresolved resolved_at for the seeded failed observation, and require nonempty history/incidents when samples are expected.",
+      "evidence_type": "Static source observation; no producer process run independently executed.",
+      "correction": "Producer now asserts coverage_lost and resolved_at is None, and compares authenticated archive evidence digests in fresh workers. Frozen worker copy and per-result harness hashes address concurrent source drift; actual frozen run remains producer evidence."
+    }
+  ],
+  "final_static_followups": [
+    {
+      "date": "2026-12-03",
+      "status": "PASS_SCOPED_STATIC",
+      "scope": "Only the requested nonempty-incident and process-identity acceptance changes; source mirror equality rechecked. No additional execution.",
+      "hashes": {
+        "src/nexus/management/history_recovery.py": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+        "nexus/management/history_recovery.py": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+        "scripts/management_history_process.py": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+        "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+        "tests/test_history_process_review.py": "4aa26adbacd12ec2550c950a0e5eccf57a560c474953791d91b0df6b69ec863d"
+      },
+      "observations": [
+        "probe now requires nonempty incidents whenever seeded failed-request history exists, then requires every incident to be coverage_lost with resolved_at None. Parent checks exact nonzero sample populations for expected-history cases. Empty incidents can no longer vacuously satisfy the intended failed-observation contract.",
+        "Removing global PID uniqueness is correct: exited process PIDs may be reused. Each start creates a new Popen handle; paused checkpoints compare their reported PID with that handle; normal rows require handle PID equality and worker PID distinct from the parent. Hash-bound owned worker copy and exact command/environment/cwd admission remain.",
+        "workers.instance is assigned during finish, so it is technically a completion ordinal rather than a launch ordinal. Identity is bound by the Popen handle and handshake, not this ordinal; this naming detail is nonblocking.",
+        "Canonical configuration/identity/key comparison now also occurs after guided recovery.",
+        "The production source is unchanged from the independently passing 29-case replay. Mirror equality is now independently confirmed; earlier stale-mirror observations remain historical."
+      ],
+      "material_findings": [],
+      "producer_results": "Producer reports completed pre-strengthening frozen process/wheel/installed/browser evidence and an in-progress final strengthened replay. Reviewer did not execute or independently verify these producer populations; no new execution credit is claimed.",
+      "decision": "No further 29-case replay needed for these static harness-only changes. Existing independent 29/29 result applies to its recorded source and launcher hashes only; final launcher execution belongs to the producer.",
+      "limits": "No actual worker launches, sockets, browser, VPN, Linux, service, deployment, remote publication or acceptance performed by this followup. G00, G16, full G17 and platform/whole-product holds remain as recorded."
+    }
+  ],
+  "holds": {
+    "G00": "HOLD: complete/current native authority unresolved",
+    "G16": "HOLD: reviewer did not commit, publish or verify remote readback; producer owns integration",
+    "G17": "HOLD: full continuity not established by scoped offline replay",
+    "platform_and_whole_product": "HOLD; no subjective usability or human acceptance inferred"
+  }
+}

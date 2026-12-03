@@ -1,0 +1,222 @@
+{
+  "platform": "win32",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "scenarios": [
+    {
+      "checkpoint": "snapshot_partial",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 81668,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart"
+        ],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 0,
+        "stale_review_rejected": null,
+        "session_revoked": null
+      }
+    },
+    {
+      "checkpoint": "snapshot_pending",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 70488,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart"
+        ],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 0,
+        "stale_review_rejected": null,
+        "session_revoked": null
+      }
+    },
+    {
+      "checkpoint": "snapshot_replaced",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 62416,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 2,
+        "incident_states": [
+          "coverage_lost",
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "observation_gap",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 0,
+        "stale_review_rejected": null,
+        "session_revoked": null
+      }
+    },
+    {
+      "checkpoint": "repair_archive",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 40444,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 0,
+        "incident_states": [],
+        "gaps": [],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 1,
+        "stale_review_rejected": true,
+        "session_revoked": true
+      }
+    }
+  ],
+  "workers": [
+    {
+      "pid": 83488,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 82288,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 81668,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 65148,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 66044,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 35644,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 73276,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 70488,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 79684,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 34872,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 66512,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 58764,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 62416,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 86060,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 72140,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 68892,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 40444,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 4340,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 86292,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 31172,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 55908,
+      "exit": 0,
+      "deliberately_killed": false
+    }
+  ],
+  "guard_events": [],
+  "synthetic_observations": true,
+  "scope": "Separate owned Python processes; forced termination at instrumented file boundaries; no listener, network, VPN or runtime start",
+  "limits": "Not power loss, kernel crash, Linux certification, full installation or independent live evidence",
+  "outcome": "FAIL",
+  "failure_checkpoint": "repair_temporary",
+  "failure_type": "AssertionError",
+  "qualification": "Pre-freeze fixture only: source was edited while workers started, so no exact-input qualification. Retained to explain the immutable worker-copy correction."
+}

@@ -1,0 +1,348 @@
+{
+  "platform": "win32",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+  "immutable_worker_copy": true,
+  "scenarios": [
+    {
+      "checkpoint": "snapshot_partial",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 39768,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart"
+        ],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": null,
+        "session_revoked": null
+      },
+      "guided_recovery": {
+        "pid": 72572,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "eacc209231cd8c138ece6874e5cad765daa681557b21ef6d1a8628754b456d60",
+            "pending": {
+              ".history-abeb230efe0e058ea17099f377ec7ad4": "01e30304f4629eb41daeb46fe7510f456b41dfdc1b27ef7d78b5b72d9a1b9ef1"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      }
+    },
+    {
+      "checkpoint": "snapshot_pending",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 24020,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart"
+        ],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": null,
+        "session_revoked": null
+      },
+      "guided_recovery": {
+        "pid": 86584,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "66019dcc8291ee4c9ea6ab770f719bca5ff9a835404926a19af27b2fddf1f07d",
+            "pending": {
+              ".history-5616dc6c936bbfe89bc59782eb251bca": "b9ec39facf3bceb8cc32b02c989fe654b9b150e49e8ed4c9e90c4cf872f6f921"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      }
+    },
+    {
+      "checkpoint": "snapshot_replaced",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 38844,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 2,
+        "incident_states": [
+          "coverage_lost",
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "observation_gap",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": null,
+        "session_revoked": null
+      },
+      "guided_recovery": null
+    },
+    {
+      "checkpoint": "repair_archive",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 16736,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 0,
+        "incident_states": [],
+        "gaps": [],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "guided_recovery": {
+        "pid": 63588,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "ebc292ff34853e269960edaa81c206785a1536d60843cb1e514acb626bb762d8",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 2,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          },
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      }
+    }
+  ],
+  "workers": [
+    {
+      "pid": 81288,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 58184,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 39768,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 62308,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 72572,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 80332,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 83556,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 24020,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 54416,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 86584,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 16916,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 3980,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 38844,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 56820,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 80576,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 66424,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 16736,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 41980,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 63588,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 14840,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 80568,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 78004,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 84568,
+      "exit": 0,
+      "deliberately_killed": false
+    }
+  ],
+  "guard_events": [],
+  "synthetic_observations": true,
+  "scope": "Separate owned Python processes; forced termination at instrumented file boundaries; no listener, network, VPN or runtime start",
+  "limits": "Not power loss, kernel crash, Linux certification, full installation or independent live evidence",
+  "outcome": "FAIL",
+  "failure_checkpoint": "repair_temporary",
+  "failure_type": "AssertionError"
+}

@@ -1,0 +1,190 @@
+{
+  "synthetic_only": true,
+  "scenarios": {
+    "actual_encrypted_browser_download": true,
+    "invalid_upload_rejected_no_repair": true,
+    "keyboard_cancel_no_confirmation_focus_restored": true,
+    "stale_configuration_preview_rejected": true,
+    "corrupt_evidence_preserved_and_only_historical_state_restored": true,
+    "lost_success_response_no_automatic_retry": true,
+    "expired_session_reauth_clears_upload_and_never_replays": true,
+    "no_runtime_activation_or_configuration_restore": true,
+    "full_archive_capacity_blocks_repair_without_rotation": true,
+    "actual_encrypted_evidence_download_never_removes_archive": true,
+    "explicit_archive_cancel_keeps_evidence_and_returns_focus": true,
+    "same_bytes_replacement_invalidates_deletion_preview": true,
+    "only_explicit_selected_local_archive_removed": true,
+    "guided_repair_resumes_after_explicit_capacity_recovery": true,
+    "uncertain_archive_removal_refreshes_without_replay": true
+  },
+  "captures": [
+    {
+      "name": "360x800-repair-preview",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-repair-preview",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-repair-preview",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-historical-repair-complete",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-historical-repair-complete",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-historical-repair-complete",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-uncertain-repair-response",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-uncertain-repair-response",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-uncertain-repair-response",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-archive-removal-review",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-archive-removal-review",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-archive-removal-review",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-archive-capacity-freed",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-archive-capacity-freed",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-archive-capacity-freed",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "360x800-archive-removal-uncertain",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "768x1024-archive-removal-uncertain",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-archive-removal-uncertain",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.38",
+    "revision": "@bd978cc8489e498e709a40f55b1037e521b5a22d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "guard_events": [],
+  "blocked_page_requests": 0,
+  "page_errors": 0,
+  "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+  "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+  "asset_sha256": {
+    "app.js": "927f954a6b3067129050835c7da75f79aee5ae146f41ef97d4db4d18028c02ce",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "61990847abc2bf0dea5144a4adef496f979d6fc7680a069fb831e6b6595187af",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "frozen_tree": "71d87e1d62444535f0a4c12e73e68fad6e442866",
+  "captures_sha256": {
+    "1440x900-archive-capacity-freed-full.png": "43bec3c8da839121b5226648990a0297159384c61809adf9fae3d4d91c6e4603",
+    "1440x900-archive-capacity-freed.png": "178f8a4c85ebe769564484f2b78c26109db71e06e08a715c19a8695bce495a18",
+    "1440x900-archive-removal-review-full.png": "49f6bbf957d36e28b6b35497f4ec071a58bbe304e7b385e252b4fd2f439317a6",
+    "1440x900-archive-removal-review.png": "c0ef61b7391f2d6c3df1aa09bf6a228a946b2a850ab658a9fa3a9688b54c8b01",
+    "1440x900-archive-removal-uncertain-full.png": "a549a0133f86e7af9bdfa313a42aad2a5c87533751ee6cdcf64794ae312b9770",
+    "1440x900-archive-removal-uncertain.png": "579bef1d64921fd3c23fc00ec893b0947dda3a3077fac28806b1ce7c4aa0d261",
+    "1440x900-historical-repair-complete-full.png": "e3c78ccb881151614ea213ae8d254cb9eaba9792a08b27283b454f7ad3ca00d5",
+    "1440x900-historical-repair-complete.png": "ed7359b5515f6b5f64aefcb339efc99da89c57cffbf21c8f6dc948b87fb067c5",
+    "1440x900-repair-preview-full.png": "e5f5d779eef399da5e854cb63a88d1be8489584c4b906c139bbbf120d71c5f7a",
+    "1440x900-repair-preview.png": "c20e2a081642bcb82096215db7981e07b1ad571de106b60625fee23dc4b3407d",
+    "1440x900-uncertain-repair-response-full.png": "0d65039bd78c3bf6e6aa96b02f64b80676351d46ecf32825103c3f8be9e9a17a",
+    "1440x900-uncertain-repair-response.png": "ed7359b5515f6b5f64aefcb339efc99da89c57cffbf21c8f6dc948b87fb067c5",
+    "360x800-archive-capacity-freed-full.png": "656dd216c18515ed19b107823932b663dfe1f47bebd4aad835c97ac19226f30d",
+    "360x800-archive-capacity-freed.png": "3de1e6b9af5ecdb8d8c553a0b7254e867f18fbd2f126a3be1b7cb302bcaef64b",
+    "360x800-archive-removal-review-full.png": "2405ecf148ed618cf2fb9a6fd9b5238c0f349b519ec2184d1198d54a05618dfb",
+    "360x800-archive-removal-review.png": "dc5e164a049ac510c589611aa8157d4acb3849b46650470c77f42e9a0ebe4cfc",
+    "360x800-archive-removal-uncertain-full.png": "7d98f26e4281e0008c23077a9106e9e90da81ccaa1ed81422f67c797e7ed6e8d",
+    "360x800-archive-removal-uncertain.png": "276ce899331db5341040c0250d6fbb0f25bc313168f76fdae6886fe22ee20d4f",
+    "360x800-historical-repair-complete-full.png": "f768a4b8321becd4824e5314743d7765b47fc925e3524f14d89b83b11337db8b",
+    "360x800-historical-repair-complete.png": "6cd2c4166f53bed8c478490f7e88b2603e73aba337742e7028b77abee9335233",
+    "360x800-repair-preview-full.png": "61f183679ce66ef7cac98f9fcd6471d65bf1dda5bac9c618348020024c06a2d3",
+    "360x800-repair-preview.png": "6cd7f348988e75700bd6aea116dfa64e9c6e4c9c681e30945b822c73221220d4",
+    "360x800-uncertain-repair-response-full.png": "eb9fdd25e671657867f69ca7223e62576d3118aa73a88f7ffcdc7d682cbe672f",
+    "360x800-uncertain-repair-response.png": "d95f697ffc5ec6d34b3099ccb8db90ff48e60af3f3120516b6aed3b55637c710",
+    "768x1024-archive-capacity-freed-full.png": "17cf3b2190be35b234b3e34fc6f346c0810412d4679745a342d9a449346c0779",
+    "768x1024-archive-capacity-freed.png": "61a5983b8f01b985e84073f78c173d3f4ec1752bfaf063963369320c553a20ce",
+    "768x1024-archive-removal-review-full.png": "ff0c1b60ce4e760128c1070874b19d7b0920c795b5ddbbf78c39601d65b8efb0",
+    "768x1024-archive-removal-review.png": "44e4efabf163b9907d5dfcf6e5e85cef5fe1e3749ca71b0d757136478aaa5eed",
+    "768x1024-archive-removal-uncertain-full.png": "758f3d2bb0e38d0e6d2e836241e3f2a514806ce6ac70eb7bc70af5d74f0705e9",
+    "768x1024-archive-removal-uncertain.png": "373e7f16da5cdbb16913e9c58ad04e96a74eb6ee5e960f8489ec4c2c0bba93ac",
+    "768x1024-historical-repair-complete-full.png": "66c7f4a75c4318bb5ac1b4950e9a555fa1b75a273c020e602bb4bc574b152279",
+    "768x1024-historical-repair-complete.png": "283d461f35e58e0b98f3363e05b369a3cd59992bad01e46458cc8658511fbac1",
+    "768x1024-repair-preview-full.png": "76c5112910ad1995ded75d53ec6f95373400d9c60325535444c06e75f6843545",
+    "768x1024-repair-preview.png": "c5301183760a53e36a283da7836f68e9ac4095f85641ba6dd407cf72ffdd3b97",
+    "768x1024-uncertain-repair-response-full.png": "82e72847eb4ae60e0500b94e63a9da4b153625dabc4ab638b84d60ab4f1d1e7e",
+    "768x1024-uncertain-repair-response.png": "46442db909068ff2939b561b426a904a2120463297e703a852724c7c28296d8f"
+  }
+}

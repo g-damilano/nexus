@@ -1,0 +1,19 @@
+{
+  "platform": "win32",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "scenarios": [],
+  "workers": [
+    {
+      "pid": 67496,
+      "exit": 0,
+      "deliberately_killed": false
+    }
+  ],
+  "guard_events": [],
+  "synthetic_observations": true,
+  "scope": "Separate owned Python processes; forced termination at instrumented file boundaries; no listener, network, VPN or runtime start",
+  "limits": "Not power loss, kernel crash, Linux certification, full installation or independent live evidence",
+  "outcome": "FAIL",
+  "failure_checkpoint": "snapshot_partial",
+  "failure_type": "AssertionError"
+}

@@ -1,0 +1,744 @@
+{
+  "platform": "win32",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+  "immutable_worker_copy": true,
+  "scenarios": [
+    {
+      "checkpoint": "snapshot_partial",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 38708,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart"
+        ],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": null,
+        "session_revoked": null
+      },
+      "guided_recovery": {
+        "pid": 11220,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "4a69c32b6f7bc53f478733ba3f5e74ee3fd183986a0a75159e4a8338aca29e6b",
+            "pending": {
+              ".history-6d3f3f2d23c0e408bbf59d0847560b49": "846f7a06e6b7472fb3b8ccf9bed0b84f40d4369c9830a0e9e89b4cd6cd13497e"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "snapshot_pending",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 54016,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart"
+        ],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": null,
+        "session_revoked": null
+      },
+      "guided_recovery": {
+        "pid": 72792,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "718118cfb167103fde6387b00f313b94be941f82263685bee0b932dfd6a31732",
+            "pending": {
+              ".history-8bbe15ec748a87ebd1b7e89e5184fda0": "7782b0ac14cdcf0fe046848d6a4d131ced5293a5b7f8754125990188efa273eb"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "snapshot_replaced",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 84584,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 2,
+        "incident_states": [
+          "coverage_lost",
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "observation_gap",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": null,
+        "session_revoked": null
+      },
+      "guided_recovery": null,
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "repair_archive",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 82232,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 0,
+        "incident_states": [],
+        "gaps": [],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "guided_recovery": {
+        "pid": 62340,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 2,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          },
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "repair_temporary",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 73932,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 0,
+        "incident_states": [],
+        "gaps": [],
+        "pending": 1,
+        "restore_pending": 1,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "guided_recovery": {
+        "pid": 13836,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 2,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade",
+              ".restore-0192568bd21fd1df85c7b1713529f66b": "641239de1d33255326e550631bc04081f117d7606c32412679dfd7c8e846f634"
+            }
+          },
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "repair_replaced",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 28144,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "unavailable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 1,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "guided_recovery": {
+        "pid": 22604,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 2,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          },
+          {
+            "main": "1aa75802a027e71f022e81e0aab715659d71f189203b7d928cba59e6868145cb",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "repair_pending_removed",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 15340,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 1,
+        "evidence_hashes": [
+          {
+            "main": "4386d2232b6f2aaa478f50abfc3a9e5d245197d25acda71b4881bee17582010f",
+            "pending": {
+              ".history-interrupted": "6fc92c3929eea048150f0aff5018d797f899047836e1bef9f4c16a18a71f0ade"
+            }
+          }
+        ],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "guided_recovery": null,
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "archive_removed",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 40088,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "history_restore",
+          "restart",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "guided_recovery": null,
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "review",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 55692,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 1,
+        "incident_states": [
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": true,
+        "session_revoked": true
+      },
+      "guided_recovery": null,
+      "canonical_preserved": true
+    },
+    {
+      "checkpoint": "writer",
+      "outcome": "PASS",
+      "restarted": {
+        "pid": 42548,
+        "mode": "probe",
+        "installed_imports": true,
+        "dependencies": true,
+        "guard_events": [],
+        "harness_sha256": "e15854cdb8eca7650a2a948bc92ef741836b981ba274d68b15c5839f25305ae4",
+        "history_storage": "durable",
+        "availability": "unknown",
+        "samples": 2,
+        "incident_states": [
+          "coverage_lost",
+          "coverage_lost"
+        ],
+        "gaps": [
+          "restart",
+          "restart",
+          "observation_gap",
+          "restart"
+        ],
+        "pending": 0,
+        "restore_pending": 0,
+        "archives": 0,
+        "evidence_hashes": [],
+        "stale_review_rejected": null,
+        "session_revoked": null
+      },
+      "guided_recovery": null,
+      "canonical_preserved": true
+    }
+  ],
+  "workers": [
+    {
+      "pid": 71292,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 76744,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 38708,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 58044,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 11220,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 8868,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 64532,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 54016,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 37984,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 72792,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 32752,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 70752,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 84584,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 22348,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 27756,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 76840,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 82232,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 76048,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 62340,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 82020,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 58504,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 78740,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 73932,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 69020,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 13836,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 82372,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 83576,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 83172,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 28144,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 58492,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 22604,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 41944,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 72344,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 74604,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 15340,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 76860,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 76424,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 86308,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 48748,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 40088,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 80236,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 29680,
+      "exit": 1,
+      "deliberately_killed": true
+    },
+    {
+      "pid": 55692,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 65836,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 84548,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 34272,
+      "exit": 0,
+      "deliberately_killed": false
+    },
+    {
+      "pid": 42548,
+      "exit": 0,
+      "deliberately_killed": false
+    }
+  ],
+  "guard_events": [],
+  "synthetic_observations": true,
+  "scope": "Separate owned Python processes; forced termination at instrumented file boundaries; no listener, network, VPN or runtime start",
+  "limits": "Not power loss, kernel crash, Linux certification, full installation or independent live evidence",
+  "outcome": "PASS",
+  "frozen_tree": "2b338148e9fcbbd3f025df02a97bc05b27bd40c5"
+}

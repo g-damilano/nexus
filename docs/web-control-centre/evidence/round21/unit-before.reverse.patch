@@ -1,0 +1,13 @@
+--- a/tests/test_history_process.py
++++ b/tests/test_history_process.py
+@@ -9 +9 @@
+-from scripts.management_history_process import command, approved_launch, MODES, STOPS, WORKER_PYTHON
++from scripts.management_history_process import command, approved_launch, MODES, STOPS
+@@ -18,2 +18,2 @@
+-    assert value[:3] == [WORKER_PYTHON, "-P", "-S"]
+-    assert Path(value[3]).name == "management_history_process.py"
++    assert value[:2] == [sys.executable, "-P"]
++    assert Path(value[2]).name == "management_history_process.py"
+@@ -27 +27 @@
+-    values = [WORKER_PYTHON, expected.copy(), str(tmp_path), env.copy()]
++    values = [sys.executable, expected.copy(), str(tmp_path), env.copy()]

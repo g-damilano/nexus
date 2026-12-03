@@ -1,0 +1,23 @@
+--- a/scripts/management_history_process.py
++++ b/scripts/management_history_process.py
+@@ -206,2 +205,0 @@
+-        if projection["history"]:  # Every seeded observation is a failed request.
+-            assert projection["incidents"]
+@@ -269,3 +266,0 @@
+-        workers.append(dict(instance=len(workers)+1, pid=child.pid,
+-                            exit=child.returncode, deliberately_killed=killed))
+-        active.remove(child)
+@@ -279,2 +273,0 @@
+-            assert row["pid"] == child.pid
+-            assert row["pid"] != os.getpid()
+@@ -282,0 +276,2 @@
++        workers.append(dict(pid=child.pid, exit=child.returncode, deliberately_killed=killed))
++        active.remove(child)
+@@ -362 +356,0 @@
+-            assert canonical(case) == protected
+@@ -364,3 +358,2 @@
+-                                           guided_recovery=recovered, canonical_preserved=True))
+-        # OSes may reuse a PID after exit. Each launch/handle/handshake is bound
+-        # independently; global PID uniqueness is not a valid acceptance metric.
++                                           guided_recovery=recovered))
++        assert len({w["pid"] for w in workers}) == len(workers)

@@ -10,6 +10,7 @@ import hmac
 import json
 import math
 import os
+import re
 import secrets
 import time
 
@@ -90,10 +91,14 @@ class HistoryRecovery:
         self._check_installation()
         main = self.store._read()
         pending = sorted(self.store.directory.glob(".history-*"))
-        if len(pending) > 1 or any(self.store.directory.glob(".restore-*")):
+        restores = sorted(self.store.directory.glob(".restore-*"))
+        if (len(pending) > 1 or len(restores) > 1
+                or any(not re.fullmatch(r"\.restore-[0-9a-f]{32}", path.name) for path in restores)):
             raise ControlError(409, "history_evidence_requires_manual_custody")
         files = []
-        for path in pending:
+        # A generated scratch file can survive process termination. Never adopt
+        # its contents: bind and preserve its exact bytes before explicit repair.
+        for path in pending + restores:
             raw = self.store._read_file(path, self.store.MAX_BYTES)
             if raw is None:
                 raise ControlError(409, "history_changed")

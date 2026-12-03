@@ -1,0 +1,100 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+FF............FFFFFF.........                                            [100%]
+================================== FAILURES ===================================
+_______ test_review_exact_scratch_bytes_are_archived_not_adopted[False] _______
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:40: in test_review_exact_scratch_bytes_are_archived_not_adopted
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+_______ test_review_exact_scratch_bytes_are_archived_not_adopted[True] ________
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:40: in test_review_exact_scratch_bytes_are_archived_not_adopted
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+_____ test_review_pending_identity_is_bound_to_single_use_preview[bytes] ______
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:112: in test_review_pending_identity_is_bound_to_single_use_preview
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+_____ test_review_pending_identity_is_bound_to_single_use_preview[inode] ______
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:112: in test_review_pending_identity_is_bound_to_single_use_preview
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+_____ test_review_pending_identity_is_bound_to_single_use_preview[added] ______
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:112: in test_review_pending_identity_is_bound_to_single_use_preview
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+____ test_review_pending_identity_is_bound_to_single_use_preview[removed] _____
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:112: in test_review_pending_identity_is_bound_to_single_use_preview
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+__ test_review_failed_preservation_never_installs_or_unlinks[archive_write] ___
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:144: in test_review_failed_preservation_never_installs_or_unlinks
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+___ test_review_failed_preservation_never_installs_or_unlinks[archive_sync] ___
+..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py:144: in test_review_failed_preservation_never_installs_or_unlinks
+    review = d.recovery.preview(backup, "reviewer")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:142: in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+..\round21-review-negative-3qjbdzf8\src\nexus\management\history_recovery.py:94: in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+E   nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
+=========================== short test summary info ===========================
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_exact_scratch_bytes_are_archived_not_adopted[False]
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_exact_scratch_bytes_are_archived_not_adopted[True]
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_pending_identity_is_bound_to_single_use_preview[bytes]
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_pending_identity_is_bound_to_single_use_preview[inode]
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_pending_identity_is_bound_to_single_use_preview[added]
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_pending_identity_is_bound_to_single_use_preview[removed]
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_failed_preservation_never_installs_or_unlinks[archive_write]
+FAILED ..\round21-review-negative-3qjbdzf8\tests\test_history_process_review.py::test_review_failed_preservation_never_installs_or_unlinks[archive_sync]
+8 failed, 21 passed in 17.97s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

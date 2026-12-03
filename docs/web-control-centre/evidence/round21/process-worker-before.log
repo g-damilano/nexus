@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<private-process>\worker.py", line 386, in <module>
+    worker(args) if args.worker else run(args.installed)
+    ^^^^^^^^^^^^
+  File "<private-process>\worker.py", line 175, in worker
+    preview = recovery.preview(json.loads(backup_path.read_bytes()), "fixture-operator")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<private-test>\nexus-round20-installed-kzcznhir\nexus\management\history_recovery.py", line 142, in preview
+    main, files, fingerprint, used = self._snapshot()
+                                     ^^^^^^^^^^^^^^^^
+  File "<private-test>\nexus-round20-installed-kzcznhir\nexus\management\history_recovery.py", line 94, in _snapshot
+    raise ControlError(409, "history_evidence_requires_manual_custody")
+nexus.management.service_control.ControlError: history_evidence_requires_manual_custody
