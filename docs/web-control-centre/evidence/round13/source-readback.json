@@ -1,0 +1,158 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "commit": "8884513fec4e727dbab322d272702a7be6be509f",
+  "parent": "2c7964ddb571f8c1352b948e2a9119fd00e6b147",
+  "changed_paths": [
+    {
+      "path": "docs/web-control-centre/INDEX.md",
+      "blob": "c977c44211cf541d03e90bcd71aa267df8099227",
+      "sha256": "cdb39f75e966b17a127e8b6141b8f16fb69e6131cfc622d6c6d15d13bf3698b0",
+      "bytes": 8522,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/baseline.log",
+      "blob": "98a132502f7fec5128ba46ac440b4885bd75c3be",
+      "sha256": "a08809a22c88eb74bbe840a0935ec58e86fb45f5f6d34cc3b3c904b507b92d2e",
+      "bytes": 1197,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/candidate-before.reverse.patch",
+      "blob": "d400898b6dfcb2bee9c855506b50a24d0460b49a",
+      "sha256": "3fc462e986a5c20b99f4c7088fc98a0aae3cee927665ac3019784ef48d3de5a4",
+      "bytes": 5651,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/counterexample-reconstruction.json",
+      "blob": "f0c5f557b8402fd2208148941bba86956dd3f954",
+      "sha256": "cd77b2f70553e90b5e1a806cd22fe0052fb76b35fe2e38c911adbf4cc5723343",
+      "bytes": 831,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/counterexample-source.json",
+      "blob": "d72dce255443a5d713807baa0ce0b24560f0020e",
+      "sha256": "3442c58cfd9836af77bf9a5a0ecc0e788c0d6f6fefa6e7e70c73737a13d180ce",
+      "bytes": 230,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/counterexamples-before.log",
+      "blob": "56fa138267a183e6d63de9adbdffa717c69d5936",
+      "sha256": "d7c067a128d808846ed4e2f3634c87d44265dfe87fa4aa1b0354108f235ad028",
+      "bytes": 5515,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/final-installed.log",
+      "blob": "d69ed78fb20fe96895d3d1456e91a6e21a328ff5",
+      "sha256": "7c1824cb849af5c1d2519fffbde4df1bb77d9fbd63f52f5df0f010e6a72a6970",
+      "bytes": 1693,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/final-package.json",
+      "blob": "1fe12ae262adf1e013a20c14229b266dafbc786c",
+      "sha256": "db57b630fb174ede08b7b0cb0e5d2f6513cef515c015835b235dc46edbb7acbe",
+      "bytes": 2197,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/final-population.json",
+      "blob": "ccaad065120a288c1e62b54fad5bc2679450cf13",
+      "sha256": "ddfb0b55658d72d70a2240107ba0ac452396140c82e1543c369aba056f2dbfe3",
+      "bytes": 180478,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/final-regression.log",
+      "blob": "12b42d0d9b039602bdf5dff97c68333985415fd7",
+      "sha256": "efd9568aa03ad84311c2b991cf5d062a547e4b2191275a37f08d8fc969c6b096",
+      "bytes": 4285,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/review-before.reverse.patch",
+      "blob": "a80cd728573ffd17473e35a2230783adf73bbbaf",
+      "sha256": "2eae5e9ba9685ba3bc51df53abf35d977b33f6e8763c23196d3e75aafe97a5c0",
+      "bytes": 8266,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/review-source.json",
+      "blob": "259ee594424cba35a8c8f2def512e498a5a83852",
+      "sha256": "3d5854ab4b9b28b653682ac5e6b8ff86700253db7164b54f4298d89d997b246b",
+      "bytes": 1457,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/reviewed-scoped.log",
+      "blob": "81657efca5a2d05522bdb34fb73023a16c96df62",
+      "sha256": "0c5e5b77b1f08254ad56ef46c2e43570cd2693a2519aebbff379ecb9b7054f81",
+      "bytes": 1291,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round13/scoped.log",
+      "blob": "8c53ed98b7add2b0fc54b373f95a92e939e11dde",
+      "sha256": "02f4d14e21427f02bc4f65ff2d7399cf354a17077fa62bd1d9ed8755ad745f1f",
+      "bytes": 1254,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-13-namespace-probe.md",
+      "blob": "0b8cbd3934c518e72e33e46f07356793e1838ea3",
+      "sha256": "a6efa26ca06c1ca8061c1a9c126e6caea09f65e1cb6ad65b89348ce92208f345",
+      "bytes": 15116,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/namespace_probe.py",
+      "blob": "192ce5c4197d996c779858d03d7715a0d56fc5b1",
+      "sha256": "2b760f63897b766113a126972885e77f90e009d60f3271076e29b68462c627e5",
+      "bytes": 14935,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/namespace_worker.py",
+      "blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+      "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+      "bytes": 12924,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/namespace_probe.py",
+      "blob": "192ce5c4197d996c779858d03d7715a0d56fc5b1",
+      "sha256": "2b760f63897b766113a126972885e77f90e009d60f3271076e29b68462c627e5",
+      "bytes": 14935,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/namespace_worker.py",
+      "blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+      "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+      "bytes": 12924,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_namespace_probe.py",
+      "blob": "427b26190a8ed8df5fd35a698fc7c1be5b46b7ea",
+      "sha256": "ce3e52a2da5234c9662c9f51726ae7d78fe16c1c61de2b295f6fc45cab0a9a6f",
+      "bytes": 19230,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_namespace_probe_review.py",
+      "blob": "c24cd8d0bc572705cbe87e60605bfaaaed101845",
+      "sha256": "d847f12db3b412b7508988cfeea69aadc7a436a4b2f3dc405571ad06c4edf281",
+      "bytes": 9384,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "fc1ddea63314f3c4a7caa95e05113f66b30295d9",
+  "unique_remote_blobs": 19,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}
