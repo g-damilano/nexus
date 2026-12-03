@@ -45,3 +45,7 @@ See [round 06 design qualification](round-06-render-qualification.md), [offline 
 ## 7. Executable endpoint selector
 
 Use [endpoint-picker.js](endpoint-picker.js) as the reusable selection component, with the existing tokens and components. See [integration contract and qualification](endpoint-picker-qualification.md), [browser replay](validate_picker.py) and [actual evidence](evidence/picker-report.json). It consumes explicit backend eligibility projections and retains selected IDs after inventory refresh. It must not be used as an eligibility authority, configuration writer or proof of live service readiness. Bind it to the actual management workflow; no synthetic fixtures in production. The server remains authoritative for revisions, qualification and activation.
+
+## 8. Task-centred UX improvement review
+
+Read [UX/UI improvement review v1](UX-IMPROVEMENT-REVIEW-v1.md) before further UI expansion. It audits the actual installed-interface evidence through round 22, ranks candidate improvements, and defines paired task/critical-invariant acceptance checks. Preserve the existing design tokens and backend guarantees. The proposals are not implemented or human-qualified; use the current evidence and reassess the next smallest useful slice rather than restart the product or substitute a mock UI.

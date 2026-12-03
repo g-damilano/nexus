@@ -8,6 +8,8 @@ Read [AGENTS](../../AGENTS.md), [goal](OPENCODE-GOAL.txt),
 [handoff](OPENCODE-HANDOFF.md), [deployment specification](DEPLOYMENT-SPECIFICATION.md)
 and [method authority](method-authority-recovery.md).
 
+**Current UX improvement frontier:** [task-centred UX/UI review v1](design-system/UX-IMPROVEMENT-REVIEW-v1.md) — evidence-grounded analysis at round 22 checkpoint, P0 service projection/editor/disclosure and draft recovery; proposals and paired task acceptance matrix, no runtime change or user qualification.
+
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |
 | Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |
