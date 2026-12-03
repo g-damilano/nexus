@@ -44,6 +44,11 @@ cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
 pinch or emulated-viewport substitution. This is a bounded validation capacity,
 not Q02 closure or evidence that the major UX defects are already corrected.
 
+**Stage-03 focused zoom capacity:** [bounded evaluator qualification](ux-stage03-zoom-capacity-20261203.md).
+34 new plus 29 retained zoom tests pass. The wrapper reuses the same guarded
+genuine-zoom runner; installed candidate execution remains NOT_RUN. This is
+neither E01–E04 acceptance nor focused-editor completion.
+
 **Combined stage-01 frontier:** [projection/control integration](ux-stage01-integration-20261203.md).
 The repaired UX owner source, Docker management transport and Linux fixture
 correction are integrated at `c74c543ee9200582b2ff2d1b6a5c1245f13f3a55`
