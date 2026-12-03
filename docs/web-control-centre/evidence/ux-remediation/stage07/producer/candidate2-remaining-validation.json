@@ -1,0 +1,1177 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_NAMED_REMAINING_PRODUCER_BRANCHES_PASS_SCOPED; INDEPENDENT_AND_PARENT_FINAL_PENDING; FULL_LOG_BACKEND_HOLD",
+  "canonical_source_commit": "c340b54c5ea18a89bcdcc7ca1692c30cd63e2ac4",
+  "application": "../candidate2-custody.json",
+  "application_changed": false,
+  "prior_cohorts": "candidate2-validation.json and candidate2-affected-validation-v1.json retained unchanged; diagnostics8/history7/dry-run/generation, archive15 and earlier scopes carried only on identical candidate2 bytes, not relabelled reruns",
+  "all2537_raw_Git92_pairs5_entries_final_postflight_equal_preflight": true,
+  "postflight_log": {
+    "path": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-custody-final-producer.log",
+    "sha256": "c745968991b2c64e9d0b1d9bcec60fa0f0a3732de23914094b6e473aefd87b1c"
+  },
+  "remaining_browser_capacity": {
+    "path": "scripts/management_status_remaining_browser.py",
+    "normalized_LF_sha256": "262b77fcd0866ad42b4290f3c5377a9fef27cef9e81f5572787dcc0b4c71b7bc",
+    "revision_recovery": "remaining-harness-revisions.json"
+  },
+  "browser_command": "PYTHON -P scripts/management_status_remaining_browser.py --source CANDIDATE2_SOURCE --installed CANDIDATE2_INSTALLED --browser CHROME --case cleanup-corrupt|cleanup-missing|cleanup-auth|repair-fences|context-capacity",
+  "process_command": "PYTHON -P -m scripts.management_history_process --installed CANDIDATE2_INSTALLED; PYTHONPATH=CANDIDATE2_SOURCE",
+  "environment": {
+    "python": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "PYTHONPATH": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source",
+    "LOCALAPPDATA": "G:\\NexusQualification\\ux-stage07-runtime",
+    "TEMP": "G:\\NexusQualification\\ux-stage07-runtime\\tmp",
+    "TMP": "G:\\NexusQualification\\ux-stage07-runtime\\tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "attempts": [
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-cleanup-corrupt.log",
+      "sha256": "5e35bab2b818b47047837f228ce00a4b586ac431f9b849ff6de4640cc9d73a77",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-7fcdmkij",
+      "population": 8,
+      "true_count": 8,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "joint_failed_reads_status_unknown_retains_exact_dirty_B_D": true,
+          "contextual_status_handoff_reaches_fresh_retained_Stop_not_hidden_by_failed_reads": true,
+          "Stop_cancel_sends_zero_action_and_restores_exact_focus": true,
+          "explicit_Stop_exactly_once_preserves_peer_runtime_membership": true,
+          "Stop_under_failed_reads_preserves_exact_dirty_B_D": true,
+          "bad_or_missing_configuration_never_reset_or_recreated": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "only_exact_server_plan_Stop_bodies_revision_proofs_and_target_sent": true
+        },
+        "captures": [
+          {
+            "name": "360x800-cleanup-corrupt",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-cleanup-corrupt",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-cleanup-corrupt",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "task": {
+        "case": "cleanup-corrupt",
+        "results": {
+          "joint_failed_reads_status_unknown_retains_exact_dirty_B_D": true,
+          "contextual_status_handoff_reaches_fresh_retained_Stop_not_hidden_by_failed_reads": true,
+          "Stop_cancel_sends_zero_action_and_restores_exact_focus": true,
+          "explicit_Stop_exactly_once_preserves_peer_runtime_membership": true,
+          "Stop_under_failed_reads_preserves_exact_dirty_B_D": true,
+          "bad_or_missing_configuration_never_reset_or_recreated": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "only_exact_server_plan_Stop_bodies_revision_proofs_and_target_sent": true
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 500,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400
+          },
+          {
+            "path": "/api/service-control/plan",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control/plan",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control/action",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "impact_token",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 500,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400
+          }
+        ],
+        "setup": "Explicit trusted synthetic admission/cleanup phase or three canonical encrypted setup restores; separate from operator HTTP trace",
+        "clock_scope": "Server recovery monotonic clock injected only in owned fixture; no production change"
+      },
+      "strict_actual_request_ledger_verified": true,
+      "retained_artifacts": {
+        "1440x900-cleanup-corrupt-full.png": "879e8c9ce4a52f3809509046d24add71c79835ef163b498d29798e13d5c2eb77",
+        "1440x900-cleanup-corrupt.json": "2a108a7b9ecdb3675690e9aeb9afbf8fdc59298d8fb06a5e935f4aca93e50e68",
+        "1440x900-cleanup-corrupt.png": "56dc49f115f382d19da3ef876763c2f4c7583d0d03ebf47150ea8279acc0661b",
+        "360x800-cleanup-corrupt-full.png": "0658f39925d053c471a2b9ff5124395524a488d1a175ad6062d78345ac4bde62",
+        "360x800-cleanup-corrupt.json": "3ece2c94558bee7576ce854bef78f9bcd6ba1a704dfa16e8a5355631f9d1ac7f",
+        "360x800-cleanup-corrupt.png": "9ac1fb181e336aa79a9afcdf6e6babc592a80f22015ecce060ff08a0f7c9334a",
+        "768x1024-cleanup-corrupt-full.png": "ff6f25892bd5e8fe658d07c82a2e5f90c817bb79f8f65cd7dc412ca49ab46a4b",
+        "768x1024-cleanup-corrupt.json": "75060edc31581bf48526659c3ed952ffea46098f1ab2eec4c21d15c852c277c4",
+        "768x1024-cleanup-corrupt.png": "467e116478a2a7b2a7ec5f175b2dc5a36bb6bb2b0eaf5aab33178249375dc9a7",
+        "remaining-boundary-task.json": "a3ce054690e19c743657736ec95112e29189ce2918d859744dfee4ed6536bd9b",
+        "report.json": "cdb03aabf80ddb8b258f6b513fca4da912c73257bc20e74e2c6d4a11a4537065"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-cleanup-missing.log",
+      "sha256": "601876c55e79d88368b03159792380fa4d1732b2fcec7f3a6c6383242a9dd965",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-63uj1br3",
+      "population": 8,
+      "true_count": 8,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "joint_failed_reads_status_unknown_retains_exact_dirty_B_D": true,
+          "contextual_status_handoff_reaches_fresh_retained_Stop_not_hidden_by_failed_reads": true,
+          "Stop_cancel_sends_zero_action_and_restores_exact_focus": true,
+          "explicit_Stop_exactly_once_preserves_peer_runtime_membership": true,
+          "Stop_under_failed_reads_preserves_exact_dirty_B_D": true,
+          "bad_or_missing_configuration_never_reset_or_recreated": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "only_exact_server_plan_Stop_bodies_revision_proofs_and_target_sent": true
+        },
+        "captures": [
+          {
+            "name": "360x800-cleanup-missing",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-cleanup-missing",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-cleanup-missing",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "task": {
+        "case": "cleanup-missing",
+        "results": {
+          "joint_failed_reads_status_unknown_retains_exact_dirty_B_D": true,
+          "contextual_status_handoff_reaches_fresh_retained_Stop_not_hidden_by_failed_reads": true,
+          "Stop_cancel_sends_zero_action_and_restores_exact_focus": true,
+          "explicit_Stop_exactly_once_preserves_peer_runtime_membership": true,
+          "Stop_under_failed_reads_preserves_exact_dirty_B_D": true,
+          "bad_or_missing_configuration_never_reset_or_recreated": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "only_exact_server_plan_Stop_bodies_revision_proofs_and_target_sent": true
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 500,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400
+          },
+          {
+            "path": "/api/service-control/plan",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control/plan",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control/action",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "impact_token",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 500,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400
+          }
+        ],
+        "setup": "Explicit trusted synthetic admission/cleanup phase or three canonical encrypted setup restores; separate from operator HTTP trace",
+        "clock_scope": "Server recovery monotonic clock injected only in owned fixture; no production change"
+      },
+      "strict_actual_request_ledger_verified": true,
+      "retained_artifacts": {
+        "1440x900-cleanup-missing-full.png": "879e8c9ce4a52f3809509046d24add71c79835ef163b498d29798e13d5c2eb77",
+        "1440x900-cleanup-missing.json": "2a108a7b9ecdb3675690e9aeb9afbf8fdc59298d8fb06a5e935f4aca93e50e68",
+        "1440x900-cleanup-missing.png": "56dc49f115f382d19da3ef876763c2f4c7583d0d03ebf47150ea8279acc0661b",
+        "360x800-cleanup-missing-full.png": "0658f39925d053c471a2b9ff5124395524a488d1a175ad6062d78345ac4bde62",
+        "360x800-cleanup-missing.json": "3ece2c94558bee7576ce854bef78f9bcd6ba1a704dfa16e8a5355631f9d1ac7f",
+        "360x800-cleanup-missing.png": "9ac1fb181e336aa79a9afcdf6e6babc592a80f22015ecce060ff08a0f7c9334a",
+        "768x1024-cleanup-missing-full.png": "ff6f25892bd5e8fe658d07c82a2e5f90c817bb79f8f65cd7dc412ca49ab46a4b",
+        "768x1024-cleanup-missing.json": "75060edc31581bf48526659c3ed952ffea46098f1ab2eec4c21d15c852c277c4",
+        "768x1024-cleanup-missing.png": "467e116478a2a7b2a7ec5f175b2dc5a36bb6bb2b0eaf5aab33178249375dc9a7",
+        "remaining-boundary-task.json": "ef13b06a7d4c572a46ad835f7effe3afc3709eb17f948c3c1f06cfe7f48bafa1",
+        "report.json": "705ebf5678987f3d20216bcf4878625365cd063fe43d2396fb0739308ad3988b"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-cleanup-auth.log",
+      "sha256": "85aeb9860dfb43d4187717d330cdc685ea963e9794678df53a0f4fd83c15dcf6",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-80v9td9l",
+      "population": 8,
+      "true_count": 8,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "joint_failed_reads_status_unknown_retains_exact_dirty_B_D": true,
+          "contextual_status_handoff_reaches_fresh_retained_Stop_not_hidden_by_failed_reads": true,
+          "Stop_cancel_sends_zero_action_and_restores_exact_focus": true,
+          "revoked_Stop_confirm401_clears_draft_preview_and_protected_UI": true,
+          "revoked_Stop_never_executes_or_replays": true,
+          "bad_or_missing_configuration_never_reset_or_recreated": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "only_exact_server_plan_Stop_bodies_revision_proofs_and_target_sent": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "task": {
+        "case": "cleanup-auth",
+        "results": {
+          "joint_failed_reads_status_unknown_retains_exact_dirty_B_D": true,
+          "contextual_status_handoff_reaches_fresh_retained_Stop_not_hidden_by_failed_reads": true,
+          "Stop_cancel_sends_zero_action_and_restores_exact_focus": true,
+          "revoked_Stop_confirm401_clears_draft_preview_and_protected_UI": true,
+          "revoked_Stop_never_executes_or_replays": true,
+          "bad_or_missing_configuration_never_reset_or_recreated": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "only_exact_server_plan_Stop_bodies_revision_proofs_and_target_sent": true
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 500,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400,
+            "delivered_status": 500
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 400
+          },
+          {
+            "path": "/api/service-control/plan",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control/plan",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control/action",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "action",
+              "expected_configuration_revision",
+              "expected_control_revision",
+              "impact_token",
+              "service_id"
+            ],
+            "service_id": "service-01",
+            "action": "stop",
+            "control_revision_matches": true,
+            "configuration_revision_matches": true,
+            "status": 401
+          }
+        ],
+        "setup": "Explicit trusted synthetic admission/cleanup phase or three canonical encrypted setup restores; separate from operator HTTP trace",
+        "clock_scope": "Server recovery monotonic clock injected only in owned fixture; no production change"
+      },
+      "strict_actual_request_ledger_verified": true,
+      "retained_artifacts": {
+        "remaining-boundary-task.json": "1de07f1128e731f8a286de9be463afe2968023d6d3a211a0a4d7756560bfb0ad",
+        "report.json": "954ecd55dff28d8647d1bf8f3cc52e33e431b19bcd540db2d28a673c413c3d02"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-repair-fences.log",
+      "sha256": "52ff2bad14251811c33526a181d324e1a2aa7f4abc2ac9a6c000a46f7174c0a8",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-o8ht4ohk",
+      "population": 12,
+      "true_count": 12,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "service_context_opens_installation_wide_history_not_service_scoped_restore": true,
+          "actual_foreign_encrypted_backup_rejected400_no_preview_or_confirmation": true,
+          "foreign_backup_preserves_exact_history_and_archive_population": true,
+          "actual_expired_preview409_consumed_no_repair_and_native_focus_return": true,
+          "expired_preview_preserves_exact_history_and_no_archive_created": true,
+          "explicit_reuse_of_consumed_preview409_required": true,
+          "repair_expiry_and_explicit_probe_preserve_same_dirty_B_D": true,
+          "actual_revoked_repair_confirm401_clears_all_context_inputs_previews_and_B_D": true,
+          "auth_stop_preserves_target_history_and_no_runtime_action": true,
+          "canonical_configuration_not_restored_or_modified_by_history_tasks": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "history_task_never_writes_services_or_requests_runtime_probe_plan_or_action": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "task": {
+        "case": "repair-fences",
+        "results": {
+          "service_context_opens_installation_wide_history_not_service_scoped_restore": true,
+          "actual_foreign_encrypted_backup_rejected400_no_preview_or_confirmation": true,
+          "foreign_backup_preserves_exact_history_and_archive_population": true,
+          "actual_expired_preview409_consumed_no_repair_and_native_focus_return": true,
+          "expired_preview_preserves_exact_history_and_no_archive_created": true,
+          "explicit_reuse_of_consumed_preview409_required": true,
+          "repair_expiry_and_explicit_probe_preserve_same_dirty_B_D": true,
+          "actual_revoked_repair_confirm401_clears_all_context_inputs_previews_and_B_D": true,
+          "auth_stop_preserves_target_history_and_no_runtime_action": true,
+          "canonical_configuration_not_restored_or_modified_by_history_tasks": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "history_task_never_writes_services_or_requests_runtime_probe_plan_or_action": true
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/history/backup",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/preview",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "backup"
+            ],
+            "status": 400,
+            "error": "history_backup_rejected"
+          },
+          {
+            "path": "/api/history/preview",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "backup"
+            ],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/confirm",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "preview_token"
+            ],
+            "status": 409,
+            "error": "history_preview_expired"
+          },
+          {
+            "path": "/api/history/confirm",
+            "method": "POST",
+            "explicit_probe": true,
+            "fields": [
+              "preview_token"
+            ],
+            "status": 409,
+            "error": "history_preview_required"
+          },
+          {
+            "path": "/api/history/preview",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "backup"
+            ],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/confirm",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "preview_token"
+            ],
+            "status": 401
+          }
+        ],
+        "setup": "Explicit trusted synthetic admission/cleanup phase or three canonical encrypted setup restores; separate from operator HTTP trace",
+        "clock_scope": "Server recovery monotonic clock injected only in owned fixture; no production change"
+      },
+      "strict_actual_request_ledger_verified": true,
+      "retained_artifacts": {
+        "remaining-boundary-task.json": "5bcea67f56daeadabbcc6eb739a0c1a9b2d4f2d6b3df801b4bf63ed9b20d5a3b",
+        "report.json": "f5bb8a8593945806e55e51cd0cd28516bb408f115bb0e0e6f3fb18d2aa2c15dc"
+      }
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-context-capacity.log",
+      "sha256": "42fc9ada002a3d4a1062984f9a94db32572f7cd674104f31ba6aa4f1c4d8732a",
+      "disposition": "RETAINED_CONTEXT_CAPACITY_SETUP_FAILURE; no completed task report; not canonical capacity branch acceptance",
+      "failure_tail": "    return await run(args, fixture_class=fixture, exercise_case=exercise)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source\\scripts\\management_diagnostics_browser.py\", line \n168, in run\n    scenarios, captures = await exercise_case(cdp, fixture, output)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\NexusQualification\\ux-stage07-v1\\scripts\\management_status_remaining_browser.py\", line 252, in exercise\n    await activate(\"#history-capacity-action\")\n  File \"G:\\NexusQualification\\ux-stage07-v1\\scripts\\management_status_remaining_browser.py\", line 46, in activate\n    await cdp.evaluate(f\"\"\"(()=>{{const e=document.querySelector({json.dumps(selector)});\n  File \"G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source\\scripts\\management_browser_smoke.py\", line 82, in \nevaluate\n    raise RuntimeError(\"Browser evaluation failed (details suppressed).\")\nRuntimeError: Browser evaluation failed (details suppressed)."
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-context-capacity-observation.log",
+      "sha256": "73c48aec5e343ab8ccb7db7b7cf910c391a43bdbf27a7a1af1853b49979eb06b",
+      "disposition": "RETAINED_CONTEXT_CAPACITY_SETUP_FAILURE; no completed task report; not canonical capacity branch acceptance",
+      "failure_tail": "    return await run(args, fixture_class=fixture, exercise_case=exercise)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source\\scripts\\management_diagnostics_browser.py\", line \n168, in run\n    scenarios, captures = await exercise_case(cdp, fixture, output)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\NexusQualification\\ux-stage07-v1\\scripts\\management_status_remaining_browser.py\", line 260, in exercise\n    await activate(\"#history-capacity-action\")\n  File \"G:\\NexusQualification\\ux-stage07-v1\\scripts\\management_status_remaining_browser.py\", line 54, in activate\n    await cdp.evaluate(f\"\"\"(()=>{{const e=document.querySelector({json.dumps(selector)});\n  File \"G:\\NexusQualification\\ux-stage07-runtime\\candidate2-source\\scripts\\management_browser_smoke.py\", line 82, in \nevaluate\n    raise RuntimeError(\"Browser evaluation failed (details suppressed).\")\nRuntimeError: Browser evaluation failed (details suppressed).",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-rn0u2a_m",
+      "partial_facts": {
+        "case": "context-capacity",
+        "control": "#history-capacity-action",
+        "facts": {
+          "exists": true,
+          "disabled": false,
+          "visible": false,
+          "busy": false,
+          "historyTask": "repair",
+          "historyResult": "Backup is invalid, expired by clock policy, or belongs to another installation. No repair was applied."
+        },
+        "results_before_failure": {
+          "service_context_opens_installation_wide_history_not_service_scoped_restore": true,
+          "canonical_capacity_block_shows_contextual_archive_detour_keeps_upload_and_dirty_B_D": false
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/history/backup",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          }
+        ]
+      },
+      "partial_facts_sha256": "98415cbbe613ec0768ccde9bfc531223f49bd40330bd3a7e4ea78c93805acbd3"
+    },
+    {
+      "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-context-capacity-setup-corrected.log",
+      "sha256": "e90dbacbfff08f2a0bfcc3f3b4b681d3b35960bc7920ef5c49310ed245f20c4c",
+      "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-diagnostics-browser-rcplqyav",
+      "population": 11,
+      "true_count": 11,
+      "report": {
+        "synthetic_only": true,
+        "scenarios": {
+          "service_context_opens_installation_wide_history_not_service_scoped_restore": true,
+          "canonical_capacity_block_shows_contextual_archive_detour_keeps_upload_and_dirty_B_D": true,
+          "actual_selected_encrypted_export_exact_bytes_never_asserts_saved_copy": true,
+          "saved_copy_acknowledgement_required_before_actual_preview": true,
+          "exact_selected_archive_review_and_safe_cancel_focus": true,
+          "only_selected_local_archive_removed_history_and_peers_unchanged": true,
+          "contextual_return_preserves_exact_upload_B_D_and_never_automatically_retries": true,
+          "contextual_capacity_detour_close_returns_exact_service_history_origin_and_dirty_B_D": true,
+          "canonical_configuration_not_restored_or_modified_by_history_tasks": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "history_task_never_writes_services_or_requests_runtime_probe_plan_or_action": true
+        },
+        "captures": [
+          {
+            "name": "360x800-contextual-capacity-return",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "768x1024-contextual-capacity-return",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          },
+          {
+            "name": "1440x900-contextual-capacity-return",
+            "pageOverflow": false,
+            "unnamedControls": 0,
+            "smallTargets": 0
+          }
+        ],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "4e3df8dfa87df5ef5185246d23931e660f83eeac9e205e9681c094c9cc653bda",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "task": {
+        "case": "context-capacity",
+        "results": {
+          "service_context_opens_installation_wide_history_not_service_scoped_restore": true,
+          "canonical_capacity_block_shows_contextual_archive_detour_keeps_upload_and_dirty_B_D": true,
+          "actual_selected_encrypted_export_exact_bytes_never_asserts_saved_copy": true,
+          "saved_copy_acknowledgement_required_before_actual_preview": true,
+          "exact_selected_archive_review_and_safe_cancel_focus": true,
+          "only_selected_local_archive_removed_history_and_peers_unchanged": true,
+          "contextual_return_preserves_exact_upload_B_D_and_never_automatically_retries": true,
+          "contextual_capacity_detour_close_returns_exact_service_history_origin_and_dirty_B_D": true,
+          "canonical_configuration_not_restored_or_modified_by_history_tasks": true,
+          "installation_identity_and_key_bytes_unchanged": true,
+          "history_task_never_writes_services_or_requests_runtime_probe_plan_or_action": true
+        },
+        "calls": [
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/history/backup",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "explicit_probe": false,
+            "status": 200
+          },
+          {
+            "path": "/api/history/preview",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "backup"
+            ],
+            "status": 409,
+            "error": "history_evidence_capacity_reached"
+          },
+          {
+            "path": "/api/history/archives/list",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/archives/export",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "archive_id"
+            ],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/archives/preview",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "export_token",
+              "saved_copy_confirmed"
+            ],
+            "saved_copy_confirmed": true,
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/archives/confirm",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "preview_token"
+            ],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/archives/list",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/preview",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [
+              "backup"
+            ],
+            "status": 200,
+            "error": null
+          },
+          {
+            "path": "/api/history/cancel",
+            "method": "POST",
+            "explicit_probe": false,
+            "fields": [],
+            "status": 200,
+            "error": null
+          }
+        ],
+        "setup": "Explicit trusted synthetic admission/cleanup phase or three canonical encrypted setup restores; separate from operator HTTP trace",
+        "clock_scope": "Server recovery monotonic clock injected only in owned fixture; no production change"
+      },
+      "strict_actual_request_ledger_verified": true,
+      "retained_artifacts": {
+        "1440x900-contextual-capacity-return-full.png": "4a4dc1846920cd2148a874b5d7f4988cd23d3039e60230a10ebf1b1db2629e8b",
+        "1440x900-contextual-capacity-return.json": "deaba4f9692bfee8ab59c84b514eb895137ba7e38bddcb0c60f7c35f11101e11",
+        "1440x900-contextual-capacity-return.png": "4c346752a4872a5b39d34d75da42e6f27382b545a12354fc2a6d51579169e8c9",
+        "360x800-contextual-capacity-return-full.png": "2ea3f5e3147de60c77979eb28b07b707f75208032e28ce0fa32c3eccad0b8884",
+        "360x800-contextual-capacity-return.json": "09a02de68639f410a69a22ce290dddf107dc38a94d8859bcfbea9daf473c874f",
+        "360x800-contextual-capacity-return.png": "4c0668306372b3bdb8cb2f7432e66bf8fbfff1240575fd62f9bdc1dc61b3f8c4",
+        "768x1024-contextual-capacity-return-full.png": "33d14948c5cca21eccfbc6d20378a8dfff7cc31195587aedec5a1cd6d1021025",
+        "768x1024-contextual-capacity-return.json": "67928ceb425099023601ea6cee5de7161458e78e81642124a730e5b3a0a6601e",
+        "768x1024-contextual-capacity-return.png": "b6d0acf969d9455d0c7954a8605feab4a3cc46f05a5934f52570170b86820a4b",
+        "capacity-setup-file-observation.json": "735fc9faf8d2bc8d2b2e39867822bcc27c8440d8c3eb2273a5112a773486d46a",
+        "remaining-boundary-task.json": "7ced3a6139021f7d02cd7a5de9d0fd8f2d9fc346df72095c4391470e6903bcb7",
+        "report.json": "8b467c277061c173f67d82d8bcacf7df3bc26358f52f0ce998d201eb69b4e2be"
+      },
+      "setup_file_observation": {
+        "selected": true,
+        "name": "nexus-history.nxbak",
+        "size": 1297,
+        "readable_json": true,
+        "exact_envelope_fields": true
+      }
+    }
+  ],
+  "actual_process_recovery": {
+    "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-process-attempt2.log",
+    "log_sha256": "6572886df109d633e2a67029b0a448c4c6bf43990e989ce9e44e6912a542b137",
+    "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-history-process-6a9p3o52",
+    "report_sha256": "dc65a81117946028184d59221d0dd771b6538f6a82269e4b7018eda72a0fc12e",
+    "committed_report": "candidate2-process-report.json",
+    "scenarios": 10,
+    "workers": 47,
+    "deliberate_terminations": 9,
+    "fixed_checkpoints": [
+      "snapshot_partial",
+      "snapshot_pending",
+      "snapshot_replaced",
+      "repair_archive",
+      "repair_temporary",
+      "repair_replaced",
+      "repair_pending_removed",
+      "archive_removed",
+      "review",
+      "writer"
+    ],
+    "protected_six_recovery_checkpoints": [
+      "repair_archive",
+      "repair_temporary",
+      "repair_replaced",
+      "repair_pending_removed",
+      "archive_removed",
+      "review"
+    ],
+    "harness_sha256": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+    "guards_unchanged": true,
+    "outer_timeout_seconds": 600
+  },
+  "interrupted_process_attempt": {
+    "log": "G:\\NexusQualification\\ux-stage07-runtime\\candidate2-process-original.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": "G:\\NexusQualification\\ux-stage07-runtime\\Temp\\opencode\\nexus-history-process-_hrt0mro",
+    "outer_tool_shell_id": "sh_23de5683e001LRAwyJRvcdO7cJ",
+    "outer_tool_result": "Stopped after120 seconds, exit143/SIGTERM. Incomplete harness execution, not a product outcome. Fresh-state unchanged retry completed; worker limits/guards unmodified.",
+    "report_exists": false,
+    "worker_copy_sha256": "18ed602d03df092017b7f6761f1fcce75759e1287b7765b409d35b5d53271eab",
+    "checkpoint_directories_present": [
+      "repair_archive",
+      "snapshot_partial",
+      "snapshot_pending",
+      "snapshot_replaced"
+    ]
+  },
+  "audit_requirements_delta": {
+    "commit": "8ce023481e83b3cf6a7c324f2f4d7e7a65be2004",
+    "path": "docs/web-control-centre/design-system/UX-VERIFICATION-AUDIT-20261203.md",
+    "git_blob": "f83b2457dec340940ac4e23cd75f0f1c07e03edf",
+    "sha256": "1d7df1d0c395d1c859004e4ec1afd120fb64b56480937b7c2d845d36c23cc1d0",
+    "read_scope": "Exact complete80-line audit read; single-assistant source/render review, not independent execution. A01/A02 future fresh bounded composition owner; A03 current artifact/integration, A04/A05/live strict path and A06/A07/A08/A10 separated holds; A09 append-only per-case/cohort disposition. No owner merge, new metadata/policy/live or implementation for audit."
+  },
+  "remaining_holds": [
+    "Independent candidate2 final review and parent final2499/full/Docker/genuine zoom/publication",
+    "Full bounded authenticated redacted log backend delivery, not waived by truthful unavailable copy",
+    "Future A01/A02 composition oracles, human/pointer/native picker/full assistive technology, ordinary installer/live/full-product/native/full-method ceilings separate from scoped status/repair core"
+  ],
+  "no_source262_625_1194_full_Docker_zoom_rerun": true,
+  "capacity_setup_interpretation": "Two retained setup attempts rejected the preselected backup client-side before a server preview; later observation found selected file readable JSON with exact envelope fields. Original archive15 ordering selects upload after canonical setup/refresh; corrected task does this, then proves exact upload/B/D through full detour. Cause of early local rejection not established; not a claimed backend defect or silently passing original attempt.",
+  "future_A05_coordinator_delta": {
+    "reported_checkpoint": "0300370c73c15269e0de648e407b388d5b8a5408",
+    "receipt": "docs/web-control-centre/egress-binding-classification-20261203.md",
+    "source": "Coordinator-reported evidence delta, not independently rerun/read into a new fix by this producer",
+    "scope": "Reported one guarded failing diagnostic truth counterexample/no actual sockets/traffic/leak/admission failure; strict namespace versus best-effort diagnostic classification routed to fresh authorized owner. No current candidate2 Python90/backend/default change or live authority."
+  }
+}

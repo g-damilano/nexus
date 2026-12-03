@@ -1,0 +1,36 @@
+{
+  "final_harness": "scripts/management_status_remaining_browser.py",
+  "final_LF_sha256": "262b77fcd0866ad42b4290f3c5377a9fef27cef9e81f5572787dcc0b4c71b7bc",
+  "reconstruction_custody": "Original and observation-only harnesses reconstructed losslessly from final source by reversing retained exact patches; no pre-run hash capture claimed. Original traceback line252 and observation traceback line260 verified.",
+  "versions": {
+    "original": {
+      "LF_sha256": "78ac5c8d60cc1fbbf127d7cade99ffe93f30160d048de5d1141e791420d3a881",
+      "remove_exact_strings_from_final": [
+        "                file_observation = json.loads(await cdp.evaluate(\"\"\"(async()=>{\n                  const f=document.getElementById('history-file').files[0];\n                  const result={selected:!!f,name:f?.name,size:f?.size};\n                  if(f){try{const value=JSON.parse(await f.text());\n                    result.readable_json=true;result.exact_envelope_fields=JSON.stringify(Object.keys(value).sort())==='[\"content\",\"format\"]';\n                  }catch(error){result.readable_json=false;result.error_type=error.name;}}\n                  return JSON.stringify(result);})()\"\"\"))\n                (output / \"capacity-setup-file-observation.json\").write_text(json.dumps(\n                    file_observation, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")\n                # Establish the operator's actual upload AFTER all canonical\n                # fixture setup restores/refreshes, as in original archive15.\n                # Retention assertions start here and cover the entire detour.\n                await upload(cdp, backup)\n",
+        "            facts = await cdp.evaluate(f\"\"\"(()=>{{const e=document.querySelector({json.dumps(selector)});\n              return {{exists:!!e,disabled:!!e?.disabled,visible:!!e?.checkVisibility(),busy,\n                historyTask,historyResult:document.getElementById('history-result').textContent}};}})()\"\"\")\n            if not facts[\"exists\"] or facts[\"disabled\"] or not facts[\"visible\"]:\n                (output / \"remaining-boundary-failure.json\").write_text(json.dumps({\n                    \"case\": args.case, \"control\": selector, \"facts\": facts, \"results_before_failure\": results,\n                    \"calls\": json.loads(await cdp.evaluate(\"JSON.stringify(window.__boundaryCalls)\")),\n                }, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")\n"
+      ],
+      "cohort": [
+        "cleanup-corrupt",
+        "cleanup-missing",
+        "cleanup-auth",
+        "repair-fences",
+        "context-capacity original failed attempt"
+      ]
+    },
+    "observation_only": {
+      "LF_sha256": "21ab9dc7f70b8aac25b318df35b5dd6f3c004b8173ac012fc429fcfe4818fd2e",
+      "remove_exact_strings_from_final": [
+        "                file_observation = json.loads(await cdp.evaluate(\"\"\"(async()=>{\n                  const f=document.getElementById('history-file').files[0];\n                  const result={selected:!!f,name:f?.name,size:f?.size};\n                  if(f){try{const value=JSON.parse(await f.text());\n                    result.readable_json=true;result.exact_envelope_fields=JSON.stringify(Object.keys(value).sort())==='[\"content\",\"format\"]';\n                  }catch(error){result.readable_json=false;result.error_type=error.name;}}\n                  return JSON.stringify(result);})()\"\"\"))\n                (output / \"capacity-setup-file-observation.json\").write_text(json.dumps(\n                    file_observation, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")\n                # Establish the operator's actual upload AFTER all canonical\n                # fixture setup restores/refreshes, as in original archive15.\n                # Retention assertions start here and cover the entire detour.\n                await upload(cdp, backup)\n"
+      ],
+      "cohort": [
+        "context-capacity-observation failed attempt"
+      ]
+    },
+    "final": {
+      "LF_sha256": "262b77fcd0866ad42b4290f3c5377a9fef27cef9e81f5572787dcc0b4c71b7bc",
+      "cohort": [
+        "context-capacity-setup-corrected"
+      ]
+    }
+  }
+}
