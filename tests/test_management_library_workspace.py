@@ -45,3 +45,37 @@ def test_account_scope_replacement_is_bound_to_explicit_native_review_action():
     assert "accountSelected.clear()" in action
     assert "accountSelected.add(accountContext.endpoint_id)" in action
     assert "draft.selected" not in action
+
+
+@pytest.mark.asyncio
+async def test_layout_replay_never_rescues_hidden_service_submit_negative():
+    from scripts.management_library_workspace_browser import LibraryLayoutReplay
+    class Client:
+        def __init__(self):
+            self.expressions = []
+
+        async def evaluate(self, expression):
+            self.expressions.append(expression)
+            return False
+
+    client = Client()
+    adapter = LibraryLayoutReplay(client, object())
+    adapter.legacy_submit_navigation = False
+    expression = "document.getElementById('service-form').requestSubmit()"
+    assert await adapter.evaluate(expression) is False
+    assert client.expressions == [expression]
+    assert adapter.adaptations == []
+
+
+@pytest.mark.asyncio
+async def test_legacy_cleanup_uses_explicit_native_decision_not_private_dirty_write():
+    from scripts.management_library_workspace_browser import LibraryLayoutReplay
+    class Client:
+        async def evaluate(self, expression):
+            assert "draft.dirty=false" not in expression
+            assert "window.confirm=()=>true" in expression
+            return None
+
+    adapter = LibraryLayoutReplay(Client(), object())
+    await adapter.evaluate("draft.dirty=false")
+    assert adapter.adaptations
