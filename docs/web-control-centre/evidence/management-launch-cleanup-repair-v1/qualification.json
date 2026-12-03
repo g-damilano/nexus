@@ -1,0 +1,306 @@
+{
+  "finding": "LAUNCH-IR-01",
+  "base": "d1b4565e46e0d68b5de11f040c386fc8529f2f88",
+  "source": {
+    "scripts/Start-NexusManagementCandidate.ps1": {
+      "before_sha256": "e338c10648461acbc4a3f7fab33c09b8e8f85dc8e215fc98cb9fb41cea5de761",
+      "after_sha256": "4261079dab4791bc6ff0d77828a395441196aef53df4753ab70f0fee9fbe4279",
+      "after_git_blob": "3c2182a6c45eb57ad085d9c62c5cc5fb3ff41d16"
+    },
+    "tests/management_launch_candidate_offline.ps1": {
+      "before_sha256": "20df5fc161adb7125450c537e21bf68ec6c9c1ad1f1618cabd8f8df88a88c450",
+      "after_sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+      "after_git_blob": "6f06a27ff9b7740688339b1a4f99dd90f2bd2432"
+    }
+  },
+  "original54_case_bodies_retained_verbatim": true,
+  "independent_canary_sha256": "07a04f4fb963c9a708b13742b7611b0ff814e32020614f1ef1caaac21bd78284",
+  "independent_review": "G:/NexusQualification/launch-adapter-review-v1/review.json",
+  "before_control": {
+    "source": "d1b4565e46e0d68b5de11f040c386fc8529f2f88",
+    "test": "new exact missing-cleanup-Running counterexample",
+    "exit_code": 1,
+    "failed_expectation": "LAUNCH_IR_01_false_nonrunning_custody_or_blind_stop",
+    "observed_cleanup": "owned_container_nonrunning_retained",
+    "observed_code": "management_health_unverified",
+    "raw_private_log_sha256": "7768c199348840151ef3fdb66167677830fac73de650a1b1fa44ca384a7004fb"
+  },
+  "after_original54": {
+    "cases": 54,
+    "outcome": "PASS",
+    "raw_private_log_sha256": "ce2e0830e2e3eedde3f2669401896e26261401deb0e3fc9efb49864b785e922d"
+  },
+  "after70": {
+    "cases": 70,
+    "outcome": "PASS",
+    "case_ids": [
+      "consent_required_zero_docker_calls",
+      "absent_declaration_zero_docker_calls",
+      "wrong_target_zero_docker_calls",
+      "prerequisite_refusal_storage_fail",
+      "prerequisite_refusal_remote_context",
+      "prerequisite_refusal_wrong_server",
+      "prerequisite_refusal_wrong_arch",
+      "prerequisite_refusal_wrong_image",
+      "prerequisite_refusal_port_busy",
+      "prerequisite_refusal_network_inspect_unknown",
+      "prerequisite_refusal_inexact_absence",
+      "prerequisite_refusal_absence_uncertain",
+      "fresh_success_binding_before_start_health_after_start",
+      "refuse_before_start_wrong_binding",
+      "refuse_before_start_wrong_target",
+      "refuse_before_start_root",
+      "refuse_before_start_readonly_state",
+      "refuse_before_start_state_env",
+      "refuse_before_start_foreign",
+      "refuse_before_start_inspect_unknown",
+      "uncertain_create_no_retry_volume_uncertain",
+      "uncertain_create_no_retry_network_uncertain",
+      "uncertain_create_no_retry_container_uncertain",
+      "uncertain_start_inspect_and_stop_exact_owned_id_once",
+      "unhealthy_never_opens_browser_and_stops_owned",
+      "browser_request_only_after_health_with_token_free_url",
+      "browser_failure_preserves_truthful_verified_url",
+      "repeat_refuses_existing_without_adoption_or_new_state",
+      "existing_evidence_is_not_resume_authority",
+      "preexisting_foreign_container_never_adopted_or_stopped",
+      "preexisting_foreign_volume_never_adopted_or_stopped",
+      "preexisting_foreign_network_never_adopted_or_stopped",
+      "validator_rejects_id",
+      "validator_rejects_image",
+      "validator_rejects_running",
+      "validator_rejects_running_type",
+      "validator_rejects_cap_add",
+      "validator_rejects_cap_drop",
+      "validator_rejects_privileged",
+      "validator_rejects_privileged_type",
+      "validator_rejects_readonly_root",
+      "validator_rejects_rw_type",
+      "validator_rejects_shadow_mount",
+      "validator_rejects_host_exposure",
+      "validator_rejects_wrong_port",
+      "validator_rejects_extra_port",
+      "validator_rejects_tun",
+      "validator_rejects_socket",
+      "validator_rejects_custom_arg",
+      "validator_rejects_custom_entrypoint",
+      "validator_rejects_duplicate_state_env",
+      "validator_rejects_tmpfs_shadow",
+      "validator_rejects_unbounded_pids",
+      "validator_rejects_extra_network",
+      "cleanup_current_liveness_requires_boolean_missing",
+      "cleanup_current_liveness_requires_boolean_null",
+      "cleanup_current_liveness_requires_boolean_string_false",
+      "cleanup_current_liveness_requires_boolean_string_true",
+      "cleanup_current_liveness_requires_boolean_numeric_zero",
+      "cleanup_current_liveness_requires_boolean_numeric_one",
+      "cleanup_current_liveness_requires_boolean_object",
+      "cleanup_after_stop_requires_strict_false_missing",
+      "cleanup_after_stop_requires_strict_false_null",
+      "cleanup_after_stop_requires_strict_false_string_false",
+      "cleanup_after_stop_requires_strict_false_string_true",
+      "cleanup_after_stop_requires_strict_false_numeric_zero",
+      "cleanup_after_stop_requires_strict_false_numeric_one",
+      "cleanup_after_stop_requires_strict_false_object",
+      "cleanup_boolean_false_current_is_positive_nonrunning_control",
+      "cleanup_boolean_false_after_exact_single_stop_is_positive_control"
+    ],
+    "additional16_results": [
+      {
+        "case": "cleanup_current_liveness_requires_boolean_missing",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_current_liveness_requires_boolean_null",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_current_liveness_requires_boolean_string_false",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_current_liveness_requires_boolean_string_true",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_current_liveness_requires_boolean_numeric_zero",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_current_liveness_requires_boolean_numeric_one",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_current_liveness_requires_boolean_object",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_after_stop_requires_strict_false_missing",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_after_stop_requires_strict_false_null",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_after_stop_requires_strict_false_string_false",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_after_stop_requires_strict_false_string_true",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_after_stop_requires_strict_false_numeric_zero",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_after_stop_requires_strict_false_numeric_one",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_after_stop_requires_strict_false_object",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_boolean_false_current_is_positive_nonrunning_control",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 0,
+        "health_checks": 40,
+        "browser_requests": 0
+      },
+      {
+        "case": "cleanup_boolean_false_after_exact_single_stop_is_positive_control",
+        "outcome": "PASS",
+        "volume_creates": 1,
+        "container_creates": 1,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 40,
+        "browser_requests": 0
+      }
+    ],
+    "raw_private_log_sha256": "81366760dcd28b9d9c7892ebf92f640e41fa6623ea937b9a21ce27820fa42a08"
+  },
+  "python5": {
+    "selected_cases": [
+      {
+        "nodeid": "tests/test_management_launch_candidate_contract.py::test_fixed_adapter_declaration_codes_match_reusable_capacity[-/var/lib/nexus-explicit_state_volume_missing]",
+        "outcome": "PASSED"
+      },
+      {
+        "nodeid": "tests/test_management_launch_candidate_contract.py::test_fixed_adapter_declaration_codes_match_reusable_capacity[nexus-test-state-/wrong-state_destination_mismatch]",
+        "outcome": "PASSED"
+      },
+      {
+        "nodeid": "tests/test_management_launch_candidate_contract.py::test_fixed_adapter_declaration_codes_match_reusable_capacity[nexus-test-state-/var/lib/nexus-explicit_named_state_declared]",
+        "outcome": "PASSED"
+      },
+      {
+        "nodeid": "tests/test_management_launch_candidate_contract.py::test_standalone_distribution_has_no_python_or_checkout_import_dependency",
+        "outcome": "PASSED"
+      },
+      {
+        "nodeid": "tests/test_management_launch_candidate_contract.py::test_health_and_persistence_are_distinct_and_token_has_no_transport_feature",
+        "outcome": "PASSED"
+      }
+    ],
+    "outcome": "PASS",
+    "blocked_events": [],
+    "raw_private_log_sha256": "3bf6bac4c513cf42963aa264cbd8b2541d953367876a379feac6219ecd148493"
+  },
+  "real_docker_network_browser_calls": 0,
+  "lifecycle_source_changes": false,
+  "actual_d1_fresh_success": "Historical valid observation, not reexecuted or promoted to repaired-source Docker evidence",
+  "authority_hold": "Independent canary replay/source review remains with parent; real daemon uncertainty not qualified",
+  "frozen_repaired_adapter": "G:\\NexusQualification\\launch-cleanup-repair-v1\\after\\Start-NexusManagementCandidate.ps1",
+  "frozen_repaired_native_tests": "G:\\NexusQualification\\launch-cleanup-repair-v1\\after\\management_launch_candidate_offline.ps1",
+  "private_evidence": "G:\\NexusQualification\\launch-cleanup-repair-v1"
+}

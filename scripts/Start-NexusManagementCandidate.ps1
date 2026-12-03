@@ -360,11 +360,13 @@ function Invoke-NexusManagementCandidate {
                     Assert-NexusCandidate ($current.Name -ceq ('/' + $plan.container) -and $current.Id -cmatch '^[0-9a-f]{64}$' -and
                         $current.Image -ceq $ImageId -and $current.Config.Labels.'nexus.qualification.session' -ceq $nonce) 'cleanup_ownership_refused'
                     if ($id) { Assert-NexusCandidate ($current.Id -ceq $id) 'cleanup_identity_refused' }
-                    if ($current.State.Running) {
+                    Assert-NexusCandidate ($current.State.Running -is [bool]) 'cleanup_state_unknown'
+                    if ($current.State.Running -eq $true) {
                         [void](Invoke-NexusCheckedDocker @('container', 'stop', '--time', '10', $current.Id))
                     }
                     $after = Get-NexusDockerObject 'container' $plan.container
-                    Assert-NexusCandidate ($after.Id -ceq $current.Id -and -not $after.State.Running) 'cleanup_unconfirmed'
+                    Assert-NexusCandidate ($after.Id -ceq $current.Id -and
+                        $after.State.Running -is [bool] -and $after.State.Running -eq $false) 'cleanup_unconfirmed'
                     $cleanup = 'owned_container_nonrunning_retained'
                 }
             } catch { $cleanup = 'unknown_or_refused_requires_owned_resource_review' }
