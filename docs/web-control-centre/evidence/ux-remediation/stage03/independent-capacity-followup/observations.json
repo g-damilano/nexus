@@ -1,0 +1,416 @@
+{
+  "scope": "Actual extracted JS canaries plus relevant baseline traces, not candidate replay",
+  "old_source_sha256": "04d9d1f7e2fc0143dd364874b0b3f990a9754a503d04e30cbb26cc9749128f4a",
+  "old_tests_sha256": "70371fa80d2ab007fc94579b219dea363fa06d68c6928d4d08f09a6775058b74",
+  "new_source_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+  "new_tests_sha256": "8dc9c7078d9530cf34566e3d711dd9dd4010446f25b44c42fa359dcbd7098341",
+  "all_original_test_functions_and_decorators_AST_equal": true,
+  "original_test_functions": 7,
+  "all_original_product_oracles_AST_equal": true,
+  "all92_installed_and_shared_seams_unchanged_after": true,
+  "original35_source_baseline_preserved": true,
+  "canaries": {
+    "before": {
+      "scope": "Extracted actual wrapper/marker JS executed in guarded existing Chrome/V8",
+      "outcome": "NOT_QUALIFIED",
+      "source_sha256": "04d9d1f7e2fc0143dd364874b0b3f990a9754a503d04e30cbb26cc9749128f4a",
+      "extracted_HELPERS_sha256": "48238c20b5e0146ed2ffd90d8ee2822ecba22ed14397eb8a22e5358795e33fd3",
+      "facts": {
+        "attempt_before_await": false,
+        "rejection_recorded": false,
+        "no_status_on_rejection": false,
+        "same_error_rethrown": true,
+        "response_status_recorded": true,
+        "one_attempt_per_call": false,
+        "only_allowlisted_trace_fields": true,
+        "id_only_storage_detected": false,
+        "id_only_URL_detected": false,
+        "id_only_console_detected": false,
+        "base_only_storage_detected": false,
+        "base_only_URL_detected": false,
+        "base_only_console_detected": false,
+        "opaque_auth_and_advanced_allowed": true,
+        "stubbed_fetch_only_no_fixture_mutation": true
+      },
+      "status": "BASELINE_COUNTEREXAMPLE",
+      "limits": "No real mutation/network; fetch stub rejects/returns locally. No draft identity/base, auth capability, bodies or raw logs exported.",
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "after": {
+      "scope": "Extracted actual wrapper/marker JS executed in guarded existing Chrome/V8",
+      "outcome": "PASS_SCOPED",
+      "source_sha256": "a6176fbb9e3c502bd2bc617e2b986e062876553421b077ef56e7b61ad56f1c9d",
+      "extracted_HELPERS_sha256": "e9e1921cf4e558bfc8ceafa0d7c6b48d934950db0d9051d70b9a9bcfaf84a6c0",
+      "facts": {
+        "attempt_before_await": true,
+        "rejection_recorded": true,
+        "no_status_on_rejection": true,
+        "same_error_rethrown": true,
+        "response_status_recorded": true,
+        "one_attempt_per_call": true,
+        "only_allowlisted_trace_fields": true,
+        "id_only_storage_detected": true,
+        "id_only_URL_detected": true,
+        "id_only_console_detected": true,
+        "base_only_storage_detected": true,
+        "base_only_URL_detected": true,
+        "base_only_console_detected": true,
+        "opaque_auth_and_advanced_allowed": true,
+        "stubbed_fetch_only_no_fixture_mutation": true
+      },
+      "status": "CAPACITY_ONLY",
+      "limits": "No real mutation/network; fetch stub rejects/returns locally. No draft identity/base, auth capability, bodies or raw logs exported.",
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    }
+  },
+  "repaired_source_baseline": {
+    "navigation": {
+      "scope": "Independent installed synthetic stage03 subset; no VPN",
+      "outcome": "BASELINE_NOT_QUALIFIED",
+      "case": "navigation",
+      "results": {
+        "focused_single_editor": false,
+        "status_library_back_resume_exact_draft": null,
+        "rejected_incompatible_and_cancel_keep_draft": true,
+        "explicit_discard_exact_origin": true,
+        "search_enter_never_saves": false,
+        "navigation_has_no_mutation": true
+      },
+      "facts": {
+        "focused_single_editor": {
+          "one_form": true,
+          "editor_visible": true,
+          "overview_hidden": false,
+          "unrelated_forms_hidden_unfocusable": true,
+          "one_submit_handler": true
+        },
+        "status_library_back_resume_exact_draft": {
+          "status_observed": true,
+          "after_status": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "library_observed": true,
+          "after_library": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "back_observed": false,
+          "after_back": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "resume_observed": false,
+          "resume_exact_editor_focus": false,
+          "after_resume": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "rejected_incompatible_and_cancel_keep_draft": {
+          "incompatible_decision_observed": true,
+          "after_incompatible": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "cancel_decision_observed": true,
+          "after_cancel": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          }
+        },
+        "explicit_discard_exact_origin": {
+          "discard_decision_observed": true,
+          "draft_cleared": true,
+          "editor_hidden": true,
+          "exact_origin_focus": true,
+          "saved_bytes_unchanged": true
+        },
+        "navigation_has_no_mutation": {
+          "no_non_auth_mutation": true,
+          "no_runtime_action": true,
+          "no_storage_url_console_leak": true
+        },
+        "search_enter_never_saves": {
+          "native_enter_dispatched": true,
+          "no_service_mutation": false,
+          "observed_save_count": 1,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 200
+            }
+          ],
+          "saved_bytes_unchanged": false,
+          "after_enter": null
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [
+        "status_library_back_resume_exact_draft"
+      ],
+      "limit": "No stage05 reconciliation, full accessibility, viewport matrix or human acceptance",
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "failed-save": {
+      "scope": "Independent installed synthetic stage03 subset; no VPN",
+      "outcome": "BASELINE_NOT_QUALIFIED",
+      "case": "failed-save",
+      "results": {
+        "failed_save_refresh_preserves_without_retry": true
+      },
+      "facts": {
+        "failed_save_refresh_preserves_without_retry": {
+          "one_exact_save": true,
+          "after_failure": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "after_refresh": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "refresh_observed": true,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 500
+            }
+          ],
+          "observed_save_count": 1,
+          "no_retry": true,
+          "no_runtime_action": true,
+          "real_server_500": true,
+          "saved_bytes_unchanged": true,
+          "no_false_saved_message": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [],
+      "limit": "No stage05 reconciliation, full accessibility, viewport matrix or human acceptance",
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "conflict": {
+      "scope": "Independent installed synthetic stage03 subset; no VPN",
+      "outcome": "BASELINE_NOT_QUALIFIED",
+      "case": "conflict",
+      "results": {
+        "real_409_preserved_and_fenced_without_retry": true
+      },
+      "facts": {
+        "real_409_preserved_and_fenced_without_retry": {
+          "one_exact_save": true,
+          "after_failure": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "after_refresh": {
+            "id": "browser-service",
+            "port": "19123",
+            "members": [
+              "east:alpha",
+              "west:beta"
+            ],
+            "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+            "dirty": true
+          },
+          "refresh_observed": true,
+          "observed_service_HTTP": [
+            {
+              "path": "/api/services",
+              "method": "PUT",
+              "status": 409
+            }
+          ],
+          "observed_save_count": 1,
+          "no_retry": true,
+          "no_runtime_action": true,
+          "real_server_409": true,
+          "save_fenced": true,
+          "truthful_hold": true,
+          "latest_bytes_unchanged": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [],
+      "limit": "No stage05 reconciliation, full accessibility, viewport matrix or human acceptance",
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    },
+    "auth": {
+      "scope": "Independent installed synthetic stage03 subset; no VPN",
+      "outcome": "BASELINE_NOT_QUALIFIED",
+      "case": "auth",
+      "results": {
+        "expiry_clears_protected_draft_secrets_preview_with_notice": false
+      },
+      "facts": {
+        "expiry_clears_protected_draft_secrets_preview_with_notice": {
+          "preview_existed": true,
+          "preview_cleared": true,
+          "secrets_cleared": true,
+          "signedout_protected_values_cleared": false,
+          "loss_notice": false,
+          "no_storage_url_console_leak": true,
+          "actual_401": true,
+          "no_draft_after_reauth": false,
+          "no_replay": true
+        }
+      },
+      "expected_draft": {
+        "id": "browser-service",
+        "port": "19123",
+        "members": [
+          "east:alpha",
+          "west:beta"
+        ],
+        "revision": "1e796a531ea8f644f360885e87db80449a3ad3fbacfd2ecfb3fa536698c89c26",
+        "dirty": true
+      },
+      "absent_capabilities": [],
+      "limit": "No stage05 reconciliation, full accessibility, viewport matrix or human acceptance",
+      "browser": "Chrome/158.0.8127.89",
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0
+    }
+  },
+  "private_hashes": {
+    "before": {
+      "expected_observed": "bba7e18b2c638ba3a0e7c6db2268639412b15d959863c75a0506bc3fe8cfd9c4",
+      "guard_report": "3e9b08f91392edceb0e820dcc3fc54e374977d8d592be4da09bbb04401a09059",
+      "CLI": "5e1d07f4651e1c6839c82d1b710216d4a6ceffab8e29d807c422b22bf3e87f93"
+    },
+    "after": {
+      "expected_observed": "e71d225321a2adade9c1e96e2693e550636cfc79bb989603bda17d4c512c176d",
+      "guard_report": "3bc2603a149a1ae80a8715830b6b7a4c15b56661cec3a6746164a5a2570b5be1",
+      "CLI": "6d870bcf02358ab5f593810d1ab4abe90809d7cd4bf689118404481d819efd73"
+    },
+    "navigation": {
+      "expected_observed": "90fc21eccfa55bc1178b1d7016c6a59f0e8cd5a71089067ea2a3e319f27193fd",
+      "guard_report": "17747387705a4c05521ec4e23c04d40e4aadffc77bdd0c85da37aed231af2a0a",
+      "CLI": "b62f3e795c2d42aee5c2214ace953c1577e65d973f3b0224e990826bcab2b824"
+    },
+    "failed-save": {
+      "expected_observed": "1f9b3fde88535e48030db761d66687434bacc50a1ed52e9911abec8a13db46a1",
+      "guard_report": "288cc213bc1301cdea09fbc4c314de38afca4497b654654e87cc686888da9958",
+      "CLI": "746eb023411917f3935d10ea3bf73ec88f908cd6f81068a1fe56fca90890cb14"
+    },
+    "conflict": {
+      "expected_observed": "bd8d6b29f40a6af661ef796fdf1db986b64b5669074273f2b5d50fac0ddf8027",
+      "guard_report": "88163a188fe4b54a9a38e4779b163fc6946dd83af8336c01121ce89d3f99f08f",
+      "CLI": "07c1102acf894ae89720783259c5d4f3dfae00f96ffbe2b175028dbdb1588267"
+    },
+    "auth": {
+      "expected_observed": "9a8a2fdde9175d77c5c02aeaf37334aa99109992b47c18baf7c70485dfdb5399",
+      "guard_report": "fe72cc77b6ee501f1afb14144805dd8e20d72ed290cc51cdfeb8c3ca8eac386e",
+      "CLI": "d55831c79bd946bf56d32d9823ccb89e6154238bc902162ca078b07c408e4dc6"
+    }
+  },
+  "repaired_baseline_summary": {
+    "named_cases": 9,
+    "pass": 5,
+    "fail": 3,
+    "not_run": 1
+  },
+  "cleanup_old_source_only": "No new cleanup execution; its PASS/NOT_RUN remain attributed to04d9 source.",
+  "pure37_log_sha256": "d88bd75943c74328bb145b2f9cd34fbe3d965b94e18a99da55c04da09946f7ee",
+  "limits": "Canary exports booleans/hashes only; no ID/base/auth/body/console values. Baseline facts are synthetic allowed draft fields. No author candidate, network mutation canary, Docker or broad forensic claim."
+}
