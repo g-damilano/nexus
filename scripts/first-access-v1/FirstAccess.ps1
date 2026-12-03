@@ -7,11 +7,16 @@ $manager=Join-Path $PSScriptRoot 'Manage-NexusManagementCandidate.ps1'
 if (-not (Test-Path -LiteralPath $manager)) {
     $manager=Join-Path (Split-Path $PSScriptRoot -Parent) 'Manage-NexusManagementCandidate.ps1'
 }
-. $manager
+$script:NexusFirstAccessManagerUnavailable=$false
+try { . $manager } catch { $script:NexusFirstAccessManagerUnavailable=$true }
+
+function Test-NexusFirstAccessDesktop {
+    return ([Environment]::UserInteractive -and [NexusFirstAccessV1.Desktop]::Available())
+}
 
 function Initialize-NexusFirstAccess {
     # This gate runs before any token read, including failures/headless execution.
-    if (-not [Environment]::UserInteractive -or
+    if ($script:NexusFirstAccessManagerUnavailable -or -not [Environment]::UserInteractive -or
         [Threading.Thread]::CurrentThread.ApartmentState -ne [Threading.ApartmentState]::STA) {
         throw 'interactive_sta_desktop_required'
     }
@@ -20,7 +25,7 @@ function Initialize-NexusFirstAccess {
         Add-Type -Path (Join-Path $script:FirstAccessRoot 'NativeFirstAccess.cs') `
             -ReferencedAssemblies System.Windows.Forms,System.Drawing
     }
-    if (-not [NexusFirstAccessV1.Desktop]::Available()) { throw 'interactive_sta_desktop_required' }
+    if (-not (Test-NexusFirstAccessDesktop)) { throw 'interactive_sta_desktop_required' }
 }
 
 function Get-NexusFirstAccessAuthority {
@@ -143,8 +148,8 @@ function Show-NexusFirstAccess {
     $form.Text='Nexus - protected first access'
     $form.StartPosition='CenterScreen'
     $form.AutoScaleMode='Dpi'
-    $form.ClientSize=New-Object Drawing.Size(640,490)
-    $form.MinimumSize=New-Object Drawing.Size(640,530)
+    $form.ClientSize=New-Object Drawing.Size(640,690)
+    $form.MinimumSize=New-Object Drawing.Size(640,600)
     $form.Font=New-Object Drawing.Font('Segoe UI',12)
     $form.BackColor=[Drawing.ColorTranslator]::FromHtml('#F6F8FA')
     $form.ForeColor=[Drawing.ColorTranslator]::FromHtml('#193B56')
@@ -165,10 +170,12 @@ function Show-NexusFirstAccess {
     $instruction.Size=New-Object Drawing.Size(570,110)
     $layout.Controls.Add($instruction)
     $box=New-Object NexusFirstAccessV1.CodeBox
-    $box.Width=570;$layout.Controls.Add($box)
+    $box.Name='OneTimeCode';$box.Width=570;$layout.Controls.Add($box)
     $status=New-Object Windows.Forms.Label
     $status.Size=New-Object Drawing.Size(570,60)
     $status.Text='No code read. Close cancels. This dialog clears after 60 seconds.'
+    $status.AccessibleName='First access status'
+    $layout.Controls.Add($status)
     $read=New-Object Windows.Forms.Button
     $read.Text='Read local sign-in code';$read.Size=New-Object Drawing.Size(570,44)
     $read.BackColor=[Drawing.ColorTranslator]::FromHtml('#276B65')
@@ -179,12 +186,16 @@ function Show-NexusFirstAccess {
     $browser.Text='Open management (no code in address)';$browser.Size=New-Object Drawing.Size(570,44)
     $close=New-Object Windows.Forms.Button
     $close.Text='Close and clear';$close.Size=New-Object Drawing.Size(570,44)
-    foreach($control in @($read,$reveal,$browser,$close,$status)) { $layout.Controls.Add($control) }
+    foreach($control in @($read,$reveal,$browser,$close)) {
+        $control.AccessibleName=$control.Text
+        $layout.Controls.Add($control)
+    }
     $form.CancelButton=$close
     $read.Add_Click({
         $read.Enabled=$false # One shot even on failure/cancellation; no reread.
         try {
-            $status.Text=Invoke-NexusFirstAccessRead $Path $true $box
+            $result=Invoke-NexusFirstAccessRead $Path $true $box
+            $status.Text='Code presented, not signed in. Type it into management. It may be used or expired.'
             $reveal.Enabled=$true
         } catch { $box.ClearCode();$status.Text='Code unavailable or possibly stale. No login or restart attempted. Expert private-file fallback remains available.' }
     }.GetNewClosure())
@@ -202,18 +213,44 @@ function Show-NexusFirstAccess {
     finally { $timer.Stop();$box.ClearCode();$timer.Dispose();$form.Dispose() }
 }
 
+function Show-NexusFirstAccessGuidance {
+    # An available interactive desktop can display failure even when STA
+    # preflight failed. Never emit a code or a console fallback. A genuinely
+    # absent desktop cannot display anything: return failure to the launcher.
+    Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+    if (-not ('NexusFirstAccessV1.Desktop' -as [type])) {
+        Add-Type -Path (Join-Path $script:FirstAccessRoot 'NativeFirstAccess.cs') `
+            -ReferencedAssemblies System.Windows.Forms,System.Drawing
+    }
+    if (-not (Test-NexusFirstAccessDesktop)) { return $false }
+    $form=New-Object Windows.Forms.Form
+    $form.Text='Nexus - first access unavailable'
+    $form.ClientSize=New-Object Drawing.Size(640,240)
+    $form.Font=New-Object Drawing.Font('Segoe UI',12)
+    $form.BackColor=[Drawing.ColorTranslator]::FromHtml('#F6F8FA')
+    $form.ForeColor=[Drawing.ColorTranslator]::FromHtml('#193B56')
+    $form.StartPosition='CenterScreen'
+    $label=New-Object Windows.Forms.Label
+    $label.Text='Protected first access unavailable. Use an interactive current-user desktop and the matching fresh candidate bundle. No automatic sign-in or restart requested; expert private-file fallback retained.'
+    $label.SetBounds(24,24,592,130)
+    $label.AccessibleName='First access failure guidance'
+    $close=New-Object Windows.Forms.Button
+    $close.Text='Close';$close.AccessibleName='Close first access guidance'
+    $close.SetBounds(24,170,592,44)
+    $form.Controls.Add($label);$form.Controls.Add($close)
+    $form.CancelButton=$close
+    $close.Add_Click({ $form.Close() }.GetNewClosure())
+    $form.Add_Shown({ [void]$close.Focus() }.GetNewClosure())
+    try { [void]$form.ShowDialog();return $true }
+    finally { $form.Dispose() }
+}
+
 if ($MyInvocation.InvocationName -ne '.') {
     try { Show-NexusFirstAccess $script:NexusFirstAccessManifest }
     catch {
-        # No exception/payload interpolation or secret-bearing console fallback.
-        try {
-            $guidance='Protected first access unavailable. Use an interactive current-user desktop and the matching fresh candidate bundle. No restart requested; expert private-file fallback retained.'
-            if ([Environment]::UserInteractive -and
-                [Threading.Thread]::CurrentThread.ApartmentState -eq 'STA' -and
-                ('NexusFirstAccessV1.Desktop' -as [type]) -and [NexusFirstAccessV1.Desktop]::Available()) {
-                [void][Windows.Forms.MessageBox]::Show($guidance,'Nexus - first access unavailable')
-            } else { [Console]::Error.WriteLine($guidance) }
-        } catch {}
+        # Fixed owned GUI guidance only when a desktop exists. No raw error,
+        # console/code reveal, persisted status/secret, or hidden restart.
+        try { [void](Show-NexusFirstAccessGuidance) } catch {}
         exit 1
     }
 }
