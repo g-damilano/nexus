@@ -208,11 +208,13 @@ function Invoke-NexusFirstAccessWorker {
 
 function Start-NexusFirstAccessWorker {
     param([string]$Path,[string]$Action,[int]$Milliseconds=60000)
-    $operation=[NexusFirstAccessV1.Operation]::FromUi($Milliseconds)
-    $runspace=[RunspaceFactory]::CreateRunspace([Management.Automation.Runspaces.InitialSessionState]::CreateDefault2())
-    $runspace.ApartmentState='MTA';$runspace.ThreadOptions='ReuseThread'
-    $powershell=[PowerShell]::Create()
+    $operation=$null;$runspace=$null;$powershell=$null;$async=$null
     try {
+        # Own every returned allocation before the next fallible step.
+        $operation=[NexusFirstAccessV1.Operation]::FromUi($Milliseconds)
+        $runspace=[RunspaceFactory]::CreateRunspace([Management.Automation.Runspaces.InitialSessionState]::CreateDefault2())
+        $runspace.ApartmentState='MTA';$runspace.ThreadOptions='ReuseThread'
+        $powershell=[PowerShell]::Create()
         $runspace.Open();$powershell.Runspace=$runspace
         $work=@'
 param($Helper,$Path,$Action,$Operation)
@@ -228,11 +230,38 @@ try {
         [void]$powershell.AddScript($work).AddArgument((Join-Path $script:FirstAccessRoot 'FirstAccess.ps1')).
             AddArgument($Path).AddArgument($Action).AddArgument($operation)
         $async=$powershell.BeginInvoke()
-        return [pscustomobject]@{Operation=$operation;PowerShell=$powershell;Runspace=$runspace;Async=$async;Action=$Action}
+        return [pscustomobject]@{Operation=$operation;PowerShell=$powershell;Runspace=$runspace
+            Async=$async;Action=$Action;StartupUncertain=$false}
     } catch {
-        $operation.Cancel();$operation.Finish()
-        $powershell.Dispose();$runspace.Dispose();$operation.Dispose()
-        throw 'worker_start_unavailable'
+        if($operation){$operation.Cancel()}
+        $safe=$true
+        try{
+            if($powershell -and $powershell.InvocationStateInfo.State -notin @('NotStarted','Completed','Failed','Stopped')){
+                $safe=$false
+            }
+            if($runspace -and $runspace.RunspaceStateInfo.State -notin @('BeforeOpen','Opened','Closed','Broken')){
+                $safe=$false
+            }
+            if($operation -and $operation.ActiveChildren -ne 0){$safe=$false}
+        }catch{$safe=$false}
+        if($safe){
+            if($operation){$operation.Finish()}
+            if($operation -and -not $operation.CleanupConfirmed){$safe=$false}
+        }
+        if($safe){
+            if($async -and $powershell){try{[void]$powershell.EndInvoke($async)}catch{}}
+            if($powershell){try{$powershell.Dispose()}catch{$safe=$false}}
+            if($runspace){try{$runspace.Dispose()}catch{$safe=$false}}
+            if($safe){
+                if($operation){$operation.Dispose()}
+                throw 'worker_start_unavailable'
+            }
+        }
+        # Running/partially opened/unknown work retains explicit ownership.
+        # No Stop or unfinished Dispose, no missing-handle "success".
+        if($operation){$operation.Uncertain()}
+        return [pscustomobject]@{Operation=$operation;PowerShell=$powershell;Runspace=$runspace
+            Async=$async;Action=$Action;StartupUncertain=$true}
     }
 }
 
@@ -244,12 +273,28 @@ function Close-NexusFirstAccessWorker {
     # Never a blocking Stop()/Dispose() on an unfinished pipeline. All production
     # native/health waits are bounded and cancellation-aware. Truthful hold if
     # termination/drain cannot be proved within this join budget.
-    $done=$Job.Async.AsyncWaitHandle.WaitOne(3000)
+    $done=$false
+    if($Job.Async){
+        $done=$Job.Async.AsyncWaitHandle.WaitOne(3000)
+    }else{
+        # A throwing start may have scheduled work without returning its
+        # async handle. Observe only owned SDK states, with the same join cap.
+        $join=[Diagnostics.Stopwatch]::StartNew()
+        while($join.ElapsedMilliseconds -lt 3000){
+            $pipelineDone=(-not $Job.PowerShell -or $Job.PowerShell.InvocationStateInfo.State -in @('NotStarted','Completed','Failed','Stopped'))
+            $spaceDone=(-not $Job.Runspace -or $Job.Runspace.RunspaceStateInfo.State -in @('BeforeOpen','Opened','Closed','Broken'))
+            if($pipelineDone -and $spaceDone){$done=$true;break}
+            [Threading.Thread]::Sleep(10)
+        }
+    }
     if(-not $done){$Job.Operation.Uncertain();return $false}
-    try {[void]$Job.PowerShell.EndInvoke($Job.Async)}catch{}
+    if($Job.Async -and $Job.PowerShell){try {[void]$Job.PowerShell.EndInvoke($Job.Async)}catch{}}
+    if($Job.Operation.ActiveChildren -ne 0){$Job.Operation.Uncertain();return $false}
+    $Job.Operation.Finish()
     $clean=$Job.Operation.CleanupConfirmed
-    $Job.PowerShell.Streams.Error.Clear()
-    $Job.PowerShell.Dispose();$Job.Runspace.Dispose();$Job.Operation.Dispose()
+    if($Job.PowerShell){$Job.PowerShell.Streams.Error.Clear();$Job.PowerShell.Dispose()}
+    if($Job.Runspace){$Job.Runspace.Dispose()}
+    $Job.Operation.Dispose()
     return $clean
     } catch {$Job.Operation.Uncertain();return $false}
 }
@@ -332,7 +377,7 @@ function Show-NexusFirstAccess {
         $layout.Controls.Add($control)
     }
     $form.CancelButton=$close
-    $state=[pscustomobject]@{Job=$null;Generation=0;ReadRequested=$false;Closing=$false}
+    $state=[pscustomobject]@{Job=$null;Generation=0;ReadRequested=$false;Closing=$false;CleanupUncertain=$false}
     $start={
         param($action)
         if($state.Closing -or $state.Job){return}
@@ -345,6 +390,10 @@ function Show-NexusFirstAccess {
         try {
             $state.Job=Start-NexusFirstAccessWorker $Path $action
             $state.Job | Add-Member NoteProperty Generation $state.Generation
+            if($state.Job.StartupUncertain){
+                $state.CleanupUncertain=$true
+                $status.Text='UNCERTAIN worker startup custody. Close to attempt bounded cleanup; do not retry or restart.'
+            }
         } catch {
             $status.Text='First access unavailable. No login or restart attempted.'
             $browser.Enabled=$true;$read.Enabled=-not $state.ReadRequested
@@ -365,7 +414,7 @@ function Show-NexusFirstAccess {
     $completion.Interval=50
     $completion.Add_Tick({
         $job=$state.Job
-        if(-not $job -or -not $job.Async.IsCompleted){return}
+        if(-not $job -or $job.StartupUncertain -or -not $job.Async.IsCompleted){return}
         if(-not $state.Closing -and $job.Generation -eq $state.Generation){
             try {
                 if($job.Action -ceq 'Read' -and $job.Operation.Present($box)){
@@ -392,7 +441,7 @@ function Show-NexusFirstAccess {
         $timer.Stop();$completion.Stop();$box.ClearCode()
         $clean=Close-NexusFirstAccessWorker $state.Job
         $timer.Dispose();$completion.Dispose();$form.Dispose()
-        if(-not $clean){throw 'worker_cleanup_uncertain'}
+        if(-not $clean -or $state.CleanupUncertain){throw 'worker_cleanup_uncertain'}
     }
 }
 
