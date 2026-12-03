@@ -76,9 +76,16 @@
               <div class="nx-field"><label for="service-id">Service name / stable identity</label><input id="service-id" class="nx-input" required maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9_.:\-]*" aria-describedby="identity-help"><p id="identity-help" class="nx-muted">Unique among saved services. Use letters, digits, dots, underscores, colons or hyphens. An existing identity is preserved when editing.</p></div>
               <div class="nx-field"><label for="port">Local proxy port</label><input class="nx-input" id="port" type="number" min="1" max="65535" required aria-describedby="port-help"><p id="port-help" class="nx-muted">Suggested from saved configuration only, not an operating-system availability check. The management port is excluded.</p></div>
             </fieldset>
-            <div class="nx-tight"><h3>3 · Review and save</h3><p id="save-review" class="nx-muted"></p><p id="save-blocker" class="nx-muted"></p></div>
+            <div class="nx-tight"><h3>3 · Review and save</h3><p id="save-review" class="nx-muted"></p><p id="save-blocker" class="nx-muted"></p><p id="save-observation" class="nx-note" role="status" hidden></p><div><button id="review-updated" class="nx-btn" type="button" hidden>Review updated settings</button></div></div>
             <div class="nx-row"><button type="submit" class="nx-btn nx-btn-primary" id="save">Save configuration</button><button type="button" class="nx-btn" id="cancel-edit">Cancel</button></div>
           </form>
+          <section id="conflict-review" class="nx-note nx-stack" aria-labelledby="conflict-title" hidden>
+            <h3 id="conflict-title" tabindex="-1">Review updated settings</h3>
+            <p>Compare your original base, current draft and latest saved settings. Choose each conflicting field explicitly. Endpoint sets are never combined automatically. Accepting updates this draft only; it does not save or activate.</p>
+            <div id="conflict-fields" class="nx-stack"></div>
+            <p id="conflict-blocker" class="nx-muted" role="status"></p>
+            <div class="nx-row"><button id="conflict-accept" class="nx-btn nx-btn-primary" type="button">Accept reviewed settings</button><button id="conflict-cancel" class="nx-btn" type="button">Cancel comparison</button></div>
+          </section>
         </section>
         <section id="library" class="nx-panel nx-tight" aria-labelledby="library-title">
           <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-folder"></use></svg><h2 id="library-title">VPN library &amp; account setup</h2></div>
