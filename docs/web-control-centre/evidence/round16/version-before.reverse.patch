@@ -1,0 +1,25 @@
+--- a/src/nexus/management/service_packaging.py
++++ b/src/nexus/management/service_packaging.py
+@@ -32,5 +31,0 @@
+-# Deliberately supported PEP 440 subset, not a permissive filename character set.
+-_N = r"(?:0|[1-9][0-9]*)"
+-_VERSION = (_N + r"(?:\." + _N + r"){1,3}"
+-            + r"(?:(?:a|b|rc)" + _N + r")?(?:\.post" + _N + r")?(?:\.dev" + _N + r")?"
+-            + r"(?:\+[a-z0-9]+(?:\.[a-z0-9]+)*)?")
+@@ -74,2 +69 @@
+-            or len(wheel_filename) > 128
+-            or not re.fullmatch(r"nexus_router-" + _VERSION + r"-py3-none-any\.whl", wheel_filename)):
++            or not re.fullmatch(r"nexus_router-[0-9][A-Za-z0-9_.+]{0,79}-py3-none-any\.whl", wheel_filename)):
+@@ -158,4 +152 @@
+-            # METADATA legitimately embeds the project README/long description.
+-            # Keep it bounded without confusing description length with headers.
+-            meta = BytesParser().parsebytes(read_member(distribution + "/METADATA", 1024 * 1024),
+-                                           headersonly=True)
++            meta = BytesParser().parsebytes(read_member(distribution + "/METADATA", 16384))
+@@ -163,4 +154,2 @@
+-            if (meta.get_all("Metadata-Version") not in (["2.1"], ["2.2"], ["2.3"], ["2.4"])
+-                    or meta.get_all("Name") != ["nexus-router"] or len(meta.get_all("Version", [])) != 1
+-                    or len(meta["Version"]) > 80 or not re.fullmatch(_VERSION, meta["Version"])
+-                    or distribution != "nexus_router-" + meta["Version"] + ".dist-info"
++            if (meta.get_all("Name") != ["nexus-router"] or len(meta.get_all("Version", [])) != 1
++                    or not re.fullmatch(r"[0-9][A-Za-z0-9_.+]{0,79}", meta["Version"])

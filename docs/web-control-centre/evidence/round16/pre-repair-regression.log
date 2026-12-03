@@ -1,0 +1,67 @@
+Frozen raw-Git tree: c4dd1fd8ae9e0c2149b63705c36e085eed6fe007
+Packaged imports: <repo>/src/nexus; offline guard active
+....................................F................................... [  4%]
+............sss......................................................... [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+..............................s......................................... [ 27%]
+........................................................................ [ 31%]
+..................................................................F..... [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+..........................................s............................. [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+================================== FAILURES ===================================
+_________________ test_probe_egress_identity_binds_interface __________________
+..\nexus-round16-final-_dg9xkpp\tests\test_connection_executor.py:1100: in test_probe_egress_identity_binds_interface
+    assert connectors and getattr(connectors[0], "socket_factory") is not None
+E   assert ([])
+______________ test_package_data_is_exact_public_asset_allowlist ______________
+..\nexus-round16-final-_dg9xkpp\tests\test_management_packaging.py:14: in test_package_data_is_exact_public_asset_allowlist
+    assert set(assets) == {"static/index.html", *(f"static/{name}" for name in ASSETS)}
+E   AssertionError: assert {'service_ass...ct.json', ...} == {'static/app....yle.css', ...}
+E     
+E     Extra items in the left set:
+E     'service_assets/nexus-probe.service'
+E     'service_assets/nexus-management.service'
+E     'service_assets/service-contract.json'
+E     'service_assets/nexus.sysusers'
+E     'service_assets/probe-policy.disabled.json'
+E     'service_assets/nexus-probe.socket'
+E     Use -v to get more diff
+============================== warnings summary ===============================
+tests/test_connection_executor.py::test_execute_connection_uses_connection_dns
+tests/test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers
+tests/test_connection_executor.py::test_execute_connection_handles_resolver_failure
+tests/test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails
+tests/test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing
+  <frozen-repo>\src\nexus\executors\connection_executor.py:793: DeprecationWarning: BasicAuth is deprecated and will be removed in aiohttp 4.0; use aiohttp.encode_basic_auth() with headers={'Authorization': ...} instead
+    auth = BasicAuth(*creds) if creds else None
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [3] ..\nexus-round16-final-_dg9xkpp\tests\test_failure_simulation.py: Failure simulation scenarios executed in later stages
+SKIPPED [1] ..\nexus-round16-final-_dg9xkpp\tests\test_management_bootstrap.py:74: POSIX mode bits do not prove Windows DACL protection
+SKIPPED [1] ..\nexus-round16-final-_dg9xkpp\tests\test_profile_library.py:360: POSIX permission semantics only
+FAILED ..\nexus-round16-final-_dg9xkpp\tests\test_connection_executor.py::test_probe_egress_identity_binds_interface
+FAILED ..\nexus-round16-final-_dg9xkpp\tests\test_management_packaging.py::test_package_data_is_exact_public_asset_allowlist
+2 failed, 1578 passed, 5 skipped, 4 deselected, 5 warnings in 34.52s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1

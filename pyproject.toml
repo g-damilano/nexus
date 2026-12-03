@@ -54,6 +54,12 @@ include = ["nexus", "nexus.*"]
 [tool.setuptools.package-data]
 nexus = ["nexus_config.sample.json"]
 "nexus.management" = [
+    "service_assets/nexus-management.service",
+    "service_assets/nexus-probe.service",
+    "service_assets/nexus-probe.socket",
+    "service_assets/nexus.sysusers",
+    "service_assets/probe-policy.disabled.json",
+    "service_assets/service-contract.json",
     "static/index.html",
     "static/app.js",
     "static/style.css",

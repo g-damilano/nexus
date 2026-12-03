@@ -1,0 +1,19 @@
+{
+  "direction": "current review to original six-test review",
+  "original_review_sha256": "15474ee9bd84bcbce5792d5874f5367d286f66aada3738e26a02318d739bf4fd",
+  "reverse_patch_sha256": "8e9dae82933438087ddfd6e7f115faca5ec7d38748274e9b1214abf9df0f8952",
+  "current_files_sha256": {
+    "tests/test_service_packaging_review.py": "9ec68ed28a92dd2b57f024309775c42ae9f11e4bf1353ef139cc80e0518b4416",
+    "tests/test_service_packaging.py": "1c78e0a5ffdfc9985c9ec4af048d646aa0d3f3d6c2a8082f83ff7972a63b4853",
+    "src/nexus/management/probe_service.py": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+    "src/nexus/management/service_packaging.py": "04ed73df9fb77a7a1ddd8217a2e861fbe433f34b7f4e342705540942d7a2e27e"
+  },
+  "replay": {
+    "command": ".venv/Scripts/python.exe -P scripts/safe_pytest.py tests/test_service_packaging_review.py -o addopts= -q -ra --tb=short",
+    "passed": 7,
+    "failed": 0,
+    "blocked_events": [],
+    "seconds": 6.03
+  },
+  "limits": "Mocks/files only; no real Linux, root, systemd, service, socket, network or installer qualification."
+}

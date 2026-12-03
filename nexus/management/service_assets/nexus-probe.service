@@ -1,0 +1,43 @@
+[Unit]
+Description=Nexus isolated probe helper (opt-in candidate)
+Requires=nexus-probe.socket
+After=nexus-probe.socket
+RequiresMountsFor=/run/netns /var/lib/nexus-management
+
+[Service]
+Type=simple
+User=root
+Group=root
+Sockets=nexus-probe.socket
+ExecStart=/opt/nexus/releases/@RELEASE@/venv/bin/python -I -m nexus.management.probe_service
+WorkingDirectory=/var/lib/nexus-probe
+StateDirectory=nexus-probe
+StateDirectoryMode=0700
+LogsDirectory=nexus-probe
+LogsDirectoryMode=0700
+Environment=NEXUS_LOG_DIR=/var/log/nexus-probe
+UMask=0077
+Restart=no
+KillMode=control-group
+KillSignal=SIGTERM
+TimeoutStopSec=135
+SendSIGKILL=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_SYS_ADMIN CAP_DAC_READ_SEARCH
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+PrivateTmp=yes
+PrivateDevices=no
+DevicePolicy=closed
+DeviceAllow=/dev/net/tun rw
+RestrictNamespaces=net mnt
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+ReadOnlyPaths=/run/netns /var/lib/nexus-management /etc/nexus
+StandardOutput=journal
+StandardError=journal

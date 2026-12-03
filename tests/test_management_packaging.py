@@ -11,7 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_package_data_is_exact_public_asset_allowlist():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assets = project["tool"]["setuptools"]["package-data"]["nexus.management"]
-    assert set(assets) == {"static/index.html", *(f"static/{name}" for name in ASSETS)}
+    public = {"static/index.html", *(f"static/{name}" for name in ASSETS)}
+    service_names = {"nexus-management.service", "nexus-probe.service", "nexus-probe.socket",
+                     "nexus.sysusers", "probe-policy.disabled.json", "service-contract.json"}
+    assert {name for name in assets if name.startswith("static/")} == public
+    assert set(assets) == public | {f"service_assets/{name}" for name in service_names}
+    assert service_names.isdisjoint(ASSETS)  # Packaged service files are NOT new HTTP assets.
     assert all("*" not in name for name in assets)
 
 
@@ -21,6 +26,9 @@ def test_container_context_does_not_wildcard_static_private_files():
     assert "!src/nexus/management/static/*" not in lines
     for name in ("index.html", *ASSETS):
         assert f"!src/nexus/management/static/{name}" in lines
+    for name in ("nexus-management.service", "nexus-probe.service", "nexus-probe.socket",
+                 "nexus.sysusers", "probe-policy.disabled.json", "service-contract.json"):
+        assert f"!src/nexus/management/service_assets/{name}" in lines
     assert not any(line.startswith("!regions") or line.endswith(".key") for line in lines)
 
 

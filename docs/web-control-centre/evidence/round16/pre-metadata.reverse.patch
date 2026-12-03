@@ -1,0 +1,46 @@
+diff --git a/nexus/management/service_packaging.py b/nexus/management/service_packaging.py
+index b2512bf7..1b8c4453 100644
+--- a/nexus/management/service_packaging.py
++++ b/nexus/management/service_packaging.py
+@@ -158,4 +158 @@ def _wheel(raw, *, match_current_assets=True):
+-            # METADATA legitimately embeds the project README/long description.
+-            # Keep it bounded without confusing description length with headers.
+-            meta = BytesParser().parsebytes(read_member(distribution + "/METADATA", 1024 * 1024),
+-                                           headersonly=True)
++            meta = BytesParser().parsebytes(read_member(distribution + "/METADATA", 16384))
+@@ -163,2 +160 @@ def _wheel(raw, *, match_current_assets=True):
+-            if (meta.get_all("Metadata-Version") not in (["2.1"], ["2.2"], ["2.3"], ["2.4"])
+-                    or meta.get_all("Name") != ["nexus-router"] or len(meta.get_all("Version", [])) != 1
++            if (meta.get_all("Name") != ["nexus-router"] or len(meta.get_all("Version", [])) != 1
+diff --git a/src/nexus/management/service_packaging.py b/src/nexus/management/service_packaging.py
+index b2512bf7..1b8c4453 100644
+--- a/src/nexus/management/service_packaging.py
++++ b/src/nexus/management/service_packaging.py
+@@ -158,4 +158 @@ def _wheel(raw, *, match_current_assets=True):
+-            # METADATA legitimately embeds the project README/long description.
+-            # Keep it bounded without confusing description length with headers.
+-            meta = BytesParser().parsebytes(read_member(distribution + "/METADATA", 1024 * 1024),
+-                                           headersonly=True)
++            meta = BytesParser().parsebytes(read_member(distribution + "/METADATA", 16384))
+@@ -163,2 +160 @@ def _wheel(raw, *, match_current_assets=True):
+-            if (meta.get_all("Metadata-Version") not in (["2.1"], ["2.2"], ["2.3"], ["2.4"])
+-                    or meta.get_all("Name") != ["nexus-router"] or len(meta.get_all("Version", [])) != 1
++            if (meta.get_all("Name") != ["nexus-router"] or len(meta.get_all("Version", [])) != 1
+diff --git a/tests/test_service_packaging.py b/tests/test_service_packaging.py
+index af9e57da..aa2e2b0e 100644
+--- a/tests/test_service_packaging.py
++++ b/tests/test_service_packaging.py
+@@ -29 +29 @@ def synthetic_wheel(tag="first", overrides=None):
+-    files[distribution + "METADATA"] = b"Metadata-Version: 2.4\nName: nexus-router\nVersion: 0.1.0\n"
++    files[distribution + "METADATA"] = b"Name: nexus-router\nVersion: 0.1.0\n"
+@@ -200 +200 @@ def test_malformed_python_versions_do_not_become_installable_wheel_names(workspa
+-        "nexus_router-0.1.0.dist-info/METADATA": f"Metadata-Version: 2.4\nName: nexus-router\nVersion: {version}\n".encode()})
++        "nexus_router-0.1.0.dist-info/METADATA": f"Name: nexus-router\nVersion: {version}\n".encode()})
+@@ -206,7 +205,0 @@ def test_malformed_python_versions_do_not_become_installable_wheel_names(workspa
+-def test_readme_sized_metadata_is_supported_without_dropping_integrity_checks(workspace):
+-    metadata = b"Metadata-Version: 2.4\nName: nexus-router\nVersion: 0.1.0\n\n" + b"synthetic long description\n" * 3000
+-    wheel = synthetic_wheel(overrides={"nexus_router-0.1.0.dist-info/METADATA": metadata})
+-    manifest = package.stage_release(workspace, wheel, source_commit="a" * 40)
+-    assert package.verify_release(workspace, manifest["release"]) == manifest
+-
+-

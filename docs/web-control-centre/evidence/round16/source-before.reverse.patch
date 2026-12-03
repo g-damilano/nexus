@@ -1,0 +1,206 @@
+--- a/src/nexus/management/probe_service.py
++++ b/src/nexus/management/probe_service.py
+@@ -190,0 +191 @@
++        os.set_inheritable(3, False)
+@@ -198 +198,0 @@
+-        os.set_inheritable(3, False)  # Only after validating the borrowed descriptor.
+@@ -215,3 +214,0 @@
+-    shutdown_attempted = False
+-    signals = []
+-    loop = None
+@@ -219,6 +215,0 @@
+-        if stop is None:
+-            stop = asyncio.Event()
+-            loop = asyncio.get_running_loop()
+-            for event in (signal.SIGTERM, signal.SIGINT):
+-                loop.add_signal_handler(event, stop.set)
+-                signals.append(event)
+@@ -236,4 +227,7 @@
+-            if not stop.is_set():
+-                await owner.serve(listener, SOCKET_PATH)
+-                await stop.wait()
+-        shutdown_attempted = True
++            await owner.serve(listener, SOCKET_PATH)
++            if stop is None:
++                stop = asyncio.Event()
++                loop = asyncio.get_running_loop()
++                for event in (signal.SIGTERM, signal.SIGINT):
++                    loop.add_signal_handler(event, stop.set)
++            await stop.wait()
+@@ -243,10 +237,4 @@
+-        try:
+-            if owner is not None and owner._active and not shutdown_attempted:
+-                shutdown_attempted = True
+-                await owner.shutdown(timeout=120.)
+-        finally:
+-            if listener is not None:
+-                listener.close()
+-            if loop is not None:
+-                for event in signals:
+-                    loop.remove_signal_handler(event)
++        if owner is not None and owner._active:
++            await owner.shutdown(timeout=120.)
++        if listener is not None:
++            listener.close()
+--- a/src/nexus/management/service_packaging.py
++++ b/src/nexus/management/service_packaging.py
+@@ -10,3 +9,0 @@
+-import base64
+-import csv
+-from email.parser import BytesParser
+@@ -29 +25,0 @@
+-    "service-contract.json",
+@@ -32,5 +27,0 @@
+-# Deliberately supported PEP 440 subset, not a permissive filename character set.
+-_N = r"(?:0|[1-9][0-9]*)"
+-_VERSION = (_N + r"(?:\." + _N + r"){1,3}"
+-            + r"(?:(?:a|b|rc)" + _N + r")?(?:\.post" + _N + r")?(?:\.dev" + _N + r")?"
+-            + r"(?:\+[a-z0-9]+(?:\.[a-z0-9]+)*)?")
+@@ -49,13 +39,0 @@
+-
+-
+-def _decode(raw):
+-    def pairs(items):
+-        value = {}
+-        for key, item in items:
+-            if key in value:
+-                raise PackagingError("candidate_json_rejected")
+-            value[key] = item
+-        return value
+-    def constant(value):
+-        raise PackagingError("candidate_json_rejected")
+-    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+@@ -69,25 +46,0 @@
+-
+-
+-def install_map(release, wheel_filename):
+-    """Declarative qualified-installer input only; no writes to these host paths."""
+-    if (not _id(release) or not isinstance(wheel_filename, str)
+-            or len(wheel_filename) > 128
+-            or not re.fullmatch(r"nexus_router-" + _VERSION + r"-py3-none-any\.whl", wheel_filename)):
+-        raise PackagingError("candidate_release_rejected")
+-    mapping = {name: dict(path="/usr/lib/systemd/system/" + name, mode="0644", preserve=False)
+-               for name in ASSET_NAMES if name.endswith((".service", ".socket"))}
+-    mapping["nexus.sysusers"] = dict(path="/usr/lib/sysusers.d/nexus.conf", mode="0644", preserve=False)
+-    mapping["probe-policy.disabled.json"] = dict(path="/etc/nexus/probe-policy.json",
+-                                                mode="0600", preserve=True)
+-    for name in ("service-contract.json", "nexus.whl"):
+-        filename = wheel_filename if name == "nexus.whl" else name
+-        mapping[name] = dict(path="/opt/nexus/releases/" + release + "/" + filename,
+-                             mode="0644", preserve=False)
+-    return mapping
+-
+-
+-def install_directories(release):
+-    if not _id(release):
+-        raise PackagingError("candidate_release_rejected")
+-    return {"/etc/nexus": dict(mode="0700", user="root", group="root"),
+-            "/opt/nexus/releases/" + release: dict(mode="0755", user="root", group="root")}
+@@ -123 +76 @@
+-    marker = _decode(_read(path / "candidate.json", 1024))
++    marker = json.loads(_read(path / "candidate.json", 1024))
+@@ -129 +82 @@
+-def _wheel(raw, *, match_current_assets=True):
++def _wheel(raw):
+@@ -144,54 +96,0 @@
+-            distributions = {name.split("/")[0] for name in names if ".dist-info/" in name}
+-            if len(distributions) != 1:
+-                raise PackagingError("candidate_wheel_metadata_rejected")
+-            distribution = next(iter(distributions))
+-            if not re.fullmatch(r"nexus_router-[A-Za-z0-9_.+-]+\.dist-info", distribution):
+-                raise PackagingError("candidate_wheel_metadata_rejected")
+-            def read_member(name, maximum):
+-                if archive.getinfo(name).file_size > maximum:
+-                    raise PackagingError("candidate_wheel_metadata_rejected")
+-                with archive.open(name) as stream:
+-                    result = stream.read(maximum + 1)
+-                if len(result) > maximum:
+-                    raise PackagingError("candidate_wheel_metadata_rejected")
+-                return result
+-            # METADATA legitimately embeds the project README/long description.
+-            # Keep it bounded without confusing description length with headers.
+-            meta = BytesParser().parsebytes(read_member(distribution + "/METADATA", 1024 * 1024),
+-                                           headersonly=True)
+-            wheel_meta = BytesParser().parsebytes(read_member(distribution + "/WHEEL", 16384))
+-            if (meta.get_all("Metadata-Version") not in (["2.1"], ["2.2"], ["2.3"], ["2.4"])
+-                    or meta.get_all("Name") != ["nexus-router"] or len(meta.get_all("Version", [])) != 1
+-                    or len(meta["Version"]) > 80 or not re.fullmatch(_VERSION, meta["Version"])
+-                    or distribution != "nexus_router-" + meta["Version"] + ".dist-info"
+-                    or wheel_meta.get_all("Wheel-Version") != ["1.0"]
+-                    or wheel_meta.get_all("Root-Is-Purelib") != ["true"]
+-                    or wheel_meta.get_all("Tag") != ["py3-none-any"]):
+-                raise PackagingError("candidate_wheel_metadata_rejected")
+-            record_name = distribution + "/RECORD"
+-            records = {}
+-            for row in csv.reader(io.StringIO(read_member(record_name, 256 * 1024).decode("utf-8"))):
+-                if len(row) != 3 or row[0] in records:
+-                    raise PackagingError("candidate_wheel_record_rejected")
+-                records[row[0]] = (row[1], row[2])
+-            if set(records) != set(names) or records[record_name] != ("", ""):
+-                raise PackagingError("candidate_wheel_record_rejected")
+-            for name in names:
+-                if (not name.startswith(("nexus/", distribution + "/"))
+-                        or name.endswith((".ovpn", ".key", ".log"))
+-                        or (name.startswith("nexus/management/service_assets/")
+-                            and name.removeprefix("nexus/management/service_assets/") not in ASSET_NAMES)):
+-                    raise PackagingError("candidate_wheel_content_rejected")
+-                if name == record_name:
+-                    continue
+-                digest, size = hashlib.sha256(), 0
+-                with archive.open(name) as stream:
+-                    while block := stream.read(1024 * 1024):
+-                        digest.update(block)
+-                        size += len(block)
+-                        if size > MAX_WHEEL:
+-                            raise PackagingError("candidate_wheel_rejected")
+-                encoded = base64.urlsafe_b64encode(digest.digest()).rstrip(b"=").decode()
+-                if records[name] != ("sha256=" + encoded, str(size)):
+-                    raise PackagingError("candidate_wheel_record_rejected")
+-            assets = {}
+@@ -204,2 +103 @@
+-                assets[name] = raw_asset
+-                if match_current_assets and raw_asset != (ASSETS / name).read_bytes():
++                if raw_asset != (ASSETS / name).read_bytes():
+@@ -207,8 +105 @@
+-            # Rollback verifies a previous release's own hashed assets, not the
+-            # current builder's template text. ABI compatibility remains strict.
+-            for name in ("service-contract.json", "probe-policy.disabled.json"):
+-                if json.dumps(_decode(assets[name]), sort_keys=True) != json.dumps(
+-                        _decode((ASSETS / name).read_bytes()), sort_keys=True):
+-                    raise PackagingError("candidate_assets_mismatch")
+-            return "nexus_router-" + meta["Version"] + "-py3-none-any.whl", assets
+-    except (zipfile.BadZipFile, KeyError, RuntimeError, UnicodeError, csv.Error):
++    except (zipfile.BadZipFile, KeyError):
+@@ -222 +113 @@
+-    wheel_filename, _ = _wheel(wheel)
++    _wheel(wheel)
+@@ -236,2 +126,0 @@
+-                        wheel_filename=wheel_filename, install_map=install_map(release, wheel_filename),
+-                        install_directories=install_directories(release),
+@@ -251 +140 @@
+-    manifest = _decode(_read(directory / "manifest.json", 16384))
++    manifest = json.loads(_read(directory / "manifest.json", 16384))
+@@ -254,2 +143 @@
+-            "version", "release", "source_commit", "protocol_version", "custody_schema",
+-            "applied", "files", "install_map", "install_directories", "wheel_filename"}
++            "version", "release", "source_commit", "protocol_version", "custody_schema", "applied", "files"}
+@@ -261,4 +148,0 @@
+-            or json.dumps(manifest["install_map"], sort_keys=True) != json.dumps(
+-                install_map(release, manifest["wheel_filename"]), sort_keys=True)
+-            or json.dumps(manifest["install_directories"], sort_keys=True) != json.dumps(
+-                install_directories(release), sort_keys=True)
+@@ -269,5 +153 @@
+-    wheel_bytes = _read(directory / "nexus.whl", MAX_WHEEL)
+-    wheel_filename, wheel_assets = _wheel(wheel_bytes, match_current_assets=False)
+-    if wheel_filename != manifest["wheel_filename"]:
+-        raise PackagingError("candidate_wheel_metadata_rejected")
+-    assets = {name: raw.replace(b"@RELEASE@", release.encode()) for name, raw in wheel_assets.items()}
++    assets = render_assets(release)
+@@ -275 +155 @@
+-        raw = wheel_bytes if name == "nexus.whl" else _read(directory / name, 16384)
++        raw = _read(directory / name, MAX_WHEEL if name == "nexus.whl" else 16384)
+@@ -280,0 +161 @@
++            _wheel(raw)
+@@ -289 +170 @@
+-    value = _decode(_read(pointer, 4096))
++    value = json.loads(_read(pointer, 4096))

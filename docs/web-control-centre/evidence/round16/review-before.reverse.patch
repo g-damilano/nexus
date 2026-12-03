@@ -1,0 +1,63 @@
+--- a/tests/test_service_packaging_review.py
++++ b/tests/test_service_packaging_review.py
+@@ -15 +14,0 @@
+-from tests.test_service_packaging import synthetic_wheel
+@@ -21,11 +20,18 @@
+-    if metadata:
+-        buffer.write(synthetic_wheel(suffix))
+-    else:
+-        with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:
+-            for name in ("probe_service", "probe_supervisor", "probe_custody"):
+-                archive.writestr(f"nexus/management/{name}.py", f"# fixture {suffix}\n")
+-            for name in packaging.ASSET_NAMES:
+-                archive.writestr(
+-                    "nexus/management/service_assets/" + name,
+-                    (packaging.ASSETS / name).read_bytes(),
+-                )
++    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:
++        for name in ("probe_service", "probe_supervisor", "probe_custody"):
++            archive.writestr(f"nexus/management/{name}.py", f"# fixture {suffix}\n")
++        for name in packaging.ASSET_NAMES:
++            archive.writestr(
++                "nexus/management/service_assets/" + name,
++                (packaging.ASSETS / name).read_bytes(),
++            )
++        if metadata:
++            archive.writestr(
++                "nexus-0.1.dist-info/METADATA",
++                "Metadata-Version: 2.1\nName: nexus\nVersion: 0.1\n",
++            )
++            archive.writestr(
++                "nexus-0.1.dist-info/WHEEL",
++                "Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
++            )
++            archive.writestr("nexus-0.1.dist-info/RECORD", "")
+@@ -112,4 +118 @@
+-    fake_loop = SimpleNamespace(
+-        add_signal_handler=lambda *args: events.append("signal"),
+-        remove_signal_handler=lambda *args: events.append("remove"),
+-    )
++    fake_loop = SimpleNamespace(add_signal_handler=lambda *args: events.append("signal"))
+@@ -125,3 +127,0 @@
+-        def is_set(self):
+-            return False
+-
+@@ -136 +135,0 @@
+-    assert events.count("remove") == 2
+@@ -159,16 +157,0 @@
+-
+-
+-@pytest.mark.asyncio
+-async def test_review_shutdown_exception_closes_listener_without_retry(monkeypatch):
+-    source, owner = lifecycle(monkeypatch)
+-    closed = []
+-    listener = SimpleNamespace(close=lambda: closed.append(True))
+-    monkeypatch.setattr(service, "activation_socket", lambda: listener)
+-    owner.shutdown.side_effect = RuntimeError("synthetic shutdown failure")
+-    stop = asyncio.Event()
+-    stop.set()
+-    with pytest.raises(RuntimeError, match="synthetic shutdown failure"):
+-        await service.run_service(source, stop=stop)
+-    assert owner.shutdown.await_count == 1
+-    assert closed == [True]
+-    owner.serve.assert_not_awaited()

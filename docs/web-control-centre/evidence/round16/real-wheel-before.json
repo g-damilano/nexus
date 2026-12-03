@@ -1,0 +1,13 @@
+{
+  "frozen_tree": "946133135089c54e7f37c034709c6cc73c15e207",
+  "wheel_sha256": "f048baeabb585dbb41d631010f67935aa319026748ea287b34b8d0aefa366e88",
+  "declared_metadata_sizes": {
+    "nexus_router-0.1.0.dist-info/METADATA": 57232,
+    "nexus_router-0.1.0.dist-info/WHEEL": 91,
+    "nexus_router-0.1.0.dist-info/RECORD": 8111
+  },
+  "result": "FAIL: real built wheel METADATA exceeded original 16384-byte bound",
+  "source_regression": "1582 passed, 1 retained Windows failure, 5 skipped, 4 deselected",
+  "installed_replay": "909 passed",
+  "scope": "actual trusted built wheel rejection; no host install or privileged execution"
+}

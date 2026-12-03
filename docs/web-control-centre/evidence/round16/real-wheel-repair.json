@@ -1,0 +1,13 @@
+{
+  "wheel_filename": "nexus_router-0.1.0-py3-none-any.whl",
+  "asset_names": [
+    "nexus-management.service",
+    "nexus-probe.service",
+    "nexus-probe.socket",
+    "nexus.sysusers",
+    "probe-policy.disabled.json",
+    "service-contract.json"
+  ],
+  "result": "PASS: previously rejected real wheel now passes complete CRC/RECORD/SHA-256 and bounded metadata parsing",
+  "scope": "same previously built trusted wheel; verifier repaired, no host installation"
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Nexus scoped probe channel (not enabled by default)
+
+[Socket]
+ListenStream=/run/nexus-probe/probe.sock
+Accept=no
+Service=nexus-probe.service
+FileDescriptorName=nexus-probe
+SocketUser=root
+SocketGroup=nexus-management
+SocketMode=0660
+DirectoryMode=0755
+RemoveOnStop=yes
+FlushPending=yes

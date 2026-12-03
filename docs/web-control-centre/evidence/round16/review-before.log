@@ -1,0 +1,45 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+FF.FFF                                                                   [100%]
+================================== FAILURES ===================================
+___________ test_review_rejects_crc_corruption_in_executable_member ___________
+<repo>\tests\test_service_packaging_review.py:53: in test_review_rejects_crc_corruption_in_executable_member
+    with pytest.raises(packaging.PackagingError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PackagingError
+_______________ test_review_rejects_zip_without_wheel_metadata ________________
+<repo>\tests\test_service_packaging_review.py:59: in test_review_rejects_zip_without_wheel_metadata
+    with pytest.raises(packaging.PackagingError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PackagingError
+__________________ test_review_shutdown_has_one_total_budget __________________
+<repo>\tests\test_service_packaging_review.py:111: in test_review_shutdown_has_one_total_budget
+    assert owner.shutdown.await_count == 1
+E   AssertionError: assert 2 == 1
+E    +  where 2 = <AsyncMock id='2003067562816'>.await_count
+E    +    where <AsyncMock id='2003067562816'> = namespace(_active=True, prepare=<AsyncMock id='2003067559744'>, serve=<AsyncMock id='2003067582560'>, shutdown=<AsyncMock id='2003067562816'>).shutdown
+_____________ test_review_signal_drain_installed_before_admission _____________
+<repo>\tests\test_service_packaging_review.py:135: in test_review_signal_drain_installed_before_admission
+    assert events.index("signal") < events.index("serve")
+E   AssertionError: assert 1 < 0
+E    +  where 1 = <built-in method index of list object at 0x000001D260283780>('signal')
+E    +    where <built-in method index of list object at 0x000001D260283780> = ['serve', 'signal', 'signal'].index
+E    +  and   0 = <built-in method index of list object at 0x000001D260283780>('serve')
+E    +    where <built-in method index of list object at 0x000001D260283780> = ['serve', 'signal', 'signal'].index
+_________ test_review_invalid_activation_does_not_mutate_original_fd __________
+<repo>\tests\test_service_packaging_review.py:156: in test_review_invalid_activation_does_not_mutate_original_fd
+    assert (3, False) not in effects
+E   AssertionError: assert (3, False) not in [(3, False), (303, False), ('close', 303)]
+=========================== short test summary info ===========================
+FAILED <repo>\tests\test_service_packaging_review.py::test_review_rejects_crc_corruption_in_executable_member
+FAILED <repo>\tests\test_service_packaging_review.py::test_review_rejects_zip_without_wheel_metadata
+FAILED <repo>\tests\test_service_packaging_review.py::test_review_shutdown_has_one_total_budget
+FAILED <repo>\tests\test_service_packaging_review.py::test_review_signal_drain_installed_before_admission
+FAILED <repo>\tests\test_service_packaging_review.py::test_review_invalid_activation_does_not_mutate_original_fd
+5 failed, 1 passed in 6.71s
+Offline guard blocked events: []
+<repo>\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1
