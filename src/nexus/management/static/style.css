@@ -21,6 +21,10 @@
 .nx #message {scroll-margin-top:var(--nx-space-4)}
 .nx input[readonly] {background:var(--nx-neutral-bg)}
 .nx-input[type=number] {max-width:100%}
+.nx .nx-events {list-style:none;max-height:28rem;min-height:var(--nx-control);font-size:var(--nx-type-sm)}
+.nx .nx-event {padding-block:var(--nx-space-3);border-bottom:1px solid var(--nx-log-muted)}
+.nx .nx-event .nx-small {color:var(--nx-log-muted)}
+.nx input[type=datetime-local] {min-width:0;max-width:100%}
 .nx .nx-control-review {width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;color:var(--nx-text)}
 .nx .nx-control-review:not([open]) {display:none}
 @media (max-width:720px) {

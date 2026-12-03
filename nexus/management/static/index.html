@@ -186,8 +186,26 @@
         <p class="nx-muted">Saved intent, runtime lifecycle and service availability are separate evidence.</p>
         <p class="nx-muted">Explicit local display preference, not an additional privilege level. Recorded applied revisions are saved claims, not runtime observations.</p>
         <div id="advanced-services" class="nx-tight"></div>
-        <p class="nx-muted">Logs unavailable in this installation</p>
-        <p class="nx-muted">Live log filters, pause/resume and redacted log export are not delivered. Applied records are process-local history, not continuous health evidence.</p>
+        <section id="management-events" class="nx-stack" aria-labelledby="event-title">
+          <h3 id="event-title">Management events</h3>
+          <p class="nx-muted">Runtime and process logs unavailable. These are management operation results only, not VPN health, a durable audit or continuous uptime. Memory holds at most 512 events and is lost on restart.</p>
+          <form id="event-filters" class="nx-stack">
+            <div class="nx-columns">
+              <div class="nx-field"><label for="event-service">Service</label><select id="event-service" class="nx-input"><option value="">All services</option></select></div>
+              <div class="nx-field"><label for="event-severity">Severity</label><select id="event-severity" class="nx-input"><option value="">All severities</option><option value="info">Info</option><option value="warning">Warning</option><option value="error">Error</option></select></div>
+              <div class="nx-field"><label for="event-since">From (local time)</label><input id="event-since" class="nx-input" type="datetime-local" step="0.001"></div>
+              <div class="nx-field"><label for="event-until">Until (local time)</label><input id="event-until" class="nx-input" type="datetime-local" step="0.001"></div>
+            </div>
+            <div class="nx-row"><button id="event-apply" class="nx-btn" type="submit">Apply filters</button><button id="event-clear-service" class="nx-btn" type="button" hidden>All services — clear service filter</button></div>
+          </form>
+          <div class="nx-row"><button id="event-pause" class="nx-btn" type="button">Pause</button><button id="event-refresh" class="nx-btn" type="button">Refresh memory window</button><button id="event-next" class="nx-btn" type="button" disabled>Load next page</button></div>
+          <p id="event-state" class="nx-note" role="status" aria-live="polite">No page read yet; availability is unknown.</p>
+          <div class="nx-field"><label for="event-search">Search displayed page only</label><input id="event-search" class="nx-input" type="search" maxlength="128" autocomplete="off"></div>
+          <p id="event-window" class="nx-muted"></p>
+          <ol id="event-rows" class="nx-log nx-events" aria-label="One displayed page of management events" tabindex="0"></ol>
+          <p class="nx-muted">Export is one reviewed server page, not all history. Pause and clear local search before exporting; filters apply. More pages and retention loss remain disclosed in the JSON. A click does not verify a saved copy.</p>
+          <div class="nx-row"><button id="event-export" class="nx-btn" type="button" disabled>Download reviewed page (up to 128 events)</button></div>
+        </section>
       </section>
     </div>
   </main>

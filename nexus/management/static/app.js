@@ -74,6 +74,7 @@ function message(text, error = false) {
   $("message").classList.toggle("nx-note-error", error);
 }
 function signedOut(reason = "expired") {
+  resetManagementEvents();
   authorizationNotice = reason === "logout"
     ? "Signed out. Local drafts and temporary inputs were cleared. Nothing will be replayed. Restart management to issue a new local one-time token."
     : "Local authorization ended. Local service drafts and temporary inputs were cleared. Drafts are not retained across sign-in because operator and instance continuity cannot be proved. No operation will be replayed. Sign in again to start a new draft.";
@@ -134,15 +135,26 @@ function signedOut(reason = "expired") {
   message(authorizationNotice, true);
   $("token").focus();
 }
-async function api(path, method = "GET", body) {
+async function api(path, method = "GET", body, eventRead = null) {
+  const owner = session;
+  const extra = {};
+  if (eventRead) {
+    if (!["/api/events", "/api/events/export"].includes(path) || method !== "GET" || body !== undefined) throw new Error("Invalid event read.");
+    for (const [key, value] of Object.entries(eventRead.headers)) {
+      if (!["Limit", "Cursor", "Service", "Severity", "Since", "Until"].includes(key) || typeof value !== "string") throw new Error("Invalid event header.");
+      extra[`X-Nexus-Events-${key}`] = value;
+    }
+  }
   const response = await fetch(path, {
     method, credentials: "omit",
     headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session,
-      ...(["/api/configuration", "/api/services"].includes(path) ? {"X-Nexus-Configuration-Protocol": "incarnation-v1"} : {})},
+      ...(["/api/configuration", "/api/services"].includes(path) ? {"X-Nexus-Configuration-Protocol": "incarnation-v1"} : {}), ...extra},
     body: body === undefined ? undefined : JSON.stringify(body)
   });
+  if (eventRead && (owner !== session || !eventRead.current())) return null;
   if (response.status === 401) signedOut();
   const text = await response.text();
+  if (eventRead && (owner !== session || !eventRead.current())) return null;
   let value;
   try { value = JSON.parse(text); } catch (_) { value = {error: text}; }
   if (!response.ok) {
@@ -151,6 +163,13 @@ async function api(path, method = "GET", body) {
     error.reason = value.reason;
     error.reasons = Array.isArray(value.reasons) ? value.reasons : [];
     throw error;
+  }
+  if (eventRead && path === "/api/events/export") {
+    if (response.headers.get("Content-Disposition") !== 'attachment; filename="nexus-management-events.json"'
+      || !response.headers.get("Content-Type")?.startsWith("application/json")
+      || response.headers.get("X-Content-Type-Options") !== "nosniff"
+      || response.headers.get("Cache-Control") !== "no-store") throw new Error("Invalid event export.");
+    return {value, text};
   }
   return value;
 }
@@ -174,6 +193,7 @@ function advancedPreference() {
 }
 function showAdvanced() {
   $("advanced-panel").hidden = !$("advanced").checked || (mode === "control" && controlView !== "overview");
+  syncManagementEvents();
 }
 function captureDraftFields() {
   if (!draft) return;
@@ -1897,6 +1917,237 @@ $("logout").addEventListener("click", async () => {
 window.addEventListener("beforeunload", (event) => {
   if (draft && draft.dirty) { event.preventDefault(); event.returnValue = ""; }
 });
+// Management-only read state: one page, no writer, storage, busy fence or runtime authority.
+const managementEvents = {epoch: 0, timer: null, pending: false, queued: false, visible: false,
+  paused: false, dirty: false, filters: {Limit: "128"}, cursor: null, page: null, metadata: null,
+  windowHeaders: null, notice: "", contextUnavailable: false, downloadURL: null};
+const eventMessages = {
+  saved: "Desired configuration saved; runtime not applied.",
+  allowed: "Control plan allowed; no action executed.",
+  blocked: "Control plan blocked; no action executed.",
+  applied: "Control action completed with runtime result evidence.",
+  uncertain: "Management result uncertain; runtime application unverified.",
+  rejected: "Management operation rejected.",
+  failed: "Management operation failed; runtime state not inferred."
+};
+function eventVisible() {
+  return Boolean(session && !$("workspace").hidden && !$("advanced-panel").hidden && !document.hidden);
+}
+function invalidateEventRead() {
+  managementEvents.epoch++;
+  clearTimeout(managementEvents.timer);
+  managementEvents.timer = null;
+  managementEvents.queued = false;
+  if (managementEvents.downloadURL) URL.revokeObjectURL(managementEvents.downloadURL);
+  managementEvents.downloadURL = null;
+}
+function resetManagementEvents() {
+  invalidateEventRead();
+  Object.assign(managementEvents, {visible: false, paused: false, dirty: false,
+    filters: {Limit: "128"}, cursor: null, page: null, metadata: null, windowHeaders: null,
+    notice: "", contextUnavailable: false});
+  $("event-filters").reset();
+  $("event-search").value = "";
+  $("event-rows").replaceChildren();
+  $("event-service").replaceChildren(new Option("All services", ""));
+  $("event-state").textContent = "";
+  $("event-window").textContent = "";
+  $("event-clear-service").hidden = true;
+  $("advanced").checked = false;
+}
+function syncManagementEvents() {
+  const visible = eventVisible();
+  if (visible === managementEvents.visible) return;
+  invalidateEventRead();
+  managementEvents.visible = visible;
+  if (!visible) return;
+  const selected = $("event-service").value;
+  const ids = (snapshot?.services || []).map((row) => row.service_id)
+    .filter((id) => typeof id === "string" && /^[a-z][a-z0-9_-]{0,47}$/.test(id));
+  $("event-service").replaceChildren(new Option("All services", ""),
+    ...ids.map((id) => new Option(id, id)));
+  if (ids.includes(selected)) $("event-service").value = selected;
+  else if (selected) {
+    $("event-service").append(new Option("Previous service selection — review required", selected));
+    $("event-service").value = selected;
+  }
+  renderManagementEvents();
+  if (!managementEvents.paused && !managementEvents.dirty) readManagementEvents();
+}
+function eventPageValid(value) {
+  const keys = ["events", "cursor", "generation", "has_more", "gap", "retention", "capacity",
+    "evicted", "oldest_sequence", "latest_sequence", "delivery_failures", "coverage"];
+  const rowKeys = ["event_id", "sequence", "timestamp", "severity", "kind", "outcome", "message",
+    "service_id", "action", "http_status", "scope", "runtime_applied"];
+  const exact = (item, allowed) => item && typeof item === "object" && !Array.isArray(item)
+    && Object.keys(item).length === allowed.length && Object.keys(item).every((key) => allowed.includes(key));
+  const integer = (n) => Number.isSafeInteger(n) && n >= 0;
+  return exact(value, keys) && Array.isArray(value.events) && value.events.length <= 128
+    && /^[a-f0-9]{32}$/.test(value.generation) && /^[a-f0-9]{32}:\d{1,19}$/.test(value.cursor)
+    && typeof value.has_more === "boolean" && [null, "initial_memory_window", "evicted", "generation_changed"].includes(value.gap)
+    && value.retention === "process_memory_only" && value.capacity === 512
+    && ["evicted", "oldest_sequence", "latest_sequence", "delivery_failures"].every((key) => integer(value[key]))
+    && value.coverage === "management_operations_only_not_runtime_logs_or_health"
+    && value.events.every((row) => exact(row, rowKeys) && integer(row.sequence)
+      && row.event_id === `${value.generation}:${row.sequence}`
+      && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}Z$/.test(row.timestamp)
+      && ["info", "warning", "error"].includes(row.severity)
+      && /^management\.(create|edit|plan|action)$/.test(row.kind)
+      && Object.hasOwn(eventMessages, row.outcome) && row.message === eventMessages[row.outcome]
+      && (row.service_id === null || (typeof row.service_id === "string" && /^[a-z][a-z0-9_-]{0,47}$/.test(row.service_id)))
+      && [null, "start", "stop", "reconnect"].includes(row.action)
+      && (row.http_status === null || (integer(row.http_status) && row.http_status >= 100 && row.http_status <= 599))
+      && row.scope === "management_operation" && typeof row.runtime_applied === "boolean");
+}
+function renderManagementEvents() {
+  const state = managementEvents, metadata = state.metadata;
+  const scroll = $("event-rows").scrollTop, position = {x: scrollX, y: scrollY};
+  const query = $("event-search").value.toLocaleLowerCase().slice(0, 128);
+  const rows = (state.page?.events || []).filter((row) =>
+    [row.timestamp, row.severity, row.kind, row.message, row.service_id || "", row.event_id]
+      .join(" ").toLocaleLowerCase().includes(query));
+  $("event-rows").replaceChildren(...rows.map((row) => {
+    const item = element("li", undefined, "nx-event");
+    item.append(element("p", `${row.timestamp} · ${row.severity} · ${row.service_id || "No service identity"}`),
+      element("p", row.message), element("p", `${row.kind}${row.action ? ` · ${row.action}` : ""} · HTTP ${row.http_status ?? "not returned"} · Event ${row.event_id}`, "nx-small"));
+    return item;
+  }));
+  $("event-rows").scrollTop = scroll;
+  window.scrollTo(position.x, position.y);
+  const gaps = {initial_memory_window: "Initial memory window; earlier process history is unavailable.",
+    evicted: "History gap: older events were evicted.", generation_changed: "History gap: management generation changed; prior history was not restored."};
+  $("event-state").textContent = state.notice || [
+    state.paused ? "Paused; no reads until Resume." : state.pending ? "Reading one bounded page…" : "Reading while this Advanced panel is visible.",
+    metadata ? gaps[metadata.gap] || "Cursor continuation; not proof of complete history." : "No page read yet; availability is unknown.",
+    metadata ? `Evicted: ${metadata.evicted}. Event delivery failures: ${metadata.delivery_failures}.` : ""
+  ].filter(Boolean).join(" ");
+  $("event-window").textContent = `${rows.length} of ${state.page?.events.length || 0} events in the displayed server page (maximum 128). ${state.page?.events.length ? "" : "No events in this window does not mean healthy or complete."} Search covers this displayed page only.`;
+  $("event-pause").textContent = state.paused ? "Resume" : "Pause";
+  $("event-refresh").disabled = state.paused || state.dirty;
+  $("event-next").disabled = state.paused || state.dirty || !metadata?.has_more;
+  $("event-export").disabled = !state.paused || state.pending || state.dirty || !state.page || Boolean(query);
+  $("event-clear-service").hidden = !state.contextUnavailable;
+}
+function scheduleManagementEvents() {
+  clearTimeout(managementEvents.timer);
+  managementEvents.timer = null;
+  if (eventVisible() && !managementEvents.paused && !managementEvents.dirty
+    && !managementEvents.metadata?.has_more) {
+    managementEvents.timer = setTimeout(() => readManagementEvents(), 5000);
+  }
+}
+async function readManagementEvents(exportPage = false) {
+  const state = managementEvents;
+  if (!eventVisible() || state.dirty || (!exportPage && state.paused)) return;
+  if (state.pending) { if (!exportPage) state.queued = true; return; }
+  const epoch = state.epoch, owner = session;
+  const current = () => eventVisible() && owner === session && epoch === state.epoch;
+  const headers = exportPage ? {...state.windowHeaders} : {...state.filters,
+    ...(state.cursor ? {Cursor: state.cursor} : {})};
+  state.pending = true;
+  state.notice = "";
+  renderManagementEvents();
+  try {
+    const response = await api(exportPage ? "/api/events/export" : "/api/events", "GET", undefined, {headers, current});
+    if (!current() || !response) return;
+    const page = exportPage ? response.value : response;
+    if (!eventPageValid(page)) throw new Error("Invalid event page.");
+    if (exportPage) {
+      if (JSON.stringify(page) !== JSON.stringify(state.page)) {
+        state.notice = "The server page changed. No download was started. Resume and refresh to review it before exporting.";
+      } else {
+        const url = URL.createObjectURL(new Blob([response.text], {type: "application/json"}));
+        state.downloadURL = url;
+        const link = element("a");
+        link.href = url;
+        link.download = "nexus-management-events.json";
+        link.click();
+        setTimeout(() => { URL.revokeObjectURL(url); if (state.downloadURL === url) state.downloadURL = null; }, 1000);
+        state.notice = `Prepared this one bounded page${page.has_more ? "; more server pages exist" : ""}. Browser delivery and a saved copy are not verified.`;
+      }
+    } else {
+      if (page.events.length || !state.page || page.gap === "generation_changed") {
+        state.page = page;
+        state.windowHeaders = headers;
+      }
+      state.metadata = page;
+      state.cursor = page.cursor;
+      state.contextUnavailable = false;
+    }
+  } catch (error) {
+    if (!current()) return;
+    state.paused = true;
+    state.contextUnavailable = error.status === 503 && Boolean(state.filters.Service)
+      && error.message === "Management event service filter context unavailable.";
+    state.notice = state.contextUnavailable
+      ? "Service filter context unavailable. Retained view may be stale. Choose All services explicitly to clear this filter; no broader read was sent."
+      : "Management events unavailable or disconnected. Retained view may be stale. Resume explicitly; no operation was retried.";
+  } finally {
+    state.pending = false;
+    if (current()) renderManagementEvents();
+    if (state.queued && eventVisible() && !state.paused && !state.dirty) {
+      state.queued = false;
+      readManagementEvents();
+    } else scheduleManagementEvents();
+  }
+}
+function eventUTC(id) {
+  const value = $(id).value;
+  if (!value) return null;
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) throw new Error("Invalid local time.");
+  const iso = date.toISOString().replace(/(\.\d{3})Z$/, "$1000Z");
+  if (!/^(19[7-9]\d|[2-9]\d{3})-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}Z$/.test(iso)) throw new Error("Invalid local time.");
+  return iso;
+}
+function applyEventFilters() {
+  if (!eventVisible() || !$("event-filters").reportValidity()) return;
+  try {
+    const since = eventUTC("event-since"), until = eventUTC("event-until");
+    if (since && until && since > until) throw new Error("Time range reversed.");
+    invalidateEventRead();
+    managementEvents.filters = {Limit: "128",
+      ...($("event-service").value ? {Service: $("event-service").value} : {}),
+      ...($("event-severity").value ? {Severity: $("event-severity").value} : {}),
+      ...(since ? {Since: since} : {}), ...(until ? {Until: until} : {})};
+    Object.assign(managementEvents, {dirty: false, paused: false, cursor: null, page: null,
+      metadata: null, windowHeaders: null, contextUnavailable: false, notice: ""});
+    $("event-search").value = "";
+    readManagementEvents();
+  } catch (_) {
+    managementEvents.notice = "Choose valid local times with From no later than Until. No read was sent.";
+    renderManagementEvents();
+  }
+}
+$("event-filters").addEventListener("submit", (event) => { event.preventDefault(); applyEventFilters(); });
+$("event-filters").addEventListener("input", () => {
+  invalidateEventRead();
+  managementEvents.dirty = true;
+  managementEvents.notice = "Filters changed. Apply to read the new scope; the displayed page is unchanged.";
+  renderManagementEvents();
+});
+$("event-search").addEventListener("input", renderManagementEvents);
+$("event-pause").addEventListener("click", () => {
+  invalidateEventRead();
+  managementEvents.paused = !managementEvents.paused;
+  managementEvents.notice = "";
+  renderManagementEvents();
+  if (!managementEvents.paused) readManagementEvents();
+});
+$("event-refresh").addEventListener("click", () => {
+  invalidateEventRead();
+  managementEvents.cursor = null;
+  readManagementEvents();
+});
+$("event-next").addEventListener("click", () => { invalidateEventRead(); readManagementEvents(); });
+$("event-export").addEventListener("click", () => {
+  if (!$("event-export").disabled) readManagementEvents(true);
+});
+$("event-clear-service").addEventListener("click", () => {
+  $("event-service").value = "";
+  applyEventFilters();
+});
+document.addEventListener("visibilitychange", syncManagementEvents);
 if (session) api("/api/session").then(async (result) => {
   csrf = result.csrf;
   await openWorkspace();
