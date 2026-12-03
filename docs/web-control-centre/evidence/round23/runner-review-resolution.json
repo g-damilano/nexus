@@ -1,0 +1,24 @@
+{
+  "scope": "Implementer follow-up, not a new independent review",
+  "findings": [
+    {
+      "id": "R23-IR2",
+      "original_evidence": "independent-review.json:qualification_runner_static_review",
+      "original_type": "Static failure-path gap, not a dynamically reproduced failure",
+      "change": "Resolve actual local-app-data with Windows SHGetFolderPathW rather than caller-overridable LOCALAPPDATA.",
+      "replay": "Actual Windows storage preflight completed before the successful Docker management replay.",
+      "limit": "No synthetic default-C-VHD counterexample was dynamically replayed."
+    },
+    {
+      "id": "R23-IR3",
+      "original_evidence": "independent-review.json:qualification_runner_static_review",
+      "original_type": "Static failure-path gap, not a dynamically reproduced failure",
+      "change": "Mark creation attempted before invoking Docker run; inspect exact name and qualification label before stopping anything.",
+      "replay": "Offline injected ambiguous-run tests cover owned, unowned and unreachable-engine outcomes; all pass on Windows and installed Linux.",
+      "limit": "A real daemon/client timeout was not induced. Dynamic failure-path checks use mocks."
+    }
+  ],
+  "runner_test_population": 7,
+  "actual_docker_replay": "docker-management-after.json",
+  "credential_or_state_file_digests_published": false
+}

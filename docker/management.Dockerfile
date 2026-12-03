@@ -21,3 +21,4 @@ USER 10001:10001
 WORKDIR /var/lib/nexus
 VOLUME ["/var/lib/nexus"]
 ENTRYPOINT ["nexus-management"]
+CMD ["--container-gateway"]

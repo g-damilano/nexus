@@ -1,0 +1,17 @@
+{
+  "scope": "Actual installed Linux/amd64 image, network none, non-root/read-only/cap-drop-all, fresh Docker-managed persistent volume physically on G; no Windows browser exposure qualified",
+  "image_id": "sha256:0a3303dc6414c91f2379d223f76f03e6c7cb17ede0a2a3a8f984fd021670ea2e",
+  "checks": {
+    "health": 200,
+    "private_api": 401,
+    "foreign_origin": 403,
+    "uid": 10001,
+    "gid": 10001,
+    "state_mode": "0o700",
+    "key_mode": "0o600",
+    "openvpn_present": false,
+    "tun_present": false
+  },
+  "owned_container_stopped": true,
+  "fixture_capture_issue": "Docker build UTF-8 log encountered Windows cp1252 decoder failure; image existence/identity independently confirmed with Docker image inspect. No product failure inferred from logger decoding."
+}

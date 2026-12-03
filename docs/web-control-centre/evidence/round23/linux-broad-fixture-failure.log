@@ -1,0 +1,94 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_ci_management_probe.py ______________
+/qualification/tests/test_ci_management_probe.py:11: in <module>
+    SPEC.loader.exec_module(probe)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/qualification/scripts/ci_management_probe.py'
+______________________ ERROR collecting tests/test_cli.py ______________________
+ImportError while importing test module '/qualification/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/qualification/tests/test_cli.py:9: in <module>
+    from scripts.debug_vpn_flow import _apply_latency_threshold, _parse_args
+E   ModuleNotFoundError: No module named 'scripts.debug_vpn_flow'
+________________ ERROR collecting tests/test_debug_vpn_flow.py _________________
+ImportError while importing test module '/qualification/tests/test_debug_vpn_flow.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/qualification/tests/test_debug_vpn_flow.py:7: in <module>
+    from scripts import debug_vpn_flow
+E   ImportError: cannot import name 'debug_vpn_flow' from 'scripts' (unknown location)
+________________ ERROR collecting tests/test_history_process.py ________________
+ImportError while importing test module '/qualification/tests/test_history_process.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/qualification/tests/test_history_process.py:9: in <module>
+    from scripts.management_history_process import command, approved_launch, MODES, STOPS, WORKER_PYTHON
+E   ModuleNotFoundError: No module named 'scripts.management_history_process'
+____________ ERROR collecting tests/test_history_process_review.py _____________
+ImportError while importing test module '/qualification/tests/test_history_process_review.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/qualification/tests/test_history_process_review.py:9: in <module>
+    from scripts.management_history_process import approved_launch, command
+E   ModuleNotFoundError: No module named 'scripts.management_history_process'
+___________ ERROR collecting tests/test_management_browser_smoke.py ____________
+/qualification/tests/test_management_browser_smoke.py:11: in <module>
+    SPEC.loader.exec_module(smoke)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/qualification/scripts/management_browser_smoke.py'
+__________ ERROR collecting tests/test_management_candidate_replay.py __________
+/qualification/tests/test_management_candidate_replay.py:13: in <module>
+    SPEC.loader.exec_module(replay)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/qualification/scripts/replay_management_candidate.py'
+__________ ERROR collecting tests/test_management_control_browser.py ___________
+ImportError while importing test module '/qualification/tests/test_management_control_browser.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/qualification/tests/test_management_control_browser.py:8: in <module>
+    from scripts.management_control_browser import Fixture, SafetyGuard, installed_path
+E   ModuleNotFoundError: No module named 'scripts.management_control_browser'
+___________ ERROR collecting tests/test_verify_github_checkpoint.py ____________
+/qualification/tests/test_verify_github_checkpoint.py:13: in <module>
+    SPEC.loader.exec_module(verifier)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/qualification/scripts/verify_github_checkpoint.py'
+=========================== short test summary info ============================
+ERROR ../../qualification/tests/test_ci_management_probe.py - FileNotFoundErr...
+ERROR ../../qualification/tests/test_cli.py
+ERROR ../../qualification/tests/test_debug_vpn_flow.py
+ERROR ../../qualification/tests/test_history_process.py
+ERROR ../../qualification/tests/test_history_process_review.py
+ERROR ../../qualification/tests/test_management_browser_smoke.py - FileNotFou...
+ERROR ../../qualification/tests/test_management_candidate_replay.py - FileNot...
+ERROR ../../qualification/tests/test_management_control_browser.py
+ERROR ../../qualification/tests/test_verify_github_checkpoint.py - FileNotFou...
+!!!!!!!!!!!!!!!!!!! Interrupted: 9 errors during collection !!!!!!!!!!!!!!!!!!!!
+Offline guard blocked events: []
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

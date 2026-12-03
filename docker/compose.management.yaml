@@ -1,13 +1,15 @@
 # Candidate for isolated Linux Docker only; not a published/supported release.
-# Host networking preserves the application's loopback-only management binding.
-# It deliberately publishes no proxy ports and grants no live VPN capability.
+# Explicit Docker transport preserves the inner loopback application and auth.
+# Publish only Windows/Linux host loopback; never expose proxy/VPN ports.
 services:
   nexus-management:
     build:
       context: ..
       dockerfile: docker/management.Dockerfile
     image: nexus-management:development
-    network_mode: host
+    command: ["--container-gateway", "--port", "${NEXUS_MANAGEMENT_PORT:-8765}"]
+    ports:
+      - "127.0.0.1:${NEXUS_MANAGEMENT_PORT:-8765}:8766"
     user: "10001:10001"
     read_only: true
     cap_drop: [ALL]

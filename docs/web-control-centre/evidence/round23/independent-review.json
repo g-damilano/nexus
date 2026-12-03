@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "round": 23,
+  "review_type": "independent-agent, offline synthetic review",
+  "parent_commit": "81be752260105e318baf2a2e87b87d6dd71a54e3",
+  "scope": {
+    "owned_test_file": "tests/test_management_container_review.py",
+    "production_changes_by_reviewer": false,
+    "docker_socket_browser_process_workloads": "NOT_RUN; actual qualification belongs to parent session",
+    "network": "No application network operations; unchanged safe_pytest audit guard active",
+    "temporary_storage": "Private approved G-drive review directory; child-only LOCALAPPDATA/TEMP/TMP overrides",
+    "method_authority": "Delegated independent safe review only; no native-method certification claimed",
+    "public_receipt_excludes": "Private source, machine inventory, user paths, secrets and raw logs"
+  },
+  "source_custody": {
+    "snapshot_before_counterexamples": true,
+    "snapshot_storage": "Private approved G-drive review directory",
+    "all_listed_bytes_unchanged_after_replay": true,
+    "sha256": {
+      "src/nexus/management/container_transport.py": "8d1e74873f02dc9ba48b10711a5880f8f7e64effd4773d7cec86e6adbda5b0af",
+      "src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "docker/compose.management.yaml": "bc36357bb9a92094ee9b118bd2315eb4a1db6680edd8e536d45bace8427c86de",
+      "docker/management.Dockerfile": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77"
+    }
+  },
+  "replay": {
+    "interpreter": "Existing repository .venv/Scripts/python.exe, supported Python 3.12 environment",
+    "command": ".venv/Scripts/python.exe scripts/safe_pytest.py tests/test_management_container_review.py -q -rA -p no:cacheprovider",
+    "collection": 19,
+    "passed": 18,
+    "strict_expected_failures": 1,
+    "unexpected_failures": 0,
+    "exit_code": 0,
+    "audit_blocked_events": [],
+    "imports": "src/nexus",
+    "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning",
+    "first_replay": {
+      "collection": 19,
+      "passed": 17,
+      "failed": 1,
+      "strict_expected_failures": 1,
+      "cause": "Reviewer fixture compared a WindowsPath string to a POSIX literal; corrected fixture to use as_posix(). No production change.",
+      "audit_blocked_events": []
+    }
+  },
+  "asserted_properties": [
+    "Duplex arbitrary bytes, Host, Origin, Forwarded and synthetic cookies preserved without HTTP rewriting",
+    "Backend connect target remains fixed at loopback:8765",
+    "Connect refusal and timeout close client without response bytes or task retention",
+    "Capacity at 64 connections rejects before opening backend",
+    "Closing relay rejects new connections",
+    "Idle or drain failure closes both sides and cancels peer pump",
+    "Pump uses 65536-byte reads and drain backpressure",
+    "Shutdown cancels established handlers and pumps, closing both streams",
+    "Gateway rejects non-Linux, absent container marker, and root execution",
+    "Explicit flag delegates advertised port; default bootstrap remains loopback-only",
+    "Compose uses matching advertised host port and loopback-only publication, without host networking or Docker socket",
+    "Image default enables explicit gateway while retaining management entrypoint",
+    "Synthetic SIGTERM/SIGINT callback shutdown closes listener, runner, and removes handlers"
+  ],
+  "findings": [
+    {
+      "id": "R23-IR1",
+      "severity": "low",
+      "status": "REPRODUCED; production unchanged",
+      "location": "src/nexus/management/container_transport.py:_run",
+      "observation": "Signal handlers are installed before the instance-lock, prepare_state, create_app and runner.setup operations, but removal is only in a finally block entered after runner.setup succeeds.",
+      "executable_assertion": "tests/test_management_container_review.py::test_review_setup_failure_removes_signal_handlers",
+      "counterexample": "Mock runner.setup raises OSError. _run propagates it, but remove_signal_handler is never called; strict xfail retains the failing cleanup assertion.",
+      "inference": "Normal process exit limits operational impact, but startup failures do not provide the same cleanup guarantee as successful startup. Embedded/reused loops retain callbacks.",
+      "recommended_bounded_fix": "Wrap all work after handler registration in an outer cleanup finally; keep runner/listener cleanup conditional on acquired resources. Remove strict xfail only after replay passes."
+    }
+  ],
+  "followup_after_parent_fix": {
+    "finding": "R23-IR1",
+    "status": "RESOLVED for the original executable setup-failure counterexample",
+    "historical_receipt_above": "Retained unchanged; source hashes and xfail results above describe the pre-fix review, not the final state.",
+    "retained_private_artifacts": [
+      "Original production source snapshot",
+      "Original strict-xfail review test snapshot",
+      "Fixed production source snapshot",
+      "Offline old-snapshot negative reconstruction shim"
+    ],
+    "old_snapshot_normal_failure": {
+      "method": "Load original snapshotted transport bytes into the already imported module in the isolated test interpreter. Invoke the exact original test body through an unmarked async wrapper; do not modify production files or weaken assertions.",
+      "launcher": "Existing safe_pytest with explicit private G-drive test file, -q -rA -p no:cacheprovider",
+      "collected": 1,
+      "failed": 1,
+      "failure": "Original assert remove.call_count == 2 fails because zero signal handlers are removed",
+      "exit_code": 1,
+      "audit_blocked_events": [],
+      "staging_note": "Two initial staging executions reproduced the same assertion but also encountered Windows private log-handle cleanup errors. The private shim now closes logging/loguru handles in finally; the final reconstruction has only the intended assertion failure. No product or launcher change."
+    },
+    "fixed_source_with_original_strict_marker": {
+      "collected": 19,
+      "passed": 18,
+      "strict_xpass": 1,
+      "exit_code": 1,
+      "audit_blocked_events": [],
+      "interpretation": "Expected strict XPASS proves the original previously failing test body succeeds against fixed production bytes."
+    },
+    "test_promotion": {
+      "only_change": "Delete @pytest.mark.xfail(strict=True, reason=\"R23-IR1: setup failure bypasses installed signal-handler cleanup\")",
+      "assertions_changed": false,
+      "fixtures_changed": false,
+      "test_population_changed": false,
+      "original_test_sha256": "329fcbe70613c0b4d69ac63d0edd692c95b90313c4dddba24af6f47266e0147f",
+      "promoted_test_sha256": "34291d9af23c98b3b461904156ddad58ad0667b3f7319ffc338c4dddffe57e48"
+    },
+    "final_replay": {
+      "command": ".venv/Scripts/python.exe scripts/safe_pytest.py tests/test_management_container_review.py -q -rA -p no:cacheprovider",
+      "environment": "Same child-only private approved G-drive LOCALAPPDATA/TEMP/TMP",
+      "collected": 19,
+      "passed": 19,
+      "failed": 0,
+      "xfail": 0,
+      "xpass": 0,
+      "exit_code": 0,
+      "audit_blocked_events": [],
+      "warning": "Same existing pytest-asyncio default fixture loop scope deprecation warning"
+    },
+    "latest_sha256": {
+      "src/nexus/management/container_transport.py": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "docker/compose.management.yaml": "bc36357bb9a92094ee9b118bd2315eb4a1db6680edd8e536d45bace8427c86de",
+      "docker/management.Dockerfile": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77"
+    },
+    "reviewer_production_changes": false,
+    "qualification": "Original counterexample repaired; this does not independently prove every partial-setup or lock-failure path. Actual Docker publication, signals, sockets and browser qualification remain with parent."
+  },
+  "qualification_runner_static_review": {
+    "path": "scripts/management_container_qualify.py",
+    "sha256": "4476c3d09fa49cbca17ae76f02808f0136a9cc65f620561d80d36b82c3f43074",
+    "custody": "Exact runner bytes copied to the existing private approved G-drive source-snapshot directory before recording findings.",
+    "scope": "Read-only static review; no runner invocation, tests, Docker/process/network/browser workloads, production changes or changes to the frozen candidate.",
+    "observed_safeguards": [
+      "Immutable local image ID, non-root management entrypoint and local named-pipe Linux engine checks",
+      "Unique qualification labels/names and label verification before container lifecycle modifications",
+      "Internal network, loopback-only publication inspect assertion, read-only root, dropped capabilities and no TUN",
+      "Authenticated synthetic desired-state workflow with unchanged persistence fingerprints and session revocation assertions",
+      "No deletion of the retained named volume or unrelated resources",
+      "Private token export uses the application private-write routine"
+    ],
+    "findings": [
+      {
+        "id": "R23-IR2",
+        "severity": "medium",
+        "status": "STATIC FAILURE-PATH GAP; not dynamically reproduced",
+        "location": "scripts/management_container_qualify.py:storage_preflight lines 48-50",
+        "observation": "The claimed default-C-VHD check derives its search root solely from os.environ['LOCALAPPDATA']. With child LOCALAPPDATA redirected to the approved G-drive temporary tree, it searches that redirected tree instead of the actual default C-drive Docker directory.",
+        "inference": "The script can report default_C_vhd_count=0 without examining the actual default storage location. This does not invalidate separate actual-path evidence already collected by the parent.",
+        "bounded_recommendation": "Resolve the actual default local-app-data location independently of redirected child temporary environment, or require and validate explicit separately qualified default-storage evidence. Do not treat absence in a redirected temp tree as proof of no default VHD."
+      },
+      {
+        "id": "R23-IR3",
+        "severity": "low",
+        "status": "STATIC FAILURE-PATH GAP; not dynamically reproduced",
+        "location": "scripts/management_container_qualify.py:Docker.call, create and qualify finally",
+        "observation": "created is assigned only after Docker.call(run) returns successfully. subprocess.run has a timeout and Docker.call can also raise after a nonzero exit. A daemon-side container creation/start can precede a timeout or interrupted client acknowledgement.",
+        "inference": "An ambiguous run failure can skip the final owned-container stop because created remains false, despite the daemon potentially having started this qualification container. The post-success/pre-ready leak is fixed; this narrower interrupted-run case remains.",
+        "bounded_recommendation": "Track attempted creation before the run call, then on ambiguous failure perform a bounded exact-name lookup and verify the unique qualification label before stopping any running owned container. Do not modify unrelated containers.",
+        "ceiling": "No assertion that the active qualification encountered this condition; no timeout or Docker operation was induced by this reviewer."
+      }
+    ],
+    "not_claimed": [
+      "Actual engine storage paths or absence of C-drive VHDs independently verified by this reviewer",
+      "Successful host publication, HTTP workflow, restart/recreate or SIGKILL operation",
+      "Live service, VPN qualification, human acceptance or release readiness"
+    ]
+  },
+  "qualification_limits": [
+    "Synthetic stream review cannot prove actual Linux socket behavior, idle durations, signal delivery or Windows host reachability.",
+    "Static Compose assertion is not Docker inspect evidence; actual host-loopback publication must be verified externally.",
+    "The relay listens on the container bridge interface. Trusted host publication is an explicit deployment precondition, not an in-container guarantee or remote-management support.",
+    "No live VPN, TUN, existing container modification, deployment, release, acceptance or method-gate certification."
+  ]
+}

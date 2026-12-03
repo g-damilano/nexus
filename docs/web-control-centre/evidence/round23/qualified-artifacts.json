@@ -1,0 +1,80 @@
+{
+  "runtime_image": "sha256:0a42af702807788b0286746ff6c2e77ff96c01e28d774c679a65bc3080f247e7",
+  "runtime_user": "10001:10001",
+  "runtime_running": true,
+  "runtime_hardening": {
+    "ReadonlyRootfs": true,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "Privileged": false,
+    "Devices": [],
+    "PortBindings": {
+      "8766/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18765"
+        }
+      ]
+    },
+    "Memory": 536870912,
+    "NanoCpus": 1000000000,
+    "PidsLimit": 128
+  },
+  "test_image": "sha256:c5d472137593b7a77c151abdf3513d6b3131bf727fdfa17b5db3667b9a0e5060",
+  "test_exit": 0,
+  "test_network": "none",
+  "test_readonly": true,
+  "test_user": "10001:10001",
+  "test_tmpfs": {
+    "/tmp": "rw,noexec,nosuid,size=512m"
+  },
+  "source_comparison": {
+    "src/nexus/management/bootstrap.py": {
+      "working_sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "frozen_sha256": "fcd446f356acd0364253409a0730fc5787ffb4b1db36e5f1668fdbdb008c67dd",
+      "LF_normalized_equal": true,
+      "LF_normalized_sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "working_CRLF_count": 0,
+      "frozen_CRLF_count": 271,
+      "LF_count": 271
+    },
+    "src/nexus/management/container_transport.py": {
+      "working_sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "frozen_sha256": "0a3d29983ccea3be86f1bbcd6c06865a7ad982e6ad93d89237710609211429fc",
+      "LF_normalized_equal": true,
+      "LF_normalized_sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "working_CRLF_count": 0,
+      "frozen_CRLF_count": 129,
+      "LF_count": 129
+    },
+    "docker/management.Dockerfile": {
+      "working_sha256": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77",
+      "frozen_sha256": "1e01d031e0b5ed15a098e6ee55bdbb4994ab115e3f243fe481f1e6fcc0b6335b",
+      "LF_normalized_equal": true,
+      "LF_normalized_sha256": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77",
+      "working_CRLF_count": 0,
+      "frozen_CRLF_count": 24,
+      "LF_count": 24
+    },
+    "docker/compose.management.yaml": {
+      "working_sha256": "bc36357bb9a92094ee9b118bd2315eb4a1db6680edd8e536d45bace8427c86de",
+      "frozen_sha256": "c2d3b72c9e84079e6e815d9c721673003d0e3d05737cd401f0f5510e4179b247",
+      "LF_normalized_equal": true,
+      "LF_normalized_sha256": "bc36357bb9a92094ee9b118bd2315eb4a1db6680edd8e536d45bace8427c86de",
+      "working_CRLF_count": 0,
+      "frozen_CRLF_count": 25,
+      "LF_count": 25
+    }
+  },
+  "qualification_source_sha256": {
+    "scripts/management_container_qualify.py": "479b20d766ff7e188a028eaac22925d9a0f77983ff01d45ee2da276062df8279",
+    "tests/test_management_container.py": "e1b8d4a8c0010683bc67e7b014c84c8313ca3f4158d5dac928194f3db16a365c",
+    "tests/test_management_container_review.py": "34291d9af23c98b3b461904156ddad58ad0667b3f7319ffc338c4dddffe57e48",
+    "tests/test_docker_qualification_runner.py": "fd5a136f00bc414803c22782564674659c9e0e4911cc7b841eb7ff09b8e8704f",
+    "tests/docker_installed_safe_pytest.py": "06186fe12854325b4cb3164aa0ff79360b107c17bc953f696d14c5bb2e894ec4"
+  }
+}
