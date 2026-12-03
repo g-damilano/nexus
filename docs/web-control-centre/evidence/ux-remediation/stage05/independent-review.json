@@ -1,5 +1,5 @@
 {
-  "status": "CANDIDATE2_SINGLE_UI_EXPERIMENT_PASS_NONFINAL_PRE_METADATA; WAIT_FOR_EXPLICIT_FINAL_ARTIFACT",
+  "status": "PASS_SCOPED_COMPOSITE_CANDIDATE4_UNAFFECTED_PLUS_CANDIDATE5_AFFECTED; PARENT_FINAL_QUALIFICATION_PENDING",
   "scope": "Small independent recovery subset; not full R01-R07 delivery/acceptance, native-method or human qualification.",
   "freeze": {
     "requirements": "Plan section9, R01-R07, INV01-10, design/AGENTS/handoff read independently before changing stage05 assets or author rationale.",
@@ -62,6 +62,7 @@
     "guards": "Every completed final scenario has zero guard events, blocked page requests and page errors; no process/socket/CDP guard expansion."
   },
   "authority_gap": {
+    "historical_scope": "A0 protocol ceiling only. Candidate4 adds scoped canonical store/process proof; current observed _replace gap is recorded in candidate4_replay and is not waived as unobserved ABA.",
     "status": "CRITICAL_IDENTITY_PROOF_LIMIT; NOT_AN_OBSERVED_EXPLOIT",
     "source": "Exact A0 configuration.py _snapshot154-159/_find321-326, server session261-262 and save contract",
     "observation": "Configuration revision is a digest of content bytes; service snapshot has service_id/port/members/desired revision but no immutable per-incarnation identity. Session endpoint authenticates current session/CSRF, not a durable operator/instance restoration identity.",
@@ -135,9 +136,132 @@
     },
     "holds": "R01-R07 identity hold NOT lifted. No causal/operator/instance/ABA continuity claim, no full product/native/human/install/live acceptance. Parent owns final full/Docker/zoom."
   },
+  "candidate4_replay": {
+    "status": "OVERALL_HOLD; SEVEN_NAMED_CASES_PASS_UNAFFECTED_SCOPE; IDENTITY_CASE_HOLD",
+    "source": "73ec6d5974832dcd9fd9c31f40b375db53c7c707",
+    "parent": "db6c3a89aff000a2b1485217bd43d6e40cab40d9",
+    "read_order": "Original requirement/oracle and incarnation/second-base plans reread first; exact committed source recovered and inspected, not changing owner worktree or producer compatibility adapter. No first-access/security/native work in this unit.",
+    "artifacts": {
+      "source": "G:/NexusQualification/ux-stage05-runtime/candidate4-source",
+      "installed": "G:/NexusQualification/ux-stage05-runtime/candidate4-installed",
+      "wheel": "G:/NexusQualification/ux-stage05-runtime/candidate4-artifacts/nexus_router-0.1.0-py3-none-any.whl",
+      "wheel_sha256": "b2f0e97f9874f3b1ac14bc48092a4749416ec93e93c51d8209d7099114b429b5",
+      "declared_manifest_sha256": "a63804d2ecc4e5637df2072247d54cbc75b8c99ccbc3e613ab3c44e803c4409a",
+      "independent_custody": "independent-candidate4/custody-before.json and custody-after.json",
+      "both_sha256": "1abf323e9a3bfb3bd04e32aa8cbec34ab9aa2e4d70558ceb6804d41d2ea0b66d",
+      "verified": "All92 exact committed src/root/frozen src/root/wheel/installed pairs, served static assets and all5 entrypoints match before AND after; declared92 manifest map independently matches. Original installed runner/Fixture/CDP/SafetyGuard seam hashes unchanged. Snapshot not asserted to contain later entire final test tree."
+    },
+    "latest_capacity": {
+      "sampler_sha256": "6ed1628bb36248c5015961d9629cade5e9ad46a7f86a30ede1fe4d3898340d0a",
+      "tests_sha256": "fb6f8b14ab1ad58bb3a933fd27114cd7e2108328a1c96ee41f1fa4ea6b7bfe7d",
+      "source_cohort": "All nine completed candidate4 scenarios used this one exact sampler source; no candidate5 reuse/qualification inferred.",
+      "preserved": "Original7562 baseline and41db pre-metadata snapshots, eight RULES and all original11 test functions/decorators preserved. No original11 repeat. Protocol-specific adapters add mandatory body/header/incarnation proof; never strip unknown/extra fields or fall back to legacy.",
+      "small_addition_controls": "2 passed,11 deselected in0.87s; exit0, zero audit blocked events. Exact expected_incarnation/body/sets/base/ID/port/CAS/extra-field negatives; no Python JS model or full13 claim. Existing pytest-asyncio warning retained."
+    },
+    "named_outcomes": {
+      "conflict_fence": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+      "explicit_review_CAS": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+      "identity_second_race": "HOLD_PARENT_REPLACE_OBSERVATION_DEFECT",
+      "lost_response_fence": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+      "uncertain_reconciliation": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+      "confirmed_refresh_failure": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+      "auth_boundary": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+      "cleanup_focus": "PASS_CANDIDATE4_UNAFFECTED_SCOPE"
+    },
+    "individual_actual_proofs": {
+      "conflict_and_cleanup": "Actual stale whole-CAS409 with mandatory original incarnation/declared protocol; exact B8001/AB/D8002/AC retained, no union/retry, failed latest read locks Save. Canonical synthetic Start before B creates retained record; Back exposes Stop, hidden Stop rejected, native Escape no action and exact focus, Resume exact B/D. Setup action distinguished from recovery actions.",
+      "compare_R01_R02_R03": "Actual L8003/AD canonical writer plus AccountStore-only unrelated encrypted update. Visible original comparison base/D/L, native separate port/membership choices, cancel retains identical B/D/no HTTP. Accept adopts only reviewed L CAS into draft with original B/incarnation unchanged; no save. Separate explicit PUT200 exact8002/AC/ID/region/CAS/original proof; canonical persisted desired rev3. Encrypted envelope/account revision/opaque fields/peer service unchanged; zero activation. Existing compare inner legacy NONFINAL label retained, not mistaken for overall final qualification.",
+      "identity_guard_branches": "Actual legacy unversioned GET lacks identity fields; default _snapshot AST exactly A0. Versioned GET provides proof. Missing/malformed/foreign proof PUT gives400/400/409 without changed bytes. Genuine failed port validation retains proof. Actual observed delete then samefield recreate plus higher desired revisions rotates proof; old proof+freshCAS returns409 reasonservice_identity_changed and unchanged bytes. Sticky browser targetLost blocks oldD after newrow appears. DuplicateID/port/missing-profile canonical400; observed malformed default read then exact-byte restore does not resurrect prior proof. These passing branches do NOT close the parent's distinct _replace race.",
+      "second_review_R05_semantics": "Explicit native latest choice accepts8003/AD against immutable original8001/AB. Canonical second writer restores8001/AB; stale reviewed save gives real409/no write/no retry. Visible Original base(context only)8001/AB, Comparison base(last accepted saved settings)8003/AD, Your draft8003/AD and Latest8001/AB correspond to Latest saved change/proposed8001/AB, no conflicting radios, membership additionsb/removalsd relative to effective base. Immutable B and no auto-save verified.",
+      "lost_matching": "Actual canonical commit then consumed response rejected below qualified attempt-before-await tracer. Exactly one PUT before reconciliation, true persisted8002/AC, immutable B/D retained. Pre-attempt snapshot cannot enable Review: reconcileReadRequired, unknown state and no post-attempt GET before explicit Refresh. Native disabled Save/Review negatives send no mutation.",
+      "lost_different": "After real uncertain commit, a canonical known writer changesL8003/AD. Authoritative post-attempt read reports exact different state with stable original proof; observed notice explicitly denies causal certainty. Native choices retain exact8002/AC, acceptance is not Save, subsequent explicitly new PUT uses fresh CAS/original proof and persists exactly; no blind duplicate.",
+      "lost_unreadable": "After actual lost response, GET500 retains exactD/B, required fresh-read fence/disabled Review/Save and one mutation. Successful later authoritative Refresh shows matching exact current target and noncausal notice; only native explicit acceptance/new Save can mutate. Matching and differing variants also verify exact mandatory header/proof, no automatic action.",
+      "confirmed_R06": "Actual PUT200 with strict new body/proof, canonical persisted8002/AC, subsequent GET500 yields saved-but-refresh-required truth and stale evidence; no second save or activation; encrypted/opaque fields/account revision preserved.",
+      "auth_R07": "Real409 recovery then real401 clears protected draft/password/DOM with visible loss notice; reauth restores/replays nothing and leaks no storage/URL/string-console marker."
+    },
+    "execution": {
+      "commands": "Existing supported PYTHON -P scripts/management_ux_stage05_review_browser.py --installed candidate4-installed --browser existingChrome --case final-safety|final-compare|final-identity|final-second-race|final-lost-match|final-lost-different|final-lost-unreadable|final-confirmed|final-auth",
+      "actual_population": "Nine real installed HTTP/DOM scenarios, all exit0/no new reviewer execution failure; original eight named outcomes derived with explicit identity HOLD, never all-eight PASS.",
+      "guard_facts": "All nine actual final shared guard reports present, zero guard events/page errors/blocked requests; served assets match artifact custody. Chrome158, fresh privateG numeric-loopback synthetic fixtures/child temp/profile, unchanged guards.",
+      "limits": "No full622/1194/full regression, Docker, zoom, live VPN, first-access/token/clipboard/native work, owner/register edits, Git commit/push or source-progress polling."
+    },
+    "parent_material_finding": {
+      "status": "OBSERVED_BY_PARENT; NOT_REVIEWER_EXECUTED",
+      "oracle_path": "G:/NexusQualification/stage05-replace-observation-v1/test_replace_observation.py",
+      "oracle_sha256": "6aa1704f8bf250986bfc21ac1d9bad427d297a52a66b4a5917a43325d3d50ba9",
+      "parent_actual_result": "1 failed/1.06s/zero audit events against candidate4-source; later debug-log cleanup Windows PermissionError retained separately.",
+      "mechanism": "_transact first read succeeds. _replace final direct Path.read_bytes observes original plus space, rejects CAS409 but fails to invalidate _identity_revision. After exact-byte restore, management_snapshot returns old incarnation. This is an observed external mismatch, not the declared unobserved ABA limit.",
+      "effect": "Candidate4 overall/R04 acceptance HOLD. Reviewer read and froze unchanged oracle; did not duplicate test or claim own executed discovery.",
+      "next": "WAIT explicit candidate5. Same unchanged failure oracle must pass, old proof+freshCAS must reject, no mint on failed transaction; genuinely unchanged failed validation/replace must not rotate proof. Default/malformed-read/restore protections remain. No changing repair source read."
+    },
+    "evidence": {
+      "file": "independent-candidate4/observations.json",
+      "sha256": "c9410a4d75bdefde1c004750857f7017306d5f3cc7c42096b16ce00f100791ee",
+      "contents": "Exact synthetic per-case facts, mandatory proof/body/header, request counts/status/persistence, second-base text, actual matching/different/unknown notices, source cohort, all9 guard/asset reports and raw log/report hashes. No credential envelopes/keys/raw private host logs exported."
+    },
+    "boundary": "Scoped canonical same-store/process incarnation protections accepted only where actually exercised. No full interprocess locking, unobserved byte-identical external ABA, durable instance/operator continuity, auth restoration or causal success claim. Known full-suite egress failure and native/human/install/live gates remain separate."
+  },
+  "candidate5_affected_replay": {
+    "status": "PASS_SCOPED; OBSERVED_CANONICAL_SAME_STORE_REPLACE_GAP_CLOSED",
+    "source": "b2a927ddad58a9f7c4451d5f1e6dbb21a80d2b82",
+    "parent": "73ec6d5974832dcd9fd9c31f40b375db53c7c707",
+    "read_order": "Frozen actual failure oracle/repair obligations read first, then exact committed configuration.py diff and producer-replace-observation receipt. Producer passes not substituted for independent execution. No changing owner source inspected.",
+    "artifact_binding": {
+      "source": "G:/NexusQualification/ux-stage05-runtime/candidate5-source",
+      "installed": "G:/NexusQualification/ux-stage05-runtime/candidate5-installed",
+      "wheel": "G:/NexusQualification/ux-stage05-runtime/candidate5-artifacts/nexus_router-0.1.0-py3-none-any.whl",
+      "wheel_sha256": "4cbb57d4323fc25132ac5fdcf60507eec37ef7be8fcd1702ba3bf4ff38416a64",
+      "declared_package_manifest_sha256": "1fd21357e0b608c8a6d6906362e367977ae60c7e00f0c4cecce8971252c8ec69",
+      "before_after": "independent-candidate5/custody-before.json and custody-after.json",
+      "both_sha256": "9c77c4eaccc971060a181a59e41289e004dbbd7e278628508d8020ebc848ace6",
+      "actual_checks": "All92 exact committed src/root, frozen src/root, wheel/installed pairs and five entrypoints independently verified before/after; declared92 map equals calculated map. Exactly one package path differs from candidate4: nexus/management/configuration.py. Server, browser and all static assets byte-equal candidate4; served asset hashes verified in all3 completed reports. No whole-final-test-tree snapshot claim.",
+      "scope_of_delta": "Only final _replace read observation/invalidation changed. Same exception/CAS/atomic replacement/no retry policy and no file/schema/protocol/default/auth/routing changes."
+    },
+    "latest_capacity": {
+      "sampler_sha256": "41ff1b27a5720e6e77a55937122e629556d83756ad929cd308a110cff9784379",
+      "tests_sha256": "fb6f8b14ab1ad58bb3a933fd27114cd7e2108328a1c96ee41f1fa4ea6b7bfe7d",
+      "preserved": "All candidate4 functions/classes except added exercise dispatch AST-identical; new affected_replace branch only. Original eight required oracles and old11+new2 pure controls untouched. Tests not rerun; their original source/time populations retained. Original7562/41db/6ed snapshots and failures preserved."
+    },
+    "actual_affected_executions": {
+      "count": 3,
+      "commands": "Supported PYTHON -P scripts/management_ux_stage05_review_browser.py --installed candidate5-installed --browser existingChrome --case affected-replace-mismatch|affected-replace-unreadable|affected-replace-unchanged-io",
+      "result": "3/3 actual installed guarded HTTP/browser/file-fault scenarios PASS, exit0; no initial reviewer failure or repeated run.",
+      "mismatch": "First browser PUT reaches actual canonical _replace; own exact-file final read observes original bytes plus space and raises409/no commit. Inside failure, token map unchanged, no identity-record/mint call, trust invalidated. Exact original-byte restore and native Refresh yield fresh non-resurrected proof; original B8001/AB and D8002/AC remain sticky-held. Disabled Save sends no retry. Explicit fresh-CAS/old-proof HTTP probe returns409 reasonservice_identity_changed, unchanged bytes/B/D; no activation.",
+      "unreadability": "One PermissionError injected only at owned final replacement read; actual canonical error400/no commit/no automatic retry. Failure-phase trust invalidated without token-map rotation/mint. Access restored and native Refresh mint fresh projection, never old proof; B/D held. Fresh-CAS/old-proof HTTP probe identity409 and unchanged bytes; no activation.",
+      "unchanged_io_failure": "Final read proves genuine unchanged bytes, then owned os.replace fails once. Actual400/no commit/no mint/no rotation, original trust/proof and B/D retained. No automatic second attempt; visible native Save remains available. Separate explicit Save sends identical exact body/CAS/original incarnation and returns200, actually persists8002/AC with same proof; no activation.",
+      "failure_phase_sampling": "Token-map/no-mint/trust facts captured inside _replace exception before re-raise, prior to possible automatic fresh UI projection. boundary_calls.identity_records may include later legitimate post-failure projections; it is not the failed-transaction mint count.",
+      "guards": "All3 actual final guard reports present: zero audit events, blocked page requests and page errors. Chrome158, unchanged installed-only runner/Fixture/CDP Fetch/SafetyGuard, fresh private G state/profile/temp and numeric loopback only.",
+      "fault_scope": "pytest.MonkeyPatch only own ConfigurationStore._replace, its identity recorder, exact config path final-read caller and exact destination os.replace; all real canonical validation/CAS/HTTP/persistence/native controls unchanged. Faults restored before explicit retry/probe."
+    },
+    "unchanged_original_failure_oracle": {
+      "sha256": "6aa1704f8bf250986bfc21ac1d9bad427d297a52a66b4a5917a43325d3d50ba9",
+      "actual_result": "PASS on actual installed candidate5 ConfigurationStore.",
+      "invocation_precision": "Exact original function/body loaded from byte-equal private snapshot and invoked with own actual G tmp_path and real pytest.MonkeyPatch within mismatch browser fixture. All original assertions, including second-read injection, RevisionConflict, exact-byte restore and new-proof inequality, execute unchanged. Not a separate pytest-collected1-pass total, not a Python JS model.",
+      "historical_failure": "Parent candidate4 first1fail/1.06s/zeroaudit and later independent debug-log cleanup PermissionError remain historical failures, not erased or reclassified. Reviewer uses existing owned browser fixture/retained output scope; no output-directory purge/debug-log cleanup attempt or new cleanup error."
+    },
+    "strict_named_disposition": {
+      "conflict_fence": "PASS_CANDIDATE4_UNAFFECTED_COHORT",
+      "explicit_review_CAS": "PASS_CANDIDATE4_UNAFFECTED_COHORT",
+      "identity_second_race": "PASS_SCOPED_CANDIDATE4_GUARDS_AND_SEMANTICS_PLUS_CANDIDATE5_OBSERVED_REPLACE_REPAIR",
+      "lost_response_fence": "PASS_CANDIDATE4_UNAFFECTED_COHORT",
+      "uncertain_reconciliation": "PASS_CANDIDATE4_UNAFFECTED_COHORT",
+      "confirmed_refresh_failure": "PASS_CANDIDATE4_UNAFFECTED_COHORT",
+      "auth_boundary": "PASS_CANDIDATE4_UNAFFECTED_COHORT",
+      "cleanup_focus": "PASS_CANDIDATE4_UNAFFECTED_COHORT"
+    },
+    "overall_disposition": "PASS_SCOPED composite independent review for these eight frozen named oracles: seven actual candidate4 unaffected outcomes plus candidate4 identity/second-race guard branches and three affected candidate5 repair runs. Exact source equality and narrow inspected config delta justify named unaffected inheritance, not a claim of nine unchanged browser scenarios executed on candidate5.",
+    "residuals": "No remaining observed critical defect established in this bounded review. Same canonical store/process identity scope only; unobserved byte-identical external ABA, full interprocess locking, durable instance/operator continuity, auth restoration and causal attribution remain explicitly unproved, not blanket holds on the tested R04 same-store case. Parent integrated full/Docker/zoom and stage acceptance still required.",
+    "evidence": {
+      "file": "independent-candidate5/observations.json",
+      "sha256": "7cd37f05b38a88622b23862c052b9bb871d7375db82108754202818a5acbe83f",
+      "contains": "Exact source/test/cohort hashes, all3 failure-phase and native/HTTP/persisted facts, original oracle identity, all3 guard/asset reports and CLI/raw report hashes. Synthetic IDs/proofs/bodies only; no private account/key/config/host-log bytes.",
+      "candidate4_evidence_retained_sha256": "c9410a4d75bdefde1c004750857f7017306d5f3cc7c42096b16ce00f100791ee"
+    },
+    "not_done": ["Candidate5 nine unchanged browser scenarios", "625/source/full1194/full regression", "Docker/zoom", "Live VPN", "First-access/token/clipboard/native work", "Git writes/commit/push", "Author/register edits", "Owner progress polling"]
+  },
   "handoff": {
-    "candidate": "WAIT explicit FINAL immutable metadata/semantic-repair source/wheel/installed inputs; candidate2 only single NONFINAL pre-metadata experiment inspected/executed.",
-    "remaining": "Final second reviewed race/effective-base semantics, incarnation authority and uncertain UI reconciliation still require actual frozen-artifact replay. No product acceptance or allR01-R07 claim.",
+    "candidate": "Candidate5 affected repair replay complete with PASS_SCOPED; candidate4 nine actual scenarios remain their exact historical cohort.",
+    "remaining": "Parent owns final integrated raw full/Docker/zoom/stage acceptance and publication. No further unchanged reviewer replay planned; wait explicit inputs. Observed R04 same-store _replace gap closed in actual affected scope, not global ABA/identity proof.",
     "other_unit": "Owned lifecycle independent frozen-source/core70+owned44 mock PASS_SCOPED in G:/NexusQualification/owned-lifecycle-independent-v1/review.json; file API NOT_RUN under all-seams-mocked limit. No more launcher runs planned.",
     "writes": "No Git writes/push/commits, owner product/producer/register edits or other worktree reset. Stage04 old paths preserved. Concurrent author changes observed by status only, never read as candidate.",
     "holds": ["Native method/full-product/human", "Stage05 acceptance", "Ordinary installer/token retrieval", "Real daemon faults", "Live/release", "Known full-suite egress-interface failure"],

@@ -1,0 +1,1478 @@
+{
+  "candidate": "73ec6d5974832dcd9fd9c31f40b375db53c7c707",
+  "status": "OVERALL_HOLD_PARENT_REPLACE_OBSERVATION_DEFECT",
+  "source_sha256": "6ed1628bb36248c5015961d9629cade5e9ad46a7f86a30ede1fe4d3898340d0a",
+  "tests_sha256": "fb6f8b14ab1ad58bb3a933fd27114cd7e2108328a1c96ee41f1fa4ea6b7bfe7d",
+  "custody_before_after_sha256": "1abf323e9a3bfb3bd04e32aa8cbec34ab9aa2e4d70558ceb6804d41d2ea0b66d",
+  "runs": {
+    "final-safety": {
+      "evidence": {
+        "case": "final-safety",
+        "facts": {
+          "conflict_fence": {
+            "real409": true,
+            "exact_body": true,
+            "base_D_preserved": true,
+            "failed_latest_locked": true,
+            "no_retry": true,
+            "latest_bytes_preserved": true
+          },
+          "cleanup_focus": {
+            "back": true,
+            "retained_Stop": true,
+            "hidden_Stop_rejected": true,
+            "cancel_no_action": true,
+            "exact_Stop_focus": true,
+            "resume_exact": true
+          }
+        },
+        "results": {
+          "conflict_fence": true,
+          "cleanup_focus": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "85d41ae330c44772b5ef1d7f3952480c",
+          "desired_revision": 1,
+          "revision": "d03c9794492fb39f31f52d991a14795337efdffaffe9c7210d7306689b9858f9"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "d03c9794492fb39f31f52d991a14795337efdffaffe9c7210d7306689b9858f9",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "d03c9794492fb39f31f52d991a14795337efdffaffe9c7210d7306689b9858f9",
+              "service_id": "browser-service",
+              "expected_incarnation": "85d41ae330c44772b5ef1d7f3952480c",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            }
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "conflict_fence": true,
+          "cleanup_focus": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "794a03517cd056c901da3af1b411243ad7999e771017afb8e4a75b3264a68979",
+      "guard_sha256": "42ecdad0a6f41e79b01a9e137f181415ca528b1badfa857edafdac4509436bda",
+      "CLI_sha256": "60777ac39020216e70ba05c5fb93bf2902a0b6a83dbd09227f7550defca18cc4"
+    },
+    "final-compare": {
+      "evidence": {
+        "scope": "NONFINAL/PRE_METADATA candidate2 explicit compare/CAS only",
+        "facts": {
+          "initial_exact409": true,
+          "comparison_already_open_after409": true,
+          "visible_B_D_L": true,
+          "cancel_preserves_B_D_and_no_HTTP": true,
+          "explicit_choice": true,
+          "accept_is_not_Save_and_B_immutable": true,
+          "exact_reviewed_CAS": true,
+          "actual_persisted": true,
+          "unrelated_envelopes_preserved": true,
+          "no_activation": true,
+          "mandatory_protocol_and_stable_proof": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "cf1920a46f484df49133297b49380393",
+          "desired_revision": 1,
+          "revision": "c188b98ff07f0d39c21abfd45362d3b2c278b3dc0d10120cedf484d3695971f1"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "c188b98ff07f0d39c21abfd45362d3b2c278b3dc0d10120cedf484d3695971f1",
+          "dirty": true
+        },
+        "reviewed_revision": "e0d6771c05db2e08d5ea29952fc373a0b07a4159afdbee41234bd087c572e249",
+        "actual_body": {
+          "expected_revision": "e0d6771c05db2e08d5ea29952fc373a0b07a4159afdbee41234bd087c572e249",
+          "service_id": "browser-service",
+          "expected_incarnation": "cf1920a46f484df49133297b49380393",
+          "port": 8002,
+          "endpoint_ids": [
+            "UK:a",
+            "UK:c"
+          ],
+          "region": "UK"
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200
+          }
+        ],
+        "persisted_service": {
+          "port": 8002,
+          "region": "UK",
+          "service_id": "browser-service",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:c"
+          ],
+          "desired_revision": 3,
+          "recorded_applied_revision": null,
+          "configured_address": "http://127.0.0.1:8002"
+        },
+        "result": "PASS_SCOPED_NONFINAL_PRE_METADATA"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "explicit_review_CAS": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "ee0cf27a4c5837b763333bd0fec85a7406254230e32c1d0f09a879cb8ee5de72",
+      "guard_sha256": "ca9c7df4232db62f1d33c6c32b9a00471aeb46cc38af5955b942f0e796dd0cb1",
+      "CLI_sha256": "572821f37a344642dcd1c2a2d7a91c9c3472b2a42bd2711105a2fb792c6417da"
+    },
+    "final-identity": {
+      "evidence": {
+        "case": "final-identity",
+        "facts": {
+          "identity_second_race": {
+            "no_recreate": true,
+            "collision_rejected": true,
+            "fresh_missing_rejected": true,
+            "second_race409": null,
+            "explicit_identity_resolution": true,
+            "critical_server_checks": {
+              "default_shape": true,
+              "versioned_proof": true,
+              "missing_malformed_foreign_fenced": true,
+              "unchanged_failed_validation_no_rotation": true,
+              "higher_revision_samefield_old_proof_rejected": true,
+              "sticky_UI_identity_hold": true,
+              "collision_missing_no_write": true,
+              "malformed_default_read_restore_invalidated": true,
+              "no_activation": true
+            }
+          }
+        },
+        "results": {
+          "identity_second_race": null
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "f7e16ba2d18e40b59b8feea6fae61923",
+          "desired_revision": 1,
+          "revision": "28adc5f46b65913123a3fd46e412e069feaa10b3f00c9269782e3485336bae18"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "28adc5f46b65913123a3fd46e412e069feaa10b3f00c9269782e3485336bae18",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 400
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 400
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 400
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 400
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 400
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "28adc5f46b65913123a3fd46e412e069feaa10b3f00c9269782e3485336bae18",
+              "service_id": "browser-service",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK",
+              "expected_incarnation": "ffffffffffffffffffffffffffffffff"
+            }
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "28adc5f46b65913123a3fd46e412e069feaa10b3f00c9269782e3485336bae18",
+              "service_id": "browser-service",
+              "port": 8010,
+              "expected_incarnation": "f7e16ba2d18e40b59b8feea6fae61923"
+            }
+          },
+          {
+            "method": "POST",
+            "body": {
+              "expected_revision": "be1a6f1c72124a434a7444c9b393684ea96d2e1867a79150b0622cf65bdfd0bb",
+              "service_id": "browser-service",
+              "port": 8001,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:b"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "b7cf2d02b650e4b87e0df0240c990d07f4365acb56565bf5585654d5e5d6a0c1",
+              "service_id": "browser-service",
+              "port": 8001,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:b"
+              ]
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "dc10670b0fd3530d37214ade90061b1a89626effa2192ab6c32315e66c2c434f",
+              "service_id": "browser-service",
+              "port": 8001,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:b"
+              ]
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "f79163af202d933220fc4db69f28772e1f231a22f638d5349ff5e2f808500f32",
+              "service_id": "browser-service",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK",
+              "expected_incarnation": "f7e16ba2d18e40b59b8feea6fae61923"
+            }
+          },
+          {
+            "method": "POST",
+            "body": {
+              "expected_revision": "f79163af202d933220fc4db69f28772e1f231a22f638d5349ff5e2f808500f32",
+              "service_id": "peer-service",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            }
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "f79163af202d933220fc4db69f28772e1f231a22f638d5349ff5e2f808500f32",
+              "service_id": "browser-service",
+              "port": 8010,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK",
+              "expected_incarnation": "a6776fd660b2470c89aad0e8dc09d26f"
+            }
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": null
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": null
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {},
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "f3ba3c22b8e72dc2a0f19a7da38941bfa7ce3e74dca3eed24901bc36670ebbc6",
+      "guard_sha256": "82200858ad3fb3d7661b3910af82d0c891f1d40d035d7d56f37b12b979bf972a",
+      "CLI_sha256": "f5f02a3e3cc818ba5a5bc2c7846c0be4e586c345d7a9642d90532772e7200af4"
+    },
+    "final-second-race": {
+      "evidence": {
+        "case": "final-second-race",
+        "facts": {
+          "second_race_semantics": {
+            "second409_no_write": true,
+            "visible_effective_base_semantics": true,
+            "immutable_B": true,
+            "no_auto_save": true,
+            "protocol": true
+          }
+        },
+        "results": {
+          "second_race_semantics": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "39675c56b3f14b1cbe3a7f181566d058",
+          "desired_revision": 1,
+          "revision": "a2dcbf3c42815443df0be5a9f804aec0808dca73d3fa3eb174d913df0fd0fff2"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "a2dcbf3c42815443df0be5a9f804aec0808dca73d3fa3eb174d913df0fd0fff2",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "a2dcbf3c42815443df0be5a9f804aec0808dca73d3fa3eb174d913df0fd0fff2",
+              "service_id": "browser-service",
+              "expected_incarnation": "39675c56b3f14b1cbe3a7f181566d058",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            }
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "cc6d5a3437efceb0f6c2d46fb7c0be3e6faa7c349d5f8cd68b8f1a3f1c929a5a",
+              "service_id": "browser-service",
+              "port": 8001,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:b"
+              ]
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "cc6d5a3437efceb0f6c2d46fb7c0be3e6faa7c349d5f8cd68b8f1a3f1c929a5a",
+              "service_id": "browser-service",
+              "expected_incarnation": "39675c56b3f14b1cbe3a7f181566d058",
+              "port": 8003,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:d"
+              ],
+              "region": "UK"
+            }
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "second_race_semantics": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "5b10df25fb083601b3c54cbde009afacdee3d5d7925431ce805765ddfb5983d8",
+      "guard_sha256": "4b496df135029101793bc2f963997e6936330e95fa30cf68a2b76d25c32d0c52",
+      "CLI_sha256": "9ccb94bf79e3417d495b1cf0bdc2dfe4e3782173098530666b51693f65c9604a"
+    },
+    "final-lost-match": {
+      "evidence": {
+        "case": "final-lost-match",
+        "facts": {
+          "lost_response_fence": {
+            "actual_commit": true,
+            "transport_rejected": true,
+            "one_exact_attempt": true,
+            "base_D_preserved": true,
+            "duplicate_fenced": true,
+            "truthful_uncertain": true
+          },
+          "uncertain_reconciliation": {
+            "actual_fresh_read": true,
+            "observed_exact_target": true,
+            "truthful_no_causality": true,
+            "no_duplicate": true,
+            "explicit_new_intent": true,
+            "explicit_new_intent_saved_exact": true,
+            "postattempt_gate": {
+              "read_required": true,
+              "no_historical_reconciliation": true,
+              "no_postattempt_GET": true
+            },
+            "unreadable_fenced": true,
+            "observed": {
+              "port": 8002,
+              "members": [
+                "UK:a",
+                "UK:c"
+              ],
+              "incarnation": "65fece2302a34f878b162d6bf4fedf6b",
+              "protocol": "incarnation-v1",
+              "notice": "Save outcome not confirmed. Observed current state: matching the attempted fields. A matching observation does not prove which request caused it. No retry was sent. Review explicitly before a new intent; discarding does not undo a possible save.",
+              "visible": true
+            },
+            "actual_final_body": {
+              "expected_revision": "16d4436909fe53ef91958fa97e661c5d4dbd37027a5c2882dc87ae21a888b38e",
+              "service_id": "browser-service",
+              "expected_incarnation": "65fece2302a34f878b162d6bf4fedf6b",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            }
+          }
+        },
+        "results": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "65fece2302a34f878b162d6bf4fedf6b",
+          "desired_revision": 1,
+          "revision": "dd5c30eddd1c7994827f62fd75ecd1b10e7d10d04059c2d867dd598dd2ca381e"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "dd5c30eddd1c7994827f62fd75ecd1b10e7d10d04059c2d867dd598dd2ca381e",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "transport_rejected": true
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "dd5c30eddd1c7994827f62fd75ecd1b10e7d10d04059c2d867dd598dd2ca381e",
+              "service_id": "browser-service",
+              "expected_incarnation": "65fece2302a34f878b162d6bf4fedf6b",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "16d4436909fe53ef91958fa97e661c5d4dbd37027a5c2882dc87ae21a888b38e",
+              "service_id": "browser-service",
+              "expected_incarnation": "65fece2302a34f878b162d6bf4fedf6b",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "2de1e4a9baa18fe87e2e618169735f4f7d4efc779c6e78d09eb589fc07700c4f",
+      "guard_sha256": "61f6213294ae93a6c1171bbf732e20d99758d5333a1686633d721d2465f202e9",
+      "CLI_sha256": "0aabe150bfccb2130c199b418c8f926d83f5d81680d8b4d7a04e0710f39f01bd"
+    },
+    "final-lost-different": {
+      "evidence": {
+        "case": "final-lost-different",
+        "facts": {
+          "lost_response_fence": {
+            "actual_commit": true,
+            "transport_rejected": true,
+            "one_exact_attempt": true,
+            "base_D_preserved": true,
+            "duplicate_fenced": true,
+            "truthful_uncertain": true
+          },
+          "uncertain_reconciliation": {
+            "actual_fresh_read": true,
+            "observed_exact_target": true,
+            "truthful_no_causality": true,
+            "no_duplicate": true,
+            "explicit_new_intent": true,
+            "explicit_new_intent_saved_exact": true,
+            "postattempt_gate": {
+              "read_required": true,
+              "no_historical_reconciliation": true,
+              "no_postattempt_GET": true
+            },
+            "unreadable_fenced": true,
+            "observed": {
+              "port": 8003,
+              "members": [
+                "UK:a",
+                "UK:d"
+              ],
+              "incarnation": "7bc5b0bb8e6c4f17a0a2be32dcdbdafc",
+              "protocol": "incarnation-v1",
+              "notice": "Save outcome not confirmed. Observed current state: different from the attempted fields (or target absent). A matching observation does not prove which request caused it. No retry was sent. Review explicitly before a new intent; discarding does not undo a possible save.",
+              "visible": true
+            },
+            "actual_final_body": {
+              "expected_revision": "35e5a66c0bd68dc3ab22dc007f6da3f3851f1ab23bb08782ea0c911307ee27d9",
+              "service_id": "browser-service",
+              "expected_incarnation": "7bc5b0bb8e6c4f17a0a2be32dcdbdafc",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            }
+          }
+        },
+        "results": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "7bc5b0bb8e6c4f17a0a2be32dcdbdafc",
+          "desired_revision": 1,
+          "revision": "71cf156bdcea18c645cb4f102be388384c7816bc1008476024bd0107225d0bae"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "71cf156bdcea18c645cb4f102be388384c7816bc1008476024bd0107225d0bae",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "transport_rejected": true
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "71cf156bdcea18c645cb4f102be388384c7816bc1008476024bd0107225d0bae",
+              "service_id": "browser-service",
+              "expected_incarnation": "7bc5b0bb8e6c4f17a0a2be32dcdbdafc",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "b63b66bdc76b925683f1c3bd6439c5a6f5d17396d010511abacf63b8971fe39c",
+              "service_id": "browser-service",
+              "port": 8003,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:d"
+              ]
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "35e5a66c0bd68dc3ab22dc007f6da3f3851f1ab23bb08782ea0c911307ee27d9",
+              "service_id": "browser-service",
+              "expected_incarnation": "7bc5b0bb8e6c4f17a0a2be32dcdbdafc",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "beadd8081b0fcc959d059797d2c9e3dbbaeae4f1eb5927b2e987be3cd658b46d",
+      "guard_sha256": "61f6213294ae93a6c1171bbf732e20d99758d5333a1686633d721d2465f202e9",
+      "CLI_sha256": "949e0a7dff005bf87f1531783880cc12d3cb9e60eff39f349854db271b59d83d"
+    },
+    "final-lost-unreadable": {
+      "evidence": {
+        "case": "final-lost-unreadable",
+        "facts": {
+          "lost_response_fence": {
+            "actual_commit": true,
+            "transport_rejected": true,
+            "one_exact_attempt": true,
+            "base_D_preserved": true,
+            "duplicate_fenced": true,
+            "truthful_uncertain": true
+          },
+          "uncertain_reconciliation": {
+            "actual_fresh_read": true,
+            "observed_exact_target": true,
+            "truthful_no_causality": true,
+            "no_duplicate": true,
+            "explicit_new_intent": true,
+            "explicit_new_intent_saved_exact": true,
+            "postattempt_gate": {
+              "read_required": true,
+              "no_historical_reconciliation": true,
+              "no_postattempt_GET": true
+            },
+            "unreadable_fenced": true,
+            "observed": {
+              "port": 8002,
+              "members": [
+                "UK:a",
+                "UK:c"
+              ],
+              "incarnation": "872f9f7dff4344a49f4cd45605883f63",
+              "protocol": "incarnation-v1",
+              "notice": "Save outcome not confirmed. Observed current state: matching the attempted fields. A matching observation does not prove which request caused it. No retry was sent. Review explicitly before a new intent; discarding does not undo a possible save.",
+              "visible": true
+            },
+            "actual_final_body": {
+              "expected_revision": "be4bc780fd01b0bcfc3aad6ba68ea8733a5969e09d6ee3f46d4f5865d7c32863",
+              "service_id": "browser-service",
+              "expected_incarnation": "872f9f7dff4344a49f4cd45605883f63",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            }
+          }
+        },
+        "results": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "872f9f7dff4344a49f4cd45605883f63",
+          "desired_revision": 1,
+          "revision": "480b9269c4e136a1daa14184b19128cf8a7da823d9b8138dac3f7cb1b57895d8"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "480b9269c4e136a1daa14184b19128cf8a7da823d9b8138dac3f7cb1b57895d8",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "transport_rejected": true
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "480b9269c4e136a1daa14184b19128cf8a7da823d9b8138dac3f7cb1b57895d8",
+              "service_id": "browser-service",
+              "expected_incarnation": "872f9f7dff4344a49f4cd45605883f63",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          },
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "be4bc780fd01b0bcfc3aad6ba68ea8733a5969e09d6ee3f46d4f5865d7c32863",
+              "service_id": "browser-service",
+              "expected_incarnation": "872f9f7dff4344a49f4cd45605883f63",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "lost_response_fence": true,
+          "uncertain_reconciliation": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "d5f5f3e24f334c56d4d9518282229d877794f16baca31d4b1017f0cf01c0eb49",
+      "guard_sha256": "61f6213294ae93a6c1171bbf732e20d99758d5333a1686633d721d2465f202e9",
+      "CLI_sha256": "b49c1321994295a43798cae6010cb66a0ff45c12d78ed9e4d37157ed92f18a40"
+    },
+    "final-confirmed": {
+      "evidence": {
+        "case": "final-confirmed",
+        "facts": {
+          "confirmed_refresh_failure": {
+            "actual200": true,
+            "actual_persisted": true,
+            "saved_truth": true,
+            "failed_GET_stale": true,
+            "no_second_save": true,
+            "no_activation": true,
+            "unrelated_envelopes_and_account_revision_preserved": true,
+            "exact_service_HTTP": [
+              {
+                "path": "/api/services",
+                "method": "PUT",
+                "status": 200
+              }
+            ],
+            "mandatory_body": true
+          }
+        },
+        "results": {
+          "confirmed_refresh_failure": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "15829ef06f174fb29ca892182acc8cac",
+          "desired_revision": 1,
+          "revision": "63b80fb06538baf5288e8fa71f9272368e378437133e665bc6a14dcbeb891f1e"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "63b80fb06538baf5288e8fa71f9272368e378437133e665bc6a14dcbeb891f1e",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "63b80fb06538baf5288e8fa71f9272368e378437133e665bc6a14dcbeb891f1e",
+              "service_id": "browser-service",
+              "expected_incarnation": "15829ef06f174fb29ca892182acc8cac",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            },
+            "completed": true
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "confirmed_refresh_failure": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "29b5d589099f2e4e56f7d6369e440084739ceb3b3510580b841634c24985648f",
+      "guard_sha256": "5c460fd757a7a1960084e808ae11974bcd9b6fc032c9a3f1b40cae6f51a48401",
+      "CLI_sha256": "737c0048d9789c17e16a4023bc998bb3f80fcd9fc9fd56d7248b4e5e740a74d7"
+    },
+    "final-auth": {
+      "evidence": {
+        "case": "final-auth",
+        "facts": {
+          "auth_boundary": {
+            "actual401": true,
+            "DOM_secrets_cleared": true,
+            "truthful_loss": true,
+            "no_leak": true,
+            "no_restore_replay": true
+          }
+        },
+        "results": {
+          "auth_boundary": true
+        },
+        "base": {
+          "service_id": "browser-service",
+          "port": 8001,
+          "region": "UK",
+          "endpoint_ids": [
+            "UK:a",
+            "UK:b"
+          ],
+          "incarnation": "012ad99ca12642bb874d34a00b7b29cd",
+          "desired_revision": 1,
+          "revision": "01ec56283c4c954637fb0f048e5eac2f0fd959d725724ca9666efaeeb8bca107"
+        },
+        "intended": {
+          "id": "browser-service",
+          "port": "8002",
+          "members": [
+            "UK:a",
+            "UK:c"
+          ],
+          "revision": "01ec56283c4c954637fb0f048e5eac2f0fd959d725724ca9666efaeeb8bca107",
+          "dirty": true
+        },
+        "actual_HTTP": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 409
+          }
+        ],
+        "observed_bodies": [
+          {
+            "method": "PUT",
+            "body": {
+              "expected_revision": "01ec56283c4c954637fb0f048e5eac2f0fd959d725724ca9666efaeeb8bca107",
+              "service_id": "browser-service",
+              "expected_incarnation": "012ad99ca12642bb874d34a00b7b29cd",
+              "port": 8002,
+              "endpoint_ids": [
+                "UK:a",
+                "UK:c"
+              ],
+              "region": "UK"
+            }
+          }
+        ],
+        "protocols": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "protocol": "incarnation-v1"
+          }
+        ],
+        "scope": "Candidate4 unaffected scope; identity acceptance HOLD parent _replace finding"
+      },
+      "guard": {
+        "synthetic_only": true,
+        "scenarios": {
+          "auth_boundary": true
+        },
+        "captures": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "blocked_page_requests": 0,
+        "page_errors": 0,
+        "scope": "Real installed runtime observer/HTTP/UI; admission and execution mocked; no VPN",
+        "limits": "No actual zoom, full accessibility, platform install or live availability acceptance",
+        "asset_sha256": {
+          "app.js": "039446dd2ffe58f8f7ce574211211d97f52b975a40a7da5b422f3983f69b2dee",
+          "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+          "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+          "index.html": "22279e645ce7db7a6058c0c108642e8768650fdf329b745257593235be1c30a0",
+          "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+          "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+          "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        }
+      },
+      "evidence_sha256": "67514c95e66cef276657866daff8e944ac0e583e55622c3e5ff12e8c4e5dbd74",
+      "guard_sha256": "0073c5f101f4f2d7b66d09d128ff05b5076ef1db90021b8535fec071a5ed98a3",
+      "CLI_sha256": "a870028a70c8c4abe97cd62bd82d830277a72538e0ec23dbe8f55dcf42c96734"
+    }
+  },
+  "named_cases": {
+    "conflict_fence": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+    "cleanup_focus": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+    "explicit_review_CAS": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+    "lost_response_fence": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+    "uncertain_reconciliation": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+    "confirmed_refresh_failure": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+    "auth_boundary": "PASS_CANDIDATE4_UNAFFECTED_SCOPE",
+    "identity_second_race": "HOLD_PARENT_REPLACE_OBSERVATION_DEFECT"
+  },
+  "summary": {
+    "PASS_UNAFFECTED": 7,
+    "HOLD": 1,
+    "executed_browser_scenarios": 9,
+    "overall": "HOLD; not eight-case qualification"
+  },
+  "original11_test_function_and_decorator_AST_preserved": true,
+  "original_eight_RULES_preserved": true,
+  "default_snapshot_AST_identical_to_A0": true,
+  "pure_additions_log_sha256": "a6105f8ec48516de933a559d21b6415d2fccc4b2e6108cfcbb8a97035bc49c19",
+  "parent_oracle_sha256": "6aa1704f8bf250986bfc21ac1d9bad427d297a52a66b4a5917a43325d3d50ba9",
+  "parent_result_attribution": "Parent executed1fail/1.06s/zero audit events; not reviewer replay. _replace observed changed bytes then restore resurrects old proof. No candidate5 evidence inferred."
+}

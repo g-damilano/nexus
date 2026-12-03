@@ -41,3 +41,27 @@ def test_exact_critical_population_no_compensated_NOT_RUN():
     for bad in ({}, dict(good, conflict_fence=None), dict(good, extra=True)):
         with pytest.raises(AssertionError):
             qualify(bad)
+
+
+def test_final_body_requires_original_proof_and_all_original_fields():
+    from scripts.management_ux_stage05_review_browser import final_body
+    expected = dict(id="browser-service", port="8002", members=["UK:a", "UK:c"], revision="latest")
+    base = dict(incarnation="a" * 32)
+    body = dict(expected_revision="latest", service_id="browser-service", port=8002,
+                endpoint_ids=["UK:c", "UK:a"], region="UK", expected_incarnation="a" * 32)
+    assert final_body(body, expected, base)
+    for field, wrong in (("expected_incarnation", "b" * 32), ("expected_revision", "base"),
+                         ("endpoint_ids", ["UK:a", "UK:b", "UK:c", "UK:d"]),
+                         ("port", 8003), ("service_id", "peer-service")):
+        assert not final_body(dict(body, **{field: wrong}), expected, base)
+    assert not final_body({k: v for k, v in body.items() if k != "expected_incarnation"}, expected, base)
+    assert not final_body(dict(body, unknown=True), expected, base)
+
+
+def test_final_body_cannot_use_missing_proof_or_legacy_fallback():
+    from scripts.management_ux_stage05_review_browser import final_body
+    expected = dict(id="browser-service", port="8002", members=["UK:a", "UK:c"], revision="latest")
+    body = dict(expected_revision="latest", service_id="browser-service", port=8002,
+                endpoint_ids=["UK:a", "UK:c"], region="UK", expected_incarnation=None)
+    assert not final_body(body, expected, {})
+    assert not final_body(body, expected, {"incarnation": None})
