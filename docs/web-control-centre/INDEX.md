@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**Creation request preservation:** [source-bound six-case mocked preflight](graphical-creation-request-repair-v1.md),
+owner `38b0e089` integrated as `16292368`. Requested name/port survive manager
+imports; original shadow observation retained, nominal mock counts exactly3/3/1.
+Actual callback phase probes reached the factory; historical blockage cause
+unresolved, no production lookup defect established. CA-GUI-01 disposal replay,
+independent affected review and actual creation remain held. No actual
+Docker/token/socket operations or retained test hosts in this producer increment.
+
 **Stage07 producer remaining branches:** [final affected handoff](evidence/ux-remediation/stage07/producer-final-affected-receipt.md),
 owner `21317bcc` integrated unchanged in source/tests as `a033942a` while
 preserving append-only acceptance currentness. Retained Stop corrupt/missing8
