@@ -1,0 +1,103 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "result": {}
+    },
+    {
+      "id": 2,
+      "result": {}
+    },
+    {
+      "method": "Page.frameStartedNavigating"
+    },
+    {
+      "method": "Page.frameStartedLoading"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "url": "http://127.0.0.1:18765/"
+    },
+    {
+      "id": 0
+    },
+    {
+      "id": 3,
+      "result": {
+        "frameId": "2C1FCEF7660FE76411A585C3348DFF13",
+        "loaderId": "850781497B2DC6BBABA8CCF21AEBD8ED",
+        "isDownload": false
+      }
+    },
+    {
+      "method": "Page.frameNavigated"
+    },
+    {
+      "id": 4,
+      "result": {
+        "result": {
+          "type": "boolean",
+          "value": true
+        }
+      }
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "url": "http://127.0.0.1:18765/components.css"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "url": "http://127.0.0.1:18765/style.css"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "url": "http://127.0.0.1:18765/app.js"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "url": "http://127.0.0.1:18765/nexus-mark.svg"
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "url": "http://127.0.0.1:18765/icons.svg"
+    },
+    {
+      "method": "Page.frameStartedNavigating"
+    },
+    {
+      "method": "Page.frameStartedLoading"
+    },
+    {
+      "id": 0
+    },
+    {
+      "id": 0
+    },
+    {
+      "id": 0
+    },
+    {
+      "id": 0
+    },
+    {
+      "id": 0
+    },
+    {
+      "method": "Fetch.requestPaused",
+      "url": "http://127.0.0.1:65534/forbidden"
+    },
+    {
+      "id": 0
+    },
+    {
+      "id": 5,
+      "result": {
+        "frameId": "2C1FCEF7660FE76411A585C3348DFF13",
+        "loaderId": "9B30FD4EC1170514B0EB712DEC1158D7",
+        "errorText": "net::ERR_BLOCKED_BY_CLIENT",
+        "isDownload": false
+      }
+    }
+  ],
+  "guard_events": []
+}

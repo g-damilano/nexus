@@ -23,6 +23,27 @@ See the [fresh recovery/regression receipt](ux-remediation-recovery-20261203.md)
 existing Windows failure retained, five skipped and four deselected. This is
 baseline recovery, not stage-00 installed-UX closure.
 
+**Actual Docker/Linux increment:** [management qualification](round-23-docker-management-qualification.md)
+and [exact raw-Git artifact replay](round-23-raw-git-docker-qualification.md).
+The [integration receipt](round-23-integration.md) records the independent-line
+source transfer and fresh raw-LF Windows regression: 1935 passed, the same known
+failure, five skipped, four deselected; all 1872 baseline cases retained.
+The independent Docker line is `work/docker-round23-v1`; its exact raw input
+checkpoint is `d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707`, with follow-up evidence
+at `17559b5336e7d0a5127dc088768cb714136c6b84`. The runtime source is integrated
+without changes to UI or server policy. Management-only host HTTP, authentication,
+persistence and lifecycle pass, with 73 installed Linux tests passing and one
+Windows-only skip. Full installed Linux retains five failures (1899 passed,
+four skipped, four deselected); ordinary deployment, UX, live service and
+whole-product acceptance remain HOLD. See the [recovery publication](ux-remediation-recovery-publication-20261203.md)
+for the separately verified baseline/index custody.
+
+**Reusable actual-zoom validation:** [capacity and retained counterexamples](browser-zoom-qualification-20261203.md),
+`scripts/management_browser_zoom.py`. Exact reviewed helper, 43 passing offline
+cases and actual authenticated installed Control/Status at 100%/200%; no CSS,
+pinch or emulated-viewport substitution. This is a bounded validation capacity,
+not Q02 closure or evidence that the major UX defects are already corrected.
+
 | Component / semantic owner | Exact source checkpoint and packaged path | Interface, replay and qualification |
 | --- | --- | --- |
 | Service endpoint boundary / existing runtime and controllers | `c7ef2f7403f4618550dab9db5db4ac8bac0f7e0e`; `src/nexus/runtime.py`, `proxy/`, `controllers/connection_controller.py`, `runtime_config.py` | Optional saved service membership; all engine candidate paths scoped. [Round 03](round-03-service-routing.md), [offline replay](evidence/baseline-20261202/round03-final-regression.log). 227 passed, one baseline Windows failure, three skipped, four deselected. Explicit CONNECT held/fails closed; shared lifecycle not qualified. |

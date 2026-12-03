@@ -1,0 +1,35 @@
+{
+  "scope": "Exact consumed working tool/test bytes; existing Windows-checked-out helper CRLF variants reconstruct from Git with CRLF checkout. New zoom source LF hash matches independent review and actual final execution.",
+  "inputs": [
+    {
+      "path": "scripts/management_browser_zoom.py",
+      "working_sha256": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+      "CRLF_count": 0,
+      "LF_normalized_sha256": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373"
+    },
+    {
+      "path": "scripts/management_browser_smoke.py",
+      "working_sha256": "8fb85d488253717dbfdcb59186f31fff8c2668d87c9c67cb2aa510fb42814b64",
+      "CRLF_count": 399,
+      "LF_normalized_sha256": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a"
+    },
+    {
+      "path": "scripts/management_control_browser.py",
+      "working_sha256": "f09e8601353b29849b3a56732cb70a555d1cc26da613721d03120cc69260501e",
+      "CRLF_count": 555,
+      "LF_normalized_sha256": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2"
+    },
+    {
+      "path": "tests/test_management_browser_zoom.py",
+      "working_sha256": "64fd162a17f88e4805394f36e76e1e3d6685372f453883ec1b20dc4cdb9765d8",
+      "CRLF_count": 0,
+      "LF_normalized_sha256": "64fd162a17f88e4805394f36e76e1e3d6685372f453883ec1b20dc4cdb9765d8"
+    },
+    {
+      "path": "tests/test_management_browser_zoom_review.py",
+      "working_sha256": "cd57e7b68160f72748f2354db0f679bd6a3077d903278265a5d49485683b68b4",
+      "CRLF_count": 0,
+      "LF_normalized_sha256": "cd57e7b68160f72748f2354db0f679bd6a3077d903278265a5d49485683b68b4"
+    }
+  ]
+}

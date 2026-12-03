@@ -1,0 +1,8 @@
+{
+  "script_sha256": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+  "runtime_image": "sha256:c717a4caa281974c6363e74dd7578c957e9b128b1ac00ad1e0b911664cf4b5c1",
+  "qualified_runtime_source": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+  "exit": 0,
+  "source_unchanged_during_run": true,
+  "readiness_note": "An earlier fixed-count readiness window elapsed before browser launch. Later observed both internal ports and host published health HTTP200. This replay starts from independently observed ready state without another restart; no application guard changed."
+}

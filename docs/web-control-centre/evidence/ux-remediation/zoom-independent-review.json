@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "scope": "Independent review of real-browser-zoom development capacity, not application or UX stage acceptance",
+  "outcome": "HOLD: three harness findings retained as four failing executable assertions",
+  "authority": {
+    "production_or_parent_test_changes_by_reviewer": false,
+    "owned_test": "tests/test_management_browser_zoom_review.py",
+    "actual_browser_docker_application_network_or_process_workloads": "NOT_RUN by reviewer",
+    "test_safety": "Existing supported safe_pytest guard unchanged; browser, aiohttp and CDP operations strictly mocked in owned runner tests. Mocking addition of a second harness audit hook does not remove the existing offline guard.",
+    "temporary_storage": "New approved private G-drive review workspace; child-only LOCALAPPDATA/TEMP/TMP; bytecode and pytest cache disabled",
+    "git_stage_commit_push": false,
+    "acceptance": "No Q02 full-accessibility, native-method, human-acceptance or validation-convergence claim. Mandatory S01-S07 ordering remains in force."
+  },
+  "source_custody": {
+    "private_original_source_snapshot_before_counterexamples": true,
+    "original_helper_sha256": "e2eb03cfb1d8ebb978153e0c3e89fd9e4b29909bf77fc339cf748817a435380a",
+    "original_parent_test_sha256": "6aee3ccf093019062da0f4581b0c9fb71706682d853f870e73cc048c0118b3ac",
+    "guard_extraction_helper_sha256": "2b08a9b0a39eef6fd79a34addae039cf3b251d73cc02415ac43320c422e4fff9",
+    "guard_extraction_parent_test_sha256": "64fd162a17f88e4805394f36e76e1e3d6685372f453883ec1b20dc4cdb9765d8",
+    "owned_review_test_sha256": "cd57e7b68160f72748f2354db0f679bd6a3077d903278265a5d49485683b68b4",
+    "dependency_sha256": {
+      "scripts/management_browser_smoke.py": "8fb85d488253717dbfdcb59186f31fff8c2668d87c9c67cb2aa510fb42814b64",
+      "scripts/management_control_browser.py": "f09e8601353b29849b3a56732cb70a555d1cc26da613721d03120cc69260501e",
+      "scripts/safe_pytest.py": "3c6a07c9a682505cbd1bc2229741fb2bc6569523bba6c83cba413f7553f88ed4"
+    },
+    "concurrent_work": "Parent changed the helper during review. The original helper is privately snapshotted and its three original counterexample failures were reconstructed against those exact bytes. The latest 33-case replay was snapshotted before execution and its source hash rechecked afterward."
+  },
+  "offline_replays": [
+    {
+      "population": "Original tests/test_management_browser_zoom.py only",
+      "collected": 23,
+      "passed": 23,
+      "failed": 0,
+      "duration_seconds": 2.78,
+      "exit_code": 0,
+      "audit_blocked_events": []
+    },
+    {
+      "population": "First three owned counterexamples during concurrent parent helper correction",
+      "collected": 3,
+      "failed": 3,
+      "duration_seconds": 2.83,
+      "exit_code": 1,
+      "audit_blocked_events": [],
+      "identity_limit": "Helper changed from original to corrected guard-control source around this execution; do not treat this run alone as exact frozen-source evidence."
+    },
+    {
+      "population": "Same original three owned assertions invoked against exact original snapshotted helper bytes in isolated interpreter",
+      "collected": 3,
+      "failed": 3,
+      "duration_seconds": 2.42,
+      "exit_code": 1,
+      "audit_blocked_events": [],
+      "method": "Private wrapper loads original helper snapshot into the existing module and collects the unchanged owned assertion bodies; no production edits or real browser/process/network."
+    },
+    {
+      "population": "Latest parent 29 cases plus four owned counterexamples",
+      "command_notation": "PYTHON and WORKTREE denote the supported repository venv and isolated integration worktree; private exact invocation retained outside Git.",
+      "command": "PYTHON -P WORKTREE/scripts/safe_pytest.py tests/test_management_browser_zoom.py tests/test_management_browser_zoom_review.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "helper_sha256": "2b08a9b0a39eef6fd79a34addae039cf3b251d73cc02415ac43320c422e4fff9",
+      "collected": 33,
+      "passed": 29,
+      "failed": 4,
+      "skipped": 0,
+      "xfail": 0,
+      "duration_seconds": 2.58,
+      "exit_code": 1,
+      "audit_blocked_events": [],
+      "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning"
+    }
+  ],
+  "findings": [
+    {
+      "id": "ZOOM-IR1",
+      "severity": "low",
+      "status": "REPRODUCED; not fixed by reviewer",
+      "location": "scripts/management_browser_zoom.py:qualify_zoom",
+      "observation": "visualScale is compared to integer 1 using equality, which accepts Python boolean True. The dimension/DPR fields correctly exclude booleans, but visualScale does not.",
+      "counterexamples": [
+        "test_visual_scale_boolean_is_not_numeric_zoom_evidence[normal]",
+        "test_visual_scale_boolean_is_not_numeric_zoom_evidence[enlarged]"
+      ],
+      "result": "Both expect ValueError but current oracle returns True.",
+      "recommendation": "Require finite numeric non-boolean visualScale before requiring equality to 1.",
+      "ceiling": "Invalid measurement acceptance in validation capacity, not evidence that actual Chromium returned a boolean."
+    },
+    {
+      "id": "ZOOM-IR2",
+      "severity": "medium",
+      "status": "REPRODUCED with strict process mock; no real process launched",
+      "location": "scripts/management_browser_zoom.py:run browser finally",
+      "observation": "After process.terminate(), wait(timeout=15) can raise TimeoutExpired with no kill-and-bounded-wait fallback, leaving the owned browser running and masking the original failure.",
+      "counterexample": "test_browser_terminate_timeout_escalates_to_bounded_kill",
+      "result": "Fake owned process reaches terminate timeout; kill is never called.",
+      "recommendation": "On termination timeout, kill only the exact owned process and wait again with a bounded timeout. Preserve report/error classification without pretending cleanup succeeded."
+    },
+    {
+      "id": "ZOOM-IR3",
+      "severity": "medium",
+      "status": "REPRODUCED with fully mocked completed two-profile run",
+      "location": "scripts/management_browser_zoom.py:run qualify_zoom call before report methods flattening",
+      "observation": "Guard-correction helper stores records in method_sessions but flattens them into report['methods'] only in the outer finally, after qualify_zoom receives the still-empty methods list.",
+      "counterexample": "test_recorded_emulation_is_checked_before_success",
+      "result": "Both profiles have valid metrics and mocked guard controls; a forbidden emulation method is present in the recorded sessions, yet the runner completes without expected ValueError.",
+      "recommendation": "Flatten recorded methods before calling qualify_zoom, preserving finally-time report retention for failures.",
+      "ceiling": "Corrected actual report contains zero forbidden emulation methods. This defect does not prove emulation occurred in that successful actual run."
+    }
+  ],
+  "actual_evidence_review_not_reexecution": {
+    "initial_guard_negative_report_sha256": "7a0f1aca835948602cd97cdc3eee9f03898637b5ce3e637ea1a19d8ede1dc491",
+    "initial_guard_negative": "FAIL at capture-1-status, RuntimeError; empty captures/methods retained unchanged. No application failure inferred.",
+    "corrected_execution_identity_sha256": "76679608115cd36537d8b5cd0d75f11f89e2e4ccfbb7efd5fc4aa594e64cf37b",
+    "corrected_execution_script_sha256": "88e755992e7aa0af1865cba240fd3a0c586f66b12340389aba0e7541d8499eeb",
+    "corrected_report_sha256": "b8909eb2d596ac58b6800e41d4a8eed3069c3fc6cbbc16336c803435e73115d4",
+    "corrected_report_outcome": "PASS_SCOPED actual browser zoom; parent-run evidence",
+    "reported_metrics": {
+      "normal": {"innerWidth": 1424, "innerHeight": 805, "outerWidth": 1440, "outerHeight": 900, "devicePixelRatio": 1},
+      "enlarged": {"innerWidth": 712, "innerHeight": 402, "outerWidth": 1440, "outerHeight": 900, "devicePixelRatio": 2},
+      "both_profiles": "visualScale numeric 1; root/body CSS zoom string 1; Control and Status captures present"
+    },
+    "guard_controls": "Both corrected profiles record blocked_delta integer 1 and errorText net::ERR_BLOCKED_BY_CLIENT; guard_events empty.",
+    "recorded_CDP_methods": 63,
+    "forbidden_recorded_CDP_methods": 0,
+    "version_limit": "Corrected actual run qualifies script hash 88e755..., not the later pure-helper extraction or any subsequent fixes.",
+    "CSP_cause": "Parent reports diagnostic evidence that cross-origin fetch was rejected before Fetch interception by connect-src self, while top-level navigation reached Fetch. Reviewer did not execute diagnostic browser traffic.",
+    "oracle_change_review": "Replacing fetch catch-result with blocked top-level navigation is a stronger guard-execution control, not a weakened block-count oracle. Latest pure guard oracle also rejects boolean block counts."
+  },
+  "followup_after_parent_harness_fix": {
+    "latest_outcome": "PASS for all 43 scoped offline cases; original three findings resolved for retained counterexamples",
+    "historical_record": "All earlier negative results, findings and then-current HOLD above are retained unchanged. This follow-up supplies current status, not a retrospective claim that earlier versions passed.",
+    "canonical_report_path": "docs/web-control-centre/evidence/ux-remediation/zoom-independent-review.json",
+    "path_correction": "Moved reviewer-owned report from docs/evidence/ux-remediation to canonical docs/web-control-centre/evidence/ux-remediation; content preserved and this follow-up appended.",
+    "source_custody": {
+      "fixed_helper_sha256": "e2cae7f9b67fa60714c8465df95ee4f9af33295fc66eba733e9b8e2d80ffa373",
+      "parent_zoom_test_sha256": "64fd162a17f88e4805394f36e76e1e3d6685372f453883ec1b20dc4cdb9765d8",
+      "owned_review_test_sha256": "cd57e7b68160f72748f2354db0f679bd6a3077d903278265a5d49485683b68b4",
+      "original_smoke_test_sha256": "119c6de30c3e9d5aea84a7a94d100d4338084d6c7dd46ef37195ede921687cb9",
+      "snapshot_before_replay": true,
+      "source_and_test_hashes_rechecked_after_replay": true,
+      "owned_assertions_changed": false,
+      "retained_public_before_source": "docs/web-control-centre/evidence/browser-zoom/review-before.py.txt",
+      "retained_public_before_source_sha256": "2b08a9b0a39eef6fd79a34addae039cf3b251d73cc02415ac43320c422e4fff9",
+      "private_fixed_replay_capture_sha256": "026b14294358e5237d1c29ac43daa5d48061e927f40d9a73b133d1afe885a187"
+    },
+    "fix_review": [
+      {
+        "id": "ZOOM-IR1",
+        "status": "RESOLVED",
+        "observation": "visualScale must have exact int/float type and equal 1; bool, NaN and infinity cannot satisfy both checks.",
+        "executable_evidence": "Both original boolean-profile counterexamples now pass without changes."
+      },
+      {
+        "id": "ZOOM-IR2",
+        "status": "RESOLVED for injected termination timeout",
+        "observation": "Owned Popen handle gets terminate, wait(15), then on TimeoutExpired kill and wait(5). Unknown second failure propagates rather than pretending cleanup succeeded.",
+        "executable_evidence": "Original fake-process timeout counterexample now confirms kill and two bounded waits.",
+        "limit": "No actual process timeout or OS process-tree behavior induced or qualified by reviewer."
+      },
+      {
+        "id": "ZOOM-IR3",
+        "status": "RESOLVED",
+        "observation": "Recorded method sessions are flattened before qualify_zoom and again in finally for failed-run evidence retention.",
+        "executable_evidence": "Original completed mocked run with a recorded forbidden emulation method now raises ValueError instead of succeeding."
+      }
+    ],
+    "replay": {
+      "command": "PYTHON -P WORKTREE/scripts/safe_pytest.py tests/test_management_browser_zoom.py tests/test_management_browser_zoom_review.py tests/test_management_browser_smoke.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+      "interpreter": "Same supported existing repository Python 3.12 venv; child-only approved G-drive temporary environment",
+      "population": {
+        "parent_zoom": 29,
+        "unchanged_owned_review": 4,
+        "original_smoke": 10
+      },
+      "collected": 43,
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0,
+      "xfail": 0,
+      "xpass": 0,
+      "duration_seconds": 2.65,
+      "exit_code": 0,
+      "audit_blocked_events": [],
+      "warning": "Same existing pytest-asyncio default fixture loop scope deprecation warning"
+    },
+    "remaining_scope": [
+      "Exact final helper browser replay remains parent-owned and is not replaced by the earlier actual run on script hash 88e755...",
+      "No browser/Docker/application-network/process workloads performed by reviewer",
+      "No full-accessibility Q02, S01-S07, native-method, human-acceptance or convergence closure",
+      "Broader Docker/raw-Git/Linux evidence is a separate track; no regression claim or hold closure imported into this zoom review"
+    ]
+  },
+  "residual_holds": [
+    "Resolve the three reproduced harness findings and replay unchanged owned assertions; do not xfail or weaken them to claim closure",
+    "Freeze and replay the exact final helper artifact; earlier parent actual proof is a distinct version",
+    "Screenshot/layout capture at actual zoom does not alone qualify all content, task completion, focus order or accessibility",
+    "No Q02 full-accessibility or S01-S07 stage closure; no card-layout shortcut",
+    "No application feature/runtime mutation, VPN/live operation, native-method certification or human acceptance"
+  ]
+}

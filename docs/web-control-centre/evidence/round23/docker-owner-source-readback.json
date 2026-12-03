@@ -1,0 +1,289 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "work/docker-round23-v1",
+  "base": "1becb49c2b5b1259266e09a5772b172968476526",
+  "commit": "17559b5336e7d0a5127dc088768cb714136c6b84",
+  "history": [
+    {
+      "commit": "bf6b0b748dc273842780725bf22c0a81cda7cfa5",
+      "parent": "1becb49c2b5b1259266e09a5772b172968476526",
+      "tree": "91ccae9a8db3494632cbca63acdc9efe17a6ae96",
+      "readback": "PASS"
+    },
+    {
+      "commit": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+      "parent": "bf6b0b748dc273842780725bf22c0a81cda7cfa5",
+      "tree": "e342e7ff72cfbf27ed5d8c7ab81407263506985f",
+      "readback": "PASS"
+    },
+    {
+      "commit": "17559b5336e7d0a5127dc088768cb714136c6b84",
+      "parent": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+      "tree": "ca84e8c8307f3662d1ee325a74140286a18449a6",
+      "readback": "PASS"
+    }
+  ],
+  "changed_paths": [
+    {
+      "path": "docker/compose.management.yaml",
+      "blob": "d57c42e9eb73334e3b20a408e01b04eca6338d3e",
+      "sha256": "bc36357bb9a92094ee9b118bd2315eb4a1db6680edd8e536d45bace8427c86de",
+      "bytes": 790,
+      "readback": "PASS"
+    },
+    {
+      "path": "docker/management.Dockerfile",
+      "blob": "bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd",
+      "sha256": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77",
+      "bytes": 723,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/baseline-windows.log",
+      "blob": "6dbaff6edaebfb3d81b2fa75cbe091cec2385904",
+      "sha256": "6656c04b3c61d410ed4165aed01b2dc8fde4c04339244d234a30a3a6e768a6b2",
+      "bytes": 1283,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/corrected-scoped-windows.log",
+      "blob": "8cae56e2f044645ff64e535716757aeb93cbbc7e",
+      "sha256": "e3a994cb5aeb28312b0f8237034a0681af9da7a6df404476b6275c84e417fc41",
+      "bytes": 1317,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/docker-management-after.json",
+      "blob": "c7e40af40ec7998bfaf0dcda8f55e68a6a382cc5",
+      "sha256": "31485fbb2fe196f539790913465f0802fabf9ef9a5f40bb28c8b4005a7591197",
+      "bytes": 653,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/independent-review.json",
+      "blob": "91510f396d9b7179a07bd106d6094664e9f4a5fb",
+      "sha256": "41cf7c3da0e3d766f3e87b0d4570e6e1da66c084b9796ec346260f38739b9bf4",
+      "bytes": 12315,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/initial-linux-bootstrap.json",
+      "blob": "4b89500327537643a25e8120809697612ba9b09f",
+      "sha256": "a1cdfa895fc40bbed796ab3b9bac235e2a09bd7794d28f2310d52b833516be05",
+      "bytes": 773,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/installed-linux-final.log",
+      "blob": "67c779ed29eeca6ae6bfd96c08a6858f43e4c9af",
+      "sha256": "c1044294f75470e850608ceb60b4910ade7192a4baa59c2b104ebed585152a4e",
+      "bytes": 1144,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/installed-source-byte-provenance.json",
+      "blob": "d88740e83794933bd923a49412e10959620f4946",
+      "sha256": "f28ca0bd2637f8a5694106f378bf502c6710406b7d8513d1f3c3f32472ce9ec7",
+      "bytes": 68867,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/internal-network-before.json",
+      "blob": "18a0dd178b760d93f75581ac169769b57c2b13ce",
+      "sha256": "33c83d7a58388793705b17a7d6c8e3d734daf5f1a1790cf8656c51a2dfa38885",
+      "bytes": 98,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/isolated-windows-final.log",
+      "blob": "b1ce952826d949ae3f4a1a8dbb9a8cd4b7e5f44b",
+      "sha256": "65434a2d24fc992711135250cfcf89338d45fa97569113136028469e5b86195f",
+      "bytes": 1473,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/linux-broad-fixture-failure.log",
+      "blob": "030ab44cb8b51c8b1387a8700ff08e9aa853ff01",
+      "sha256": "9755cf6e64f4fc8c6b120c5819371db84e51b47d54aa1caa835eddc28be21890",
+      "bytes": 5925,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/network-before.json",
+      "blob": "ea0ea8b655b4786f1ad6b85c22d80983879919ee",
+      "sha256": "c6e5e7e4a808f8afdc647c7089d1590841711dfc02d9bfd5c521d3848ed33832",
+      "bytes": 499,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/network-readiness-fixture-before.json",
+      "blob": "4c7b369e0f30f0f0edc11936d9592a7ae862d3c5",
+      "sha256": "910dccb655db69c141455932dc4f198820b371974a373af288ec7d81a2b271c2",
+      "bytes": 524,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/preview-export-interpreter-failure.json",
+      "blob": "523f35abbff6a66ec23b79fcba21738fa6e6c90f",
+      "sha256": "6dd4d950ba4774ff8cc098390c32b78e6798dc0c09de55fda6a66f6006a0c515",
+      "bytes": 734,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/qualified-artifacts.json",
+      "blob": "9435186f6b39664d55419b6f21fba186141a942f",
+      "sha256": "c16fb89f62eb8cabf1feca2eddc484a451df72905060eb494cf035294d57f4fb",
+      "bytes": 3264,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-environment.json",
+      "blob": "19d2e8cc811fee3e3ffb9fba112ce0edea00238c",
+      "sha256": "f0b96c6373e6ed55bdfccb6dfaace4b8ace79ef7b48e5e555325cd59f074694c",
+      "bytes": 911,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-full-linux-sanitized.log",
+      "blob": "e8479543a1cbb604aa4469c15553391a9e214093",
+      "sha256": "47e00693201e1c481b1983ec8415af841892408dd94c730751feac98f3afb47b",
+      "bytes": 269571,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-full-nodeids.json",
+      "blob": "498e46f9e5647667cc9e78148c3b3f50a827645c",
+      "sha256": "96817905f2a26b20811bc911520feb5b6090cbe6fb5abd3ae21e1a8fb2b6a98f",
+      "bytes": 301613,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-history-layer-diagnosis.log",
+      "blob": "5d1a8e41365ea1135ac8986d3df449a99a131901",
+      "sha256": "38a5c1ce2400b7d812d72e44653421b4c520da7a4363fb86aa6ce8f3c0777157",
+      "bytes": 2161,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-input-manifest.json",
+      "blob": "29776d8b9f11302841dd965d927083459810ad5c",
+      "sha256": "91df00f21b65afb0ce2a35c1dbc98e626367afe8aa07b1fffc1cc18d3af9df97",
+      "bytes": 68448,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-installed-source-proof.json",
+      "blob": "fc1c2a01fccc7e0dc66b2d527d15f4af64040be6",
+      "sha256": "fb8c33aa6f62785882ea77afb10ef9461e369114578bdee995b2809523dc9ac0",
+      "bytes": 25921,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-management-after.json",
+      "blob": "243cda59b1efd3d307e8033964f73a00f7e42320",
+      "sha256": "d607486f3bd953d0842192d167e10b7565a54877f01cd3772db87e71500d3ff8",
+      "bytes": 653,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-scoped-linux.log",
+      "blob": "a0c3c1886e7d6c8100b6f5d5f97bfa067e7a3dbe",
+      "sha256": "21818c8476caf4c31fc7bedc6a0969105fb19ab94e21d6a7ee2f02eeeabcd95f",
+      "bytes": 1152,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/raw-git-test-fixture-proof.json",
+      "blob": "14976eda678792473b9fe3aea5004ce1a4a2b309",
+      "sha256": "f828407942eb8353df4af5c3f34b92dd52e05eccc86b31fc9d3168ab19046333",
+      "bytes": 552,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/round23/runner-review-resolution.json",
+      "blob": "5c4d163d3929e5c25e13fa90488e24c8e7e1a994",
+      "sha256": "afda481a5de1e64e14896705732e074fcb316c0f5d45cf176ed5791a64070640",
+      "bytes": 1371,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-23-docker-management-qualification.md",
+      "blob": "03d9682f06cba76cdf544285accc070e53c1562e",
+      "sha256": "3148a6c17fc1af928e1f220faed55f7190892204ece5e8d3f20938c3188ec733",
+      "bytes": 10316,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/round-23-raw-git-docker-qualification.md",
+      "blob": "992c5aa51b053fa0b970338a1022ba93ad17ebd6",
+      "sha256": "323f2b4d5e1a5564afdcfd99b08189dfc99a57b189238f610041a89e910597b2",
+      "bytes": 8152,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/bootstrap.py",
+      "blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "bytes": 11841,
+      "readback": "PASS"
+    },
+    {
+      "path": "nexus/management/container_transport.py",
+      "blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+      "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "bytes": 4618,
+      "readback": "PASS"
+    },
+    {
+      "path": "scripts/management_container_qualify.py",
+      "blob": "edd99975137948ec818c2acaecf88443f0012c13",
+      "sha256": "479b20d766ff7e188a028eaac22925d9a0f77983ff01d45ee2da276062df8279",
+      "bytes": 16430,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/bootstrap.py",
+      "blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "bytes": 11841,
+      "readback": "PASS"
+    },
+    {
+      "path": "src/nexus/management/container_transport.py",
+      "blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+      "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "bytes": 4618,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/docker_installed_safe_pytest.py",
+      "blob": "fd0114e5f11f7eae402c1f7d2750444830ca20ff",
+      "sha256": "06186fe12854325b4cb3164aa0ff79360b107c17bc953f696d14c5bb2e894ec4",
+      "bytes": 888,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_docker_qualification_runner.py",
+      "blob": "5fac09ba3e6d7fbb8cb4c83cc6c314a984f9e8a7",
+      "sha256": "fd5a136f00bc414803c22782564674659c9e0e4911cc7b841eb7ff09b8e8704f",
+      "bytes": 3715,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_container.py",
+      "blob": "71ed326c912caafd6571293ae001cfe1558b6322",
+      "sha256": "e1b8d4a8c0010683bc67e7b014c84c8313ca3f4158d5dac928194f3db16a365c",
+      "bytes": 5485,
+      "readback": "PASS"
+    },
+    {
+      "path": "tests/test_management_container_review.py",
+      "blob": "cde6470944ac4551a745b45b9e2ed75190b199c4",
+      "sha256": "34291d9af23c98b3b461904156ddad58ad0667b3f7319ffc338c4dddffe57e48",
+      "bytes": 11379,
+      "readback": "PASS"
+    }
+  ],
+  "unique_remote_blobs": 35,
+  "scope": "Exact cumulative owner-line source/evidence custody; not full Linux or product acceptance"
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "round": 23,
+  "review_type": "Independent agent; bounded static review plus explicit offline replay",
+  "integration_base": "1becb49c2b5b1259266e09a5772b172968476526",
+  "outcome": "PASS for the specified 26-case offline population; no new material finding in the reviewed bounded scope",
+  "authority_and_scope": {
+    "authorization": "Parallel independent review of the isolated Docker qualification track",
+    "production_or_test_edits": false,
+    "original_independent_report_changed": false,
+    "git_stage_commit_push": false,
+    "docker_browser_application_network_or_process_workloads": "NOT_RUN",
+    "running_preview": "Not contacted, restarted, stopped or modified by reviewer",
+    "new_private_data": "Approved G-drive independent-review workspace; child-only LOCALAPPDATA/TEMP/TMP; bytecode and pytest cache disabled",
+    "method_authority": "No new private-authority recovery or native-method execution; coordinator retains method custody and G00/G17 holds",
+    "qualification_ceiling": "Synthetic component and mocked runner replay, static source/evidence consistency; not runtime clearance, human acceptance or full validation convergence"
+  },
+  "independent_replay": {
+    "interpreter": "Supported existing repository venv, Python 3.12; -P",
+    "command_path_notation": "PYTHON denotes the supported venv interpreter; WORKTREE denotes the isolated Docker worktree. Exact private invocation retained outside Git.",
+    "command": "PYTHON -P WORKTREE/scripts/safe_pytest.py tests/test_management_container_review.py tests/test_docker_qualification_runner.py -o addopts= -q -ra --tb=short -p no:cacheprovider",
+    "population": {
+      "tests/test_management_container_review.py": 19,
+      "tests/test_docker_qualification_runner.py": 7
+    },
+    "collected": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "duration_seconds": 3.35,
+    "exit_code": 0,
+    "audit_blocked_events": [],
+    "import_authority": "Isolated worktree src/nexus, not historical root mirror or the host repository source",
+    "guard": "Existing safe_pytest audit guard unchanged; only stdlib asyncio internal Windows wakeup socketpair exception",
+    "warning": "Existing pytest-asyncio default fixture loop scope deprecation warning",
+    "private_capture_sha256": "6e309a4ebfec26fa86ac65050b4a601762cefaf6a57531728bfe6bb2a3537be5"
+  },
+  "previous_findings": [
+    {
+      "id": "R23-IR1",
+      "status": "RESOLVED for original setup-failure counterexample",
+      "evidence": "Original promoted assertion passes again in the 19-case population. Outer finally removes actually installed signal handlers; runner setup is inside resource cleanup.",
+      "negative_retained": "Original independent report retains old-source normal failure, original strict xfail, fixed-source strict XPASS and exact decorator-only promotion."
+    },
+    {
+      "id": "R23-IR2",
+      "status": "STATICALLY RESOLVED; OS storage evidence not independently replayed",
+      "evidence": "storage_preflight uses Windows SHGetFolderPathW for actual local-app-data rather than redirected LOCALAPPDATA.",
+      "coverage_limit": "The seven runner cases do not exercise the Windows known-folder or synthetic default-VHD rejection path. Implementer receipt explicitly retains this limit."
+    },
+    {
+      "id": "R23-IR3",
+      "status": "RESOLVED in static source and mocked ambiguous-run failure replay",
+      "evidence": "attempted is set before Docker run. Cleanup inspects exact name, checks unique session label, and distinguishes absent, unowned and unknown-engine outcomes.",
+      "executed_negatives": "Mocked ambiguous run failure: owned running container stopped; unowned container not stopped; unreachable engine reported unknown.",
+      "coverage_limit": "Actual daemon/client timeout not induced. Optional-inspection absence is unit tested; full qualification cleanup with absent container is not separately injected."
+    }
+  ],
+  "source_and_artifact_consistency": {
+    "reviewed_bootstrap_and_transport_mirrors_equal": true,
+    "reviewed_runtime_and_test_files_unchanged_across_replay": true,
+    "concurrent_documentation_increment": "Only the qualification receipt changed among the initial snapshots: an append-only provenance clarification. Both versions privately retained and reviewed; no test rerun needed for that documentation-only addition.",
+    "four_working_source_hashes_match_qualified_artifacts": true,
+    "five_qualification_source_hashes_match_qualified_artifacts": true,
+    "four_reconstructed_CRLF_hashes_match_reported_frozen_hashes": true,
+    "CRLF_check_limit": "Reviewer reconstructed CRLF bytes from reviewed LF files to check manifest consistency; did not read image contents or independently inspect frozen build inputs.",
+    "installed_provenance_receipt": {
+      "reported_installed_python_files": 78,
+      "reported_installed_vs_frozen_mismatches": 0,
+      "reported_LF_normalized_vs_raw_Git_mismatches": 0,
+      "independent_actual_image_byte_readback": false,
+      "exact_raw_Git_combined_rebuild": "HOLD; candidate and raw-Git artifacts must not be called byte-identical"
+    },
+    "installed_guard_static_review": "Development-only helper replaces only source authority with sysconfig purelib and the display label; existing offline guard and collection-time Nexus import-path checks remain. This is static review, not independent installed Linux replay.",
+    "runtime_image": "sha256:0a42af702807788b0286746ff6c2e77ff96c01e28d774c679a65bc3080f247e7",
+    "test_image": "sha256:c5d472137593b7a77c151abdf3513d6b3131bf727fdfa17b5db3667b9a0e5060"
+  },
+  "evidence_review": {
+    "implementer_windows_scope": "73 passed, 1 POSIX-mode skip; 5.42s; no blocked events. Receipt reviewed, not independently repeated as a 74-case population.",
+    "implementer_installed_linux_scope": "73 passed, 1 Windows-DACL skip; 0.82s; no blocked events. Installed-import confirmation present; not independently executed.",
+    "broad_linux_attempt": "Nine collection errors from missing script fixtures retained; no full Linux regression pass.",
+    "actual_management_report": "Records HTTP/authentication, synthetic profile/desired-state save, non-root/no-capability/no-VPN/TUN, restart/recreate/idle-SIGKILL persistence and session revocation PASS. Report and runner reviewed; reviewer did not execute these operations.",
+    "retained_negatives": [
+      "Initial readiness fixture did not prove internal health; corrected old-image negative separately proves internal 200 with unreachable Windows publication",
+      "Internal bridge candidate: backend and relay internal 200, Windows published health URLError",
+      "Preview-token export under dependency-free interpreter: ModuleNotFoundError, overall FAIL, owned container stopped",
+      "Broad Linux collection: nine missing-fixture errors",
+      "Original independent cleanup counterexample and subsequent promotion sequence"
+    ],
+    "network_boundary": "Supplied Compose and corrected runner use a dedicated ordinary bridge, not an internal network. Ordinary egress remains possible. Host loopback publication is an explicit deployment boundary, not remote-management authorization.",
+    "no_weakened_oracles_observed": "Original 19-case review file hash is unchanged; runner negatives verify ownership before stopping. No assertion, population or retained failure was removed by this review."
+  },
+  "reviewed_working_bytes_sha256": {
+    "src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+    "src/nexus/management/container_transport.py": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+    "src/nexus/utilities/logger.py": "0f3464cadeba594c004e067fd2a07aee048a5963626e5f912c324a5b5e12cc14",
+    "nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+    "nexus/management/container_transport.py": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+    "docker/management.Dockerfile": "fb15d14fca07c3033f530a9d8f576d6957638762ecc103839bdb5a952b7b5b77",
+    "docker/compose.management.yaml": "bc36357bb9a92094ee9b118bd2315eb4a1db6680edd8e536d45bace8427c86de",
+    "scripts/management_container_qualify.py": "479b20d766ff7e188a028eaac22925d9a0f77983ff01d45ee2da276062df8279",
+    "scripts/safe_pytest.py": "3c6a07c9a682505cbd1bc2229741fb2bc6569523bba6c83cba413f7553f88ed4",
+    "tests/test_management_container_review.py": "34291d9af23c98b3b461904156ddad58ad0667b3f7319ffc338c4dddffe57e48",
+    "tests/test_docker_qualification_runner.py": "fd5a136f00bc414803c22782564674659c9e0e4911cc7b841eb7ff09b8e8704f",
+    "tests/test_management_container.py": "e1b8d4a8c0010683bc67e7b014c84c8313ca3f4158d5dac928194f3db16a365c",
+    "tests/docker_installed_safe_pytest.py": "06186fe12854325b4cb3164aa0ff79360b107c17bc953f696d14c5bb2e894ec4",
+    "docs/web-control-centre/round-23-docker-management-qualification.md": "50d0eca5cba08c792460d949738624b1e3f17066a7da8d284cdf5f6d9e96ab8b",
+    "docs/web-control-centre/evidence/round23/qualified-artifacts.json": "5e37feabadb07828a1afc41ea3fd972b2ed4ad5f8cc1dace51ee5aa69069f973",
+    "docs/web-control-centre/evidence/round23/independent-review.json": "41cf7c3da0e3d766f3e87b0d4570e6e1da66c084b9796ec346260f38739b9bf4",
+    "docs/web-control-centre/evidence/round23/docker-management-after.json": "9481c034cca03c4821463541367e8ea4ad70dd9f4487c11bf11e2682d4ba065e",
+    "docs/web-control-centre/evidence/round23/isolated-windows-final.log": "8e32bb571742f3373b0ea66728a71ee83b230b00a139632e546de494e5620d3e",
+    "docs/web-control-centre/evidence/round23/installed-linux-final.log": "6d28ddd79cfad455869a5c780fef0783568ed89cd4648345925c10e08c93af01",
+    "docs/web-control-centre/evidence/round23/linux-broad-fixture-failure.log": "7f6fa9a84ba5d9fa79451d911265e212412f580c9cdccffa72f6b52c247ff7a8",
+    "docs/web-control-centre/evidence/round23/runner-review-resolution.json": "afda481a5de1e64e14896705732e074fcb316c0f5d45cf176ed5791a64070640",
+    "docs/web-control-centre/evidence/round23/network-before.json": "4fa42db40e89f3493a18071c7a665626858890d91f352dd48f651500c9479d61",
+    "docs/web-control-centre/evidence/round23/internal-network-before.json": "c736a8d263b664762c714ad8a21b699ea3bfcf18493101cae39c06bc253e4baa",
+    "docs/web-control-centre/evidence/round23/network-readiness-fixture-before.json": "c33370871a6f19bec883ab0faa8b2a8488f8c5cb8b4571b1bf6ce2a3d0212cf9",
+    "docs/web-control-centre/evidence/round23/preview-export-interpreter-failure.json": "f664d54d19cba576cdcbf3f3f7c8ea3a9372a90db8ded1225c316d7d159d63f1",
+    "docs/web-control-centre/evidence/round23/installed-source-byte-provenance.json": "ee2df0d56ee139cb6e9ccaf9a8ccbe8bd1ed7406183f3e5d0ff617a2eaf92bd8"
+  },
+  "prior_receipt_snapshot_sha256": "66ad833b2a05c67f21b63323877ffdd1d3aeba3818cf7a947f41bff3b14cb222",
+  "new_material_findings": [],
+  "residual_holds": [
+    "Exact raw-Git LF combined artifact rebuild and replay; CRLF candidate qualification is distinct",
+    "Full Linux regression with complete fixture bundle; nine collection errors remain recorded",
+    "Normal-user installer, distributable image, clean-host native installation and upgrade/rollback/mount-failure matrices",
+    "Actual socket timing, OS signal delivery, host publication and daemon timeout behavior not independently replayed in this review",
+    "Trusted host-loopback publication remains mandatory; no authenticated remote-management support inferred",
+    "Reserved internal ports versus future live-service publication, actual isolated VPN/routing qualification",
+    "Browser/UX remediation and actual installed-screen acceptance remain separate tracks",
+    "Native-method authority, integrated replay/convergence, Git remote readback and human acceptance remain coordinator-owned"
+  ]
+}

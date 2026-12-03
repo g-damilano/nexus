@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "receipt": "NEXUS-DOCKER-INDEPENDENT-CUSTODY-20261203-01",
+  "date": "2026-12-03",
+  "scope": "Independent immutable owner publication, integration source identity and completed qualification evidence audit. No application, Docker, browser, VPN or test workload executed.",
+  "repository": "g-damilano/nexus",
+  "producer_manifest": {
+    "path": "docs/web-control-centre/evidence/round23/docker-owner-source-readback.json",
+    "sha256": "78fdc2df2c0d37d3852d1d6ddb24ddc6f69d12d23cf5f8dca2c1cddafba38bf5",
+    "authority": "Expected cumulative 37-path/35-blob manifest, independently verified rather than accepted solely from producer PASS labels."
+  },
+  "remote_owner_custody": {
+    "branch": "work/docker-round23-v1",
+    "base": "1becb49c2b5b1259266e09a5772b172968476526",
+    "history": [
+      {
+        "commit": "bf6b0b748dc273842780725bf22c0a81cda7cfa5",
+        "sole_parent": "1becb49c2b5b1259266e09a5772b172968476526",
+        "tree": "91ccae9a8db3494632cbca63acdc9efe17a6ae96",
+        "verification": "PASS"
+      },
+      {
+        "commit": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+        "sole_parent": "bf6b0b748dc273842780725bf22c0a81cda7cfa5",
+        "tree": "e342e7ff72cfbf27ed5d8c7ab81407263506985f",
+        "verification": "PASS"
+      },
+      {
+        "commit": "17559b5336e7d0a5127dc088768cb714136c6b84",
+        "sole_parent": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+        "tree": "ca84e8c8307f3662d1ee325a74140286a18449a6",
+        "verification": "PASS"
+      }
+    ],
+    "observed_head": "17559b5336e7d0a5127dc088768cb714136c6b84",
+    "mechanism": "Authenticated immutable GitHub Git commit/tree/blob API, nontruncated recursive trees, complete base-to-owner changed-path comparison, Base64 decoding and independent Git blob SHA-1/SHA-256/length computation.",
+    "cumulative_changed_paths": 37,
+    "distinct_changed_blobs": 35,
+    "exact_path_set_matches_producer": true,
+    "every_remote_blob_hash_and_length_matches_producer": true,
+    "unexpected_paths": [],
+    "status": "PASS_SCOPED",
+    "last_commit_changes": "Eleven documentation/evidence paths only; no production, test or guard changes after the qualified d93fd7dd source.",
+    "limits": "Immutable owner custody only. A later owner head does not invalidate these commit-bound checks; owner publication is not feature/default-index or product closure."
+  },
+  "integration_identity": {
+    "commit": "1f0891d090fbbece50b37f3022125c7e6243fb71",
+    "comparison_authority": "Raw committed Git bytes and blob identities, not working-tree newline conversion.",
+    "owner_changed_paths_checked": 37,
+    "all_owner_paths_exactly_equal_integration_commit": true,
+    "qualified_source": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+    "production_packaging_guard_paths_checked": 199,
+    "production_path_scope": "All qualified src/nexus/, nexus/ and docker/ blobs plus pyproject.toml, requirements.txt, scripts/safe_pytest.py and scripts/management_container_qualify.py.",
+    "production_mismatches": [],
+    "complete_tests_and_guard_git_diff": [],
+    "status": "PASS_SCOPED",
+    "limits": "Named committed integration source only. Uncommitted coordinator zoom harness/tests/docs and any subsequent UX source were neither overwritten nor qualified. Matching production bytes is not a new combined-candidate execution."
+  },
+  "raw_source_and_installed_proof": {
+    "qualified_commit": "d93fd7dd56b82c2c13d4f9f493ecc65d4aeec707",
+    "archive_files_checked": 1393,
+    "exact_archive_manifest_sha256": "082d8c70e48d8cbfdd10583ced65af1f35619cecbd15ca1f8a3eb3b3b41e8b3a",
+    "archive_check": "Existing completed archive population equals the complete nontruncated qualified remote Git blob path set; every materialized file independently rehashed against its remote Git blob and recorded SHA-256. No files rewritten.",
+    "archive_mismatches": [],
+    "public_input_manifest_path": "docs/web-control-centre/evidence/round23/raw-git-input-manifest.json",
+    "public_input_manifest_coverage": "310 selected source/input entries plus the 1393 total archive count; not mislabeled as a 1393-entry public manifest.",
+    "installed_proof_path": "docs/web-control-centre/evidence/round23/raw-git-installed-source-proof.json",
+    "installed_proof_sha256": "fb8c33aa6f62785882ea77afb10ef9461e369114578bdee995b2809523dc9ac0",
+    "installed_python_files": 78,
+    "installed_package_files": 92,
+    "all_92_recorded_blob_sha256_values_match_qualified_archive": true,
+    "all_92_recorded_exact_raw_git_equal": true,
+    "all_92_recorded_crlf_counts_zero": true,
+    "installed_proof_mismatches": [],
+    "fixture_proof_path": "docs/web-control-centre/evidence/round23/raw-git-test-fixture-proof.json",
+    "fixture_proof_sha256": "f828407942eb8353df4af5c3f34b92dd52e05eccc86b31fc9d3168ab19046333",
+    "fixture_proof_recorded_files": 1393,
+    "fixture_proof_recorded_extra_files": 0,
+    "interpretation": "Recorded actual runtime inspection and stopped-container fixture extraction are consistent with independently recovered raw source identities. This custody reviewer did not rerun container extraction, installation or runtime inspection."
+  },
+  "population_and_safeguards": {
+    "qualified_tracked_test_modules": 84,
+    "old_bundle_test_modules": 85,
+    "untracked_bundle_only_module": "tests/test_ci_management_probe.py",
+    "bundle_only_module_absent_from_qualified_git_tree": true,
+    "disposition": "Different expressly declared populations: exact tracked qualified source excludes an unrelated untracked bundle file. It was not deleted, hidden as a skip, or represented as unchanged replay of the old 85-module bundle. Earlier nine collection errors remain separate negative evidence.",
+    "selected_unique_ids": 1908,
+    "collected": 1912,
+    "deselected": 4,
+    "full_nodeid_outcome_counts": {"PASSED": 1899, "FAILED": 5, "SKIPPED": 4},
+    "unchanged_guard": {
+      "path": "scripts/safe_pytest.py",
+      "base_equals_qualified_raw_git": true,
+      "sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "adapter": "tests/docker_installed_safe_pytest.py",
+      "adapter_scope": "Read original guard; assert unique SRC assignment; replace source import directory with sysconfig purelib and descriptive import message only. Execute existing guard unchanged otherwise.",
+      "security_limit": "Offline audit guard is not an OS sandbox. No expanded process/network allowlist, extra deselection, xfail, umask workaround or relaxed production oracle was found in this bounded guard/adapter comparison."
+    },
+    "unchanged_deselection_identities": [
+      "tests/test_observability.py::test_metrics_server_serves_collector_output",
+      "tests/test_runtime.py::test_runtime_proxies_upstream_response",
+      "tests/test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default",
+      "tests/test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag"
+    ],
+    "recorded_container_constraints": "Non-root 10001:10001; network none for installed tests; read-only root; all capabilities dropped; no-new-privileges; 128 PID limit; 1 GiB memory; bounded noexec/nosuid tmpfs. These are completed evidence observations, not new workload execution."
+  },
+  "completed_results_review": {
+    "scoped_linux": {
+      "passed": 73,
+      "skipped": 1,
+      "seconds": 1.36,
+      "exit_code": 0,
+      "blocked_guard_events": [],
+      "scope": "Seven-module Docker/bootstrap/security population; skip is Windows-only DACL metadata."
+    },
+    "full_linux": {
+      "passed": 1899,
+      "failed": 5,
+      "skipped": 4,
+      "deselected": 4,
+      "seconds": 24.17,
+      "exit_code": 1,
+      "blocked_guard_events": ["subprocess.Popen", "subprocess.Popen", "subprocess.Popen"],
+      "failed_ids": [
+        "tests/test_history_recovery.py::test_encrypted_backup_preview_corrupt_repair_and_historical_projection",
+        "tests/test_testing_cli.py::test_gather_environment_snapshot_contains_expected_keys",
+        "tests/test_testing_cli.py::test_format_functions_produce_text",
+        "tests/test_testing_cli.py::test_cli_main_diagnostics_json",
+        "tests/test_testing_cli.py::test_cli_container_invokes_docker"
+      ],
+      "skips": "Three explicitly deferred failure simulations and one Windows-only DACL metadata test.",
+      "failure_layer_assessment": "Completed diagnosis retains POSIX 0644 fixture rejection, three stdlib platform/uname subprocess attempts blocked before execution, and installed expert-CLI Dockerfile path assumption. These do not justify weaker security or imply passing full regression.",
+      "status": "HOLD_KNOWN_FAILURES_RETAINED"
+    },
+    "management_http_persistence": {
+      "evidence": "docs/web-control-centre/evidence/round23/raw-git-management-after.json",
+      "sha256": "d607486f3bd953d0842192d167e10b7565a54877f01cd3772db87e71500d3ff8",
+      "recorded_scope": "Actual Docker Linux management-only protected first access, synthetic desired configuration, HTTP auth/origin/forwarding rejection, nonroot hardening, state/identity/key/profile persistence and session revocation across restart/recreate/idle SIGKILL; dedicated bridge with host loopback publication.",
+      "recorded_outcome": "PASS",
+      "limits": "No live VPN, TUN, service-port publication, browser UX, ordinary installer, release distribution or production deployment acceptance. Artifact/source custody corroborates completed records, not a fresh functional replay."
+    }
+  },
+  "permitted_receipt_privacy_review": {
+    "changed_documentation_evidence_files_checked": 26,
+    "method": "Review permitted qualification receipts and scan changed committed documentation/evidence bytes for private-key headers, GitHub token formats, personal user/home path patterns and literal private-material digest fields. No private runtime state or raw private logs opened for this check.",
+    "matches_requiring_disclosure_or_removal": [],
+    "public_full_log_boundary": "Sanitized completed output retains failures and guard events while eliding generated encrypted backup material and isolated temporary paths. Raw private outputs remain outside Git.",
+    "limit": "Bounded content/pattern review, not a universal proof of secret absence. This review publishes only permitted source/artifact/evidence hashes, not tokens or private state/key digests."
+  },
+  "gates": {
+    "owner_source_custody": "PASS_SCOPED",
+    "integration_committed_source_identity": "PASS_SCOPED",
+    "G16_feature_and_default_index": "PENDING_COORDINATOR_PUBLICATION_AND_EXACT_READBACK",
+    "G00_native_authority": "HOLD_UNCHANGED",
+    "G17_full_native_and_integrated_product": "HOLD",
+    "full_installed_linux_regression": "HOLD_FIVE_FAILURES_AND_THREE_BLOCKED_EVENTS",
+    "UX_stage_acceptance": "NOT_QUALIFIED_BY_OWNER_CUSTODY",
+    "ordinary_installation_live_service_human_acceptance": "HOLD",
+    "convergence_credit": 0
+  },
+  "handoff": "Coordinator may use this independent custody result to prepare bounded atomic runtime/evidence publication and documentation-only default index, with exact feature/main readback still required. Preserve all failures, prior bundle/materialization distinctions, native and UX holds; independently qualify any later combined candidate. No Git writes/staging/commit, Docker/browser/test workloads, parent workload polling or unrelated file edits were performed by this reviewer."
+}

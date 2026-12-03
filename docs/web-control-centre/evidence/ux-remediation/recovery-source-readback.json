@@ -1,0 +1,116 @@
+{
+  "repository": "g-damilano/nexus",
+  "branch": "feature/web-control-centre-v01",
+  "commit": "de5caeda6cdd8ac5e2f408fc2777d31929b96748",
+  "parent": "1becb49c2b5b1259266e09a5772b172968476526",
+  "changed_paths": [
+    {
+      "path": "docs/web-control-centre/INDEX.md",
+      "blob": "8feea214b486d6f40c90755ff01d8053747d4c4e",
+      "sha256": "e9d67860b343c5d8c8eb7074d617b7bd0bf6e24802b99397d06d506b5db59d92",
+      "bytes": 16378,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/authority-recovery.json",
+      "blob": "b6504f269145c65695d6623932ff0070bd8ba0ae",
+      "sha256": "a0d8f99e7b32d3f2ecf434bd127cef2c9f3004e0ea4e80de2b61e83e44e6c584",
+      "bytes": 19615,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-collection-comparison.json",
+      "blob": "661003b18ffa6d6783f24f2b8cc7d49556385089",
+      "sha256": "44263721a51dd1abf91f7796b06fd753c32b1580475522de46d4adcd6a3d24d9",
+      "bytes": 1039,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-collection.log",
+      "blob": "db5408a73a33f256bd8b4d77131c647128f03a66",
+      "sha256": "0e23322261b2902d8b9d7de53d821749f6c4245fb3845ab6651480b3317e43f2",
+      "bytes": 187210,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-full.log",
+      "blob": "3865ebd1c09a9e75de6a5bcdae47682e506fb5cf",
+      "sha256": "c957564ba3649298427e8db4715e5361b679d93f8d62a60f21c21dbf29e7c6c8",
+      "bytes": 4646,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-guard.log",
+      "blob": "16ade6dcadaaf84356ca04c8d9dab1497c226312",
+      "sha256": "322b640f1e3ebc3f18f0bd8daccf6e507b23979040f3e2c72cdfd5cde18d9bc8",
+      "bytes": 117,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-identity-review.json",
+      "blob": "646ccbd4a6658e872cc68663b98aeb40597364bf",
+      "sha256": "82d85e7b8692a777e879b8f761f4aee96788567a2a72dd6f059d9bb50b753d53",
+      "bytes": 12112,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-population.json",
+      "blob": "4e35722dc5552a41a5b960f61a4c0cceb1a370af",
+      "sha256": "440af509f949446b95b6b14aab92b3be4c73d031847b50b14a911ebedce13081",
+      "bytes": 223208,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-raw-lf-collection.log",
+      "blob": "c4bec922bb172ff4a860b18b2cc6555d369e68e2",
+      "sha256": "b70a9846d778fee0bd8abd8274aacca2cca3d6b59f940fd322a245454207be6a",
+      "bytes": 187210,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-raw-lf-full.log",
+      "blob": "f09b76fbcc99ca862cfed2ce801d4d374d925a95",
+      "sha256": "b8dceb0870935ff39f3c03ee0d8df2c53041da0897497dd42c12c99a0082114d",
+      "bytes": 4645,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-raw-lf-guard.log",
+      "blob": "16ade6dcadaaf84356ca04c8d9dab1497c226312",
+      "sha256": "322b640f1e3ebc3f18f0bd8daccf6e507b23979040f3e2c72cdfd5cde18d9bc8",
+      "bytes": 117,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-raw-lf-population.json",
+      "blob": "819f1575112f4cde1ac7437c2c5668fb13a45636",
+      "sha256": "97406c19bafdfd0f68bae218da00cf214f44eda931e23f32b7303a68cd4c98d4",
+      "bytes": 224152,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/ux-remediation/baseline-source-mirrors.json",
+      "blob": "6dd278d0d8f15b7a93ff4fcc6bdcc2ce67db9b78",
+      "sha256": "96b2b02331772462de29093b80be45a52b77e54600120fe4df904b0215dede4f",
+      "bytes": 19431,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/parallel-development-20261203.md",
+      "blob": "f28f8ac1e024d3e6b1c0e05eba9ba3e9f715cc51",
+      "sha256": "587d230ab2a721ad372096707afa8996af507d5fd0b05df6cdc34ff33102f114",
+      "bytes": 4542,
+      "readback": "PASS"
+    },
+    {
+      "path": "docs/web-control-centre/ux-remediation-recovery-20261203.md",
+      "blob": "2ac6d558a9815e6733942815818d985bdae54708",
+      "sha256": "7965fbe6939933004ff333608b28c2390b175d54e98b6ccb213d3304c0c5c95b",
+      "bytes": 6684,
+      "readback": "PASS"
+    }
+  ],
+  "tree": "05623cfbbcb956780bc31302de7a713d75e70c61",
+  "unique_remote_blobs": 14,
+  "scope": "exact remote custody; no execution, usability or convergence claim"
+}

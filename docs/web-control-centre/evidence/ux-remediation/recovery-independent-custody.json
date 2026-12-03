@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "receipt": "NEXUS-UX-RECOVERY-INDEPENDENT-CUSTODY-20261203-01",
+  "date": "2026-12-03",
+  "review": "Independent delegated immutable publication and completed baseline evidence review; no duplicate test execution.",
+  "repository": "g-damilano/nexus",
+  "method": "Authenticated gh immutable commit, recursive tree, contents and Git blob APIs. Decode bytes, recompute Git blob SHA-1 and SHA-256, compare complete changed-path sets and producer manifest. Independently hash all 201 fresh LF archive inputs against historical manifest and inspect completed collection/full-run records.",
+  "producer_inputs": {
+    "docs/web-control-centre/evidence/ux-remediation/recovery-source-readback.json": {
+      "sha256": "33e0a07e9eb5666708029c435296bae61b1516010688b3b0036e3a8e88819cbb",
+      "scope": "Complete 15-path, 14-distinct-blob expected manifest; every row independently checked against immutable remote bytes, length and commit file metadata."
+    },
+    "docs/web-control-centre/evidence/ux-remediation/recovery-main-index-readback.json": {
+      "sha256": "1a710d22beeb6a76b4bc99c76a9f9309e0e3cace5597e62a3d5c135e76cee082"
+    },
+    "docs/web-control-centre/evidence/round21/final-population.json": {
+      "sha256": "191cbd1cda4f73ef0eaa2c230fe7b9ee9239e619d432fac90a6037166c215d12",
+      "scope": "Exact historical 201 source SHA-256/blob identities and 1872 selected node IDs."
+    }
+  },
+  "immutable_source_publication": {
+    "branch": "feature/web-control-centre-v01",
+    "commit": "de5caeda6cdd8ac5e2f408fc2777d31929b96748",
+    "sole_parent": "1becb49c2b5b1259266e09a5772b172968476526",
+    "tree": "05623cfbbcb956780bc31302de7a713d75e70c61",
+    "recursive_trees_truncated": false,
+    "changed_path_count": 15,
+    "unique_changed_blob_count": 14,
+    "parent_tree_diff_matches_complete_producer_path_set": true,
+    "all_changed_paths_under_docs": true,
+    "all_changed_blob_sha1_sha256_lengths_match": true,
+    "unexpected_changed_paths": [],
+    "observed_feature_head": "de5caeda6cdd8ac5e2f408fc2777d31929b96748",
+    "status": "PASS_SCOPED",
+    "limits": "Immutable documentation/recovery evidence custody only, not runtime publication or acceptance. Later branch advancement does not invalidate these immutable observations."
+  },
+  "default_branch_index": {
+    "branch": "main",
+    "commit": "83d506db339f782b1427e9e630e5f1dda0c53df0",
+    "sole_parent": "464eb529529d390e75d010e019d3ad91125153e8",
+    "tree": "baac348fe3fc8f4686d7966e789c4f93d2cab634",
+    "parent_tree_changed_paths": ["README.md"],
+    "blob": "cfdf896e84dfbb2dca219ea43d5e7c584a1f500b",
+    "sha256": "9405e7820a95026b3b56e2044ef12f8c3a4afe011c2b562389bb76cbaab54c34",
+    "exact_bytes_match": true,
+    "previous_bytes_preserved": true,
+    "preservation_detail": "Byte-level diff has one insertion of 1499 bytes at old offset 21; no deletion or replacement. Old README is not a literal prefix because insertion follows its title, but all previous bytes remain in order.",
+    "observed_main_head": "83d506db339f782b1427e9e630e5f1dda0c53df0",
+    "immutable_link_commit": "de5caeda6cdd8ac5e2f408fc2777d31929b96748",
+    "immutable_link_targets": [
+      "docs/web-control-centre/ux-remediation-recovery-20261203.md",
+      "docs/web-control-centre/parallel-development-20261203.md",
+      "docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md",
+      "docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json",
+      "docs/web-control-centre/evidence/ux-remediation/baseline-raw-lf-full.log"
+    ],
+    "all_five_targets_exist_in_immutable_source_tree": true,
+    "content_review": "Index identifies recovery/regression, preserves known failure/skips/deselections, distinguishes independent work lines and states no UX stage closure, ordinary-installation acceptance, release, live VPN or human acceptance. Native/full-product holds retained.",
+    "status": "PASS_SCOPED",
+    "runtime_merge_into_main": false
+  },
+  "completed_baseline_review": {
+    "executed_source_checkpoint": "1becb49c2b5b1259266e09a5772b172968476526",
+    "fresh_raw_lf_archive": {
+      "inputs_checked": 201,
+      "archive_options": ["core.autocrlf=false", "core.eol=lf"],
+      "missing_inputs": [],
+      "actual_sha256_mismatches_against_historical_manifest": [],
+      "actual_git_blob_mismatches_against_historical_manifest": [],
+      "recorded_sha256_map_equals_historical": true,
+      "raw_path_to_sha256_manifest_digest": "616a3ddc1ebc36bac1d20b8d567d1f09648e7e06cab914dd098083362edc3931",
+      "digest_format": "SHA-256 of UTF-8 json.dumps(path_to_sha256,sort_keys=True,separators=(',',':')); exact per-input paths/hashes in historical manifest.",
+      "status": "PASS_SCOPED",
+      "limit": "Named 201-input source identity only; not every repository file or current concurrent working tree."
+    },
+    "remote_evidence_sha256": {
+      "baseline-population.json": "440af509f949446b95b6b14aab92b3be4c73d031847b50b14a911ebedce13081",
+      "baseline-full.log": "c957564ba3649298427e8db4715e5361b679d93f8d62a60f21c21dbf29e7c6c8",
+      "baseline-raw-lf-population.json": "97406c19bafdfd0f68bae218da00cf214f44eda931e23f32b7303a68cd4c98d4",
+      "baseline-raw-lf-full.log": "b8dceb0870935ff39f3c03ee0d8df2c53041da0897497dd42c12c99a0082114d"
+    },
+    "remote_manifest_and_log_content_matches_local_completed_records": true,
+    "remote_local_comparison": "Remote JSON values equal completed local JSON; remote evidence text bytes equal local bytes after CRLF-to-LF conversion. Remote hashes above are not mislabeled local-original hashes.",
+    "selected_population": {
+      "historical": 1872,
+      "first_crlf": 1872,
+      "fresh_lf": 1872,
+      "fresh_lf_unique": 1872,
+      "test_files": 81,
+      "raw_exact_nodeid_identity": false,
+      "normalized_ordered_three_populations_equal": true,
+      "normalization": "Only numeric parameter value in the two full test_proof_context_and_freshness_remain_checked node IDs: checked_at and expires_at, retaining qualification_stale. All other 1870 IDs and order unchanged. No case excluded or executable input modified.",
+      "fresh_added_raw": [
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796296296.3813846-qualification_stale]",
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796294296.3813846-qualification_stale]"
+      ],
+      "historical_removed_raw": [
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[checked_at-1796286404.8798897-qualification_stale]",
+        "tests/test_management_integration.py::test_proof_context_and_freshness_remain_checked[expires_at-1796284404.8798897-qualification_stale]"
+      ]
+    },
+    "fresh_lf_result": {
+      "passed": 1866,
+      "failed": 1,
+      "skipped": 5,
+      "deselected": 4,
+      "seconds": 89.08,
+      "exit_code": 1,
+      "guard_events": [],
+      "guard_self_check_exit": 0,
+      "known_failure": "tests/test_connection_executor.py::test_probe_egress_identity_binds_interface",
+      "oracle_preserved": "assert connectors and getattr(connectors[0], 'socket_factory') is not None; connectors remains empty in retained failure.",
+      "skips": [
+        {"count": 3, "source": "tests/test_failure_simulation.py", "reason": "Failure simulation scenarios executed in later stages"},
+        {"count": 1, "source": "tests/test_management_bootstrap.py:74", "reason": "POSIX mode bits do not prove Windows DACL protection"},
+        {"count": 1, "source": "tests/test_profile_library.py:360", "reason": "POSIX permission semantics only"}
+      ],
+      "established_deselections": [
+        "tests/test_observability.py::test_metrics_server_serves_collector_output",
+        "tests/test_runtime.py::test_runtime_proxies_upstream_response",
+        "tests/test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default",
+        "tests/test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag"
+      ],
+      "deselection_evidence_limit": "Four reported in completed logs; identities from unchanged source exclusion list, not an explicit deselected-ID log.",
+      "dependencies_first_vs_fresh_equal": true,
+      "interpretation": "Exact-byte guarded Windows baseline replay with retained known failure, not wholly passing regression."
+    },
+    "first_crlf_result_retained": {
+      "source_bytes_equal_round21": false,
+      "passed": 1866,
+      "failed": 1,
+      "skipped": 5,
+      "deselected": 4,
+      "seconds": 134.98,
+      "exit_code": 1,
+      "guard_events": [],
+      "same_failure_and_skip_reasons": true,
+      "not_retroactively_promoted": true,
+      "interpretation": "198 CRLF-only source mismatches remain failed raw-byte identity; the separate fresh LF archive supplies later reconstruction evidence."
+    }
+  },
+  "publication_transformation_note": {
+    "severity": "CUSTODY_CLARIFICATION",
+    "observation": "Three evidence inputs named by the earlier independent identity review have different published hashes because Git normalized their CRLF text to LF. Original local inputs still match the earlier recorded hashes; published bytes exactly equal CRLF-to-LF conversion, with no other change.",
+    "identities": [
+      {
+        "path": "docs/web-control-centre/evidence/ux-remediation/baseline-guard.log",
+        "original_local_sha256": "76390cbd9dc229ad77a4cf3b390cfb184c5b0124d920f37754bf1d8978e12082",
+        "published_sha256": "322b640f1e3ebc3f18f0bd8daccf6e507b23979040f3e2c72cdfd5cde18d9bc8"
+      },
+      {
+        "path": "docs/web-control-centre/evidence/ux-remediation/baseline-collection.log",
+        "original_local_sha256": "25c3550548429ded9daf60329ad13f4c598b10945e4a911fca9dccdc9cd92fe3",
+        "published_sha256": "0e23322261b2902d8b9d7de53d821749f6c4245fb3845ab6651480b3317e43f2"
+      },
+      {
+        "path": "docs/web-control-centre/evidence/ux-remediation/baseline-collection-comparison.json",
+        "original_local_sha256": "42278ab9fcae5847e3c694b15b3ce89c577497157680c97c9ee37333342cf777",
+        "published_sha256": "44263721a51dd1abf91f7796b06fd753c32b1580475522de46d4adcd6a3d24d9"
+      }
+    ],
+    "disposition": "Record both identities as original and published derivative; do not silently reinterpret earlier input hashes as hashes of published LF bytes. This note documents the verified transformation without rewriting the original receipt or implying a product defect."
+  },
+  "gate_disposition": {
+    "G16_named_recovery_publication": "PASS_SCOPED: named source commit, exact 15 paths/14 blobs and README-only default-index commit independently verified. Published text normalization explicitly recorded above.",
+    "G00_native_authority": "HOLD_UNCHANGED",
+    "G17_baseline_reconstruction": "PASS_SCOPED: 201 exact inputs and completed version-bound guarded baseline records inspected; known failure retained.",
+    "G17_full_native_and_integrated_product": "HOLD",
+    "UX_stage00_B01": "HOLD: actual installed finding reproduction and dispositions not established by regression custody.",
+    "UX_stages01_09": "NOT_ACCEPTED_BY_THIS_REVIEW",
+    "functional_regression": "KNOWN_FAILURE_RETAINED",
+    "human_acceptance": "NOT_RUN",
+    "convergence_credit": 0,
+    "new_review_publication": "PENDING_COORDINATOR_COMMIT_READBACK"
+  },
+  "handoff": {
+    "coordinator": "Publish this independent review alongside producer readbacks, retaining immutable original and published derivative identities. Rebuild/install/replay any actual Docker+UX combination separately; do not treat recovery checkpoint tests as tests of integrated runtime changes.",
+    "integration_scope": "Unpublished integration-branch Docker cherry-picks and any later UX source were not functionally qualified here. This review does not authorize their publication, release, deployment or live operation.",
+    "operations": "Read-only local static inspection, immutable GitHub retrieval and one new review file only. No git mutation, staging/commit, application tests, Docker/browser/runtime workloads or restricted source publication."
+  }
+}
