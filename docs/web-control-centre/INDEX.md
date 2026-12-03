@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**Stage05 independent repair checkpoint:** [composite recovery review](ux-stage05-independent-repair-20261203.md).
+Candidate5 closes the observed final-CAS continuity gap in3 actual affected
+installed scenarios; seven unaffected candidate4 outcomes retain their cohorts.
+Final integrated full regression and combined Docker/zoom are pending; no stage
+acceptance or general external-ABA/operator-continuity claim.
+
 **Stage05 candidate4 identity HOLD:** [observed replacement-race counterexample](ux-stage05-replace-observation-hold-20261203.md).
 Opt-in incarnation fencing is implemented, but a final CAS observation can lose
 continuity invalidation after original bytes are restored. Minimal repair and
