@@ -1,5 +1,15 @@
 # Recoverable development index
 
+**Stage07 early status/recovery source:** [core receipt](evidence/ux-remediation/stage07/producer-core-receipt.md).
+Owner `c340b54c` integrated unchanged as `d1d929b8`: scoped request summaries,
+exact service-control handoff and focused installation-wide history tasks.
+Producer262 source/status14/recovery11 pass in their recorded cohorts; D01–D04
+and actual log delivery remain HOLD. Candidate1 exported CRLF text and cannot
+claim raw-Git-LF package identity; preserved unchanged while canonical raw-LF
+candidate2 is prepared with both archive options and per-blob verification.
+No backend/schema/auth/design-policy change or final independent/full/Docker/
+zoom qualification inferred. Logs explicitly unavailable, not implemented.
+
 **Graphical fresh creation — early candidate:** [source and first proofs](graphical-creation-candidate-v1.md).
 Owner `eabd6602` integrated unchanged as `50741fbd`. Double-click local G: bundle
 entry reuses the existing creator, fixed033 image and source authority; no normal
