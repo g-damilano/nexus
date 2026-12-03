@@ -1,0 +1,46 @@
+{
+  "source_base": "2745eeb5b0cb149206b4197d05cf77e202639eca",
+  "files": [
+    {
+      "path": "scripts/management_container_failure_qualify.py",
+      "raw_index_git_blob": "563c68fb1bf88657633ac75e77e2f2797f5922b4",
+      "raw_index_sha256": "462ef5b71f662b15ac532ae30ed2af2dcad5539a1547cce87decf40609fe81e7",
+      "executed_working_sha256": "462ef5b71f662b15ac532ae30ed2af2dcad5539a1547cce87decf40609fe81e7",
+      "exact_bytes_equal": true,
+      "difference": null
+    },
+    {
+      "path": "scripts/management_container_qualify.py",
+      "raw_index_git_blob": "63ec1af0612f602bb00c45b58aa77a3573c888e1",
+      "raw_index_sha256": "1a90f036a7a8d8cac22434f40b305e3b0b50fbe5e57d7f1a1e83c60b64f25009",
+      "executed_working_sha256": "0013094b105f965091ed44fff85dfba225706a740cf013f8e3fe8cc769ccf60d",
+      "exact_bytes_equal": false,
+      "difference": "CRLF/LF only; do not claim exact artifact equality"
+    },
+    {
+      "path": "scripts/safe_pytest.py",
+      "raw_index_git_blob": "55fd07a71d2a2cd978e1592e8d4922a4e83cd3da",
+      "raw_index_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "executed_working_sha256": "3c6a07c9a682505cbd1bc2229741fb2bc6569523bba6c83cba413f7553f88ed4",
+      "exact_bytes_equal": false,
+      "difference": "CRLF/LF only; do not claim exact artifact equality"
+    },
+    {
+      "path": "tests/test_management_container_failure_qualify.py",
+      "raw_index_git_blob": "8bcfbf7b79014843747a384d3cab757045f0b4af",
+      "raw_index_sha256": "b0a3c8dd314c56fb1cbcc9fe574e4031de22374e88ead6ab18cb9737e744a46f",
+      "executed_working_sha256": "b0a3c8dd314c56fb1cbcc9fe574e4031de22374e88ead6ab18cb9737e744a46f",
+      "exact_bytes_equal": true,
+      "difference": null
+    },
+    {
+      "path": "tests/test_docker_qualification_runner.py",
+      "raw_index_git_blob": "cb924826f64d0e1844237997451ec1243180de86",
+      "raw_index_sha256": "74b4cbb192522edd5d369e3ba3e8a64f205eca3dc34b91587bb700922bd2d5ad",
+      "executed_working_sha256": "d409276402fb85698a0b82faae0e6367e7dbd6402a4dfc55bb8a5137405d1a72",
+      "exact_bytes_equal": false,
+      "difference": "CRLF/LF only; do not claim exact artifact equality"
+    }
+  ],
+  "audit_guard_changed": false
+}

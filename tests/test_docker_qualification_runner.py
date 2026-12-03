@@ -33,6 +33,8 @@ def test_cli_capture_is_explicit_utf8_and_private(monkeypatch, tmp_path):
 @pytest.mark.parametrize("stderr,absent", [
     ("Error: No such object: owned", True),
     ("Error: No such container: owned", True),
+    ("error: no such object: owned", True),
+    ("error: no such container: owned", True),
     ("error during connect: engine unreachable", False),
 ])
 def test_optional_inspection_does_not_confuse_engine_failure_with_absence(

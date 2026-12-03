@@ -89,7 +89,8 @@ class Docker:
         if result.returncode:
             # Never assume a failed CLI operation means an async daemon action
             # did not happen. Distinguish absence from an unreachable engine.
-            if "No such object" in result.stderr or "No such container" in result.stderr:
+            message = result.stderr.casefold()
+            if "no such object" in message or "no such container" in message:
                 return None
             raise RuntimeError("Container cleanup status unknown; engine query failed.")
         return json.loads(result.stdout)
