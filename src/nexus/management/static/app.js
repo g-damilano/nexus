@@ -22,6 +22,10 @@ let importRefreshPending = false;
 let mode = "control";
 let controlView = "overview";
 let libraryOrigin = "overview";
+let libraryTask = "overview";
+let libraryReturnFocus = null;
+let accountContext = null;
+let importedAccountTarget = null;
 let authorizationNotice = "";
 const $ = (id) => document.getElementById(id);
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -70,6 +74,15 @@ function signedOut(reason = "expired") {
     ? "Signed out. Local drafts and temporary inputs were cleared. Nothing will be replayed. Restart management to issue a new local one-time token."
     : "Local authorization ended. Local service drafts and temporary inputs were cleared. Drafts are not retained across sign-in because operator and instance continuity cannot be proved. No operation will be replayed. Sign in again to start a new draft.";
   clearDraft();
+  libraryTask = "overview";
+  libraryReturnFocus = null;
+  accountContext = null;
+  importedAccountTarget = null;
+  $("account-context-targets").textContent = "";
+  $("account-context").hidden = true;
+  $("import-account-action").hidden = true;
+  $("import-account-action").textContent = "Set up imported endpoint account";
+  $("account-scope").textContent = "";
   $("return-to-selection").hidden = true;
   controlView = "overview";
   libraryOrigin = "overview";
@@ -132,6 +145,7 @@ async function api(path, method = "GET", body) {
   return value;
 }
 function showMode(next, focus = false) {
+  if (controlView === "library" && (next !== "control" || focus)) clearLibrarySecrets();
   captureDraftFields();
   if (next === "control" && focus) controlView = "overview";
   mode = next;
@@ -168,6 +182,7 @@ function renderWorkspace() {
   $("library").hidden = controlView === "editor";
   if (controlView !== "library") $("library-tasks").open = false;
   updateDraftContext();
+  renderLibraryTask();
   showAdvanced();
 }
 function restoreEditorOrigin(serviceId = null) {
@@ -189,15 +204,70 @@ function resumeEditor(focusId = "editor-title") {
   showMode("control");
   $(focusId).focus();
 }
-function openLibrary(origin = "overview", importProfile = false) {
+function clearLibrarySecrets() {
+  $("account-username").value = "";
+  $("account-password").value = "";
+  $("import-file").value = "";
+}
+function renderLibraryTask() {
+  $("library-actions").hidden = libraryTask !== "overview";
+  $("library-overview").hidden = libraryTask === "overview";
+  $("account-form").hidden = libraryTask !== "accounts";
+  $("profile-import").hidden = libraryTask !== "import";
+  $("profile-import").open = libraryTask === "import";
+  $("library-task-title").textContent = libraryTask === "accounts" ? "Manage endpoint accounts"
+    : libraryTask === "import" ? "Import one VPN profile" : "VPN library tasks";
+  $("account-context").hidden = !accountContext;
+  $("account-context-targets").textContent = accountContext
+    ? `Requested endpoint: ${accountContext.endpoint_id}. Current account selection: ${[...accountSelected].join(", ") || "(none)"}.` : "";
+  $("account-use-context").disabled = busy || !accountContext || !accountEditable()
+    || !endpoints.some((row) => row.endpoint_id === accountContext.endpoint_id);
+  $("account-fields").disabled = busy || !accountEditable() || Boolean(accountContext && !accountContext.reviewed);
+  $("import-account-action").hidden = !importedAccountTarget;
+  $("import-account-action").textContent = importedAccountTarget
+    ? `Set up account for ${importedAccountTarget}` : "Set up imported endpoint account";
+  updateAccountSave();
+}
+function openLibrary(origin = "overview", importProfile = false, task = importProfile ? "import" : "overview") {
   if (busy || !session) return;
   captureDraftFields();
+  if (controlView !== "library") {
+    const active = document.activeElement;
+    libraryReturnFocus = active.dataset.selectionKey
+      ? {selectionKey: active.dataset.selectionKey} : {id: active.id || "editor-library"};
+  }
+  clearLibrarySecrets();
+  accountContext = null;
+  libraryTask = task;
   libraryOrigin = origin;
   controlView = "library";
   showMode("control");
   $("library-tasks").open = true;
   if (importProfile) $("profile-import").open = true;
   $(importProfile ? "import-region" : "library-task-title").focus();
+}
+function openAccountTask(endpointId) {
+  openLibrary(controlView === "library" ? libraryOrigin : "editor", false, "accounts");
+  accountContext = {endpoint_id: endpointId, reviewed: false};
+  renderLibraryTask();
+  ($("account-use-context").disabled ? $("library-task-title") : $("account-use-context")).focus();
+}
+function closeLibrary() {
+  if (busy) return;
+  clearLibrarySecrets();
+  accountContext = null;
+  if (libraryOrigin === "editor" && draft) {
+    resumeEditor("editor-title");
+    if (libraryReturnFocus?.selectionKey) restoreEndpointFocus(libraryReturnFocus.selectionKey);
+    else {
+      const target = $(libraryReturnFocus?.id || "endpoint-search");
+      (target && !target.disabled && target.getClientRects().length ? target : $("endpoint-search")).focus();
+    }
+  } else {
+    controlView = "overview";
+    renderWorkspace();
+    $("library-open").focus();
+  }
 }
 function discardQuestion() {
   return draft?.saveUncertain
@@ -498,6 +568,7 @@ function updateReview() {
     remove.dataset.selectionKey = `remove:${id}`;
     remove.setAttribute("aria-label", `Remove ${id} from draft`);
     row.append(description, remove);
+    if (records.get(id)?.credential_requirement === "managed_account") row.append(accountTaskButton(records.get(id), "problem"));
     problemList.append(row);
   }
   $("selected-count").textContent = `${selected.length} endpoint${selected.length === 1 ? "" : "s"} selected`;
@@ -592,7 +663,7 @@ function renderEndpoints() {
   updateReview();
   restoreEndpointFocus(focusKey);
 }
-function endpointRow(item) {
+function endpointRow(item) { // Membership retains the single existing checkbox handler.
   const label = element("label", undefined, "nx-check nx-endpoint");
   const checkbox = element("input");
   checkbox.type = "checkbox";
@@ -601,7 +672,7 @@ function endpointRow(item) {
   checkbox.disabled = !accountInventoryFresh || (item.status !== "static_valid" && !checkbox.checked);
   const content = element("span", undefined, "nx-grow nx-tight");
   content.append(element("span", item.endpoint_id), stateLabel(endpointQualification(item), item.status !== "static_valid"));
-  label.append(checkbox, content);
+  label.append(checkbox, content); // Account actions are siblings, never checkbox labels.
   checkbox.addEventListener("change", () => {
     if (busy || !accountInventoryFresh) return;
     if (checkbox.checked && item.status === "static_valid") draft.selected.add(item.endpoint_id);
@@ -609,7 +680,19 @@ function endpointRow(item) {
     draft.dirty = true;
     renderEndpoints();
   });
+  if (item.credential_requirement === "managed_account") {
+    const row = element("div", undefined, "nx-tight");
+    row.append(label, accountTaskButton(item));
+    return row;
+  }
   return label;
+}
+function accountTaskButton(item, context = "endpoint") {
+  const control = button(`Configure account for ${item.endpoint_id}`, () => openAccountTask(item.endpoint_id));
+  control.dataset.selectionKey = `${context}-account:${item.endpoint_id}`;
+  control.dataset.blocked = String(!accountInventoryFresh);
+  control.disabled = busy || !accountInventoryFresh;
+  return control;
 }
 function servicePresentations() {
   const services = [...(snapshot?.services || [])];
@@ -1104,7 +1187,7 @@ async function openWorkspace() {
 function setBusy(value) {
   if (value && draft) draft.pendingSelectionFocus = endpointFocusKey();
   busy = value;
-  for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
+  for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
   for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
   $("history-fields").disabled = value;
@@ -1121,6 +1204,7 @@ function setBusy(value) {
   for (const node of $("editor").querySelectorAll("#endpoints button, #selection-problems button")) node.disabled = value || node.dataset.blocked === "true";
   $("save").textContent = value ? "Saving…" : "Save configuration";
   updateReview();
+  renderLibraryTask();
   if (!value && draft?.pendingSelectionFocus) {
     const key = draft.pendingSelectionFocus;
     delete draft.pendingSelectionFocus;
@@ -1347,24 +1431,37 @@ $("resume-edit").addEventListener("click", () => resumeEditor());
 $("editor-library").addEventListener("click", () => openLibrary("editor"));
 $("editor-import").addEventListener("click", () => openLibrary("editor", true));
 $("library-open").addEventListener("click", () => openLibrary());
-$("library-close").addEventListener("click", () => {
-  if (busy) return;
-  if (libraryOrigin === "editor" && draft) resumeEditor("editor-library");
-  else {
-    controlView = "overview";
-    renderWorkspace();
-    $("library-open").focus();
-  }
+$("library-close").addEventListener("click", closeLibrary);
+$("library-import").addEventListener("click", () => openLibrary(libraryOrigin, true));
+$("library-accounts").addEventListener("click", () => openLibrary(libraryOrigin, false, "accounts"));
+$("library-overview").addEventListener("click", () => openLibrary(libraryOrigin));
+$("import-account-action").addEventListener("click", () => {
+  if (importedAccountTarget) openAccountTask(importedAccountTarget);
+});
+$("account-use-context").addEventListener("click", () => {
+  if (busy || !accountContext || $("account-use-context").disabled) return;
+  clearLibrarySecrets();
+  accountSelected.clear(); // Explicit Use-only-reviewed-target action, never an import side effect.
+  accountSelected.add(accountContext.endpoint_id);
+  accountContext.reviewed = true;
+  renderAccounts();
+  renderLibraryTask();
+  $("account-username").focus();
 });
 $("library-tasks").addEventListener("toggle", () => {
+  if (!$("library-tasks").open) clearLibrarySecrets();
   if ($("library-tasks").open && controlView !== "library" && session) {
+    clearLibrarySecrets();
+    libraryTask = "overview";
+    accountContext = null;
+    libraryReturnFocus = {id: "library-open"};
     libraryOrigin = "overview";
     controlView = "library";
     renderWorkspace();
   }
 });
 $("return-to-selection").addEventListener("click", () => {
-  resumeEditor("endpoint-search");
+  closeLibrary();
 });
 function accountEditable() {
   return Boolean(accountProjection && accountInventoryFresh
@@ -1372,7 +1469,10 @@ function accountEditable() {
 }
 function updateAccountSave() {
   $("account-save").disabled = busy || !accountEditable() || !accountSelected.size
+    || mode !== "control" || controlView !== "library" || libraryTask !== "accounts"
+    || Boolean(accountContext && !accountContext.reviewed)
     || [...accountSelected].some((id) => !endpoints.some((row) => row.endpoint_id === id));
+  $("account-scope").textContent = `Account save targets: ${[...accountSelected].join(", ") || "(none)"}. Service membership is unchanged.`;
 }
 function renderAccounts() {
   $("account-summary").textContent = !accountProjection
@@ -1424,7 +1524,7 @@ function accountResult(text, error = false) {
 }
 $("account-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (busy || $("account-save").disabled) return;
+  if (busy || $("account-save").disabled || mode !== "control" || controlView !== "library" || libraryTask !== "accounts") return;
   const body = {
     expected_revision: accountProjection.configuration_revision,
     endpoint_ids: [...accountSelected],
@@ -1443,7 +1543,7 @@ $("account-form").addEventListener("submit", async (event) => {
     if (draft) draft.stale = draft.revision !== accountProjection.configuration_revision;
     invalidateControl();
     await refresh();
-    accountResult("Desired accounts saved. No runtime credentials were changed or verified. Existing service drafts and endpoint selections are preserved; changed revisions require reopening stale service drafts.");
+    accountResult("Desired accounts saved. No runtime credentials were changed or verified. Existing service drafts and endpoint selections are preserved; return to the editor and Review updated settings before saving changed revisions.");
   } catch (error) {
     // Never render server text from a secret-bearing operation, or retry it.
     accountProjection = null;
@@ -1463,7 +1563,7 @@ $("account-form").addEventListener("submit", async (event) => {
 });
 $("import-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (busy) return;
+  if (busy || mode !== "control" || controlView !== "library" || libraryTask !== "import") return;
   const file = $("import-file").files[0];
   if (!file) return;
   if (file.size > 1024 * 1024) {
@@ -1471,6 +1571,8 @@ $("import-form").addEventListener("submit", async (event) => {
     return;
   }
   setBusy(true);
+  importedAccountTarget = null;
+  renderLibraryTask();
   showImportResult("Inspecting profile…");
   try {
     const bytes = new Uint8Array(await file.arrayBuffer());
@@ -1483,9 +1585,11 @@ $("import-form").addEventListener("submit", async (event) => {
     };
     if ($("import-managed-account").checked) body.credential_mode = "managed";
     const imported = await api("/api/profiles", "POST", body);
+    importedAccountTarget = imported.profile?.credential_requirement === "managed_account"
+      && typeof imported.profile.endpoint_id === "string" ? imported.profile.endpoint_id : null;
     $("import-file").value = "";
     showImportResult(imported.profile?.credential_requirement === "managed_account"
-      ? "Profile imported — account setup required. Choose the endpoint in Configure endpoint accounts above and save its account. No account was assigned; your service selection is unchanged. Authentication and connectivity are unverified."
+      ? "Profile imported — account setup required. Configure endpoint accounts using Set up account for this endpoint; review the exact target before saving. No account was assigned; your service selection is unchanged. Authentication and connectivity are unverified."
       : "Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.");
     try {
       const refreshed = await refresh();

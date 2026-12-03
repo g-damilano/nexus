@@ -95,13 +95,21 @@
           <div class="nx-stack">
           <h3 id="library-task-title" tabindex="-1">VPN library tasks</h3>
           <div><button id="library-close" class="nx-btn nx-btn-quiet" type="button">Close library</button></div>
+          <div id="library-actions" class="nx-row"><button id="library-import" class="nx-btn" type="button">Import a VPN profile</button><button id="library-accounts" class="nx-btn" type="button">Manage endpoint accounts</button></div>
+          <div><button id="library-overview" class="nx-btn nx-btn-quiet" type="button" hidden>Back to library overview</button></div>
           <p class="nx-muted">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>
           <form id="account-form" class="nx-form nx-stack" autocomplete="off">
+            <section id="account-context" class="nx-note nx-tight" aria-labelledby="account-context-title" hidden>
+              <h4 id="account-context-title">Review requested account target</h4><p id="account-context-targets"></p>
+              <p>This changes account assignment only, not service membership. Existing account selections are not merged automatically.</p>
+              <button id="account-use-context" class="nx-btn" type="button">Use only the reviewed endpoint</button>
+            </section>
             <fieldset id="account-fields" class="nx-stack" disabled>
               <legend>Configure endpoint accounts</legend>
               <p id="account-summary" class="nx-muted">Loading account metadata…</p>
               <p id="account-help" class="nx-muted">Account editing saves desired credentials only. Choose individual existing endpoints, including blocked profiles. Both blank fields must be replaced for every save; old usernames and passwords are never displayed. Accounts are encrypted with this installation's key.</p>
               <div id="account-endpoints" class="nx-tight" role="group" aria-label="Account endpoint selection" aria-describedby="account-help"></div>
+              <p id="account-scope" class="nx-muted" aria-live="polite"></p>
               <div class="nx-field"><label for="account-username">New VPN account username</label><input id="account-username" class="nx-input" type="text" autocomplete="off" maxlength="1024" required></div>
               <div class="nx-field"><label for="account-password">New VPN account password</label><input id="account-password" class="nx-input" type="password" autocomplete="new-password" maxlength="1024" required></div>
               <p class="nx-muted">Save desired accounts only. An active runtime retains its old credentials until stopped, rebound through trusted integration and freshly qualified. No automatic start or live verification.</p>
@@ -122,6 +130,7 @@
                 <div><button id="import-submit" class="nx-btn nx-btn-primary" type="submit">Inspect and import profile</button></div>
               </fieldset>
               <p id="import-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+              <div><button id="import-account-action" class="nx-btn" type="button" hidden>Set up imported endpoint account</button></div>
               <div><button id="return-to-selection" class="nx-btn" type="button" hidden>Return to endpoint selection</button></div>
             </form>
           </details>
