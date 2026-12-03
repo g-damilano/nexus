@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_AFFECTED_COMPATIBILITY_PASS_SCOPED; PARENT_INDEPENDENT_MERGE_PENDING",
+  "source_commit": "ef55842c75b401aedaf327fa194ca68d44ced0ff",
+  "artifact_custody_commit": "8530bfaa8926b46d6acecc57fb8dde910ac534eb",
+  "application_changed_after_core": false,
+  "application": "candidate1-custody.json",
+  "source_file_population": 2602,
+  "all92_all5_final_postflight_equal_preflight": true,
+  "source_command": "F:/GitHub/nexus/.venv/Scripts/python.exe -P CANDIDATE_SOURCE/scripts/safe_pytest.py tests/test_connection_executor.py tests/test_runtime.py tests/test_service_routing.py tests/test_service_routing_review.py tests/test_shared_controller_lifecycle.py tests/test_managed_runtime_adapter.py tests/test_namespace_probe.py tests/test_namespace_probe_review.py -p scripts.egress_diagnostic_test_cleanup -o cache_dir=G:/NexusQualification/egress-binding-truth-runtime/test-cache/affected-source -o addopts= -v -ra --tb=short",
+  "result": "216 passed,3 existing deselected,5 warnings in10.73s; exit0; guard events[]",
+  "exact_node_outcomes": [
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_connection_executor_dry_run_returns_structure",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_connection_executor_non_dry_run_uses_credentials",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_record_dns_servers_captures_ipv4_and_ipv6",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_perform_connection_handles_missing_log_helper",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_record_interface_name_from_openvpn_output",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_probe_egress_identity_binds_interface",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_probe_egress_identity_warns_without_interface",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_build_target_url_prefers_absolute_path",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_build_target_url_uses_host_header_for_relative_path",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_build_target_url_falls_back_to_endpoint_hostname",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_connect_waits_for_ready_event",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_connect_propagates_startup_errors",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_build_data_cipher_args_from_legacy_cipher",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_build_data_cipher_args_skips_when_present",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_build_data_cipher_args_disabled_when_openvpn_lacks_support",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_disconnect_terminates_process",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_execute_connection_uses_connection_dns",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_execute_connection_handles_resolver_failure",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_probe_egress_identity_short_circuits_plain_http",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_probe_egress_identity_falls_back_to_http",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_leak_test_confirms_expected_ip",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_leak_test_flags_ip_mismatch",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_leak_test_marks_unverified_on_errors",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_latency_test_parses_average_latency",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_latency_test_falls_back_when_unparsed",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_latency_test_skips_in_dry_run",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_latency_test_requires_active_connection",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_dns_diagnostics_collects_results",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_dns_diagnostics_uses_emergency_defaults_when_missing",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_connection_executor.py::test_run_dns_diagnostics_skips_in_dry_run",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_runtime.py::test_runtime_populates_vpn_registry_with_port_map",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_runtime.py::test_runtime_from_config_propagates_port_map",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_runtime.py::test_runtime_port_map_normalises_region_aliases",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_runtime.py::test_warm_initial_connections_randomised_selection",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_same_region_services_use_disjoint_membership",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_dispatch_rejects_incompatible_redistribution",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_compatible_subset_redistribution",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_bound_listener_rejects_wrong_ingress",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_warmup_uses_each_saved_scope_only",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_missing_selected_warmup_does_not_fallback",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_saved_intent_reaches_started_runtime",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_empty_draft_cannot_start_listener",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_explicit_connect_fails_before_opening_direct_socket",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing.py::test_connect_scope_also_covers_explicit_redistribution_target",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[ProxyController-services0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[ProxyController-]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[ProxyController-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[ProxyController-0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[NexusRuntime-services0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[NexusRuntime-]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[NexusRuntime-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_direct_constructor_rejects_malformed_falsey_services[NexusRuntime-0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_service_routing_review.py::test_legacy_redistribution_registry_does_not_require_service_inventory",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_stopping_one_controller_retains_other_inflight_owner",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_stop_settles_owned_queue_and_restart_uses_fresh_capability",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_scoped_recovery_never_physically_resets_another_owner[False]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_scoped_recovery_never_physically_resets_another_owner[True]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_incomplete_worker_stop_retains_claim_until_cleanup_retry",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_graceful_stop_drains_existing_work_but_rejects_new_requests",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_unselected_warmup_and_metadata_cannot_grant_ownership",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_runtime_redistribution_shares_one_explicit_controller",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_shared_cache_rejects_a_stale_service_generation",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_runtime_does_not_release_executor_after_failed_listener_stop",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_runtime_warmup_and_dispatch_use_same_service_capabilities",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_runtime_stop_deduplicates_shared_controllers",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_legacy_disconnect_retains_explicit_service_claim",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_failed_owner_teardown_can_be_retried_by_controller",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_cancelled_controller_stop_finishes_owned_teardown_before_propagation",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_cancelled_runtime_start_rolls_back_owned_warmup_and_can_retry",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_failed_start_rollback_retains_references_until_explicit_stop_retry",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_direct_and_redistributed_dispatch_share_one_generation",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_shared_controller_lifecycle.py::test_metrics_start_failure_and_failed_rollback_cannot_look_started",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_rejects_each_mismatched_bound_field[service_id-other]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_rejects_each_mismatched_bound_field[configuration_revision-new]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_rejects_each_mismatched_bound_field[desired_revision-3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_rejects_each_mismatched_bound_field[port-19000]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_rejects_each_mismatched_bound_field[endpoint_ids-value4]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_rejects_each_mismatched_bound_field[endpoint_ids-value5]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_rejects_each_mismatched_bound_field[region-south]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_unknown_runtime_dry_run_scope_is_unverified[None]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_unknown_runtime_dry_run_scope_is_unverified[0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[False-False-live]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[False-True-dry_run]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[True-False-dry_run]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[False-None-unverified]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[False-0-unverified]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[None-False-unverified]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[0-False-unverified]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[None-True-dry_run]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_scope_requires_both_runtime_and_canonical_executor_live[True-None-dry_run]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_invalid_binding_never_calls_runtime",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_stop_a_preserves_b_inflight_request_and_shared_tunnel",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_routed_cache_refreshes_and_inactive_target_fails_closed",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_listener_start_failure_rolls_back_only_target",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_failed_stop_retains_references_and_supports_retry[listener]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_failed_stop_retains_references_and_supports_retry[owner]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_cancelled_held_start_rolls_back_target_only",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_managed_and_fullruntime_modes_cannot_mix",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_managed_rejects_legacy_and_empty_membership",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_stop_pending_during_start_fences_generation",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_failed_start_rollback_retains_only_target_for_retry",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_cancelled_stop_finishes_cleanup_before_unlocking",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_cancelled_stop_waiting_for_lock_leaves_retry_fence",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_cancelled_global_stop_waiter_cannot_reopen_managed_services",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_legacy_claim_blocks_reconnect_and_stop_reports_retention",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_exclusive_owner_stop_returns_actual_release_disposition",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_late_external_owner_claim_is_reported_not_promoted_to_reconnect",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_reconnect_checks_pending_pins_before_claim_installation[legacy]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_reconnect_checks_pending_pins_before_claim_installation[external]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_reconnect_checks_pending_pins_before_claim_installation[self]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_missing_or_closed_own_capability_blocks_reconnect",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_confirmed_owner_without_endpoint_claim_returns_observed_empty_release",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_active_runtime_peer_without_claim_still_blocks_reconnect",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_highlevel_peer_check_does_not_require_private_executor_attributes",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_fingerprints_bind_actual_runtime_library_not_same_endpoint_identity[profile]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_fingerprints_bind_actual_runtime_library_not_same_endpoint_identity[dependency]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_runtime_fingerprints_fail_closed_for_unqualified_selection[blocked]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_runtime_fingerprints_fail_closed_for_unqualified_selection[missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_runtime_fingerprints_fail_closed_for_unqualified_selection[unresolved]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_runtime_fingerprints_fail_closed_for_unqualified_selection[partial]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_runtime_fingerprints_fail_closed_for_unqualified_selection[binding]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_runtime_fingerprints_sorted_and_refreshed_without_inventory_cache",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_bound_runtime_rejects_direct_calls_without_mutating_admission[None]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_bound_runtime_rejects_direct_calls_without_mutating_admission[authority1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_second_adapter_binding_is_rejected",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_unbound_expert_calls_and_binding_preexisting_managed_peer",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_cannot_bind_global_runtime_or_failed_global_cleanup[_started]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_adapter_cannot_bind_global_runtime_or_failed_global_cleanup[_cleanup_incomplete]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_binding_during_lifecycle_operation_is_rejected",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_managed_runtime_adapter.py::test_binding_cannot_overtake_inflight_expert_start",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_only_dedicated_namespace_names[default]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_only_dedicated_namespace_names[nexus-probe-../x]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_only_dedicated_namespace_names[nexus-probe-;id]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_only_dedicated_namespace_names[nexus-probe-]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_only_dedicated_namespace_names[nexus-probe-ABC]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_only_dedicated_namespace_names[1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes2]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes4]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes5]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes6]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes7]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes8]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes9]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_destinations_reject_ambient_resolution_and_injection[changes10]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[none]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[false]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[truthy]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[foreign]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[inode]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[expired]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[future]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[nan]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[dict]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_permission_never_spawns[raising]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_credentials_are_not_argument_or_newline_injection[credentials0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_credentials_are_not_argument_or_newline_injection[credentials1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_credentials_are_not_argument_or_newline_injection[credentials2]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_credentials_are_not_argument_or_newline_injection[credentials3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_credentials_are_not_argument_or_newline_injection[credentials4]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_credentials_are_not_argument_or_newline_injection[credentials5]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_real_transport_order_secret_stdin_and_verified_cleanup",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_claims_must_be_exact[reply0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_claims_must_be_exact[reply1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_claims_must_be_exact[reply2]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_claims_must_be_exact[reply3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_claims_must_be_exact[reply4]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_claims_must_be_exact[reply5]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_claims_must_be_exact[reply6]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_revocation_blocks_checks_but_never_cleanup",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_replaced_namespace_and_unknown_routes_cannot_release_custody",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_cancelled_spawn_retains_late_process_until_cleanup",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_driver_integrates_with_canonical_acquisition",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_denied_concrete_driver_cannot_mint_proof",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_kernel_namespace_guard[child0-parent0-expected0-True]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_kernel_namespace_guard[child1-parent1-expected1-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_kernel_namespace_guard[child2-parent2-expected2-False]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_driver_rejects_host_and_untrusted_namespace_handle[host]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_driver_rejects_host_and_untrusted_namespace_handle[writable]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_driver_rejects_host_and_untrusted_namespace_handle[owner]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_driver_rejects_host_and_untrusted_namespace_handle[symlink]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_driver_rejects_host_and_untrusted_namespace_handle[nonregular]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_driver_rejects_host_and_untrusted_namespace_handle[nonroot]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_no_default_route_fallback[rows0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_no_default_route_fallback[rows1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_no_default_route_fallback[rows2]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_no_default_route_fallback[rows3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_device_binding_failure_closes_socket_without_connect_or_retry",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_dns_requires_exact_transaction_question_owner_address[changes0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_dns_requires_exact_transaction_question_owner_address[changes1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_dns_requires_exact_transaction_question_owner_address[changes2]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_dns_requires_exact_transaction_question_owner_address[changes3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_dns_requires_exact_transaction_question_owner_address[changes4]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_dns_requires_exact_transaction_question_owner_address[changes5]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_dns_positive_wire_and_pointer_loop_counterexample",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_revoke_during_check_discards_late_success",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_snapshot_covers_ipv4_ipv6_policy_addresses_and_namespace_occupants",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_canonical_process_readiness_not_just_log_text[dead]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_canonical_process_readiness_not_just_log_text[pending]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_canonical_process_readiness_not_just_log_text[cancelled]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_canonical_process_readiness_not_just_log_text[failed]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_canonical_process_readiness_not_just_log_text[loopback]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_canonical_process_readiness_not_just_log_text[missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe.py::test_worker_reuses_engine_and_checks_before_each_typed_reply",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe_review.py::test_spawn_uses_refreshed_not_superseded_permit",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe_review.py::test_cleanup_rejects_residual_ipv6_route",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe_review.py::test_dns_rejects_truncated_declared_answer_section",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe_review.py::test_profile_changed_after_inspection_is_not_consumed",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe_review.py::test_precopy_hash_mutation_rejected_before_executor[profile]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe_review.py::test_precopy_hash_mutation_rejected_before_executor[dependency]",
+      "outcome": "PASSED"
+    },
+    {
+      "node": "..\\..\\..\\candidate1-source-raw\\tests\\test_namespace_probe_review.py::test_worker_connect_cancellation_shuts_down_and_removes_private_bundle",
+      "outcome": "PASSED"
+    }
+  ],
+  "existing_deselections": [
+    "tests/test_runtime.py::test_runtime_proxies_upstream_response",
+    "tests/test_connection_executor.py::test_spawn_openvpn_filters_redirect_gateway_by_default",
+    "tests/test_connection_executor.py::test_spawn_openvpn_honours_redirect_gateway_flag"
+  ],
+  "source_test_files": {
+    "tests/test_connection_executor.py": "d8caffc774d8e18aceb407743b35c9bce4b9a3cbcd7bb3e1374b9805df604403",
+    "tests/test_runtime.py": "6c08b16e2bd4a774b00f090fb90f917a16b03f6b1d1e58d06cb7af327cbd7dfc",
+    "tests/test_service_routing.py": "5575ae5dca77e7c81f26547abd365cde1048a52af0ef7a0b002da5ca4a573edd",
+    "tests/test_service_routing_review.py": "cdeefa047c56dfb6ebcce3936e4423f9b939085c37ac678521b8697d11b773e9",
+    "tests/test_shared_controller_lifecycle.py": "61e531118dfc1bd8c5641046becd686195525d34c711d31455d8f0489a348ff0",
+    "tests/test_managed_runtime_adapter.py": "68816efa67b647284ee589c70fb07932b5b906dde6a8bcd31039e1674a3dd825",
+    "tests/test_namespace_probe.py": "ce3e52a2da5234c9662c9f51726ae7d78fe16c1c61de2b295f6fc45cab0a9a6f",
+    "tests/test_namespace_probe_review.py": "d847f12db3b412b7508988cfeea69aadc7a436a4b2f3dc405571ad06c4edf281"
+  },
+  "original_fixture_outcome_change": "Only collected binding fixture intentionally corrected to supported-capability simulation with original assertions retained/strengthened; old unsupported-host failure/body/log remain in original-binding-test-custody.json/core-validation.json and parent historical evidence. No skip/xfail or connector oracle relaxation.",
+  "other_legacy_tests": "Exact ef55842c frozen files, unchanged original assertions; not a whole2499 case population or guarantee of every external caller",
+  "log": {
+    "path": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-affected-source.log",
+    "sha256": "a8fe67f7f9d691a3191c3ba0fbf8dc0c0c3e9045ce1fe1c0b4c379ce26a10149",
+    "exit_path": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-affected-source.exit.txt",
+    "exit": 0
+  },
+  "final_custody_log": {
+    "path": "G:\\NexusQualification\\egress-binding-truth-runtime\\candidate1-custody-final.log",
+    "sha256": "6da090554cc61c4a3871ee5072fb9ca11a62e5e947e2f8c798f8ebddb7e5bb75"
+  },
+  "supported_strict_path_scope": "Synthetic namespace route/binding denial tests pass unchanged; no actual Linux capability, namespace, socket/traffic/live qualification inferred",
+  "limits": [
+    "No source/full2499, installed1194, browser, Docker, native114/GUI replay",
+    "Actual supported-host interface binding/operational strict proof HOLD/NOT_RUN",
+    "No default routing/admission/auth/credential/metadata schema/global setting change",
+    "Parent/reviewer exact artifact review and merge only after Stage07 qualification; no push/full-product/native certification"
+  ]
+}
