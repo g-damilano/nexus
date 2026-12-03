@@ -39,6 +39,8 @@ async def exercise(cdp, fixture, output):
         const entry={path,method:options?.method||'GET',headers};
         if(String(path).startsWith('/api/events'))window.__eventCalls.push(entry);
         const response=await window.__eventFetch(path,options);entry.status=response.status;
+        if(path==='/api/events/export')entry.matchesReviewed=
+          JSON.stringify(await response.clone().json())===JSON.stringify(managementEvents.page);
         if(path==='/api/events'&&window.__holdRead){window.__holdRead=false;
           await new Promise(resolve=>window.__releaseEventRead=resolve);}
         if(path==='/api/events/export'&&window.__holdExport){window.__holdExport=false;
@@ -152,7 +154,10 @@ async def exercise(cdp, fixture, output):
         await click(cdp, "#event-clear-service")
         await settled()
         assert fixture.state.config_path.read_bytes() == b'{"PRIVATE_CONFIG_CANARY":'
-        assert await cdp.evaluate("!managementEvents.filters.Service && managementEvents.page.events.length===128")
+        assert await cdp.evaluate("""!managementEvents.filters.Service
+          &&managementEvents.filters.Severity==='info'&&managementEvents.filters.Since
+          &&managementEvents.page.events.length===2
+          &&managementEvents.page.events.every(r=>r.severity==='info')""")
         fixture.state.config_path.write_bytes(config)
         # Real HTTP negatives, not manufactured UI responses; do not use api() for
         # unauthorized probe, which would correctly sign out the working session.
@@ -203,12 +208,16 @@ async def exercise(cdp, fixture, output):
 
         phase = "late-export-context"
         await seed(1)
-        await click(cdp, "#event-refresh")
-        await settled()
+        # Explicitly review an unfiltered new page; the held export must genuinely
+        # match that reviewed page so epoch fencing, not a scope mismatch, stops it.
+        await fill("event-severity", "")
+        await fill("event-since", "")
+        await apply()
         await click(cdp, "#event-pause")
         await cdp.evaluate("window.__holdExport=true")
         await click(cdp, "#event-export")
         await cdp.settle("!!window.__releaseEventExport")
+        assert await cdp.evaluate("window.__eventCalls.at(-1).matchesReviewed===true")
         await click(cdp, "#advanced")
         await cdp.evaluate("window.__releaseEventExport();window.__releaseEventExport=null")
         await cdp.settle("!managementEvents.pending")
@@ -256,6 +265,7 @@ async def exercise(cdp, fixture, output):
         return facts, captures
     except Exception:
         (output / "events-failure-phase.txt").write_text(phase, encoding="utf-8")
+        (output / "events-partial-facts.json").write_text(json.dumps(facts, indent=2), encoding="utf-8")
         raise
 
 
