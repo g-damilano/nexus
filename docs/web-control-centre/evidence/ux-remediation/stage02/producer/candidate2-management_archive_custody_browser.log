@@ -1,0 +1,36 @@
+python.exe : Traceback (most recent call last):
+At line:1 char:1062
++ ... rowser')) { & 'G:/NexusQualification/ux-runtime/venv/Scripts/python.e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_archive_custody_browser.py", line 137, in <module>
+    print(asyncio.run(run(parser.parse_args(), fixture_class=RecoveryFixture, exercise_case=exercise)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in 
+run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_diagnostics_browser.py", line 168, in run
+    scenarios, captures = await exercise_case(cdp, fixture, output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\NexusQualification\ux-stage02-v1\scripts\management_archive_custody_browser.py", line 62, in exercise
+    value = json.loads(downloaded.read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\giaco\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\NexusQualification\\ux-stage02-runtime\\Temp\\opencode\\ne
+xus-diagnostics-browser-cklla9u_\\owned-downloads\\nexus-evidence-08552ef57bb448211975427304440a8c.nxevidence'

@@ -59,6 +59,9 @@ function message(text, error = false) {
   $("message").classList.toggle("nx-note-error", error);
 }
 function signedOut() {
+  $("services").replaceChildren();
+  $("library-tasks").open = false;
+  $("profile-import").open = false;
   clearArchiveReview();
   if ($("history-dialog").open) $("history-dialog").close();
   historyPreview = null;
@@ -330,6 +333,8 @@ function renderServices() {
   const root = $("services");
   const active = root.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = active?.dataset.presentationKey;
+  const openDetails = new Set([...root.querySelectorAll("details[open][data-service-details-key]")]
+    .map((node) => node.dataset.serviceDetailsKey));
   root.replaceChildren();
   const presentations = servicePresentations();
   $("runtime-summary").textContent = !controlFresh
@@ -352,29 +357,29 @@ function renderServices() {
     title.append(element("h3", service.service_id || `Legacy listener ${service.port}`), element("p", service.region === "*" ? "Explicit endpoint set" : service.region, "nx-muted"));
     header.append(icon("globe"), title);
     card.append(header);
+    card.append(element("p", presentation.summary), healthBadge(observation));
+    if (presentation.evidenceReason) card.append(element("p", presentation.evidenceReason, "nx-muted"));
+    if (control?.cleanup_required) card.append(stateLabel("Cleanup required · retained intent must be reviewed", true));
+    if (!control) card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
+    if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
     // The desired snapshot owns configured addresses, never a delayed status row.
     // It does not establish an observed listener or request availability.
     const address = presentation.configuredAddress;
+    const addressRow = element("div", undefined, "nx-row");
     if (typeof address === "string" && address) {
-      card.append(element("p", address, "nx-mono nx-address"));
-      card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
-    } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
-    card.append(element("p", presentation.summary), healthBadge(observation));
-    if (presentation.evidenceReason) card.append(element("p", presentation.evidenceReason, "nx-muted"));
-    if (control) appendControlState(card, control);
-    else card.append(element("p", "Saved desired configuration · runtime lifecycle unknown", "nx-muted"));
-    if (service.runtimeOnly) card.append(element("p", "No saved desired service. Process-local runtime record retained for review and cleanup.", "nx-note"));
-    card.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
-    card.append(element("hr", undefined, "nx-rule"));
-    const actions = element("div", undefined, "nx-row");
-    if (typeof address === "string" && address) {
-      actions.append(button("Copy configured address", async () => {
+      addressRow.append(element("p", address, "nx-mono nx-address"));
+      addressRow.append(button("Copy configured address", async () => {
         try {
           await navigator.clipboard.writeText(address);
           message("Configured address copied. This does not test listener reachability.");
         } catch (_) { message("Copy unavailable. Select and copy the displayed configured address.", true); }
       }, "copy"));
-    }
+      card.append(addressRow);
+      card.append(element("p", "Configured address only — not an observed running listener", "nx-muted"));
+    } else card.append(element("p", `Configured port ${service.port} · address unavailable without bind-host evidence`, "nx-muted"));
+    card.append(element("p", service.endpoint_ids ? `${service.endpoint_ids.length} explicit endpoint${service.endpoint_ids.length === 1 ? "" : "s"} · connectivity unverified` : "Legacy regional membership · explicit migration not available here", "nx-muted"));
+    card.append(element("hr", undefined, "nx-rule"));
+    const actions = element("div", undefined, "nx-row");
     if (service.service_id && !service.runtimeOnly) {
       const configure = button("Configure", () => openEditor(service), "settings",
         presentation.summary === "Settings saved — not applied");
@@ -402,17 +407,38 @@ function renderServices() {
       }
     }
     if (presentation.availability === "degraded") actions.append(button("Inspect service status", () => showMode("status", true)));
-    for (const node of actions.querySelectorAll("button")) node.dataset.presentationKey =
+    for (const node of [...addressRow.querySelectorAll("button"), ...actions.querySelectorAll("button")]) node.dataset.presentationKey =
       JSON.stringify([service.service_id || null, service.port, node.dataset.controlAction || node.textContent]);
     const blocker = controlBlocker(control, "start");
     card.append(actions, element("p", blocker || "Controls request a server plan first; qualification or shared-use rules may block execution.", "nx-muted"));
+    const details = element("details");
+    const detailsKey = JSON.stringify([service.service_id || null,
+      service.service_id ? null : service.port, "service-details"]);
+    details.dataset.serviceDetailsKey = detailsKey;
+    details.open = openDetails.has(detailsKey);
+    const summary = element("summary", "Service details");
+    summary.dataset.presentationKey = detailsKey;
+    details.append(summary);
+    if (control) appendControlState(details, control);
+    for (const [label, intent] of [
+      ["Saved desired", service.runtimeOnly ? null : service],
+      ["Last applied", control?.applied], ["Retained runtime", control?.retained_intent]
+    ]) {
+      if (!intent) continue;
+      details.append(element("p", `${label} membership`, "nx-muted"));
+      const members = element("ul", undefined, "nx-review");
+      for (const id of intent.endpoint_ids || []) members.append(element("li", id));
+      details.append(members);
+    }
+    card.append(details);
     root.append(card);
   }
   renderAdvanced();
   if (focusKey) {
-    const restored = [...root.querySelectorAll("button")].find((node) =>
+    const restored = [...root.querySelectorAll("button, summary")].find((node) =>
       node.dataset.presentationKey === focusKey);
     if (restored && !restored.disabled) restored.focus({preventScroll: true});
+    else $("refresh").focus({preventScroll: true});
   }
 }
 function appendControlState(card, row) {
@@ -960,8 +986,19 @@ function importFailure(error) {
 }
 $("editor-import").addEventListener("click", () => {
   if (busy) return;
+  $("library-tasks").open = true;
   $("profile-import").open = true;
   $("import-region").focus();
+});
+$("library-open").addEventListener("click", () => {
+  if (busy) return;
+  $("library-tasks").open = true;
+  $("library-task-title").focus();
+});
+$("library-close").addEventListener("click", () => {
+  if (busy) return;
+  $("library-tasks").open = false;
+  $("library-open").focus();
 });
 $("return-to-selection").addEventListener("click", () => {
   if (!busy && draft) $("endpoint-search").focus();
