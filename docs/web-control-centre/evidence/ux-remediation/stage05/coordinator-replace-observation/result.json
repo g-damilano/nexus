@@ -1,0 +1,13 @@
+{
+  "status": "FAIL_OBSERVED_REPLACEMENT_CAS_CONTINUITY",
+  "owner": "73ec6d5974832dcd9fd9c31f40b375db53c7c707",
+  "candidate": "candidate4",
+  "test_sha256": "6aa1704f8bf250986bfc21ac1d9bad427d297a52a66b4a5917a43325d3d50ba9",
+  "original_log_sha256": "5e86d9ae514a10372ba5df8dfd56f4f0e996b0df5f6a23c1026cad49fdaddcb3",
+  "actual_result": "1 failed in 1.06s",
+  "audit_blocked_events": [],
+  "assertion": "restored original bytes yielded old incarnation after final replace CAS observed external bytes",
+  "additional_failure": "Windows32 PermissionError in safe launcher cleanup on own nexus_debug.log after failing test summary",
+  "private_log": "G:\\NexusQualification\\stage05-replace-observation-v1\\first-run.log",
+  "no_docker_browser_token_clipboard_live": true
+}

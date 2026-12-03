@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Stage05 candidate4 identity HOLD:** [observed replacement-race counterexample](ux-stage05-replace-observation-hold-20261203.md).
+Opt-in incarnation fencing is implemented, but a final CAS observation can lose
+continuity invalidation after original bytes are restored. Minimal repair and
+candidate5 affected replay are required; no Stage05 acceptance is inferred.
+
 **First-access complete-dialog blocker:** [actual form and graphical-entry replay](first-access-dialog-v1.md).
 Six of seven complete-form cases pass, but busy Read delayed100ms Cancel
 until2021ms. `HOLD_BUSY_CANCEL`; idle60.10s timeout does not prove busy deadline.
