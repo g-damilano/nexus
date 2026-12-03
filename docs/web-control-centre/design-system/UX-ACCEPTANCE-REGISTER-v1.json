@@ -724,7 +724,9 @@
       ],
       "scenario": "Fresh/stale request samples, prior generation, restart, unknown gaps/dry run.",
       "oracle": "Faithful discrete observations/age/incident and unknown coverage; no fabricated continuous uptime.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage07/producer-preparation.md", "../evidence/ux-remediation/stage07/producer-core-receipt.md", "../evidence/ux-remediation/stage07/candidate1-custody.json", "../evidence/ux-remediation/stage07/producer/core-validation.json"],
+      "observed": "Early immutable candidate1 installed status14 passes actual503/200 request incident/recovery, scoped success/incident/unknown counts including unobserved second service, stale history and exact retained B/D. Existing binding/expiry authority unchanged; compact discrete samples/details and contextual Control handoff implemented. Restart/generation/dry-run/partial status and timer focus/scroll replay remain pending; no continuous uptime claim or final qualification."
     },
     {
       "id": "D02",
@@ -740,7 +742,9 @@
       ],
       "scenario": "Normal status/advanced toggle; log availability/filter/export where backend qualified.",
       "oracle": "Relevant concise normal status, full details reachable; no fake stream or secret leaks; logs hold if absent.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage07/producer-core-receipt.md", "../evidence/ux-remediation/stage07/producer/core-validation.json"],
+      "observed": "Core status14 confirms technical revision ledger absent from default rendered view and exact Advanced Logs unavailable in this installation statement. Existing bounded authenticated redacted log backend absent; full log/filter/export delivery explicitly HOLD, no fake controls/new API. Actual360/768/1440 captures pass scoped layout checks; full disclosure/focus/accessibility and independent qualification pending."
     },
     {
       "id": "D03",
@@ -753,7 +757,9 @@
       ],
       "scenario": "Encrypted history repair, archive export/acknowledge/preview/cancel/expiry/stale confirmation.",
       "oracle": "Preserve original exact protections and selected archive, no auto-delete, secret exposure or unauthorized repair.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage07/producer-preparation.md", "../evidence/ux-remediation/stage07/producer-core-receipt.md", "../evidence/ux-remediation/stage07/producer/core-validation.json"],
+      "observed": "Core installed recovery11 passes focused task overview, actual encrypted backup download/upload/canonical preview/cancel, history/config/identity/key preservation and native focus/authorized B/D return. Original preview/token/encryption/archive endpoints and handlers retained. Actual repair-confirm/foreign/capacity/expiry/uncertainty/auth and protected15 archive/recovery plus6 process cases remain pending; no final protection claim from source assertions."
     },
     {
       "id": "D04",
@@ -768,7 +774,9 @@
       ],
       "scenario": "Capacity blocked and freed, uncertain repair/removal, return to original task.",
       "oracle": "No auto retry/deletion, correct recovery and focus; canonical bytes and runtime unchanged.",
-      "status": "NOT_RUN"
+      "status": "HOLD",
+      "evidence": ["../evidence/ux-remediation/stage07/producer-core-receipt.md", "../evidence/ux-remediation/stage07/producer/core-validation.json"],
+      "observed": "Minimal capacity-to-archives-to-repair task navigation implemented using existing canonical operations, selected upload retained and explicit validation required. Core preview/cancel/return11 passes, but capacity freed/uncertain removal/repair boundary replay NOT_RUN in this early artifact handoff. No automatic retry/deletion, backend-policy change or closure inferred."
     },
     {
       "id": "H01",
