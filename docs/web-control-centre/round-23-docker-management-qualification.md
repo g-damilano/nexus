@@ -134,3 +134,31 @@ future live service ports; authenticated transport for remote exposure; actual
 isolated live routing. Private methodology recovery remains with the coordinator;
 this subtrack does not certify method authority or close G00/G17. No human
 acceptance is inferred.
+
+## Append-only provenance clarification after freeze
+
+An initial uncommitted draft inverted the newline descriptions. This was
+corrected **before** commit `bf6b0b748dc273842780725bf22c0a81cda7cfa5`:
+its lines 70–71 correctly say frozen CRLF, working LF. The original committed
+receipt's raw-Git SHA-256 is
+`66ad833b2a05c67f21b63323877ffdd1d3aeba3818cf7a947f41bff3b14cb222`.
+The original committed `qualified-artifacts.json` is retained unchanged; its
+raw-Git SHA-256 is
+`c16fb89f62eb8cabf1feca2eddc484a451df72905060eb494cf035294d57f4fb`.
+
+A subsequent read-only `docker exec` inspected every installed Nexus Python
+source file in the **same running image**, without restarting/stopping the
+preview or changing application state. All **78 installed Python files match
+their frozen build input byte hashes exactly**. All 78 differ from committed
+raw-Git bytes, and all 78 become exactly equal after CRLF-to-LF normalization.
+Both raw hashes and actual newline counts are recorded per file in
+[installed source byte provenance](evidence/round23/installed-source-byte-provenance.json).
+Committed hashes were obtained with binary `git show HEAD:path` capture, not a
+checkout/archive with platform newline conversion.
+
+Consequently, the actual Docker HTTP/auth/persistence qualification and installed
+Linux tests qualify the **CRLF-built candidate**, not an exact raw-Git LF build.
+This is a line-ending-only source difference verified across every installed
+Python file, not byte identity between different artifacts. **Exact raw-Git LF
+combined rebuild/replay remains HOLD**, owned by the coordinator. No semantic
+or byte-equivalence wording here substitutes for that artifact-specific replay.

@@ -1,0 +1,1958 @@
+{
+  "scope": "Read-only byte observation on the running qualified management container; no restart/stop or state writes",
+  "qualified_image": "sha256:0a42af702807788b0286746ff6c2e77ff96c01e28d774c679a65bc3080f247e7",
+  "source_commit": "bf6b0b748dc273842780725bf22c0a81cda7cfa5",
+  "exact_raw_Git_combined_rebuild": "HOLD; not performed by this subtrack",
+  "installed_python_files": {
+    "src/nexus/__init__.py": {
+      "installed": {
+        "sha256": "9e9117a0a9cd7cbf5bebf4badf8cc0e3a692f754f4eb2be27f9ba7b614e8d9ac",
+        "CRLF_count": 28,
+        "LF_count": 28
+      },
+      "frozen_build_input": {
+        "sha256": "9e9117a0a9cd7cbf5bebf4badf8cc0e3a692f754f4eb2be27f9ba7b614e8d9ac",
+        "CRLF_count": 28,
+        "LF_count": 28
+      },
+      "committed_raw_Git": {
+        "sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+        "CRLF_count": 0,
+        "LF_count": 28
+      },
+      "current_working": {
+        "sha256": "9e9117a0a9cd7cbf5bebf4badf8cc0e3a692f754f4eb2be27f9ba7b614e8d9ac",
+        "CRLF_count": 28,
+        "LF_count": 28
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/cli.py": {
+      "installed": {
+        "sha256": "be0197366baacbc3d2e32bdaca8386ce44d55f907ed3aedf6f432b7b2e25f7e5",
+        "CRLF_count": 514,
+        "LF_count": 514
+      },
+      "frozen_build_input": {
+        "sha256": "be0197366baacbc3d2e32bdaca8386ce44d55f907ed3aedf6f432b7b2e25f7e5",
+        "CRLF_count": 514,
+        "LF_count": 514
+      },
+      "committed_raw_Git": {
+        "sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2",
+        "CRLF_count": 0,
+        "LF_count": 514
+      },
+      "current_working": {
+        "sha256": "be0197366baacbc3d2e32bdaca8386ce44d55f907ed3aedf6f432b7b2e25f7e5",
+        "CRLF_count": 514,
+        "LF_count": 514
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/config.py": {
+      "installed": {
+        "sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+        "CRLF_count": 77,
+        "LF_count": 77
+      },
+      "frozen_build_input": {
+        "sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+        "CRLF_count": 77,
+        "LF_count": 77
+      },
+      "committed_raw_Git": {
+        "sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+        "CRLF_count": 0,
+        "LF_count": 77
+      },
+      "current_working": {
+        "sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+        "CRLF_count": 77,
+        "LF_count": 77
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/connection_pool.py": {
+      "installed": {
+        "sha256": "4e752723b7de77dff2e1204aa4347d21ed2195ae94c04358989ed425aa7c9c09",
+        "CRLF_count": 33,
+        "LF_count": 33
+      },
+      "frozen_build_input": {
+        "sha256": "4e752723b7de77dff2e1204aa4347d21ed2195ae94c04358989ed425aa7c9c09",
+        "CRLF_count": 33,
+        "LF_count": 33
+      },
+      "committed_raw_Git": {
+        "sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450",
+        "CRLF_count": 0,
+        "LF_count": 33
+      },
+      "current_working": {
+        "sha256": "4e752723b7de77dff2e1204aa4347d21ed2195ae94c04358989ed425aa7c9c09",
+        "CRLF_count": 33,
+        "LF_count": 33
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/controllers/__init__.py": {
+      "installed": {
+        "sha256": "4dc999c9cf808b719d8f754c15fcf3202572b2d9b94183fc695eabdeed9ac530",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "frozen_build_input": {
+        "sha256": "4dc999c9cf808b719d8f754c15fcf3202572b2d9b94183fc695eabdeed9ac530",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "committed_raw_Git": {
+        "sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561",
+        "CRLF_count": 0,
+        "LF_count": 3
+      },
+      "current_working": {
+        "sha256": "4dc999c9cf808b719d8f754c15fcf3202572b2d9b94183fc695eabdeed9ac530",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/controllers/base_controller.py": {
+      "installed": {
+        "sha256": "b2c6ad291edf96a064c6761d12d746552893b439b23a296f92187dc99f79a188",
+        "CRLF_count": 272,
+        "LF_count": 272
+      },
+      "frozen_build_input": {
+        "sha256": "b2c6ad291edf96a064c6761d12d746552893b439b23a296f92187dc99f79a188",
+        "CRLF_count": 272,
+        "LF_count": 272
+      },
+      "committed_raw_Git": {
+        "sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805",
+        "CRLF_count": 0,
+        "LF_count": 272
+      },
+      "current_working": {
+        "sha256": "b2c6ad291edf96a064c6761d12d746552893b439b23a296f92187dc99f79a188",
+        "CRLF_count": 272,
+        "LF_count": 272
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/controllers/connection_controller.py": {
+      "installed": {
+        "sha256": "91804a8052e11c8b4669f6d044f15eea86f03e6bf41c8724b0f5a866e240a53a",
+        "CRLF_count": 676,
+        "LF_count": 676
+      },
+      "frozen_build_input": {
+        "sha256": "91804a8052e11c8b4669f6d044f15eea86f03e6bf41c8724b0f5a866e240a53a",
+        "CRLF_count": 676,
+        "LF_count": 676
+      },
+      "committed_raw_Git": {
+        "sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a",
+        "CRLF_count": 0,
+        "LF_count": 676
+      },
+      "current_working": {
+        "sha256": "91804a8052e11c8b4669f6d044f15eea86f03e6bf41c8724b0f5a866e240a53a",
+        "CRLF_count": 676,
+        "LF_count": 676
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/controllers/transaction_controller.py": {
+      "installed": {
+        "sha256": "222e5f221f82412555e45d2b91ad41768f6f70c92bd8ddcb873a841dfddbba15",
+        "CRLF_count": 277,
+        "LF_count": 277
+      },
+      "frozen_build_input": {
+        "sha256": "222e5f221f82412555e45d2b91ad41768f6f70c92bd8ddcb873a841dfddbba15",
+        "CRLF_count": 277,
+        "LF_count": 277
+      },
+      "committed_raw_Git": {
+        "sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757",
+        "CRLF_count": 0,
+        "LF_count": 277
+      },
+      "current_working": {
+        "sha256": "222e5f221f82412555e45d2b91ad41768f6f70c92bd8ddcb873a841dfddbba15",
+        "CRLF_count": 277,
+        "LF_count": 277
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/database/db_handler.py": {
+      "installed": {
+        "sha256": "17bd3d9db77d2897850b1bd5ebb324c403b2c1352d35b3787f9ce24c4e9af6b0",
+        "CRLF_count": 198,
+        "LF_count": 198
+      },
+      "frozen_build_input": {
+        "sha256": "17bd3d9db77d2897850b1bd5ebb324c403b2c1352d35b3787f9ce24c4e9af6b0",
+        "CRLF_count": 198,
+        "LF_count": 198
+      },
+      "committed_raw_Git": {
+        "sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545",
+        "CRLF_count": 0,
+        "LF_count": 198
+      },
+      "current_working": {
+        "sha256": "17bd3d9db77d2897850b1bd5ebb324c403b2c1352d35b3787f9ce24c4e9af6b0",
+        "CRLF_count": 198,
+        "LF_count": 198
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/debug/__init__.py": {
+      "installed": {
+        "sha256": "9e754a217cc01f9faf4e20fecaddcbb2d990c4e4b19c06b429c5f14b60ce4e8a",
+        "CRLF_count": 4,
+        "LF_count": 4
+      },
+      "frozen_build_input": {
+        "sha256": "9e754a217cc01f9faf4e20fecaddcbb2d990c4e4b19c06b429c5f14b60ce4e8a",
+        "CRLF_count": 4,
+        "LF_count": 4
+      },
+      "committed_raw_Git": {
+        "sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a",
+        "CRLF_count": 0,
+        "LF_count": 4
+      },
+      "current_working": {
+        "sha256": "9e754a217cc01f9faf4e20fecaddcbb2d990c4e4b19c06b429c5f14b60ce4e8a",
+        "CRLF_count": 4,
+        "LF_count": 4
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/debug/connection_flow_tracer.py": {
+      "installed": {
+        "sha256": "b9231aa51843a7422b953c783bd36b87425851f0d0baa7d52180700ec237541c",
+        "CRLF_count": 141,
+        "LF_count": 141
+      },
+      "frozen_build_input": {
+        "sha256": "b9231aa51843a7422b953c783bd36b87425851f0d0baa7d52180700ec237541c",
+        "CRLF_count": 141,
+        "LF_count": 141
+      },
+      "committed_raw_Git": {
+        "sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85",
+        "CRLF_count": 0,
+        "LF_count": 141
+      },
+      "current_working": {
+        "sha256": "b9231aa51843a7422b953c783bd36b87425851f0d0baa7d52180700ec237541c",
+        "CRLF_count": 141,
+        "LF_count": 141
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/executors/__init__.py": {
+      "installed": {
+        "sha256": "fc08af9f9174054396bacb41d87ae324c36836425424b2b98eba92e6f35e5f60",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "frozen_build_input": {
+        "sha256": "fc08af9f9174054396bacb41d87ae324c36836425424b2b98eba92e6f35e5f60",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "committed_raw_Git": {
+        "sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f",
+        "CRLF_count": 0,
+        "LF_count": 3
+      },
+      "current_working": {
+        "sha256": "fc08af9f9174054396bacb41d87ae324c36836425424b2b98eba92e6f35e5f60",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/executors/base_executor.py": {
+      "installed": {
+        "sha256": "963ae15ef0a8fe1032cbc6731fa948ab621a382319bea33269e4a6a24326b918",
+        "CRLF_count": 212,
+        "LF_count": 212
+      },
+      "frozen_build_input": {
+        "sha256": "963ae15ef0a8fe1032cbc6731fa948ab621a382319bea33269e4a6a24326b918",
+        "CRLF_count": 212,
+        "LF_count": 212
+      },
+      "committed_raw_Git": {
+        "sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+        "CRLF_count": 0,
+        "LF_count": 212
+      },
+      "current_working": {
+        "sha256": "963ae15ef0a8fe1032cbc6731fa948ab621a382319bea33269e4a6a24326b918",
+        "CRLF_count": 212,
+        "LF_count": 212
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/executors/connection_executor.py": {
+      "installed": {
+        "sha256": "1c58ec7bc4337c35714063858a1c6b0ee160c675a2e0241714b8d51b4e12cfdd",
+        "CRLF_count": 2783,
+        "LF_count": 2783
+      },
+      "frozen_build_input": {
+        "sha256": "1c58ec7bc4337c35714063858a1c6b0ee160c675a2e0241714b8d51b4e12cfdd",
+        "CRLF_count": 2783,
+        "LF_count": 2783
+      },
+      "committed_raw_Git": {
+        "sha256": "075b6c1186bb3e659a4b6dafdb888efb206e34d3f894b835344a3b95c56d6256",
+        "CRLF_count": 0,
+        "LF_count": 2783
+      },
+      "current_working": {
+        "sha256": "1c58ec7bc4337c35714063858a1c6b0ee160c675a2e0241714b8d51b4e12cfdd",
+        "CRLF_count": 2783,
+        "LF_count": 2783
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/executors/transaction_executor.py": {
+      "installed": {
+        "sha256": "10a422299dddd854713c092d68138fc96f04ee6d72364752b840b2c7d9aef4e7",
+        "CRLF_count": 72,
+        "LF_count": 72
+      },
+      "frozen_build_input": {
+        "sha256": "10a422299dddd854713c092d68138fc96f04ee6d72364752b840b2c7d9aef4e7",
+        "CRLF_count": 72,
+        "LF_count": 72
+      },
+      "committed_raw_Git": {
+        "sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e",
+        "CRLF_count": 0,
+        "LF_count": 72
+      },
+      "current_working": {
+        "sha256": "10a422299dddd854713c092d68138fc96f04ee6d72364752b840b2c7d9aef4e7",
+        "CRLF_count": 72,
+        "LF_count": 72
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/log_compat.py": {
+      "installed": {
+        "sha256": "55153f33e1daba49d2ebb7630308a87d179b027be1291e26858cf0b85d9d57c3",
+        "CRLF_count": 2,
+        "LF_count": 2
+      },
+      "frozen_build_input": {
+        "sha256": "55153f33e1daba49d2ebb7630308a87d179b027be1291e26858cf0b85d9d57c3",
+        "CRLF_count": 2,
+        "LF_count": 2
+      },
+      "committed_raw_Git": {
+        "sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659",
+        "CRLF_count": 0,
+        "LF_count": 2
+      },
+      "current_working": {
+        "sha256": "55153f33e1daba49d2ebb7630308a87d179b027be1291e26858cf0b85d9d57c3",
+        "CRLF_count": 2,
+        "LF_count": 2
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/logger.py": {
+      "installed": {
+        "sha256": "b5ba53b8a8df1d16c913907ebc674931683a881d5d80cc9a56981ac8faaad3d5",
+        "CRLF_count": 9,
+        "LF_count": 9
+      },
+      "frozen_build_input": {
+        "sha256": "b5ba53b8a8df1d16c913907ebc674931683a881d5d80cc9a56981ac8faaad3d5",
+        "CRLF_count": 9,
+        "LF_count": 9
+      },
+      "committed_raw_Git": {
+        "sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+        "CRLF_count": 0,
+        "LF_count": 9
+      },
+      "current_working": {
+        "sha256": "b5ba53b8a8df1d16c913907ebc674931683a881d5d80cc9a56981ac8faaad3d5",
+        "CRLF_count": 9,
+        "LF_count": 9
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/__init__.py": {
+      "installed": {
+        "sha256": "6f52c8604accf67cad1ed88df3941e65555c90c1415b32a79d96f805809af183",
+        "CRLF_count": 1,
+        "LF_count": 1
+      },
+      "frozen_build_input": {
+        "sha256": "6f52c8604accf67cad1ed88df3941e65555c90c1415b32a79d96f805809af183",
+        "CRLF_count": 1,
+        "LF_count": 1
+      },
+      "committed_raw_Git": {
+        "sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+        "CRLF_count": 0,
+        "LF_count": 1
+      },
+      "current_working": {
+        "sha256": "6f52c8604accf67cad1ed88df3941e65555c90c1415b32a79d96f805809af183",
+        "CRLF_count": 1,
+        "LF_count": 1
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/accounts.py": {
+      "installed": {
+        "sha256": "def11a6f2433473bfae0e54ea4deffc6a0f9dabfb7e27d224f76713398f5aff8",
+        "CRLF_count": 223,
+        "LF_count": 223
+      },
+      "frozen_build_input": {
+        "sha256": "def11a6f2433473bfae0e54ea4deffc6a0f9dabfb7e27d224f76713398f5aff8",
+        "CRLF_count": 223,
+        "LF_count": 223
+      },
+      "committed_raw_Git": {
+        "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+        "CRLF_count": 0,
+        "LF_count": 223
+      },
+      "current_working": {
+        "sha256": "def11a6f2433473bfae0e54ea4deffc6a0f9dabfb7e27d224f76713398f5aff8",
+        "CRLF_count": 223,
+        "LF_count": 223
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/archive_custody.py": {
+      "installed": {
+        "sha256": "7548ff5d6f71b0d0bf5dd2097296ca7c6fd15695ed75550c5c5d7f04bb78e063",
+        "CRLF_count": 163,
+        "LF_count": 163
+      },
+      "frozen_build_input": {
+        "sha256": "7548ff5d6f71b0d0bf5dd2097296ca7c6fd15695ed75550c5c5d7f04bb78e063",
+        "CRLF_count": 163,
+        "LF_count": 163
+      },
+      "committed_raw_Git": {
+        "sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0",
+        "CRLF_count": 0,
+        "LF_count": 163
+      },
+      "current_working": {
+        "sha256": "7548ff5d6f71b0d0bf5dd2097296ca7c6fd15695ed75550c5c5d7f04bb78e063",
+        "CRLF_count": 163,
+        "LF_count": 163
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/bootstrap.py": {
+      "installed": {
+        "sha256": "fcd446f356acd0364253409a0730fc5787ffb4b1db36e5f1668fdbdb008c67dd",
+        "CRLF_count": 271,
+        "LF_count": 271
+      },
+      "frozen_build_input": {
+        "sha256": "fcd446f356acd0364253409a0730fc5787ffb4b1db36e5f1668fdbdb008c67dd",
+        "CRLF_count": 271,
+        "LF_count": 271
+      },
+      "committed_raw_Git": {
+        "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+        "CRLF_count": 0,
+        "LF_count": 271
+      },
+      "current_working": {
+        "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+        "CRLF_count": 0,
+        "LF_count": 271
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/configuration.py": {
+      "installed": {
+        "sha256": "f22a08e7b7928ec57d8e7024a945e679d8fef08f049835777769662d3885e280",
+        "CRLF_count": 373,
+        "LF_count": 373
+      },
+      "frozen_build_input": {
+        "sha256": "f22a08e7b7928ec57d8e7024a945e679d8fef08f049835777769662d3885e280",
+        "CRLF_count": 373,
+        "LF_count": 373
+      },
+      "committed_raw_Git": {
+        "sha256": "58bf7d01e1f68c8ef710675f96bb46c1bcadf734218982d0d01df4de725e2e16",
+        "CRLF_count": 0,
+        "LF_count": 373
+      },
+      "current_working": {
+        "sha256": "f22a08e7b7928ec57d8e7024a945e679d8fef08f049835777769662d3885e280",
+        "CRLF_count": 373,
+        "LF_count": 373
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/container_transport.py": {
+      "installed": {
+        "sha256": "0a3d29983ccea3be86f1bbcd6c06865a7ad982e6ad93d89237710609211429fc",
+        "CRLF_count": 129,
+        "LF_count": 129
+      },
+      "frozen_build_input": {
+        "sha256": "0a3d29983ccea3be86f1bbcd6c06865a7ad982e6ad93d89237710609211429fc",
+        "CRLF_count": 129,
+        "LF_count": 129
+      },
+      "committed_raw_Git": {
+        "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+        "CRLF_count": 0,
+        "LF_count": 129
+      },
+      "current_working": {
+        "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+        "CRLF_count": 0,
+        "LF_count": 129
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/diagnostic_history.py": {
+      "installed": {
+        "sha256": "aab1d71ddcbd5f14c25206edb9447185c505f778633842b4574175e17edb5d12",
+        "CRLF_count": 209,
+        "LF_count": 209
+      },
+      "frozen_build_input": {
+        "sha256": "aab1d71ddcbd5f14c25206edb9447185c505f778633842b4574175e17edb5d12",
+        "CRLF_count": 209,
+        "LF_count": 209
+      },
+      "committed_raw_Git": {
+        "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+        "CRLF_count": 0,
+        "LF_count": 209
+      },
+      "current_working": {
+        "sha256": "aab1d71ddcbd5f14c25206edb9447185c505f778633842b4574175e17edb5d12",
+        "CRLF_count": 209,
+        "LF_count": 209
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/diagnostics.py": {
+      "installed": {
+        "sha256": "3863c38c8dad24a796462b5cfcf66672247c0eb9722ba9f45f1ea9da55509076",
+        "CRLF_count": 281,
+        "LF_count": 281
+      },
+      "frozen_build_input": {
+        "sha256": "3863c38c8dad24a796462b5cfcf66672247c0eb9722ba9f45f1ea9da55509076",
+        "CRLF_count": 281,
+        "LF_count": 281
+      },
+      "committed_raw_Git": {
+        "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+        "CRLF_count": 0,
+        "LF_count": 281
+      },
+      "current_working": {
+        "sha256": "3863c38c8dad24a796462b5cfcf66672247c0eb9722ba9f45f1ea9da55509076",
+        "CRLF_count": 281,
+        "LF_count": 281
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/history_recovery.py": {
+      "installed": {
+        "sha256": "02b2440b1653bc43415fa1cdbe0a299ed6ffb5ba8a68062a21515d624f35558d",
+        "CRLF_count": 245,
+        "LF_count": 245
+      },
+      "frozen_build_input": {
+        "sha256": "02b2440b1653bc43415fa1cdbe0a299ed6ffb5ba8a68062a21515d624f35558d",
+        "CRLF_count": 245,
+        "LF_count": 245
+      },
+      "committed_raw_Git": {
+        "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+        "CRLF_count": 0,
+        "LF_count": 245
+      },
+      "current_working": {
+        "sha256": "02b2440b1653bc43415fa1cdbe0a299ed6ffb5ba8a68062a21515d624f35558d",
+        "CRLF_count": 245,
+        "LF_count": 245
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/integration.py": {
+      "installed": {
+        "sha256": "f06d80b2d88ab818f5e25a7f0e0f7e729d2f05047f8773ba380b2634f2f30284",
+        "CRLF_count": 239,
+        "LF_count": 239
+      },
+      "frozen_build_input": {
+        "sha256": "f06d80b2d88ab818f5e25a7f0e0f7e729d2f05047f8773ba380b2634f2f30284",
+        "CRLF_count": 239,
+        "LF_count": 239
+      },
+      "committed_raw_Git": {
+        "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+        "CRLF_count": 0,
+        "LF_count": 239
+      },
+      "current_working": {
+        "sha256": "f06d80b2d88ab818f5e25a7f0e0f7e729d2f05047f8773ba380b2634f2f30284",
+        "CRLF_count": 239,
+        "LF_count": 239
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/namespace_probe.py": {
+      "installed": {
+        "sha256": "ef015930bd0c056267a146f41ec0290524453e4ef6c7aa78d52a0e4f48c9f18a",
+        "CRLF_count": 326,
+        "LF_count": 326
+      },
+      "frozen_build_input": {
+        "sha256": "ef015930bd0c056267a146f41ec0290524453e4ef6c7aa78d52a0e4f48c9f18a",
+        "CRLF_count": 326,
+        "LF_count": 326
+      },
+      "committed_raw_Git": {
+        "sha256": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064",
+        "CRLF_count": 0,
+        "LF_count": 326
+      },
+      "current_working": {
+        "sha256": "ef015930bd0c056267a146f41ec0290524453e4ef6c7aa78d52a0e4f48c9f18a",
+        "CRLF_count": 326,
+        "LF_count": 326
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/namespace_worker.py": {
+      "installed": {
+        "sha256": "bbf8cc1add617e230d406116654021eba04e2a50c53f6fa3e1cc6c2506d57b16",
+        "CRLF_count": 309,
+        "LF_count": 309
+      },
+      "frozen_build_input": {
+        "sha256": "bbf8cc1add617e230d406116654021eba04e2a50c53f6fa3e1cc6c2506d57b16",
+        "CRLF_count": 309,
+        "LF_count": 309
+      },
+      "committed_raw_Git": {
+        "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+        "CRLF_count": 0,
+        "LF_count": 309
+      },
+      "current_working": {
+        "sha256": "bbf8cc1add617e230d406116654021eba04e2a50c53f6fa3e1cc6c2506d57b16",
+        "CRLF_count": 309,
+        "LF_count": 309
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/probe_broker.py": {
+      "installed": {
+        "sha256": "941262d497c60a150b6e838b7aad4473454e1a41d0e566ede59c3b9a2724b118",
+        "CRLF_count": 312,
+        "LF_count": 312
+      },
+      "frozen_build_input": {
+        "sha256": "941262d497c60a150b6e838b7aad4473454e1a41d0e566ede59c3b9a2724b118",
+        "CRLF_count": 312,
+        "LF_count": 312
+      },
+      "committed_raw_Git": {
+        "sha256": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+        "CRLF_count": 0,
+        "LF_count": 312
+      },
+      "current_working": {
+        "sha256": "941262d497c60a150b6e838b7aad4473454e1a41d0e566ede59c3b9a2724b118",
+        "CRLF_count": 312,
+        "LF_count": 312
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/probe_custody.py": {
+      "installed": {
+        "sha256": "8280c7bc3825f2d57b83e926ce8d0845889c275ed39b800a4c836e915e594ca0",
+        "CRLF_count": 96,
+        "LF_count": 96
+      },
+      "frozen_build_input": {
+        "sha256": "8280c7bc3825f2d57b83e926ce8d0845889c275ed39b800a4c836e915e594ca0",
+        "CRLF_count": 96,
+        "LF_count": 96
+      },
+      "committed_raw_Git": {
+        "sha256": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+        "CRLF_count": 0,
+        "LF_count": 96
+      },
+      "current_working": {
+        "sha256": "8280c7bc3825f2d57b83e926ce8d0845889c275ed39b800a4c836e915e594ca0",
+        "CRLF_count": 96,
+        "LF_count": 96
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/probe_service.py": {
+      "installed": {
+        "sha256": "6de6d0cbc21073126dd40e98f885eeda566347816725e8f8a4d807fcec968752",
+        "CRLF_count": 267,
+        "LF_count": 267
+      },
+      "frozen_build_input": {
+        "sha256": "6de6d0cbc21073126dd40e98f885eeda566347816725e8f8a4d807fcec968752",
+        "CRLF_count": 267,
+        "LF_count": 267
+      },
+      "committed_raw_Git": {
+        "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+        "CRLF_count": 0,
+        "LF_count": 267
+      },
+      "current_working": {
+        "sha256": "6de6d0cbc21073126dd40e98f885eeda566347816725e8f8a4d807fcec968752",
+        "CRLF_count": 267,
+        "LF_count": 267
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/probe_socket.py": {
+      "installed": {
+        "sha256": "e11b8d30f9bda91469f29243989605d0975e8abb406d84648ebfa181b6cb8e15",
+        "CRLF_count": 165,
+        "LF_count": 165
+      },
+      "frozen_build_input": {
+        "sha256": "e11b8d30f9bda91469f29243989605d0975e8abb406d84648ebfa181b6cb8e15",
+        "CRLF_count": 165,
+        "LF_count": 165
+      },
+      "committed_raw_Git": {
+        "sha256": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+        "CRLF_count": 0,
+        "LF_count": 165
+      },
+      "current_working": {
+        "sha256": "e11b8d30f9bda91469f29243989605d0975e8abb406d84648ebfa181b6cb8e15",
+        "CRLF_count": 165,
+        "LF_count": 165
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/probe_supervisor.py": {
+      "installed": {
+        "sha256": "ca0d3fe226c0bb290fcba0b2046c64025b22800d8eefedd493474bf35c7420a0",
+        "CRLF_count": 355,
+        "LF_count": 355
+      },
+      "frozen_build_input": {
+        "sha256": "ca0d3fe226c0bb290fcba0b2046c64025b22800d8eefedd493474bf35c7420a0",
+        "CRLF_count": 355,
+        "LF_count": 355
+      },
+      "committed_raw_Git": {
+        "sha256": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9",
+        "CRLF_count": 0,
+        "LF_count": 355
+      },
+      "current_working": {
+        "sha256": "ca0d3fe226c0bb290fcba0b2046c64025b22800d8eefedd493474bf35c7420a0",
+        "CRLF_count": 355,
+        "LF_count": 355
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/profile_library.py": {
+      "installed": {
+        "sha256": "1d26308066f29961a94e575557a9f63d454f2c56d6c18cadd59d181ebb8919a4",
+        "CRLF_count": 266,
+        "LF_count": 266
+      },
+      "frozen_build_input": {
+        "sha256": "1d26308066f29961a94e575557a9f63d454f2c56d6c18cadd59d181ebb8919a4",
+        "CRLF_count": 266,
+        "LF_count": 266
+      },
+      "committed_raw_Git": {
+        "sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+        "CRLF_count": 0,
+        "LF_count": 266
+      },
+      "current_working": {
+        "sha256": "1d26308066f29961a94e575557a9f63d454f2c56d6c18cadd59d181ebb8919a4",
+        "CRLF_count": 266,
+        "LF_count": 266
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/qualification.py": {
+      "installed": {
+        "sha256": "cf43090dcd17caf126480908678680ea764b5ec41ee1e1917a573cd611e2f24d",
+        "CRLF_count": 341,
+        "LF_count": 341
+      },
+      "frozen_build_input": {
+        "sha256": "cf43090dcd17caf126480908678680ea764b5ec41ee1e1917a573cd611e2f24d",
+        "CRLF_count": 341,
+        "LF_count": 341
+      },
+      "committed_raw_Git": {
+        "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+        "CRLF_count": 0,
+        "LF_count": 341
+      },
+      "current_working": {
+        "sha256": "cf43090dcd17caf126480908678680ea764b5ec41ee1e1917a573cd611e2f24d",
+        "CRLF_count": 341,
+        "LF_count": 341
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/runtime_adapter.py": {
+      "installed": {
+        "sha256": "535209adfaaf1015071c2df03e15e278342e4b1ff1b3a1d5219cb86d74d5006b",
+        "CRLF_count": 165,
+        "LF_count": 165
+      },
+      "frozen_build_input": {
+        "sha256": "535209adfaaf1015071c2df03e15e278342e4b1ff1b3a1d5219cb86d74d5006b",
+        "CRLF_count": 165,
+        "LF_count": 165
+      },
+      "committed_raw_Git": {
+        "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f",
+        "CRLF_count": 0,
+        "LF_count": 165
+      },
+      "current_working": {
+        "sha256": "535209adfaaf1015071c2df03e15e278342e4b1ff1b3a1d5219cb86d74d5006b",
+        "CRLF_count": 165,
+        "LF_count": 165
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/server.py": {
+      "installed": {
+        "sha256": "c5289849e005497ed7786f34f3a5fce12353e7e1e64674c19bf78c6463805d83",
+        "CRLF_count": 533,
+        "LF_count": 533
+      },
+      "frozen_build_input": {
+        "sha256": "c5289849e005497ed7786f34f3a5fce12353e7e1e64674c19bf78c6463805d83",
+        "CRLF_count": 533,
+        "LF_count": 533
+      },
+      "committed_raw_Git": {
+        "sha256": "8537d268103957b1dfa506ec5cf0caa785c0d6d5ad30aac86092bd09c1cb7ad7",
+        "CRLF_count": 0,
+        "LF_count": 533
+      },
+      "current_working": {
+        "sha256": "c5289849e005497ed7786f34f3a5fce12353e7e1e64674c19bf78c6463805d83",
+        "CRLF_count": 533,
+        "LF_count": 533
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/service_control.py": {
+      "installed": {
+        "sha256": "59c5d53597a6c2ac52df98e43f409ddef30c6ec1da8eac4eca42622ca095281d",
+        "CRLF_count": 406,
+        "LF_count": 406
+      },
+      "frozen_build_input": {
+        "sha256": "59c5d53597a6c2ac52df98e43f409ddef30c6ec1da8eac4eca42622ca095281d",
+        "CRLF_count": 406,
+        "LF_count": 406
+      },
+      "committed_raw_Git": {
+        "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+        "CRLF_count": 0,
+        "LF_count": 406
+      },
+      "current_working": {
+        "sha256": "59c5d53597a6c2ac52df98e43f409ddef30c6ec1da8eac4eca42622ca095281d",
+        "CRLF_count": 406,
+        "LF_count": 406
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/management/service_packaging.py": {
+      "installed": {
+        "sha256": "630efa24e4208677be6ce970f2be1aaa8e2115414255927b6d2c6e587fa560bd",
+        "CRLF_count": 326,
+        "LF_count": 326
+      },
+      "frozen_build_input": {
+        "sha256": "630efa24e4208677be6ce970f2be1aaa8e2115414255927b6d2c6e587fa560bd",
+        "CRLF_count": 326,
+        "LF_count": 326
+      },
+      "committed_raw_Git": {
+        "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+        "CRLF_count": 0,
+        "LF_count": 326
+      },
+      "current_working": {
+        "sha256": "630efa24e4208677be6ce970f2be1aaa8e2115414255927b6d2c6e587fa560bd",
+        "CRLF_count": 326,
+        "LF_count": 326
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/observability/__init__.py": {
+      "installed": {
+        "sha256": "a26d829c08408a9745c346e5b08f071c78858e2a99688caaff3f82ec2d0f3f8e",
+        "CRLF_count": 5,
+        "LF_count": 5
+      },
+      "frozen_build_input": {
+        "sha256": "a26d829c08408a9745c346e5b08f071c78858e2a99688caaff3f82ec2d0f3f8e",
+        "CRLF_count": 5,
+        "LF_count": 5
+      },
+      "committed_raw_Git": {
+        "sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906",
+        "CRLF_count": 0,
+        "LF_count": 5
+      },
+      "current_working": {
+        "sha256": "a26d829c08408a9745c346e5b08f071c78858e2a99688caaff3f82ec2d0f3f8e",
+        "CRLF_count": 5,
+        "LF_count": 5
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/observability/metrics_server.py": {
+      "installed": {
+        "sha256": "be80972d2dc187bfe0d9c98d1d123444764d346bc1840241393bd01346cd6796",
+        "CRLF_count": 63,
+        "LF_count": 63
+      },
+      "frozen_build_input": {
+        "sha256": "be80972d2dc187bfe0d9c98d1d123444764d346bc1840241393bd01346cd6796",
+        "CRLF_count": 63,
+        "LF_count": 63
+      },
+      "committed_raw_Git": {
+        "sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c",
+        "CRLF_count": 0,
+        "LF_count": 63
+      },
+      "current_working": {
+        "sha256": "be80972d2dc187bfe0d9c98d1d123444764d346bc1840241393bd01346cd6796",
+        "CRLF_count": 63,
+        "LF_count": 63
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/observability/prometheus.py": {
+      "installed": {
+        "sha256": "d0b31bfb86b12a0278c02f434b5beb6e9813dcfc6cc3f75d6a6b61d251a15841",
+        "CRLF_count": 95,
+        "LF_count": 95
+      },
+      "frozen_build_input": {
+        "sha256": "d0b31bfb86b12a0278c02f434b5beb6e9813dcfc6cc3f75d6a6b61d251a15841",
+        "CRLF_count": 95,
+        "LF_count": 95
+      },
+      "committed_raw_Git": {
+        "sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532",
+        "CRLF_count": 0,
+        "LF_count": 95
+      },
+      "current_working": {
+        "sha256": "d0b31bfb86b12a0278c02f434b5beb6e9813dcfc6cc3f75d6a6b61d251a15841",
+        "CRLF_count": 95,
+        "LF_count": 95
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/proxy/__init__.py": {
+      "installed": {
+        "sha256": "07e7e0eb7c6da3458e63e052623e729600985b0e12fc513f3edb34b9d26c31ee",
+        "CRLF_count": 2,
+        "LF_count": 2
+      },
+      "frozen_build_input": {
+        "sha256": "07e7e0eb7c6da3458e63e052623e729600985b0e12fc513f3edb34b9d26c31ee",
+        "CRLF_count": 2,
+        "LF_count": 2
+      },
+      "committed_raw_Git": {
+        "sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf",
+        "CRLF_count": 0,
+        "LF_count": 2
+      },
+      "current_working": {
+        "sha256": "07e7e0eb7c6da3458e63e052623e729600985b0e12fc513f3edb34b9d26c31ee",
+        "CRLF_count": 2,
+        "LF_count": 2
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/proxy/proxy_controller.py": {
+      "installed": {
+        "sha256": "8db791c00c397159be580bc37dc2105a3679649bc5a2ec3ed7c665a6fddfcb39",
+        "CRLF_count": 506,
+        "LF_count": 506
+      },
+      "frozen_build_input": {
+        "sha256": "8db791c00c397159be580bc37dc2105a3679649bc5a2ec3ed7c665a6fddfcb39",
+        "CRLF_count": 506,
+        "LF_count": 506
+      },
+      "committed_raw_Git": {
+        "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208",
+        "CRLF_count": 0,
+        "LF_count": 506
+      },
+      "current_working": {
+        "sha256": "8db791c00c397159be580bc37dc2105a3679649bc5a2ec3ed7c665a6fddfcb39",
+        "CRLF_count": 506,
+        "LF_count": 506
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/proxy/proxy_executor.py": {
+      "installed": {
+        "sha256": "46590e2444b5c320e6bf76f623e1e7595237186fc381e967a60f69ba96ce45c4",
+        "CRLF_count": 55,
+        "LF_count": 55
+      },
+      "frozen_build_input": {
+        "sha256": "46590e2444b5c320e6bf76f623e1e7595237186fc381e967a60f69ba96ce45c4",
+        "CRLF_count": 55,
+        "LF_count": 55
+      },
+      "committed_raw_Git": {
+        "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea",
+        "CRLF_count": 0,
+        "LF_count": 55
+      },
+      "current_working": {
+        "sha256": "46590e2444b5c320e6bf76f623e1e7595237186fc381e967a60f69ba96ce45c4",
+        "CRLF_count": 55,
+        "LF_count": 55
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/proxy/proxy_listener.py": {
+      "installed": {
+        "sha256": "bb32f9800e535a5d27a364790cf854c7a46f0f0fdafd5f6a67c1e71d9b6caed7",
+        "CRLF_count": 794,
+        "LF_count": 794
+      },
+      "frozen_build_input": {
+        "sha256": "bb32f9800e535a5d27a364790cf854c7a46f0f0fdafd5f6a67c1e71d9b6caed7",
+        "CRLF_count": 794,
+        "LF_count": 794
+      },
+      "committed_raw_Git": {
+        "sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3",
+        "CRLF_count": 0,
+        "LF_count": 794
+      },
+      "current_working": {
+        "sha256": "bb32f9800e535a5d27a364790cf854c7a46f0f0fdafd5f6a67c1e71d9b6caed7",
+        "CRLF_count": 794,
+        "LF_count": 794
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/runtime.py": {
+      "installed": {
+        "sha256": "b30857329e7e3e82cdcf530959aa99ca6e728f50465d21045a961cd1a36e85dc",
+        "CRLF_count": 772,
+        "LF_count": 772
+      },
+      "frozen_build_input": {
+        "sha256": "b30857329e7e3e82cdcf530959aa99ca6e728f50465d21045a961cd1a36e85dc",
+        "CRLF_count": 772,
+        "LF_count": 772
+      },
+      "committed_raw_Git": {
+        "sha256": "5a61d25a8a8db04b65d418b17770049740b6bf7857891bfe9d590eda51578db4",
+        "CRLF_count": 0,
+        "LF_count": 772
+      },
+      "current_working": {
+        "sha256": "b30857329e7e3e82cdcf530959aa99ca6e728f50465d21045a961cd1a36e85dc",
+        "CRLF_count": 772,
+        "LF_count": 772
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/runtime_config.py": {
+      "installed": {
+        "sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+        "CRLF_count": 507,
+        "LF_count": 507
+      },
+      "frozen_build_input": {
+        "sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+        "CRLF_count": 507,
+        "LF_count": 507
+      },
+      "committed_raw_Git": {
+        "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+        "CRLF_count": 0,
+        "LF_count": 507
+      },
+      "current_working": {
+        "sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+        "CRLF_count": 507,
+        "LF_count": 507
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/runtime_service.py": {
+      "installed": {
+        "sha256": "50e98ecf472f502e4391fa13d151077c8ed1361af16f8417363d7370b863e44d",
+        "CRLF_count": 32,
+        "LF_count": 32
+      },
+      "frozen_build_input": {
+        "sha256": "50e98ecf472f502e4391fa13d151077c8ed1361af16f8417363d7370b863e44d",
+        "CRLF_count": 32,
+        "LF_count": 32
+      },
+      "committed_raw_Git": {
+        "sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a",
+        "CRLF_count": 0,
+        "LF_count": 32
+      },
+      "current_working": {
+        "sha256": "50e98ecf472f502e4391fa13d151077c8ed1361af16f8417363d7370b863e44d",
+        "CRLF_count": 32,
+        "LF_count": 32
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/testing_cli.py": {
+      "installed": {
+        "sha256": "d1a7080d15cb05f50385d767899c9e79b2a51fe8c8102d2c6f565a04325256f4",
+        "CRLF_count": 561,
+        "LF_count": 561
+      },
+      "frozen_build_input": {
+        "sha256": "d1a7080d15cb05f50385d767899c9e79b2a51fe8c8102d2c6f565a04325256f4",
+        "CRLF_count": 561,
+        "LF_count": 561
+      },
+      "committed_raw_Git": {
+        "sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee",
+        "CRLF_count": 0,
+        "LF_count": 561
+      },
+      "current_working": {
+        "sha256": "d1a7080d15cb05f50385d767899c9e79b2a51fe8c8102d2c6f565a04325256f4",
+        "CRLF_count": 561,
+        "LF_count": 561
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/tracers/__init__.py": {
+      "installed": {
+        "sha256": "9b1b6e4e94459d32191d54ebd591919a63097b99c0c01641cdc75daf0aa7ab7a",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "frozen_build_input": {
+        "sha256": "9b1b6e4e94459d32191d54ebd591919a63097b99c0c01641cdc75daf0aa7ab7a",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "committed_raw_Git": {
+        "sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2",
+        "CRLF_count": 0,
+        "LF_count": 3
+      },
+      "current_working": {
+        "sha256": "9b1b6e4e94459d32191d54ebd591919a63097b99c0c01641cdc75daf0aa7ab7a",
+        "CRLF_count": 3,
+        "LF_count": 3
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/tracers/base_tracer.py": {
+      "installed": {
+        "sha256": "007cc5248bdf54ee89e62370fd1c9c5b6c3b18b8a81520cf83c0abb71537707d",
+        "CRLF_count": 104,
+        "LF_count": 104
+      },
+      "frozen_build_input": {
+        "sha256": "007cc5248bdf54ee89e62370fd1c9c5b6c3b18b8a81520cf83c0abb71537707d",
+        "CRLF_count": 104,
+        "LF_count": 104
+      },
+      "committed_raw_Git": {
+        "sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457",
+        "CRLF_count": 0,
+        "LF_count": 104
+      },
+      "current_working": {
+        "sha256": "007cc5248bdf54ee89e62370fd1c9c5b6c3b18b8a81520cf83c0abb71537707d",
+        "CRLF_count": 104,
+        "LF_count": 104
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/tracers/connection_tracer.py": {
+      "installed": {
+        "sha256": "349afeca8ed542a9a55184af8b02432d4125559adf9e78c1915263ef3d9a0530",
+        "CRLF_count": 123,
+        "LF_count": 123
+      },
+      "frozen_build_input": {
+        "sha256": "349afeca8ed542a9a55184af8b02432d4125559adf9e78c1915263ef3d9a0530",
+        "CRLF_count": 123,
+        "LF_count": 123
+      },
+      "committed_raw_Git": {
+        "sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f",
+        "CRLF_count": 0,
+        "LF_count": 123
+      },
+      "current_working": {
+        "sha256": "349afeca8ed542a9a55184af8b02432d4125559adf9e78c1915263ef3d9a0530",
+        "CRLF_count": 123,
+        "LF_count": 123
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/tracers/transaction_tracer.py": {
+      "installed": {
+        "sha256": "95331338bd4cfc4efe369e5e4850dc1ad8cdb69a444fe6df07f8a239a9a64c01",
+        "CRLF_count": 107,
+        "LF_count": 107
+      },
+      "frozen_build_input": {
+        "sha256": "95331338bd4cfc4efe369e5e4850dc1ad8cdb69a444fe6df07f8a239a9a64c01",
+        "CRLF_count": 107,
+        "LF_count": 107
+      },
+      "committed_raw_Git": {
+        "sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988",
+        "CRLF_count": 0,
+        "LF_count": 107
+      },
+      "current_working": {
+        "sha256": "95331338bd4cfc4efe369e5e4850dc1ad8cdb69a444fe6df07f8a239a9a64c01",
+        "CRLF_count": 107,
+        "LF_count": 107
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/__init__.py": {
+      "installed": {
+        "sha256": "5e239a0217b34c1eaff5460f7fa8148767a05a14f2cef0a942f7e5d4afb3aaa3",
+        "CRLF_count": 18,
+        "LF_count": 18
+      },
+      "frozen_build_input": {
+        "sha256": "5e239a0217b34c1eaff5460f7fa8148767a05a14f2cef0a942f7e5d4afb3aaa3",
+        "CRLF_count": 18,
+        "LF_count": 18
+      },
+      "committed_raw_Git": {
+        "sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e",
+        "CRLF_count": 0,
+        "LF_count": 18
+      },
+      "current_working": {
+        "sha256": "5e239a0217b34c1eaff5460f7fa8148767a05a14f2cef0a942f7e5d4afb3aaa3",
+        "CRLF_count": 18,
+        "LF_count": 18
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/config_tools.py": {
+      "installed": {
+        "sha256": "0eac8cb6d0a74d2f30449c4a1ac93718947a391f756cbf03cd01db02e4e75393",
+        "CRLF_count": 354,
+        "LF_count": 354
+      },
+      "frozen_build_input": {
+        "sha256": "0eac8cb6d0a74d2f30449c4a1ac93718947a391f756cbf03cd01db02e4e75393",
+        "CRLF_count": 354,
+        "LF_count": 354
+      },
+      "committed_raw_Git": {
+        "sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306",
+        "CRLF_count": 0,
+        "LF_count": 354
+      },
+      "current_working": {
+        "sha256": "0eac8cb6d0a74d2f30449c4a1ac93718947a391f756cbf03cd01db02e4e75393",
+        "CRLF_count": 354,
+        "LF_count": 354
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/credentials_store.py": {
+      "installed": {
+        "sha256": "070eaaf0404b87a59162db540e85bfb7e538828fbe5c5c887a9ce671d760c56f",
+        "CRLF_count": 56,
+        "LF_count": 56
+      },
+      "frozen_build_input": {
+        "sha256": "070eaaf0404b87a59162db540e85bfb7e538828fbe5c5c887a9ce671d760c56f",
+        "CRLF_count": 56,
+        "LF_count": 56
+      },
+      "committed_raw_Git": {
+        "sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2",
+        "CRLF_count": 0,
+        "LF_count": 56
+      },
+      "current_working": {
+        "sha256": "070eaaf0404b87a59162db540e85bfb7e538828fbe5c5c887a9ce671d760c56f",
+        "CRLF_count": 56,
+        "LF_count": 56
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/endpoint_selection.py": {
+      "installed": {
+        "sha256": "8abfdec521923e9a44d5703a0f62255d640a74aa83c34a0ea3f8a14fb8f371e3",
+        "CRLF_count": 57,
+        "LF_count": 57
+      },
+      "frozen_build_input": {
+        "sha256": "8abfdec521923e9a44d5703a0f62255d640a74aa83c34a0ea3f8a14fb8f371e3",
+        "CRLF_count": 57,
+        "LF_count": 57
+      },
+      "committed_raw_Git": {
+        "sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c",
+        "CRLF_count": 0,
+        "LF_count": 57
+      },
+      "current_working": {
+        "sha256": "8abfdec521923e9a44d5703a0f62255d640a74aa83c34a0ea3f8a14fb8f371e3",
+        "CRLF_count": 57,
+        "LF_count": 57
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/logger.py": {
+      "installed": {
+        "sha256": "0f3464cadeba594c004e067fd2a07aee048a5963626e5f912c324a5b5e12cc14",
+        "CRLF_count": 162,
+        "LF_count": 162
+      },
+      "frozen_build_input": {
+        "sha256": "0f3464cadeba594c004e067fd2a07aee048a5963626e5f912c324a5b5e12cc14",
+        "CRLF_count": 162,
+        "LF_count": 162
+      },
+      "committed_raw_Git": {
+        "sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+        "CRLF_count": 0,
+        "LF_count": 162
+      },
+      "current_working": {
+        "sha256": "0f3464cadeba594c004e067fd2a07aee048a5963626e5f912c324a5b5e12cc14",
+        "CRLF_count": 162,
+        "LF_count": 162
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/profile_inventory.py": {
+      "installed": {
+        "sha256": "ef84ae118e8aae8f2051e3c15b2fcf38a82e0b127f3ed4302456df6ceb1c5b60",
+        "CRLF_count": 345,
+        "LF_count": 345
+      },
+      "frozen_build_input": {
+        "sha256": "ef84ae118e8aae8f2051e3c15b2fcf38a82e0b127f3ed4302456df6ceb1c5b60",
+        "CRLF_count": 345,
+        "LF_count": 345
+      },
+      "committed_raw_Git": {
+        "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+        "CRLF_count": 0,
+        "LF_count": 345
+      },
+      "current_working": {
+        "sha256": "ef84ae118e8aae8f2051e3c15b2fcf38a82e0b127f3ed4302456df6ceb1c5b60",
+        "CRLF_count": 345,
+        "LF_count": 345
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/secret_tools.py": {
+      "installed": {
+        "sha256": "f0b665c501f053ec9e2b0d5285ec88c53aeea104ab99ebbc228975949feb6d81",
+        "CRLF_count": 51,
+        "LF_count": 51
+      },
+      "frozen_build_input": {
+        "sha256": "f0b665c501f053ec9e2b0d5285ec88c53aeea104ab99ebbc228975949feb6d81",
+        "CRLF_count": 51,
+        "LF_count": 51
+      },
+      "committed_raw_Git": {
+        "sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8",
+        "CRLF_count": 0,
+        "LF_count": 51
+      },
+      "current_working": {
+        "sha256": "f0b665c501f053ec9e2b0d5285ec88c53aeea104ab99ebbc228975949feb6d81",
+        "CRLF_count": 51,
+        "LF_count": 51
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/secrets.py": {
+      "installed": {
+        "sha256": "cf521a34a295c336441199c9c4997ee033e2d1557542e14bb78cd78ec40b8737",
+        "CRLF_count": 42,
+        "LF_count": 42
+      },
+      "frozen_build_input": {
+        "sha256": "cf521a34a295c336441199c9c4997ee033e2d1557542e14bb78cd78ec40b8737",
+        "CRLF_count": 42,
+        "LF_count": 42
+      },
+      "committed_raw_Git": {
+        "sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb",
+        "CRLF_count": 0,
+        "LF_count": 42
+      },
+      "current_working": {
+        "sha256": "cf521a34a295c336441199c9c4997ee033e2d1557542e14bb78cd78ec40b8737",
+        "CRLF_count": 42,
+        "LF_count": 42
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/vpn_populator.py": {
+      "installed": {
+        "sha256": "765f217436895d8bf94ed6359241ff9c4221a68dbf1ccc2894b32ede29dc9cee",
+        "CRLF_count": 216,
+        "LF_count": 216
+      },
+      "frozen_build_input": {
+        "sha256": "765f217436895d8bf94ed6359241ff9c4221a68dbf1ccc2894b32ede29dc9cee",
+        "CRLF_count": 216,
+        "LF_count": 216
+      },
+      "committed_raw_Git": {
+        "sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2",
+        "CRLF_count": 0,
+        "LF_count": 216
+      },
+      "current_working": {
+        "sha256": "765f217436895d8bf94ed6359241ff9c4221a68dbf1ccc2894b32ede29dc9cee",
+        "CRLF_count": 216,
+        "LF_count": 216
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utilities/vpn_registry.py": {
+      "installed": {
+        "sha256": "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+        "CRLF_count": 508,
+        "LF_count": 508
+      },
+      "frozen_build_input": {
+        "sha256": "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+        "CRLF_count": 508,
+        "LF_count": 508
+      },
+      "committed_raw_Git": {
+        "sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+        "CRLF_count": 0,
+        "LF_count": 508
+      },
+      "current_working": {
+        "sha256": "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+        "CRLF_count": 508,
+        "LF_count": 508
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/__init__.py": {
+      "installed": {
+        "sha256": "17a92b0174de56df3130f705ab2e0ee8c858b90708df269ba24b362b74b2857f",
+        "CRLF_count": 14,
+        "LF_count": 14
+      },
+      "frozen_build_input": {
+        "sha256": "17a92b0174de56df3130f705ab2e0ee8c858b90708df269ba24b362b74b2857f",
+        "CRLF_count": 14,
+        "LF_count": 14
+      },
+      "committed_raw_Git": {
+        "sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69",
+        "CRLF_count": 0,
+        "LF_count": 14
+      },
+      "current_working": {
+        "sha256": "17a92b0174de56df3130f705ab2e0ee8c858b90708df269ba24b362b74b2857f",
+        "CRLF_count": 14,
+        "LF_count": 14
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/async_tools.py": {
+      "installed": {
+        "sha256": "2b8346db8a37f3697037ec00d8da320210a8afd6bd29dc08b137b62501f0b85b",
+        "CRLF_count": 228,
+        "LF_count": 228
+      },
+      "frozen_build_input": {
+        "sha256": "2b8346db8a37f3697037ec00d8da320210a8afd6bd29dc08b137b62501f0b85b",
+        "CRLF_count": 228,
+        "LF_count": 228
+      },
+      "committed_raw_Git": {
+        "sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278",
+        "CRLF_count": 0,
+        "LF_count": 228
+      },
+      "current_working": {
+        "sha256": "2b8346db8a37f3697037ec00d8da320210a8afd6bd29dc08b137b62501f0b85b",
+        "CRLF_count": 228,
+        "LF_count": 228
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/credentials_store.py": {
+      "installed": {
+        "sha256": "fbdd88094da613fb1a018c1c84308816f268116c2f46804d738a4fa79495dc94",
+        "CRLF_count": 16,
+        "LF_count": 16
+      },
+      "frozen_build_input": {
+        "sha256": "fbdd88094da613fb1a018c1c84308816f268116c2f46804d738a4fa79495dc94",
+        "CRLF_count": 16,
+        "LF_count": 16
+      },
+      "committed_raw_Git": {
+        "sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a",
+        "CRLF_count": 0,
+        "LF_count": 16
+      },
+      "current_working": {
+        "sha256": "fbdd88094da613fb1a018c1c84308816f268116c2f46804d738a4fa79495dc94",
+        "CRLF_count": 16,
+        "LF_count": 16
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/policies.py": {
+      "installed": {
+        "sha256": "50da1632814e04ba36bf8c921f67a03fa03a2ecdd60a892faf7d206149ab0db8",
+        "CRLF_count": 14,
+        "LF_count": 14
+      },
+      "frozen_build_input": {
+        "sha256": "50da1632814e04ba36bf8c921f67a03fa03a2ecdd60a892faf7d206149ab0db8",
+        "CRLF_count": 14,
+        "LF_count": 14
+      },
+      "committed_raw_Git": {
+        "sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e",
+        "CRLF_count": 0,
+        "LF_count": 14
+      },
+      "current_working": {
+        "sha256": "50da1632814e04ba36bf8c921f67a03fa03a2ecdd60a892faf7d206149ab0db8",
+        "CRLF_count": 14,
+        "LF_count": 14
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/structured_error.py": {
+      "installed": {
+        "sha256": "711d62b10cfe5cdecdaec27b1391f99a7a4f8921a593b1ccd13b17070aef1135",
+        "CRLF_count": 80,
+        "LF_count": 80
+      },
+      "frozen_build_input": {
+        "sha256": "711d62b10cfe5cdecdaec27b1391f99a7a4f8921a593b1ccd13b17070aef1135",
+        "CRLF_count": 80,
+        "LF_count": 80
+      },
+      "committed_raw_Git": {
+        "sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a",
+        "CRLF_count": 0,
+        "LF_count": 80
+      },
+      "current_working": {
+        "sha256": "711d62b10cfe5cdecdaec27b1391f99a7a4f8921a593b1ccd13b17070aef1135",
+        "CRLF_count": 80,
+        "LF_count": 80
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/vpn_populator.py": {
+      "installed": {
+        "sha256": "a9f9e83bb5bfeac9fa6d19c3f4ab7295670064636652e9ebb63e6274822b88a0",
+        "CRLF_count": 70,
+        "LF_count": 70
+      },
+      "frozen_build_input": {
+        "sha256": "a9f9e83bb5bfeac9fa6d19c3f4ab7295670064636652e9ebb63e6274822b88a0",
+        "CRLF_count": 70,
+        "LF_count": 70
+      },
+      "committed_raw_Git": {
+        "sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f",
+        "CRLF_count": 0,
+        "LF_count": 70
+      },
+      "current_working": {
+        "sha256": "a9f9e83bb5bfeac9fa6d19c3f4ab7295670064636652e9ebb63e6274822b88a0",
+        "CRLF_count": 70,
+        "LF_count": 70
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/vpn_registry.py": {
+      "installed": {
+        "sha256": "f92e217ee665a714d29628f4d6628fcde429f71be57a02f1116017b7850e571c",
+        "CRLF_count": 103,
+        "LF_count": 103
+      },
+      "frozen_build_input": {
+        "sha256": "f92e217ee665a714d29628f4d6628fcde429f71be57a02f1116017b7850e571c",
+        "CRLF_count": 103,
+        "LF_count": 103
+      },
+      "committed_raw_Git": {
+        "sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259",
+        "CRLF_count": 0,
+        "LF_count": 103
+      },
+      "current_working": {
+        "sha256": "f92e217ee665a714d29628f4d6628fcde429f71be57a02f1116017b7850e571c",
+        "CRLF_count": 103,
+        "LF_count": 103
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/utils/vpn_scoring.py": {
+      "installed": {
+        "sha256": "95ea8b5e52f9d871668314ad8c59c750390afdbfc7df60f4a132c1763edb1ef5",
+        "CRLF_count": 33,
+        "LF_count": 33
+      },
+      "frozen_build_input": {
+        "sha256": "95ea8b5e52f9d871668314ad8c59c750390afdbfc7df60f4a132c1763edb1ef5",
+        "CRLF_count": 33,
+        "LF_count": 33
+      },
+      "committed_raw_Git": {
+        "sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab",
+        "CRLF_count": 0,
+        "LF_count": 33
+      },
+      "current_working": {
+        "sha256": "95ea8b5e52f9d871668314ad8c59c750390afdbfc7df60f4a132c1763edb1ef5",
+        "CRLF_count": 33,
+        "LF_count": 33
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/vpn_loader.py": {
+      "installed": {
+        "sha256": "d3819b83300ef85f122f13643460861b53fe62a5c3b74a213ec3179be0717526",
+        "CRLF_count": 42,
+        "LF_count": 42
+      },
+      "frozen_build_input": {
+        "sha256": "d3819b83300ef85f122f13643460861b53fe62a5c3b74a213ec3179be0717526",
+        "CRLF_count": 42,
+        "LF_count": 42
+      },
+      "committed_raw_Git": {
+        "sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0",
+        "CRLF_count": 0,
+        "LF_count": 42
+      },
+      "current_working": {
+        "sha256": "d3819b83300ef85f122f13643460861b53fe62a5c3b74a213ec3179be0717526",
+        "CRLF_count": 42,
+        "LF_count": 42
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/wrappers/__init__.py": {
+      "installed": {
+        "sha256": "4deabbc1ddb9333ba24eefe080238dd30920de56ca80b179f262726401d0df51",
+        "CRLF_count": 4,
+        "LF_count": 4
+      },
+      "frozen_build_input": {
+        "sha256": "4deabbc1ddb9333ba24eefe080238dd30920de56ca80b179f262726401d0df51",
+        "CRLF_count": 4,
+        "LF_count": 4
+      },
+      "committed_raw_Git": {
+        "sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1",
+        "CRLF_count": 0,
+        "LF_count": 4
+      },
+      "current_working": {
+        "sha256": "4deabbc1ddb9333ba24eefe080238dd30920de56ca80b179f262726401d0df51",
+        "CRLF_count": 4,
+        "LF_count": 4
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/wrappers/base_wrapper.py": {
+      "installed": {
+        "sha256": "4583f96c4ae85e0114466dbeeadbd6ea457ad86f664161d1118ce1f11aec4575",
+        "CRLF_count": 74,
+        "LF_count": 74
+      },
+      "frozen_build_input": {
+        "sha256": "4583f96c4ae85e0114466dbeeadbd6ea457ad86f664161d1118ce1f11aec4575",
+        "CRLF_count": 74,
+        "LF_count": 74
+      },
+      "committed_raw_Git": {
+        "sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad",
+        "CRLF_count": 0,
+        "LF_count": 74
+      },
+      "current_working": {
+        "sha256": "4583f96c4ae85e0114466dbeeadbd6ea457ad86f664161d1118ce1f11aec4575",
+        "CRLF_count": 74,
+        "LF_count": 74
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/wrappers/http_wrapper.py": {
+      "installed": {
+        "sha256": "a5a2bf3a28f93ed63569a477eebf1b2557c5d8f9ccbd45b953525ee77ac5d3e7",
+        "CRLF_count": 61,
+        "LF_count": 61
+      },
+      "frozen_build_input": {
+        "sha256": "a5a2bf3a28f93ed63569a477eebf1b2557c5d8f9ccbd45b953525ee77ac5d3e7",
+        "CRLF_count": 61,
+        "LF_count": 61
+      },
+      "committed_raw_Git": {
+        "sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30",
+        "CRLF_count": 0,
+        "LF_count": 61
+      },
+      "current_working": {
+        "sha256": "a5a2bf3a28f93ed63569a477eebf1b2557c5d8f9ccbd45b953525ee77ac5d3e7",
+        "CRLF_count": 61,
+        "LF_count": 61
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    },
+    "src/nexus/wrappers/https_wrapper.py": {
+      "installed": {
+        "sha256": "3e29cbe702c6ca55a72a1f582e261b0c7e36d241557be73f5461ac20fcdeb007",
+        "CRLF_count": 17,
+        "LF_count": 17
+      },
+      "frozen_build_input": {
+        "sha256": "3e29cbe702c6ca55a72a1f582e261b0c7e36d241557be73f5461ac20fcdeb007",
+        "CRLF_count": 17,
+        "LF_count": 17
+      },
+      "committed_raw_Git": {
+        "sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584",
+        "CRLF_count": 0,
+        "LF_count": 17
+      },
+      "current_working": {
+        "sha256": "3e29cbe702c6ca55a72a1f582e261b0c7e36d241557be73f5461ac20fcdeb007",
+        "CRLF_count": 17,
+        "LF_count": 17
+      },
+      "installed_equals_frozen_build_input": true,
+      "installed_equals_raw_Git": false,
+      "frozen_LF_normalized_equals_raw_Git": true
+    }
+  }
+}
