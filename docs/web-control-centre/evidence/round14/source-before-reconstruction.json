@@ -1,0 +1,14 @@
+{
+  "scope": "reconstruct original failed candidate only in disposable source; no execution here",
+  "current_source_sha256": {
+    "src/nexus/management/probe_broker.py": "48db84d04fec8db45756bb8b24d0568ba295a3808308028191d37c73da8ffd50",
+    "src/nexus/management/probe_socket.py": "0f8f1b82162f89afe247b855a3abd62c2427bd7eeb4f604c71fe80f96bb4ba10"
+  },
+  "before_source_sha256": {
+    "src/nexus/management/probe_broker.py": "d344b0021679da44da2c6208fdf07a91e356e18239abed36c163b098a8c24ce9",
+    "src/nexus/management/probe_socket.py": "ef5888c270b68c13fc0e529639ff2955507baa9715bc7c98bf8e2d5cf6acf44f"
+  },
+  "patch_sha256": "5bfb292ae309a302e31b8915ca5f8738370e1f7e2e1bc7e2ec13e4b29f81b14d",
+  "command": "git -c core.autocrlf=false -c core.eol=lf apply --unidiff-zero source-before.reverse.patch",
+  "reconstructed_exact_original_bytes": "PASS"
+}

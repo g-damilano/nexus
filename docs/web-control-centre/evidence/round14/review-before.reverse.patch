@@ -1,0 +1,68 @@
+--- a/tests/test_probe_broker_review.py
++++ b/tests/test_probe_broker_review.py
+@@ -3,0 +4 @@
++from types import SimpleNamespace
+@@ -118,4 +119,3 @@
+-@pytest.mark.parametrize("layer", ["transport", "adapter"])
+-async def test_pending_population_is_bounded_across_caller_cancellation(monkeypatch, layer):
+-    """Replay 65 admissions against the corrected one-inflight boundary."""
+-    entered = asyncio.Event()
++async def test_pending_transport_population_is_not_bounded_by_receipt_capacity(monkeypatch):
++    """Measure a real admission gap, without issuing any connection or syscall."""
++    entered = asyncio.Queue()
+@@ -124,2 +124,2 @@
+-    async def stalled_call(raw):
+-        entered.set()
++    async def stalled_call(self, raw):
++        entered.put_nowait(True)
+@@ -129,20 +129,3 @@
+-    if layer == "transport":
+-        owner = rpc.UnixProbeTransport("/synthetic/probe.sock")
+-        monkeypatch.setattr(owner, "_call", stalled_call)
+-        busy = "probe_broker_transport_busy"
+-
+-        async def call():
+-            return await owner.call(request("cleanup"))
+-    else:
+-        class Transport:
+-            async def call(self, message):
+-                return await stalled_call(message)
+-
+-        owner = broker.BrokerProbe(Transport())
+-        owner._ticket = "a" * 48
+-        busy = "probe_broker_request_busy"
+-
+-        async def call():
+-            return await owner._call("cleanup")
+-
+-    first = asyncio.create_task(call())
++    monkeypatch.setattr(rpc.UnixProbeTransport, "_call", stalled_call)
++    transport = rpc.UnixProbeTransport("/synthetic/probe.sock")
++    tasks = [asyncio.create_task(transport.call(request("cleanup"))) for _ in range(65)]
+@@ -150,13 +133,8 @@
+-        await entered.wait()
+-        rejected = await asyncio.gather(*(call() for _ in range(64)), return_exceptions=True)
+-        assert all(type(error) is broker.ProbeBrokerError and str(error) == busy
+-                   for error in rejected)
+-        assert len(owner._pending) == 1
+-        first.cancel()
+-        with pytest.raises(asyncio.CancelledError):
+-            await first
+-        # Cancellation retains custody but cannot admit a second in-flight call.
+-        assert len(owner._pending) == 1
+-        with pytest.raises(broker.ProbeBrokerError, match=f"^{busy}$"):
+-            await call()
+-        assert len(owner._pending) <= 1
++        for _ in tasks:
++            await entered.get()
++        assert len(transport._pending) == 65
++        for task in tasks:
++            task.cancel()
++        await asyncio.gather(*tasks, return_exceptions=True)
++        # Caller cancellation does not release or bound in-flight connection tasks.
++        assert len(transport._pending) == 65
+@@ -165,3 +143 @@
+-        await asyncio.gather(first, *tuple(owner._pending), return_exceptions=True)
+-    assert not owner._pending
+-    assert (await call())["result"] == "denied"
++        await asyncio.gather(*tuple(transport._pending))

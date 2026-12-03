@@ -1,0 +1,18 @@
+{
+  "target": "tests/test_probe_broker_review.py",
+  "direction": "final review test to original pre-fix review test",
+  "format": "unified diff with zero context",
+  "apply_hint": "git apply --unidiff-zero review-before.reverse.patch in an isolated replay checkout only",
+  "final_sha256": "ad2b8757742158abcae5039cff5dee35e74d73be728f1f67ee80c0cc02b9341b",
+  "original_sha256": "5157fe1161d406360b089375b5c6c97a79640ff4d3546b855e39afa9de064e34",
+  "reverse_patch_sha256": "485f8b5ff3522405ee77c5ac7beeaaa07c468a5fff920fd2f2cb6c290138a789",
+  "verification": "Patch equals byte-derived zero-context diff; in-memory reconstruction exactly equals saved original bytes and recorded original SHA-256.",
+  "denied_open_test": "Unchanged function source verified against saved original using AST source ranges.",
+  "command": ".venv/Scripts/python.exe -P scripts/safe_pytest.py tests/test_probe_broker_review.py -o addopts= -q -ra --tb=short",
+  "result": "11 passed in 6.21s; offline guard blocked events: []",
+  "tested_production_sha256": {
+    "src/nexus/management/probe_broker.py": "221b52bfae74b477be462c996cb566d0bc1d63165471b0f2a95cac048b70131a",
+    "src/nexus/management/probe_socket.py": "0f8f1b82162f89afe247b855a3abd62c2427bd7eeb4f604c71fe80f96bb4ba10"
+  },
+  "limits": "Offline mocked review only. No root, real Unix transport, Linux execution, native-method certification or product acceptance."
+}

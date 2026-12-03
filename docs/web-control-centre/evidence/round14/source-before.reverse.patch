@@ -1,0 +1,42 @@
+--- a/src/nexus/management/probe_broker.py
++++ b/src/nexus/management/probe_broker.py
+@@ -34 +34 @@
+-    return isinstance(value, str) and 0 < len(value) <= 1024 and value.isprintable()
++    return isinstance(value, str) and 0 < len(value) <= 256 and all(32 <= ord(c) < 127 for c in value)
+@@ -107 +106,0 @@
+-        self._admitted = False
+@@ -166 +164,0 @@
+-                self._admitted = False
+@@ -173,3 +171,4 @@
+-                session = await self.driver.open(target, (secret.username, secret.password))
+-                if (not callable(getattr(session, "check", None))
+-                        or not callable(getattr(session, "close", None))):
++                self._session = await self.driver.open(target, (secret.username, secret.password))
++                self._guard(target)
++                if (not callable(getattr(self._session, "check", None))
++                        or not callable(getattr(self._session, "close", None))):
+@@ -177,2 +175,0 @@
+-                self._session = session
+-                self._guard(target)
+@@ -180 +176,0 @@
+-                self._admitted = True
+@@ -192 +187,0 @@
+-                self._admitted = False
+@@ -195,2 +190 @@
+-            if (not self._admitted or self._session is None or self._sequence >= 4
+-                    or request["check"] != order[self._sequence]):
++            if self._session is None or self._sequence >= 4 or request["check"] != order[self._sequence]:
+@@ -211,2 +204,0 @@
+-            if ticket == self._ticket and operation != "cleanup":
+-                self._admitted = False
+@@ -215,2 +206,0 @@
+-            if ticket == self._ticket and operation != "cleanup":
+-                self._admitted = False
+@@ -237,2 +226,0 @@
+-        if any(not task.done() for task in self._pending):
+-            raise ProbeBrokerError("probe_broker_request_busy")
+--- a/src/nexus/management/probe_socket.py
++++ b/src/nexus/management/probe_socket.py
+@@ -100,2 +99,0 @@
+-        if any(not task.done() for task in self._pending):
+-            raise ProbeBrokerError("probe_broker_transport_busy")
