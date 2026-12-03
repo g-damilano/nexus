@@ -1,0 +1,290 @@
+{
+  "outcome": "HOLD_CA_GUI_01",
+  "candidate": "eabd6602fae55438873309178ef85b2d1416a747",
+  "production_changes": 0,
+  "freeze": {
+    "state": "FROZEN_UNEXECUTED",
+    "base": "eabd6602fae55438873309178ef85b2d1416a747",
+    "source_tests": {
+      "tests/creation_candidate_broader.ps1": {
+        "sha256": "eb887e988c2e9253789e05fcab5050b6db5e780ce49398a75aabd39fef9ef8e0",
+        "blob": "cf0ea44fa67e55ca938e2eedbd033faafe419505"
+      },
+      "tests/creation_candidate_gui_broader.ps1": {
+        "sha256": "da02709f5749a564f58b3f6d25f6187f12bb3f077ddd3c806c734c8205b11082",
+        "blob": "7c77384d0966d8ac1203913a3e43083b6e95ee19"
+      },
+      "tests/creation_candidate_preflight.ps1": {
+        "sha256": "3945771815f26ace84532ecd65580356dc3548d2bf350a0c06368995a16a9a72",
+        "blob": "f0c57eb910c434622651acd87385fa02912287fa"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      }
+    },
+    "package": {
+      "base": "eabd6602fae55438873309178ef85b2d1416a747",
+      "directory": "G:\\NexusQualification\\creation-broader-private-v1\\package-v1\\Create Nexus",
+      "archive": "G:\\NexusQualification\\creation-broader-private-v1\\package-v1\\Create Nexus source.zip",
+      "zip_sha256": "2c56ad69166a6409dc6d7fd1ee42c351405a3d710e5313504bd1302e02665bd1",
+      "manifest_sha256": "832e1a46936cd5b95cd75acc6568e46ce127d6a0251ed2a02b5ab1dff84de6c6",
+      "source": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "644701b28e82a8d56a6e98b2d5fc5791add4c709",
+          "sha256": "c136a24a4503e4ca5cd089bf518deae25169fa2681ecca7ce143e182224891ff"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+          "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+          "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "ca73cf57c948299c50a7b877087823eb156711c9",
+          "sha256": "3047ba6b631695d33d84df9c208b6e4b2146e1f3e70656953c54ad3c08fc4591"
+        },
+        "LaunchCreate.vbs": {
+          "path": "scripts/creation-v1/LaunchCreate.vbs",
+          "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+          "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+        },
+        "FirstAccess.ps1": {
+          "path": "scripts/first-access-v1/FirstAccess.ps1",
+          "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+          "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+        },
+        "NativeFirstAccess.cs": {
+          "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+          "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+          "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+        },
+        "New-FirstAccessCandidate.ps1": {
+          "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+          "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+          "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+        },
+        "LaunchFirstAccess.vbs": {
+          "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+          "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+          "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+        },
+        "Manage-NexusManagementCandidate.ps1": {
+          "path": "scripts/Manage-NexusManagementCandidate.ps1",
+          "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+          "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+        },
+        "Start-NexusManagementCandidate.ps1": {
+          "path": "scripts/Start-NexusManagementCandidate.ps1",
+          "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+          "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+        },
+        "tokens.css": {
+          "path": "docs/web-control-centre/design-system/tokens.css",
+          "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+          "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "nexus-mark.svg": {
+          "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+          "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+          "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        }
+      }
+    },
+    "independent_review_sha256": "2b85a35224012cdc893b157c4906479b833cd0f102a47cd9b7ab847e319221ed",
+    "operations": "Own nonsecret Process + own G files/junctions only. No Docker/HTTP/socket/token/browser/clipboard.",
+    "desktop": "Canonical gate once in a new owner process; blocked stops GUI branch, no retry"
+  },
+  "pure_native": {
+    "results": [
+      {
+        "case": "missing_file",
+        "pass": true,
+        "payload_executed": false
+      },
+      {
+        "case": "corrupt_file",
+        "pass": true,
+        "payload_executed": false
+      },
+      {
+        "case": "unknown_manifest_file",
+        "pass": true,
+        "payload_executed": false
+      },
+      {
+        "case": "missing_manifest_file",
+        "pass": true,
+        "payload_executed": false
+      },
+      {
+        "case": "corrupt_manifest",
+        "pass": true,
+        "payload_executed": false
+      },
+      {
+        "case": "reparse_payload",
+        "pass": true,
+        "payload_executed": false
+      },
+      {
+        "pass": true,
+        "case": "six_additional_input_negatives"
+      },
+      {
+        "case": "repeat_source_check",
+        "atomic_execution_lock": false,
+        "pass": true
+      },
+      {
+        "retry_or_handoff": 0,
+        "case": "native_result_nonzero",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "retry_or_handoff": 0,
+        "case": "native_result_stderr",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "retry_or_handoff": 0,
+        "case": "native_result_shrunk",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "retry_or_handoff": 0,
+        "case": "native_result_invalid",
+        "fixed_outcome": "UNKNOWN",
+        "pass": true
+      },
+      {
+        "known_prestart_absence": true,
+        "case": "Allocation",
+        "pass": true,
+        "real_child_started": false
+      },
+      {
+        "known_prestart_absence": true,
+        "case": "Property",
+        "pass": true,
+        "real_child_started": false
+      },
+      {
+        "actual_exit_observed": true,
+        "registry_retained": true,
+        "test_observer_cleanup_only_after_exit": true,
+        "case": "Schedule",
+        "pass": true,
+        "product_clean_release": false,
+        "real_child_started": true,
+        "product_terminal_after_fault": false,
+        "allocation_start_retry": 0
+      },
+      {
+        "actual_exit_observed": true,
+        "registry_retained": true,
+        "test_observer_cleanup_only_after_exit": true,
+        "case": "StreamAccess",
+        "pass": true,
+        "product_clean_release": false,
+        "real_child_started": true,
+        "product_terminal_after_fault": false,
+        "allocation_start_retry": 0
+      },
+      {
+        "actual_exit_observed": true,
+        "registry_retained": true,
+        "test_observer_cleanup_only_after_exit": true,
+        "case": "MissingEof",
+        "pass": true,
+        "product_clean_release": false,
+        "real_child_started": true,
+        "product_terminal_after_fault": false,
+        "allocation_start_retry": 0
+      },
+      {
+        "actual_exit_observed": true,
+        "registry_retained": true,
+        "test_observer_cleanup_only_after_exit": true,
+        "case": "DrainRead",
+        "pass": true,
+        "product_clean_release": false,
+        "real_child_started": true,
+        "product_terminal_after_fault": false,
+        "allocation_start_retry": 0
+      }
+    ],
+    "actual_docker_HTTP_port_token_browser_clipboard_calls": 0,
+    "inherited_not_replayed": "Early4 groups and independent StartAfterAssociation/ProcessDispose on exact eabd",
+    "synthetic_unexited_processes_at_end": 0,
+    "real_nonsecret_fixture_processes": 8,
+    "native_fault_variants": {
+      "Property.cs": "6394495c7a347ea8a0d0b3fef099ff8024fcbf3b327b7c40211a8b2a9e1a5f5d",
+      "DrainRead.cs": "454e8ac9235205bc4fe385f24e060d21f0adbca8ccd8e6f3ad349b4ff98e3a2d",
+      "StreamAccess.cs": "e217ab8c1d61fa0961f7989d9ac13901828c84794ede190d661aea6517258f5b",
+      "Allocation.cs": "cdd4f29a2ae6bf235d14f299bf463e789f7960d7d8722069c1ce1a1aa802cf66",
+      "MissingEof.cs": "288cb092364cec39c19ad0195517cce316ea4341d18b80371a69906d481abde6",
+      "Schedule.cs": "72c10ad4025fd1b19e74133898c73f5edd57484ba029db943b4b21668d10e031"
+    },
+    "remaining": "Production preflight mocks and real desktop GUI branch recorded separately",
+    "production_source_changed": false,
+    "outcome": "PASS_SCOPED_PURE_NATIVE"
+  },
+  "mocked_preflight": {
+    "outcome": "HOLD_FIRST_TEST_DENY_GUARD",
+    "nominal_facts": {
+      "storage_checks": 1,
+      "mock_checked_queries": 3,
+      "mock_name_inspections": 0,
+      "mock_port_checks": 0,
+      "denied_calls": 1,
+      "actual_state_calls": 0,
+      "actual_socket_calls": 0
+    },
+    "other_cases": "NOT_RUN",
+    "production_defect_claim": false
+  },
+  "gui": {
+    "outcome": "HOLD_NO_VISIBLE_FORM_NONRETURN_AFTER_FORCED_OWN_MODAL_DISPOSAL",
+    "new_owner_real_desktop_gate": "PASSED",
+    "historical_independent_gate_block": "PRESERVED_NOT_SUPERSEDED_AS_A_TEST",
+    "emergency_case_started": true,
+    "fixture_stages": [
+      "PREFLIGHT",
+      "CREATE"
+    ],
+    "fixture_events_NOT_DOCKER": [
+      "volume_create",
+      "bridge_create",
+      "container_create",
+      "start"
+    ],
+    "source_modal_loop_and_emergency_wrapper_changed": false,
+    "primary_or_emergency_window_observed_at_diagnostic": false,
+    "exact_host_direct_children_at_readback": 0,
+    "test_host": "RETAINED_NOT_TERMINATED; exact private identity in owned-child-readback.json",
+    "earlier_gui_cases": "NO_FINAL_PASS_CREDIT; no partial result file exported",
+    "managed_stack_or_CPU_trace": "NOT_RUN",
+    "repair": "PROPOSAL_ONLY: single ShowDialog, fixed exception if unexpected return with custody, reuse finally/emergency wrapper",
+    "WSH_entry": "NOT_RUN"
+  },
+  "inherited_not_replayed": {
+    "early_four_groups": true,
+    "independent_two_native_faults": true,
+    "review_sha256": "2b85a35224012cdc893b157c4906479b833cd0f102a47cd9b7ab847e319221ed"
+  },
+  "actual_Docker_HTTP_port_binding_token_login_browser_clipboard_calls": 0,
+  "private_root": "G:\\NexusQualification\\creation-broader-private-v1",
+  "raw_logs_published": false,
+  "next_gate": "Parent minimal repair and exact synthetic host termination decision",
+  "distribution_human_installation_full_product_live_native_methods": "HELD"
+}
