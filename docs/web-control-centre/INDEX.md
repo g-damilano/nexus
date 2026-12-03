@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**Creation modal repair and request-shadow HOLD:** [exact source and failures](graphical-creation-modal-repair-v1.md).
+Owner `3dd2fef8` integrated unchanged as `a9a9e135`. Single-modal repair is
+implemented but CA-GUI-01 replay stopped before the fault; not qualified.
+CA-PREFLIGHT-02 directly reproduces CLI import overwriting requested name/port;
+minimal private request-object repair is authorized next, not included here.
+Blocked Check callback scope is under diagnosis. No retained hosts or actual
+Docker/token/port/browser operations; actual creation remains closed.
+
 **A05 diagnostic-truth counterexample:** [egress binding classification](egress-binding-classification-20261203.md).
 Missing binding plus mocked matching IP still logs verified tunnel egress;
 actual guarded test fails, no live leak observed. One internal consumer is legacy
