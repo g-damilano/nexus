@@ -194,6 +194,15 @@ The package SHA-256 is
 Manifest dependency versions and source blobs define the replay population;
 builds are developer candidates, not bit-reproducible releases.
 
+Independent publication review additionally verified 13 critical paths and
+142/142 source Git identities. It found the Windows archive had transformed
+139 replay inputs from LF to CRLF; three inputs were exact. All 70 package files
+and served assets match the candidate/wheel bytes, not raw Git LF bytes.
+`package-source-custody.json` records raw Git and frozen/package SHA-256 values
+and checks the exact newline-only transformation for every input. No
+non-newline delta was accepted. This explicit distinction does not create a
+new replay or resolve native-method authority.
+
 The browser harness correctly rejected an installation nested inside its frozen
 source checkout. A second byte-verified installation of the same wheel outside
 that checkout satisfied its isolation precondition; no source policy was relaxed.

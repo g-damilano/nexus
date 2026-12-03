@@ -15,6 +15,21 @@ Date: 2026-12-03. Source custody, not live operational acceptance.
   `e670b76fd751bc2b48404f971f865fc6730260f46836c9457e556b46a77a63ac`.
   See `evidence/round10/main-index-readback.json`.
 
+Independent custody review read back **13 critical paths / 10 unique blobs**,
+including executable UI/mirrors, harness/tests and final evidence; all matched
+the committed bytes. **142/142** manifest source Git blobs matched the source
+commit. The reviewer verified the main README-only commit remotely and did not
+execute application tests.
+
+That review identified an important byte-identity distinction: Windows
+`git archive` converted **139 of 142** tracked replay inputs from LF to CRLF
+(three were exact). All **70** packaged files matched the frozen candidate and
+wheel bytes; served asset hashes match those candidate bytes, **not raw Git LF
+bytes**. `evidence/round10/package-source-custody.json` records each Git blob,
+raw/frozen SHA-256, exact permitted newline transformation and package identity.
+Every path passed; no non-newline source delta was found. This is explicit
+source-custody qualification, not a new runtime change or execution round.
+
 This completes the source increment's G16 custody obligation. It does not upgrade
 native-method authority, full G17, deployment, actual accessibility or product
 acceptance.

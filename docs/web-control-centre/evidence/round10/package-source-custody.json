@@ -1,0 +1,1359 @@
+{
+  "source_commit": "81006800a5111ec8fdf9aa7c38f0e810c66e089c",
+  "execution_tree": "aff17919035f7f87a3d1767221585c5415485de6",
+  "source_paths": [
+    {
+      "path": "docker/Dockerfile.debian",
+      "git_blob": "8556a0c9a0b04b4b0710f50333fd4da2cba72987",
+      "git_sha256": "c0de748106200140575639405ad68567b8995315a73bba8d7043a19f269529ea",
+      "frozen_sha256": "6daf3fa4dbb0c4499646cbd8b90738a92567c9c1d329c6a862728f81b2a50dae",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/Dockerfile.debian-bullseye",
+      "git_blob": "d93ac8aaa5cc48c7b313b926e7a0c218a723c781",
+      "git_sha256": "34ae7bef7d2f7254d3eaf42e2628cce932e96bdfd4322b949cd9914f209817a2",
+      "frozen_sha256": "7dbe66b371a24d9116f0584fe81072564eee99c49f9602412bfcc4220e3e6457",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/Dockerfile.debian-openssl111",
+      "git_blob": "f6717166b0e152dd7cde68c2e26dfa1e1129fabe",
+      "git_sha256": "1c89ca11b2992059408b58ce3c468713bda746882100572bd750608cdf68be5d",
+      "frozen_sha256": "39aca6e17b321873b5213cb6ec63d6d9f539352d157aca513e1c5a3ca232db4f",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/compose.management.yaml",
+      "git_blob": "a7ca55474cfb6919f06fd7b4727f3ea4b2389494",
+      "git_sha256": "0565a26bd270aa666d40ef06221a0b6d840dccec3d4fdbb0ccff29c4582e2a8e",
+      "frozen_sha256": "e34c3fa64e6597911dcf69737e5da6dcb9ed09a61f71b3f250a1d17461d05b83",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/entrypoint.sh",
+      "git_blob": "32886a1c4698f338a18758718580eda37e67cbbd",
+      "git_sha256": "6d2767b6faac5eacf0bb116392a5b7be7efd152917d19229a455af1c6690fb95",
+      "frozen_sha256": "6d2767b6faac5eacf0bb116392a5b7be7efd152917d19229a455af1c6690fb95",
+      "transformation": "exact"
+    },
+    {
+      "path": "docker/management.Dockerfile",
+      "git_blob": "d0103c7d26a0a6f6987da68283fb5e2150e3e207",
+      "git_sha256": "81b45f8883a579d6c69bd784e7a3f8a90c0e60f26c59489986700aa0d16c61b1",
+      "frozen_sha256": "bdb3c19312a28d56f0d55ca63a34ca8dc06afe38c3858d6fcb4732ca4eabfb07",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/management.Dockerfile.dockerignore",
+      "git_blob": "da82b94916a3a80f744e18af9f56dc1693a77a54",
+      "git_sha256": "2d791222ce3d700e1bc2e1b2e26d1e5fba1d2918b4d82446f38a289fa340be8d",
+      "frozen_sha256": "f9fec0660aed2698ccee88695bd0c8a5a834d1b82f1aabc092445791fbdfe85a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/nexus_runtime.docker.json",
+      "git_blob": "8aa4d0d58020cb28e1f78068ff26af6e1c408d2f",
+      "git_sha256": "dc02e074de57444b028dc98d4ffe2dcee561e5b4edfbfad45c82563b8bc1c854",
+      "frozen_sha256": "754ea24671a0a72650ea9b429712dd7ed7cf437d33356367d608cf70a5ca9598",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/nexus_runtime.vpn.json",
+      "git_blob": "5de95eeeb312f7a299855ce0e979024c30763eaa",
+      "git_sha256": "f71c2cc1039cd3ba6f03f8768b03425e2f1e79882b097cd76d8de9d3e14e3dde",
+      "frozen_sha256": "176a32466f95edf9a1e031b7915eeadf16b47019656304faf3766c0cf2dae60d",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "docker/run-runtime.sh",
+      "git_blob": "cc3a0e2ea5129fc6610c2aae175d565a74a1c02c",
+      "git_sha256": "17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3",
+      "frozen_sha256": "17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3",
+      "transformation": "exact"
+    },
+    {
+      "path": "docker/run-tests.ps1",
+      "git_blob": "6ebf44acab8f726219ff3bb5b3b532d84aef0070",
+      "git_sha256": "c3eb1022929c0b32f21f9647eecc953c4adb5850e8ae9723da055a7f53604bea",
+      "frozen_sha256": "8c4fa5f6acc8622e867cf030970993b4b2f7906beb3bda442e349b5aa5f61136",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_blob": "7839f770a022a6f0a7e8715c3ec39627fb4ce905",
+      "git_sha256": "0840ee7850d2684150ac82e721bacb866635e56f81af16024986595f61b92e70",
+      "frozen_sha256": "88cc1cb5a437dcf74c6db24be6d3f81b95a34ff8b92f994d1253226d0d98c2f9",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "scripts/debug_vpn_flow.py",
+      "git_blob": "b7ee9b72305be7aaa299e7c07bb270ff2f901661",
+      "git_sha256": "7e581472041b2c07c608cb9efe82d232b17306a51bfc78099d5eb916f98398d9",
+      "frozen_sha256": "cbc012208a7d69074defd14dea461b1cc8fa4ad627bba3ce38b3cbe29deb8f99",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "scripts/management_browser_smoke.py",
+      "git_blob": "34dbf7a4ca9c502151b44460a1197b829cc9063b",
+      "git_sha256": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+      "frozen_sha256": "8fb85d488253717dbfdcb59186f31fff8c2668d87c9c67cb2aa510fb42814b64",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "scripts/management_control_browser.py",
+      "git_blob": "2355de9d0e7cf4820ef56196570e4a8cb846583a",
+      "git_sha256": "2e9462a0daab19b6b66ebbce61a343d098de9b2928def0ec8ab8ae4ef3e3ec16",
+      "frozen_sha256": "500e714bfb9a34562a117db86e7f23c177705cd151547c1585d7c2907b468013",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "scripts/ovpn_tester.py",
+      "git_blob": "4452ada1354f093c92042545792819f4d0aa0fb7",
+      "git_sha256": "2d25ded528423fbf7ee77328cdcb4cf9f485604ae9f35f7c6fc2fceb0eccc1a1",
+      "frozen_sha256": "0a6785745072e508aa4d85cbee01becb3b419d2bfda3fa1c2b2b6813d7e5e7c6",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "scripts/replay_management_candidate.py",
+      "git_blob": "cbea6ab6bf5dc81fc76496ebbd81c0ef22bb01ff",
+      "git_sha256": "6b3f94e57e7c42b988ac40f201ec532712f14471c8e7af7c9abde9fa2d857e0d",
+      "frozen_sha256": "e95d3686b959a315b926b9c1e3893484d3a16c50da59f3d90d63b853a7b01c88",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "scripts/safe_pytest.py",
+      "git_blob": "55fd07a71d2a2cd978e1592e8d4922a4e83cd3da",
+      "git_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "frozen_sha256": "3c6a07c9a682505cbd1bc2229741fb2bc6569523bba6c83cba413f7553f88ed4",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "scripts/start_docker.sh",
+      "git_blob": "78df5b07bd38a64194211446b71c825ded41e616",
+      "git_sha256": "13bcb3a2fce4f84a630e91214bd2fffa3f00181353059be719677546820e390f",
+      "frozen_sha256": "13bcb3a2fce4f84a630e91214bd2fffa3f00181353059be719677546820e390f",
+      "transformation": "exact"
+    },
+    {
+      "path": "scripts/verify_github_checkpoint.py",
+      "git_blob": "81d01a4a17ad78271c683359ad86ced5d3011f26",
+      "git_sha256": "dc27a19d8807336612c33f4be6bb3449269a9f40a1996ee4d3c1582547058489",
+      "frozen_sha256": "b81fad5579bf161273cd820fda39a4ab2e41fe3076ce563c382b244e1aec9033",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/__init__.py",
+      "git_blob": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+      "git_sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+      "frozen_sha256": "9e9117a0a9cd7cbf5bebf4badf8cc0e3a692f754f4eb2be27f9ba7b614e8d9ac",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/cli.py",
+      "git_blob": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+      "git_sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2",
+      "frozen_sha256": "be0197366baacbc3d2e32bdaca8386ce44d55f907ed3aedf6f432b7b2e25f7e5",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/config.py",
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "git_sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "frozen_sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/connection_pool.py",
+      "git_blob": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+      "git_sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450",
+      "frozen_sha256": "4e752723b7de77dff2e1204aa4347d21ed2195ae94c04358989ed425aa7c9c09",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/controllers/__init__.py",
+      "git_blob": "70f74a637d9613926b711c68f08a61e4077df443",
+      "git_sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561",
+      "frozen_sha256": "4dc999c9cf808b719d8f754c15fcf3202572b2d9b94183fc695eabdeed9ac530",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/controllers/base_controller.py",
+      "git_blob": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+      "git_sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805",
+      "frozen_sha256": "b2c6ad291edf96a064c6761d12d746552893b439b23a296f92187dc99f79a188",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/controllers/connection_controller.py",
+      "git_blob": "b69a30de3788df7785da051ea241fce1c4fad7df",
+      "git_sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a",
+      "frozen_sha256": "91804a8052e11c8b4669f6d044f15eea86f03e6bf41c8724b0f5a866e240a53a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/controllers/transaction_controller.py",
+      "git_blob": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+      "git_sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757",
+      "frozen_sha256": "222e5f221f82412555e45d2b91ad41768f6f70c92bd8ddcb873a841dfddbba15",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/database/db_handler.py",
+      "git_blob": "2d654a3e818afea7f03e41839081773e45c1aba1",
+      "git_sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545",
+      "frozen_sha256": "17bd3d9db77d2897850b1bd5ebb324c403b2c1352d35b3787f9ce24c4e9af6b0",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/debug/__init__.py",
+      "git_blob": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+      "git_sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a",
+      "frozen_sha256": "9e754a217cc01f9faf4e20fecaddcbb2d990c4e4b19c06b429c5f14b60ce4e8a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/debug/connection_flow_tracer.py",
+      "git_blob": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+      "git_sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85",
+      "frozen_sha256": "b9231aa51843a7422b953c783bd36b87425851f0d0baa7d52180700ec237541c",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/executors/__init__.py",
+      "git_blob": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+      "git_sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f",
+      "frozen_sha256": "fc08af9f9174054396bacb41d87ae324c36836425424b2b98eba92e6f35e5f60",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/executors/base_executor.py",
+      "git_blob": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+      "git_sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+      "frozen_sha256": "963ae15ef0a8fe1032cbc6731fa948ab621a382319bea33269e4a6a24326b918",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/executors/connection_executor.py",
+      "git_blob": "d9e09b68b64226f2dc3a0eb31ff06d8e4c39ff97",
+      "git_sha256": "c556350626adec2a95fef1886a36fe3300b70761a90d6cb82c711b9c0e6373a9",
+      "frozen_sha256": "8986d01c807948d6b01481026cf8abcd37194bd31b3910a40c2c34e1e16ac240",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/executors/transaction_executor.py",
+      "git_blob": "3613e1c3163cef146e77c25505d89506a6bb1252",
+      "git_sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e",
+      "frozen_sha256": "10a422299dddd854713c092d68138fc96f04ee6d72364752b840b2c7d9aef4e7",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/log_compat.py",
+      "git_blob": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+      "git_sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659",
+      "frozen_sha256": "55153f33e1daba49d2ebb7630308a87d179b027be1291e26858cf0b85d9d57c3",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/logger.py",
+      "git_blob": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+      "git_sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+      "frozen_sha256": "b5ba53b8a8df1d16c913907ebc674931683a881d5d80cc9a56981ac8faaad3d5",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/__init__.py",
+      "git_blob": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+      "git_sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+      "frozen_sha256": "6f52c8604accf67cad1ed88df3941e65555c90c1415b32a79d96f805809af183",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/bootstrap.py",
+      "git_blob": "d80ed4f418a302d8047bb49e3bd0787cba43debd",
+      "git_sha256": "b558e61600cb0db761d0f07b3ae9bbe13e486864fd682e6c571c6d68cb97745f",
+      "frozen_sha256": "2dedc020f2326ad378c1fa55c935d4e40f10e7c933f675b19928e739568c413b",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/configuration.py",
+      "git_blob": "939fa29eade2291e357cd65f5a4940df4a6a1032",
+      "git_sha256": "58bf7d01e1f68c8ef710675f96bb46c1bcadf734218982d0d01df4de725e2e16",
+      "frozen_sha256": "f22a08e7b7928ec57d8e7024a945e679d8fef08f049835777769662d3885e280",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/profile_library.py",
+      "git_blob": "76812fbd6e59805d0c9801275736d6b6b30b1fe2",
+      "git_sha256": "27ad0dc8849a8d3f946e83c7bffc2c26a2eeec0e70b31c5ba5bce6cd61888ed2",
+      "frozen_sha256": "ba68a5c5d3e654d44aae012b3c4481924ce077c830d117d9a78deb75ebc17e72",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/runtime_adapter.py",
+      "git_blob": "67ae90bbbf903232262fbba9f76a05a7f1a34247",
+      "git_sha256": "733da29d283f9ea91be9875edb6a65d7080d3634a50250423a75110433f0eca6",
+      "frozen_sha256": "c1e4823d9c40155b57ab5ee50fc4c1151ec7aeef6ed6d3f8f8d2fb07eb080cc1",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/server.py",
+      "git_blob": "544abba00bde0cc9974b89878b08e16166bf8336",
+      "git_sha256": "6d17d3749d138dac75e25f48769715a265f7ee021533381ca5a71b02f891976c",
+      "frozen_sha256": "4aa5cf14c916ffee7dbc7f0b07e441e2a7f9bd7e9dbcb29c234c6b2b51c0ef84",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/service_control.py",
+      "git_blob": "98a77259ed1ab5f1a9f111adbd7852a0c57e7367",
+      "git_sha256": "16bc0fd61defb44e9445845e3fb7d03a290186471e978d378d1fe49757f38634",
+      "frozen_sha256": "928c1a426f25d6e433f7ed35f68b4b57f54954762678fac0a596107d307c03af",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/static/app.js",
+      "git_blob": "09b48855f3f2f13f86a4d11372e7479d6dad897d",
+      "git_sha256": "ca9880a0d556800e0e2178df89e301da06811782ca0945c93d7ef73c03eb9ee3",
+      "frozen_sha256": "7b1ca1a85366f6704bfc7ff6b82f052f3d07099e6c9b08e5b6252dfb5a70ebda",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/static/components.css",
+      "git_blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "git_sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "frozen_sha256": "f60bc7f87ea6be0e072f838cfb09522869144c3d4ffb00b1f9d9e2680e58a3c8",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/static/icons.svg",
+      "git_blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "git_sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "frozen_sha256": "72ccca089b92d5655c2addba8ca802f873a73d7b76bb60109fd23b5be003615a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/static/index.html",
+      "git_blob": "6a9cfe7f438a203538c4ee6b5e8aea5b1750288d",
+      "git_sha256": "35f3d8f31e2d098d218b18e3e58564dee2bc781afb313a64828dc1f63d5f8798",
+      "frozen_sha256": "b48553d5651583d2fdb42769affc4789b81c76f76be00e14c893ca130be1b714",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/static/nexus-mark.svg",
+      "git_blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "git_sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "frozen_sha256": "00cb3151f86a3f71d47968a765dedb39287f76cfd71649b34f3733394e5df88c",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/static/style.css",
+      "git_blob": "c51b30e5ff9da87456b4c29524c4ee5dbded86e6",
+      "git_sha256": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "frozen_sha256": "3006c6260f77bcef1707fcde05a64aa28adfd0e808bc8b60f0dd6c76931c04e5",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/management/static/tokens.css",
+      "git_blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "git_sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+      "frozen_sha256": "773e50bd40a699ef2bf3d0145505e3f3a6585a835d421b096b0a631865840386",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/nexus_config.sample.json",
+      "git_blob": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+      "git_sha256": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed",
+      "frozen_sha256": "c7a3c21be661de1f9d94f7264def5b9e84190f6beb5f8a15481ff1c36b023e1c",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/observability/__init__.py",
+      "git_blob": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+      "git_sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906",
+      "frozen_sha256": "a26d829c08408a9745c346e5b08f071c78858e2a99688caaff3f82ec2d0f3f8e",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/observability/metrics_server.py",
+      "git_blob": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+      "git_sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c",
+      "frozen_sha256": "be80972d2dc187bfe0d9c98d1d123444764d346bc1840241393bd01346cd6796",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/observability/prometheus.py",
+      "git_blob": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+      "git_sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532",
+      "frozen_sha256": "d0b31bfb86b12a0278c02f434b5beb6e9813dcfc6cc3f75d6a6b61d251a15841",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/proxy/__init__.py",
+      "git_blob": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+      "git_sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf",
+      "frozen_sha256": "07e7e0eb7c6da3458e63e052623e729600985b0e12fc513f3edb34b9d26c31ee",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/proxy/proxy_controller.py",
+      "git_blob": "d40b63bcfe2ed547a8360e30d0b0aa4dbe0927c2",
+      "git_sha256": "3f5664fca1ec1ec0ef1b6d61e20dd724c90cfcd6cb214d9b46a56ffcee463b2b",
+      "frozen_sha256": "278400a73cfc22ea183d7c58c12a263b8845b727a9bb7a069574e9c0ebc22d67",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/proxy/proxy_executor.py",
+      "git_blob": "542b7ab57961412d6849d7654884e93240209d07",
+      "git_sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea",
+      "frozen_sha256": "46590e2444b5c320e6bf76f623e1e7595237186fc381e967a60f69ba96ce45c4",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/proxy/proxy_listener.py",
+      "git_blob": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+      "git_sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3",
+      "frozen_sha256": "bb32f9800e535a5d27a364790cf854c7a46f0f0fdafd5f6a67c1e71d9b6caed7",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/runtime.py",
+      "git_blob": "0204fa43fb9ed90d51daaaecab0c2c6e37686450",
+      "git_sha256": "b8d8bc9bcf18222c95fe6b7d23b048c0196114967a14c9d0a2f0b1955cc8d7f0",
+      "frozen_sha256": "ca305d5d0f43639bfd1ecba778e51b4e8b74d5138a918c960052c3cfd0835878",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/runtime_config.py",
+      "git_blob": "95c462e4905c00b5c36ff2e86aa5e9926baf5498",
+      "git_sha256": "f912abe09a5871a6ad8ba9b934bc3fe9f727b698b339f7d60303555190a116dd",
+      "frozen_sha256": "a55bb9c63c476806ebb83d705568e784bec21001c10b0b4ede45f631d7b7889c",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/runtime_service.py",
+      "git_blob": "6aeb027887399a50020b41050134f1858f6285a2",
+      "git_sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a",
+      "frozen_sha256": "50e98ecf472f502e4391fa13d151077c8ed1361af16f8417363d7370b863e44d",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/testing_cli.py",
+      "git_blob": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+      "git_sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee",
+      "frozen_sha256": "d1a7080d15cb05f50385d767899c9e79b2a51fe8c8102d2c6f565a04325256f4",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/tracers/__init__.py",
+      "git_blob": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+      "git_sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2",
+      "frozen_sha256": "9b1b6e4e94459d32191d54ebd591919a63097b99c0c01641cdc75daf0aa7ab7a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/tracers/base_tracer.py",
+      "git_blob": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+      "git_sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457",
+      "frozen_sha256": "007cc5248bdf54ee89e62370fd1c9c5b6c3b18b8a81520cf83c0abb71537707d",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/tracers/connection_tracer.py",
+      "git_blob": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+      "git_sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f",
+      "frozen_sha256": "349afeca8ed542a9a55184af8b02432d4125559adf9e78c1915263ef3d9a0530",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/tracers/transaction_tracer.py",
+      "git_blob": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+      "git_sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988",
+      "frozen_sha256": "95331338bd4cfc4efe369e5e4850dc1ad8cdb69a444fe6df07f8a239a9a64c01",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/__init__.py",
+      "git_blob": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+      "git_sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e",
+      "frozen_sha256": "5e239a0217b34c1eaff5460f7fa8148767a05a14f2cef0a942f7e5d4afb3aaa3",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/config_tools.py",
+      "git_blob": "1084570213fc98fe402b185acc5e8481efc717d5",
+      "git_sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306",
+      "frozen_sha256": "0eac8cb6d0a74d2f30449c4a1ac93718947a391f756cbf03cd01db02e4e75393",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/credentials_store.py",
+      "git_blob": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+      "git_sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2",
+      "frozen_sha256": "070eaaf0404b87a59162db540e85bfb7e538828fbe5c5c887a9ce671d760c56f",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/endpoint_selection.py",
+      "git_blob": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+      "git_sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c",
+      "frozen_sha256": "8abfdec521923e9a44d5703a0f62255d640a74aa83c34a0ea3f8a14fb8f371e3",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/logger.py",
+      "git_blob": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+      "git_sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+      "frozen_sha256": "0f3464cadeba594c004e067fd2a07aee048a5963626e5f912c324a5b5e12cc14",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/profile_inventory.py",
+      "git_blob": "eb68589c6c4562c58255922498387a5c55afc2f1",
+      "git_sha256": "2ea3620134ecc17da28a192a8413cab45255f935cf6eeff22f391632a1581f9b",
+      "frozen_sha256": "beb500b5387427d2e93fac449631dbafcaaba2c562074fb3250b641cf01e294d",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/secret_tools.py",
+      "git_blob": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+      "git_sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8",
+      "frozen_sha256": "f0b665c501f053ec9e2b0d5285ec88c53aeea104ab99ebbc228975949feb6d81",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/secrets.py",
+      "git_blob": "4231d416c9a4727d188e829eb8e04e00dde16195",
+      "git_sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb",
+      "frozen_sha256": "cf521a34a295c336441199c9c4997ee033e2d1557542e14bb78cd78ec40b8737",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/vpn_populator.py",
+      "git_blob": "452be28d923ae50b519ac86b14dec62949cfef7f",
+      "git_sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2",
+      "frozen_sha256": "765f217436895d8bf94ed6359241ff9c4221a68dbf1ccc2894b32ede29dc9cee",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utilities/vpn_registry.py",
+      "git_blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+      "git_sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+      "frozen_sha256": "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/__init__.py",
+      "git_blob": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+      "git_sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69",
+      "frozen_sha256": "17a92b0174de56df3130f705ab2e0ee8c858b90708df269ba24b362b74b2857f",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/async_tools.py",
+      "git_blob": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+      "git_sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278",
+      "frozen_sha256": "2b8346db8a37f3697037ec00d8da320210a8afd6bd29dc08b137b62501f0b85b",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/credentials_store.py",
+      "git_blob": "34f404288017cfe4192b04676c66a4700e5e3fab",
+      "git_sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a",
+      "frozen_sha256": "fbdd88094da613fb1a018c1c84308816f268116c2f46804d738a4fa79495dc94",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/policies.py",
+      "git_blob": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+      "git_sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e",
+      "frozen_sha256": "50da1632814e04ba36bf8c921f67a03fa03a2ecdd60a892faf7d206149ab0db8",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/structured_error.py",
+      "git_blob": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+      "git_sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a",
+      "frozen_sha256": "711d62b10cfe5cdecdaec27b1391f99a7a4f8921a593b1ccd13b17070aef1135",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/vpn_populator.py",
+      "git_blob": "5eea2e076930663b49af7dc04e43c62d92d85407",
+      "git_sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f",
+      "frozen_sha256": "a9f9e83bb5bfeac9fa6d19c3f4ab7295670064636652e9ebb63e6274822b88a0",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/vpn_registry.py",
+      "git_blob": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+      "git_sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259",
+      "frozen_sha256": "f92e217ee665a714d29628f4d6628fcde429f71be57a02f1116017b7850e571c",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/utils/vpn_scoring.py",
+      "git_blob": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+      "git_sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab",
+      "frozen_sha256": "95ea8b5e52f9d871668314ad8c59c750390afdbfc7df60f4a132c1763edb1ef5",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/vpn_loader.py",
+      "git_blob": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+      "git_sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0",
+      "frozen_sha256": "d3819b83300ef85f122f13643460861b53fe62a5c3b74a213ec3179be0717526",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/wrappers/__init__.py",
+      "git_blob": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+      "git_sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1",
+      "frozen_sha256": "4deabbc1ddb9333ba24eefe080238dd30920de56ca80b179f262726401d0df51",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/wrappers/base_wrapper.py",
+      "git_blob": "a945352de44f2331c9e5688c27a10861b1273840",
+      "git_sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad",
+      "frozen_sha256": "4583f96c4ae85e0114466dbeeadbd6ea457ad86f664161d1118ce1f11aec4575",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/wrappers/http_wrapper.py",
+      "git_blob": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+      "git_sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30",
+      "frozen_sha256": "a5a2bf3a28f93ed63569a477eebf1b2557c5d8f9ccbd45b953525ee77ac5d3e7",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "src/nexus/wrappers/https_wrapper.py",
+      "git_blob": "9c3148279712d4d2fef986469dc237fafab148e2",
+      "git_sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584",
+      "frozen_sha256": "3e29cbe702c6ca55a72a1f582e261b0c7e36d241557be73f5461ac20fcdeb007",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/__init__.py",
+      "git_blob": "37e49d0b63fbdb524bdf4b42cb8f0a576912e075",
+      "git_sha256": "4388ec4acdc30cde808e37344bf99abdf6e52dada05568f5cb93320804bf4210",
+      "frozen_sha256": "e09a3d53baed2d63b2a688be1632f74c791ab073e8e69b6bdda4bfd33d39c10a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/nexus.code-workspace",
+      "git_blob": "9e68e72b877121bb7310b9c8f0e56ca7abcf8331",
+      "git_sha256": "9fba694d225f6b1759617d97d8a8c95ab375e45d0976ff9063ebb37375de4b69",
+      "frozen_sha256": "a2ac07c029cb61203b9ac45e0d1862979008ba977887812d5c504d1418060722",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_async_flow.py",
+      "git_blob": "dde9f957521b89e8e583e1e2dd62e45669374417",
+      "git_sha256": "56e248fc4996e7a8306df446e59fd34241c2d02b11a9ff4ffa5a18a5c05c0728",
+      "frozen_sha256": "dbdabbec73acb39fe8b595f8d90d71192c517dc466ef06cc0613dda8211d3cdd",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "git_blob": "32fe6d7f6c4ef5d57c33b1019be292b23f626af5",
+      "git_sha256": "b9288c7a63d53f1e9959a04949b7c745f8cc4ebb9c91f52df144e8b49d329b82",
+      "frozen_sha256": "c749c2e603017eaeee60d54191038566b317aa1f34a8efdd753efa61158505ea",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_config_tools.py",
+      "git_blob": "e0f62603ccc7dbc2933f0ccab01698ad90dca9fb",
+      "git_sha256": "6d8b289b55048aa718bf91b511e1a512dc47f999c221fc7930edb46b53ca0382",
+      "frozen_sha256": "65f64420ebac0b633511d07f6246ced7bd325419e4e349b6204d188fa623477b",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_connection_controller.py",
+      "git_blob": "376fc79189c866b4c1fa7732decb44cd18abed89",
+      "git_sha256": "372bf8fded39238979d0251881ee48930d94b9c7cee84ec4fa26067acdb7ab86",
+      "frozen_sha256": "426b09f507ddfccb51b6af36df82ad6d45540b462cc1f9c276ace6eba306e7fa",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_connection_executor.py",
+      "git_blob": "a4444352f70290768cff2584eb0275b581457e81",
+      "git_sha256": "0e9399b5229ec2378da7481d39658b63b6cd920519f665e2d24823837cd3f03e",
+      "frozen_sha256": "dd2a65f41a56fef829d430532f37a2c9ac74bb3b935835a1259bb64103049f77",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_connection_flow_tracer.py",
+      "git_blob": "609c66061a891199cb61a8e8db7f8f61be7c22f0",
+      "git_sha256": "00838100981bfb22052250c0d0f14e39e041498457e47e65c4c4a4e073138de2",
+      "frozen_sha256": "6dee97288d9c05b536bbd95e89963d55254f0cedde2b7b86f6eaaf625f71dae3",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_db_handler.py",
+      "git_blob": "6f39fff98fb41d10ecf34e8bceddca1cabebad4c",
+      "git_sha256": "e089fccb6022cdfffcd9a739eb4752ed94dc6aa099c44a739b07a7cc55ccea31",
+      "frozen_sha256": "a5b9a80adc9c28541c1068b8c98fe80534bbe229895db95cba7d6845104d56db",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_debug_vpn_flow.py",
+      "git_blob": "43b1cbbbd067acb15b33a934b307f69af0ecec28",
+      "git_sha256": "86e23c7b0f9d5e0971b6e0e60f9d70f9375267e5c28b74e65b6cee1223c0b570",
+      "frozen_sha256": "1804ea177520839a752b4ace30e9d2dd2af8a889e385681debe1843b066b7fb3",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_endpoint_selection.py",
+      "git_blob": "01b2d35e9b63cdf34c1db4bcddae1f8d57be4498",
+      "git_sha256": "ed84af2527603f83a75402c8d5d49160fbcf75be63306440c6bf1c0a89cea0fb",
+      "frozen_sha256": "80fc42e5b6420c5ede19d0194bb19b4ccc719b584f72275bf88ad66eccdcc70f",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_endpoint_selection_registry.py",
+      "git_blob": "46e450c01e05ed9b520e60a28aafaf9bc89fd059",
+      "git_sha256": "7c1662a4e7dbb86d82d8d39c907258330d821e4738b5617a5801df533c9657c2",
+      "frozen_sha256": "fc6fb2d7404fb0f111d9118390f2d4f9be6a1660498b16196373a96ecc84ff21",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_failure_simulation.py",
+      "git_blob": "2430574883789e630fabc73c9189135ba3c3b740",
+      "git_sha256": "a7d5e899d527c6edad2969300e38b3323158095f7831b0422622be4ee2890178",
+      "frozen_sha256": "4813f8acb17235d858f25b8ea12fcf1da005e484542359e16bd4639d9861963e",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_integration.py",
+      "git_blob": "c4d29a5e50278b2c7bf9aa69922e1038da6a013e",
+      "git_sha256": "42275f0bd3eefa615bd94c483c74d36ddf5a58814eff35f3ec73d54518b01eee",
+      "frozen_sha256": "eaa1cb6b9e7fa80e574334fba8384374c790f145d4a6d39a944c3af5059f471a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_lifecycle_owner_counterexamples.py",
+      "git_blob": "5cad5214582a0cd1744efe550ac50d6afeba9bc2",
+      "git_sha256": "acc75d7a26f9100065bf2fcd51e6aeaff19a333fd35255a81550d6a2e5c68511",
+      "frozen_sha256": "75b18d28679778f567bfb43ab96b60f6a47c57797c653c101165a0476906ef26",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_managed_control_review.py",
+      "git_blob": "825efe5d770fce645242cc042181c1d458582cec",
+      "git_sha256": "c48016fd096f5eda35914b1e38a9f17d721c6225ba0c76f9abd47b1491ccfb72",
+      "frozen_sha256": "91bba3a2d6b6cc207479446eac6c752c0f31706af8efd8b649e2ba82ae116321",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_managed_runtime_adapter.py",
+      "git_blob": "cbc5a46511410881c35d2b34acd06b051ad5ebcb",
+      "git_sha256": "68816efa67b647284ee589c70fb07932b5b906dde6a8bcd31039e1674a3dd825",
+      "frozen_sha256": "ffb8a9c7c1fcd2481c787205168f1b8d7dbbf8ea00e959f7b38bc586c36359fd",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_managed_service_control.py",
+      "git_blob": "f61da9bddf1cb1ccb4d954a8c8f8a58dd51f1131",
+      "git_sha256": "f478177d8c3fbdadef36c57a2649e26f5d91f21d5c84f30023cb4d12ddb34684",
+      "frozen_sha256": "c9de366c327b483b94c5e9ddb59870b15a4c3654c0a2d97c5436b0d532880299",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_managed_service_control_integration.py",
+      "git_blob": "0e4ce24dfdfc1cb9b266e28343c199a0ded85638",
+      "git_sha256": "57798134067e4480fdfb66783d4f2704e19755893d386c2f26c3c05bde759aea",
+      "frozen_sha256": "8b5e3ed622c7129b0e97babb6c604db815b9086d7cd7d05c67b89ae3421a7eaa",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_bootstrap.py",
+      "git_blob": "2aa9b530ddd6b38f17b9aa512297b8649a21140b",
+      "git_sha256": "bca03e6402dc674f69167126bd2b3f0484bd1f1d87b95fddff0732db865e9481",
+      "frozen_sha256": "1a91466dbb70ca0af7ebf2dea4917c11057877f6ca395188ef14797e71e2d6b7",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_browser_smoke.py",
+      "git_blob": "257b1e1bf05c6d35a97e77066f489ba54923d0e3",
+      "git_sha256": "9bc625762278ab557f0a7a3fc1cb6c0f2c88f6cf92a9b21b4b6559f2f9490d93",
+      "frozen_sha256": "119c6de30c3e9d5aea84a7a94d100d4338084d6c7dd46ef37195ede921687cb9",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_candidate_replay.py",
+      "git_blob": "ff9348bccc91b5b8c93447a65fcd5a6c4886f15d",
+      "git_sha256": "ba483df2bfd961809189abd4d655e0489868f9347c28ab73d989fca24ecf5b41",
+      "frozen_sha256": "d578e3b9361c327df26d69f1b3a28df5a20dc1006974c2e775b4dd1b96fc2c32",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_configuration.py",
+      "git_blob": "5c797faafd14d8587fccc1639b248f249b9fa2fc",
+      "git_sha256": "02202a0a3b7a90df4b30baaf48b5d2cf562ce05753e6ccc6d67de2cf039fff30",
+      "frozen_sha256": "7d036384c8fc00d7f4e5d33045ad65490b18a417757c2ba8dae95ad87a5db96c",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_configuration_review.py",
+      "git_blob": "4aef9414348e6067fb519fde8c6430183a428f35",
+      "git_sha256": "38304ffd9a65dc70e5f82ab7ea1e3e4ab9e00b5ca38891f590d65c1e9adc88d3",
+      "frozen_sha256": "ff2663903abd1c4a319433611882b45d75cbea56ce3f9bcc34fa6393976b8505",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_control_browser.py",
+      "git_blob": "82256aafce340f7e1bd3412f09338037df768a39",
+      "git_sha256": "328b01b42e3b927caa705f0e668309d1289e6b5d8ae9710feb26b67c2d8a408f",
+      "frozen_sha256": "bddf7b88570c03f4d90e1be5592b806680ff5edd90473ab834f84dd825d4f961",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_packaging.py",
+      "git_blob": "4784a17216b80706eddc0c88378d1103090d39b4",
+      "git_sha256": "f48c5845dd7e7d2a056bfd263068e202305633cd2e01477be7a90f793206d14e",
+      "frozen_sha256": "5033f43dcfa086ada61db28f6943a7cbe6521cac1d60b778ec4e4099b1b15860",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_profile_upload.py",
+      "git_blob": "cf74f101825b8440bf067eaf6add310a156cf4d1",
+      "git_sha256": "520bec81b8f4930b2ad897e8ec2482d0f8c535aedb867a03ef12e1486daac941",
+      "frozen_sha256": "1ff6ef9b81dfd9f0708ef9f93e0cf25e8b5d0afa100b6ba4d41231085f266f09",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_security_review.py",
+      "git_blob": "291436e1771b302207e41fa95c9fed74c420d2ce",
+      "git_sha256": "c2e824b9f2fe1386ab067bec0487097324c8b26e7f18e4749600abee1addab40",
+      "frozen_sha256": "6d87722c12116c821c518357d3cd54ec8daa96f26912d49fe541a744428e7112",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_server.py",
+      "git_blob": "727848254ae30d5e3a6f2d41657f488c554af40f",
+      "git_sha256": "df88bd9f55334fb81966c642dddeb60c3d2108568c755fb2cf600c5c1bd4a515",
+      "frozen_sha256": "afdee586095feed75c8fe98361ab78867d6403202ef109d4b2899b7b447f3d33",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_service_control_http.py",
+      "git_blob": "4217ec6a8c1f745f6e07515e70f3fb38aa9206ce",
+      "git_sha256": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+      "frozen_sha256": "8d5727cac663881484a3c610188d21285f053cccf0e3026af32513a171da7208",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_management_visual_contract.py",
+      "git_blob": "308d6f8bd7b3bfc484074e81057b7c5d9c0c958a",
+      "git_sha256": "4ea4a5c9cbdf5d5c1fc78a3f1a512d9bef69f2420bcc3df21af3f594bcca4ffa",
+      "frozen_sha256": "0b66ebdbc5a0331cd0e8005ff0aeeb651cb002c04260ef162f2f25857ef84bee",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_observability.py",
+      "git_blob": "920deb546901f556c9dd15856483c6b7b0ecc8cc",
+      "git_sha256": "bd04708f931186c36de57a695e69bf540ccd62538df218adbb0bd10e9b2fff24",
+      "frozen_sha256": "0aad8c6e32e8cad7fd0e67d63ed15baa7cf4139d111cc78defe309671df20c6a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_profile_inventory.py",
+      "git_blob": "d672aed321db9841fa4dc81c0fa85f2e5a0e4c82",
+      "git_sha256": "c40a83622873ba81a39abbffeac987e600c9873ace395899e4ad1c4cf95f57cc",
+      "frozen_sha256": "be1fb3dc773c17e5b87cbb4214e427bda8958c054c9de839de45eacca0832789",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_profile_library.py",
+      "git_blob": "cdfd1fe1595836b7ff7a291da4d9e226da9d549f",
+      "git_sha256": "28b91592af40231dc54836967e09e4ce0dff3534361808e3421b2ae4f8425ebe",
+      "frozen_sha256": "e845aca3c6295b534bfbb09bce69771398317d2f36418aff183459a91c805cd6",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_proxy_controller.py",
+      "git_blob": "9813ab410ce5d344ed5127512c8837ed2725d023",
+      "git_sha256": "0813eda2613398d6860649cc38b6691cf6cee79f1d8461221052906013e6f67a",
+      "frozen_sha256": "4fda1920d70cc67954a92e6aa98960b5e050a23dbf2ad81f03f8de22d135920d",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_proxy_executor.py",
+      "git_blob": "2f487152e9ce5b150c7736793535d0c8c78a34d4",
+      "git_sha256": "77251245bb21cd8f57d0a3ba81e9ff747ac50e0c4b6702f38bb2dbf37cde7185",
+      "frozen_sha256": "312d3fc3dfb15ca59eba8e6ed340efd1029c9109292eafa635a455fca8ea9eff",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_proxy_listener.py",
+      "git_blob": "26bc03f259d7eea44e2d651d5d0e10bdceacbb1d",
+      "git_sha256": "734e57d91d21cf174f543039377fa95447e93dabc0b265b354ff3093848e344d",
+      "frozen_sha256": "becca502e069bff380b58fdb0f6fcc2b245331b1836a5c369068761f29cd244f",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_runtime.py",
+      "git_blob": "9c18bef83a161b370857e1ecdb518685a12d15bd",
+      "git_sha256": "6c08b16e2bd4a774b00f090fb90f917a16b03f6b1d1e58d06cb7af327cbd7dfc",
+      "frozen_sha256": "2b2e6abba0243c178a68b21d386d91ee35b707fe816d0ae4afaea059c567bd46",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_runtime_config.py",
+      "git_blob": "5588aa3d985ba5dc68bac25faf600840ca4bb3a4",
+      "git_sha256": "d0332e84130350f44e8d5a6674d6a324e7d6709634ee3e0f40681b63e905be86",
+      "frozen_sha256": "7537a8150a09d3595a73e949a64337e9da446e5bbee1c236dfb5c98a415e4407",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_service_config.py",
+      "git_blob": "a012e58c7f5539a6be4069195fd9e8a44538ccf0",
+      "git_sha256": "82ece3926e12819337b6b3148caecf16c77720f041dcecb83469aeede6c297a0",
+      "frozen_sha256": "badd51cd4f55fc69a792c93aa83e6e99ee411891447e6ca043bb81688a50f19e",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_service_connection_controller.py",
+      "git_blob": "f4f950ea0f787123f65fbd13af46ef78f29a72aa",
+      "git_sha256": "ab06a7f3afa3161376cba3338f6fba76d6f45642ba7606ba8212f822f1e175f2",
+      "frozen_sha256": "82afdce4e83e21a292e3b851dfb821552ca2aa2a62177812fbfbdf37b731be62",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_service_connection_ownership.py",
+      "git_blob": "f65a5effb12fe9ba6a0ab2827cbd97e50c0738bf",
+      "git_sha256": "0ec109e87aa6bd5ee3e9eca89eb6104c926062a345852f64f551ca23053cd542",
+      "frozen_sha256": "84505e9c7610b5577dc5372ee45299926e0a0151eac912c13e473e9b037bcc57",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_service_ownership_review.py",
+      "git_blob": "bbb8dd938db509577779a00985a8f3a3d4c9d846",
+      "git_sha256": "501cc0030e394c40d2d32a9138e144ae3301067c1d74fd4aae0d96be6d0db53e",
+      "frozen_sha256": "0bc6b0592077e7185e040d2562104b1007396231891158c21350ba19a3ddca68",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_service_queue_lifecycle.py",
+      "git_blob": "b1f9b5256daf1301bd33e3a393ae51c75ae9fa4e",
+      "git_sha256": "b830d9c49d50645ea3620c996c48f1f6fc6ac8599a7c7d4b4848d83cd5dacd71",
+      "frozen_sha256": "f9c86007656f721f2f20611f26396caeed4b4dba87cf36ce089934141b05d07c",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_service_routing.py",
+      "git_blob": "e5d218511147649d54dfc09fe35d162c07a9462f",
+      "git_sha256": "5575ae5dca77e7c81f26547abd365cde1048a52af0ef7a0b002da5ca4a573edd",
+      "frozen_sha256": "d1ab6656c8b70e34aebd309ea30469b52d1da13a9719cbb36d65645ce7826a95",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_service_routing_review.py",
+      "git_blob": "6b6459c4392f8020bdb308784e8e4a3c93e851be",
+      "git_sha256": "cdeefa047c56dfb6ebcce3936e4423f9b939085c37ac678521b8697d11b773e9",
+      "frozen_sha256": "cbcc314bc90c8afd873be507022db2c0b89169beaeb5d8fdba91abee874efed5",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_shared_controller_lifecycle.py",
+      "git_blob": "f9e93c53516b16a8c9b172966cc34e46ae699a47",
+      "git_sha256": "61e531118dfc1bd8c5641046becd686195525d34c711d31455d8f0489a348ff0",
+      "frozen_sha256": "46d83c12265352f01c642a488bdad807f286f54e6ae0db152bab6749fd7f5d01",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_testing_cli.py",
+      "git_blob": "b4265d21613183159c837be9c3fbef1d2f1ddd8a",
+      "git_sha256": "a8f667802bfb9cccf197357bd3f5eb94f96dbf860ddf8f688ebd38cba06863d2",
+      "frozen_sha256": "41d3b9a45482c61e4a782bd554178aa46afc28fe516816720783f54bd566c4aa",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_transaction_controller.py",
+      "git_blob": "328350abf396b302fa2b6f043eddfdccf5f2515b",
+      "git_sha256": "32c2b88aa8be8a14dd228c0d0cd6a218051a1841fa101b6027ee37a4c4a9251b",
+      "frozen_sha256": "4a97289a46d59d9f32d6e55ca9d8f43d877df1d887015b5df1a2228b65c6e022",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_verify_github_checkpoint.py",
+      "git_blob": "11eb01530c7ef0eb07b44b72ca83645f629fbddf",
+      "git_sha256": "6a9d13b348e1cbc156c307bf081724d5a6c47648a6c50270e394c4a55fc2ed6d",
+      "frozen_sha256": "4875c8fddd32dfad3bf930898775c226c4e929a9e15ccf02122d26abb476fa8a",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_vpn_utils.py",
+      "git_blob": "fc32fa5c7140e2f089190b959cd4d0ab2658706c",
+      "git_sha256": "27d5fc4ba820ed1c770336eeee007c8f60fe109543785ce36de7e884b2b4aa1e",
+      "frozen_sha256": "b8679f8eb36a247f849290dce8c55314c4825f675ab331303f92fc21036acce8",
+      "transformation": "LF-to-CRLF"
+    },
+    {
+      "path": "tests/test_wrappers.py",
+      "git_blob": "3e3cb42715a424047bf2ee6c374ec411a30f1eb2",
+      "git_sha256": "be35f8e3419353145082db9be73872feb6dbbdbe971b5e0110868c9be932d99a",
+      "frozen_sha256": "d53e517a9d9f5bc8067ed5a20d6a2405b92125ff382c27032037da8a6b313861",
+      "transformation": "LF-to-CRLF"
+    }
+  ],
+  "package_files": [
+    {
+      "path": "src/nexus/__init__.py",
+      "wheel_sha256": "9e9117a0a9cd7cbf5bebf4badf8cc0e3a692f754f4eb2be27f9ba7b614e8d9ac",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/cli.py",
+      "wheel_sha256": "be0197366baacbc3d2e32bdaca8386ce44d55f907ed3aedf6f432b7b2e25f7e5",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/config.py",
+      "wheel_sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/connection_pool.py",
+      "wheel_sha256": "4e752723b7de77dff2e1204aa4347d21ed2195ae94c04358989ed425aa7c9c09",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/controllers/__init__.py",
+      "wheel_sha256": "4dc999c9cf808b719d8f754c15fcf3202572b2d9b94183fc695eabdeed9ac530",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/controllers/base_controller.py",
+      "wheel_sha256": "b2c6ad291edf96a064c6761d12d746552893b439b23a296f92187dc99f79a188",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/controllers/connection_controller.py",
+      "wheel_sha256": "91804a8052e11c8b4669f6d044f15eea86f03e6bf41c8724b0f5a866e240a53a",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/controllers/transaction_controller.py",
+      "wheel_sha256": "222e5f221f82412555e45d2b91ad41768f6f70c92bd8ddcb873a841dfddbba15",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/database/db_handler.py",
+      "wheel_sha256": "17bd3d9db77d2897850b1bd5ebb324c403b2c1352d35b3787f9ce24c4e9af6b0",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/debug/__init__.py",
+      "wheel_sha256": "9e754a217cc01f9faf4e20fecaddcbb2d990c4e4b19c06b429c5f14b60ce4e8a",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/debug/connection_flow_tracer.py",
+      "wheel_sha256": "b9231aa51843a7422b953c783bd36b87425851f0d0baa7d52180700ec237541c",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/executors/__init__.py",
+      "wheel_sha256": "fc08af9f9174054396bacb41d87ae324c36836425424b2b98eba92e6f35e5f60",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/executors/base_executor.py",
+      "wheel_sha256": "963ae15ef0a8fe1032cbc6731fa948ab621a382319bea33269e4a6a24326b918",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/executors/connection_executor.py",
+      "wheel_sha256": "8986d01c807948d6b01481026cf8abcd37194bd31b3910a40c2c34e1e16ac240",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/executors/transaction_executor.py",
+      "wheel_sha256": "10a422299dddd854713c092d68138fc96f04ee6d72364752b840b2c7d9aef4e7",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/log_compat.py",
+      "wheel_sha256": "55153f33e1daba49d2ebb7630308a87d179b027be1291e26858cf0b85d9d57c3",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/logger.py",
+      "wheel_sha256": "b5ba53b8a8df1d16c913907ebc674931683a881d5d80cc9a56981ac8faaad3d5",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/__init__.py",
+      "wheel_sha256": "6f52c8604accf67cad1ed88df3941e65555c90c1415b32a79d96f805809af183",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/bootstrap.py",
+      "wheel_sha256": "2dedc020f2326ad378c1fa55c935d4e40f10e7c933f675b19928e739568c413b",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/configuration.py",
+      "wheel_sha256": "f22a08e7b7928ec57d8e7024a945e679d8fef08f049835777769662d3885e280",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/profile_library.py",
+      "wheel_sha256": "ba68a5c5d3e654d44aae012b3c4481924ce077c830d117d9a78deb75ebc17e72",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/runtime_adapter.py",
+      "wheel_sha256": "c1e4823d9c40155b57ab5ee50fc4c1151ec7aeef6ed6d3f8f8d2fb07eb080cc1",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/server.py",
+      "wheel_sha256": "4aa5cf14c916ffee7dbc7f0b07e441e2a7f9bd7e9dbcb29c234c6b2b51c0ef84",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/service_control.py",
+      "wheel_sha256": "928c1a426f25d6e433f7ed35f68b4b57f54954762678fac0a596107d307c03af",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/static/app.js",
+      "wheel_sha256": "7b1ca1a85366f6704bfc7ff6b82f052f3d07099e6c9b08e5b6252dfb5a70ebda",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/static/components.css",
+      "wheel_sha256": "f60bc7f87ea6be0e072f838cfb09522869144c3d4ffb00b1f9d9e2680e58a3c8",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/static/icons.svg",
+      "wheel_sha256": "72ccca089b92d5655c2addba8ca802f873a73d7b76bb60109fd23b5be003615a",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/static/index.html",
+      "wheel_sha256": "b48553d5651583d2fdb42769affc4789b81c76f76be00e14c893ca130be1b714",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/static/nexus-mark.svg",
+      "wheel_sha256": "00cb3151f86a3f71d47968a765dedb39287f76cfd71649b34f3733394e5df88c",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/static/style.css",
+      "wheel_sha256": "3006c6260f77bcef1707fcde05a64aa28adfd0e808bc8b60f0dd6c76931c04e5",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/management/static/tokens.css",
+      "wheel_sha256": "773e50bd40a699ef2bf3d0145505e3f3a6585a835d421b096b0a631865840386",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/nexus_config.sample.json",
+      "wheel_sha256": "c7a3c21be661de1f9d94f7264def5b9e84190f6beb5f8a15481ff1c36b023e1c",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/observability/__init__.py",
+      "wheel_sha256": "a26d829c08408a9745c346e5b08f071c78858e2a99688caaff3f82ec2d0f3f8e",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/observability/metrics_server.py",
+      "wheel_sha256": "be80972d2dc187bfe0d9c98d1d123444764d346bc1840241393bd01346cd6796",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/observability/prometheus.py",
+      "wheel_sha256": "d0b31bfb86b12a0278c02f434b5beb6e9813dcfc6cc3f75d6a6b61d251a15841",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/proxy/__init__.py",
+      "wheel_sha256": "07e7e0eb7c6da3458e63e052623e729600985b0e12fc513f3edb34b9d26c31ee",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/proxy/proxy_controller.py",
+      "wheel_sha256": "278400a73cfc22ea183d7c58c12a263b8845b727a9bb7a069574e9c0ebc22d67",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/proxy/proxy_executor.py",
+      "wheel_sha256": "46590e2444b5c320e6bf76f623e1e7595237186fc381e967a60f69ba96ce45c4",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/proxy/proxy_listener.py",
+      "wheel_sha256": "bb32f9800e535a5d27a364790cf854c7a46f0f0fdafd5f6a67c1e71d9b6caed7",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/runtime.py",
+      "wheel_sha256": "ca305d5d0f43639bfd1ecba778e51b4e8b74d5138a918c960052c3cfd0835878",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/runtime_config.py",
+      "wheel_sha256": "a55bb9c63c476806ebb83d705568e784bec21001c10b0b4ede45f631d7b7889c",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/runtime_service.py",
+      "wheel_sha256": "50e98ecf472f502e4391fa13d151077c8ed1361af16f8417363d7370b863e44d",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/testing_cli.py",
+      "wheel_sha256": "d1a7080d15cb05f50385d767899c9e79b2a51fe8c8102d2c6f565a04325256f4",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/tracers/__init__.py",
+      "wheel_sha256": "9b1b6e4e94459d32191d54ebd591919a63097b99c0c01641cdc75daf0aa7ab7a",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/tracers/base_tracer.py",
+      "wheel_sha256": "007cc5248bdf54ee89e62370fd1c9c5b6c3b18b8a81520cf83c0abb71537707d",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/tracers/connection_tracer.py",
+      "wheel_sha256": "349afeca8ed542a9a55184af8b02432d4125559adf9e78c1915263ef3d9a0530",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/tracers/transaction_tracer.py",
+      "wheel_sha256": "95331338bd4cfc4efe369e5e4850dc1ad8cdb69a444fe6df07f8a239a9a64c01",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/__init__.py",
+      "wheel_sha256": "5e239a0217b34c1eaff5460f7fa8148767a05a14f2cef0a942f7e5d4afb3aaa3",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/config_tools.py",
+      "wheel_sha256": "0eac8cb6d0a74d2f30449c4a1ac93718947a391f756cbf03cd01db02e4e75393",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/credentials_store.py",
+      "wheel_sha256": "070eaaf0404b87a59162db540e85bfb7e538828fbe5c5c887a9ce671d760c56f",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/endpoint_selection.py",
+      "wheel_sha256": "8abfdec521923e9a44d5703a0f62255d640a74aa83c34a0ea3f8a14fb8f371e3",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/logger.py",
+      "wheel_sha256": "0f3464cadeba594c004e067fd2a07aee048a5963626e5f912c324a5b5e12cc14",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/profile_inventory.py",
+      "wheel_sha256": "beb500b5387427d2e93fac449631dbafcaaba2c562074fb3250b641cf01e294d",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/secret_tools.py",
+      "wheel_sha256": "f0b665c501f053ec9e2b0d5285ec88c53aeea104ab99ebbc228975949feb6d81",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/secrets.py",
+      "wheel_sha256": "cf521a34a295c336441199c9c4997ee033e2d1557542e14bb78cd78ec40b8737",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/vpn_populator.py",
+      "wheel_sha256": "765f217436895d8bf94ed6359241ff9c4221a68dbf1ccc2894b32ede29dc9cee",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utilities/vpn_registry.py",
+      "wheel_sha256": "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/__init__.py",
+      "wheel_sha256": "17a92b0174de56df3130f705ab2e0ee8c858b90708df269ba24b362b74b2857f",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/async_tools.py",
+      "wheel_sha256": "2b8346db8a37f3697037ec00d8da320210a8afd6bd29dc08b137b62501f0b85b",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/credentials_store.py",
+      "wheel_sha256": "fbdd88094da613fb1a018c1c84308816f268116c2f46804d738a4fa79495dc94",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/policies.py",
+      "wheel_sha256": "50da1632814e04ba36bf8c921f67a03fa03a2ecdd60a892faf7d206149ab0db8",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/structured_error.py",
+      "wheel_sha256": "711d62b10cfe5cdecdaec27b1391f99a7a4f8921a593b1ccd13b17070aef1135",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/vpn_populator.py",
+      "wheel_sha256": "a9f9e83bb5bfeac9fa6d19c3f4ab7295670064636652e9ebb63e6274822b88a0",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/vpn_registry.py",
+      "wheel_sha256": "f92e217ee665a714d29628f4d6628fcde429f71be57a02f1116017b7850e571c",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/utils/vpn_scoring.py",
+      "wheel_sha256": "95ea8b5e52f9d871668314ad8c59c750390afdbfc7df60f4a132c1763edb1ef5",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/vpn_loader.py",
+      "wheel_sha256": "d3819b83300ef85f122f13643460861b53fe62a5c3b74a213ec3179be0717526",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/wrappers/__init__.py",
+      "wheel_sha256": "4deabbc1ddb9333ba24eefe080238dd30920de56ca80b179f262726401d0df51",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/wrappers/base_wrapper.py",
+      "wheel_sha256": "4583f96c4ae85e0114466dbeeadbd6ea457ad86f664161d1118ce1f11aec4575",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/wrappers/http_wrapper.py",
+      "wheel_sha256": "a5a2bf3a28f93ed63569a477eebf1b2557c5d8f9ccbd45b953525ee77ac5d3e7",
+      "wheel_equals_frozen_bytes": true
+    },
+    {
+      "path": "src/nexus/wrappers/https_wrapper.py",
+      "wheel_sha256": "3e29cbe702c6ca55a72a1f582e261b0c7e36d241557be73f5461ac20fcdeb007",
+      "wheel_equals_frozen_bytes": true
+    }
+  ],
+  "scope": "Explicit Windows git-archive newline conversion; executable source has no non-newline delta. Wheel/installed/served bytes are candidate bytes, not raw Git LF bytes.",
+  "counts": {
+    "source_paths": 142,
+    "LF_to_CRLF": 139,
+    "exact": 3,
+    "package_files": 70
+  }
+}
