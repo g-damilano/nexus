@@ -1,0 +1,20 @@
+{
+  "installed_package_files_exact_raw_Git": 92,
+  "uid": 10001,
+  "real_unmocked_metadata_collection": true,
+  "real_formatting_and_diagnostics_cli": true,
+  "diagnostics_exit": 0,
+  "native_metadata_commands": [
+    [
+      "uname",
+      "-p"
+    ]
+  ],
+  "installed_default_developer_dockerfile_present": false,
+  "installed_container_command_exit": 1,
+  "docker_command_started": false,
+  "scope": "Fixed diagnostic calls only; no network, VPN, TUN or runtime smoke",
+  "development_image": "sha256:1164ad5315898effadb5ff5556cb76e5b76b8a5a755dae754dba13d5c5dfd745",
+  "proof_script_actual_sha256": "4279c2eece2c00efbddc72988dbe7acf079e87b136b63137e9b8b056e8456b47",
+  "external_container_workdir": "/tmp"
+}

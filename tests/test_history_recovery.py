@@ -2,11 +2,14 @@
 import asyncio
 import base64
 import json
+import os
+import stat
 from unittest.mock import patch
 
 import pytest
 
 from nexus.management.configuration import ConfigurationStore
+from nexus.management.bootstrap import private_write
 from nexus.management.history_recovery import HistoryRecovery
 from nexus.management.service_control import ControlError
 from tests.test_diagnostic_history import durable, diagnostic, request, snapshot, restored, status
@@ -31,7 +34,10 @@ async def test_encrypted_backup_preview_corrupt_repair_and_historical_projection
     corrupt = b'{"schema":999,"synthetic-private":"preserve these exact bytes"}'
     path.write_bytes(corrupt)
     pending = path.parent / ".history-synthetic-interrupted"
-    pending.write_bytes(b"PRIVATE pending bytes")
+    private_write(pending, b"PRIVATE pending bytes", create_only=True)
+    assert pending.read_bytes() == b"PRIVATE pending bytes"
+    if os.name != "nt":
+        assert stat.S_IMODE(pending.stat().st_mode) == 0o600
     canonical = {p: p.read_bytes() for p in (d.state.key_path, d.state.identity_path, d.state.config_path)}
     preview = d.recovery.preview(backup, "operator")
     assert preview["samples"] == 1 and preview["incidents"] == 1
@@ -54,6 +60,29 @@ async def test_encrypted_backup_preview_corrupt_repair_and_historical_projection
     assert all(p.read_bytes() == raw for p, raw in canonical.items())
     with pytest.raises(ControlError, match="preview_required"):
         d.recovery.confirm(preview["preview_token"], "operator")
+
+
+@pytest.mark.asyncio
+async def test_pending_history_permissions_follow_platform_contract(repair):
+    d = repair
+    await request(d)
+    backup = d.recovery.backup()
+    path = d.adapter.diagnostics._store.path
+    original = path.read_bytes()
+    pending = path.parent / ".history-permission-counterexample"
+    raw = b"PRIVATE pending bytes"
+    private_write(pending, raw, create_only=True)
+    if os.name != "nt":
+        pending.chmod(0o644)
+        assert stat.S_IMODE(pending.stat().st_mode) == 0o644
+        with pytest.raises(ControlError, match="history_backup_rejected"):
+            d.recovery.preview(backup, "operator")
+        assert not list(path.parent.glob("recovery-*.nxbak"))
+    else:
+        # Windows uses the canonical private writer's DACL, not POSIX mode bits.
+        preview = d.recovery.preview(backup, "operator")
+        assert preview["preserved_files"] == 2 and preview["historical_only"]
+    assert path.read_bytes() == original and pending.read_bytes() == raw
 
 
 @pytest.mark.asyncio
