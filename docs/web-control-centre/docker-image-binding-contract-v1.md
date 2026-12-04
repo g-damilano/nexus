@@ -106,3 +106,17 @@ Draft full Docker executor work is retained locally, not discarded. Its old
 source pins are **not eligible for execution/freezing**. Update/freeze only after
 new production source is accepted and independently reviewed. Actual resource
 gate remains CLOSED; no live/readiness/port operation or old-resource access.
+
+## Complete source-pinned recipe after ordinal repair
+
+Parent subsequently authorized re-pinning/code completion while independent
+312c/8bcd/native40 review proceeds. [Full executable contract](evidence/docker-image-binding-v1/live-contract.md),
+[executor](evidence/docker-image-binding-v1/docker_replay.py),
+[source/helper manifest](evidence/docker-image-binding-v1/live-manifest.json) and
+[source-only inspection](evidence/docker-image-binding-v1/live-source-inspection.json)
+now bind **committed312c**, not old0fbb. No production/native40 harness change or
+native replay. Old0fbb draft is explicitly invalidated and was never executed or
+materialized as a private prefix. Recipe is complete for static review, not
+claimed live-ready. Independent source acceptance, recipe inspection and explicit
+final parent release remain prerequisites; shared-host lane availability alone
+does not authorize a Docker/readiness/port operation.

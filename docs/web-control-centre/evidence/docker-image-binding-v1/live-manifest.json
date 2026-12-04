@@ -1,0 +1,37 @@
+{
+  "status": "FROZEN_RECIPE_PENDING_PARENT_STATIC_REVIEW_AND_RESOURCE_RELEASE",
+  "source_commit": "312c4df339df2b083cbbcecf00c2fb8d4674d9f7",
+  "image": "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1",
+  "wheel_sha256": "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952",
+  "package_files": 93,
+  "console_entries": 5,
+  "unchanged_dependencies": 17,
+  "core_manager_sha256": {
+    "Start-NexusManagementCandidate.ps1": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023",
+    "Manage-NexusManagementCandidate.ps1": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+  },
+  "recipe_files": {
+    "docker_replay.py": "3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1",
+    "live_native_plan.ps1": "94aa053d3f32cbc4f2af198a01c0983ec9164423e89ba5156b9234cd35acd1db"
+  },
+  "reader_sha256": "b911eaaca104c0a90f45d7d43c698534a84f6665c3b109002dea90b7b0aa542c",
+  "fixture": {
+    "path": "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py",
+    "sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+    "ast_literals_reused_only": ["PROFILE", "MEMBERS"],
+    "old_fixture_executor_imported_or_executed": false
+  },
+  "fixed_output_must_be_absent": "G:/NexusQualification/docker-image-binding-private-v1",
+  "fixed_loopback_port": 18896,
+  "actual_operations": "NOT_RUN",
+  "resource_gate": "CLOSED_UNTIL_EXPLICIT_PARENT_RELEASE",
+  "previous_draft": {
+    "source_commit": "0fbb1bb09a436e6403b3fa7782e77e661afe54bd",
+    "core_sha256": "f8ca6b5406d3c32d845239b8dadcbe14cef757bf0b0aac698b6f452e1f898846",
+    "status": "INVALIDATED_DO_NOT_EXECUTE",
+    "private_prefix_materialized": false,
+    "live_calls": 0
+  },
+  "native32_repeated": false,
+  "native40_repeated": false
+}

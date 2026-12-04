@@ -240,3 +240,55 @@ Parent recipe inspection and explicit resource release still required. Original
 bcb/b004 HOLD remains permanent. No Windows-worker poll, own subagent, push/
 publication/index/main/current-status write. G00/G17/native-latest/G16/full
 product/UI/viewer/ordinary deployment/human/live VPN/update/rollback holds stay.
+
+## Full executable recipe re-pinned to committed ordinal candidate
+
+Parent authorized code-only completion against
+`312c4df339df2b083cbbcecf00c2fb8d4674d9f7` while independent source/native40
+review proceeds. Production/core8bcd/manager86/native40 driver and harness remain
+unchanged. **No native40, native32 or new wrapper-case execution.**
+
+Delivered reviewable complete [executor](evidence/docker-image-binding-v1/docker_replay.py),
+[native source-plan helper](evidence/docker-image-binding-v1/live_native_plan.ps1),
+[frozen contract](evidence/docker-image-binding-v1/live-contract.md) and
+[input manifest](evidence/docker-image-binding-v1/live-manifest.json).
+Recipe raw-LF SHA256
+`3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1`;
+helper `94aa053d3f32cbc4f2af198a01c0983ec9164423e89ba5156b9234cd35acd1db`;
+fixed reader `b911eaaca104c0a90f45d7d43c698534a84f6665c3b109002dea90b7b0aa542c`.
+
+The source-only F:Python3.12.10 -B -P `docker_replay.py --inspect` passed under
+deny-process/network audit guard: own/helper/reader/source pins match, reader
+syntax compiles without executing, exact AST-extracted DEP-P-W PROFILE/MEMBERS
+literals equal fixturef396. [Recorded facts](evidence/docker-image-binding-v1/live-source-inspection.json).
+This is **not** a native interpreter, Docker prerequisite, API, reader or restart
+test. No actual private prefix was created, no Docker/HTTP/socket/port/browser/
+VPN operation, no old-state/key/resource access, build/pull/tag, privilege/global
+setting change or live fallback. The old0fbb/f8ca draft stays invalid and never
+ran; independent cultural-equivalence failure, earlier32/40 populations and
+AccessDenied history remain distinct and unchanged.
+
+The executor fully implements fresh binary raw-Git-LF two-product-file bundle,
+actual eligible/no-consent source entry, exact local desktop pipe check, unchanged
+native Launch prereqs/consent, native fresh authority readback, fixed nonroot
+memory-pipe state reads after exact-owned running Status, canonical mixed2-of3/
+two encrypted account/one desired service writes, one unchanged owned restart,
+persistent-byte/ciphertext/safe-API/decrypt/auth-rotation assertions and final
+guarded Stop/retained metadata. Expected totals2 Start/2 Stop,19 HTTP,4 reader
+calls, adapter auth/persistence false. Uncertain state/authority/identity stops
+without retry; other critical failures permit only one fresh verified guarded
+Stop. After final Stop metadata only, no secret read/exec/HTTP/port probe. No
+normal-user token handoff, FirstAccess/GUI, recreation/update/rollback claim.
+
+Code/contract complete **for static review**, actual prerequisites and all live
+suffixes NOT_RUN. Parent reports Windows lane released its resources; that does
+not imply this recipe is qualified or final Docker consent released. Await
+independent corrected-source acceptance, parent frozen-recipe inspection and
+**explicit final resource release**. No polling/waiting/checking other worker,
+own agents, rebase, push/index/main/current-status/canonical writes.
+
+Approach: complete the nearest bounded executable dependency rather than idle,
+repeat unchanged native populations or attempt a held lab. Only local code/
+source custody newly qualified; no new product/live acceptance. Active/wait/
+tokens/provider/compute UNKNOWN; no efficiency or convergence claim. Original
+G00/G17/native-latest/G16/UI/viewer/human/live/full-product holds remain separate.
