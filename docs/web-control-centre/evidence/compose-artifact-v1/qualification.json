@@ -1,0 +1,68 @@
+{
+  "unit": "DEP-B-compose-artifact-v1",
+  "parent": "c542e1443e19a7895eca1468b156312ff0ee39d8",
+  "status": "HOLD_NOT_FUNCTIONAL_INSTALLATION",
+  "source_status": "LOCAL_ONLY_UNQUALIFIED_CREATION",
+  "source_sha256": {
+    "scripts/management_compose_bundle.py": "c5e440680c540e2bad223af5b50720bfb11814cd400931f30b30b7cd4fde5094",
+    "scripts/Start-NexusComposeCandidate.ps1": "fa51170b6a243b5e88e85784ec07bfd9648af1bbcce1efe78aaa158775a8b147",
+    "tests/test_management_compose_bundle.py": "46b197f7052fc920f46273ab6ace607b435359821ea65eff9dfcee1e9fc85ff8",
+    "tests/management_compose_bundle_offline.ps1": "d1a1cb18ba7d23cd2ab50f63e5f06d734d2af6401d1c9fedff3b33a678fdaf8d"
+  },
+  "inputs": {
+    "wheel_sha256": "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952",
+    "package_manifest": "../ui-x-installed-v1/artifact.json",
+    "base_id": "sha256:12197b8ac37758472e5fd283077aa534f451c1d302a5ff3f86263e9076110aaa",
+    "candidate_image_id": null,
+    "source_package93_matches": true,
+    "wheel_package93_entries5_matches": true
+  },
+  "preflight": {
+    "existing_storage_guard": "PASS",
+    "engine": "Linux/amd64 Docker29.10.1",
+    "compose": "5.8.1",
+    "documented_local_base": "PRESENT"
+  },
+  "executed": {
+    "precollection_fixture_failure_tests_executed": 0,
+    "baseline_plus_first_new_passed": 48,
+    "baseline_existing_cases": 37,
+    "final_new_file_passed": 13,
+    "python_overlap": 11,
+    "distinct_python_cases": 50,
+    "offline_guard_events": 0,
+    "native_no_consent_and_tampered_cases_passed": 2,
+    "build_attempts": 1,
+    "completed_images": 0,
+    "explicit_pull_commands": 0,
+    "unexpected_registry_metadata_resolution": "DENIED",
+    "application_launches": 0,
+    "application_resource_creations": 0,
+    "browser_cases": 0
+  },
+  "failure": {
+    "layer": "producer_recipe",
+    "phase": "FROM source metadata resolution",
+    "reason": "BuildKit parsed bare sha256 image ID as docker.io/library/sha256 repository",
+    "diagnostic": "pull access denied",
+    "second_build_attempted": false,
+    "local_tag_workaround_attempted": false,
+    "machine_change_required": false
+  },
+  "not_run": [
+    "installed_package93", "installed_entry5", "dependency_identity",
+    "no_orphan_installed_code", "approved_bundle_entry", "stopped_compose_binding",
+    "fresh_health200", "private_api401", "current_served7",
+    "token_free_browser_login_page", "canonical_browser_login", "empty_configuration"
+  ],
+  "private_evidence_sha256": {
+    "scoped.xml": "9e993be4418dd7a7dc1d735825c70d3199a5e86fbb3beea01bba235f48abd755",
+    "build.log": "28bd70a07439c0948393770a99a7088dec06f1c67b0f022e86fc6b3d1a1dc79a",
+    "build/Dockerfile": "1d9cf39ed131299e5959eebe23f740ead6ea481820b1e2073725d4cf4533f3fa"
+  },
+  "private_root": "G:/NexusQualification/compose-artifact-private-v1",
+  "independent_review": "PENDING",
+  "publication_readback_index": "COORDINATOR_PENDING",
+  "newly_closed_installation_obligations": 0,
+  "cost_time_tokens_compute": "NOT_AVAILABLE"
+}
