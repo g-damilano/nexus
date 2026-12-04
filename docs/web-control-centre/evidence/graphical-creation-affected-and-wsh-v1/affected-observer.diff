@@ -1,0 +1,46 @@
+--- unchanged/Emergency-observer
++++ versioned/Affected-observer
+@@ -1,5 +1,5 @@
+ #requires -Version 5.1
+-# Observer for ONE unchanged -File emergency oracle, never a product launcher.
++# Affected-only qualifier: separate120s observation capacity, not product timeout.
+ param([Parameter(Mandatory=$true)][string]$Bundle,
+     [Parameter(Mandatory=$true)][string]$Oracle,
+     [Parameter(Mandatory=$true)][string]$OracleSha256,
+@@ -28,7 +28,7 @@
+     $start=New-Object Diagnostics.ProcessStartInfo
+     $start.FileName='C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+     $arguments=@('-NoProfile','-NonInteractive','-STA','-ExecutionPolicy','Bypass','-File',$Oracle,
+-        '-Bundle',$Bundle,'-Root',(Join-Path $Root 'oracle-result'),'-Cohort','Emergency')
++        '-Bundle',$Bundle,'-Root',(Join-Path $Root 'oracle-result'),'-Cohort','Affected')
+     $start.Arguments=(($arguments|ForEach-Object {Quote-EmergencyArgument $_}) -join ' ')
+     $start.UseShellExecute=$false;$start.CreateNoWindow=$true
+     $start.RedirectStandardOutput=$true;$start.RedirectStandardError=$true
+@@ -43,7 +43,7 @@
+         oracle_sha256=$OracleSha256;scope='Exact own nonsecret test host; no forced cleanup authorized'
+     }|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $Root 'host-private.json')
+     # Observation bound only, never a new production timeout or child cancel.
+-    $terminal=$child.WaitForExit(30000)
++    $terminal=$child.WaitForExit(120000)
+     if(-not $terminal){
+         @{outcome='HOLD_RETAINED_TEST_HOST';identity_locator=(Join-Path $Root 'host-private.json')
+             host_kill=0;product_release_claim=$false
+@@ -57,12 +57,15 @@
+     if(-not (Test-Path -LiteralPath $resultPath)){throw 'oracle_result_missing'}
+     $result=Get-Content -LiteralPath $resultPath -Raw|ConvertFrom-Json
+     $pass=($child.ExitCode -eq 0 -and $result.outcome -ceq 'PASS_SCOPED_SYNTHETIC_GUI' -and
+-        $result.results.Count -eq 1 -and $result.results[0].case -ceq 'emergency' -and $result.results[0].pass)
+-    @{outcome=if($pass){'PASS_SCOPED_ONE_ORIGINAL_EMERGENCY_ORACLE'}else{'HOLD_ORIGINAL_ORACLE'}
++        $result.results.Count -eq 4 -and
++        (($result.results|ForEach-Object {$_.case}) -join '|') -ceq
++        'preconsent_cancel|preflight_cancel|failure_cleanup|pending_warning' -and
++        @($result.results|Where-Object {$_.pass -isnot [bool] -or -not $_.pass}).Count -eq 0)
++    @{outcome=if($pass){'PASS_SCOPED_ONE_AFFECTED_COHORT'}else{'HOLD_AFFECTED_ORACLE'}
+         host_exit_code=$child.ExitCode;owned_host_exit_observed=$true;observer_streams_ended=$true
+         oracle_sha256=$OracleSha256;host_kill=0;production_changes=0;oracle=$result
+     }|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $Root 'observer-result.json')
+-    if(-not $pass){throw 'original_emergency_oracle_not_passed'}
++    if(-not $pass){throw 'affected_oracle_not_passed'}
+ }finally{
+     # Only release our Process wrapper after known exit; never stop a child.
+     if($child -and (($terminal -and $stdout -and $stderr -and $stdout.IsCompleted -and $stderr.IsCompleted) -or -not $started)){
