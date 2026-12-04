@@ -1,0 +1,56 @@
+{
+  "owner": "bcb145452df36bb4e521c1b91847d77497356895",
+  "direct_parent": "0787338cbf8d4950a1b01e1864c69f1e785d3512",
+  "exact_diff": [
+    "A\tdocs/web-control-centre/docker-restart-contract-v1.md",
+    "A\tdocs/web-control-centre/docker-restart-receipt-v1.md",
+    "A\tdocs/web-control-centre/evidence/docker-restart-v1/manifest.json",
+    "A\tdocs/web-control-centre/evidence/docker-restart-v1/replay.py",
+    "A\tdocs/web-control-centre/evidence/docker-restart-v1/results.json"
+  ],
+  "five_added_qualification_files_only": true,
+  "all94_production_unchanged_exact_mirrors": true,
+  "files": {
+    "docs/web-control-centre/docker-restart-contract-v1.md": {
+      "sha256": "fb5b1fe02358e4d07be23350f097e0a6f81a4a46942e543cfb4e38b3e7b69a80",
+      "bytes": 4056,
+      "git_blob": "a30a54469bc4bda77daac522a4243ef99cdc7ff5"
+    },
+    "docs/web-control-centre/docker-restart-receipt-v1.md": {
+      "sha256": "35be82768fe4d0104d06f28e770e9d1a5f606c19932f5e151aef23d3be30d452",
+      "bytes": 7700,
+      "git_blob": "08c798106d589b5069c50daad69714eba4d03cef"
+    },
+    "docs/web-control-centre/evidence/docker-restart-v1/manifest.json": {
+      "sha256": "990cb99f2183e972c1289807ee8074feafd7c5169243af764f9c56067d32379f",
+      "bytes": 1159,
+      "git_blob": "c921130e825122da25a56ca061d57b87f060465f"
+    },
+    "docs/web-control-centre/evidence/docker-restart-v1/replay.py": {
+      "sha256": "0026a95d8b3b9e0e53662e6fbb52e5c02aaabc6e81d9a759782b5ec03366b9c8",
+      "bytes": 7030,
+      "git_blob": "d86a4492c481702798c342401adb4b6be8cc51e9"
+    },
+    "docs/web-control-centre/evidence/docker-restart-v1/results.json": {
+      "sha256": "0c0877bc82a6d726230b3803989e2d8342bf420abb0fe3e322846edca19e93f0",
+      "bytes": 1432,
+      "git_blob": "9ce2ae73ebca83a3bf9e7df9b709777a3ce04a08"
+    },
+    "AGENTS.md": {
+      "sha256": "2b15f98ec1fea452ccf0636362e120d4dc75ee12f28edf26be1ddd9849178312",
+      "bytes": 5620,
+      "git_blob": "bae65a7e1758f5a43913c1c5fefdd97082a30add"
+    },
+    "docs/web-control-centre/OPENCODE-HANDOFF.md": {
+      "sha256": "6a790bd01f23a47d124586490458eec48bbcd2122cb68fbac68507bcd7f326d9",
+      "bytes": 11265,
+      "git_blob": "37ec00f286d74831e34b12e98ecd543ca8167602"
+    },
+    "docs/web-control-centre/OPENCODE-GOAL.txt": {
+      "sha256": "84e31e3849a08b454c3e43f916a9cd22b5693173b4679743269114dcffeedb3f",
+      "bytes": 6616,
+      "git_blob": "d3a0d56c40da4d925ff7bceb6340f1829d17301d"
+    }
+  },
+  "ps_docker_host_test_execution": "NONE; public Git evidence review"
+}

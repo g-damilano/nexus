@@ -123,3 +123,39 @@ live VPN/update/rollback/full-product gates unchanged.
 Outer0.687s is elapsed, not active/wait/token/provider/compute cost; those remain
 UNKNOWN. Earliest prerequisite stop avoids unsafe speculative work but earns
 no measured efficiency, clean-round or product convergence claim.
+
+## Independent blocker disposition and parent integration
+
+Independent reviewer recommends **HOLD_SCOPED—not restart PASS**. Driver/source/
+recorded native evidence adequately supports the earliest blocker: requested
+image is excluded by this unchanged owned entry's plan. Separate Compose startup
+qualification does not supply owned-lifecycle authority. No independent native,
+Docker, HTTP or state execution occurred during review.
+
+[Independent review and custody](evidence/depp-docker-independent-hold-v1/REVIEW.md).
+Public-safe readback-verified ZIP SHA256:
+`7e4a2307e3f282bb4547ee084dc440cb3658574bf95592527cc448fc67b35fa6`.
+Coordinator verified and retained all15 manifest payloads byte-for-byte.
+Daemon/image presence/storage/port/permissions and all restart suffixes remain
+NOT_RUN. This is not evidence that infrastructure needs starting, image pulling,
+elevation or another host/context. No workaround or new image-binding authority
+is inferred.
+
+Coordinator fast-forward integrated
+`bcb145452df36bb4e521c1b91847d77497356895` from exact0787338c.
+Exact parent, five qualification-only files, frozen driver hash and zero
+production/test/script/existing-guard delta verified. No native gate replay
+or Docker operation for integration.
+
+Publication records the blocker, not restart acceptance: owner and feature/
+integration refs, exact remote commit/tree/parent/blob readback and README-only
+main discovery. G16 may close documentation custody only. Restart and full product
+gates remain HOLD. Prior DEP-B/old-image lifecycle and Windows restart passes
+remain valid only in their named scopes.
+
+Next requires explicit user authorization for a separate exact-image ownership-
+binding implementation/qualification. Preserve old-image behavior, fixed eligible
+image identities, attestation/source checks, no adoption/old-manifest rewriting
+and all lifecycle/security invariants if that unit is authorized. Until then,
+stop this scope; no guard change, image substitution, alternate entry or retry.
+No runtime main merge, release, real provisioning, viewer/handoff or live VPN.

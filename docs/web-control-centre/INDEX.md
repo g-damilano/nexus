@@ -1,12 +1,18 @@
 # Recoverable development index
 
-**LOG-E parallel bounded runtime-log export PASS_SCOPED:**
+**Docker DEP-P HOLD at current owned image gate:**
+[native BLOCKED/image_not_qualified and zero-operation evidence](docker-restart-receipt-v1.md).
+Requested DEP-B image is not eligible in the raw owned core; separate Compose
+startup qualification does not authorize lifecycle. Zero Docker calls/resources/
+HTTP; restart suffix NOT_RUN. Separate source/image-binding authorization needed.
+
+**LOG-E parallel bounded runtime-log export published PASS_SCOPED at0787338c:**
 [producer11 source cases and installed export1](runtime-log-export-receipt-v1.md).
 Same fixed64 closed-field snapshot; fixed JSON attachment only on successful
 authenticated export, not on unavailable/error/auth responses. Independent source6
 passed; producer installed seam independently evidence-reviewed, not replayed.
 Serialized merge preserves the restart checkpoint and both owner histories.
-Closure requires exact remote readback. No viewer or client durable-save proof.
+No viewer or client durable-save proof.
 
 **DEP-P-W same-version Windows expert restart published PASS_SCOPED at4c7d4ff7:**
 [two-process nonempty state/key/account/auth preservation](state-restart-windows-receipt-v1.md).
