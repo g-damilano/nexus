@@ -1,0 +1,13 @@
+{
+  "parent": "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4",
+  "previous_delta": "docs/web-control-centre/evidence/runtime-log-api-v1/inventory-delta.json",
+  "previous_delta_sha256": "ece0f185c51bc3a5e346d53c04cdef723fd4678f52d4508eff435f1e99d88bb2",
+  "count": 94,
+  "replaced": {
+    "src/nexus/management/server.py": {
+      "before": "a57acde5d997a4b3bc4fbc7e25d9b68176c54266f6d5cdc1f0e28cb11627abee",
+      "after": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915"
+    }
+  },
+  "mirror": "exact_bytes_required"
+}

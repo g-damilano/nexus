@@ -1,0 +1,47 @@
+{
+  "parent": "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4",
+  "server_sha256": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+  "owner_tests_sha256": "9c600ed05fc1287c2aeaa9ac8eb71be9bc6ea28e35c20e4e6a078e6859575f06",
+  "closure_test_sha256": "7f6c0fa7784e235c7b68912c937c8e991dccee9e913a786d42df2b2a3b7d42e6",
+  "baseline": {"passed": 2, "pytest_seconds": 4.22, "exit_code": 0, "guard_events": []},
+  "source": {
+    "passed": 12,
+    "new_owner_cases": 10,
+    "borrowed_case": 1,
+    "closure_case": 1,
+    "pytest_seconds": 4.81,
+    "exit_code": 0,
+    "guard_events": [],
+    "outer_loguru_error_markers": 0,
+    "outer_closed_stream_markers": 0
+  },
+  "observed_owner": {
+    "construction_handle_absent": true,
+    "before_startup_state": "detached",
+    "after_startup_state": "attached",
+    "retry_calls_before_shutdown": 2,
+    "retry_calls_during_shutdown": 2,
+    "shutdown_calls_after_two_cleanups": 1,
+    "close_calls_after_two_cleanups": 1,
+    "shutdown_observed_source_state": "attached",
+    "retained_rows_after_shutdown": 2,
+    "after_cleanup_handle_absent": true,
+    "other_handler_survives": true
+  },
+  "negative_controls": {
+    "both_arguments_reject_before_manager": true,
+    "invalid_backend_no_reflection": true,
+    "ordinary_partial_attach_failure_closes_and_preserves_identity": true,
+    "downstream_startup_failure_standard_cleanup_detaches": true,
+    "shutdown_error_identity_and_detach": true,
+    "shutdown_cancel_identity_and_detach": true,
+    "auth_reads_logout_subscription_unchanged": true,
+    "default_borrowed_cleanup_ownership_preserved": true
+  },
+  "package_count": 94,
+  "other_package_members_unchanged": 93,
+  "installed_shipping": "PENDING_at_source_checkpoint",
+  "independent_review": "PENDING_parent",
+  "remote_publication": "NOT_RUN",
+  "cost": "UNKNOWN"
+}
