@@ -1,0 +1,36 @@
+{
+  "freeze": "REQUIREMENTS_FIRST_BEFORE_IMPORT_IMPLEMENTATION_INSPECTION",
+  "base": "b6f60e3bee6dc4c22a92f5160a0a69be5ce55010",
+  "owner": "work/bulk-profile-import-v1",
+  "scope": "A08/L03 proposal and NO_CHANGE source/guarded HTTP baseline only",
+  "historical_qualification": "Stage06 L01/L02 PASS_SCOPED preserved; conditional L03 HOLD",
+  "oracles": [
+    {"id": "B01", "case": "existing discovery", "require": "Recover configured library without reimport or membership change"},
+    {"id": "B02", "case": "normal single import", "require": "Actual accepted response and canonical new file/inventory identity; static only"},
+    {"id": "B03", "case": "mixed sequential singles", "require": "Retain accepted file, refuse duplicate/blocked/unsupported input without overwrite; never call this batch"},
+    {"id": "B04", "case": "unconfirmed response", "require": "No definite failure/success or automatic retry without authoritative reconciliation"},
+    {"id": "B05", "case": "accepted then refresh fails", "require": "Successful mutation stays accepted; refresh failure cannot trigger duplicate write"},
+    {"id": "B06", "case": "security/body boundary", "require": "Auth/CSRF/body cap/strict type and backend-owned basename/location targets; no raw secret echo"},
+    {"id": "B07", "case": "filesystem boundary", "require": "No traversal/absolute/cross-platform paths/control characters/link/alias/overwrite writes; own temp cleanup"},
+    {"id": "B08", "case": "preservation", "require": "Parser, explicit IDs, accounts, credentials, unrelated bytes, selection and no-live invariants unchanged"}
+  ],
+  "candidate_contract_negatives": [
+    "All accepted reported while any file rejected must fail evaluator",
+    "Silent overwrite or successful-file rollback must fail evaluator",
+    "Blind retry of an unconfirmed request must fail evaluator",
+    "Imported IDs auto-added to membership must fail evaluator",
+    "Raw profile/secret/path payload in public response must fail evaluator",
+    "Unbounded count/body/per-file/aggregate bytes must fail evaluator",
+    "Whole-batch atomic/exactly-once claim without backend proof must fail evaluator"
+  ],
+  "inspection_then_execution_rule": "Map existing capacities and inspect side effects; freeze exact node population/source hashes before one scoped NO_CHANGE run. No broad suite or UI/browser run.",
+  "candidate_limits_provisional": {
+    "files": 32,
+    "decoded_total_bytes": 2097152,
+    "per_file": "No greater than actual existing single-file cap; resolve before candidate approval",
+    "transport": "Explicit bounded encoding/body ceiling to be resolved from existing API, no implementation now"
+  },
+  "no_production_edit": true,
+  "no_push_or_main_index": true,
+  "human_or_native_acceptance_claimed": false
+}
