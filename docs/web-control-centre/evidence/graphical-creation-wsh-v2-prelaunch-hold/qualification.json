@@ -1,0 +1,181 @@
+{
+  "outcome": "PRELAUNCH_PREPARATION_HOLD_NO_V2_COHORT_EXECUTED",
+  "freeze": {
+    "state": "FROZEN_BEFORE_ONE_AUTHORIZED_V2_WSH_COHORT",
+    "base": "4ff01ab91ea3007d6fd3a8b9080dcdbcbf9bf172",
+    "production_base": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+    "package": {
+      "base": "4ff01ab91ea3007d6fd3a8b9080dcdbcbf9bf172",
+      "directory": "G:\\NexusQualification\\creation-wsh-authorized-v2-private-v1\\package-v1\\Create Nexus",
+      "archive": "G:\\NexusQualification\\creation-wsh-authorized-v2-private-v1\\package-v1\\Create Nexus source.zip",
+      "zip_sha256": "008e695ce5ee642d584f30e1b9cea004abd564f89a01de82c5a652652bd63d7d",
+      "manifest_sha256": "ae30261dd1c6e890fd0912d85d77f28a0840f682d888e08b20448ab0c38bd784",
+      "source": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "f881978aed36deebef4024b86fba63853e497f91",
+          "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+          "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+          "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+          "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+        },
+        "LaunchCreate.vbs": {
+          "path": "scripts/creation-v1/LaunchCreate.vbs",
+          "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+          "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+        },
+        "FirstAccess.ps1": {
+          "path": "scripts/first-access-v1/FirstAccess.ps1",
+          "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+          "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+        },
+        "NativeFirstAccess.cs": {
+          "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+          "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+          "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+        },
+        "New-FirstAccessCandidate.ps1": {
+          "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+          "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+          "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+        },
+        "LaunchFirstAccess.vbs": {
+          "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+          "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+          "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+        },
+        "Manage-NexusManagementCandidate.ps1": {
+          "path": "scripts/Manage-NexusManagementCandidate.ps1",
+          "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+          "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+        },
+        "Start-NexusManagementCandidate.ps1": {
+          "path": "scripts/Start-NexusManagementCandidate.ps1",
+          "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+          "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+        },
+        "tokens.css": {
+          "path": "docs/web-control-centre/design-system/tokens.css",
+          "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+          "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "nexus-mark.svg": {
+          "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+          "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+          "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        }
+      }
+    },
+    "source_tests": {
+      "tests/creation_wsh_initial_entry_v2.ps1": {
+        "sha256": "e0385a3e8132fb63c746f9a51e0413ccdd36ce68191c4c199503a339dbcbd363",
+        "blob": "0ab1f5bfc95f70fd028222026525092e23e89857"
+      },
+      "tests/creation_wsh_cli_guard_v2.cs": {
+        "sha256": "ac170cd4c4e72e0681d8ab9dc14ed0cb2b3daa5ebd31ebdca247f9396a6f7733",
+        "blob": "965c475d62e42efaf36354be877be52cd280bd8a"
+      },
+      "tests/creation_wsh_initial_entry.cs": {
+        "sha256": "7bb3ddda9802786990b5e29f3d77d5bdcc4f5e66620a87f5af23f58ed0d59ac4",
+        "blob": "a50d588f01e87f44ef560a21e62c1d2e59cd6e3a"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      },
+      "tests/creation_candidate_gui_broader_events_v2.ps1": {
+        "sha256": "e83f899d92fd1290c5ab9474129ea71ea53f92dc58e2135ded2850a3a2722b0c",
+        "blob": "5391d3645ad1b605c86b9f13afb781b94b87e013"
+      },
+      "tests/creation_wsh_initial_entry.ps1": {
+        "sha256": "1bdd8a9c1b6a8201e5f775c93b18863f199a328dcc8efd5566c002a21b7f3e07",
+        "blob": "f24d2fdaf8c7c84cb5f7216d29edd7b0ed4ae3a3"
+      }
+    },
+    "LF_flags": [
+      "core.autocrlf=false",
+      "core.eol=lf"
+    ],
+    "parent_authority": "Exactly one v2 canonical WSH initial-entry/preconsent normal-close attempt; no retry or changes; parent disposition on failure",
+    "expected": {
+      "attempts": 1,
+      "original_WScript_full_CLI_guard": "Exact unchanged",
+      "PS_CLI_guard": "Frozen exact two-form plus native nine ordinal tokens, at both unchanged guard locations",
+      "same_inspector_assertions_timeouts_reports": true,
+      "fresh_process_parent_creation_executable_source_chain": true,
+      "fresh_initial_EDIT_no_job_custody0_before_normal_close": true,
+      "normal_WM_CLOSE": 1,
+      "source_exit0": true,
+      "launcher_exit0": true,
+      "both_internal_EOF": true,
+      "retained_owned_descendants": 0,
+      "production13_before_after": "Exact bytes equal to09fcd"
+    },
+    "prior": "Affected4/4 not replayed; original WSH HOLD/exit1/unavailable internal EOF unchanged;761/761 pure history not replayed",
+    "forbidden": "No Check/Create/Consent/Read/Handoff/token/Docker/browser/clipboard/live; no security-prompt bypass, source edits, retries, forced cleanup"
+  },
+  "outer_capacity_freeze": {
+    "observer_source_sha256": "020c6b075defc9b5a058f37f3e58d14fad47cc792749ca18020d6273ca99ae02",
+    "shell_timeout_ms": 300000,
+    "entry_changes": 0,
+    "authorized_attempts": 1,
+    "outer_observation_bound_ms": 180000
+  },
+  "outer_result": {
+    "outcome": "HOLD_OUTER_OBSERVER",
+    "observer_launches": 0,
+    "forced_cleanup": 0,
+    "fixed_failure": "parent_identity_unavailable_no_launch"
+  },
+  "before_after_source_identity": {
+    "frozen_sources_equal_git": true,
+    "production13_equal09fcd": true,
+    "manifest_zip_directory_equal": true,
+    "runtime_directory_absent": true
+  },
+  "execution": {
+    "preparation_attempts": 1,
+    "v2_observer_launches": 0,
+    "WSH_launches": 0,
+    "app_launches": 0,
+    "normal_close_messages": 0,
+    "forced_cleanup": 0,
+    "new_owned_WSH_app_children": 0,
+    "entry_guard_or_UI_inspection_reached": false,
+    "internal_EOF_or_exit0_success_claimed": false
+  },
+  "failure": {
+    "boundary": "Outer private observer's own ancestry capture, before attempt marker and Process.Start",
+    "fixed_failure": "parent_identity_unavailable_no_launch",
+    "meaning": "A Get-CimInstance lookup for an ancestor yielded no process; complete ancestry could not be frozen",
+    "unknowns": [
+      "Missing ancestor identity: loop did not persist partial chain before failing",
+      "Cause of missing ancestor: not established"
+    ],
+    "full_parent_chain_frozen": false,
+    "entry_process_identities": "NOT_APPLICABLE_NOT_LAUNCHED",
+    "disposition": "No new WSH/app chain to close. Outer preparation command returned. No retry, source/report edit or guard relaxation."
+  },
+  "positive_negative_history": {
+    "Affected": "4/4 PASS_SCOPED, not replayed",
+    "original_WSH": "HOLD/exit1/internal EOF unavailable, unchanged; exact-owned cleanup only",
+    "pure_v2": "761/761 PASS, including757 negatives and4 positives; not replayed; prior harness serialization failure preserved",
+    "current_v2_entry": "NOT_RUN; no conversion of preparation HOLD into WSH failure or pass"
+  },
+  "private_root": "G:\\NexusQualification\\creation-wsh-authorized-v2-private-v1",
+  "private_raw_CLI_logs_test_output_fingerprints_published": false,
+  "next_authority": "Stop; parent assessment and explicit further authority required",
+  "actual_creation": "CLOSED"
+}
