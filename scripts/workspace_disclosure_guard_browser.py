@@ -32,11 +32,12 @@ async def main(args):
     assert state.drive.upper() == "G:" and state.is_dir()
     management_diagnostics_browser.TEMP = state
     original.ARGS = SimpleNamespace(arm="candidate", population=216 if args.mode == "original-t6" else 72,
-        case="tasks", installed=args.installed.resolve(), browser=args.browser.resolve())
+        case="accounts" if args.mode == "original-accounts-t6" else "tasks",
+        installed=args.installed.resolve(), browser=args.browser.resolve())
 
     async def exercise(cdp, fixture, output):
         try:
-            if args.mode == "original-t6":
+            if args.mode in {"original-t6", "original-accounts-t6"}:
                 # Exact prior launcher sequence: original N216 saved M2 setup,
                 # then original unchanged observe, including its native Enter gate.
                 result = await original.exercise(cdp, fixture, output)
@@ -158,5 +159,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("packet", "state", "installed", "browser"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--mode", choices=("original-t6","guard-controls"), required=True)
+    parser.add_argument("--mode", choices=("original-t6","original-accounts-t6","guard-controls"), required=True)
     print(asyncio.run(main(parser.parse_args())))

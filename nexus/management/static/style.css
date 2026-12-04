@@ -13,6 +13,7 @@
 .nx-endpoint input {margin-top:var(--nx-space-1)!important}
 .nx-endpoint .nx-state {font-weight:400}
 .nx-endpoint-list {max-height:min(24rem,40dvh);overflow:auto;scrollbar-gutter:stable;scroll-padding-block:var(--nx-space-3);scroll-margin-block:var(--nx-space-2)}
+.nx :is(#editor,#library) :is(button,input,select,textarea,summary,[tabindex]) {scroll-margin-block:var(--nx-space-2)}
 .nx-review {margin:0;padding-inline-start:var(--nx-space-5);overflow-wrap:anywhere}
 .nx-empty {grid-column:1/-1}
 .nx-address {user-select:all}
