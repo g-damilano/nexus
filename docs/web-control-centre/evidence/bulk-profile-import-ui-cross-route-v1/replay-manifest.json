@@ -1,0 +1,211 @@
+{
+  "stage_commands": {
+    "capacity-controls-command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu08\\cap\\capacity_oracle.py"
+      ],
+      "cwd": "G:\\NexusQualification\\bu08\\cap",
+      "timeout_s": 300,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bu08\\temp",
+        "TMP": "G:\\NexusQualification\\bu08\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\appdata"
+      }
+    },
+    "capacity-v2-command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu08\\cap\\capacity-replay.py",
+        "--installed",
+        "G:\\NexusQualification\\bu08\\cap\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe"
+      ],
+      "cwd": "G:\\NexusQualification\\bu08\\cap",
+      "timeout_s": 300,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bu08\\temp",
+        "TMP": "G:\\NexusQualification\\bu08\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\appdata"
+      }
+    },
+    "fence-controls-command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu08\\fence_oracle.py"
+      ],
+      "cwd": "G:\\NexusQualification\\bu08",
+      "timeout_s": 300,
+      "explicit_environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bu08\\temp",
+        "TMP": "G:\\NexusQualification\\bu08\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\appdata"
+      }
+    },
+    "fence-first-replay-command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu08\\fixed\\fence-replay.py",
+        "--installed",
+        "G:\\NexusQualification\\bu08\\fixed\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe"
+      ],
+      "cwd": "G:\\NexusQualification\\bu08\\fixed",
+      "timeout_s": 300,
+      "explicit_environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bu08\\temp",
+        "TMP": "G:\\NexusQualification\\bu08\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\appdata"
+      }
+    },
+    "fence-source-collection-command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu08\\fixed\\raw\\scripts\\safe_pytest.py",
+        "G:\\NexusQualification\\bu08\\fixed\\raw\\tests\\test_management_import_target_fence.py",
+        "G:\\NexusQualification\\bu08\\fixed\\raw\\tests\\test_management_batch_retention.py::test_retained_metadata_has_no_persistence_and_reselection_is_explained",
+        "-o",
+        "addopts=",
+        "-o",
+        "cache_dir=G:\\NexusQualification\\bu08\\cache",
+        "-p",
+        "scripts.egress_diagnostic_test_cleanup",
+        "--collect-only",
+        "-q"
+      ],
+      "cwd": "G:\\NexusQualification\\bu08\\fixed",
+      "timeout_s": 300,
+      "explicit_environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bu08\\temp",
+        "TMP": "G:\\NexusQualification\\bu08\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\appdata"
+      }
+    },
+    "fence-source-execution-command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu08\\fixed\\raw\\scripts\\safe_pytest.py",
+        "G:\\NexusQualification\\bu08\\fixed\\raw\\tests\\test_management_import_target_fence.py",
+        "G:\\NexusQualification\\bu08\\fixed\\raw\\tests\\test_management_batch_retention.py::test_retained_metadata_has_no_persistence_and_reselection_is_explained",
+        "-o",
+        "addopts=",
+        "-o",
+        "cache_dir=G:\\NexusQualification\\bu08\\cache",
+        "-p",
+        "scripts.egress_diagnostic_test_cleanup",
+        "-x",
+        "-v",
+        "-ra",
+        "--tb=short",
+        "--junitxml",
+        "G:\\NexusQualification\\bu08\\fence-source.xml"
+      ],
+      "cwd": "G:\\NexusQualification\\bu08\\fixed",
+      "timeout_s": 300,
+      "explicit_environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bu08\\temp",
+        "TMP": "G:\\NexusQualification\\bu08\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\appdata"
+      }
+    },
+    "single-source-lead-command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bu08\\\\lead\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bu08\\\\lead\\\\single-driver.py',run_name='__main__')",
+        "--installed",
+        "G:\\NexusQualification\\bu08\\lead\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--expect",
+        "observe"
+      ],
+      "cwd": "G:\\NexusQualification\\bu08\\lead",
+      "timeout_s": 300,
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bu08\\temp",
+        "TMP": "G:\\NexusQualification\\bu08\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\appdata"
+      }
+    }
+  },
+  "new_packaging": {
+    "commands": [
+      [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--no-deps",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "G:\\NexusQualification\\bu08\\fixed\\wheels",
+        "G:\\NexusQualification\\bu08\\fixed\\build"
+      ],
+      [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--target",
+        "G:\\NexusQualification\\bu08\\fixed\\installed",
+        "G:\\NexusQualification\\bu08\\fixed\\wheels\\nexus_router-0.1.0-py3-none-any.whl"
+      ]
+    ],
+    "cwd": "G:\\NexusQualification\\bu08\\fixed",
+    "explicit_environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TEMP": "G:\\NexusQualification\\bu08\\temp",
+      "TMP": "G:\\NexusQualification\\bu08\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\bu08\\local",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\bu08\\cache",
+      "PYTHONPATH": "G:/NexusQualification/ux-runtime/venv/Lib/site-packages"
+    },
+    "source_commit": "2b459af9",
+    "source_tree": "44c7db1e59da12d75584db9fe20f3cc9df0b68c9"
+  },
+  "original_witness": {
+    "source_commit": "85ddfdd13a312a9b209a8966cb9eae9233f102e0",
+    "path": "scripts/management_batch_single_fence_browser.py",
+    "old_copy": "G:\\NexusQualification\\bu08\\lead\\single-driver.py",
+    "fixed_copy": "G:\\NexusQualification\\bu08\\fixed\\single-driver.py",
+    "sha256": "cc37c13f797b422bb420515661325dcea5dca49fb97343e56da70e8b05ba034a"
+  },
+  "capacity_overlay": {
+    "commit": "065ccc639d0def7518c9c12c4ab7889269d5ea59",
+    "adapter": "G:\\NexusQualification\\bu08\\cap\\capacity-adapter.py",
+    "adapter_sha256": "fc8cfcd588735eb91f57c3a61765e981cd59a63652ff75551f04f5df75da9a2c",
+    "oracle": "G:\\NexusQualification\\bu08\\cap\\capacity_oracle.py",
+    "wrapper": "G:\\NexusQualification\\bu08\\cap\\capacity-replay.py"
+  },
+  "fixed_overlay": {
+    "commit": "2b459af9a309fe81a3bff222778d40fcfce460c1",
+    "oracle": "G:\\NexusQualification\\bu08\\fixed\\fence_oracle.py",
+    "wrapper": "G:\\NexusQualification\\bu08\\fixed\\fence-replay.py"
+  },
+  "fresh_short_owned_G_prefix_required": true,
+  "existing_F_python": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+  "bytecode_off_external_cache": true,
+  "no_new_dependencies_or_global_install": true
+}

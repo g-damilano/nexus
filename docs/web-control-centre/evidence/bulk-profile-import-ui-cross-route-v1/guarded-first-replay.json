@@ -1,0 +1,408 @@
+{
+  "trace": {
+    "blocked": [
+      {
+        "file_reads": 0,
+        "single_posts": 0
+      },
+      {
+        "file_reads": 0,
+        "single_posts": 0
+      },
+      {
+        "file_reads": 0,
+        "single_posts": 0
+      },
+      {
+        "file_reads": 0,
+        "single_posts": 0
+      }
+    ],
+    "fresh": {
+      "file_reads": 1,
+      "single_posts": 1,
+      "status": 201,
+      "exact_body_and_bytes": true
+    },
+    "metadata_retained": true,
+    "batch_guard_no_reads_posts": true,
+    "helper_controls": true
+  },
+  "facts": {
+    "actual_batch_accepted_unconfirmed": true,
+    "history_and_draft_retained_single_path": true,
+    "original_unconfirmed_witness_now_guarded": true,
+    "retained_target_guard_2": true,
+    "retained_target_guard_3": true,
+    "retained_target_guard_4": true,
+    "batch_alias_same_shared_fence": true,
+    "fresh_unfenced_legacy_single_not_blanket_disabled": true,
+    "fresh_exact_legacy_request_shape": true,
+    "fresh_single_actual201_exact_bytes": true,
+    "served7_prepost_exact": true,
+    "protected_config_identity_key_old_profile_exact": true,
+    "no_account_service_runtime_actions": true,
+    "exact_original_draft_after_actions": true,
+    "strict_shared_guard_controls": true
+  },
+  "http": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/service-control",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/profiles/batch",
+      "status": 200,
+      "outcome": "unconfirmed",
+      "reasons": [
+        "import_unconfirmed"
+      ],
+      "ledger": {
+        "outcome": "unconfirmed",
+        "reasons": [
+          "import_unconfirmed"
+        ],
+        "results": [
+          {
+            "index": 0,
+            "outcome": "accepted",
+            "reasons": [],
+            "profile": {
+              "endpoint_id": "North:accepted",
+              "region": "North",
+              "status": "static_valid",
+              "connectivity": "unverified"
+            }
+          },
+          {
+            "index": 1,
+            "outcome": "unconfirmed",
+            "reasons": [
+              "profile_import_unconfirmed"
+            ],
+            "profile": null
+          }
+        ],
+        "live_verification": "not_run",
+        "runtime_applied": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/service-control",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/profiles",
+      "status": 201,
+      "outcome": "imported",
+      "reasons": []
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/service-control",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    }
+  ],
+  "served_pre": {
+    "app.js": "7c7aaf6b2facc868c42edda6ee6a9ad3122139e9afa4efa36a0612a7cabc3b47",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "served_post": {
+    "app.js": "7c7aaf6b2facc868c42edda6ee6a9ad3122139e9afa4efa36a0612a7cabc3b47",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "scope": "Unchanged85ddfdd1 witness replay, helper controls and labelled DOM-disabled-flag override",
+  "artifact": "G:\\NexusQualification\\bu08\\appdata\\Temp\\opencode\\nexus-diagnostics-browser-98vlu439",
+  "captures": [
+    {
+      "name": "320x800-before-batch-leave",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-before-batch-leave",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "320x800-before-single-submit",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-before-single-submit",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "320x800-single-guarded-fresh",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-single-guarded-fresh",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "guard_events": [],
+  "blocked": 0,
+  "page_errors": 0,
+  "original_witness_sha256": "cc37c13f797b422bb420515661325dcea5dca49fb97343e56da70e8b05ba034a",
+  "first_installed_repaired_candidate_run": true
+}

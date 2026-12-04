@@ -1,0 +1,54 @@
+diff --git a/nexus/management/static/app.js b/nexus/management/static/app.js
+index f1c7d78a..d375946a 100644
+--- a/nexus/management/static/app.js
++++ b/nexus/management/static/app.js
+@@ -1657,0 +1658,8 @@ function batchLimit(files) {
++function retainedImportTargetFenced(region, filename) {
++  // Canonical names are ASCII; compare its rejected case aliases without
++  // changing the reviewed labels or using inventory as publication evidence.
++  const fold = (value) => value.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
++  return batchAttempts.some((attempt) => attempt.rows.some((row) =>
++    ["accepted", "unconfirmed"].includes(row.outcome)
++    && fold(row.region) === fold(region) && fold(row.filename) === fold(filename)));
++}
+@@ -1667,2 +1675 @@ function updateBatchControls() {
+-  const fenced = batchFiles.some((file) => batchAttempts.some((attempt) => attempt.rows.some((row) =>
+-    ["accepted", "unconfirmed"].includes(row.outcome) && row.region === file.region && row.filename === file.filename)));
++  const fenced = batchFiles.some((file) => retainedImportTargetFenced(file.region, file.filename));
+@@ -1838,0 +1846,4 @@ $("batch-submit").addEventListener("click", async () => {
++  if (batchFiles.some((row) => retainedImportTargetFenced(row.region, row.filename))) {
++    $("batch-blocker").textContent = "Previously accepted or unconfirmed targets are fenced. Do not resend them.";
++    return;
++  }
+@@ -2069,0 +2081,4 @@ $("import-form").addEventListener("submit", async (event) => {
++  if (retainedImportTargetFenced($("import-region").value, file.name)) {
++    showImportResult("This target is fenced by a retained accepted or unconfirmed batch result. No file was read or request sent. Use existing library profiles where appropriate, or choose a different unfenced target. Inventory identity alone cannot reconcile an unconfirmed import.", true);
++    return;
++  }
+diff --git a/src/nexus/management/static/app.js b/src/nexus/management/static/app.js
+index f1c7d78a..d375946a 100644
+--- a/src/nexus/management/static/app.js
++++ b/src/nexus/management/static/app.js
+@@ -1657,0 +1658,8 @@ function batchLimit(files) {
++function retainedImportTargetFenced(region, filename) {
++  // Canonical names are ASCII; compare its rejected case aliases without
++  // changing the reviewed labels or using inventory as publication evidence.
++  const fold = (value) => value.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
++  return batchAttempts.some((attempt) => attempt.rows.some((row) =>
++    ["accepted", "unconfirmed"].includes(row.outcome)
++    && fold(row.region) === fold(region) && fold(row.filename) === fold(filename)));
++}
+@@ -1667,2 +1675 @@ function updateBatchControls() {
+-  const fenced = batchFiles.some((file) => batchAttempts.some((attempt) => attempt.rows.some((row) =>
+-    ["accepted", "unconfirmed"].includes(row.outcome) && row.region === file.region && row.filename === file.filename)));
++  const fenced = batchFiles.some((file) => retainedImportTargetFenced(file.region, file.filename));
+@@ -1838,0 +1846,4 @@ $("batch-submit").addEventListener("click", async () => {
++  if (batchFiles.some((row) => retainedImportTargetFenced(row.region, row.filename))) {
++    $("batch-blocker").textContent = "Previously accepted or unconfirmed targets are fenced. Do not resend them.";
++    return;
++  }
+@@ -2069,0 +2081,4 @@ $("import-form").addEventListener("submit", async (event) => {
++  if (retainedImportTargetFenced($("import-region").value, file.name)) {
++    showImportResult("This target is fenced by a retained accepted or unconfirmed batch result. No file was read or request sent. Use existing library profiles where appropriate, or choose a different unfenced target. Inventory identity alone cannot reconcile an unconfirmed import.", true);
++    return;
++  }

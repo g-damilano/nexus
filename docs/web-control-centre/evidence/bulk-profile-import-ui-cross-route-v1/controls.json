@@ -1,0 +1,29 @@
+{
+  "capacity": {
+    "positive": true,
+    "negative_controls": {
+      "visible_false_empty": true,
+      "lost_old_metadata": true,
+      "capacity_overrun": true,
+      "extra_POST": true,
+      "extra_read": true,
+      "lost_fence": true,
+      "lost_rendered_row": true
+    },
+    "scope": "Pure evaluator, not application evidence"
+  },
+  "cross_route": {
+    "positive": true,
+    "negatives": {
+      "unconfirmed_read": true,
+      "accepted_POST": true,
+      "alias_POST": true,
+      "blanket_disable_fresh": true,
+      "fresh_not_accepted": true,
+      "lost_metadata": true,
+      "batch_flag_bypass": true
+    },
+    "scope": "Pure evaluator only"
+  },
+  "not_application_cases_or_independent_acceptance": true
+}

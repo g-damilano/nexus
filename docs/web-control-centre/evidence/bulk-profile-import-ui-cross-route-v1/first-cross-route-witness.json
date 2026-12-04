@@ -1,0 +1,325 @@
+{
+  "status": "SOURCE_LEAD_REPRODUCED",
+  "expectation": "observe",
+  "facts": {
+    "actual_batch_accepted_unconfirmed": true,
+    "history_and_draft_retained_single_path": true,
+    "served7_prepost_exact": true,
+    "protected_config_identity_key_old_profile_exact": true,
+    "no_account_service_runtime_actions": true,
+    "exact_original_draft_after_actions": true
+  },
+  "observations": [
+    {
+      "region": "South",
+      "filename": "unconfirmed.ovpn",
+      "file_reads": 1,
+      "single_posts": 1,
+      "message": "A profile with this location and filename already exists. Nothing was overwritten. Choose a different location label or rename your local file before importing again."
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/service-control",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/profiles/batch",
+      "status": 200,
+      "outcome": "unconfirmed",
+      "reasons": [
+        "import_unconfirmed"
+      ],
+      "ledger": {
+        "outcome": "unconfirmed",
+        "reasons": [
+          "import_unconfirmed"
+        ],
+        "results": [
+          {
+            "index": 0,
+            "outcome": "accepted",
+            "reasons": [],
+            "profile": {
+              "endpoint_id": "North:accepted",
+              "region": "North",
+              "status": "static_valid",
+              "connectivity": "unverified"
+            }
+          },
+          {
+            "index": 1,
+            "outcome": "unconfirmed",
+            "reasons": [
+              "profile_import_unconfirmed"
+            ],
+            "profile": null
+          }
+        ],
+        "live_verification": "not_run",
+        "runtime_applied": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/service-control",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/profiles",
+      "status": 409,
+      "outcome": "conflict",
+      "reasons": [
+        "profile_exists"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    }
+  ],
+  "single_payloads": [
+    {
+      "path": "/api/profiles",
+      "method": "POST",
+      "fields": [
+        "content_base64",
+        "filename",
+        "region"
+      ],
+      "region": "South",
+      "filename": "unconfirmed.ovpn"
+    }
+  ],
+  "served_pre": {
+    "app.js": "7376246550068bb2a9f6fc6f0750bb024a1e4084d79034aace375eab7cc416ea",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "served_post": {
+    "app.js": "7376246550068bb2a9f6fc6f0750bb024a1e4084d79034aace375eab7cc416ea",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "scope": "Synthetic controlled afterwrite fixture; ordinary native Enter/File objects, not OS picker or wire loss",
+  "artifact": "G:\\NexusQualification\\bu08\\appdata\\Temp\\opencode\\nexus-diagnostics-browser-k7168z8w",
+  "guard_events": [],
+  "page_errors": 0,
+  "blocked": 0,
+  "captures": [
+    {
+      "name": "320x800-before-batch-leave",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-before-batch-leave",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "320x800-before-single-submit",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-before-single-submit",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "320x800-single-witness",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    },
+    {
+      "name": "1440x900-single-witness",
+      "pageOverflow": false,
+      "unnamedControls": 0,
+      "smallTargets": 0
+    }
+  ],
+  "driver_sha256": "cc37c13f797b422bb420515661325dcea5dca49fb97343e56da70e8b05ba034a"
+}
