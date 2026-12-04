@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Creation current frontier:** [Affected4/4 passed; WSH preparation held](creation-affected-current-20261204.md).
+Original WSH failure and exact-owned normal-close recovery retained. Versioned
+test-only guard passes761 pure controls; new preparation stopped before launch.
+No canonical WSH/ordinary-install/actual-creation acceptance.
+
 **Current integrated backend/A01 frontier:** [369 affected source cases passed](events-a01-integration-20261204.md).
 Source90274edf preserves all93 mirrored package files and qualified A01.
 Independent viewer review and coherent full/installed replay remain pending.
