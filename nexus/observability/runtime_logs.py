@@ -29,10 +29,8 @@ def _plain_fields(value: object) -> bool:
             and all(type(key) is str for key in value))
 
 
-def _project(message: object) -> dict[str, Any] | None:
-    if type(message) is not Message:
-        raise ValueError
-    record = message.record
+def _source_fields(record: object) -> tuple[dict[str, Any], datetime] | None:
+    """Validate before Loguru can format; never reflect rejected record values."""
     if not _plain_fields(record):
         raise ValueError
     extra = record.get("extra")
@@ -48,6 +46,8 @@ def _project(message: object) -> dict[str, Any] | None:
         raise ValueError
     if module != "ConnectionExecutor" or level_name != "ERROR" or text != "Executor attempt failed":
         return None
+    if "exception" not in record or record["exception"] is not None:
+        raise ValueError
     attempt = extra.get("attempt")
     dry_run = extra.get("dry_run")
     stamp = record.get("time")
@@ -59,6 +59,17 @@ def _project(message: object) -> dict[str, Any] | None:
     utc = stamp.astimezone(timezone.utc)
     if not 1970 <= utc.year <= 9998:
         raise ValueError
+    return extra, utc
+
+
+def _project(message: object) -> dict[str, Any] | None:
+    if type(message) is not Message:
+        raise ValueError
+    fields = _source_fields(message.record)
+    if fields is None:
+        return None
+    extra, utc = fields
+    attempt, dry_run = extra["attempt"], extra["dry_run"]
     return {
         "timestamp": utc.isoformat(timespec="microseconds").replace("+00:00", "Z"),
         "attempt": attempt,
@@ -110,6 +121,7 @@ class RuntimeLogSource:
                     lambda message: self._observe(message, generation),
                     level=0, format="", catch=False, enqueue=False,
                     backtrace=False, diagnose=False,
+                    filter=lambda record: self._accept(record, generation),
                 )
             except Exception:
                 with self._lock:
@@ -130,6 +142,26 @@ class RuntimeLogSource:
                     backend.remove(handle)
                 except ValueError:
                     pass  # Owner already removed this exact handle.
+
+    def _accept(self, record: object, generation: int) -> bool:
+        # Loguru runs this BEFORE exception/record formatting, outside its sink
+        # lock. Never hold this lock while adding/removing a backend handler.
+        with self._lock:
+            if not self._attached or generation != self._generation:
+                return False
+            try:
+                try:
+                    fields = _source_fields(record)
+                except ValueError:
+                    self._count("rejected")
+                    return False
+                if fields is None:
+                    self._count("ignored")
+                    return False
+                return True
+            except Exception:
+                self._count("observer_failures")
+                return False
 
     def _observe(self, message: object, generation: int) -> None:
         with self._lock:

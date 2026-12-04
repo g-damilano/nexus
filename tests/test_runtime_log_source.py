@@ -27,6 +27,7 @@ def record(**changes):
         "level": RecordLevel("ERROR", 40, ""),
         "message": "Executor attempt failed",
         "time": datetime(2026, 12, 4, tzinfo=timezone.utc),
+        "exception": None,
     }
     message.record.update(changes)
     return message
@@ -264,7 +265,7 @@ def test_private_canaries_in_all_excluded_record_fields(backend):
         assert len(data["rows"]) == 1
         assert all(value not in json.dumps(data) for value in private.values())
         message = record()
-        message.record.update(exception=Hostile(), file=Hostile(), function=Hostile())
+        message.record.update(exception=None, file=Hostile(), function=Hostile())
         message.record["extra"].update(private)
         send(source, message)
         assert len(source.snapshot()["rows"]) == 2

@@ -60,9 +60,9 @@ def test_frozen_inputs_and_unchanged_a02_authority():
 
 
 def test_all_94_composed_package_members_and_mirrors_are_closed():
-    extension_path = ROOT / "docs/web-control-centre/evidence/runtime-log-source-v1/inventory-extension.json"
+    extension_path = ROOT / "docs/web-control-centre/evidence/runtime-log-source-v1/inventory-extension-v2.json"
     extension_raw = extension_path.read_bytes().replace(b"\r\n", b"\n")
-    assert sha256(extension_raw).hexdigest() == "b39957c53edb6f7d9082b7efdd55da720fd71739f9de0345478a32314458051d"
+    assert sha256(extension_raw).hexdigest() == "ebf0999ae52691f4c39fffb35e410b31641518c044aabad2dbede25b97fa6b91"
     extension = json.loads(extension_raw)
     assert extension["parent"] == "6bc96d67a04c45357b69531ff2c3a9d8807d2ea4"
     assert extension["old_authority"] == PROOF.relative_to(ROOT).as_posix()

@@ -1,0 +1,66 @@
+{
+  "input": "9cc6cf4dd4f87506b79ffc36b3f5d62d4a7b5d67",
+  "module_sha256": "883aa59568f9814450086876d67944e79484a0201054e776d7571db204c96230",
+  "independent_original_packet_sha256": "07b2727b25c8d3e37d35e14dbad1ee88ee8c6b5caf38eb23a9be2d157b224572",
+  "original_failure": {
+    "str_detached": 3,
+    "str_attached": 4,
+    "repr_detached": 3,
+    "repr_attached": 3,
+    "rows": 0,
+    "ignored": 1,
+    "observer_failures": 0
+  },
+  "first_repaired_source_counterexample": {
+    "passed": 1,
+    "failed": 0,
+    "pytest_seconds": 1.42,
+    "exit_code": 0,
+    "guard_events": [],
+    "str_detached": 3,
+    "str_attached": 3,
+    "repr_detached": 3,
+    "repr_attached": 3,
+    "stderr_nonempty_detached": true,
+    "stderr_nonempty_attached": true,
+    "rows": 0,
+    "ignored": 1,
+    "observer_failures": 0
+  },
+  "affected_source_cohort": {
+    "passed": 27,
+    "failed": 0,
+    "pytest_seconds": 6.98,
+    "exit_code": 0,
+    "guard_events": [],
+    "outer_closed_stream_diagnostics": 0
+  },
+  "wheel_custody": {
+    "sha256": "47ed7df181ea432d041321430db942a456751ccfc3dd8e83f174f7139479b4ea",
+    "package_members": 94,
+    "unchanged_parent_members": 93,
+    "unchanged_console_entry_points": 5,
+    "package_extras": 0
+  },
+  "installed_replay": {
+    "assertions_passed": 2,
+    "assertions_failed": 0,
+    "pytest_seconds": 6.69,
+    "exit_code": 0,
+    "guard_events": [],
+    "str_detached": 3,
+    "str_attached": 3,
+    "repr_detached": 3,
+    "repr_attached": 3,
+    "rows": 0,
+    "ignored": 1,
+    "observer_failures": 0,
+    "outer_closed_stream_diagnostics": 6,
+    "status": "HOLD_fixture_console_sink_closed_stream",
+    "retry": "NOT_RUN",
+    "postfailure_suffix": "NOT_RUN"
+  },
+  "independent_acceptance": "PENDING",
+  "cost": "UNKNOWN",
+  "remote_publication": "NOT_RUN"
+}
