@@ -1,0 +1,212 @@
+{
+  "verdict": "ACCEPT_SCOPED",
+  "review_kind": "independent_driver_public_evidence_review",
+  "base": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+  "candidate": "aa25d74b56037834e982964bc029425a0d58676a",
+  "new_product_replay": false,
+  "new_server_children": 0,
+  "new_HTTP": 0,
+  "old_controls_rerun": 0,
+  "production_tests_scripts": {
+    "src/nexus": {
+      "files": 94,
+      "git_blob_map_equal": true
+    },
+    "nexus": {
+      "files": 94,
+      "git_blob_map_equal": true
+    },
+    "tests": {
+      "files": 173,
+      "git_blob_map_equal": true
+    },
+    "scripts": {
+      "files": 67,
+      "git_blob_map_equal": true
+    }
+  },
+  "mirror94_equal": true,
+  "changed_paths": [
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/binding-proof-v4.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/controls-v2.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/controls.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/manifests/inputs.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/materialization-v2.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/metadata-controls-v3.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/native-prerequisite-v3.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/native-prerequisite-v4.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/preflight-v2.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/preflight-v3.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v2.py",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v3.py",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v4.py",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay.py",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results-v2.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results-v3.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results-v4.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results.json",
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/summary-v4.json",
+    "docs/web-control-centre/windows-update-rollback-contract-v1.md",
+    "docs/web-control-centre/windows-update-rollback-receipt-v1.md"
+  ],
+  "historical_evidence_preserved": {
+    "8c3ae9179eeb82b90dc6f1172d4c662350dc0e85": {
+      "evidence_files_preserved": 4
+    },
+    "7ac0f12401ed7d418aff3d75b9ee7acc26062d23": {
+      "evidence_files_preserved": 9
+    },
+    "19a5f29022c80d84a52f009b462c9cfcd01de48d": {
+      "evidence_files_preserved": 14
+    }
+  },
+  "static_literal_AST_proof": {
+    "prior": {
+      "v1_sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+      "literal_replacements": 3,
+      "only_changed_ast_regions": [
+        "scope_guard",
+        "launch"
+      ],
+      "all_http_state_lifecycle_assertions_unchanged": true,
+      "adapted_v1_sha256": "35e4fa5e39c16b604bc5e110178d78dc8e7da2096a56469f9bb96996cfc00b97"
+    },
+    "literal_count": 15,
+    "changed_top_level_functions": [
+      "installed",
+      "parent_process",
+      "scope_guard",
+      "server_process"
+    ],
+    "all_other_ast_equal": true,
+    "profile_exact_qualified_fixture": true,
+    "adapted_sha256": "0761de894a2279506beda3ac5b51b685e894a507bc6b9419cca2e6d906831751"
+  },
+  "v2_v3_exact_node_proof": true,
+  "v4_exact_node_proof": true,
+  "reported_pair_maps_match_exact_source94_each": true,
+  "reported_HTTP_populations": {
+    "A": 14,
+    "B": 7,
+    "C": 7
+  },
+  "private_targets_wheels_state_logs_reopened": false,
+  "cost_active_wait_tokens_provider_compute": "UNKNOWN",
+  "inputs": {
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/binding-proof-v4.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 664,
+      "sha256": "d2ab462437ad950bf83bd1d7d7f6e915e6e648bf395ceab697c5526e3ae5ed81"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/controls-v2.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 1684,
+      "sha256": "3c403a9f28a625bd828f2f443f032d2fed845b5c0661f72c6481f6bf040d72f3"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/controls.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 365,
+      "sha256": "0112a299d16c4328781e08819535bbbf7e9aca0fb4c5dce8f83fd6c3d8fe7f12"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/manifests/inputs.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 2175,
+      "sha256": "f31689b93ed1d946dab45b370838ad75349636f6cd0063f21bc8125c3489da1b"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/materialization-v2.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 1623,
+      "sha256": "3207a8fe5cf69fbf50bc539c5e844136f35904d4bb9de7e369fde637eea39c94"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/metadata-controls-v3.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 2726,
+      "sha256": "be02a300116945607470de730ecd3334b90badf408be77da14cf54ea16f0fd86"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/native-prerequisite-v3.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 1473,
+      "sha256": "6b2ce4f7b1db46a529a5129e0c4e49f1f775f4aa6ba8dd5fbfac757abe031174"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/native-prerequisite-v4.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 2542,
+      "sha256": "ab1dd4515632e5bea64a3167353f364e311af835ad0f2be8a75076ae82940b63"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/preflight-v2.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 1151,
+      "sha256": "2e171b6d4016104f81e33f825c21fb5b51f1777b613c526d405bbcc5d026e449"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/preflight-v3.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 22947,
+      "sha256": "2efab5912039ef10b7d544cc6084f823f1ff81a0ba8fe059f30bfefd2c5df1d0"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v2.py": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 4040,
+      "sha256": "51e3dec049e27871ae35bac8b7966969dfe60db19833f51256a945c5d67e363b"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v3.py": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 12250,
+      "sha256": "22aa98c2b56a7cb50d9dcee9c27b61f9b70d36c0ca52a8821a6043d60622066f"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v4.py": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 4225,
+      "sha256": "8959448d90a9dc510c74e54a13f9e8c65f4a84292011d78ebdbfb4facefea89f"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/replay.py": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 20873,
+      "sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results-v2.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 2505,
+      "sha256": "b091138e0785bfc18471570c1c483ba1b99c53475a93edc269f6b4b34781053a"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results-v3.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 3353,
+      "sha256": "af3c9213815c914564a24e7e879621d3e11f519b64d43d9a6800fe35722d50c8"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results-v4.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 29735,
+      "sha256": "52105e872a40776badecb510720688905bee32900da98fe2da079895a504c579"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/results.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 2435,
+      "sha256": "b9fd5af368275dce9ce33caf9d64a7b5d05a0d003e06a131a08b14e5d72e401c"
+    },
+    "docs/web-control-centre/evidence/windows-update-rollback-v1/summary-v4.json": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 3268,
+      "sha256": "df290d816f8763880d321f78645e6bb14495f0121a5987fd0922fdeb33964316"
+    },
+    "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py": {
+      "commit": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+      "bytes": 25186,
+      "sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd"
+    },
+    "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay-v2.py": {
+      "commit": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+      "bytes": 8408,
+      "sha256": "49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6"
+    },
+    "docs/web-control-centre/windows-update-rollback-contract-v1.md": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 18821,
+      "sha256": "d86efa100c9535cd1196abce752d8684cca440ef97fcd1dcd48335189c7a6575"
+    },
+    "docs/web-control-centre/windows-update-rollback-receipt-v1.md": {
+      "commit": "aa25d74b56037834e982964bc029425a0d58676a",
+      "bytes": 32949,
+      "sha256": "05ecb64e105fdf82f52f66a1e443e2c30ebd61c7aa41d43baaaebd9a4f476c96"
+    }
+  }
+}

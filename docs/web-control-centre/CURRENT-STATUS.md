@@ -1,5 +1,20 @@
 # Nexus — current development status
 
+Windows expert artifact-revision forward/reverse compatibility is
+**PASS_SCOPED**, independently driver/evidence-reviewed:
+[shared A→B→A integration](windows-artifact-compatibility-integrated-20261205.md).
+One seed/state, protected critical backup unchanged,28 HTTP assertions, all three
+children/clients/listeners/locks closed. Both artifacts are0.1.0, not an installer,
+semver upgrade, atomic rollback or restore/fault-recovery qualification.
+Exact remote publication pending.
+
+Docker ordinal exact-image source at `312c4df339df2b083cbbcecf00c2fb8d4674d9f7`
+passed independent source/native review: unchanged NUL counterexample first,
+then40 native cases. Prior defect/native32 remain separately preserved. Frozen
+live recipe `a384946ee1e80544ee38c91cbbd18c72c3b0314a` was parent inspected;
+one fresh isolated attempt released after Windows resource closure. Outcome
+pending; this is not an actual restart pass or retained-instance authority.
+
 Functional source checkpoint `f6bf7577add2909fcff0f7ceeeea76400737029c`:
 batch UI+A02 selective integration,213 affected source passes and independent
 combined installed caller-seam PASS_SCOPED. Later publication documentation does
