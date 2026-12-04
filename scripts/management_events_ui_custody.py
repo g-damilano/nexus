@@ -18,8 +18,9 @@ def verify(runtime, root, candidate, expected_source):
         raw = (source / name).read_bytes()
         assert sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == row["git_blob"], name
         assert sha256(raw).hexdigest() == row["sha256"], name
+    manifest_name = "source-manifest-candidate4.json" if candidate == "candidate4" else "source-manifest.json"
     manifest = json.loads((source /
-        "docs/web-control-centre/evidence/management-events-ui-v1/source-manifest.json").read_bytes())
+        "docs/web-control-centre/evidence/management-events-ui-v1" / manifest_name).read_bytes())
     package = manifest["raw_LF_package_sha256"]
     assert len(package) == 93
     wheel = runtime / f"{candidate}-artifacts/nexus_router-0.1.0-py3-none-any.whl"
@@ -55,6 +56,6 @@ if __name__ == "__main__":
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--expected-source", required=True)
     args = parser.parse_args()
-    assert args.candidate in {"candidate1", "candidate2", "candidate3"}
+    assert args.candidate in {"candidate1", "candidate2", "candidate3", "candidate4"}
     print(json.dumps(verify(args.runtime.resolve(), args.root.resolve(),
                             args.candidate, args.expected_source), indent=2))

@@ -21,6 +21,9 @@ class EventFixture(Fixture):
     @asynccontextmanager
     async def server(self, guard):
         from nexus.management.events import ManagementEvents
+        from nexus.management.server import STATIC
+        self.assets = {"/" if p.name == "index.html" else "/" + p.name:
+                       sha256(p.read_bytes()).hexdigest() for p in STATIC.iterdir() if p.is_file()}
         self.ring = ManagementEvents()
         with patch("nexus.management.server.ManagementEvents", return_value=self.ring):
             async with super().server(guard):
@@ -30,9 +33,21 @@ class EventFixture(Fixture):
 async def exercise(cdp, fixture, output):
     facts, captures = {}, []
     phase = "ordinary-navigation"
+    async def served():
+        value = await cdp.evaluate("""(async()=>JSON.stringify(Object.fromEntries(
+          await Promise.all(['/','/app.js','/style.css','/components.css','/tokens.css','/icons.svg','/nexus-mark.svg'].map(async path=>{
+            const r=await fetch(path,{credentials:'omit'});if(!r.ok)throw Error('Asset fetch failed');
+            const digest=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());
+            return [path,[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')];
+          })))) )()""")
+        hashes = json.loads(value)
+        assert hashes == fixture.assets
+        return hashes
+    before_assets = await served()
     # Private trace allowlists event headers only, never body/session/CSRF/revisions.
     await cdp.evaluate("""window.__eventCalls=[];window.__eventFetch=window.fetch;
       window.__holdRead=false;window.__holdExport=false;window.__createdDownloads=0;
+      window.__holdSession=false;
       window.fetch=async(path,options)=>{
         const headers={};for(const [key,value] of Object.entries(options?.headers||{}))
           if(key.startsWith('X-Nexus-Events-'))headers[key]=value;
@@ -45,6 +60,8 @@ async def exercise(cdp, fixture, output):
           await new Promise(resolve=>window.__releaseEventRead=resolve);}
         if(path==='/api/events/export'&&window.__holdExport){window.__holdExport=false;
           await new Promise(resolve=>window.__releaseEventExport=resolve);}
+        if(path==='/api/session'&&window.__holdSession){window.__holdSession=false;
+          await new Promise(resolve=>window.__releaseEventSession=resolve);}
         return response;
       };
       window.__eventURL=URL.createObjectURL;
@@ -167,8 +184,11 @@ async def exercise(cdp, fixture, output):
         ]))()"""))
         header_guard = await cdp.evaluate("""(async()=>{
           const count=window.__eventCalls.length;
-          try{await api('/api/events','GET',undefined,{headers:{'X-Nexus-Session':'PRIVATE_OVERRIDE'},current:()=>true});return false}
-          catch(_){return window.__eventCalls.length===count}
+          for(const key of ['X-Nexus-Session','X-Nexus-CSRF','X-Nexus-Configuration-Protocol']){
+            try{await api('/api/events','GET',undefined,{headers:{[key]:'PRIVATE_OVERRIDE'},current:()=>true});return false}
+            catch(_){}
+          }
+          return window.__eventCalls.length===count;
         })()""")
         facts["503_fixed_context_no_auto_widen_explicit_all_services_and_actual_auth_malformed"] = statuses == [401, 400] and header_guard
 
@@ -243,6 +263,65 @@ async def exercise(cdp, fixture, output):
           &&Object.keys(localStorage).every(k=>k==='nexus.management.advanced')
           &&Object.keys(sessionStorage).every(k=>k==='nexus.management.session')""")
 
+        phase = "late-A401-after-real-B-login"
+        # Expire actual A at the real backend, then hold the actual401 returned to
+        # the shared api. No synthetic response, session-dict or verifier patch.
+        await cdp.evaluate("""(async()=>{
+          const r=await fetch('/api/logout',{method:'POST',headers:{
+            'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf},body:'{}'});
+          if(r.status!==200)throw Error('Actual A expiry failed');
+          window.__holdSession=true;window.__oldStatus=null;
+          window.__oldRequest=api('/api/session').then(()=>window.__oldStatus=200)
+            .catch(error=>window.__oldStatus=error.status);
+        })()""")
+        await cdp.settle("!!window.__releaseEventSession")
+        # An independent current-A401 uses the existing signout UI authority.
+        await click(cdp, "#logout")
+        await cdp.settle("session===''&&!busy")
+        prepare_state(fixture.state.directory)
+        await login(cdp, fixture)
+        await cdp.evaluate("window.__releaseEventSession();window.__releaseEventSession=null")
+        await cdp.settle("window.__oldStatus===401&&!managementEvents.pending")
+        facts["late_real_A401_never_revokes_B_actual_login_and_backend_session_proof"] = await cdp.evaluate("""(async()=>{
+          if(!session||document.getElementById('workspace').hidden)return false;
+          const proof=await api('/api/session');return proof.authenticated===true;
+        })()""")
+
+        phase = "current-B401-clears-even-after-view-context-change"
+        await seed(1)
+        await click(cdp, "#event-refresh")
+        await settled()
+        await click(cdp, 'button[data-service-id="browser-service"]')
+        await fill("port", "19097")
+        await click(cdp, "#editor-back")
+        await cdp.settle("!managementEvents.pending")
+        await cdp.evaluate("""(async()=>{
+          const r=await fetch('/api/logout',{method:'POST',headers:{
+            'Content-Type':'application/json','X-Nexus-Session':session,'X-Nexus-CSRF':csrf},body:'{}'});
+          if(r.status!==200)throw Error('Actual B expiry failed');
+          window.__holdRead=true;
+        })()""")
+        await click(cdp, "#event-refresh")
+        await cdp.settle("!!window.__releaseEventRead")
+        await fill("event-search", "PRIVATE_SEARCH_CANARY")
+        await fill("event-since", "2020-01-01T00:00:00.123")
+        await cdp.evaluate("""document.getElementById('account-username').value='PRIVATE_ACCOUNT_CANARY';
+          document.getElementById('account-password').value='PRIVATE_PASSWORD_CANARY';
+          window.__releaseEventRead();window.__releaseEventRead=null;""")
+        await cdp.settle("session===''&&!managementEvents.pending")
+        expired_count = await count()
+        await asyncio.sleep(.15)
+        facts["current_real_B401_clears_events_draft_inputs_secrets_and_stops_no_replay"] = (
+            await count() == expired_count and await cdp.evaluate("""draft===null&&managementEvents.page===null
+              &&managementEvents.metadata===null&&managementEvents.timer===null
+              &&document.getElementById('workspace').hidden
+              &&document.getElementById('event-rows').children.length===0
+              &&['event-search','event-since','event-until','account-username','account-password'].every(id=>document.getElementById(id).value==='')
+              &&!sessionStorage.getItem('nexus.management.session')"""))
+        prepare_state(fixture.state.directory)
+        await login(cdp, fixture)
+        await settled()
+
         phase = "keyboard-reflow"
         await cdp.evaluate("document.getElementById('event-pause').focus()")
         await cdp.settle("document.activeElement.id==='event-pause'&&!managementEvents.pending")
@@ -268,6 +347,9 @@ async def exercise(cdp, fixture, output):
         assert len(fixture.actions()) == 1
         assert all(not "?" in entry["path"] for entry in json.loads(await cdp.evaluate("JSON.stringify(window.__eventCalls)")))
         qualify_cases(facts)
+        after_assets = await served()
+        (output / "served-raw-assets.json").write_text(json.dumps(
+            {"before": before_assets, "after": after_assets, "installed": fixture.assets}, indent=2), encoding="utf-8")
         # Only safe paths/methods/event-filter headers/status, not bodies or auth.
         trace = json.loads(await cdp.evaluate("JSON.stringify(window.__eventCalls)"))
         (output / "event-request-trace-private.json").write_text(json.dumps(trace, indent=2), encoding="utf-8")

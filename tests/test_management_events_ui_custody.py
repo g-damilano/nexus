@@ -32,3 +32,15 @@ def test_canonical_tokens_components_mark_icons_and_five_entrypoints_unchanged()
     assert entries == PINS["all5_console_entries"]
     for name, expected in PINS["canonical_assets"].items():
         assert sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected
+
+
+def test_shared_api_revokes_only_captured_current_session_before_viewer_context_discard():
+    app = (ROOT / "src/nexus/management/static/app.js").read_text(encoding="utf-8")
+    body = app[app.index("async function api("):app.index("function showMode(")]
+    assert "const owner = session;" in body
+    revoke = "if (response.status === 401 && owner === session) signedOut();"
+    discard = "if (eventRead && (owner !== session || !eventRead.current())) return null;"
+    assert body.index(revoke) < body.index(discard) < body.index("await response.text()")
+    assert '["Limit", "Cursor", "Service", "Severity", "Since", "Until"]' in body
+    assert 'extra[`X-Nexus-Events-${key}`] = value' in body
+    assert "...eventRead.headers" not in body

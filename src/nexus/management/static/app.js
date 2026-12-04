@@ -151,8 +151,10 @@ async function api(path, method = "GET", body, eventRead = null) {
       ...(["/api/configuration", "/api/services"].includes(path) ? {"X-Nexus-Configuration-Protocol": "incarnation-v1"} : {}), ...extra},
     body: body === undefined ? undefined : JSON.stringify(body)
   });
+  // Authentication revocation belongs to the capability that made this request.
+  // A current-session401 still signs out even if its viewer context changed.
+  if (response.status === 401 && owner === session) signedOut();
   if (eventRead && (owner !== session || !eventRead.current())) return null;
-  if (response.status === 401) signedOut();
   const text = await response.text();
   if (eventRead && (owner !== session || !eventRead.current())) return null;
   let value;
