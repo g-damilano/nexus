@@ -1,0 +1,712 @@
+{
+  "checkpoint": "c80f22e2d09a3089938249da63d263ff43e18c46",
+  "product_source": "5e6d5553d566608d47a3e92a05c8dcb29081a26f",
+  "files": {
+    "baseline/port72/port72-completed.png": {
+      "sha256": "3df100e5c1a7747888a2a6f011d144060a5d8db4b2dc4f4bb3715768e63b5a8f",
+      "bytes": 64186,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "3df100e5c1a7747888a2a6f011d144060a5d8db4b2dc4f4bb3715768e63b5a8f"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/port72/port72-port-edited.png": {
+      "sha256": "969a45dc770fd639d9c95f2d5db2ba7d353aa4cfbf89f1e18798e65b127c0fb5",
+      "bytes": 59905,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "969a45dc770fd639d9c95f2d5db2ba7d353aa4cfbf89f1e18798e65b127c0fb5"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/port72/economy-facts.json": {
+      "sha256": "4a4eb6f91bcf9e243efde7d6d4c1f89440e12ceebafeebd65853f0427da6b0cc",
+      "bytes": 1911,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "baseline",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/port72/served7.json": {
+      "sha256": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "baseline",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/port72/port72-completed-geometry.json": {
+      "sha256": "d9b2de6429eac6329ea78552694611968a64bb0430c47c6ac06770697fe4a5c2",
+      "bytes": 731,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "baseline",
+        "original_filename": "port72-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/port72/port72-port-edited-geometry.json": {
+      "sha256": "60fd23a6e1b5c4bb6ee58d90e33114e31fc898bda064c666d6cb4176e53bf3a3",
+      "bytes": 783,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "baseline",
+        "original_filename": "port72-port-edited-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select72/select72-completed.png": {
+      "sha256": "e7f6a4dce929f7f284cb36816ea0912caa1e1f2d2ad323559a4b6ec0008914fa",
+      "bytes": 68559,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "e7f6a4dce929f7f284cb36816ea0912caa1e1f2d2ad323559a4b6ec0008914fa"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/select72/select72-selection-complete.png": {
+      "sha256": "62e8ae91bb73c1eee117d2d3ed32eabf4edc4393a5adf02e8afd70e5998dc1c1",
+      "bytes": 51766,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "62e8ae91bb73c1eee117d2d3ed32eabf4edc4393a5adf02e8afd70e5998dc1c1"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/select72/economy-facts.json": {
+      "sha256": "50cb855bf5e78ec3f770bb829f2c1e7fcc93d7a0122ec02091b5bf84a6793e98",
+      "bytes": 3107,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "baseline",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select72/served7.json": {
+      "sha256": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "baseline",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select72/select72-completed-geometry.json": {
+      "sha256": "6924bac7544ac6b17ceb302bb084c823cee31376eb30dbaf45c73bf03521dc97",
+      "bytes": 993,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "baseline",
+        "original_filename": "select72-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select72/select72-selection-complete-geometry.json": {
+      "sha256": "b97ac39ae54356da8cf467e57feb620b992c260cac205a53064f36efe78f58ba",
+      "bytes": 1076,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "baseline",
+        "original_filename": "select72-selection-complete-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select216/select216-completed.png": {
+      "sha256": "e445d79b4fbd98149b84603c78e8fd53f705907577e7f42235b0f6f3cc2c3358",
+      "bytes": 35289,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "e445d79b4fbd98149b84603c78e8fd53f705907577e7f42235b0f6f3cc2c3358"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/select216/select216-selection-complete.png": {
+      "sha256": "12c9e7eba11958e9e35516bef359e0e264016782ab61feb4d967a80979d35a95",
+      "bytes": 31650,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "12c9e7eba11958e9e35516bef359e0e264016782ab61feb4d967a80979d35a95"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/select216/economy-facts.json": {
+      "sha256": "b4e73c2c7f74372ca593a7052fce3cfdc0e521588ba3b591f48e37e014b45d86",
+      "bytes": 3109,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "baseline",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select216/served7.json": {
+      "sha256": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "baseline",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select216/select216-completed-geometry.json": {
+      "sha256": "27697d0c1e5268a53f4c815b2c1b4c3a92074798c0fabe3e7d33fc63a0282883",
+      "bytes": 992,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "baseline",
+        "original_filename": "select216-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/select216/select216-selection-complete-geometry.json": {
+      "sha256": "bd388a46d1c402cb15a1b57792b7ec9e8f270069a7795eb2260005d5d1b04a65",
+      "bytes": 1060,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "baseline",
+        "original_filename": "select216-selection-complete-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/accounts72/accounts72-completed.png": {
+      "sha256": "82191d8a26e322b8008e4ba3daf216cbc811408e9faedbf18c5730618e505e6b",
+      "bytes": 65316,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "82191d8a26e322b8008e4ba3daf216cbc811408e9faedbf18c5730618e505e6b"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/accounts72/accounts72-context-before-review.png": {
+      "sha256": "316d2ecd08502d36f8cee1f052b7a0625d4912a28b9f5e00e43bdbe86ffed9a6",
+      "bytes": 57698,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json",
+        "recorded_sha256": "316d2ecd08502d36f8cee1f052b7a0625d4912a28b9f5e00e43bdbe86ffed9a6"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "baseline/accounts72/economy-facts.json": {
+      "sha256": "8d99f775687477a8c3676e148c4056684caf6eb98aab76a21cf10275422ef4b7",
+      "bytes": 1064,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "baseline",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/accounts72/served7.json": {
+      "sha256": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "baseline",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/accounts72/accounts72-completed-geometry.json": {
+      "sha256": "b2fc557820d82cb1d630c7acc9ca5a3d224045eecd73710f1073cec767671bc4",
+      "bytes": 1137,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "baseline",
+        "original_filename": "accounts72-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "baseline/accounts72/accounts72-context-before-review-geometry.json": {
+      "sha256": "72fd199f2bd9870b72aef13bc873459811e4955bf1be9619535cbc3b709e8a18",
+      "bytes": 966,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "baseline",
+        "original_filename": "accounts72-context-before-review-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/port72/port72-completed.png": {
+      "sha256": "3df100e5c1a7747888a2a6f011d144060a5d8db4b2dc4f4bb3715768e63b5a8f",
+      "bytes": 64186,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "3df100e5c1a7747888a2a6f011d144060a5d8db4b2dc4f4bb3715768e63b5a8f"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/port72/port72-port-edited.png": {
+      "sha256": "90e2fbe1d0e178f45a0c8dc8091b876a596b21a6a383f70ddf0fd8572801c73d",
+      "bytes": 55995,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "90e2fbe1d0e178f45a0c8dc8091b876a596b21a6a383f70ddf0fd8572801c73d"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/port72/economy-facts.json": {
+      "sha256": "44170d65f330f0f146164d7ffd25ebc389e1cbd7127e5510a0adf0e29de10687",
+      "bytes": 1906,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "candidate2",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/port72/served7.json": {
+      "sha256": "ab8df985d2cddd76dbdbf154d68e2a8a3d5fd71fa2e9fe7f910e60579a8facef",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "candidate2",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/port72/port72-completed-geometry.json": {
+      "sha256": "d9b2de6429eac6329ea78552694611968a64bb0430c47c6ac06770697fe4a5c2",
+      "bytes": 731,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "candidate2",
+        "original_filename": "port72-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/port72/port72-port-edited-geometry.json": {
+      "sha256": "912fb209cafb55f26af0e868e4fb9e5790628875436c91697c0af8002b00f9ea",
+      "bytes": 783,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "port72",
+        "family": "candidate2",
+        "original_filename": "port72-port-edited-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select72/select72-completed.png": {
+      "sha256": "e7f6a4dce929f7f284cb36816ea0912caa1e1f2d2ad323559a4b6ec0008914fa",
+      "bytes": 68559,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "e7f6a4dce929f7f284cb36816ea0912caa1e1f2d2ad323559a4b6ec0008914fa"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/select72/select72-native-review-link.png": {
+      "sha256": "d6949e73fe5930c4fd343ae0ab36dc565419096c0b1dd040bfbd08acdbc88f9c",
+      "bytes": 51927,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "d6949e73fe5930c4fd343ae0ab36dc565419096c0b1dd040bfbd08acdbc88f9c"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/select72/select72-selection-complete.png": {
+      "sha256": "c8cbf678503ede1862d26ead3da4c705e234ed8e10057b6e1fff89842eb63ac8",
+      "bytes": 47953,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "c8cbf678503ede1862d26ead3da4c705e234ed8e10057b6e1fff89842eb63ac8"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/select72/economy-facts.json": {
+      "sha256": "2d20bd3e4e4548ee17576d791977475946690f202eaaa52b741aca8ed53717cb",
+      "bytes": 3151,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "candidate2",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select72/served7.json": {
+      "sha256": "ab8df985d2cddd76dbdbf154d68e2a8a3d5fd71fa2e9fe7f910e60579a8facef",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "candidate2",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select72/select72-completed-geometry.json": {
+      "sha256": "f1528418e3fe74efa191434d34898a292bf196db9d7f3f44fd7dbe44a30995cb",
+      "bytes": 1021,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "candidate2",
+        "original_filename": "select72-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select72/select72-native-review-link-geometry.json": {
+      "sha256": "9ebf74f8bf6d74819e93f71b7b7f0a77acc050125ed7af3ad84bc8c2373b38c3",
+      "bytes": 1086,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "candidate2",
+        "original_filename": "select72-native-review-link-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select72/select72-selection-complete-geometry.json": {
+      "sha256": "99bdbb8c25b6b89adb08ef96d6611fd7875bee6506e8388211df2d85cf3a9820",
+      "bytes": 1077,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select72",
+        "family": "candidate2",
+        "original_filename": "select72-selection-complete-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select216/select216-completed.png": {
+      "sha256": "9dd6427224ed16ed0f0330dd0cc532fe77705cc1f0fc0ed8ac59c286df693170",
+      "bytes": 34422,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "9dd6427224ed16ed0f0330dd0cc532fe77705cc1f0fc0ed8ac59c286df693170"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/select216/select216-native-review-link.png": {
+      "sha256": "31450a656ecee68095ebb8a96d83819e7dcbc657cae7b19c3329a18ef2e74ba7",
+      "bytes": 35857,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "31450a656ecee68095ebb8a96d83819e7dcbc657cae7b19c3329a18ef2e74ba7"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/select216/select216-selection-complete.png": {
+      "sha256": "37d560d1fd3113de688fcfa789d73a81354159ca2124fce654a7741efef13ec0",
+      "bytes": 32738,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "37d560d1fd3113de688fcfa789d73a81354159ca2124fce654a7741efef13ec0"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/select216/economy-facts.json": {
+      "sha256": "d9e14cf9a6f4247e6193060480d3dbfbf4361435a737e8aa0c4182a06880323e",
+      "bytes": 3151,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "candidate2",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select216/served7.json": {
+      "sha256": "ab8df985d2cddd76dbdbf154d68e2a8a3d5fd71fa2e9fe7f910e60579a8facef",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "candidate2",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select216/select216-completed-geometry.json": {
+      "sha256": "43926dfea35f3119a74e209beb0c1a74c274b1e45ed31aa8d40cab5da31c1ad3",
+      "bytes": 1020,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "candidate2",
+        "original_filename": "select216-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select216/select216-native-review-link-geometry.json": {
+      "sha256": "fdc3e6939078a9b2ee594428012aee0f227bbf6a2a019a8a9ea63b5aa0776bbb",
+      "bytes": 1070,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "candidate2",
+        "original_filename": "select216-native-review-link-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/select216/select216-selection-complete-geometry.json": {
+      "sha256": "bd419052f5743cbfb7d005736d4695950bda873714bb712d3f2d1ba373111dc1",
+      "bytes": 1061,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "select216",
+        "family": "candidate2",
+        "original_filename": "select216-selection-complete-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/accounts72/accounts72-completed.png": {
+      "sha256": "8f88a20c881400740fbb4f688b698faeb3e60804827c8334c2ece783b8c21741",
+      "bytes": 56155,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "8f88a20c881400740fbb4f688b698faeb3e60804827c8334c2ece783b8c21741"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/accounts72/accounts72-context-before-review.png": {
+      "sha256": "389424d9af6b0ef277b43cab9498e06321b9156344f2236fe5fb2db8d0e4de2a",
+      "bytes": 56369,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "record_path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json",
+        "recorded_sha256": "389424d9af6b0ef277b43cab9498e06321b9156344f2236fe5fb2db8d0e4de2a"
+      },
+      "classification": "EXACT_ORIGINAL_PNG_INDIVIDUALLY_VISUALLY_INSPECTED_NO_REDACTION"
+    },
+    "candidate2/accounts72/economy-facts.json": {
+      "sha256": "32ed41ef1309647f3e8ba53289652d4b6c362112c1d7b1aba5f6186d3a57bb79",
+      "bytes": 1062,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "candidate2",
+        "original_filename": "economy-facts.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/accounts72/served7.json": {
+      "sha256": "ab8df985d2cddd76dbdbf154d68e2a8a3d5fd71fa2e9fe7f910e60579a8facef",
+      "bytes": 1258,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "candidate2",
+        "original_filename": "served7.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/accounts72/accounts72-completed-geometry.json": {
+      "sha256": "6e0886d74ff8c4ae814e844a2bb1eaef9b2c4cb1d8c9f52ab203ab54f2a264c9",
+      "bytes": 1137,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "candidate2",
+        "original_filename": "accounts72-completed-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "candidate2/accounts72/accounts72-context-before-review-geometry.json": {
+      "sha256": "63662b19f28318c36276fd0bcfa74bf881b14ed534efc4917bdaeb7624e543c2",
+      "bytes": 966,
+      "origin": {
+        "record_commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "case": "accounts72",
+        "family": "candidate2",
+        "original_filename": "accounts72-context-before-review-geometry.json"
+      },
+      "classification": "EXACT_ALLOWLISTED_ORIGINAL_TEST_EXPORT_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/workspace-economy-paired-result-v2.md": {
+      "sha256": "8f334b62da341170b6ae8e4b4d3bc2e9a86795f9e64833d1a06af64aa8806242",
+      "bytes": 7801,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/workspace-economy-paired-result-v2.md"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/workspace-economy-baseline-v1.md": {
+      "sha256": "40cf3c1697ede6f0778af73ca4e4b7548b52c232a352d7bf101f2933dd3696b5",
+      "bytes": 6072,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/workspace-economy-baseline-v1.md"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/workspace-economy-v1/cohort.json": {
+      "sha256": "324309ade0eede38884781e62f9df962921ed5f54cbfb57a46e0ba32417e9937",
+      "bytes": 2981,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/workspace-economy-v1/cohort.json"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/workspace-economy-v1/package-candidate1.json": {
+      "sha256": "9181633e3872dc0057f609cd58dc0fb9deca10085c03216f3075fe0742cc7e93",
+      "bytes": 10922,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/workspace-economy-v1/package-candidate1.json"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/workspace-economy-v1/package-candidate2.json": {
+      "sha256": "8d0e73b54b1d3bb3a5f40db480ee9b5e947b428a4e397dc6c87ff0920fc9dec7",
+      "bytes": 11175,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/workspace-economy-v1/package-candidate2.json"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/workspace-economy-v1/source-review-v2.json": {
+      "sha256": "b6fc0fb07b12cfe9fa37b8ba5e719d0776b66f8fb98d18be457c85a888b7da3a",
+      "bytes": 16805,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/workspace-economy-v1/source-review-v2.json"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/workspace-economy-v1/candidate1-first-failure.md": {
+      "sha256": "59b35db0d609dd97a6eb3dcfb8c19c3ce05a44caa39c130ba8380408620b250d",
+      "bytes": 1298,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate1-first-failure.md"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json": {
+      "sha256": "cadc043a136a89066715f069c8b718b6eec3ec109eebce511ce638522ff1a007",
+      "bytes": 50605,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json": {
+      "sha256": "fa6279463a97e07bccf788f05b7d1247eb4db177fbe69b95f3d4394c7db574d3",
+      "bytes": 23840,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "repository/docs/web-control-centre/evidence/management-events-ui-v1/pins.json": {
+      "sha256": "c335550baf4d554421bf710c268d71115111182dbc27a5ac7a7c7f9b9f87af24",
+      "bytes": 12700,
+      "origin": {
+        "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+        "path": "docs/web-control-centre/evidence/management-events-ui-v1/pins.json"
+      },
+      "classification": "EXACT_PUBLIC_GIT_BYTES_NO_REDACTION"
+    },
+    "source-proof-candidate2.json": {
+      "sha256": "1db88cb6fb632788dcf37ed86f4e54a90e9985d732de861b1b7132082e7e5321",
+      "bytes": 854319,
+      "origin": {
+        "source_commit": "5e6d5553d566608d47a3e92a05c8dcb29081a26f"
+      },
+      "classification": "EXACT_RAW_PUBLIC_GIT_FILE_BLOB_PROOF_NOT_STATE_FINGERPRINT"
+    },
+    "remote-readback.json": {
+      "sha256": "6b25a321e21b82ded8b4dd9f3c6bc84f11d75e34a1e9c951ed8d7dcff8fbd357",
+      "bytes": 28190,
+      "origin": {
+        "checkpoint": "c80f22e2d09a3089938249da63d263ff43e18c46"
+      },
+      "classification": "EXACT_GITHUB_COMMIT_TREE_BLOB_READBACK"
+    },
+    "source/checkpoint-to-candidate2-driver.diff": {
+      "sha256": "a41e7df704d3065be29ec8d07ca21fe11c0ef5ed45ddadf29c4ea8e5cbc30ec7",
+      "bytes": 5700,
+      "origin": {
+        "before": "9775aeb7f4fa8d6a31407e5d6fbd6675fa89fe9b",
+        "after": "5e6d5553d566608d47a3e92a05c8dcb29081a26f",
+        "git_diff_context": 0
+      },
+      "classification": "GENERATED_COMPLETE_ZERO_CONTEXT_PUBLIC_SOURCE_DIFF_NOT_PRIVACY_REDACTION"
+    },
+    "source/baseline-instrumented-to-candidate2-driver.diff": {
+      "sha256": "dcf32f814b799086a82ca957d772782c80daa0a0dc53cb48d8f3b51ffc14d557",
+      "bytes": 603,
+      "origin": {
+        "before": "4ccb0e78e145b687fdcaecbb6a1574fd4b6adf9f",
+        "after": "5e6d5553d566608d47a3e92a05c8dcb29081a26f",
+        "git_diff_context": 0
+      },
+      "classification": "GENERATED_COMPLETE_ZERO_CONTEXT_PUBLIC_SOURCE_DIFF_NOT_PRIVACY_REDACTION"
+    },
+    "source/immutable-locators.json": {
+      "sha256": "2aa5c12a85ad5f3eb9c64876ae67eca8c23d96f9c2b9b1ff4410d9690f1abe0f",
+      "bytes": 4893,
+      "origin": {
+        "repository": "g-damilano/nexus"
+      },
+      "classification": "GENERATED_LOCATOR_CORRECTION_EXACT_UNCHANGED_SOURCE_HASHES_NOT_PRIVACY_REDACTION"
+    },
+    "PRIVACY.json": {
+      "sha256": "b89bf67ac9c79a4905c753a7042d424bcc8537bb9325de71a44dad8150f1f933",
+      "bytes": 7721,
+      "origin": {
+        "checkpoint": "c80f22e2d09a3089938249da63d263ff43e18c46"
+      },
+      "classification": "GENERATED_EXPORT_PRIVACY_ASSESSMENT"
+    },
+    "README.md": {
+      "sha256": "59ae0e02497fd7f7d7c30808ef05c412e877b4a8d674fd0c5875631e57250e69",
+      "bytes": 5321,
+      "classification": "GENERATED_EXPORT_GUIDE_NOT_PRODUCT_CHANGE"
+    }
+  },
+  "manifest_excludes_itself": true,
+  "export_version": 2,
+  "previous_packet_retained": "public-paired-packet-c80f22e2-v1.zip",
+  "previous_packet_sha256": "2fafd94ce1bc0c177225b11e1462e32f217d8168e5651c6e3580b3b09a9f93d1",
+  "locator_correction": "Original local9775 source resolves to exact unchanged published recovered blob; no source/privacy-redaction hash substitution"
+}

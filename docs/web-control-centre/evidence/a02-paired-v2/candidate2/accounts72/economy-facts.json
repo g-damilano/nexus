@@ -1,0 +1,32 @@
+{
+  "case": "accounts72",
+  "baseline": false,
+  "critical": {
+    "editor_visible_unrelated_tasks_hidden": true,
+    "immutable_original_base": true,
+    "explicit_context_fields_locked_before_review": true,
+    "explicit_use_only_exact_target": true,
+    "Back_is_library_overview_not_Close": true,
+    "Back_clears_new_secrets": true,
+    "Close_returns_exact_editor_focus": true,
+    "same_B_D_objects_values_members_revision": true,
+    "zero_writes_from_context_navigation": true,
+    "unrelated_configuration_preserved": true,
+    "no_runtime_control_or_event_reads": true,
+    "no_secrets_in_visible_text_storage_URL": true,
+    "no_false_live_readiness": true,
+    "actual_unauthorized_configuration_read_denied": true,
+    "focused_target_visible_not_occluded": true,
+    "names_44px_no_page_overflow": true
+  },
+  "economy": {
+    "no_unrelated_import_help": true,
+    "concise_context_selection": true
+  },
+  "observations": {},
+  "review_navigation": {
+    "present": false,
+    "tested": false
+  },
+  "requests": []
+}

@@ -1,0 +1,49 @@
+{
+  "scroll": {
+    "x": 0,
+    "y": 8164
+  },
+  "viewport": {
+    "width": 320,
+    "height": 800
+  },
+  "focus": "endpoint:DE-Frankfurt:server-213",
+  "focus_rect": {
+    "top": 389.609375,
+    "bottom": 409.609375,
+    "left": 45,
+    "right": 65,
+    "width": 20,
+    "height": 20
+  },
+  "save_rect": {
+    "top": 1539.796875,
+    "bottom": 1583.796875,
+    "left": 33,
+    "right": 178.15625,
+    "width": 145.15625,
+    "height": 44
+  },
+  "selected_count_rect": {
+    "top": 925.796875,
+    "bottom": 949.796875,
+    "left": 46,
+    "right": 259,
+    "width": 213,
+    "height": 24
+  },
+  "inventory_scroll": {
+    "top": 0,
+    "height": 7980,
+    "total": 7980
+  },
+  "native_activations": [
+    "#add-service",
+    "input[data-selection-key=\"region:DE-Frankfurt\"]",
+    "button[data-selection-key=\"expand:DE-Frankfurt\"]",
+    "input[data-selection-key=\"endpoint:DE-Frankfurt:server-003\"]",
+    "input[data-selection-key=\"endpoint:NL-Amsterdam:server-001\"]",
+    "#refresh",
+    "#refresh"
+  ]
+}

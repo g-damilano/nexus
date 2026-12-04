@@ -1,0 +1,48 @@
+{
+  "scroll": {
+    "x": 0,
+    "y": 0
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "focus": "account-use-context",
+  "focus_rect": {
+    "top": 774.515625,
+    "bottom": 818.515625,
+    "left": 387.5,
+    "right": 1040.5,
+    "width": 653,
+    "height": 44
+  },
+  "save_rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "width": 0,
+    "height": 0
+  },
+  "selected_count_rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "width": 0,
+    "height": 0
+  },
+  "inventory_scroll": {
+    "top": 0,
+    "height": 0,
+    "total": 0
+  },
+  "native_activations": [
+    "button[data-service-id=\"browser-service\"]",
+    "#editor-library",
+    "#library-accounts",
+    "#account-endpoints input[data-endpoint-id=\"DE-Frankfurt:server-000-long-identity\"]",
+    "#library-close",
+    "button[data-selection-key=\"endpoint-account:UK-London:server-071\"]"
+  ]
+}

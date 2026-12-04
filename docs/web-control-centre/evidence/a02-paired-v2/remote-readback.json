@@ -1,0 +1,575 @@
+{
+  "head": "c80f22e2d09a3089938249da63d263ff43e18c46",
+  "base": "a17a98878955d559cace9d6c516d1fabe74d7a3f",
+  "branch": "work/workspace-economy-v2",
+  "remote_before": "ABSENT (successful ls-remote returned no matching ref)",
+  "non_force_push": true,
+  "unique_blobs_verified": 122,
+  "commits": [
+    {
+      "commit": "cebafc1aa0115088743bb267e7d130f2c09ea838",
+      "remote_tree": "171814a7b0b3bf10c91829a0c6b8226ed3a7fb4a",
+      "changed_remote_blobs_exact": {
+        "docs/web-control-centre/workspace-economy-baseline-v1.md": {
+          "git_blob": "d668965d919f415cc49f32a005d2388877252127",
+          "sha256": "40cf3c1697ede6f0778af73ca4e4b7548b52c232a352d7bf101f2933dd3696b5"
+        },
+        "docs/web-control-centre/workspace-economy-paused-v1.md": {
+          "git_blob": "f2b4cc5b3a5e0cdbf5bc4dacfbf3ddfad2762ea5",
+          "sha256": "f66ed80fefc22debcb0622fa7d772192d7e4e8718613d6cafd39f68cd38e78ec"
+        },
+        "scripts/workspace_economy_browser.py": {
+          "git_blob": "0d684d16fd67e0bae7d7d704bbe1d33781b91304",
+          "sha256": "ad1aa755e0c73f0b27ab3932638793edc76ac8753be5d7a5fc50fb30429895fd"
+        },
+        "scripts/workspace_economy_zoom.py": {
+          "git_blob": "b091a71fac06f319c607f94e9921d67f77000ea2",
+          "sha256": "95bec65619c32c7275c4f1a04f46292b83c59514e5d4a0e1ebdf3d03470eb7fa"
+        }
+      }
+    },
+    {
+      "commit": "5d8758b62bb3662671cca34fea65c3714b2a2326",
+      "remote_tree": "fc35b2aee837a3d7585468fb397d7ad45990bfc9",
+      "changed_remote_blobs_exact": {
+        "docs/web-control-centre/evidence/workspace-economy-v1/cohort.json": {
+          "git_blob": "00c87539cbac6fb3c9175fdcb3ae209f99371358",
+          "sha256": "324309ade0eede38884781e62f9df962921ed5f54cbfb57a46e0ba32417e9937"
+        },
+        "docs/web-control-centre/workspace-economy-resume-v2.md": {
+          "git_blob": "25f8cf9e96f53ad897b1899c3bb36864ae2d3586",
+          "sha256": "731c8a11e09bbfec02f0740210549efbe8ad0ce6d0adaa189327e8d8c32e7ba9"
+        },
+        "scripts/workspace_economy_browser.py": {
+          "git_blob": "8e2003a1f8d402e342657a4ba01b7399993d7e86",
+          "sha256": "c1d12eb188f5538f4a58de0291190d582f4a704d892a951660cca3ef720cc686"
+        }
+      }
+    },
+    {
+      "commit": "435cae1e669852d6cdc5a52a95220cd4c4cfab66",
+      "remote_tree": "d87c9fb73420eadc8c06f1eec1ec15d19c27358f",
+      "changed_remote_blobs_exact": {
+        "docs/web-control-centre/evidence/workspace-economy-v1/baseline-results-v2.json": {
+          "git_blob": "f1ac764f5ad623b0494514946e870b4c5d0f22b1",
+          "sha256": "2520d84664115faa9d994463217d96bbbba34eda7f2096d2c8945a2ff8cebb1a"
+        }
+      }
+    },
+    {
+      "commit": "4ccb0e78e145b687fdcaecbb6a1574fd4b6adf9f",
+      "remote_tree": "f4edf056670431ebba425ce72a93ea325e8a5fb9",
+      "changed_remote_blobs_exact": {
+        "docs/web-control-centre/evidence/workspace-economy-v1/approved-app-delta-v1.json": {
+          "git_blob": "c3e1af35060c4f0765ac3996df33ab6c0ef9a036",
+          "sha256": "7eb9ede4179c5ab6f39561bf71375c9b2ecc500fa99dee942f33d9d2277370d0"
+        },
+        "docs/web-control-centre/evidence/workspace-economy-v1/package-candidate1.json": {
+          "git_blob": "ee57c8cc91288e22f6f8c831395d3558bfa185f4",
+          "sha256": "9181633e3872dc0057f609cd58dc0fb9deca10085c03216f3075fe0742cc7e93"
+        },
+        "nexus/management/static/app.js": {
+          "git_blob": "289cff8de1da28b20930bfddfe2c0ccc58fd5310",
+          "sha256": "4c7b7f0b19461fb0824eb39e9a6e202262408a70bd66514c71815145b3bc5985"
+        },
+        "nexus/management/static/index.html": {
+          "git_blob": "b8581548ccec59d3d6251ab935354a8043a6284c",
+          "sha256": "fc6cc09c3eb5c2756dc699eec8db8949dc4e577194da2abbd49f7d48d3a27956"
+        },
+        "nexus/management/static/style.css": {
+          "git_blob": "6b8e0fc847ef3e1479d57aff7e18165e0dc2baed",
+          "sha256": "8c47f56f733dc4292d04290c8c84c65763de951d00490c8fc6f12455388fa17a"
+        },
+        "scripts/workspace_economy_browser.py": {
+          "git_blob": "c2c8b71f686707fe07fa2a9740e247f74e519c37",
+          "sha256": "11187cd02701d605adf1d7943431ace2e27f5e647a466907d282d3b3051e89bd"
+        },
+        "scripts/workspace_economy_custody.py": {
+          "git_blob": "98569fc8689f21b1f64ba395a6ea77db6799cd5d",
+          "sha256": "7f0e51fd0f5245388b842bfc11c0ebec3592e5db3c9521b58de2a8e71c9a53eb"
+        },
+        "src/nexus/management/static/app.js": {
+          "git_blob": "289cff8de1da28b20930bfddfe2c0ccc58fd5310",
+          "sha256": "4c7b7f0b19461fb0824eb39e9a6e202262408a70bd66514c71815145b3bc5985"
+        },
+        "src/nexus/management/static/index.html": {
+          "git_blob": "b8581548ccec59d3d6251ab935354a8043a6284c",
+          "sha256": "fc6cc09c3eb5c2756dc699eec8db8949dc4e577194da2abbd49f7d48d3a27956"
+        },
+        "src/nexus/management/static/style.css": {
+          "git_blob": "6b8e0fc847ef3e1479d57aff7e18165e0dc2baed",
+          "sha256": "8c47f56f733dc4292d04290c8c84c65763de951d00490c8fc6f12455388fa17a"
+        },
+        "tests/test_management_events_ui_custody.py": {
+          "git_blob": "1293a343655efccba79018bb1a7bc143c4ade7c8",
+          "sha256": "19198f7bb16aab7187a45c295b38119e359d40cfceed488e1984802061318659"
+        },
+        "tests/test_management_startup_v08.py": {
+          "git_blob": "a4e0cfdc6bd45d364746bd92505e33c65dc01b98",
+          "sha256": "3f6806078a67ea7fa2f79c4c37df96eba97eea3e6d2755c60f7e48041dce2dad"
+        },
+        "tests/test_management_status_workspace.py": {
+          "git_blob": "553bcc0e871d8831e77983c8928e3dbd93ecee16",
+          "sha256": "06c16c120345893f60666fa3499621212d33d108f05ed435c1019570e3ab46a5"
+        },
+        "tests/test_workspace_economy.py": {
+          "git_blob": "37cc5b3c2640fe3c19c07c58d476b7c52ab72d01",
+          "sha256": "42732eb217e7a272a989393044042ed8d410bda4dcfe370fe27168df25e12b6b"
+        }
+      }
+    },
+    {
+      "commit": "5e6d5553d566608d47a3e92a05c8dcb29081a26f",
+      "remote_tree": "7a5afd2a66dcf1e95d78daf1a2c8e95832598f81",
+      "changed_remote_blobs_exact": {
+        "docs/web-control-centre/evidence/workspace-economy-v1/approved-app-delta-v2.json": {
+          "git_blob": "5e975354bb6ee221bfe702f84f1557326e831303",
+          "sha256": "1eea8fb43e2b279571757a1701040eae3152419fb60afdda0ad9f2545770140f"
+        },
+        "docs/web-control-centre/evidence/workspace-economy-v1/candidate1-first-failure.md": {
+          "git_blob": "eae29cec606fc81859fbc02053a751b014848e4c",
+          "sha256": "59b35db0d609dd97a6eb3dcfb8c19c3ce05a44caa39c130ba8380408620b250d"
+        },
+        "docs/web-control-centre/evidence/workspace-economy-v1/package-candidate2.json": {
+          "git_blob": "4d00a7c44a9ec504437bdc770ea17e4f8e7087af",
+          "sha256": "8d0e73b54b1d3bb3a5f40db480ee9b5e947b428a4e397dc6c87ff0920fc9dec7"
+        },
+        "docs/web-control-centre/workspace-economy-prototype-v2.md": {
+          "git_blob": "340bdaafeecd8c3a1e0b3485fa340249e3e2d982",
+          "sha256": "160a624470e512fb2127e7300551100d685a676e7981c89c551801ad049af55b"
+        },
+        "nexus/management/static/app.js": {
+          "git_blob": "2c3fc65dfb384a8d7317801de2726ecd70576b82",
+          "sha256": "f652b3679b6e43c72ebb75db6b4a609a0cae0b935b664b1903828f3a43a4bb9e"
+        },
+        "nexus/management/static/index.html": {
+          "git_blob": "41d016d3a0387a352c09dba5a8b0db988ad2e5f3",
+          "sha256": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078"
+        },
+        "scripts/workspace_economy_browser.py": {
+          "git_blob": "5e39cdbf45ef9dcd096a82be310d8124ac6224b3",
+          "sha256": "5f320efc154cd6d5bea54c6ed99b942059bcb50ad5ca2be14a9cf401cf8f7fa1"
+        },
+        "scripts/workspace_economy_custody.py": {
+          "git_blob": "fa3bb0dbfad8262eb510ececdb32cf4ac4dc07a7",
+          "sha256": "6f1eb9e1b6fef847861581a9721bcb60138df4395566ad9386cd2d474fbb3427"
+        },
+        "src/nexus/management/static/app.js": {
+          "git_blob": "2c3fc65dfb384a8d7317801de2726ecd70576b82",
+          "sha256": "f652b3679b6e43c72ebb75db6b4a609a0cae0b935b664b1903828f3a43a4bb9e"
+        },
+        "src/nexus/management/static/index.html": {
+          "git_blob": "41d016d3a0387a352c09dba5a8b0db988ad2e5f3",
+          "sha256": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078"
+        },
+        "tests/test_workspace_economy.py": {
+          "git_blob": "3a47f614840a8ad5b305f0d178680bfb4de8bc4e",
+          "sha256": "d190bc30f9581934f6f4c5e9c3a652230d19176f11dae571588984b57ca29b5f"
+        }
+      }
+    },
+    {
+      "commit": "c80f22e2d09a3089938249da63d263ff43e18c46",
+      "remote_tree": "ea1648ed561384ac1fccdb432644e88f9b3830dd",
+      "changed_remote_blobs_exact": {
+        "docs/web-control-centre/evidence/workspace-economy-v1/baseline-instrumented-v2.json": {
+          "git_blob": "8abe24a0918a047d834ffbc10eadc9c53179341c",
+          "sha256": "fa6279463a97e07bccf788f05b7d1247eb4db177fbe69b95f3d4394c7db574d3"
+        },
+        "docs/web-control-centre/evidence/workspace-economy-v1/candidate2-paired-results-v2.json": {
+          "git_blob": "e3ece4bee3c79e6c862631f3e33dc2c0853f3af4",
+          "sha256": "cadc043a136a89066715f069c8b718b6eec3ec109eebce511ce638522ff1a007"
+        },
+        "docs/web-control-centre/evidence/workspace-economy-v1/source-review-v2.json": {
+          "git_blob": "f14083bbc34a6a2e53437a2b369986be32750779",
+          "sha256": "b6fc0fb07b12cfe9fa37b8ba5e719d0776b66f8fb98d18be457c85a888b7da3a"
+        },
+        "docs/web-control-centre/workspace-economy-paired-result-v2.md": {
+          "git_blob": "198de053c0b3a74713aa086a1b671e52b2f075e1",
+          "sha256": "8f334b62da341170b6ae8e4b4d3bc2e9a86795f9e64833d1a06af64aa8806242"
+        }
+      }
+    }
+  ],
+  "final_package93_both_mirrors": {
+    "nexus/cli.py": {
+      "git_blob": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+      "sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2"
+    },
+    "nexus/config.py": {
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b"
+    },
+    "nexus/connection_pool.py": {
+      "git_blob": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+      "sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450"
+    },
+    "nexus/logger.py": {
+      "git_blob": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+      "sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46"
+    },
+    "nexus/log_compat.py": {
+      "git_blob": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+      "sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659"
+    },
+    "nexus/nexus_config.sample.json": {
+      "git_blob": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+      "sha256": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed"
+    },
+    "nexus/runtime.py": {
+      "git_blob": "aa716f47a175f82469c0f1cb86e8f52d373d1621",
+      "sha256": "b4ef92a4daac29f0d6cbc19cbbbcbb677cfdaa3a5d0f0ee2693860a011747f92"
+    },
+    "nexus/runtime_config.py": {
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c"
+    },
+    "nexus/runtime_service.py": {
+      "git_blob": "6aeb027887399a50020b41050134f1858f6285a2",
+      "sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a"
+    },
+    "nexus/testing_cli.py": {
+      "git_blob": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+      "sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee"
+    },
+    "nexus/vpn_loader.py": {
+      "git_blob": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+      "sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0"
+    },
+    "nexus/__init__.py": {
+      "git_blob": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+      "sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81"
+    },
+    "nexus/controllers/base_controller.py": {
+      "git_blob": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+      "sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805"
+    },
+    "nexus/controllers/connection_controller.py": {
+      "git_blob": "b69a30de3788df7785da051ea241fce1c4fad7df",
+      "sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a"
+    },
+    "nexus/controllers/transaction_controller.py": {
+      "git_blob": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+      "sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757"
+    },
+    "nexus/controllers/__init__.py": {
+      "git_blob": "70f74a637d9613926b711c68f08a61e4077df443",
+      "sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561"
+    },
+    "nexus/database/db_handler.py": {
+      "git_blob": "2d654a3e818afea7f03e41839081773e45c1aba1",
+      "sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545"
+    },
+    "nexus/debug/connection_flow_tracer.py": {
+      "git_blob": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+      "sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85"
+    },
+    "nexus/debug/__init__.py": {
+      "git_blob": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+      "sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a"
+    },
+    "nexus/executors/base_executor.py": {
+      "git_blob": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+      "sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5"
+    },
+    "nexus/executors/connection_executor.py": {
+      "git_blob": "3e0a2995748c9bd6964756beff3c15a4f82188bd",
+      "sha256": "ee85d3b11421b46176532ba47d1555b6028ab48466bb46d7b9c9632416e20019"
+    },
+    "nexus/executors/transaction_executor.py": {
+      "git_blob": "3613e1c3163cef146e77c25505d89506a6bb1252",
+      "sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e"
+    },
+    "nexus/executors/__init__.py": {
+      "git_blob": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+      "sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f"
+    },
+    "nexus/management/accounts.py": {
+      "git_blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+      "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738"
+    },
+    "nexus/management/archive_custody.py": {
+      "git_blob": "7697a275bdfeb3e74258b1b11d8dc3105dd69195",
+      "sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0"
+    },
+    "nexus/management/bootstrap.py": {
+      "git_blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465"
+    },
+    "nexus/management/configuration.py": {
+      "git_blob": "bff27032da00f03595e6f9f83a37f1db3218d0ac",
+      "sha256": "6c6d7041189dfff07275abf81829887fec2cb521945cda4b83b163cee4dff5b2"
+    },
+    "nexus/management/container_transport.py": {
+      "git_blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+      "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375"
+    },
+    "nexus/management/diagnostics.py": {
+      "git_blob": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+      "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba"
+    },
+    "nexus/management/diagnostic_history.py": {
+      "git_blob": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+      "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830"
+    },
+    "nexus/management/events.py": {
+      "git_blob": "e780168f1f1c0ec31242288c2da1b40aa85622f1",
+      "sha256": "6164e6fd14e96419f670b844d6a03ebe9819d2db59591236fc63d28ab0247d23"
+    },
+    "nexus/management/history_recovery.py": {
+      "git_blob": "27d1f939e49c1328d2734e8fb1fe0187f37692c5",
+      "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c"
+    },
+    "nexus/management/integration.py": {
+      "git_blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+      "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c"
+    },
+    "nexus/management/namespace_probe.py": {
+      "git_blob": "43ec4bc6dfa10495c96a37202b9aa5a801f9a5b8",
+      "sha256": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064"
+    },
+    "nexus/management/namespace_worker.py": {
+      "git_blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+      "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66"
+    },
+    "nexus/management/probe_broker.py": {
+      "git_blob": "17830ee1887f65c84489da35bc9ed60d329934c0",
+      "sha256": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5"
+    },
+    "nexus/management/probe_custody.py": {
+      "git_blob": "4bed1d3cb97b325787c814019c83c1cdbd53949f",
+      "sha256": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28"
+    },
+    "nexus/management/probe_service.py": {
+      "git_blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+      "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb"
+    },
+    "nexus/management/probe_socket.py": {
+      "git_blob": "b8f2e8106b20ccc9131124416e8131cd09827d91",
+      "sha256": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6"
+    },
+    "nexus/management/probe_supervisor.py": {
+      "git_blob": "ff0677d3c406336655be4ea080feaaedfb6e211d",
+      "sha256": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9"
+    },
+    "nexus/management/profile_library.py": {
+      "git_blob": "41ee6f5a1bd0beb3619e876291a68d1945fce8d7",
+      "sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b"
+    },
+    "nexus/management/qualification.py": {
+      "git_blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+      "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c"
+    },
+    "nexus/management/runtime_adapter.py": {
+      "git_blob": "03e61f87116150016c548ca42c0406098cbdba12",
+      "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f"
+    },
+    "nexus/management/server.py": {
+      "git_blob": "0102cd67f47fef2c995049256f8ced9ef55ed86a",
+      "sha256": "4beb1dd6a1b1a0c6b7b8c620b2b9f3b3f320bee7f5faef4b15606023121ae812"
+    },
+    "nexus/management/service_control.py": {
+      "git_blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+      "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0"
+    },
+    "nexus/management/service_packaging.py": {
+      "git_blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+      "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3"
+    },
+    "nexus/management/__init__.py": {
+      "git_blob": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+      "sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b"
+    },
+    "nexus/observability/metrics_server.py": {
+      "git_blob": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+      "sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c"
+    },
+    "nexus/observability/prometheus.py": {
+      "git_blob": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+      "sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532"
+    },
+    "nexus/observability/__init__.py": {
+      "git_blob": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+      "sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906"
+    },
+    "nexus/proxy/proxy_controller.py": {
+      "git_blob": "7298185bf535a46194786295432d0fc8f5543a68",
+      "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208"
+    },
+    "nexus/proxy/proxy_executor.py": {
+      "git_blob": "542b7ab57961412d6849d7654884e93240209d07",
+      "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea"
+    },
+    "nexus/proxy/proxy_listener.py": {
+      "git_blob": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+      "sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3"
+    },
+    "nexus/proxy/__init__.py": {
+      "git_blob": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+      "sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf"
+    },
+    "nexus/tracers/base_tracer.py": {
+      "git_blob": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+      "sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457"
+    },
+    "nexus/tracers/connection_tracer.py": {
+      "git_blob": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+      "sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f"
+    },
+    "nexus/tracers/transaction_tracer.py": {
+      "git_blob": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+      "sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988"
+    },
+    "nexus/tracers/__init__.py": {
+      "git_blob": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+      "sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2"
+    },
+    "nexus/utilities/config_tools.py": {
+      "git_blob": "1084570213fc98fe402b185acc5e8481efc717d5",
+      "sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306"
+    },
+    "nexus/utilities/credentials_store.py": {
+      "git_blob": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+      "sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2"
+    },
+    "nexus/utilities/endpoint_selection.py": {
+      "git_blob": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+      "sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c"
+    },
+    "nexus/utilities/logger.py": {
+      "git_blob": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+      "sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623"
+    },
+    "nexus/utilities/profile_inventory.py": {
+      "git_blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666"
+    },
+    "nexus/utilities/secrets.py": {
+      "git_blob": "4231d416c9a4727d188e829eb8e04e00dde16195",
+      "sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb"
+    },
+    "nexus/utilities/secret_tools.py": {
+      "git_blob": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+      "sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8"
+    },
+    "nexus/utilities/vpn_populator.py": {
+      "git_blob": "452be28d923ae50b519ac86b14dec62949cfef7f",
+      "sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2"
+    },
+    "nexus/utilities/vpn_registry.py": {
+      "git_blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+      "sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd"
+    },
+    "nexus/utilities/__init__.py": {
+      "git_blob": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+      "sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e"
+    },
+    "nexus/utils/async_tools.py": {
+      "git_blob": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+      "sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278"
+    },
+    "nexus/utils/credentials_store.py": {
+      "git_blob": "34f404288017cfe4192b04676c66a4700e5e3fab",
+      "sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a"
+    },
+    "nexus/utils/policies.py": {
+      "git_blob": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+      "sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e"
+    },
+    "nexus/utils/structured_error.py": {
+      "git_blob": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+      "sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a"
+    },
+    "nexus/utils/vpn_populator.py": {
+      "git_blob": "5eea2e076930663b49af7dc04e43c62d92d85407",
+      "sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f"
+    },
+    "nexus/utils/vpn_registry.py": {
+      "git_blob": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+      "sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259"
+    },
+    "nexus/utils/vpn_scoring.py": {
+      "git_blob": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+      "sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab"
+    },
+    "nexus/utils/__init__.py": {
+      "git_blob": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+      "sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69"
+    },
+    "nexus/wrappers/base_wrapper.py": {
+      "git_blob": "a945352de44f2331c9e5688c27a10861b1273840",
+      "sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad"
+    },
+    "nexus/wrappers/https_wrapper.py": {
+      "git_blob": "9c3148279712d4d2fef986469dc237fafab148e2",
+      "sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584"
+    },
+    "nexus/wrappers/http_wrapper.py": {
+      "git_blob": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+      "sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30"
+    },
+    "nexus/wrappers/__init__.py": {
+      "git_blob": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+      "sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1"
+    },
+    "nexus/management/service_assets/nexus-management.service": {
+      "git_blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+      "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783"
+    },
+    "nexus/management/service_assets/nexus-probe.service": {
+      "git_blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+      "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c"
+    },
+    "nexus/management/service_assets/nexus-probe.socket": {
+      "git_blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+      "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59"
+    },
+    "nexus/management/service_assets/nexus.sysusers": {
+      "git_blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+      "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a"
+    },
+    "nexus/management/service_assets/probe-policy.disabled.json": {
+      "git_blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+      "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f"
+    },
+    "nexus/management/service_assets/service-contract.json": {
+      "git_blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+      "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd"
+    },
+    "nexus/management/static/app.js": {
+      "git_blob": "2c3fc65dfb384a8d7317801de2726ecd70576b82",
+      "sha256": "f652b3679b6e43c72ebb75db6b4a609a0cae0b935b664b1903828f3a43a4bb9e"
+    },
+    "nexus/management/static/components.css": {
+      "git_blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20"
+    },
+    "nexus/management/static/icons.svg": {
+      "git_blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+    },
+    "nexus/management/static/index.html": {
+      "git_blob": "41d016d3a0387a352c09dba5a8b0db988ad2e5f3",
+      "sha256": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078"
+    },
+    "nexus/management/static/nexus-mark.svg": {
+      "git_blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+    },
+    "nexus/management/static/style.css": {
+      "git_blob": "6b8e0fc847ef3e1479d57aff7e18165e0dc2baed",
+      "sha256": "8c47f56f733dc4292d04290c8c84c65763de951d00490c8fc6f12455388fa17a"
+    },
+    "nexus/management/static/tokens.css": {
+      "git_blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    }
+  },
+  "product_source": "5e6d5553d566608d47a3e92a05c8dcb29081a26f",
+  "classification": "G16_CANDIDATE_CUSTODY_NOT_ACCEPTANCE_PARENT_OWNS_INDEX",
+  "limits": [
+    "No main/index/feature/other branch write",
+    "Viewer independent HOLD unchanged; no review retry",
+    "No new tests/browser/zoom runs or production edit"
+  ]
+}

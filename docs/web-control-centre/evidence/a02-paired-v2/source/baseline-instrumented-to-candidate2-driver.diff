@@ -1,0 +1,10 @@
+diff --git a/scripts/workspace_economy_browser.py b/scripts/workspace_economy_browser.py
+index c2c8b71f..5e39cdbf 100644
+--- a/scripts/workspace_economy_browser.py
++++ b/scripts/workspace_economy_browser.py
+@@ -141 +141 @@ async def exercise(cdp, fixture, output):
+-        if not await cdp.evaluate("!!document.querySelector('a[href=\"#editor-review\"]')"):
++        if not await cdp.evaluate("!!document.getElementById('editor-review-open')"):
+@@ -145 +145 @@ async def exercise(cdp, fixture, output):
+-        await key(cdp, 'a[href="#editor-review"]')
++        await key(cdp, '#editor-review-open')

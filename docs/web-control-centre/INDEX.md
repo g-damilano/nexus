@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**A02 owner prototype published:** [paired source/render custody](a02-prototype-custody-20261204.md).
+Producer critical63/64→64/64 and economy2/16→16/16; exact70-entry packet and
+18 actual synthetic renders retained. Independent workspace review pending;
+genuine200 NOT_RUN and inherited viewer HOLD remain. No runtime/UI integration.
+
 **Repaired viewer independent review blocked:** [candidate5 producer scope and review HOLD](events-ui-review-blocked-20261204.md).
 No independent result inferred from two tooling errors; no further retry or
 routing around the block. Viewer remains an unaccepted owner-branch prototype.

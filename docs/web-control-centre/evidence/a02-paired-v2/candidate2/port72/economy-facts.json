@@ -1,0 +1,75 @@
+{
+  "case": "port72",
+  "baseline": false,
+  "critical": {
+    "editor_visible_unrelated_tasks_hidden": true,
+    "immutable_original_base": true,
+    "initial_members_exact": true,
+    "existing_identity_readonly": true,
+    "actual_saved_exact_port_identity_members": true,
+    "save_returns_exact_origin_focus": true,
+    "one_actual_current_CAS_exact_scope_desired_only": true,
+    "unrelated_configuration_preserved": true,
+    "no_runtime_control_or_event_reads": true,
+    "no_secrets_in_visible_text_storage_URL": true,
+    "no_false_live_readiness": true,
+    "actual_unauthorized_configuration_read_denied": true,
+    "focused_target_visible_not_occluded": true,
+    "names_44px_no_page_overflow": true
+  },
+  "economy": {
+    "no_inactive_search_counts": true,
+    "no_zero_problem_counts": true,
+    "one_optional_scope": true,
+    "review_save_access": true
+  },
+  "observations": {
+    "no_inactive_search_counts": true,
+    "no_zero_problem_counts": true,
+    "one_optional_scope": true,
+    "review_save_access": true,
+    "selected_count_visible": true,
+    "visible_count_characters": 155,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "active_target": "port"
+  },
+  "review_navigation": {
+    "present": false,
+    "tested": false
+  },
+  "requests": [
+    {
+      "path": "/api/services",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    }
+  ]
+}
