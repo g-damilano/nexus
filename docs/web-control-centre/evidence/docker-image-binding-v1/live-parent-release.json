@@ -1,0 +1,20 @@
+{
+  "recorded_before_live_invocation": true,
+  "authority": "Explicit parent final resource-gate release for one isolated fresh exact-EF owned restart",
+  "recipe_commit": "a384946ee1e80544ee38c91cbbd18c72c3b0314a",
+  "recipe_sha256": "3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1",
+  "source_commit": "312c4df339df2b083cbbcecf00c2fb8d4674d9f7",
+  "core_sha256": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023",
+  "manager_sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+  "parent_recipe_static_review": "All 644 executor lines and 18 native-helper lines reviewed; scoped acceptance",
+  "parent_independent_source_native_packet_sha256": "ef0df8d04d3524ce6ed804d781ff62dc8e2c070b22f7819c149e778be26d6fe0",
+  "parent_source_native_disposition": "PASS_SCOPED_SOURCE_NATIVE: unchanged counterexample first, then 40/40; not full product",
+  "parent_windows_lane_release_commit": "aa25d74b56037834e982964bc029425a0d58676a",
+  "parent_windows_lane_report": "Three children exited0; clients/listeners/locks closed; no overlapping live Windows work",
+  "independently_replayed_by_this_worker_for_release": false,
+  "attempt_limit": 1,
+  "live_preflight_or_outcome_at_freeze": "NOT_RUN",
+  "allowed_final_state": "Exact fresh resources stopped and retained; uncertain authority retains without bypass",
+  "source_native_tests_or_policy_changes_allowed": false,
+  "release_does_not_authorize": ["retry", "repair", "old-resource access", "adoption", "image acquisition", "elevation", "GUI", "VPN", "deployment", "publication"]
+}

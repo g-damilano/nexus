@@ -120,3 +120,15 @@ materialized as a private prefix. Recipe is complete for static review, not
 claimed live-ready. Independent source acceptance, recipe inspection and explicit
 final parent release remain prerequisites; shared-host lane availability alone
 does not authorize a Docker/readiness/port operation.
+
+## Released one-attempt execution
+
+Parent subsequently supplied explicit final release after source/native and full
+recipe review; [release facts](evidence/docker-image-binding-v1/live-parent-release.json)
+were frozen before invocation. The exact one-attempt executor completed
+PASS_SCOPED: [results](evidence/docker-image-binding-v1/live-results.json) and
+[source/custody manifest](evidence/docker-image-binding-v1/live-execution-manifest.json).
+This append does not rewrite the frozen NOT_RUN input manifest or historical
+holds. Final fresh container is confirmed stopped; volume/network retained.
+Independent live evidence review/publication and all wider product gates remain
+separate. No further actual host operation authorized for receipt preparation.

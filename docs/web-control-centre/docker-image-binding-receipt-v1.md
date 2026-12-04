@@ -1,14 +1,15 @@
-# Exact Docker image binding v1 — ordinal repair/native PASS; review/live HOLD
+# Exact Docker image binding v1 — ordinal repair and fresh owned restart PASS_SCOPED
 
-**Current status:** original0fbb/core f8ca is **source HOLD** after an independent
+**Historical source status:** original0fbb/core f8ca is **source HOLD** after an independent
 ordinal-identity counterexample. Its32-case passes below remain historical
-observations, not exact-image acceptance. The new ordinal repair is recorded at
-the end; no Docker operation has occurred in either scope.
+observations, not exact-image acceptance. No Docker operation had occurred at
+that source-repair checkpoint. Subsequent ordinal/native and separately released
+actual PASS_SCOPED results are appended below, not retroactive acceptance of f8ca.
 
 Input `b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3`, owner
 `work/docker-image-binding-v1`. [Frozen contract](docker-image-binding-contract-v1.md).
-No push/integration/index/main/current-status writes. Parent independent review
-and eventual single coherent publication/readback remain pending.
+No push/integration/index/main/current-status writes. Parent independent live
+evidence review and eventual single coherent publication/readback remain pending.
 
 ## Delivered production scope
 
@@ -292,3 +293,91 @@ repeat unchanged native populations or attempt a held lab. Only local code/
 source custody newly qualified; no new product/live acceptance. Active/wait/
 tokens/provider/compute UNKNOWN; no efficiency or convergence claim. Original
 G00/G17/native-latest/G16/UI/viewer/human/live/full-product holds remain separate.
+
+## Parent final isolated resource release — frozen before invocation
+
+Parent explicitly released **one** frozena384/recipe3e98 fresh EF lab attempt.
+Parent reports full644-line executor/18-line helper static review, and accepts
+independent312c/8bcd unchanged-probe-first then40/40 source/native packet
+`ef0df8d04d3524ce6ed804d781ff62dc8e2c070b22f7819c149e778be26d6fe0`
+as PASS_SCOPED_SOURCE_NATIVE only. Parent reports Windowsaa25 all three children/
+listeners/clients/locks closed and no overlapping live work. These are parent
+release facts, not another replay by this worker.
+
+[Pre-invocation release record](evidence/docker-image-binding-v1/live-parent-release.json).
+Actual Docker/image/storage/ACL/port readiness and live result **NOT_RUN at this
+freeze**. Execute exact approved command once; no source/native40 changes/replay,
+old-resource access, alternate resources, repair/retry/elevation/pull/build/tag,
+GUI/FirstAccess/VPN or deployment. Critical hold stops the suffix, using only
+the already-reviewed narrow fresh-authority failure disposition. Public output
+must remain fixed facts only; state/auth bytes stay private memory pipes.
+
+## Actual one-attempt fresh EF owned restart — producer PASS_SCOPED
+
+Executed the exact approved frozen command **once**, F:Python3.12.10 -B -P,
+System32 PS5.1 x64, recipea384/3e98, committed312c core8bcd/manager86:
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P
+  docs/web-control-centre/evidence/docker-image-binding-v1/docker_replay.py
+  --run-reviewed-resource-gate-released
+```
+
+Executor exit **0**, `PASS_SCOPED`, last phase **complete**, no critical hold,
+no NOT_RUN suffix within this frozen journey. No repair, retry, source/test
+change, repeated native40 or broader existing suite. [Exact public fixed facts](evidence/docker-image-binding-v1/live-results.json)
+and [execution/source/custody manifest](evidence/docker-image-binding-v1/live-execution-manifest.json).
+Public results SHA256
+`b480350a3e659f94561544a4367b0f931ad67d7d00d0ceb510b7df9c3f4eeef7`.
+
+| Actual obligation | Observed result |
+|---|---|
+| Raw-Git-LF two-file source pair | Exact8bcd/86 verified before native; fresh successful authority bound these bytes |
+| Eligible source/no-consent entry | CONSENT_REQUIRED, zero Docker events before creation approval |
+| Actual prerequisites | Exact local Desktop pipe, canonical unchanged Linux/amd64/image/G storage/absence/port/security checks passed; no environment repair |
+| Fresh creation and authority | New labelled named volume, bridge, stopped container; binding before initial Start, health, native owner-only key/MAC/host/source/launch-provenance issuance and readback |
+| Canonical HTTP seed | Three static synthetic profiles; two selected across two regions, one unselected; two encrypted managed accounts; one desired service; runtime_applied=false |
+| Restart | Same ownership manifest only, unchanged native consented Stop then Start; one confirmed exact-ID state call each |
+| Running persistence snapshots | Identity/key/full configuration/three profile bytes and two ciphertext entries equal before Stop A and after Start B; no stopped-state read |
+| Safe API/decrypt | Configuration/revision, accounts and stable inventory equal; managed accounts GET200 after restart invokes unchanged snapshot/decrypt with persisted key |
+| Auth rotation | Old session401, old token401 using current Host/Origin; distinct fresh token login200 and both one-time files consumed |
+| Authority/resource identity | Original authority/launch evidence bytes unchanged during running comparisons; current native HMAC/host/source/live proofs remained valid; same ID/volume creation/mount/network/labels/security |
+| Final disposition | Final consented exact-ID Stop confirmed false; metadata shows same stopped container/volume/network retained, no anonymous volume/deletion/recreation |
+
+Totals within this **one actual lab**: **2 Start, 2 Stop, 19 HTTP requests,
+4 fixed private reader calls, one restart attempt**. Initial Start and final
+Stop are included, not additional operations. Owned state counts are native
+returned counters plus unchanged exact-ID source guarantees; initial state
+sequence additionally checked against canonical launch event transcript.
+No generic independent syscall monitoring is claimed.
+
+Adapter `auth_verified=false` and `persistence_verified=false` remain deliberately
+unchanged in every owned result. Qualifier persistence/auth/decryption findings
+are separate, not falsely promoted adapter flags. Original0fbb/f8ca eligibility
+counterexample, prior32/40 overlapping populations, fixture AccessDenied and
+bcb/b004 blocked attempt remain permanent separate history.
+
+Private fresh sources, native commands/stdout/stderr, original ownership
+authority and direct Docker metadata logs are retained only under
+`G:/NexusQualification/docker-image-binding-private-v1`.
+Reader raw token/identity/key/config/profile/ciphertext output stayed memory-only;
+no copy in logs/files/public output. No actual IDs/nonces/SID/MAC/key/state hashes/
+auth values exported. Private comparisons were made **while running**. After
+final Stop only read-only metadata/custody checks: no app/authority secret-file
+read, exec, HTTP or port probe. No additional host operation for reporting.
+
+Residual resources are **confirmed stopped container + retained named volume
+and bridge**, all fresh and exact-owned. State-operation and authority/identity
+uncertainty both false. `failure_stop` was not invoked; successful final Stop
+is custody retention, not deletion or an adoption/cleanup workaround.
+No old lab/instance/key operation, image build/pull/tag/fallback, privilege/
+execution-policy/context/storage/global-setting change, GUI/browser/FirstAccess,
+TUN/socket/device/root workaround, VPN, external service or runtime apply.
+
+Outer elapsed **55.266s**, not active/wait/token/provider/compute cost; those
+remain UNKNOWN. Producer single actual execution only; parent independent live
+evidence review is **pending**, no duplicate Docker journey required or inferred.
+No ordinary installation/first-access delivery, current app94, arbitrary crash/
+recreation/update/rollback or whole-product acceptance. G00/G17/latest-native/
+G16 remote/UI/viewer/human/live VPN/full-product holds remain separate.
+No push, canonical/current-status/main/index writes or publication by this worker.
