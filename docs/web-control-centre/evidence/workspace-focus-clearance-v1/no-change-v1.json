@@ -1,0 +1,55 @@
+{
+  "status": "PRE_EDIT_NO_CHANGE_REPRODUCED_ORIGINAL_STRICT_FAILURE",
+  "original_product": "5e6d5553d566608d47a3e92a05c8dcb29081a26f",
+  "original_checkpoint": "c80f22e2d09a3089938249da63d263ff43e18c46",
+  "packet_sha256": "fdc950033f7fb02c87fb10ebf0e5f44c3d3b6154abd1b88b9769879389323bbb",
+  "original_replay_sha256": "d159d3a0914ee425fd9f6f731f436a3079ab9ea2a96fa647a9182642097a7bb3",
+  "freeze_manifest_sha256": "757201b805b90a37956a45f1fd9f8fef3b8b43fa30ce261654667b48811616d5",
+  "PASS": 27,
+  "FAIL": 1,
+  "failed_names": [
+    "Tab-focus-visible-3"
+  ],
+  "focus": {
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "window": {
+      "x": 0,
+      "y": 114
+    },
+    "internal": [
+      {
+        "id": "endpoints",
+        "tag": "DIV",
+        "top": 0,
+        "height": 360,
+        "total": 2244
+      }
+    ],
+    "focus": "endpoints",
+    "focusRect": {
+      "left": 393.5,
+      "right": 1031.5,
+      "top": 540.296875,
+      "bottom": 900.296875,
+      "width": 638,
+      "height": 360
+    },
+    "focusVisible": false,
+    "focusUnoccluded": true,
+    "focusOutline": "solid"
+  },
+  "private_output": "G:\\NexusQualification\\a02c3\\nexus-diagnostics-browser-nthfe484",
+  "all_packet_manifest_members_verified": true,
+  "custody_pre_post_identical": true,
+  "original_served7_after": "NOT_RUN_STOPPED",
+  "limits": [
+    "Producer reproduction of independent failure, not an independent review",
+    "No human impact severity inference or oracle tolerance",
+    "Original64/64 producer and independent27/28 are distinct historical records",
+    "Viewer HOLD unconditional, genuine200 NOT_RUN"
+  ]
+}
