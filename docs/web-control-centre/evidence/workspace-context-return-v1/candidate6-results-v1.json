@@ -1,0 +1,1344 @@
+{
+  "status": "PRODUCER_SCOPED_PASS_INDEPENDENT_A02_VIEWER_FULL_ACCEPTANCE_HOLD",
+  "product_source": "ba01a78bfc882ec6282d08186dbf515dddfc49e7",
+  "artifact_custody": {
+    "source_commit": "ba01a78bfc882ec6282d08186dbf515dddfc49e7",
+    "raw_source_files": 2992,
+    "source_proof_sha256": "19f5a9b9d209f50f3a4cb08c775bb3a305a617d2a111560c0b4e08bb280a24b5",
+    "wheel_sha256": "8edb4eba141d9b2ceba26c86c959a47612e7da820256d036e635541b8402a8d1",
+    "package_sha256": {
+      "nexus/cli.py": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2",
+      "nexus/config.py": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "nexus/connection_pool.py": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450",
+      "nexus/logger.py": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+      "nexus/log_compat.py": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659",
+      "nexus/nexus_config.sample.json": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed",
+      "nexus/runtime.py": "b4ef92a4daac29f0d6cbc19cbbbcbb677cfdaa3a5d0f0ee2693860a011747f92",
+      "nexus/runtime_config.py": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "nexus/runtime_service.py": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a",
+      "nexus/testing_cli.py": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee",
+      "nexus/vpn_loader.py": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0",
+      "nexus/__init__.py": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81",
+      "nexus/controllers/base_controller.py": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805",
+      "nexus/controllers/connection_controller.py": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a",
+      "nexus/controllers/transaction_controller.py": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757",
+      "nexus/controllers/__init__.py": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561",
+      "nexus/database/db_handler.py": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545",
+      "nexus/debug/connection_flow_tracer.py": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85",
+      "nexus/debug/__init__.py": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a",
+      "nexus/executors/base_executor.py": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+      "nexus/executors/connection_executor.py": "ee85d3b11421b46176532ba47d1555b6028ab48466bb46d7b9c9632416e20019",
+      "nexus/executors/transaction_executor.py": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e",
+      "nexus/executors/__init__.py": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f",
+      "nexus/management/accounts.py": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "nexus/management/archive_custody.py": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0",
+      "nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "nexus/management/configuration.py": "6c6d7041189dfff07275abf81829887fec2cb521945cda4b83b163cee4dff5b2",
+      "nexus/management/container_transport.py": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375",
+      "nexus/management/diagnostics.py": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba",
+      "nexus/management/diagnostic_history.py": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+      "nexus/management/events.py": "6164e6fd14e96419f670b844d6a03ebe9819d2db59591236fc63d28ab0247d23",
+      "nexus/management/history_recovery.py": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+      "nexus/management/integration.py": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c",
+      "nexus/management/namespace_probe.py": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064",
+      "nexus/management/namespace_worker.py": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66",
+      "nexus/management/probe_broker.py": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5",
+      "nexus/management/probe_custody.py": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28",
+      "nexus/management/probe_service.py": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb",
+      "nexus/management/probe_socket.py": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6",
+      "nexus/management/probe_supervisor.py": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9",
+      "nexus/management/profile_library.py": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+      "nexus/management/qualification.py": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c",
+      "nexus/management/runtime_adapter.py": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f",
+      "nexus/management/server.py": "4beb1dd6a1b1a0c6b7b8c620b2b9f3b3f320bee7f5faef4b15606023121ae812",
+      "nexus/management/service_control.py": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+      "nexus/management/service_packaging.py": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3",
+      "nexus/management/__init__.py": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b",
+      "nexus/observability/metrics_server.py": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c",
+      "nexus/observability/prometheus.py": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532",
+      "nexus/observability/__init__.py": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906",
+      "nexus/proxy/proxy_controller.py": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208",
+      "nexus/proxy/proxy_executor.py": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea",
+      "nexus/proxy/proxy_listener.py": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3",
+      "nexus/proxy/__init__.py": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf",
+      "nexus/tracers/base_tracer.py": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457",
+      "nexus/tracers/connection_tracer.py": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f",
+      "nexus/tracers/transaction_tracer.py": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988",
+      "nexus/tracers/__init__.py": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2",
+      "nexus/utilities/config_tools.py": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306",
+      "nexus/utilities/credentials_store.py": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2",
+      "nexus/utilities/endpoint_selection.py": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c",
+      "nexus/utilities/logger.py": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+      "nexus/utilities/profile_inventory.py": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "nexus/utilities/secrets.py": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb",
+      "nexus/utilities/secret_tools.py": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8",
+      "nexus/utilities/vpn_populator.py": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2",
+      "nexus/utilities/vpn_registry.py": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+      "nexus/utilities/__init__.py": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e",
+      "nexus/utils/async_tools.py": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278",
+      "nexus/utils/credentials_store.py": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a",
+      "nexus/utils/policies.py": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e",
+      "nexus/utils/structured_error.py": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a",
+      "nexus/utils/vpn_populator.py": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f",
+      "nexus/utils/vpn_registry.py": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259",
+      "nexus/utils/vpn_scoring.py": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab",
+      "nexus/utils/__init__.py": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69",
+      "nexus/wrappers/base_wrapper.py": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad",
+      "nexus/wrappers/https_wrapper.py": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584",
+      "nexus/wrappers/http_wrapper.py": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30",
+      "nexus/wrappers/__init__.py": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1",
+      "nexus/management/service_assets/nexus-management.service": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783",
+      "nexus/management/service_assets/nexus-probe.service": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c",
+      "nexus/management/service_assets/nexus-probe.socket": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59",
+      "nexus/management/service_assets/nexus.sysusers": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+      "nexus/management/service_assets/probe-policy.disabled.json": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f",
+      "nexus/management/service_assets/service-contract.json": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd",
+      "nexus/management/static/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+      "nexus/management/static/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "nexus/management/static/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "nexus/management/static/index.html": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+      "nexus/management/static/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "nexus/management/static/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+      "nexus/management/static/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "all5_console_entries": {
+      "nexus-runtime": "nexus.runtime_service:main",
+      "nexus-config": "nexus.utilities.config_tools:main",
+      "nexus-secrets": "nexus.utilities.secret_tools:main",
+      "nexus-diagnostics": "nexus.testing_cli:main",
+      "nexus-management": "nexus.management.bootstrap:main"
+    },
+    "source_root_wheel_install93_equal": true,
+    "inherited_viewer_qualification": "HOLD_UNACCEPTED_PROTOTYPE",
+    "publication": "LOCAL_ONLY"
+  },
+  "canonical_package93_map_sha256": "6b6407bbaf9011339003b9586d1a94f8119d85f1a200cc1409f3e271449b8dfc",
+  "raw_package93_entry5_pre_after_accounts_after_all_identical": true,
+  "production_delta": "Only3literal app spans: reveal=false signature, preventScroll:!reveal on node/fallback, closeLibrary selection-key return opts true",
+  "all92_other_package_paths_unchanged_from_candidate5": true,
+  "ordinary_render_setBusy_callers_unchanged": true,
+  "original_oracles": {
+    "replay_sha256": "d159d3a0914ee425fd9f6f731f436a3079ab9ea2a96fa647a9182642097a7bb3",
+    "T6_sha256": "ac942d7dd131d3abfe06b3a58b7b75ae8ecbacc1ecc495a3ca8b514e1fca5036",
+    "no_tolerance_or_adapter_predicate_change": true
+  },
+  "first_accounts_run": {
+    "setup": {
+      "PASS": 30,
+      "FAIL": 0,
+      "checks": [
+        {
+          "name": "initial-M0",
+          "passed": true
+        },
+        {
+          "name": "account-context-exact-Back",
+          "passed": true
+        },
+        {
+          "name": "account-Back-360:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Back-768:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Back-1440:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Back-320:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Back-1920:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "Back-stays-library-overview",
+          "passed": true
+        },
+        {
+          "name": "account-return-Back:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-exact-draft-Back",
+          "passed": true
+        },
+        {
+          "name": "account-exact-origin-visible-Back",
+          "passed": true
+        },
+        {
+          "name": "account-zero-write-submit-Back",
+          "passed": true
+        },
+        {
+          "name": "account-context-exact-Close",
+          "passed": true
+        },
+        {
+          "name": "account-Close-360:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Close-768:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Close-1440:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Close-320:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-Close-1920:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-return-Close:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-exact-draft-Close",
+          "passed": true
+        },
+        {
+          "name": "account-exact-origin-visible-Close",
+          "passed": true
+        },
+        {
+          "name": "account-zero-write-submit-Close",
+          "passed": true
+        },
+        {
+          "name": "account-final-editor-360:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-final-editor-768:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-final-editor-1440:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-final-editor-320:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "account-final-editor-1920:names44overflow",
+          "passed": true
+        },
+        {
+          "name": "no-runtime-intent",
+          "passed": true
+        },
+        {
+          "name": "no-event-reader",
+          "passed": true
+        },
+        {
+          "name": "served7-unchanged",
+          "passed": true
+        }
+      ],
+      "served7_before": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      },
+      "served7_after": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    },
+    "T6": {
+      "PASS": 46,
+      "FAIL": 0,
+      "checks": [
+        {
+          "name": "t6-account-320:names44pageOverflow",
+          "passed": true
+        },
+        {
+          "name": "t6-account-320:noInternalHorizontalOverflow",
+          "passed": true
+        },
+        {
+          "name": "account-accessible-distinct-Back-Close-320",
+          "passed": true
+        },
+        {
+          "name": "account-Back-stays-overview-320",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-320",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-320:visibleOutline",
+          "passed": true
+        },
+        {
+          "name": "account-exact-return-target-320",
+          "passed": true
+        },
+        {
+          "name": "exact-draft-preserved-320",
+          "passed": true
+        },
+        {
+          "name": "no-added-writes-or-submit-320",
+          "passed": true
+        },
+        {
+          "name": "t6-account-360:names44pageOverflow",
+          "passed": true
+        },
+        {
+          "name": "t6-account-360:noInternalHorizontalOverflow",
+          "passed": true
+        },
+        {
+          "name": "account-accessible-distinct-Back-Close-360",
+          "passed": true
+        },
+        {
+          "name": "account-Back-stays-overview-360",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-360",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-360:visibleOutline",
+          "passed": true
+        },
+        {
+          "name": "account-exact-return-target-360",
+          "passed": true
+        },
+        {
+          "name": "exact-draft-preserved-360",
+          "passed": true
+        },
+        {
+          "name": "no-added-writes-or-submit-360",
+          "passed": true
+        },
+        {
+          "name": "t6-account-768:names44pageOverflow",
+          "passed": true
+        },
+        {
+          "name": "t6-account-768:noInternalHorizontalOverflow",
+          "passed": true
+        },
+        {
+          "name": "account-accessible-distinct-Back-Close-768",
+          "passed": true
+        },
+        {
+          "name": "account-Back-stays-overview-768",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-768",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-768:visibleOutline",
+          "passed": true
+        },
+        {
+          "name": "account-exact-return-target-768",
+          "passed": true
+        },
+        {
+          "name": "exact-draft-preserved-768",
+          "passed": true
+        },
+        {
+          "name": "no-added-writes-or-submit-768",
+          "passed": true
+        },
+        {
+          "name": "t6-account-1440:names44pageOverflow",
+          "passed": true
+        },
+        {
+          "name": "t6-account-1440:noInternalHorizontalOverflow",
+          "passed": true
+        },
+        {
+          "name": "account-accessible-distinct-Back-Close-1440",
+          "passed": true
+        },
+        {
+          "name": "account-Back-stays-overview-1440",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-1440",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-1440:visibleOutline",
+          "passed": true
+        },
+        {
+          "name": "account-exact-return-target-1440",
+          "passed": true
+        },
+        {
+          "name": "exact-draft-preserved-1440",
+          "passed": true
+        },
+        {
+          "name": "no-added-writes-or-submit-1440",
+          "passed": true
+        },
+        {
+          "name": "t6-account-1920:names44pageOverflow",
+          "passed": true
+        },
+        {
+          "name": "t6-account-1920:noInternalHorizontalOverflow",
+          "passed": true
+        },
+        {
+          "name": "account-accessible-distinct-Back-Close-1920",
+          "passed": true
+        },
+        {
+          "name": "account-Back-stays-overview-1920",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-1920",
+          "passed": true
+        },
+        {
+          "name": "account-return-fullrect-1920:visibleOutline",
+          "passed": true
+        },
+        {
+          "name": "account-exact-return-target-1920",
+          "passed": true
+        },
+        {
+          "name": "exact-draft-preserved-1920",
+          "passed": true
+        },
+        {
+          "name": "no-added-writes-or-submit-1920",
+          "passed": true
+        },
+        {
+          "name": "served7-prepost-identical",
+          "passed": true
+        }
+      ],
+      "return_focus_by_width": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 800,
+            "dpr": 1
+          },
+          "window": {
+            "x": 0,
+            "y": 813
+          },
+          "internal": [
+            {
+              "id": "endpoints",
+              "tag": "DIV",
+              "top": 69,
+              "height": 320,
+              "total": 389
+            }
+          ],
+          "focus": "endpoint-account:R-C:c-024",
+          "focusRect": {
+            "left": 45,
+            "right": 257,
+            "top": 370.078125,
+            "bottom": 430.078125,
+            "width": 212,
+            "height": 60
+          },
+          "focusVisible": true,
+          "focusUnoccluded": true,
+          "focusOutline": "solid"
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 800,
+            "dpr": 1
+          },
+          "window": {
+            "x": 0,
+            "y": 758
+          },
+          "internal": [
+            {
+              "id": "endpoints",
+              "tag": "DIV",
+              "top": 11,
+              "height": 320,
+              "total": 331
+            }
+          ],
+          "focus": "endpoint-account:R-C:c-024",
+          "focusRect": {
+            "left": 45,
+            "right": 297,
+            "top": 378.078125,
+            "bottom": 422.078125,
+            "width": 252,
+            "height": 44
+          },
+          "focusVisible": true,
+          "focusUnoccluded": true,
+          "focusOutline": "solid"
+        },
+        {
+          "viewport": {
+            "width": 768,
+            "height": 1024,
+            "dpr": 1
+          },
+          "window": {
+            "x": 0,
+            "y": 0
+          },
+          "internal": [],
+          "focus": "endpoint-account:R-C:c-024",
+          "focusRect": {
+            "left": 81.5,
+            "right": 680.5,
+            "top": 827.890625,
+            "bottom": 871.890625,
+            "width": 599,
+            "height": 44
+          },
+          "focusVisible": true,
+          "focusUnoccluded": true,
+          "focusOutline": "solid"
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "window": {
+            "x": 0,
+            "y": 0
+          },
+          "internal": [],
+          "focus": "endpoint-account:R-C:c-024",
+          "focusRect": {
+            "left": 417.5,
+            "right": 1016.5,
+            "top": 827.890625,
+            "bottom": 871.890625,
+            "width": 599,
+            "height": 44
+          },
+          "focusVisible": true,
+          "focusUnoccluded": true,
+          "focusOutline": "solid"
+        },
+        {
+          "viewport": {
+            "width": 1920,
+            "height": 900,
+            "dpr": 1
+          },
+          "window": {
+            "x": 0,
+            "y": 0
+          },
+          "internal": [],
+          "focus": "endpoint-account:R-C:c-024",
+          "focusRect": {
+            "left": 657.5,
+            "right": 1256.5,
+            "top": 827.890625,
+            "bottom": 871.890625,
+            "width": 599,
+            "height": 44
+          },
+          "focusVisible": true,
+          "focusUnoccluded": true,
+          "focusOutline": "solid"
+        }
+      ],
+      "served7_before": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      },
+      "served7_after": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    },
+    "guard_events": [],
+    "page_errors": 0,
+    "blocked_page_requests": 0,
+    "private_output": "G:\\NexusQualification\\a02r6\\nexus-diagnostics-browser-p1xzi5ky"
+  },
+  "dedicated_native_guard_controls": {
+    "PASS": 13,
+    "FAIL": 0,
+    "facts": {
+      "service-id-native-Enter-prevented-no-submit": true,
+      "endpoint-search-native-Enter-prevented-no-submit": true,
+      "port-native-Enter-prevented-no-submit": true,
+      "selection-help-Enter-opens-closes-no-submit": true,
+      "selection-help-Space-opens-closes-no-submit": true,
+      "selection-help-pointer-opens-closes-no-submit": true,
+      "selection-review-Enter-opens-closes-no-submit": true,
+      "selection-review-Space-opens-closes-no-submit": true,
+      "selection-review-pointer-opens-closes-no-submit": true,
+      "native-Review-Enter-readonly": true,
+      "only-explicit-Save-one-current-exact-desired-write": true,
+      "no-runtime-or-event-intent": true,
+      "served7-prepost-exact": true
+    },
+    "trace": {
+      "native_keys": [
+        {
+          "target": "BUTTON",
+          "key": "Enter",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "service-id",
+          "key": "Enter",
+          "prevented": true,
+          "trusted": true
+        },
+        {
+          "target": "endpoint-search",
+          "key": "Enter",
+          "prevented": true,
+          "trusted": true
+        },
+        {
+          "target": "port",
+          "key": "Enter",
+          "prevented": true,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": "Enter",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": "Enter",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": " ",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": " ",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": "Enter",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": "Enter",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": " ",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "SUMMARY",
+          "key": " ",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "editor-review-open",
+          "key": "Enter",
+          "prevented": false,
+          "trusted": true
+        },
+        {
+          "target": "save",
+          "key": "Enter",
+          "prevented": false,
+          "trusted": true
+        }
+      ],
+      "HTTP_summary": [
+        {
+          "path": "/api/services",
+          "method": "PUT",
+          "exact_members": true,
+          "current_revision": true,
+          "status": 200,
+          "desired_only": true
+        },
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/app.js",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/style.css",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/components.css",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/tokens.css",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/icons.svg",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/nexus-mark.svg",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "submits": [
+        {
+          "id": "save",
+          "trusted": true
+        }
+      ],
+      "served7_before": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      },
+      "served7_after": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    },
+    "guard_events": [],
+    "page_errors": 0,
+    "blocked_page_requests": 0,
+    "private_output": "G:\\NexusQualification\\a02r6\\nexus-diagnostics-browser-9lcok8m1"
+  },
+  "ordinary_default_and_fallback_proof": {
+    "PASS": 9,
+    "FAIL": 0,
+    "facts": {
+      "ordinary_native_search_preserves_focus_scroll_and_dirty_intent": true,
+      "ordinary_render_default_retains_focus_and_exact_scroll": true,
+      "existing_default_helper_keeps_scroll": true,
+      "missing_default_helper_keeps_scroll": true,
+      "missing_explicit_fallback_reveals_safe_search": true,
+      "disabled_default_helper_keeps_scroll": true,
+      "disabled_explicit_fallback_reveals_safe_search": true,
+      "no_writes_runtime_or_saved_configuration_change": true,
+      "served7_prepost_exact": true
+    },
+    "trace": [
+      {
+        "label": "setup_focus_scroll:#port",
+        "state": {
+          "focus": "port",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 448.296875,
+            "bottom": 492.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "setup_focus_scroll:#endpoint-search",
+        "state": {
+          "focus": "endpoint-search",
+          "window": {
+            "x": 0,
+            "y": 243
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 378.296875,
+            "bottom": 422.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "before_native_search",
+        "state": {
+          "focus": "endpoint-search",
+          "window": {
+            "x": 0,
+            "y": 243
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 378.296875,
+            "bottom": 422.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "after_native_search",
+        "state": {
+          "focus": "endpoint-search",
+          "window": {
+            "x": 0,
+            "y": 243
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 378.296875,
+            "bottom": 422.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "setup_focus_scroll:input[data-selection-key=\"region:R-A\"]",
+        "state": {
+          "focus": "region:R-A",
+          "window": {
+            "x": 0,
+            "y": 601
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 389.796875,
+            "bottom": 409.796875,
+            "left": 33,
+            "right": 53,
+            "height": 20
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "before_actual_renderEndpoints_default_caller",
+        "state": {
+          "focus": "region:R-A",
+          "window": {
+            "x": 0,
+            "y": 601
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 389.796875,
+            "bottom": 409.796875,
+            "left": 33,
+            "right": 53,
+            "height": 20
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "after_actual_renderEndpoints_default_caller",
+        "state": {
+          "focus": "region:R-A",
+          "window": {
+            "x": 0,
+            "y": 601
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 389.796875,
+            "bottom": 409.796875,
+            "left": 33,
+            "right": 53,
+            "height": 20
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "setup_focus_scroll:#port",
+        "state": {
+          "focus": "port",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 448.296875,
+            "bottom": 492.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "existing_default_helper_no_scroll",
+        "state": {
+          "focus": "region:R-A",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": -237.203125,
+            "bottom": -217.203125,
+            "left": 33,
+            "right": 53,
+            "height": 20
+          },
+          "visible": false,
+          "unoccluded": false,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "setup_focus_scroll:#port",
+        "state": {
+          "focus": "port",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 448.296875,
+            "bottom": 492.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "missing_default_helper_no_scroll",
+        "state": {
+          "focus": "endpoint-search",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": -606.703125,
+            "bottom": -562.703125,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": false,
+          "unoccluded": false,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "setup_focus_scroll:#port",
+        "state": {
+          "focus": "port",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 448.296875,
+            "bottom": 492.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "missing_explicit_reveal_safe_search",
+        "state": {
+          "focus": "endpoint-search",
+          "window": {
+            "x": 0,
+            "y": 243
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 378.296875,
+            "bottom": 422.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "setup_focus_scroll:#port",
+        "state": {
+          "focus": "port",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 448.296875,
+            "bottom": 492.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "disabled_default_helper_no_scroll",
+        "state": {
+          "focus": "endpoint-search",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": -606.703125,
+            "bottom": -562.703125,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": false,
+          "unoccluded": false,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "setup_focus_scroll:#port",
+        "state": {
+          "focus": "port",
+          "window": {
+            "x": 0,
+            "y": 1228
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 448.296875,
+            "bottom": 492.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      },
+      {
+        "label": "disabled_explicit_reveal_safe_search",
+        "state": {
+          "focus": "endpoint-search",
+          "window": {
+            "x": 0,
+            "y": 243
+          },
+          "internal": {
+            "top": 0
+          },
+          "rect": {
+            "top": 378.296875,
+            "bottom": 422.296875,
+            "left": 33,
+            "right": 272,
+            "height": 44
+          },
+          "visible": true,
+          "unoccluded": true,
+          "viewport": {
+            "width": 320,
+            "height": 800
+          }
+        }
+      }
+    ],
+    "served7": {
+      "before": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      },
+      "after": {
+        "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+        "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+        "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+        "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+      }
+    },
+    "guard_events": [],
+    "page_errors": 0,
+    "blocked_page_requests": 0,
+    "private_output": "G:\\NexusQualification\\a02r6\\nexus-diagnostics-browser-8tkb3dcw",
+    "interpretation": "Native input/render tested; direct helper probes labelled separately from navigation. Offscreen default probes intentionally verify preserved no-scroll, not relaxed fullrect. Explicit missing/disabled fallback reveals search; actual disabled originates from search projection, not injected permission."
+  },
+  "source_checks": {
+    "PASS": 12,
+    "FAIL": 0,
+    "nodes": [
+      "tests.test_workspace_context_return::test_only_three_declared_focus_spans_change_candidate5_app",
+      "tests.test_workspace_context_return::test_default_allcaller_busy_identity_or_no_scroll_regressions_rejected[reveal = false-reveal = true]",
+      "tests.test_workspace_context_return::test_default_allcaller_busy_identity_or_no_scroll_regressions_rejected[restoreEndpointFocus(focusKey);-restoreEndpointFocus(focusKey, true);]",
+      "tests.test_workspace_context_return::test_default_allcaller_busy_identity_or_no_scroll_regressions_rejected[restoreEndpointFocus(key);-restoreEndpointFocus(key, true);]",
+      "tests.test_workspace_context_return::test_default_allcaller_busy_identity_or_no_scroll_regressions_rejected[!key || busy || !draft || !session || mode !== \"control\" || controlView !== \"editor\"-!key || !draft || !session || mode !== \"control\" || controlView !== \"editor\"]",
+      "tests.test_workspace_context_return::test_default_allcaller_busy_identity_or_no_scroll_regressions_rejected[item.dataset.selectionKey === key-true]",
+      "tests.test_workspace_context_return::test_default_allcaller_busy_identity_or_no_scroll_regressions_rejected[node.focus({preventScroll: !reveal})-node.focus({preventScroll: false})]",
+      "tests.test_workspace_context_return::test_default_allcaller_busy_identity_or_no_scroll_regressions_rejected[$(\"endpoint-search\").focus({preventScroll: !reveal})-$(\"endpoint-search\").focus({preventScroll: false})]",
+      "tests.test_workspace_context_return::test_only_explicit_context_return_reveals_ordinary_callers_keep_default",
+      "tests.test_workspace_disclosure_guard::test_only_authorized_literal_guard_differs_from_candidate3_app",
+      "tests.test_workspace_economy::test_only_two_approved_presentation_functions_differ_from_repaired_viewer",
+      "tests.test_management_endpoint_workspace::test_source_root_endpoint_assets_equal[app.js]"
+    ],
+    "negative_controls": "7 rejected default/allcaller/busy/identity/node/fallback regressions; original whole-app hashes and prior3-span proof chains retained",
+    "external_cache": "G:\\NexusQualification\\workspace-economy-runtime-v2\\context-return-v1\\source-cache-v1"
+  },
+  "new_failures": 0,
+  "not_repeated": [
+    "Old full service-editor T6216; default semantics pinned and small actual proof instead",
+    "Original baselines42/42/29/30, old41/full/core2534/227/369/210/1194 and four-producer broad runs",
+    "Viewer/session/blocked-safety review/zoomrunner/nativeDesktop/Docker/VPN/clipboard/live"
+  ],
+  "preservation": "All prior sources/frames/cohorts and stopped AFTER NOT_RUN statuses stay historical; no retroactive acceptance.",
+  "holds": [
+    "A02 acceptance HOLD pending separately authorized independent replay",
+    "Viewer HOLD unconditional",
+    "Genuine200 NOT_RUN; no browser resize called zoom",
+    "No full accessibility/native-method/G00/G17/product/human/live/install/integration/release acceptance"
+  ],
+  "population_note": "Setup30, originalaccountsT646, guard13, preservation9 and source12 are separate recorded cohorts, not summed unique tests."
+}
