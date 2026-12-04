@@ -112,6 +112,8 @@ def test_resume_and_auth_messages_stay_in_correct_authority_scope():
 def test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard():
     root, _ = structure()
     text = (root / "src/nexus/management/static/app.js").read_text(encoding="utf-8")
+    from tests.test_workspace_disclosure_guard import normalize_disclosure_guard
+    text = normalize_disclosure_guard(text)
     assert text.count('$("service-form").addEventListener("submit"') == 1
     assert 'event.key === "Enter" && event.target.tagName !== "BUTTON"' in text
     assert 'controlView !== "editor"' in text

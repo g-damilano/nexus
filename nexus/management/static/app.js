@@ -1834,7 +1834,7 @@ $("conflict-accept").addEventListener("click", () => {
   message("Reviewed settings accepted into your draft only. Choose Save configuration explicitly; nothing was saved or activated.");
 });
 $("service-form").addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && event.target.tagName !== "BUTTON") event.preventDefault();
+  if (event.key === "Enter" && !["BUTTON", "SUMMARY"].includes(event.target.tagName)) event.preventDefault();
 });
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();

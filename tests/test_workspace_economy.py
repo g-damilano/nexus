@@ -11,6 +11,9 @@ DELTA = json.loads((EVIDENCE / "approved-app-delta-v2.json").read_bytes())
 
 
 def normalize_workspace_economy(text):
+    # Preserve all old pins; remove only the newly authorized literal guard delta.
+    from tests.test_workspace_disclosure_guard import normalize_disclosure_guard
+    text = normalize_disclosure_guard(text)
     for row in DELTA["function_changes"]:
         assert text.count(row["after"]) == 1, "Missing or changed approved A02 presentation span"
         text = text.replace(row["after"], row["before"], 1)

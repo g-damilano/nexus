@@ -15,7 +15,7 @@ def verify(source, installed, wheel, proof, root, manifest_name="package-candida
         raw = (source / name).read_bytes()
         assert sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == row["git_blob"], name
         assert sha256(raw).hexdigest() == row["sha256"], name
-    assert manifest_name in {"package-candidate1.json", "package-candidate2.json", "package-candidate3.json"}
+    assert manifest_name in {"package-candidate1.json", "package-candidate2.json", "package-candidate3.json", "package-candidate4.json"}
     manifest = json.loads((source / "docs/web-control-centre/evidence/workspace-economy-v1" / manifest_name).read_bytes())
     package = manifest["package_sha256"]
     assert len(package) == 93
