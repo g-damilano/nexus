@@ -237,3 +237,132 @@ raw-input custody plus13 pure controls, not artifact update/rollback. No new
 process framework/ledger or repeated broad cohort. Parent independent evidence
 review/publication pending; G00/G17/native/G12, ordinary deployment/human/live/
 security/whole-product holds remain. Actual costs/elapsed UNKNOWN.
+
+## V3 freeze — coordinator-reviewed format oracle and native prerequisite
+
+Parent authorizes the smallest Version-reader amendment, not product/permission/
+privacy change; original8c3ae917 and7ac0f124 code/results/controls stay immutable.
+Coordinator process review for two pre-resource holds: code requires raw pinned
+bytes; wheel METADATA requires RFC822 header semantics; native protected reader
+must qualify before stateful execution. No repeated setup/ledger/framework.
+
+Use format-appropriate parsers and preflight native backup permission readers
+before a stateful journey.
+
+New wrapper SHA256
+`22aa98c2b56a7cb50d9dcee9c27b61f9b70d36c0ca52a8821a6043d60622066f`.
+Only two checked replacements against immutable original: existing raw HELPERS
+binding + one Version Assert using injected standard-parser predicate. Whole
+remaining AST equal after exactly two-node restore, no broad function mask.
+No role/transport/state/backup/oracle mutation beyond authorized metadata assert.
+Accepted role13 PASS carries; no rerun. New14 parser and8 exact SDDL projection
+controls plus actual native fixture gate are necessary changed/unproven scope.
+Fresh raw3 cache reused read-only; no materialization/Git in gates or children.
+
+Commands, strict conditional sequence; all v3 outputs initially NOT_RUN:
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v3.py --metadata-controls
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v3.py --preflight
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v3.py --native-prerequisite
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v3.py --output G:/NexusQualification/windows-update-rollback-private-v3
+```
+
+Native prerequisite uses installed A bootstrap's exact pinned bytes and original
+protected() ABI/DACL reader on NONSECRET new owned fixture only. No canonical
+state/key/token/server/backup before prerequisites. Fixed fixture remains private,
+no observed SID/SDDL published. New native failure stops, no permission/ABI repair.
+One conditional triplet only if all pass; actual costs UNKNOWN. See contract
+amendment for exact parser/control/privacy and no-change proof predicates.
+
+## V3 actual results — metadata/pair PASS; native fixture lookup HOLD
+
+Executed once each in frozen order: metadata-controls exit0; artifact preflight
+exit0; native prerequisite exit1. **No triplet command issued, no retry or
+post-failure amendment.** Frozen wrapper remains SHA22aa98c2....
+
+### Metadata parser and exact modified-region proof
+
+[14 exact control results](evidence/windows-update-rollback-v1/metadata-controls-v3.json):
+3 valid/11 rejected, no process/network audit events. LF/CRLF and header-only
+semantics pass; wrong/duplicate/missing/body-only/folded garbage/trailing duplicate/
+body injection/value whitespace/header defects rejected. A valid header with a
+body version mention is accepted because body text is not a header. Role13 from
+v2 is carried unchanged, NOT rerun, nor old29/19/source cohorts.
+
+Two asserted count-one literals, then restore exactly HELPERS assignment and
+ONE version Assert node; whole remaining AST equality passes. No whole-function
+mask. Native protected() AST unchanged. Adapted original-driver SHA256:
+`890c38a0c51e2cda4a59749380476b18c929025adcc4c6671ac14c9b0a473f21`.
+Existing raw3 cache and v2 input/binding proof verified on each entry with no Git
+or copies. Wrapper-child commands and repository ROOT remain bound as required.
+
+### Full pinned pair preflight — PASS
+
+[Full current94 maps and pins](evidence/windows-update-rollback-v1/preflight-v3.json).
+Both target94 and wheel94 exact against immutable custody, full wheel digests
+unchanged, exact source/server pins; both semantic Version headers exactly0.1.0.
+Installed entries equal wheel, count5; entries identical between A/B; same94
+paths, only server.py differs, other93 byte-equal including schema/crypto/
+bootstrap/profile/account implementations. No source imports or installed writes.
+
+Current package map SHA256:
+- A `509d9a27e0bf78bbdcb924a3af7ab1e399bdd383f55b6cf670a79804bc4e9249`;
+- B `9b527b42f881a5c26d8a5b1534bf2f3f2d85e512d7fa0c72e344efaea17f6cf9`.
+
+Prior v2 A METADATA failure's immutable raw artifact SHA256:
+`3fcbfa7495d73eadc93a230d98320cd7d42fa71d65ac26921676f04f98ac9de1`.
+This fingerprints public package bytes, not private state. Read-only evidence,
+no code-key normalization or metadata rewrite. Pair preflight is artifact custody/
+compatibility-input evidence, NOT actual update/rollback or child import proof.
+
+### Native prerequisite — STOP before native or installed operations
+
+[Exact native output](evidence/windows-update-rollback-v1/native-prerequisite-v3.json):
+FAIL, phase **fresh_environment**, exception **KeyError**, exit1; audited
+process/network events[]. New native qualifier called `ns["environment"]` in
+the raw-original-wrapper namespace returned by load(). Static diagnosis confirms
+that namespace's top-level source has no environment function: the accepted
+restart environment helper is defined in the adapted restart-source namespace
+constructed inside original main(), not the raw paired wrapper. This explains
+the first lookup failure without invoking it again.
+
+Origin is this new prerequisite fixture's helper-namespace locator, **not**
+demonstrated Nexus/Win32 ABI/DACL/OS permission failure. Do not infer those gates
+passed. Original environment helper or native reader was never called; no
+Nexus/bootstrap import, native ACL application/read, projection8 control or
+nonsecret fixture-file write was reached. No auto correction after this new
+critical failure; current source is preserved for coordinator review.
+
+New native root contains exactly2 files: stable private stdout (opened before
+any planned installed import) and public prerequisite result; no child directories
+or nonsecret-fixture directory exist. No canonical state, key, token or backup.
+Public JSON is exact generated native result, not a manually backfilled pass.
+State triplet path `G:/NexusQualification/windows-update-rollback-private-v3`
+remains absent. No raw private stdout read or published; no observed SID/SDDL.
+
+### Separate outcomes and resource closure
+
+**DEP-U-W NOT_RUN; DEP-R-W NOT_RUN.** Server children0; HTTP0; seeds/state
+preparations/keys/tokens/backups0. Native permission-reader/backup safety remains
+HOLD; actual cut persistence/decryption/member/auth/lock/listener oracles unrun.
+No migration/install/semver/atomic rollback/product acceptance inferred.
+
+**All owned children closed, no owned listener remains:** none was created.
+No process enumeration/kill, fixed stop, port probe or cleanup workaround needed.
+This is this lane's closure signal for parent resource coordination, not a
+Docker authorization or action by this owner.
+
+[V3 separate outcomes](evidence/windows-update-rollback-v1/results-v3.json).
+Original v1 and v2 failures/code/results/valid13 controls remain immutable.
+No production/tests/guards/helpers/artifacts/old-lab state modifications; no Docker,
+binding-worker/parent/current-status/main/index writes, subagent, build/install/
+environment copy, privilege change or push. Prerequisite native fixtures are
+retained in new G: root only. Parent independent review/publication pending.
+
+Newly qualified scope is14 format-parser controls + full pinned artifact pair,
+not native backup or update/rollback. The native preflight caught a fixture
+locator defect before stateful operations but this is NOT measured throughput
+dominance/savings; no new ledger/framework or repeated broad cohort. Costs/
+elapsed UNKNOWN. G00/G17/native/G12 and ordinary deployment/human/live/security/
+whole-product gates remain separate/held.

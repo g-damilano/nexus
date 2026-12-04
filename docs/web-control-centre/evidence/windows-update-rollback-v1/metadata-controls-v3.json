@@ -1,0 +1,102 @@
+{
+  "status": "PASS_SCOPED",
+  "count": 14,
+  "controls": [
+    {
+      "name": "LF_header",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "CRLF_header",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "wrong_version",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "duplicate_same_version",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "duplicate_other_version",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "missing_version",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "body_only_version",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "folded_garbage",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "trailing_injected_header",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "trailing_body_cannot_override_wrong_header",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "trailing_value_whitespace",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "malformed_header_defect",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "folded_split_version",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "body_is_not_an_extra_header",
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "process_network_events": [],
+  "proof": {
+    "original_driver_sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6",
+    "v2_wrapper_sha256": "51e3dec049e27871ae35bac8b7966969dfe60db19833f51256a945c5d67e363b",
+    "v2_binding_proof": {
+      "original_driver_sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6",
+      "literal_replacements": 1,
+      "only_changed_ast_region": "HELPERS_assignment",
+      "all_other_ast_equal": true,
+      "original13_controls_and_journey_oracles_unchanged": true,
+      "adapted_driver_sha256": "025d488b2f7e8a4989c455ca5a26e95b3b9af92ff3d6f6722d5e5f4dfe27aa20",
+      "wrapper_file_child_command_binding": true,
+      "repository_ROOT_preserved": true
+    },
+    "literal_replacements": 2,
+    "only_changed_ast_regions": [
+      "HELPERS_assignment",
+      "verify_artifact_one_version_assert"
+    ],
+    "whole_other_AST_equal_after_two_node_restore": true,
+    "protected_reader_AST_unchanged": true,
+    "original13_role_controls_and_all_journey_oracles_unchanged": true,
+    "adapted_driver_sha256": "890c38a0c51e2cda4a59749380476b18c929025adcc4c6671ac14c9b0a473f21",
+    "wrapper_child_commands_and_repository_ROOT_preserved": true
+  },
+  "unchanged_role13": "CARRIED_controls-v2.json_not_rerun"
+}

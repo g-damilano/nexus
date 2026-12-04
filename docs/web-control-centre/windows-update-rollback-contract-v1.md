@@ -186,3 +186,73 @@ prefix/unknown suffix, no second automatic repair or attempt. Only a routine
 preauthorized fixture locator correction before operations is eligible; no oracle
 changes. Public v2 facts use new files, never overwrite original failure records.
 Parent independent review/publication remains separate; cost UNKNOWN.
+
+## V3 authorized representation-oracle / native-prerequisite amendment
+
+Parent/coordinator reviewed the two pre-resource representation holds per
+APPROACH step43: code dependencies require exact raw bytes; wheel METADATA is
+an RFC822 header record, not LF-only text. V1 and v2 code/results/controls remain
+immutable. No product/version/privacy requirement changes or user question.
+
+New wrapper `evidence/windows-update-rollback-v1/replay-v3.py` SHA256:
+`22aa98c2b56a7cb50d9dcee9c27b61f9b70d36c0ca52a8821a6043d60622066f`.
+Reads unchanged, hash-pinned v2 wrapper51e3dec0... and existing raw3 cache, never
+rematerializes or launches Git. Exact original649f1ea5... unchanged.
+Two checked count-one input replacements ONLY: existing HELPERS binding and
+original `verify_artifact` line72's Version assertion replaced by
+`assert metadata_version_exact(metadata)`. Inject predicate in exec globals.
+Restore exactly one HELPERS AST assignment and exactly one Version Assert node
+to prove whole other AST equality; no broad function-restoration mask. Native
+protected reader separately AST-equal to original. All94/wheel/custody/server/
+entry checks,13 role controls,28 HTTP/state/backup/cut/cleanup semantics unchanged.
+Wrapper __file__/child command binding changes consistently, ROOT stays owner.
+
+### Version-reader contract and new pure population
+
+Standard email.parser.BytesParser with email.policy.default and
+raise_on_defect=True. Require no message/header parse defects, exactly ONE
+Version HEADER, `str(header_value) == "0.1.0"` with no strip/startswith/body
+search or metadata/hash normalization. Any missing/duplicate/wrong/folded
+garbage/value whitespace/defective record fails. Message body is not headers:
+body-only or trailing body cannot supply/override Version; a body mention is
+not a duplicate of a valid header. Both legitimate LF/CRLF headers accepted.
+Original full wheel SHA and code-map hashes remain mandatory.
+
+New14 pure metadata controls: LF/CRLF valid; wrong version; duplicate same/other;
+missing/body-only; folded garbage/split; trailing duplicate header; trailing
+body cannot override wrong header; trailing value whitespace; malformed header
+defect; valid header with body version mention. Exactly3 positive/11 negative.
+No process/network. Also compute narrow AST proof. Unchanged role13 PASS from
+controls-v2.json carries, no rerun13/29/19 or source cohorts.
+
+### Native permission-reader prerequisite, before any canonical state
+
+Following complete semantic artifact preflight PASS, one fresh nonsecret fixture
+at absent `G:/NexusQualification/windows-update-rollback-native-prerequisite-v3`.
+Use original environment helper for fresh G: cwd/temp/regions/log/local BEFORE
+Nexus import; stdout private before imports; -B -P/F:Python3.12.10 unchanged.
+Installed artifact A nexus/bootstrap path ownership and exact bootstrap SHA
+c35e94b7... mandatory, no source-checkout import. No prepare_state/instance key/
+token/server/HTTP/backup. Only fresh caller-owned fixture directory and fixed
+nonsecret file. Canonical _private_permissions(directory=True) and
+private_write(create_only) set current-user+SYSTEM protected full-control DACL;
+unchanged original protected() must verify both native directory and file.
+Readback file content exact. No global G: ACL, privilege/elevation or policy change.
+Publish only equality/protection booleans, no observed SID/SDDL/private fingerprint.
+
+Before real fixture ACL reads,8 pure projection controls use EXACT AST statement
+slice of original protected() SDDL assertions: correct file/directory accepted;
+extra wider ACE, unprotected descriptor, wrong owner, wrong rights, incorrect
+inheritance and duplicate ACE rejected. All values synthetic; no permissive ACE
+applied to real files. Original reader not refactored or substituted; actual
+Win32 ABI/descriptor path must pass separately. Process/network audit denies
+execution/transport throughout native prerequisite; no fake native success.
+
+Order: metadata-controls PASS → full pinned pair preflight PASS → native
+prerequisite PASS → ONE fresh original28-HTTP A/B/A triplet at absent
+`G:/NexusQualification/windows-update-rollback-private-v3`.
+Any new critical failure STOP phase/atoms/unknown suffix, no second repair or
+silent retry. Do not normalize keys/state or weaken DACL oracle. Original cleanup/
+one fixed owned stop semantics and parent live-lane closure signal unchanged.
+No Docker/canonical/main/index/subagent/build/install/old-state operations.
+Actual cost UNKNOWN; prerequisite observations are not update/rollback acceptance.
