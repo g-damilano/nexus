@@ -4,8 +4,10 @@
 Final accounts/editor/native/focus cohorts pass; exact A02-only three-file
 projection preserves all other A01 bytes. Parent source282P/one legacy literal
 failure retained; versioned guard+14 projection checks15/15 pass, unchanged93
-production files. Explicit composite, not283-pass run. Installed replay pending;
-installed/genuinezoom/full closure not inferred. Batch UI U07 and viewer HOLD
+production files. Explicit composite, not283-pass run. Combined installed editor
+45/45+216/216 and accounts30/30+46/46 pass as separate single-agent cohorts;
+raw3441/package93/entry5 and four served7 pairs exact. Genuinezoom/full closure
+not inferred. Batch UI U07 and viewer HOLD
 remain separate, neither unaccepted prototype is imported.
 
 **Guided batch UI critical feedback failure:** [U07 actual account-return witness](bulk-import-ui-feedback-hold-20261204.md).

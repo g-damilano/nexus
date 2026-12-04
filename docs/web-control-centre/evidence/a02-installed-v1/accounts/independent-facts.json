@@ -1,0 +1,2775 @@
+{
+  "status": "PASS_SCOPED",
+  "population": 72,
+  "case": "accounts",
+  "fixture_map": {
+    "a-001": "R-A:a-001",
+    "a-002": "R-A:SharedLabel",
+    "a-003": "R-A:a-003",
+    "a-004": "R-A:MiXeD-a-004",
+    "a-005": "R-A:a-005",
+    "a-006": "R-A:a-006",
+    "a-007": "R-A:a-007",
+    "a-008": "R-A:a-008",
+    "a-009": "R-A:a-009",
+    "a-010": "R-A:a-010",
+    "a-011": "R-A:a-011",
+    "a-012": "R-A:a-012",
+    "a-013": "R-A:a-013",
+    "a-014": "R-A:a-014",
+    "a-015": "R-A:a-015",
+    "a-016": "R-A:a-016",
+    "a-017": "R-A:a-017",
+    "a-018": "R-A:a-018",
+    "a-019": "R-A:a-019",
+    "a-020": "R-A:a-020",
+    "a-021": "R-A:a-021",
+    "a-022": "R-A:a-022",
+    "a-023": "R-A:a-023",
+    "a-024": "R-A:a-024",
+    "b-001": "R-B:b-001",
+    "b-002": "R-B:SharedLabel",
+    "b-003": "R-B:b-003",
+    "b-004": "R-B:b-004",
+    "b-005": "R-B:b-005",
+    "b-006": "R-B:b-006",
+    "b-007": "R-B:b-007",
+    "b-008": "R-B:b-008",
+    "b-009": "R-B:b-009",
+    "b-010": "R-B:b-010",
+    "b-011": "R-B:b-011",
+    "b-012": "R-B:b-012",
+    "b-013": "R-B:b-013",
+    "b-014": "R-B:b-014",
+    "b-015": "R-B:b-015",
+    "b-016": "R-B:b-016",
+    "b-017": "R-B:b-017",
+    "b-018": "R-B:b-018",
+    "b-019": "R-B:b-019",
+    "b-020": "R-B:b-020",
+    "b-021": "R-B:b-021",
+    "b-022": "R-B:b-022",
+    "b-023": "R-B:b-023",
+    "b-024": "R-B:b-024",
+    "c-001": "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "c-002": "R-C:c-002",
+    "c-003": "R-C:c-003",
+    "c-004": "R-C:c-004",
+    "c-005": "R-C:c-005",
+    "c-006": "R-C:c-006",
+    "c-007": "R-C:c-007",
+    "c-008": "R-C:c-008",
+    "c-009": "R-C:c-009",
+    "c-010": "R-C:c-010",
+    "c-011": "R-C:c-011",
+    "c-012": "R-C:c-012",
+    "c-013": "R-C:c-013",
+    "c-014": "R-C:c-014",
+    "c-015": "R-C:c-015",
+    "c-016": "R-C:c-016",
+    "c-017": "R-C:c-017",
+    "c-018": "R-C:c-018",
+    "c-019": "R-C:c-019",
+    "c-020": "R-C:c-020",
+    "c-021": "R-C:c-021",
+    "c-022": "R-C:c-022",
+    "c-023": "R-C:c-023",
+    "c-024": "R-C:c-024"
+  },
+  "zoom200": "NOT_RUN",
+  "served7_before": {
+    "/": "524d1b6edbdf582c86f3a17bd1ac6d574e17572e6b1a4205a6e9e9c00d82f138",
+    "/app.js": "035498153ef8e4794baf99c96cab890e59d1aec4814c8d88eb79972747275d22",
+    "/style.css": "faab56280006194752fc4f50b4ba9579cea9a219309c7e6708a9c95a18dbc75a",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "served7_after": {
+    "/": "524d1b6edbdf582c86f3a17bd1ac6d574e17572e6b1a4205a6e9e9c00d82f138",
+    "/app.js": "035498153ef8e4794baf99c96cab890e59d1aec4814c8d88eb79972747275d22",
+    "/style.css": "faab56280006194752fc4f50b4ba9579cea9a219309c7e6708a9c95a18dbc75a",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "checks": [
+    {
+      "name": "initial-M0",
+      "passed": true
+    },
+    {
+      "name": "account-context-exact-Back",
+      "passed": true
+    },
+    {
+      "name": "account-Back-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "Back-stays-library-overview",
+      "passed": true
+    },
+    {
+      "name": "account-return-Back:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-exact-draft-Back",
+      "passed": true
+    },
+    {
+      "name": "account-exact-origin-visible-Back",
+      "passed": true
+    },
+    {
+      "name": "account-zero-write-submit-Back",
+      "passed": true
+    },
+    {
+      "name": "account-context-exact-Close",
+      "passed": true
+    },
+    {
+      "name": "account-Close-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-return-Close:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-exact-draft-Close",
+      "passed": true
+    },
+    {
+      "name": "account-exact-origin-visible-Close",
+      "passed": true
+    },
+    {
+      "name": "account-zero-write-submit-Close",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-intent",
+      "passed": true
+    },
+    {
+      "name": "no-event-reader",
+      "passed": true
+    },
+    {
+      "name": "served7-unchanged",
+      "passed": true
+    }
+  ],
+  "trace": [
+    {
+      "action": "setup_focus_scroll:button[data-service-id=\"browser-service\"]",
+      "state": {
+        "view": "overview",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [],
+        "focus": "browser-service",
+        "focusRect": {
+          "left": 193.5,
+          "right": 310.3125,
+          "top": 595.59375,
+          "bottom": 639.59375,
+          "width": 116.8125,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "none",
+        "count": "0 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": null,
+        "calls": []
+      }
+    },
+    {
+      "action": "native_enter:button[data-service-id=\"browser-service\"]",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [],
+        "focus": "editor-title",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 163,
+          "bottom": 187.296875,
+          "width": 638,
+          "height": 24.296875
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 849.296875,
+          "bottom": 873.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1389.296875,
+          "bottom": 1433.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 933.296875,
+          "bottom": 977.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18080",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "initial-M0",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [],
+        "focus": "editor-title",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 163,
+          "bottom": 187.296875,
+          "width": 638,
+          "height": 24.296875
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 849.296875,
+          "bottom": 873.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1389.296875,
+          "bottom": 1433.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 933.296875,
+          "bottom": 977.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18080",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 722
+        },
+        "internal": [],
+        "focus": "port",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 620.296875,
+          "bottom": 664.296875,
+          "width": 638,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 271.296875,
+          "bottom": 295.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 811.296875,
+          "bottom": 855.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 355.296875,
+          "bottom": 399.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18080",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "native_text:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 722
+        },
+        "internal": [],
+        "focus": "port",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 620.296875,
+          "bottom": 664.296875,
+          "width": 638,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 271.296875,
+          "bottom": 295.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 811.296875,
+          "bottom": 855.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 355.296875,
+          "bottom": 399.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#endpoint-search",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 9
+        },
+        "internal": [],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 428.296875,
+          "bottom": 472.296875,
+          "width": 638,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 984.296875,
+          "bottom": 1008.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1524.296875,
+          "bottom": 1568.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 1068.296875,
+          "bottom": 1112.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "native_text:#endpoint-search",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 9
+        },
+        "internal": [],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 428.296875,
+          "bottom": 472.296875,
+          "width": 638,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 904.890625,
+          "bottom": 928.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1444.890625,
+          "bottom": 1488.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 988.890625,
+          "bottom": 1032.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-original-draft",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 9
+        },
+        "internal": [],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 428.296875,
+          "bottom": 472.296875,
+          "width": 638,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 904.890625,
+          "bottom": 928.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1444.890625,
+          "bottom": 1488.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 988.890625,
+          "bottom": 1032.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "setup_focus_scroll:button[data-selection-key=\"endpoint-account:R-C:c-024\"]",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 400
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 427.890625,
+          "bottom": 471.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 513.890625,
+          "bottom": 537.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1053.890625,
+          "bottom": 1097.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 597.890625,
+          "bottom": 641.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "native_enter:button[data-selection-key=\"endpoint-account:R-C:c-024\"]",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 387.5,
+          "right": 1040.5,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 653,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Back-360",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 360,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 48,
+          "right": 300,
+          "top": 1054.515625,
+          "bottom": 1098.515625,
+          "width": 252,
+          "height": 44
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Back-768",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 60,
+          "right": 696,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 636,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Back-1440",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 387.5,
+          "right": 1040.5,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 653,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Back-320",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 48,
+          "right": 260,
+          "top": 1172.8125,
+          "bottom": 1232.8125,
+          "width": 212,
+          "height": 60
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Back-1920",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1920,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 627.5,
+          "right": 1280.5,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 653,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#library-overview",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 108
+        },
+        "internal": [],
+        "focus": "library-overview",
+        "focusRect": {
+          "left": 197.5,
+          "right": 376.5,
+          "top": 428.296875,
+          "bottom": 472.296875,
+          "width": 179,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "native_enter:#library-overview",
+      "state": {
+        "view": "library",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "library-task-title",
+        "focusRect": {
+          "left": 205,
+          "right": 1235,
+          "top": 436.296875,
+          "bottom": 460.296875,
+          "width": 1030,
+          "height": 24
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#library-close",
+      "state": {
+        "view": "library",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "library-close",
+        "focusRect": {
+          "left": 205,
+          "right": 310.140625,
+          "top": 476.296875,
+          "bottom": 520.296875,
+          "width": 105.140625,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "native_enter:#library-close",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 827.890625,
+          "bottom": 871.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 913.890625,
+          "bottom": 937.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1453.890625,
+          "bottom": 1497.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 997.890625,
+          "bottom": 1041.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-return-Back",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 827.890625,
+          "bottom": 871.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 913.890625,
+          "bottom": 937.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1453.890625,
+          "bottom": 1497.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 997.890625,
+          "bottom": 1041.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-zero-write-submit-Back",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 827.890625,
+          "bottom": 871.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 913.890625,
+          "bottom": 937.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1453.890625,
+          "bottom": 1497.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 997.890625,
+          "bottom": 1041.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "setup_focus_scroll:button[data-selection-key=\"endpoint-account:R-C:c-024\"]",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 400
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 427.890625,
+          "bottom": 471.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 513.890625,
+          "bottom": 537.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1053.890625,
+          "bottom": 1097.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 597.890625,
+          "bottom": 641.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "native_enter:button[data-selection-key=\"endpoint-account:R-C:c-024\"]",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 387.5,
+          "right": 1040.5,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 653,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Close-360",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 360,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 48,
+          "right": 300,
+          "top": 1054.515625,
+          "bottom": 1098.515625,
+          "width": 252,
+          "height": 44
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Close-768",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 60,
+          "right": 696,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 636,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Close-1440",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 387.5,
+          "right": 1040.5,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 653,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Close-320",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 48,
+          "right": 260,
+          "top": 1172.8125,
+          "bottom": 1232.8125,
+          "width": 212,
+          "height": 60
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-Close-1920",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1920,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "account-use-context",
+        "focusRect": {
+          "left": 627.5,
+          "right": 1280.5,
+          "top": 774.515625,
+          "bottom": 818.515625,
+          "width": 653,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#library-close",
+      "state": {
+        "view": "library",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "library-close",
+        "focusRect": {
+          "left": 197.5,
+          "right": 302.640625,
+          "top": 428.296875,
+          "bottom": 472.296875,
+          "width": 105.140625,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "native_enter:#library-close",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 779.890625,
+          "bottom": 823.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 865.890625,
+          "bottom": 889.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1405.890625,
+          "bottom": 1449.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 949.890625,
+          "bottom": 993.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-return-Close",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 779.890625,
+          "bottom": 823.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 865.890625,
+          "bottom": 889.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1405.890625,
+          "bottom": 1449.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 949.890625,
+          "bottom": 993.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-zero-write-submit-Close",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 779.890625,
+          "bottom": 823.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 865.890625,
+          "bottom": 889.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1405.890625,
+          "bottom": 1449.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 949.890625,
+          "bottom": 993.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-final-editor-360",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 360,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 331
+          }
+        ],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 45,
+          "right": 297,
+          "top": 1099.078125,
+          "bottom": 1143.078125,
+          "width": 252,
+          "height": 44
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 299,
+          "top": 1174.296875,
+          "bottom": 1198.296875,
+          "width": 253,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1819.296875,
+          "bottom": 1863.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 299,
+          "top": 1258.296875,
+          "bottom": 1302.296875,
+          "width": 253,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-final-editor-768",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 81.5,
+          "right": 680.5,
+          "top": 779.890625,
+          "bottom": 823.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 70.5,
+          "right": 682.5,
+          "top": 865.890625,
+          "bottom": 889.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 57.5,
+          "right": 202.65625,
+          "top": 1405.890625,
+          "bottom": 1449.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 70.5,
+          "right": 682.5,
+          "top": 949.890625,
+          "bottom": 993.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-final-editor-1440",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 779.890625,
+          "bottom": 823.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 865.890625,
+          "bottom": 889.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1405.890625,
+          "bottom": 1449.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 949.890625,
+          "bottom": 993.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-final-editor-320",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 389
+          }
+        ],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 45,
+          "right": 257,
+          "top": 1204.078125,
+          "bottom": 1264.078125,
+          "width": 212,
+          "height": 60
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1237.296875,
+          "bottom": 1261.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1903.296875,
+          "bottom": 1947.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1321.296875,
+          "bottom": 1365.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "account-final-editor-1920",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1920,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 657.5,
+          "right": 1256.5,
+          "top": 779.890625,
+          "bottom": 823.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 646.5,
+          "right": 1258.5,
+          "top": 865.890625,
+          "bottom": 889.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 633.5,
+          "right": 778.65625,
+          "top": 1405.890625,
+          "bottom": 1449.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 646.5,
+          "right": 1258.5,
+          "top": 949.890625,
+          "bottom": 993.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "action": "completed",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1016.5,
+          "top": 779.890625,
+          "bottom": 823.890625,
+          "width": 599,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 865.890625,
+          "bottom": 889.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1405.890625,
+          "bottom": 1449.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 949.890625,
+          "bottom": 993.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          }
+        },
+        "calls": []
+      }
+    }
+  ],
+  "disclosure": "Allowlisted synthetic membership/config/HTTP/focus; raw revision/incarnation/base and headers excluded. Equality predicates unchanged in private original."
+}

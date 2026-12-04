@@ -104,9 +104,46 @@ checks. All282 original passes are retained, and all93 production file hashes
 match the first run. This is **not** a new283-pass run or a full regression.
 Original282P/1F and exit4/zero-test evidence remain unchanged.
 
-Installed/genuine-zoom qualification will use the coherent combined candidate,
-not substitute owner screenshots or repeat full regression between every
-component. Guided batch UI remains on its separate owner branch with U07
+## Combined installed qualification
+
+The coherent combined artifact from `a64f9226` now records **PASS_SCOPED**:
+original N216 editor45/45, native editor T6 216/216, original accounts30/30 and
+native accounts T6 46/46. These are separate fact cohorts, not a unique-test sum.
+This is single-agent combined validation following independent A02 semantic
+review, not independent whole-product or human acceptance.
+
+[Installed receipt and commands](evidence/a02-installed-v1/RECEIPT.md),
+[result cohorts](evidence/a02-installed-v1/results.json),
+[exact package/projection](evidence/a02-installed-v1/package-manifest.json),
+[public packet manifest](evidence/a02-installed-v1/PACKET-FILES.json).
+Final permitted ZIP SHA256:
+`e3b913d6034fa8f47dd904857761b60194c9159f3cb83ee064927b45a2a1959a`.
+Parent verified29 payload hashes and retained all30 original entries exactly.
+Earlier packet-only drafts remain private; neither their assembly failures nor
+privacy corrections caused a browser/source replay or predicate change.
+
+All3441 raw files,93 source/root/wheel/installed files and actual console entry5
+metadata remain exact. Other90 package files match the qualified batch baseline.
+Four served7 before/after pairs equal installed bytes; both completed harnesses
+report zero guard events, blocked requests and page errors. The original native
+T6 sequence spans320/360/768/1440/1920 with unchanged focus/full-rectangle,
+draft/membership/write/readback predicates. The seven retained actual synthetic
+frames were inspected by the validating agent; no human design verdict follows.
+Wheel SHA256:
+`224b0fb693ca1de2de4806c02d864f9bbc2ca1f033abfefdf01264e81ba8a51b`.
+Source/test-only commits after `a64f9226` preserve all93 production hashes.
+No additional full/backend/evaluator or genuine-zoom replay is inferred.
+
+The parent recovered the exact pinned private orchestration again via
+authenticated GitHub, verifying its blob and SHA256 before reading it. An initial
+console-encoding failure occurred after byte verification; UTF-8 output resolved
+only that display failure. No private source was added to Nexus. Native method
+limits in the authority receipt remain unchanged: source-grounded role routing,
+bounded comparison and non-compensatory checks are substitutes, not native
+certification. G16 applies to exact publication only; full G00/G13–G15/G17
+and genuine200/human gates remain held.
+
+Guided batch UI remains on its separate owner branch with U07
 feedback-loss repair pending; no unaccepted batch UI is included here.
 
 Keep viewer/runtime-log, genuine200/accessibility/human/Q/H, ordinary installation/

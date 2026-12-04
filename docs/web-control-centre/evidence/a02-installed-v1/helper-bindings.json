@@ -1,0 +1,27 @@
+{
+  "scripts/management_browser_smoke.py": {
+    "commit": "a64f9226a2b260432a74c8158fe86d31c8fdd4bd",
+    "sha256": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+    "qualified_owner_bytes_equal": true
+  },
+  "scripts/management_control_browser.py": {
+    "commit": "a64f9226a2b260432a74c8158fe86d31c8fdd4bd",
+    "sha256": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+    "qualified_owner_bytes_equal": true
+  },
+  "scripts/management_diagnostics_browser.py": {
+    "commit": "a64f9226a2b260432a74c8158fe86d31c8fdd4bd",
+    "sha256": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+    "qualified_owner_bytes_equal": true
+  },
+  "scripts/management_ux_oracles.py": {
+    "commit": "a64f9226a2b260432a74c8158fe86d31c8fdd4bd",
+    "sha256": "e4cdaf23f2bac301bec9cd164cb15ad1cab039de000856d95c47546dfa5223db",
+    "qualified_owner_bytes_equal": true
+  },
+  "scripts/workspace_economy_browser.py": {
+    "commit": "ba01a78bfc882ec6282d08186dbf515dddfc49e7",
+    "sha256": "5f320efc154cd6d5bea54c6ed99b942059bcb50ad5ca2be14a9cf401cf8f7fa1",
+    "usage": "Only unchanged key helper; no producer exercise/fixture/viewer/denial probe"
+  }
+}

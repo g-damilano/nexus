@@ -1,0 +1,51 @@
+{
+  "status": "PASS_SCOPED",
+  "product": "a64f9226a2b260432a74c8158fe86d31c8fdd4bd",
+  "qualification": "Single-agent combined installed validation after independent A02 semantic review; NOT independent whole-product acceptance",
+  "cohorts": {
+    "editor": {
+      "original_facts_pass": 45,
+      "t6_facts_pass": 216,
+      "failed": 0,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "served7_pairs": 2,
+      "actual_frames_visually_inspected": [
+        "t6-scope-320.png",
+        "t6-save-access-320.png",
+        "t6-save-access-1440.png",
+        "mixed-completed-1440.png",
+        "invalid-retained-1440.png"
+      ]
+    },
+    "accounts": {
+      "original_facts_pass": 30,
+      "t6_facts_pass": 46,
+      "failed": 0,
+      "guard_events": 0,
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "served7_pairs": 2,
+      "actual_frames_visually_inspected": [
+        "account-return-Back.png",
+        "t6-account-320.png"
+      ]
+    }
+  },
+  "source_custody_identical_before_after": true,
+  "protected_holds": [
+    "viewer",
+    "genuine200",
+    "L03 UI",
+    "installation",
+    "human",
+    "native method",
+    "live",
+    "deployment",
+    "full product"
+  ],
+  "additional_replays": "NOT_RUN; no native22/focus13 rerun or other baseline/source/backend/evaluator cohorts",
+  "source_qualification_context": "Parent reported original282P1F legacy exact BUTTON-only syntax assertion;14 new projection checks PASS; later test-only follow-up parent-owned, NOT_RUN here. Pinned original a64 tests retained.",
+  "no_source_edits_push_or_integration": true
+}
