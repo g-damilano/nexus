@@ -4,38 +4,39 @@
   "files": [
     {
       "path": "custody.json",
-      "sha256": "255080be9c6c189add77306f24862894eb807801004d967ac39b8c68cfc29713",
-      "bytes": 13681
+      "sha256": "4e5599894d82461a0e5703279ebeeccbc963bbd5fa90bdf65aebf037f8100585",
+      "bytes": 13533
     },
     {
       "path": "execution.json",
-      "sha256": "0c9b8355d3b1d19ba9060b28732d7527756303b18e889173baf610ee2318e231",
-      "bytes": 7309
+      "sha256": "b1fbeb3c636a903b276851981b2cb8433f4ff8114fba0afca3133898ad57b5f3",
+      "bytes": 6991
     },
     {
       "path": "frame.json",
-      "sha256": "18c851d8fd136ee9977a3e7be67c52de203fec56f35dd4920dbd5925d1a3bbf9",
-      "bytes": 453
+      "sha256": "1af84b127735bfeb97e9fe74507af8aec5a7c8cefd78d0332fb54dec869400b5",
+      "bytes": 445
     },
     {
       "path": "original-failure-reference.json",
-      "sha256": "06a1422e200f0e0abef1de0de2a772dcea1690f52164d9d4529da1446d4c9dda",
-      "bytes": 599
+      "sha256": "9aa52fbb7d161b226ca0ca8bba16153e60c3c611a597ad09bc6e83f2d736e07e",
+      "bytes": 589
     },
     {
       "path": "replay.json",
-      "sha256": "db4a9f15db7497fb61ea1d346a088663177ab37b5154ebeb8159b891cf78a878",
-      "bytes": 5178
+      "sha256": "be7690e8fe393dfb84ba76e204a4c6f623c5893f82c7a1c52301458b789620d5",
+      "bytes": 5041
     },
     {
       "path": "validation-320.json",
-      "sha256": "a4b30a42327c2cffa090eb76f1ca544596f5c6f188cf190e02ee966a07a1e9cc",
-      "bytes": 1671
+      "sha256": "f0c255d8d1fb9f9d41f20be8d205773bf2b66494cb9cbd2a723088d652192c1f",
+      "bytes": 1573
     },
     {
       "path": "validation-320.png",
       "sha256": "82b966761c742ac6e3d734b813dce611a610c15c3b661dd81b0b540dbc251f20",
       "bytes": 35450
     }
-  ]
+  ],
+  "hash_scope": "Canonical committed Git blobs; text LF normalization, private original bytes retained in sealed evidence. PNG unchanged."
 }
