@@ -1,0 +1,137 @@
+{
+  "root": "G:\\NexusQualification\\uif1",
+  "package_build": {
+    "argv": [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation",
+      "--no-cache-dir",
+      "--wheel-dir",
+      "G:\\NexusQualification\\uif1\\wheels",
+      "G:\\NexusQualification\\uif1\\build"
+    ],
+    "cwd": "G:\\NexusQualification\\uif1",
+    "timeout_s": 300,
+    "exit": 0,
+    "elapsed_wall_seconds": 10.5,
+    "explicit_environment": {
+      "TEMP": "G:\\NexusQualification\\uif1\\temp",
+      "TMP": "G:\\NexusQualification\\uif1\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uif1\\appdata",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uif1\\cache"
+    }
+  },
+  "package_install": {
+    "argv": [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-compile",
+      "--no-cache-dir",
+      "--target",
+      "G:\\NexusQualification\\uif1\\installed",
+      "G:\\NexusQualification\\uif1\\wheels\\nexus_router-0.1.0-py3-none-any.whl"
+    ],
+    "cwd": "G:\\NexusQualification\\uif1",
+    "timeout_s": 300,
+    "exit": 0,
+    "elapsed_wall_seconds": 4.187999999994645,
+    "explicit_environment": {
+      "TEMP": "G:\\NexusQualification\\uif1\\temp",
+      "TMP": "G:\\NexusQualification\\uif1\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uif1\\appdata",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uif1\\cache"
+    }
+  },
+  "build_only_PYTHONPATH": "G:/NexusQualification/ux-runtime/venv/Lib/site-packages",
+  "outer_launch": {
+    "argv": [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uif1\\launch.py",
+      "focus"
+    ],
+    "cwd": "G:\\NexusQualification\\uif1",
+    "timeout_s": 300,
+    "exit": 1,
+    "elapsed_wall_seconds": 11.64100000000326,
+    "explicit_environment": {
+      "TEMP": "G:\\NexusQualification\\uif1\\temp",
+      "TMP": "G:\\NexusQualification\\uif1\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uif1\\appdata",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uif1\\cache"
+    }
+  },
+  "unchanged_inner_launch": {
+    "argv": [
+      "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+      "-B",
+      "G:\\NexusQualification\\uif1\\focus_driver.py",
+      "--installed",
+      "G:\\NexusQualification\\uif1\\installed",
+      "--browser",
+      "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    ],
+    "cwd": "G:\\NexusQualification\\uif1",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uif1\\appdata",
+      "TEMP": "G:\\NexusQualification\\uif1\\temp",
+      "TMP": "G:\\NexusQualification\\uif1\\temp",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uif1\\cache"
+    }
+  },
+  "exit": {
+    "returncode": 1
+  },
+  "focus_pins_exact": {
+    "focus_driver.py": "5c68a78f291ffdc02eddec656ec6e65a09f5a1e155a79b722e2cce2454b1a98f",
+    "focus_evaluator.py": "e975125c92ac3fb7813e5900abe09073b03fcbee2a86ea860d960102c8a3ebdd",
+    "focus_atoms.js": "01606303b15d2bd65ab549bd5099303188fad773e4b4f05df9b9b16d9404739a",
+    "FOCUS-FREEZE.md": "a01eedfabaafc7243405520183ec3c47a47c293092d0978007c34547c320f559",
+    "launch.py": "47c153678d9c458d814b1d405a8c66e1264d06e94628d711bef37c49d81f8c29",
+    "custody.py": "f78e448422c21ef7832a1c59fd210ac2d34b0d333829a7bba2d88377276ac159",
+    "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+    "followup_driver_v4.py": "68cd854776abb233b53b883418cd56cd1360d01299314562203fe3bb0455eed3",
+    "owned_browser_readiness.py": "d77ec1612c68d20d9a7091ba7ac44c386b18840a8319a50625450aaddceabef0",
+    "transport/scripts/management_diagnostics_browser.py": "7b0ae686def270e466f0b864db8ed6ba17f59d2b74079fac7abb998db889a612"
+  },
+  "carried_controls_sha256": "af77673b7d483225ae9169fca06c08c7710a0f558cc1f09d6ce320606c9c036d",
+  "carried_control_result": {
+    "positive_oracles": 2,
+    "negative_rejected": [
+      "title_visible_other_activeElement",
+      "hidden_focus",
+      "disabled_focus",
+      "clipped_outline",
+      "ancestor_clip",
+      "occluded_outline",
+      "late_helper_focus",
+      "no_native_input",
+      "no_visible_outline"
+    ],
+    "network": false
+  },
+  "new_controls_executed": 0,
+  "own_packager": "G:\\NexusQualification\\uif1\\unit.py",
+  "packager_sha256": "9f1d00f74b7610430c8c5da0bee038cd9586a2b8410062f49aec307e4f15cd89",
+  "fresh_root_required": "Select new owned G prefix; same driver/evaluator/workflow only new artifact/state locator; do not execute or overwrite retained roots",
+  "private_logs": [
+    "G:\\NexusQualification\\uif1\\build.log",
+    "G:\\NexusQualification\\uif1\\install.log",
+    "G:\\NexusQualification\\uif1\\results\\focus-stdout.txt",
+    "G:\\NexusQualification\\uif1\\results\\focus-stderr.txt"
+  ]
+}
