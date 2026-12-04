@@ -25,3 +25,27 @@ keyboard, geometry, target and account/draft/return oracles**. No production/
 backend/guard/shared transport edits. First execute a narrowly scoped diagnostic
 with original prefix to recover the actual ledger; then use the short fixture
 only if evidence supports the origin. Failed runs remain separate from passes.
+
+## Actual follow-up
+
+Original-prefix diagnostic retained separately at
+`local/Temp/opencode/nexus-diagnostics-browser-c0z91l71`: real200 ledger is
+`unconfirmed/profile_write_failed`, then `not_attempted/prior_import_unconfirmed`.
+UI fenced it rather than manufacturing success. Same accepted-byte oracle failed.
+No specific Windows syscall/error is exposed by canonical backend; exact native
+cause is not asserted. Combined path length is the environmental hypothesis.
+
+With only the owned state prefix shortened, unchanged long labels/names and
+all original oracles passed:14 actual checks/four320+1440 review/result captures,
+zero guard/page/blocked events. Separate fallback6 checks passed. Both use
+immutable harness0709ddfe with **exact candidate1 wheel bytes**, not a rebuild.
+This resolves the selected layout fixture, not arbitrary Windows long-path support.
+
+Harness review also found a proof gap, not an observed product failure: new
+credential-clearing assertion previously started with empty credential fields,
+and duplicate preservation compared against the attempted replacement rather
+than the exact original. Add actual entered synthetic credentials before
+ordinary contextual exit, exact original-profile equality and identity/key byte
+comparisons. Preserve old runs; new narrowly scoped core/outcomes/uncertain/
+short-layout supplemental cases establish those stronger facts. No new source
+test definitions, production, session-transition or shared guard changes.

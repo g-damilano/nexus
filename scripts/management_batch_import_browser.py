@@ -72,6 +72,8 @@ async def served_assets(fixture):
 async def exercise(cdp, fixture, output):
     results, captures = {}, []
     before = fixture.state.config_path.read_bytes()
+    protected = {path: path.read_bytes() for path in
+                 (fixture.state.identity_path, fixture.state.key_path, fixture.state.profiles_path/"east/alpha.ovpn")}
     assets = await served_assets(fixture)
     evidence = {"baseline": BASELINE, "case": CASE, "served_pre": assets,
                 "fixture_state": str(fixture.state.directory),
@@ -261,7 +263,7 @@ async def exercise(cdp, fixture, output):
             await check("exact_original_B_D_no_automatic_selection",same)
             if CASE == "outcomes":
                 results["duplicates_and_holds_do_not_overwrite_or_publish"] = (
-                    (fixture.state.profiles_path/"east/alpha.ovpn").read_bytes()!=rows[2][2].encode()
+                    (fixture.state.profiles_path/"east/alpha.ovpn").read_bytes()==protected[fixture.state.profiles_path/"east/alpha.ovpn"]
                     and not (fixture.state.profiles_path/"west/blocked.ovpn").exists()
                     and not (fixture.state.profiles_path/"west/unsupported.ovpn").exists())
             if CASE == "uncertain":
@@ -347,6 +349,11 @@ async def exercise(cdp, fixture, output):
                 await activate("#account-use-context")
                 await check("explicit_account_review_selects_only_one_target",
                     "JSON.stringify([...accountSelected])==="+json.dumps(json.dumps([rows[0][1]+":"+rows[0][0][:-5]],separators=(",",":"))))
+                await fill("account-username","synthetic-batch-user")
+                await fill("account-password","synthetic-batch-password")
+                await check("new_credentials_present_before_ordinary_context_exit",
+                    "document.getElementById('account-username').value==='synthetic-batch-user'"
+                    "&&document.getElementById('account-password').value==='synthetic-batch-password'")
         await activate("#library-close")
         await check("return_exact_original_Import_focus_and_B_D",same+
             "&&document.activeElement===document.getElementById('editor-import')")
@@ -357,6 +364,8 @@ async def exercise(cdp, fixture, output):
     results["seven_served_assets_stable_prepost"] = assets == evidence["served_post"]
     results["configuration_unchanged_zero_runtime_actions"] = (
         fixture.state.config_path.read_bytes() == before and not fixture.requests and not fixture.adapter.calls)
+    results["identity_key_and_preexisting_profile_exact_bytes_unchanged"] = all(
+        path.read_bytes()==data for path,data in protected.items())
     evidence["calls"] = json.loads(await cdp.evaluate("JSON.stringify(window.__batchCalls)"))
     (output/"task.json").write_text(json.dumps({"results":results, "evidence":evidence}, indent=2)+"\n")
     qualify(results)
