@@ -1258,7 +1258,8 @@ function renderStatus() {
   }
   if (mode === "status") scrollTo(position.x, position.y);
 }
-async function refresh() {
+async function refresh(current = null) {
+  if (current && !current()) return null;
   invalidateControl();
   const statusRequestedAt = performance.now();
   const [inventory, configuration, status, control, accounts] = await Promise.all([
@@ -1282,6 +1283,7 @@ async function refresh() {
       return null;
     })
   ]);
+  if (current && !current()) return null;
   endpoints = inventory.endpoints;
   accountProjection = accounts;
   accountInventoryFresh = !inventory.unavailable;
@@ -1320,13 +1322,14 @@ async function refresh() {
   }
   return {inventoryAvailable: !inventory.unavailable, configurationAvailable: latestConfigurationReadable()};
 }
-async function openWorkspace() {
+async function openWorkspace(current = null) {
+  if (current && !current()) return;
   $("login").hidden = true;
   for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = false;
   $("advanced").checked = advancedPreference();
   showAdvanced();
   showMode(mode);
-  await refresh();
+  await refresh(current);
 }
 function setBusy(value) {
   if (value && draft) draft.pendingSelectionFocus = endpointFocusKey();
@@ -2150,7 +2153,12 @@ $("event-clear-service").addEventListener("click", () => {
   applyEventFilters();
 });
 document.addEventListener("visibilitychange", syncManagementEvents);
-if (session) api("/api/session").then(async (result) => {
-  csrf = result.csrf;
-  await openWorkspace();
-}).catch((error) => { message(error.message, true); });
+if (session) {
+  const restoreOwner = session;
+  const currentRestore = () => session === restoreOwner;
+  api("/api/session").then(async (result) => {
+    if (!currentRestore()) return;
+    csrf = result.csrf;
+    await openWorkspace(currentRestore);
+  }).catch((error) => { if (currentRestore()) message(error.message, true); });
+}

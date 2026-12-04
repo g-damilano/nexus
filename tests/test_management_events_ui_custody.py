@@ -19,6 +19,11 @@ def test_candidate2_backend_and_other90_package_files_are_unchanged_and_mirrored
 
 def test_qualified_A01_control_editor_reconcile_history_function_spans_preserved():
     app = (ROOT / "src/nexus/management/static/app.js").read_text(encoding="utf-8")
+    # V08 authorized startup-only gates: retain original immutable16 pins, with
+    # all14 other spans raw-exact and the two default bodies exact after removing
+    # only literal qualified guards/plumbing. Negative controls reject omissions.
+    from tests.test_management_startup_v08 import normalize_startup_restore
+    app = normalize_startup_restore(app)
     definitions = list(re.finditer(r"^(?:async )?function (\w+)\(", app, re.M))
     spans = {m[1]: app[m.start():definitions[i + 1].start()].rstrip()
              for i, m in enumerate(definitions[:-1])}
