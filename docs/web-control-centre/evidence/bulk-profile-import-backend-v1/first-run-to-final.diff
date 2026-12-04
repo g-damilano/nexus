@@ -1,0 +1,61 @@
+--- a/nexus/management/server.py
++++ b/nexus/management/server.py
+@@ -410 +410 @@
+-            body = await _json(request.clone(client_max_size=MAX_BATCH_REQUEST))
++            body = await _json(request.clone(client_max_size=MAX_BATCH_REQUEST), strict_constants=True)
+@@ -663 +663 @@
+-async def _json(request: web.Request) -> dict:
++async def _json(request: web.Request, *, strict_constants: bool = False) -> dict:
+@@ -674 +674,5 @@
+-        body = await request.json(loads=lambda text: json.loads(text, object_pairs_hook=unique_object))
++        def reject_constant(_value):
++            raise ValueError("Invalid JSON constant")
++        body = await request.json(loads=lambda text: json.loads(
++            text, object_pairs_hook=unique_object,
++            parse_constant=reject_constant if strict_constants else None))
+--- a/src/nexus/management/server.py
++++ b/src/nexus/management/server.py
+@@ -410 +410 @@
+-            body = await _json(request.clone(client_max_size=MAX_BATCH_REQUEST))
++            body = await _json(request.clone(client_max_size=MAX_BATCH_REQUEST), strict_constants=True)
+@@ -663 +663 @@
+-async def _json(request: web.Request) -> dict:
++async def _json(request: web.Request, *, strict_constants: bool = False) -> dict:
+@@ -674 +674,5 @@
+-        body = await request.json(loads=lambda text: json.loads(text, object_pairs_hook=unique_object))
++        def reject_constant(_value):
++            raise ValueError("Invalid JSON constant")
++        body = await request.json(loads=lambda text: json.loads(
++            text, object_pairs_hook=unique_object,
++            parse_constant=reject_constant if strict_constants else None))
+--- a/tests/test_management_profile_batch.py
++++ b/tests/test_management_profile_batch.py
+@@ -135,0 +136,2 @@
++    b'{"files":[{"region":Infinity,"filename":"a.ovpn","content_base64":""}]}',
++    b'{"files":[{"region":-Infinity,"filename":"a.ovpn","content_base64":""}]}',
+@@ -240,0 +243,25 @@
++    asyncio.run(scenario())
++
++
++@pytest.mark.parametrize("delta,reason,decode_calls", [
++    (-4, "profile_too_large", 1), (0, "profile_too_large", 1),
++    (4, "batch_too_large", 0),
++])
++def test_encoded_aggregate_exact_edge_precedes_decode(tmp_path, monkeypatch, delta, reason, decode_calls):
++    state = prepare_state(tmp_path)
++    browser = Requests(state)
++    writer = Mock(side_effect=AssertionError("no import"))
++    decoder = Mock(wraps=library.base64.b64decode)
++    monkeypatch.setattr(library.ProfileLibrary, "import_profile", writer)
++    monkeypatch.setattr(library.base64, "b64decode", decoder)
++    tail = library._BATCH_ENCODED_TOTAL + delta - 2 * server.MAX_PROFILE_BASE64
++    entries = [upload(content_base64="A" * server.MAX_PROFILE_BASE64)] * 2 + [
++        upload(content_base64="A" * tail)]
++
++    async def scenario():
++        await browser.login(state)
++        rejected(await browser.request("POST", ROUTE, {"files": entries}), 413, reason)
++        writer.assert_not_called()
++        assert decoder.call_count == decode_calls
++        # At/below encoded total passes that gate, then the real decoded item
++        # limit refuses these bytes. Above total rejects before any decode.

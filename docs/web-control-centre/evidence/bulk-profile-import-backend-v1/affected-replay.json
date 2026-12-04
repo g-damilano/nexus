@@ -1,0 +1,576 @@
+{
+  "selected": 141,
+  "passed": 141,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "JUnit_seconds": 9.981,
+  "node_population_frozen_before_execution": true,
+  "guard_events": [],
+  "actual_population": [
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers0-401]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers1-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers2-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers3-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers4-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers5-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[[]]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[null]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[true]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[\\xff]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{\"region\":\"first\",\"region\":\"second\",\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{\"region\":\"UK\",\"filename\":\"a.ovpn\",\"content_base64\":\"\",\"nested\":{\"x\":1,\"x\":2}}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{\"region\":NaN,\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields2]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields4]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields5]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[!!!!]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[YQ]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[YQ==\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[\\xe9]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[YQ==junk]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_each_size_boundary[raw]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_each_size_boundary[encoded]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_each_size_boundary[decoded]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_maximum_profile_and_other_routes_still_bounded",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields0-content0-400-rejected-invalid_region]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields1-content1-400-rejected-invalid_filename]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields2-PK\\x03\\x04-400-rejected-invalid_filename]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields3-content3-422-validation_hold-unsafe_directive]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields4-content4-422-validation_hold-credential_prerequisite_unverified]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields5-content5-422-validation_hold-dependency_missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields6-content6-422-validation_hold-unsafe_dependency_path]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_persistence_conflict_fresh_inventory_and_membership_unchanged",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_media_type",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[gzip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[deflate]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[br]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[identity, gzip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_mixed_same_target_retention_optin_and_unrelated_state",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_security_before_batch_body[headers0-401]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_security_before_batch_body[headers1-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_security_before_batch_body[headers2-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_security_before_batch_body[headers3-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_security_before_batch_body[headers4-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_security_before_batch_body[headers5-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[[]]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[null]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[{]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[\\xff]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[{\"files\":[],\"files\":[]}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[{\"files\":[{\"region\":\"a\",\"region\":\"b\",\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[{\"files\":[{\"region\":NaN,\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[{\"files\":[{\"region\":Infinity,\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_json_refusals_before_import[{\"files\":[{\"region\":-Infinity,\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_envelope_refusals[body0-invalid_batch_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_envelope_refusals[body1-invalid_batch_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_envelope_refusals[body2-invalid_batch_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_envelope_refusals[body3-invalid_batch_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_envelope_refusals[body4-invalid_batch_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_envelope_refusals[body5-invalid_batch_count]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_envelope_refusals[body6-invalid_batch_count]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[None-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last1-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last2-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last3-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last4-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last5-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last6-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last7-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last8-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last9-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last10-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last11-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last12-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last13-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last14-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last15-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last16-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last17-invalid_upload_fields]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last18-invalid_base64]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last19-invalid_base64]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last20-invalid_base64]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[decoded_item]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[encoded_item]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[decoded_total]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[encoded_total]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_individual_at_and_below_limit[1048575]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_individual_at_and_below_limit[1048576]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_count_and_exact_aggregate_limits[1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_count_and_exact_aggregate_limits[31]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_count_and_exact_aggregate_limits[32]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[-1-200]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[0-200]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[1-413]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoding_before_read[gzip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoding_before_read[deflate]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoding_before_read[br]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoding_before_read[]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoding_before_read[identity, gzip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_media_type",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[../outside.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[/absolute.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[C:\\\\absolute.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[C:drive.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[\\\\\\\\server\\\\share\\\\file.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[one\\\\two.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[nul.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[eight~1.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\\nname.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\\rname.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\\tname.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\\x00name.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[archive.zip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[PROFILE.OVPN]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_case_alias_and_existing_dependency_policy_unchanged",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[../outside]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[C:\\\\outside]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[\\\\\\\\host\\\\share]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[bad\\nPRIVATE_BATCH_CANARY]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[CON]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_link_targets_not_touched[region]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_link_targets_not_touched[profile]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[reported_write_failure]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[escaped_exception]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[invalid_projection]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[unknown_reason]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_real_postpublication_exception_path_is_unconfirmed",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_unexpected_before_write_is_conservatively_unconfirmed",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_task_cancellation_cannot_promise_to_stop_synchronous_imports",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_lost_delivery_and_refresh_failure_do_not_cause_retry_or_rollback",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_canonical_reason_projection_covers_current_parser_without_expanding_it",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[all_accepted]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[wrong_index]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[secret]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[retry_suffix]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[live]",
+      "outcome": "PASSED"
+    }
+  ]
+}

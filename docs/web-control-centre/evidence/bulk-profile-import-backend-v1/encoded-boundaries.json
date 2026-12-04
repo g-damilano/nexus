@@ -1,0 +1,24 @@
+{
+  "selected": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "JUnit_seconds": 5.235,
+  "node_population_frozen_before_execution": true,
+  "guard_events": [],
+  "actual_population": [
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoded_aggregate_exact_edge_precedes_decode[-4-profile_too_large-1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoded_aggregate_exact_edge_precedes_decode[0-profile_too_large-1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_batch.py::test_encoded_aggregate_exact_edge_precedes_decode[4-batch_too_large-0]",
+      "outcome": "PASSED"
+    }
+  ]
+}

@@ -19,7 +19,9 @@ from nexus.utilities.vpn_registry import VPNRegistry
 from .bootstrap import BootstrapState
 from .accounts import AccountStore
 from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict, IdentityConflict, IDENTITY_PROTOCOL
-from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
+from .profile_library import (
+    MAX_PROFILE_BYTES, MAX_BATCH_REQUEST, ProfileBatchError, ProfileLibrary, import_profile_batch,
+)
 from .service_control import ControlError, ManagedServiceControl
 from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
@@ -345,7 +347,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
 
     async def upload_profile(request):
         # This route is reached only after authentication, origin and CSRF checks.
-        # All other routes retain the application's 16 KiB body limit.
+        # Other legacy routes retain the application's 16 KiB body limit.
         def response(outcome, reasons=(), profile=None, *, status=400):
             safe_profile = None if profile is None else {
                 key: profile[key] for key in
@@ -393,6 +395,28 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
             result["outcome"], result["reasons"], result["profile"],
             status=status[result["outcome"]],
         )
+
+    async def upload_profile_batch(request):
+        # Same existing middleware authority; only this route gets the batch cap.
+        def rejected(reason, status=400):
+            return web.json_response({
+                "outcome": "rejected", "reasons": [reason], "results": [],
+                "live_verification": "not_run", "runtime_applied": False,
+            }, status=status)
+
+        if request.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
+            return rejected("content_encoding_not_supported")
+        try:
+            body = await _json(request.clone(client_max_size=MAX_BATCH_REQUEST), strict_constants=True)
+        except web.HTTPRequestEntityTooLarge:
+            return rejected("batch_too_large", 413)
+        except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType) as exc:
+            return rejected("invalid_request_body", exc.status)
+        try:
+            result = import_profile_batch(state.profiles_path, body)
+        except ProfileBatchError as exc:
+            return rejected(str(exc), exc.status)
+        return web.json_response(result)
 
     def identity_protocol(request):
         declared = request.headers.get("X-Nexus-Configuration-Protocol")
@@ -616,6 +640,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     app.router.add_post("/api/logout", logout)
     app.router.add_get("/api/inventory", inventory)
     app.router.add_post("/api/profiles", upload_profile)
+    app.router.add_post("/api/profiles/batch", upload_profile_batch)
     app.router.add_get("/api/configuration", configuration)
     app.router.add_get("/api/accounts", accounts)
     app.router.add_put("/api/accounts", save_accounts)
@@ -635,7 +660,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
     return app
 
 
-async def _json(request: web.Request) -> dict:
+async def _json(request: web.Request, *, strict_constants: bool = False) -> dict:
     if request.content_type != "application/json":
         raise web.HTTPUnsupportedMediaType(text="Use a JSON request body.")
     try:
@@ -646,7 +671,11 @@ async def _json(request: web.Request) -> dict:
                     raise ValueError("Duplicate request field")
                 result[key] = value
             return result
-        body = await request.json(loads=lambda text: json.loads(text, object_pairs_hook=unique_object))
+        def reject_constant(_value):
+            raise ValueError("Invalid JSON constant")
+        body = await request.json(loads=lambda text: json.loads(
+            text, object_pairs_hook=unique_object,
+            parse_constant=reject_constant if strict_constants else None))
     except (ValueError, UnicodeError):
         raise web.HTTPBadRequest(text="Invalid request body.") from None
     if not isinstance(body, dict):
