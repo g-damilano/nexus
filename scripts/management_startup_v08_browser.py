@@ -69,11 +69,11 @@ async def main(args):
         try:
             if args.case == "current":
                 await cdp.call("Page.reload")
-                await cdp.settle("!document.getElementById('workspace').hidden&&controlFresh&&!busy")
+                await cdp.settle("window.__v08Calls?.some(r=>r.path==='/api/session'&&r.status===200)&&!document.getElementById('workspace').hidden&&controlFresh&&!busy")
                 facts["current_real_A200_restores_usable_workspace_and_plan"] = await valid_backend() and await native_plan()
                 await expire_backend()
                 await cdp.call("Page.reload")
-                await cdp.settle("session===''&&!document.getElementById('login').hidden")
+                await cdp.settle("window.__v08Calls?.some(r=>r.path==='/api/session'&&r.status===401)&&session===''&&!document.getElementById('login').hidden")
                 facts["current_real_A401_clears_auth_and_blocks_workspace_without_replay"] = await cdp.evaluate("""csrf===''
                   &&document.getElementById('workspace').hidden&&draft===null&&managementEvents.page===null
                   &&managementEvents.timer===null&&!sessionStorage.getItem('nexus.management.session')

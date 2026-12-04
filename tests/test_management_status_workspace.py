@@ -24,7 +24,7 @@ def test_original_baseline_false_facts_remain_collectible_not_acceptance():
 
 
 def test_status_aggregate_reuses_bound_service_presentation_not_raw_status_health():
-    body = APP[APP.index("function renderStatus()"):APP.index("async function refresh()")]
+    body = APP[APP.index("function renderStatus()"):APP.index("async function refresh(")]
     assert "servicePresentations()" in body
     assert "counts[presentation.availability]++" in body
     assert "availabilityState(service)" in body
@@ -86,7 +86,9 @@ def test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control():
         assert tag == "button" and attrs["type"] == "button"
     assert ids["event-since"][1]["type"] == ids["event-until"][1]["type"] == "datetime-local"
     assert ids["event-search"][1]["maxlength"] == "128"
-    viewer = APP[APP.index("// Management-only read state:"):APP.index('if (session) api("/api/session")')]
+    from tests.test_management_startup_v08 import normalize_startup_restore
+    historical = normalize_startup_restore(APP)
+    viewer = historical[historical.index("// Management-only read state:"):historical.index('if (session) api("/api/session")')]
     assert '"/api/events/export" : "/api/events", "GET"' in viewer
     assert "eventVisible() && owner === session && epoch === state.epoch" in viewer
     assert '!$("advanced-panel").hidden && !document.hidden' in viewer
