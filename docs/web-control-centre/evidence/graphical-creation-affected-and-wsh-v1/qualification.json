@@ -1,0 +1,458 @@
+{
+  "outcome": "PASS_SCOPED_AFFECTED_4_AND_HOLD_WSH_BEFORE_UI_IDENTITY_ACCEPTANCE",
+  "candidate": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+  "production_and_existing_oracle_Emergency_observer_changes": 0,
+  "affected_freeze": {
+    "state": "FROZEN_UNEXECUTED_AFFECTED",
+    "base": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+    "source_tests": {
+      "tests/creation_affected_replay.ps1": {
+        "sha256": "dae96d8d5e7cf65aff51b2d37bffdae16ecf4cf27d7bd6910d1826acad80987d",
+        "blob": "8bbf3bdf77a9778ef9d37d52aa250284308cb427"
+      },
+      "tests/creation_emergency_replay.ps1": {
+        "sha256": "7d05ac0376c47e56345afa7b5a32d9f224c82357668a150704eeac9a6f8bf7fe",
+        "blob": "02c7928c2cd86a087cc365dc6f79c940ea25a380"
+      },
+      "tests/creation_candidate_gui_broader_events_v2.ps1": {
+        "sha256": "e83f899d92fd1290c5ab9474129ea71ea53f92dc58e2135ded2850a3a2722b0c",
+        "blob": "5391d3645ad1b605c86b9f13afb781b94b87e013"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      }
+    },
+    "package": {
+      "base": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+      "directory": "G:\\NexusQualification\\creation-affected-qualified-private-v1\\package-v1\\Create Nexus",
+      "archive": "G:\\NexusQualification\\creation-affected-qualified-private-v1\\package-v1\\Create Nexus source.zip",
+      "zip_sha256": "a36e7fdfa97bf814ad494bf89203e6afd9bd7ac8dcfb06b5ca3265e63b4894c3",
+      "manifest_sha256": "9d47d9d0e16608967188ebeef6fa8fe57e11166128ae763a81714e8701a6cbc1",
+      "source": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "f881978aed36deebef4024b86fba63853e497f91",
+          "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+          "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+          "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+          "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+        },
+        "LaunchCreate.vbs": {
+          "path": "scripts/creation-v1/LaunchCreate.vbs",
+          "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+          "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+        },
+        "FirstAccess.ps1": {
+          "path": "scripts/first-access-v1/FirstAccess.ps1",
+          "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+          "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+        },
+        "NativeFirstAccess.cs": {
+          "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+          "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+          "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+        },
+        "New-FirstAccessCandidate.ps1": {
+          "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+          "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+          "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+        },
+        "LaunchFirstAccess.vbs": {
+          "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+          "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+          "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+        },
+        "Manage-NexusManagementCandidate.ps1": {
+          "path": "scripts/Manage-NexusManagementCandidate.ps1",
+          "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+          "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+        },
+        "Start-NexusManagementCandidate.ps1": {
+          "path": "scripts/Start-NexusManagementCandidate.ps1",
+          "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+          "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+        },
+        "tokens.css": {
+          "path": "docs/web-control-centre/design-system/tokens.css",
+          "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+          "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "nexus-mark.svg": {
+          "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+          "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+          "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        }
+      }
+    },
+    "oracle_alias": "G:\\NexusQualification\\creation-affected-qualified-private-v1\\raw-v1\\oracle\\creation_candidate_gui_broader.ps1",
+    "expected": [
+      {
+        "case": "preconsent_cancel",
+        "stages": [],
+        "events": [],
+        "attempts": 0,
+        "close_deferred": false,
+        "warning": false
+      },
+      {
+        "case": "preflight_cancel",
+        "stages": [
+          "PREFLIGHT"
+        ],
+        "events": [],
+        "attempts": 0,
+        "close_deferred": true,
+        "warning": false
+      },
+      {
+        "case": "failure_cleanup",
+        "stages": [
+          "PREFLIGHT",
+          "CREATE"
+        ],
+        "events": [
+          "volume_create",
+          "bridge_create",
+          "container_create",
+          "start",
+          "exact_new_owned_stop"
+        ],
+        "attempts": 1,
+        "close_deferred": true,
+        "warning": false
+      },
+      {
+        "case": "pending_warning",
+        "stages": [
+          "PREFLIGHT",
+          "CREATE",
+          "VERIFY",
+          "HANDOFF"
+        ],
+        "events": [
+          "volume_create",
+          "bridge_create",
+          "container_create",
+          "start"
+        ],
+        "attempts": 1,
+        "close_deferred": true,
+        "warning": true
+      }
+    ],
+    "observer_seconds": 120,
+    "unchanged_Emergency_observer_seconds": 30,
+    "original_delay_seconds": 62,
+    "production_observation_warning_seconds": 60,
+    "oracle_watchdog_seconds": 95,
+    "observer_diff_sha256": "b3c759c853d66ab8e4546f804274e49c81d8089af1286bfc5d4ea382ccc85e1a",
+    "LF_flags": [
+      "core.autocrlf=false",
+      "core.eol=lf"
+    ],
+    "independent_packet_zip_sha256": "4c47cd1acf1470fe0b00a47fdaaaa4a0c2eb45d37085efd0468c69203e04b6d4",
+    "independent_review_json_sha256": "3e7dca07661d2cc42d2d279967b37f4877abee0759b8e2edf0bfb8417c9c4059",
+    "packet_member_matches_review": true,
+    "inherited_independent_scope": "PASS_SCOPED_ONE_INDEPENDENT_EMERGENCY_COHORT",
+    "scope": "One Affected cohort, no Emergency replay; all Docker/port/token/browser/WSH authority closed until dependent gate"
+  },
+  "wsh_freeze": {
+    "state": "FROZEN_UNEXECUTED_CANONICAL_WSH_INITIAL_ENTRY",
+    "base": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+    "affected_gate_strict_passed_first": true,
+    "package": {
+      "base": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+      "directory": "G:\\NexusQualification\\creation-affected-qualified-private-v1\\wsh-package-v1\\Create Nexus",
+      "archive": "G:\\NexusQualification\\creation-affected-qualified-private-v1\\wsh-package-v1\\Create Nexus source.zip",
+      "zip_sha256": "a36e7fdfa97bf814ad494bf89203e6afd9bd7ac8dcfb06b5ca3265e63b4894c3",
+      "manifest_sha256": "9d47d9d0e16608967188ebeef6fa8fe57e11166128ae763a81714e8701a6cbc1",
+      "source": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "f881978aed36deebef4024b86fba63853e497f91",
+          "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+          "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+          "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+          "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+        },
+        "LaunchCreate.vbs": {
+          "path": "scripts/creation-v1/LaunchCreate.vbs",
+          "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+          "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+        },
+        "FirstAccess.ps1": {
+          "path": "scripts/first-access-v1/FirstAccess.ps1",
+          "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+          "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+        },
+        "NativeFirstAccess.cs": {
+          "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+          "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+          "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+        },
+        "New-FirstAccessCandidate.ps1": {
+          "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+          "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+          "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+        },
+        "LaunchFirstAccess.vbs": {
+          "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+          "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+          "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+        },
+        "Manage-NexusManagementCandidate.ps1": {
+          "path": "scripts/Manage-NexusManagementCandidate.ps1",
+          "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+          "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+        },
+        "Start-NexusManagementCandidate.ps1": {
+          "path": "scripts/Start-NexusManagementCandidate.ps1",
+          "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+          "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+        },
+        "tokens.css": {
+          "path": "docs/web-control-centre/design-system/tokens.css",
+          "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+          "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "nexus-mark.svg": {
+          "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+          "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+          "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        }
+      }
+    },
+    "source_tests": {
+      "tests/creation_wsh_initial_entry.ps1": {
+        "sha256": "1bdd8a9c1b6a8201e5f775c93b18863f199a328dcc8efd5566c002a21b7f3e07",
+        "blob": "f24d2fdaf8c7c84cb5f7216d29edd7b0ed4ae3a3"
+      },
+      "tests/creation_wsh_initial_entry.cs": {
+        "sha256": "7bb3ddda9802786990b5e29f3d77d5bdcc4f5e66620a87f5af23f58ed0d59ac4",
+        "blob": "a50d588f01e87f44ef560a21e62c1d2e59cd6e3a"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      }
+    },
+    "LF_flags": [
+      "core.autocrlf=false",
+      "core.eol=lf"
+    ],
+    "expected": {
+      "launcher_attempts": 1,
+      "wscript": "C:\\Windows\\System32\\wscript.exe",
+      "script": "Unmodified LaunchCreate.vbs, no script arguments, no //B/security suppression",
+      "powershell": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "PS_flags": "-NoProfile -STA -ExecutionPolicy Bypass -WindowStyle Hidden -File <exact frozen CreateNexus.ps1>",
+      "same_identity_parent_chain_before_UI_action": true,
+      "normal_WM_CLOSE": 1,
+      "no_other_UI_action": true,
+      "source_qualified_no_job_custody0": "Fresh exact source/CLI/process; unique initial status; initial editable fields; Check enabled; unchecked disabled Consent/Create/Handoff. No prior action path can preserve this state.",
+      "two_same_window_initial_state_reads_before_close": true,
+      "PS_and_WSH_exit0": true,
+      "no_child_or_host_remaining": true,
+      "actual_creation_Docker_socket_port_token_browser_clipboard": 0
+    },
+    "readiness_wait": "Bounded30s PID-scoped child/window discovery, one launch, no relaunch or other-agent progress polling",
+    "safety": "Only exact own PID Win32 text/state reads and one normal WM_CLOSE. No injection/private job query/GetNewClosure/forced Dispose/Kill/keyboard/mouse/security bypass.",
+    "failure": "HOLD, preserve exact own identities/children, no repeated launch or own process cleanup"
+  },
+  "affected": {
+    "outcome": "PASS_SCOPED_ONE_AFFECTED_COHORT",
+    "cases": [
+      {
+        "fixture_attempts": 0,
+        "case": "preconsent_cancel",
+        "pass": true,
+        "fixture_stages": [],
+        "emergency_escape_dispatch_max_ms": 0,
+        "historical_UNKNOWN_after_release": false,
+        "forced_owned_modal": false,
+        "fixture_events": [],
+        "actual_Docker_events": "NOT_RUN",
+        "emergency_close_max_ms": 0,
+        "emergency_visible": false,
+        "escape_dispatch_ms": null,
+        "timer_deliveries": 1,
+        "sixty_second_warning": false,
+        "zero_Read_login_browser_token_clipboard": true,
+        "primary_timer_stop_observed": false,
+        "close_deferred": false,
+        "real_child_pending_at_modal": false
+      },
+      {
+        "fixture_attempts": 0,
+        "case": "preflight_cancel",
+        "pass": true,
+        "fixture_stages": [
+          "PREFLIGHT"
+        ],
+        "emergency_escape_dispatch_max_ms": 0,
+        "historical_UNKNOWN_after_release": false,
+        "forced_owned_modal": false,
+        "fixture_events": [],
+        "actual_Docker_events": "NOT_RUN",
+        "emergency_close_max_ms": 0,
+        "emergency_visible": false,
+        "escape_dispatch_ms": null,
+        "timer_deliveries": 25,
+        "sixty_second_warning": false,
+        "zero_Read_login_browser_token_clipboard": true,
+        "primary_timer_stop_observed": false,
+        "close_deferred": true,
+        "real_child_pending_at_modal": false
+      },
+      {
+        "fixture_attempts": 1,
+        "case": "failure_cleanup",
+        "pass": true,
+        "fixture_stages": [
+          "PREFLIGHT",
+          "CREATE"
+        ],
+        "emergency_escape_dispatch_max_ms": 0,
+        "historical_UNKNOWN_after_release": false,
+        "forced_owned_modal": false,
+        "fixture_events": [
+          "volume_create",
+          "bridge_create",
+          "container_create",
+          "start",
+          "exact_new_owned_stop"
+        ],
+        "actual_Docker_events": "NOT_RUN",
+        "emergency_close_max_ms": 0,
+        "emergency_visible": false,
+        "escape_dispatch_ms": 19,
+        "timer_deliveries": 24,
+        "sixty_second_warning": false,
+        "zero_Read_login_browser_token_clipboard": true,
+        "primary_timer_stop_observed": false,
+        "close_deferred": true,
+        "real_child_pending_at_modal": false
+      },
+      {
+        "fixture_attempts": 1,
+        "case": "pending_warning",
+        "pass": true,
+        "fixture_stages": [
+          "PREFLIGHT",
+          "CREATE",
+          "VERIFY",
+          "HANDOFF"
+        ],
+        "emergency_escape_dispatch_max_ms": 0,
+        "historical_UNKNOWN_after_release": false,
+        "forced_owned_modal": false,
+        "fixture_events": [
+          "volume_create",
+          "bridge_create",
+          "container_create",
+          "start"
+        ],
+        "actual_Docker_events": "NOT_RUN",
+        "emergency_close_max_ms": 0,
+        "emergency_visible": false,
+        "escape_dispatch_ms": 4,
+        "timer_deliveries": 1034,
+        "sixty_second_warning": true,
+        "zero_Read_login_browser_token_clipboard": true,
+        "primary_timer_stop_observed": false,
+        "close_deferred": true,
+        "real_child_pending_at_modal": false
+      }
+    ],
+    "host_exit0": true,
+    "both_EOF": true,
+    "partial_final_reports_parsed": true,
+    "per_case_custody0": "Original native guard passed in each original case",
+    "exact_host_absent": true,
+    "retained_direct_children": 0,
+    "forced_cleanup": 0,
+    "copied8_fixture2_sources_verified": true,
+    "WSH_preparation_after_strict_seal": true
+  },
+  "wsh": {
+    "outcome": "HOLD_CANONICAL_WSH_INITIAL_ENTRY",
+    "fixed_original_failure": "source_child_missing_or_WSH_blocked_no_bypass",
+    "launcher_attempts": 1,
+    "launcher_full_identity_bound": true,
+    "canonical_runtime_directory_created": true,
+    "source_PS_child_exists_expected_path_parent": true,
+    "frozen_full_CLI_byte_guard_passed": false,
+    "expected_CLI_length": 232,
+    "actual_CLI_length": 233,
+    "readonly_CLI_difference": {
+      "edits": [
+        {
+          "kind": "insert",
+          "expected_offset": 59,
+          "actual_offset": 59,
+          "expected_count": 0,
+          "actual_count": 1,
+          "whitespace_only": true,
+          "whitespace_codepoints": [
+            32
+          ]
+        }
+      ],
+      "post_HOLD_readonly_diagnostic": true,
+      "guard_changed": false,
+      "UI_action": 0
+    },
+    "Win32_inspector": "Compiled only; Inspect/NormalClose not reached",
+    "normal_WM_CLOSE_messages": 0,
+    "other_UI_actions": 0,
+    "forced_cleanup": 0,
+    "source_qualified_EDIT_no_job_custody0": "NOT_PROVED_NO_UI_ACCEPTANCE",
+    "exact_launcher_retained": true,
+    "direct_source_PS_children": 1,
+    "source_direct_console_children": 1,
+    "source_or_guard_correction": "NOT_APPLIED",
+    "identity_locators": [
+      "run-wsh-v1/launcher-readback-private.json",
+      "run-wsh-v1/identity-mismatch-private.json"
+    ],
+    "proposal": "Strict Windows CommandLineToArgvW exact9-token comparison + all existing executable/source/parent/creation/STA/no-extra-argument guards; pure negatives before new authorized WSH attempt"
+  },
+  "preparation_first_failure": {
+    "scope": "Input preparation only; no source/test/GUI execution",
+    "first": "Assumed15 keys within critical map; actual verified packet has14 plus separate host absence",
+    "original_freezer": "freeze.py",
+    "correction": "Require all14 critical values plus exact host absence/zero child and5 controls; no test or oracle relaxed",
+    "packet_hash_target": "ZIP matches supplied4c47; review.json has independent3e7 file identity and byte-identical packet member"
+  },
+  "actual_Docker_socket_port_token_browser_clipboard_VPN_operations_by_harness": 0,
+  "OS_wide_process_or_resource_audit_claimed": false,
+  "raw_reports_host_CLI_provider_values_or_test_output_fingerprints_published": false,
+  "private_root": "G:\\NexusQualification\\creation-affected-qualified-private-v1",
+  "actual_creation_independent_Affected_WSH_ordinary_installer_human_live_release": "HELD",
+  "no_cumulative_acceptance_from_WSH_partial_launch": true
+}
