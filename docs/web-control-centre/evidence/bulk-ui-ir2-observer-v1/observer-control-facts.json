@@ -1,0 +1,20 @@
+{
+  "provenance": "Seven recorded raw booleans, no payloads; actual returned control statuses, not browser deliveries",
+  "facts": {
+    "actual_route_clone_parser_success_body_exact_once200": true,
+    "context_reset_after_valid_request": true,
+    "invalid_JSON_status_error_body_UNKNOWN_once": true,
+    "strict_nonfinite_status_error_body_UNKNOWN_once": true,
+    "missing_body_status_error_body_UNKNOWN_once": true,
+    "duplicate_JSON_field_status_error_body_UNKNOWN_once": true,
+    "unsupported_type_status_error_body_UNKNOWN_once": true
+  },
+  "control_cohort_complete": false,
+  "uncaught_fixture_exception": "AssertionError",
+  "exception_site": "aiohttp.base_protocol.BaseProtocol.pause_reading: _parser is not None",
+  "trigger": "Oversized socket-free StreamReader fixture feed_data reaches pause watermark before handler invocation",
+  "actual_oversize_route_result": "NOT_OBTAINED",
+  "seven_contradictory_lifecycle_controls": "NOT_RUN",
+  "concurrency_and_recorder_failure_controls": "NOT_RUN",
+  "guard_final": "NOT_OBTAINED"
+}

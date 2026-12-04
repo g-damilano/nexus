@@ -1,0 +1,62 @@
+--- frozen-v1/followup_driver.py
++++ v2/followup_driver_v2.py
+@@ -15,6 +15,7 @@
+ from scripts.management_batch_import_browser import served_assets
+ from scripts.management_browser_smoke import LAYOUT
+ from followup_evaluator import evaluate
++from parser_observer import ParserObserver
+ 
+ CASE="matrix"
+ PROFILE="client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHETIC REVIEW\n</ca>\n"
+@@ -40,6 +41,7 @@
+         self.guard=guard
+         original_app=server.create_app
+         original_import=profile_library.ProfileLibrary.import_profile
++        parser_observer=ParserObserver(server._json)
+         def imported(library,region,filename,content,expected_sha256=None):
+             self.imports.append({"region":region,"filename":filename,
+                 "content":content,"create_only":expected_sha256 is None})
+@@ -54,19 +56,20 @@
+             async def observer(request,handler):
+                 entry={"method":request.method,"path":request.path}
+                 if request.path!="/api/login":self.http.append(entry)
+-                if self.inventory_fail and request.path=="/api/inventory":
+-                    response=web.Response(status=500,text="Synthetic inventory fixture failure")
+-                    entry["controlled_inventory_failure"]=True
+-                else:response=await handler(request)
+-                entry["status"]=response.status
+-                if request.path in ("/api/profiles","/api/profiles/batch") and request.method=="POST":
+-                    # Read AFTER canonical handler, never pre-read its protection/body order.
+-                    entry["body"]=await request.json()
+-                    entry["response"]=json.loads(response.text)
+-                return response
++                token=parser_observer.enter(entry)
++                try:
++                    if self.inventory_fail and request.path=="/api/inventory":
++                        response=web.Response(status=500,text="Synthetic inventory fixture failure")
++                        entry["controlled_inventory_failure"]=True
++                    else:response=await handler(request)
++                    parser_observer.response(entry,response,profile_route=request.path in (
++                        "/api/profiles","/api/profiles/batch") and request.method=="POST")
++                    return response
++                finally:
++                    parser_observer.exit(token)
+             app.middlewares.insert(0,observer)
+             return app
+-        with patch.object(server,"create_app",observed_app),patch.object(profile_library.ProfileLibrary,"import_profile",imported):
++        with patch.object(server,"create_app",observed_app),patch.object(profile_library.ProfileLibrary,"import_profile",imported),patch.object(server,"_json",parser_observer.parse):
+             async with super().server(guard):yield self
+ 
+ async def exercise(cdp,fixture,output):
+@@ -190,6 +193,11 @@
+             await native_capture("long-review")
+             await pointer("#batch-submit")
+             await eq("actual_long_accepted_results",await rows(),["accepted","accepted"])
++            await require("delegated_parse_and_delivered_status200",len(writes())==1
++                and writes()[0].get("body_status")=="PARSED" and writes()[0].get("parser_calls")==1
++                and writes()[0].get("response_status")=="PARSED" and not writes()[0].get("observation_failed")
++                and writes()[0].get("handler_return_status")==200
++                and await cdp.evaluate("JSON.stringify(window.__pendingCalls.filter(r=>r.method==='POST').map(r=>r.actual_status))")== '[200]')
+             body={"files":[{"region":r,"filename":n,"content_base64":base64.b64encode(c.encode()).decode(),
+                 **({"credential_mode":"managed"} if m else {})} for n,r,c,m in selected[:2]]}
+             await require("one_actual_exact_ordered_body_and_bytes",len(writes())==1

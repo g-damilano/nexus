@@ -1,0 +1,56 @@
+{
+  "status": "HOLD_SOCKET_FREE_CONTROL_FIXTURE_CONSTRUCTION",
+  "files": [
+    {
+      "path": "actual-commands.json",
+      "sha256": "d9196c018971224d12ab88a6be17e042329fa789412e706694469f2df2f8f6dc",
+      "bytes": 2579
+    },
+    {
+      "path": "custody-facts.json",
+      "sha256": "9d4c14bbcd37bea6704e0d78f1337aabf012d6306ba7935ce645dd7f5e9a5ad6",
+      "bytes": 1834
+    },
+    {
+      "path": "first-failure.json",
+      "sha256": "3c1d0b767d7e99161fe9bdf0c96bf18ebb0e4ea0266068a740b00ef99cf75241",
+      "bytes": 639
+    },
+    {
+      "path": "observer-adapter.diff",
+      "sha256": "02c6fa6d20c91b10dd9c22c286a030101c0d938aefa4b6558de7056533801956",
+      "bytes": 3976
+    },
+    {
+      "path": "observer-control-facts.json",
+      "sha256": "f1e1c3f36b7faec7a4b271f6e35c57ea306006585c1e0d31c5c97a251166367e",
+      "bytes": 1066
+    },
+    {
+      "path": "OBSERVER-REPAIR-FREEZE-v1.md",
+      "sha256": "b025bb16e7b1c4cdcd09527f5e0409be11bbf5c6fa343358f1b1e17bca7ef611",
+      "bytes": 4516
+    },
+    {
+      "path": "observer-repair-pins.json",
+      "sha256": "111d81a5c482874079ea97d50d18e3c89e8662dbd749830de47a082dfe5323cf",
+      "bytes": 575
+    },
+    {
+      "path": "parser_observer.py",
+      "sha256": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+      "bytes": 2528
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "b54ab08d45c1cf676dd3f09dc311f0c29829241c4b000566e903d3118015ef43",
+      "bytes": 1632
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "6c55c602c2732f498d8a9a74f73b2e4fd410ce0cbc7b90ea02bb0ad00dbf9456",
+      "bytes": 6705
+    }
+  ],
+  "privacy": "Public-safe facts/diff/code only; private full control source/logs/artifact manifests retained separately"
+}

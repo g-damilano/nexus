@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Batch UI observer lifecycle fixture HOLD:** [seven partial controls and no new app run](bulk-import-ui-observer-fixture-hold-20261204.md).
+Actual cloned-parser controls pass seven facts; oversized-body fixture fails
+before handler at bare-protocol flow control. Remaining controls/matrix NOT_RUN,
+no new browser/served evidence. Versioned socket-free fixture-only correction
+authorized; parser limits/oracles/product unchanged. Original U0721 pass and all
+prior failed/stopped cohorts retained; no batch UI integration.
+
 **Batch UI original U07 independent replay passes:** [21 facts and followup observer HOLD](bulk-import-ui-u07-replay-tooling-hold-20261204.md).
 Fresh exact-wheel install has93 package files/no bytecode; original12 controls
 reject contradictions. Original U07 completes21 facts/served7 exact/zero events.

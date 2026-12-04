@@ -1,0 +1,67 @@
+{
+  "provenance": "Literal recorded command/environment and metadata-only command facts; raw stderr stays private",
+  "observer_controls": {
+    "argv": [
+      "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+      "-B",
+      "G:\\NexusQualification\\biui-ir2c\\observer_controls.py"
+    ],
+    "cwd": "G:\\NexusQualification\\biui-ir2c",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2c\\appdata",
+      "TEMP": "G:\\NexusQualification\\biui-ir2c\\temp",
+      "TMP": "G:\\NexusQualification\\biui-ir2c\\temp",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2c\\cache"
+    },
+    "pins": {
+      "followup_driver_v2.py": "e561acb0c0934ffbf600acc0b247315794b8b0279c0ec2c0f61942c027f88185",
+      "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+      "observer_controls.py": "e93a62febe52b974eafaee6ac0d89e45f0a63e6524c58b54be96a703c7ff36c9",
+      "launch_v2.py": "ff0f7a2136d313c6c43a9d89febc0afeb74e48898155482f6256dfa5aa9c5145",
+      "OBSERVER-REPAIR-FREEZE-v1.md": "b025bb16e7b1c4cdcd09527f5e0409be11bbf5c6fa343358f1b1e17bca7ef611",
+      "observer-adapter.diff": "02c6fa6d20c91b10dd9c22c286a030101c0d938aefa4b6558de7056533801956"
+    }
+  },
+  "observer_controls_returncode": 1,
+  "metadata_commands": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2c/prepare.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2c/custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2c/custody.py",
+      "post-stop"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2c/seal_review.py"
+    ]
+  ],
+  "freeze_command": "Syntax-only ast.parse, difflib.unified_diff and SHA256 before controls; exact hashes retained",
+  "metadata_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2c\\appdata",
+    "TEMP": "G:\\NexusQualification\\biui-ir2c\\temp",
+    "TMP": "G:\\NexusQualification\\biui-ir2c\\temp",
+    "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2c\\cache"
+  },
+  "not_executed": [
+    "matrix replay",
+    "original U07 replay",
+    "original12 controls",
+    "retained26 controls",
+    "uncertain/malformed/capacity/cross-route app",
+    "source/backend broad cohorts"
+  ]
+}
