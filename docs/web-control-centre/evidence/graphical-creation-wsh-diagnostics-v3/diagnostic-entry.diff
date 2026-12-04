@@ -1,0 +1,36 @@
+--- a/tests/creation_wsh_initial_entry_v2.ps1
++++ b/tests/creation_wsh_initial_entry_v3.ps1
+@@ -11,6 +11,7 @@
+ [void](New-Item -ItemType Directory -Path $Root)
+ Add-Type -Path $Inspector
+ Add-Type -Path (Join-Path $PSScriptRoot 'creation_wsh_cli_guard_v2.cs')
++. (Join-Path $PSScriptRoot 'creation_wsh_initial_diagnostics_v3.ps1')
+ $launcher=$null;$app=$null;$out=$null;$err=$null;$closeSent=$false
+ $facts=[ordered]@{outcome='HOLD_NOT_COMPLETED';launcher_attempts=0;normal_close_messages=0
+     forced_process_or_UI_cleanup=0;no_Check_Create_Consent_Read_Handoff_actions=$true}
+@@ -58,13 +59,24 @@
+     Save-WshIdentity $candidate 'source-app-private.json'
+     $facts.child_path_full_CLI_STA_parent_creation_bound=$true
+     $app=[Diagnostics.Process]::GetProcessById([int]$candidate.ProcessId)
++    $firstViewDiagnostic=$null;$lastViewDiagnostic=$null
+     $view=$null;$watch.Restart()
+     while($watch.ElapsedMilliseconds -lt 30000 -and -not $app.HasExited){
+         $view=[CreationOwnedWindow]::Inspect([uint32]$app.Id)
++        $snapshot=ConvertTo-CreationInitialViewDiagnostic $view
++        if($null -eq $firstViewDiagnostic){$firstViewDiagnostic=$snapshot}
++        $lastViewDiagnostic=$snapshot
+         if($view.SafeEdit){break}
+         [Threading.Thread]::Sleep(25)
+     }
+-    if(-not $view -or -not $view.SafeEdit -or $app.HasExited){throw 'initial_EDIT_state_unproved_no_close'}
++    if(-not $view -or -not $view.SafeEdit -or $app.HasExited){
++        try{
++            $facts.initial_EDIT_diagnostic=Get-CreationInitialFailureDiagnostic -FirstView $firstViewDiagnostic `
++                -LastView $lastViewDiagnostic -App $app -Launcher $launcher -OutReader $out -ErrReader $err -Root $Root
++        }catch{$facts.initial_EDIT_diagnostic=@{first_view=$firstViewDiagnostic
++            last_view=$lastViewDiagnostic;observation_failed=$true}}
++        throw 'initial_EDIT_state_unproved_no_close'
++    }
+     $facts.owned_primary_visible=$view.Visible
+     $facts.initial_view=$view
+     # Repeat exact process identity and source custody immediately before
