@@ -1,0 +1,254 @@
+{
+  "product": "ba01a78bfc882ec6282d08186dbf515dddfc49e7",
+  "receipt": "19038539dc6bceb179e335c0093eb8970e331a93",
+  "viewer": "HOLD",
+  "genuine200": "NOT_RUN",
+  "full_accessibility_human_native_installation_product": "HOLD",
+  "package_prepost_sha256": "7aaa8bb7403b5835e0de6508e88e2c4c2f20f1aa3318adea551ccd468ed5cf4e",
+  "cohorts": {
+    "accounts-t6": {
+      "mode": "accounts-t6",
+      "cohorts": {
+        "original": {
+          "status": "PASS_SCOPED",
+          "facts": 30,
+          "passed": 30,
+          "failed": [],
+          "actual_served7_before": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          },
+          "actual_served7_after": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          }
+        },
+        "T6": {
+          "status": "PASS_SCOPED",
+          "facts": 46,
+          "passed": 46,
+          "failed": [],
+          "actual_served7_before": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          },
+          "actual_served7_after": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          }
+        }
+      },
+      "raw_artifact_hashes": {
+        "independent-facts.json": "42d3892cf7cb506b4b02b67c452f3dbbb57dc2341b7075949ef6ef08f3bc116d",
+        "t6-facts.json": "a3dc7f6490f3cc7149dbb12e8b549df130b24a7d1778ad4f75e0cc8e2d9afa30"
+      },
+      "final_harness": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "page_errors": 0,
+        "blocked_page_requests": 0
+      }
+    },
+    "editor-t6": {
+      "mode": "editor-t6",
+      "cohorts": {
+        "original": {
+          "status": "PASS_SCOPED",
+          "facts": 45,
+          "passed": 45,
+          "failed": [],
+          "actual_served7_before": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          },
+          "actual_served7_after": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          }
+        },
+        "T6": {
+          "status": "PASS_SCOPED",
+          "facts": 216,
+          "passed": 216,
+          "failed": [],
+          "actual_served7_before": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          },
+          "actual_served7_after": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          }
+        }
+      },
+      "raw_artifact_hashes": {
+        "independent-facts.json": "78398e1cbcd4f93d8837bedd61956bd0568b99be94a462a852be71a07e083be0",
+        "t6-facts.json": "bfded45b4fcccea63963d1111339b8f0d652804ae4e85f674288e030cd66c6b6"
+      },
+      "final_harness": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "page_errors": 0,
+        "blocked_page_requests": 0
+      }
+    },
+    "native-defaults": {
+      "mode": "native-defaults",
+      "cohorts": {
+        "supplement": {
+          "status": "PASS_SCOPED",
+          "facts": 22,
+          "passed": 22,
+          "failed": [],
+          "actual_served7_before": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          },
+          "actual_served7_after": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          }
+        }
+      },
+      "raw_artifact_hashes": {
+        "independent-supplement.json": "72e1cb77ba96cec99f575f3aebcb1d27aa9ea1fad5ac05240ee47edaff87f0e6"
+      },
+      "final_harness": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "page_errors": 0,
+        "blocked_page_requests": 0
+      }
+    },
+    "focus-preservation": {
+      "mode": "focus-preservation",
+      "cohorts": {
+        "supplement": {
+          "status": "PASS_SCOPED",
+          "facts": 13,
+          "passed": 13,
+          "failed": [],
+          "actual_served7_before": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          },
+          "actual_served7_after": {
+            "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+            "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+            "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+            "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+            "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+            "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+            "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+          }
+        }
+      },
+      "raw_artifact_hashes": {
+        "independent-supplement.json": "7385fec8522ae1ac71b4bbc15a5e7ab2dce69d42cba01a5e9292127bdbcffc18"
+      },
+      "final_harness": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.89",
+          "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "guard_events": [],
+        "page_errors": 0,
+        "blocked_page_requests": 0
+      }
+    }
+  },
+  "actual_images": {
+    "accounts-t6-account-return-Back.png": "cab6ff4cf0494e1694e927aa74a15e3a3dd239ad7e5476f008f95187bd01b5ad",
+    "accounts-t6-t6-account-320.png": "ff6c2b634a801ac70d8d2f3e40e8e53cea7aa30e258ebd3b41bf21a2296e8a52",
+    "editor-t6-t6-scope-320.png": "697d4f63c8e37d6c100e10e5fcf1e734104b855230ac6f1822b92ed057def72c",
+    "editor-t6-t6-save-access-320.png": "904ad878b7e5855fac3bbbe1e3e46e50231561516ba141275e5e5776214b5aef",
+    "native-defaults-selection-help-native-Enter-open.png": "3b7b09df78fc86482badc196587b610641d06b35336ab8c930865505ef005263",
+    "focus-preservation-missing-explicit-fallback.png": "46286b19cfdd3f13e2a8e6d41d1ebd566a3bc7ff16a7342989e3dd2e5bdd794d",
+    "focus-preservation-disabled-explicit-fallback.png": "46286b19cfdd3f13e2a8e6d41d1ebd566a3bc7ff16a7342989e3dd2e5bdd794d"
+  },
+  "new_closed_span_normalizer": {
+    "positive": 1,
+    "negative_rejections": 10,
+    "scope": "artifact adapter only, executed once; old12+17 NOT_RERUN"
+  },
+  "source_bound_carry": "Historical N72 pure mixed/invalid membership only; final native/geometry/return/default scopes freshly replayed as named",
+  "status": "PASS_SCOPED_WORKSPACE_ONLY",
+  "completed_actual_served7_pairs": 6,
+  "remaining_composites": "A02 full/register/stage/product acceptance NOT_CLAIMED; genuine200/full AX/human/native/install/live/Q/H/viewer holds unchanged"
+}

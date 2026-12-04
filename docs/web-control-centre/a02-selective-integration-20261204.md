@@ -1,0 +1,78 @@
+# A02 workspace presentation — independent scope and selective integration
+
+**Independent workspace presentation PASS_SCOPED; parent integration replay
+pending.** Full A02/stage/product closure, genuine200 and human acceptance are
+not claimed. The separate viewer remains HOLD and is **not integrated**.
+
+Owner product `ba01a78bfc882ec6282d08186dbf515dddfc49e7`;
+owner receipt `19038539dc6bceb179e335c0093eb8970e331a93`.
+[Final independent review](evidence/a02-ir3-v1/REVIEW.md),
+[exact cohorts](evidence/a02-ir3-v1/summary.json),
+[source/replay boundaries](evidence/a02-ir3-v1/REPLAY.md),
+[original manifest](evidence/a02-ir3-v1/packet-manifest.json).
+ZIP SHA256:
+`eb5fc841d79ee3e484fa39edd3f62281e3ef8d1d2f4bb389565620054831587a`.
+Parent verified31 manifest payloads and retained32 original entries exactly.
+
+## Separate final independent cohorts
+
+| Cohort | Recorded facts |
+|---|---:|
+| Accounts setup / unchanged accounts T6 |30/30;46/46|
+| N216 service/selection/invalid setup / unchanged editor T6 |45/45;216/216|
+| Independent native defaults / focus preservation |22/22;13/13|
+| Closed-span source normalizer |One positive; ten negative rejections|
+
+No new critical failures. Six actual served7 before/after pairs match; four
+completed outer harnesses report zero guard/page/blocked-request events.
+These overlapping fact cohorts are not a summed unique-test count.
+Earlier baseline/stopped cohort failures and missing AFTER observations remain
+unchanged; new completions do not retroactively fill them.
+
+The review observes native Enter/Space/pointer disclosures, exact mixed/invalid
+membership and desired-only writes, explicit visible account return, native
+Review/Save access, ordinary no-scroll restoration, safe reveal fallbacks,
+keyboard/44px/overflow/AX scope at320/360/768/1440/1920. N72 mixed selection is
+explicit source-bound historical carry, not a new final selection run.
+Setup/helper probes are labelled separately from native traversal; deliberately
+clipped no-scroll probes are not full-visible-focus passes. No lower-total-scroll,
+faster-human, complete screen-reader/contrast/accessibility or genuine200 claim.
+
+## Exact presentation-only projection
+
+The owner prototype also contains the unaccepted viewer and startup changes.
+Those are not prerequisites for the bounded A02 presentation semantics and must
+not be imported by copying the owner app or cherry-picking its whole history.
+
+Parent applied only the exact three-file delta between owner base
+`a17a98878955d559cace9d6c516d1fabe74d7a3f` and reviewed A02 product. The
+ordered before/after literal lists match that owner delta **exactly**:
+app.js eight spans, index.html five spans, style.css one span. No additional
+production change is included. All other baseline app bytes remain intact.
+
+[Projection record](evidence/a02-integration-v1/projection.json), SHA256
+`2371d15438c2c473e28cdc1b8fd9bf108d288a9b743872202935061adffc1573`.
+Inverse deltas recover the exact prior parent files, including canonical A01
+app SHA256 `9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c`.
+New focused source tests pin closure, root mirrors, held-viewer exclusion and
+six unsafe/undeclared mutation rejections. These are source checks, not browser
+or human qualification.
+
+The projection retains state-relevant counts, optional exact scope help,
+bounded focusable inventory, native read-only Review button, SUMMARY Enter
+without implicit input submit, canonical shared focus clearance, and explicit
+context-return reveal while ordinary rerenders preserve scroll. Backend batch
+and event APIs remain byte-unchanged.
+
+## Integrated qualification frontier
+
+One bounded combined source replay follows this source/test/receipt checkpoint.
+Installed/genuine-zoom qualification will use the coherent combined candidate,
+not substitute owner screenshots or repeat full regression between every
+component. Guided batch UI remains on its separate owner branch with U07
+feedback-loss repair pending; no unaccepted batch UI is included here.
+
+Keep viewer/runtime-log, genuine200/accessibility/human/Q/H, ordinary installation/
+update/rollback, live VPN and native-method/full-product gates separate.
+No main runtime merge, release or live operation. Exact feature/default README
+readback is required for G16; publication cannot close unexecuted integration.

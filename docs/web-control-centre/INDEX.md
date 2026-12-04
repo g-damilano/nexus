@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**A02 independent presentation scope passes:** [selective integration excluding held viewer](a02-selective-integration-20261204.md).
+Final accounts/editor/native/focus cohorts pass; exact A02-only three-file
+projection preserves all other A01 bytes. Parent affected replay pending;
+installed/genuinezoom/full closure not inferred. Batch UI U07 and viewer HOLD
+remain separate, neither unaccepted prototype is imported.
+
 **Guided batch UI critical feedback failure:** [U07 actual account-return witness](bulk-import-ui-feedback-hold-20261204.md).
 One installed task19 facts pass/one fails: completed five-row ledger is lost
 after account review/return, falsely showing No batch submitted. Raw secrets

@@ -1,0 +1,82 @@
+{
+  "parent": "1618dff0dd35660fb909f977015e3cb0152ea0e9",
+  "owner_base": "a17a98878955d559cace9d6c516d1fabe74d7a3f",
+  "owner_product": "ba01a78bfc882ec6282d08186dbf515dddfc49e7",
+  "scope": "Exact A02 presentation delta only; viewer excluded; no functional replay claim",
+  "files": {
+    "app.js": {
+      "baseline_sha256": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+      "projected_sha256": "035498153ef8e4794baf99c96cab890e59d1aec4814c8d88eb79972747275d22",
+      "deltas": [
+        {
+          "before": "",
+          "after": "  $(\"library-import-help\").hidden = libraryTask !== \"import\";\n"
+        },
+        {
+          "before": "    ? `Requested endpoint: ${accountContext.endpoint_id}. Current account selection: ${[...accountSelected].join(\", \") || \"(none)\"}.` : \"\";\n",
+          "after": "    ? `Requested endpoint: ${accountContext.endpoint_id}. ${accountSelected.size} endpoint${accountSelected.size === 1 ? \"\" : \"s\"} currently selected for accounts; exact targets remain listed below.` : \"\";\n"
+        },
+        {
+          "before": "    if (libraryReturnFocus?.selectionKey) restoreEndpointFocus(libraryReturnFocus.selectionKey);\n",
+          "after": "    if (libraryReturnFocus?.selectionKey) restoreEndpointFocus(libraryReturnFocus.selectionKey, true);\n"
+        },
+        {
+          "before": "function restoreEndpointFocus(key) {\n",
+          "after": "function restoreEndpointFocus(key, reveal = false) {\n"
+        },
+        {
+          "before": "  if (node && !node.disabled && node.getClientRects().length) node.focus({preventScroll: true});\n  else $(\"endpoint-search\").focus({preventScroll: true});\n",
+          "after": "  if (node && !node.disabled && node.getClientRects().length) node.focus({preventScroll: !reveal});\n  else $(\"endpoint-search\").focus({preventScroll: !reveal});\n"
+        },
+        {
+          "before": "    const counts = element(\"p\", `${selectedValid.length} selected of ${valid.length} ${accountInventoryFresh ? \"eligible for desired configuration\" : \"last-known eligible; current eligibility unknown\"} \u00b7 ${matches.length} search match${matches.length === 1 ? \"\" : \"es\"} of ${all.length} profiles \u00b7 ${selectedProblems.length} selected requiring review \u00b7 connectivity unverified`, \"nx-muted\");\n",
+          "after": "    const scope = [`${selectedValid.length} selected of ${valid.length} ${accountInventoryFresh ? \"eligible for desired configuration\" : \"last-known eligible; current eligibility unknown\"}`];\n    if (query) scope.push(`${matches.length} search match${matches.length === 1 ? \"\" : \"es\"} of ${all.length} profiles`);\n    if (selectedProblems.length) scope.push(`${selectedProblems.length} selected requiring review`);\n    const counts = element(\"p\", scope.join(\" \u00b7 \"), \"nx-muted\");\n"
+        },
+        {
+          "before": "",
+          "after": "$(\"editor-review-open\").addEventListener(\"click\", () => {\n  $(\"editor-review\").focus();\n  $(\"editor-review\").scrollIntoView({block: \"start\"});\n});\n"
+        },
+        {
+          "before": "  if (event.key === \"Enter\" && event.target.tagName !== \"BUTTON\") event.preventDefault();\n",
+          "after": "  if (event.key === \"Enter\" && ![\"BUTTON\", \"SUMMARY\"].includes(event.target.tagName)) event.preventDefault();\n"
+        }
+      ]
+    },
+    "index.html": {
+      "baseline_sha256": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+      "projected_sha256": "524d1b6edbdf582c86f3a17bd1ac6d574e17572e6b1a4205a6e9e9c00d82f138",
+      "deltas": [
+        {
+          "before": "              <p id=\"selection-help\" class=\"nx-muted\">Location selection affects all currently statically valid members of that location, including search-hidden rows. Whole-location deselection removes eligible members only; selected problems require explicit removal. Connectivity is unverified. Refresh never adds members to your draft.</p>\n",
+          "after": "              <details><summary>Selection scope and eligibility</summary><p id=\"selection-help\" class=\"nx-muted\">Location selection affects all currently statically valid members of that location, including search-hidden rows. Whole-location deselection removes eligible members only; selected problems require explicit removal. Connectivity is unverified. Refresh never adds members to your draft.</p></details>\n"
+        },
+        {
+          "before": "              <div id=\"endpoints\" class=\"nx-tight\"></div>\n",
+          "after": "              <div id=\"endpoints\" class=\"nx-tight nx-endpoint-list\" role=\"region\" aria-label=\"Available endpoint profiles\" tabindex=\"0\"></div>\n"
+        },
+        {
+          "before": "",
+          "after": "                <button id=\"editor-review-open\" class=\"nx-btn\" type=\"button\">Review and save</button>\n"
+        },
+        {
+          "before": "            <div class=\"nx-tight\"><h3>3 \u00b7 Review and save</h3><p id=\"save-review\" class=\"nx-muted\"></p><p id=\"save-blocker\" class=\"nx-muted\"></p><p id=\"save-observation\" class=\"nx-note\" role=\"status\" hidden></p><div><button id=\"review-updated\" class=\"nx-btn\" type=\"button\" hidden>Review updated settings</button></div></div>\n",
+          "after": "            <div id=\"editor-review\" class=\"nx-tight\" tabindex=\"-1\"><h3>3 \u00b7 Review and save</h3><p id=\"save-review\" class=\"nx-muted\"></p><p id=\"save-blocker\" class=\"nx-muted\"></p><p id=\"save-observation\" class=\"nx-note\" role=\"status\" hidden></p><div><button id=\"review-updated\" class=\"nx-btn\" type=\"button\" hidden>Review updated settings</button></div></div>\n"
+        },
+        {
+          "before": "          <p class=\"nx-muted\">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>\n",
+          "after": "          <p id=\"library-import-help\" class=\"nx-muted\" hidden>Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>\n"
+        }
+      ]
+    },
+    "style.css": {
+      "baseline_sha256": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "projected_sha256": "faab56280006194752fc4f50b4ba9579cea9a219309c7e6708a9c95a18dbc75a",
+      "deltas": [
+        {
+          "before": "",
+          "after": ".nx-endpoint-list {max-height:min(24rem,40dvh);overflow:auto;scrollbar-gutter:stable;scroll-padding-block:var(--nx-space-3);scroll-margin-block:var(--nx-space-2)}\n.nx :is(#editor,#library) :is(button,input,select,textarea,summary,[tabindex]) {scroll-margin-block:var(--nx-space-2)}\n"
+        }
+      ]
+    }
+  }
+}

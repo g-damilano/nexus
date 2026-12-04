@@ -1,0 +1,2527 @@
+{
+  "mode": "focus-preservation",
+  "status": "PASS_SCOPED",
+  "checks": [
+    {
+      "name": "frozen-initial-M0-and-base",
+      "passed": true
+    },
+    {
+      "name": "ordinary-native-search-preserves-focus-window-internal-and-intent",
+      "passed": true
+    },
+    {
+      "name": "nonzero-internal-setup-realized",
+      "passed": true
+    },
+    {
+      "name": "ordinary-render-default-preserves-focus-window-internal-and-intent",
+      "passed": true
+    },
+    {
+      "name": "existing:default-keeps-window-internal-intent",
+      "passed": true
+    },
+    {
+      "name": "missing:default-keeps-window-internal-intent",
+      "passed": true
+    },
+    {
+      "name": "missing:explicit-fallback-safe-visible-exact-intent",
+      "passed": true
+    },
+    {
+      "name": "disabled-origin-is-natural-search-disabled",
+      "passed": true
+    },
+    {
+      "name": "disabled:default-keeps-window-internal-intent",
+      "passed": true
+    },
+    {
+      "name": "disabled:explicit-fallback-safe-visible-exact-intent",
+      "passed": true
+    },
+    {
+      "name": "zero-write-submit-and-persisted-bytes-unchanged",
+      "passed": true
+    },
+    {
+      "name": "zero-runtime-or-event-intent",
+      "passed": true
+    },
+    {
+      "name": "served7-BEFORE-AFTER-exact",
+      "passed": true
+    }
+  ],
+  "zoom200": "NOT_RUN",
+  "setup": "routine synthetic login already completed; all capture starts before task",
+  "trace": [
+    {
+      "action": "before_helper_setup:button[data-service-id=\"browser-service\"]:Enter",
+      "state": {
+        "view": "overview",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "control-title",
+        "focusRect": {
+          "left": 16,
+          "right": 289,
+          "top": 372,
+          "bottom": 402,
+          "width": 273,
+          "height": 30
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "none",
+        "count": "0 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [],
+        "draft": null,
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "native_Enter_after_helper_setup:button[data-service-id=\"browser-service\"]",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 61
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "editor-title",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 388,
+          "bottom": 412.296875,
+          "width": 239,
+          "height": 24.296875
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1224.296875,
+          "bottom": 1248.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1890.296875,
+          "bottom": 1934.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1308.296875,
+          "bottom": 1352.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18080",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18080",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "native_text:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "initial-dirty-draft",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#endpoint-search",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 243
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1042.296875,
+          "bottom": 1066.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1708.296875,
+          "bottom": 1752.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1126.296875,
+          "bottom": 1170.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "before-native-search",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 243
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1042.296875,
+          "bottom": 1066.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1708.296875,
+          "bottom": 1752.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1126.296875,
+          "bottom": 1170.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "after-native-search",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 243
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1042.296875,
+          "bottom": 1066.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1708.296875,
+          "bottom": 1752.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1126.296875,
+          "bottom": 1170.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:input[data-selection-key=\"region:R-A\"]",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 601
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "region:R-A",
+        "focusRect": {
+          "left": 33,
+          "right": 53,
+          "top": 389.796875,
+          "bottom": 409.796875,
+          "width": 20,
+          "height": 20
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 684.296875,
+          "bottom": 708.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1350.296875,
+          "bottom": 1394.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 768.296875,
+          "bottom": 812.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup-nonzero-internal-before-actual-renderEndpoints",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 601
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "region:R-A",
+        "focusRect": {
+          "left": 33,
+          "right": 53,
+          "top": 309.796875,
+          "bottom": 329.796875,
+          "width": 20,
+          "height": 20
+        },
+        "focusVisible": true,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 684.296875,
+          "bottom": 708.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1350.296875,
+          "bottom": 1394.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 768.296875,
+          "bottom": 812.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "after-actual-renderEndpoints-default-caller",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 601
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "region:R-A",
+        "focusRect": {
+          "left": 33,
+          "right": 53,
+          "top": 309.796875,
+          "bottom": 329.796875,
+          "width": 20,
+          "height": 20
+        },
+        "focusVisible": true,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 684.296875,
+          "bottom": 708.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1350.296875,
+          "bottom": 1394.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 768.296875,
+          "bottom": 812.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "existing:direct-default-helper-probe-NOT-user-traversal",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "region:R-A",
+        "focusRect": {
+          "left": 33,
+          "right": 53,
+          "top": -317.203125,
+          "bottom": -297.203125,
+          "width": 20,
+          "height": 20
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "missing:direct-default-helper-probe-NOT-user-traversal",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": -606.703125,
+          "bottom": -562.703125,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "missing:explicit-fallback-helper-probe-NOT-user-traversal",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 243
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1042.296875,
+          "bottom": 1066.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1708.296875,
+          "bottom": 1752.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1126.296875,
+          "bottom": 1170.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "disabled:direct-default-helper-probe-NOT-user-traversal",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": -606.703125,
+          "bottom": -562.703125,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "setup_focus_scroll:#port",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 1228
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "port",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 448.296875,
+          "bottom": 492.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 57.296875,
+          "bottom": 81.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 723.296875,
+          "bottom": 767.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 141.296875,
+          "bottom": 185.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "disabled:explicit-fallback-helper-probe-NOT-user-traversal",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 243
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1042.296875,
+          "bottom": 1066.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1708.296875,
+          "bottom": 1752.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1126.296875,
+          "bottom": 1170.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "completed",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 243
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 80,
+            "height": 320,
+            "total": 2606
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1042.296875,
+          "bottom": 1066.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1708.296875,
+          "bottom": 1752.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1126.296875,
+          "bottom": 1170.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "served7_before": {
+    "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+    "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+    "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "served7_after": {
+    "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+    "/app.js": "4afa6017432639f232c16b6e3fde42019f3140489b1544e43bba7fdfe0ef64e3",
+    "/style.css": "21dca8883affe4141d97f15cf337d454b758bd507490371c628f294017747c62",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "accessibility": [],
+  "AX_boundary": "roles/names/descriptions; no input values; not full AT acceptance"
+}
