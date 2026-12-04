@@ -1,0 +1,15 @@
+{
+  "case": "E01",
+  "facts": {
+    "actual_supported_events_observed": true,
+    "read_export_same_filtered_records": true,
+    "fixed_event_meanings_and_order_correct": true,
+    "management_only_volatile_scope_truthful": true
+  },
+  "request_count": 7,
+  "statuses": {
+    "200": 6,
+    "409": 1
+  },
+  "outcome": "PASS"
+}

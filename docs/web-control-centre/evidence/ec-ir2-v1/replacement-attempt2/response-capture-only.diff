@@ -1,0 +1,16 @@
+--- narrow2/test_replacement.py
++++ replacement-attempt2/test_replacement.py
+@@ -77,7 +77,12 @@
+             # Same actual app/manager; unmodified consume_login reads new auth file.
+             with patch.object(manager.control, "plan", wraps=manager.control.plan) as plan, \
+                  patch.object(manager.control, "act", wraps=manager.control.act) as act:
+-                response = await b.login(renewed)
++                response = await b.request("POST", "/api/login", {
++                    "token": renewed.token_path.read_text().strip()})
++                assert response.status == 200, "actual B login must succeed"
++                actual_login = json.loads(response.text)
++                b.session = actual_login["session"]
++                b.csrf = actual_login["csrf"]
+                 B_session, B_csrf = b.session, b.csrf
+                 facts["B_actual_login_same_app"] = (
+                     response.status == 200 and id(b.app) == app_identity and B_session != A_session)

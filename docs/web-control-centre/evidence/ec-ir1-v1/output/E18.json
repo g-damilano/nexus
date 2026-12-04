@@ -1,0 +1,12 @@
+{
+  "case": "E18",
+  "facts": {
+    "existing_control_parameter_permission_contract_preserved": true,
+    "existing_history_authorization_and_body_boundary_preserved": true,
+    "no_store_CSP_nosniff_frame_referrer_policy_preserved": true,
+    "existing_response_and_writer_policy_not_changed": true
+  },
+  "request_count": 0,
+  "statuses": {},
+  "outcome": "PASS"
+}

@@ -1,5 +1,18 @@
 # Recoverable development index
 
+**A07 independent composite core PASS_SCOPED:** [retained run1 plus narrow teardown/E06 proof](events-core-composite-review-20261204.md).
+Original18/72/nine controls remain their exit1 cohort; fresh own-sink causal
+probe and corrected active-replacement-only run exit0. Two failures retained,
+no fictional clean18 rerun. All2763/93/5 custody stable. Combined integration/
+viewer/runtime/full D02 scope still pending; no live/creation authority.
+
+**CA-GUI-01 current affected scope qualified:** [independent Emergency replay](creation-emergency-qualified-20261204.md).
+One cohort/all original critical facts/five strict controls pass with clean
+host+EOF and no forced cleanup. Broader GUI/WSH and actual creation stay closed.
+**A07 independent review HOLD:** [18 semantic cases/72 facts and launcher cleanup](events-core-independent-hold-20261204.md).
+Semantic facts/nine controls pass, but owned-temp cleanup exits1; original
+failure retained. Narrow cleanup/E06 follow-up approved; backend remains separate.
+
 **A07 candidate2 repair handoff:** [original counterexample now producer-passing](events-config-read-repair-handoff-20261204.md).
 Unfiltered event history/export no longer reads configuration; service context
 unavailable is fixed503. Original2 predicates pass first source/installed;

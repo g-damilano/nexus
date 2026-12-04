@@ -1,0 +1,191 @@
+{
+  "outcome": "PASS_SCOPED_COMPOSITE__E06_ACTIVE_REPLACEMENT_AND_CHILD_TEARDOWN",
+  "application": "954098bcf491e68b70cab5493152608186e69a1d",
+  "wheel_sha256": "207c0bd074930c469d854251dd5f6915e5792b8ae3c14addf165a6de49bf0348",
+  "followup_source_freeze_sha256": "71046330dfc621aa029de67cbd66992de94bb83bcee17be29f0597dfb698ea26",
+  "corrected_E06_source_freeze_sha256": "8ccceae737dbd9c4ecd38eb9ec931df04f87b429325d2aaf33123a729fb095ef",
+  "original18_run1_and_creation_packets_unchanged": true,
+  "original_oracles_and9_controls_unchanged": true,
+  "original9_control_source_sha256": "4b8a8b065d74eb303b28f0ab6047866f711cd118dc83a41af8e5d91b49152113",
+  "old_run1_not_relabelled_as_clean": true,
+  "no_new_18_or27_clean_run_claim": true,
+  "cohorts": {
+    "original_run1": {
+      "review_sha256": "21731faeff8b877a2e8a14cbfd82c8d35961e49404394c91fd924622d8842ec4",
+      "semantic_cases": 18,
+      "required_facts_PASS": 72,
+      "original_controls_PASS": 9,
+      "launcher_exit": 1,
+      "cleanup_WinError32_retained": true,
+      "replayed": false
+    },
+    "fresh_owned_probe": {
+      "product_API_cases": 0,
+      "actual_probe_tests": 1,
+      "launcher_exit": 0,
+      "guard_blocked_events": 0,
+      "hook_direct_call_after_actual_association": true,
+      "source_sha256": "2435532535c4b83c937e4af0f8a961e5a571c69116ed1f90fadc4ea2bed6bb9f"
+    },
+    "narrow_run2_first": {
+      "original_controls_PASS": 9,
+      "new_E06_negative_controls_PASS": 2,
+      "actual_E06_subcase": "INCOMPLETE_ADAPTER_ERROR_AFTER_B_LOGIN",
+      "launcher_exit": 1,
+      "cleanup_failure": false,
+      "guard_blocked_events": 0,
+      "source_sha256": "e8b94d225397568f5a5bc2bf643bf69e024d2a2180db112b7a86d82aab4d516e",
+      "failure": "narrow2-first-failure.json",
+      "preserved": true
+    },
+    "narrow_E06_corrected_only": {
+      "actual_E06_subcase_PASS": 1,
+      "supplementary_boolean_facts": 12,
+      "original9_or_other18_NOT_REPEATED": true,
+      "launcher_exit": 0,
+      "guard_blocked_events": 0,
+      "source_sha256": "fa0b7fe2c10a529046078129dba10308e8d3f35d9aa2859645c99ca13bdaa482",
+      "response_capture_only_diff": "replacement-attempt2/response-capture-only.diff"
+    }
+  },
+  "owned_sink_root_cause_scope": {
+    "historical_read_only_association": {
+      "source_commit": "954098bcf491e68b70cab5493152608186e69a1d",
+      "historical_trace_hash_verified_privately": true,
+      "sharing_error_count": 2,
+      "target_is_within_original_owned_temp": true,
+      "target_matches_actual_Nexus_default_file_sink_source": true,
+      "source_initialization": "nexus.logger facade imports nexus.utilities.logger.default_logger; _ensure_configured opens two default Loguru file sinks in DEFAULT_LOG_DIR, defaulting to process cwd set by safe_pytest",
+      "original_failure_phase": "TemporaryDirectory cleanup after pytest completion/zero guard events",
+      "historical_handle_or_process_not_inspected": true,
+      "exact_old_paths_and_raw_error_values_kept_private": true,
+      "unchanged_source_pins": {
+        "scripts/egress_diagnostic_test_cleanup.py": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+        "src/nexus/utilities/logger.py": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+        "src/nexus/logger.py": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+        "src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465"
+      },
+      "fresh_owned_lock_close_probe_still_required": true
+    },
+    "actual_fresh_positive_negative_probe": {
+      "outcome": "PASS_SCOPED_OWN_PROCESS_SINK_CAUSAL_PROBE",
+      "actual_own_Nexus_file_sinks": 2,
+      "actual_Win32_rename_locks": 2,
+      "same_file_objects_closed_after_unchanged_hook": 2,
+      "actual_rename_after_closure": 2,
+      "original_guard_temp_deleted_normally": true,
+      "launcher_exit": 0,
+      "guard_blocked_events": 0,
+      "manual_log_delete_or_forced_unlock": false,
+      "historical_handle_inspection_claim": false,
+      "hypothesis_supported": "Same source initialization owns locked Loguru file sinks; unchanged child hook closes them before original temp cleanup. Historical trace matches own default sink filename/location; historical held handle was not observed.",
+      "phase2_helper_reuse_eligible": true
+    },
+    "conclusion": "Fresh same-source own sinks reproduce Win32 rename lock; same unchanged hook closes same file objects and normal original temp deletion/exit0 succeeds. Historical own-default-sink trace matches this mechanism; no claim historical held handle/process was observed.",
+    "hook_sha256": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+    "helper_changed": false,
+    "manual_log_delete_or_forced_unlock": false
+  },
+  "E06_active_replacement": {
+    "facts": {
+      "A_active_read_export_before_renewal": true,
+      "A_active_read_export_after_renewal_before_B": true,
+      "B_actual_login_same_app": true,
+      "B_read_export_200": true,
+      "A_headers_read_export_401": true,
+      "old_CSRF_with_B_session_403_before_body": true,
+      "cookie_does_not_restore_A": true,
+      "B_still_valid_after_rejections": true,
+      "no_GET_feedback_or_control_replay": true,
+      "config_key_instance_profiles_equal": true,
+      "generation_unchanged": true,
+      "no_private_session_or_consume_login_patch": true
+    },
+    "statuses": {
+      "A_before_renewal": [
+        200,
+        200
+      ],
+      "A_after_renewal_before_B": [
+        200,
+        200
+      ],
+      "B": [
+        200,
+        200
+      ],
+      "A_after_B": [
+        401,
+        401
+      ],
+      "cookie_A_without_header": [
+        401,
+        401
+      ],
+      "B_after_rejections": [
+        200,
+        200
+      ]
+    },
+    "profile_fixture_files": 1,
+    "actual_subcases": 1,
+    "private_values_exported": false
+  },
+  "E06_scope": "Controlled TEST prepare_state token renewal on one same synthetic state while same app/manager runs; no product reissue/restart API or private auth table/consume_login patch. Nonempty synthetic nonprofile bytes unchanged.",
+  "clean_owned_launcher_proof": {
+    "pure_probe_exit0": true,
+    "actual_E06_exit0": true,
+    "original_guard_unchanged": true,
+    "guard_blocked_events": 0,
+    "all_cache_output_outside_immutable_SOURCE": true,
+    "no_cleanup_exception_suppression_or_global_policy_change": true
+  },
+  "carryforward_justification": [
+    "Original18/72 and original9 exact source/facts retained with original exit1/WinError32, not rewritten",
+    "Original failure occurred after all27 assertion passes and zero guard events; source-associated own sink teardown now reproduced/closed by actual same-file causal probe",
+    "New actual E06 closes previously unisolated ACTIVE replacement, without expiry/logout/restart before B or private session writes",
+    "Original9 plus two strict E06 rejection controls passed before the retained narrow2 response-capture adapter error; unchanged AST/source and isolated literal nature justify carryforward, not a clean12-run claim",
+    "Only the failed E06 adapter boundary was corrected in a fresh source/output cohort; actual B response observed directly through unchanged original request protocol; all predicates retained plus explicit200 assertion",
+    "Same candidate all2763/93/5 and server/bootstrap pins before/after; no prod/artifact/methodology change"
+  ],
+  "scoped_dispositions": {
+    "clean_own_temp_teardown_hold": "CLOSED_SCOPED",
+    "E06_active_replacement_gap": "CLOSED_SCOPED",
+    "core_foundation": "PASS_SCOPED_COMPOSITE_NOT_GLOBAL_CLEAN_RUN",
+    "original_run1_exit1": "PRESERVED_HISTORICAL"
+  },
+  "source_custody": {
+    "raw2763_all93_all5_before_after_equal": true,
+    "custody_sha256": "61d417ce4c99fee906e319c0eb7ca842bd6ec38d5974ec8ca475990378d677f6",
+    "no_source_cache_extras": true,
+    "server_bootstrap_function_pins_equal": true
+  },
+  "first_followup_failure": {
+    "phase": "NARROW_RUN2_FIRST_E06_ADAPTER_ATTEMPT",
+    "classification": "reviewer protocol response-capture error, NOT product semantic/cleanup failure",
+    "original9_controls_completed_PASS": true,
+    "two_E06_negative_controls_completed_PASS": true,
+    "original_protocol_login_asserts200_but_returns_None": true,
+    "exception": "AttributeError: NoneType has no status attribute",
+    "actual_partial_proof": "A read/export200 before renewal and after renewal before B",
+    "launcher_exit": 1,
+    "guard_blocked_events": 0,
+    "new_cleanup_failure": false,
+    "source_frozen_before_execution": true,
+    "no_predicate_change_allowed": true,
+    "raw_log_and_auth_values_private": true
+  },
+  "privacy": "Public counts/booleans/source hashes only. Actual sink paths/handles, raw trace/provider/handler repr, tokens/sessions/CSRF, config/key/instance/profile/generation values and private log digests remain private.",
+  "private_coverage": {
+    "locator": "G:\\NexusQualification\\events-core-independent-v1\\candidate2-followup\\private-evidence-index.json",
+    "hashed_private_files": 5,
+    "no_raw_private_copy": true
+  },
+  "holds": [
+    "Full D02/A07 AdvancedUI/runtime events/pause-resume/search remain HOLD",
+    "Ordinary install/live/human/native/G00/G17/Q/H/full-product unchanged",
+    "Creation/broaderGUI/WSH remain CLOSED; no creation test repeated",
+    "Parent combined A01+93files/full/integration/publication separate"
+  ],
+  "operations": "TEST_ONLY process-local helper reuse. No prod/auth/writer/guard/predicate edit, new dependencies/host handle tool/socket/Docker/browser/native/VPN, forced unlock/tree cleanup, broad replay, Git write/push/index or owner progress inspection."
+}

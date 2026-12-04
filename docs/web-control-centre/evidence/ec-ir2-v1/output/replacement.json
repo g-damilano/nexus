@@ -1,0 +1,19 @@
+{
+  "facts": {
+    "A_active_read_export_before_renewal": true,
+    "A_active_read_export_after_renewal_before_B": true
+  },
+  "statuses": {
+    "A_before_renewal": [
+      200,
+      200
+    ],
+    "A_after_renewal_before_B": [
+      200,
+      200
+    ]
+  },
+  "profile_fixture_files": 1,
+  "actual_subcases": 1,
+  "private_values_exported": false
+}

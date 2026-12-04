@@ -1,0 +1,16 @@
+{
+  "original_source_sha256": "e8b94d225397568f5a5bc2bf643bf69e024d2a2180db112b7a86d82aab4d516e",
+  "corrected_source_sha256": "fa0b7fe2c10a529046078129dba10308e8d3f35d9aa2859645c99ca13bdaa482",
+  "correction": "Use same original request protocol for B POST/login and copy its exact original client credential update, while retaining actual response. No extra request; no private server auth state/consume_login patch.",
+  "predicates_unchanged": true,
+  "additional_explicit_B_login_status_assertion": true,
+  "freeze_before_execution": true,
+  "original9_and_two_negative_controls_NOT_REPEATED": true,
+  "command": "original safe_pytest <new>/test_replacement.py::test_E06_active_session_replacement_actual_HTTP -p scripts.egress_diagnostic_test_cleanup -x -q -o cache_dir=<new>/output/pytest-cache",
+  "files": {
+    "protocol_requests.py": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+    "replacement_eval.py": "f572b694c8748f0d06530b4292a6fa97277adc709d249fa55824cd9efa38401c",
+    "test_replacement.py": "fa0b7fe2c10a529046078129dba10308e8d3f35d9aa2859645c99ca13bdaa482",
+    "response-capture-only.diff": "d6662d2e2b0d457bc6944a4559a716d4e1decc8478df8f46c2fb42555c6da3e6"
+  }
+}

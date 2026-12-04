@@ -1,0 +1,14 @@
+{
+  "case": "E14",
+  "facts": {
+    "actual_retention_within_declared_hard_cap": true,
+    "response_and_export_sizes_bounded": true,
+    "eviction_loss_visible_and_counts_consistent": true,
+    "loss_never_implies_no_prior_incidents": true
+  },
+  "request_count": 5,
+  "statuses": {
+    "200": 5
+  },
+  "outcome": "PASS"
+}

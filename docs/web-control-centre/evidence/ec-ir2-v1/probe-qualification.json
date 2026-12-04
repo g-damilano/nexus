@@ -1,0 +1,14 @@
+{
+  "outcome": "PASS_SCOPED_OWN_PROCESS_SINK_CAUSAL_PROBE",
+  "actual_own_Nexus_file_sinks": 2,
+  "actual_Win32_rename_locks": 2,
+  "same_file_objects_closed_after_unchanged_hook": 2,
+  "actual_rename_after_closure": 2,
+  "original_guard_temp_deleted_normally": true,
+  "launcher_exit": 0,
+  "guard_blocked_events": 0,
+  "manual_log_delete_or_forced_unlock": false,
+  "historical_handle_inspection_claim": false,
+  "hypothesis_supported": "Same source initialization owns locked Loguru file sinks; unchanged child hook closes them before original temp cleanup. Historical trace matches own default sink filename/location; historical held handle was not observed.",
+  "phase2_helper_reuse_eligible": true
+}

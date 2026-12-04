@@ -1,0 +1,15 @@
+{
+  "case": "E09",
+  "facts": {
+    "severity_exact_subset": true,
+    "time_exact_subset_and_boundary_rule": true,
+    "combined_filters_exact_intersection": true,
+    "unknown_enum_bad_ranges_types_rejected": true
+  },
+  "request_count": 10,
+  "statuses": {
+    "200": 6,
+    "400": 4
+  },
+  "outcome": "PASS"
+}

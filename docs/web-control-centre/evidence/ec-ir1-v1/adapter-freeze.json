@@ -1,0 +1,31 @@
+{
+  "phase": "ORIGINAL_REQUIREMENTS_FROZEN_BEFORE_CANDIDATE; ADAPTER_FROZEN_BEFORE_EXECUTION",
+  "original_source_freeze_sha256": "5b294b612460df3245c3767ec2ab13ac574837ab910b445d72f1fbd802bc3fa1",
+  "original_oracles_sha256": "98fbfbe841178c848b7a1802a12b20d6fae9d1cbd6c4934c441345da6bce119a",
+  "original_nine_controls_sha256": "4b8a8b065d74eb303b28f0ab6047866f711cd118dc83a41af8e5d91b49152113",
+  "files": {
+    "ADAPTER-BINDING.md": "8a86c140ede28ee8618012dc8489d5191f0e4cb801cbeee57d2ac1d5776c26d2",
+    "adapter-syntax-first-failure.json": "04dcd032bf3a140bb3713547d44daead9286969e8db6f6b1976630ccdf1495ed",
+    "custody-before.json": "61d417ce4c99fee906e319c0eb7ca842bd6ec38d5974ec8ca475990378d677f6",
+    "freeze_adapter.py": "0d02cf13acf2f2c8152f6c20fca4d9011b55cc24b93cbb9137924650466c197e",
+    "frozen/candidate2-custody.json": "96678a109fb1dbb792ecaf47984fa1d9877147aa2c4bd1d2b054a6331e5926d8",
+    "frozen/docs/web-control-centre/management-events-core-contract-v1.md": "aa8c2a89ca4662ba95a6afa7c3847f31ca36187c840788b22a43e99dc010fc54",
+    "frozen/src/nexus/management/events.py": "6164e6fd14e96419f670b844d6a03ebe9819d2db59591236fc63d28ab0247d23",
+    "frozen/src/nexus/management/server.py": "4beb1dd6a1b1a0c6b7b8c620b2b9f3b3f320bee7f5faef4b15606023121ae812",
+    "oracles.py": "98fbfbe841178c848b7a1802a12b20d6fae9d1cbd6c4934c441345da6bce119a",
+    "preparation-first-failure.json": "47a6b1f1db932a1aa2b7800deff3765fe89e9c3fc683a5f57484034ffb8dfd6d",
+    "prepare-first.py": "a49e9243bd37d2c2c7d5d16f6d001b42f0c0f04fa9eda7c1bd6720f37468958a",
+    "prepare.py": "61fb5ec355afb4a4ff3a0dba2cfbd68cda9474ba4be2e607629a8df661dcea1d",
+    "protocol_requests.py": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+    "test_core-before-syntax-fix.py": "f1878ed2fd05a6a87616836bfaf9ce3870b70c2c6cf070c8d3b9d388b9af4fbd",
+    "test_core.py": "6a8729cbcbe966c03bc9b1fc30784a2972dab8127672c27e6fe4839a4712bc15",
+    "test_oracles.py": "4b8a8b065d74eb303b28f0ab6047866f711cd118dc83a41af8e5d91b49152113"
+  },
+  "case_population": "18 semantic cases /72 original required booleans /9 exact original controls",
+  "adapter_diff": "ADAPTER-BINDING.md plus new test_core.py; original oracle/evaluator/protocol bytes unchanged",
+  "command": "existing Python -P immutable candidate2-source/scripts/safe_pytest.py <own>/test_oracles.py <own>/test_core.py -x -q -o cache_dir=<own>/output/pytest-cache",
+  "output_outside_immutable_source": true,
+  "PYTHONDONTWRITEBYTECODE": 1,
+  "source_native_only": true,
+  "no_candidate_test_executed_before_freeze": true
+}

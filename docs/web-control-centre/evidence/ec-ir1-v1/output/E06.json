@@ -1,0 +1,15 @@
+{
+  "case": "E06",
+  "facts": {
+    "stale_sessions_401": true,
+    "new_authorized_session_works": true,
+    "no_old_CSRF_or_cookie_revival": true,
+    "repeat_read_export_no_control_replay": true
+  },
+  "request_count": 9,
+  "statuses": {
+    "200": 5,
+    "401": 4
+  },
+  "outcome": "PASS"
+}

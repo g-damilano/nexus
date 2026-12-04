@@ -1,0 +1,45 @@
+{
+  "facts": {
+    "A_active_read_export_before_renewal": true,
+    "A_active_read_export_after_renewal_before_B": true,
+    "B_actual_login_same_app": true,
+    "B_read_export_200": true,
+    "A_headers_read_export_401": true,
+    "old_CSRF_with_B_session_403_before_body": true,
+    "cookie_does_not_restore_A": true,
+    "B_still_valid_after_rejections": true,
+    "no_GET_feedback_or_control_replay": true,
+    "config_key_instance_profiles_equal": true,
+    "generation_unchanged": true,
+    "no_private_session_or_consume_login_patch": true
+  },
+  "statuses": {
+    "A_before_renewal": [
+      200,
+      200
+    ],
+    "A_after_renewal_before_B": [
+      200,
+      200
+    ],
+    "B": [
+      200,
+      200
+    ],
+    "A_after_B": [
+      401,
+      401
+    ],
+    "cookie_A_without_header": [
+      401,
+      401
+    ],
+    "B_after_rejections": [
+      200,
+      200
+    ]
+  },
+  "profile_fixture_files": 1,
+  "actual_subcases": 1,
+  "private_values_exported": false
+}

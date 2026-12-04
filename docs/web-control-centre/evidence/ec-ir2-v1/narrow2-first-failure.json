@@ -1,0 +1,15 @@
+{
+  "phase": "NARROW_RUN2_FIRST_E06_ADAPTER_ATTEMPT",
+  "classification": "reviewer protocol response-capture error, NOT product semantic/cleanup failure",
+  "original9_controls_completed_PASS": true,
+  "two_E06_negative_controls_completed_PASS": true,
+  "original_protocol_login_asserts200_but_returns_None": true,
+  "exception": "AttributeError: NoneType has no status attribute",
+  "actual_partial_proof": "A read/export200 before renewal and after renewal before B",
+  "launcher_exit": 1,
+  "guard_blocked_events": 0,
+  "new_cleanup_failure": false,
+  "source_frozen_before_execution": true,
+  "no_predicate_change_allowed": true,
+  "raw_log_and_auth_values_private": true
+}

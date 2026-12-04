@@ -1,0 +1,14 @@
+{
+  "case": "E16",
+  "facts": {
+    "GET_reads_do_not_generate_self_events": true,
+    "read_export_idempotent_without_external_events": true,
+    "no_control_or_history_config_account_writer_calls": true,
+    "protected_state_bytes_equal": true
+  },
+  "request_count": 9,
+  "statuses": {
+    "200": 9
+  },
+  "outcome": "PASS"
+}

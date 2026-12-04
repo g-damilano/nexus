@@ -1,0 +1,57 @@
+{
+  "classification": "POST_PYTEST_LAUNCHER_TEMP_CLEANUP_SHARING_VIOLATION",
+  "launcher_exit": 1,
+  "WinError": 32,
+  "affected_resource_kind": "own temporary log file",
+  "exact_private_trace_locator": "attempt1-private.log",
+  "raw_trace_not_published": true,
+  "traceback_source_frames": [
+    {
+      "file": "shutil.py",
+      "line": 633
+    },
+    {
+      "file": "safe_pytest.py",
+      "line": 143
+    },
+    {
+      "file": "safe_pytest.py",
+      "line": 38
+    },
+    {
+      "file": "tempfile.py",
+      "line": 950
+    },
+    {
+      "file": "tempfile.py",
+      "line": 954
+    },
+    {
+      "file": "tempfile.py",
+      "line": 934
+    },
+    {
+      "file": "shutil.py",
+      "line": 781
+    },
+    {
+      "file": "shutil.py",
+      "line": 635
+    },
+    {
+      "file": "tempfile.py",
+      "line": 909
+    }
+  ],
+  "exact_file_identity_kept_private": true,
+  "pytest_completed_progress": 27,
+  "reached100percent": true,
+  "guard_blocked_events": 0,
+  "product_case_failures_observed": 0,
+  "all18_fact_files_completed": true,
+  "cleanup_completed": false,
+  "root_cause": "Not independently established; do not infer a product defect or force cleanup",
+  "retry": 0,
+  "timeout_guard_predicate_changes": 0,
+  "no_successful_launcher_exit_claim": true
+}

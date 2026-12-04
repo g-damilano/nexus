@@ -1,0 +1,16 @@
+{
+  "case": "E12",
+  "facts": {
+    "canonical_safe_ID_permitted_despite_secretlike_spelling": true,
+    "unconfigured_alias_never_exported": true,
+    "unknown_service_filter_rejected_without_echo": true,
+    "no_semantic_secret_classifier_claim": true
+  },
+  "request_count": 7,
+  "statuses": {
+    "200": 5,
+    "409": 1,
+    "400": 1
+  },
+  "outcome": "PASS"
+}

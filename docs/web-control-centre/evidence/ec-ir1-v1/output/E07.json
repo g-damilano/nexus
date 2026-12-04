@@ -1,0 +1,16 @@
+{
+  "case": "E07",
+  "facts": {
+    "valid_limit_boundaries_match_actual_rows": true,
+    "overlimit_and_wrong_types_rejected": true,
+    "duplicate_unknown_nonfinite_inputs_rejected": true,
+    "body_size_and_parser_policy_preserved": true
+  },
+  "request_count": 17,
+  "statuses": {
+    "200": 4,
+    "400": 12,
+    "413": 1
+  },
+  "outcome": "PASS"
+}

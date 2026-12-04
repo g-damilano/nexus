@@ -1,0 +1,15 @@
+{
+  "case": "E03",
+  "facts": {
+    "host_origin_fetch_forwarding_denied": true,
+    "canonical_GET_origin_policy_preserved": true,
+    "POST_requires_same_origin": true,
+    "no_proxy_remote_or_cookie_authority_added": true
+  },
+  "request_count": 15,
+  "statuses": {
+    "200": 2,
+    "403": 13
+  },
+  "outcome": "PASS"
+}

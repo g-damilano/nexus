@@ -1,0 +1,231 @@
+{
+  "outcome": "PREPARATION_ORACLES_FROZEN__ALL_PRODUCT_AND_CONTROL_CASES_NOT_RUN",
+  "prerequisite_pins": [
+    "7ec1d787f461b6544750b001ac1c639f6335f762",
+    "4b0183c39d9dc1e8c6d40e62aa6d8a039cd51bb6"
+  ],
+  "prerequisites_sha256": "4140f5907d5cc56fba5e852e4fda720543152b477fff045a0283c6eb00ff7d59",
+  "original_goal_D02_A07_auth_redaction_control_history_sources_read": true,
+  "prerequisite_files_identical_at_both_pins": 12,
+  "candidate_or_author_A07_implementation_inspected": false,
+  "original_oracle_freeze_sha256": "072055a1edd5acabb0c5611b010285b86b3c1e22059f0d9cee98dc9d081127b7",
+  "semantic_contract_source_sha256": "98fbfbe841178c848b7a1802a12b20d6fae9d1cbd6c4934c441345da6bce119a",
+  "literal_evaluator_test_source_sha256": "4b8a8b065d74eb303b28f0ab6047866f711cd118dc83a41af8e5d91b49152113",
+  "source_freeze_sha256": "5b294b612460df3245c3767ec2ab13ac574837ab910b445d72f1fbd802bc3fa1",
+  "population": {
+    "semantic_cases": 18,
+    "required_boolean_facts": 72,
+    "semantic_cases_executed": 0,
+    "semantic_cases_NOT_RUN": 18,
+    "evaluator_controls": 9,
+    "evaluator_controls_executed": 0,
+    "evaluator_controls_NOT_RUN": 9,
+    "product_PASS": 0,
+    "product_FAIL": 0,
+    "no_product_baseline_replay": true
+  },
+  "case_dispositions": {
+    "E01": {
+      "status": "NOT_RUN",
+      "purpose": "Useful actual bounded history and equivalent redacted export",
+      "required_facts": [
+        "actual_supported_events_observed",
+        "read_export_same_filtered_records",
+        "fixed_event_meanings_and_order_correct",
+        "management_only_volatile_scope_truthful"
+      ]
+    },
+    "E02": {
+      "status": "NOT_RUN",
+      "purpose": "Read/query/export all require authorization",
+      "required_facts": [
+        "all_event_routes_unauthorized_401",
+        "no_event_or_secret_disclosure",
+        "rejected_before_privileged_body_or_reader_use",
+        "cookie_not_session_authority"
+      ]
+    },
+    "E03": {
+      "status": "NOT_RUN",
+      "purpose": "Exact existing transport/origin boundary, not new host authority",
+      "required_facts": [
+        "host_origin_fetch_forwarding_denied",
+        "canonical_GET_origin_policy_preserved",
+        "POST_requires_same_origin",
+        "no_proxy_remote_or_cookie_authority_added"
+      ]
+    },
+    "E04": {
+      "status": "NOT_RUN",
+      "purpose": "CSRF rejection precedes query/export POST work",
+      "required_facts": [
+        "bad_CSRF_403_before_body_use",
+        "no_rejected_query_export_work",
+        "valid_existing_session_CSRF_works",
+        "no_capability_in_error"
+      ]
+    },
+    "E05": {
+      "status": "NOT_RUN",
+      "purpose": "Query-string ban includes filters, cursors and credential-looking values",
+      "required_facts": [
+        "all_query_strings_rejected_400",
+        "no_query_value_echo",
+        "no_reader_exporter_invocation",
+        "no_change_to_existing_query_policy"
+      ]
+    },
+    "E06": {
+      "status": "NOT_RUN",
+      "purpose": "Expiry/logout/replacement/restart cannot replay session authority",
+      "required_facts": [
+        "stale_sessions_401",
+        "new_authorized_session_works",
+        "no_old_CSRF_or_cookie_revival",
+        "repeat_read_export_no_control_replay"
+      ]
+    },
+    "E07": {
+      "status": "NOT_RUN",
+      "purpose": "Strict bounded input, no high-limit escape or parser bypass",
+      "required_facts": [
+        "valid_limit_boundaries_match_actual_rows",
+        "overlimit_and_wrong_types_rejected",
+        "duplicate_unknown_nonfinite_inputs_rejected",
+        "body_size_and_parser_policy_preserved"
+      ]
+    },
+    "E08": {
+      "status": "NOT_RUN",
+      "purpose": "Cursor paging is real, bounded and loss-aware",
+      "required_facts": [
+        "exact_pages_no_missing_or_duplicate_records",
+        "cursor_types_bounds_rejected",
+        "every_page_within_hard_limit",
+        "expired_or_lost_cursor_truthful"
+      ]
+    },
+    "E09": {
+      "status": "NOT_RUN",
+      "purpose": "Severity and time filters select actual records, not just echo parameters",
+      "required_facts": [
+        "severity_exact_subset",
+        "time_exact_subset_and_boundary_rule",
+        "combined_filters_exact_intersection",
+        "unknown_enum_bad_ranges_types_rejected"
+      ]
+    },
+    "E10": {
+      "status": "NOT_RUN",
+      "purpose": "Service filtering is from actual trusted canonical context",
+      "required_facts": [
+        "service_context_from_trusted_canonical_configuration",
+        "service_filter_exact_subset",
+        "installation_and_service_scopes_not_confused",
+        "raw_request_alias_not_trusted"
+      ]
+    },
+    "E11": {
+      "status": "NOT_RUN",
+      "purpose": "No secret/body/error/traffic/profile/path leakage across any event surface",
+      "required_facts": [
+        "all_synthetic_secret_canaries_absent",
+        "raw_body_traffic_profile_exception_path_absent",
+        "only_fixed_catalogue_fields_and_trusted_service_label",
+        "export_name_and_errors_no_dynamic_private_text"
+      ]
+    },
+    "E12": {
+      "status": "NOT_RUN",
+      "purpose": "Provenance boundary and false-positive redaction control",
+      "required_facts": [
+        "canonical_safe_ID_permitted_despite_secretlike_spelling",
+        "unconfigured_alias_never_exported",
+        "unknown_service_filter_rejected_without_echo",
+        "no_semantic_secret_classifier_claim"
+      ]
+    },
+    "E13": {
+      "status": "NOT_RUN",
+      "purpose": "Read-only diagnostics useful during configuration failure",
+      "required_facts": [
+        "read_export_still_useful_with_unavailable_config",
+        "retained_safe_records_not_blank_or_false_healthy",
+        "new_unproven_labels_not_admitted",
+        "no_config_repair_or_writer_invoked"
+      ]
+    },
+    "E14": {
+      "status": "NOT_RUN",
+      "purpose": "Actual memory/response bounds and explicit eviction/loss",
+      "required_facts": [
+        "actual_retention_within_declared_hard_cap",
+        "response_and_export_sizes_bounded",
+        "eviction_loss_visible_and_counts_consistent",
+        "loss_never_implies_no_prior_incidents"
+      ]
+    },
+    "E15": {
+      "status": "NOT_RUN",
+      "purpose": "Volatile restart scope, not durable or whole-runtime logging",
+      "required_facts": [
+        "fresh_core_does_not_restore_old_volatile_records",
+        "restart_loss_scope_truthful",
+        "old_cursor_not_current_continuity",
+        "no_persistent_log_or_runtime_collection_claim"
+      ]
+    },
+    "E16": {
+      "status": "NOT_RUN",
+      "purpose": "Read/export do not cause GET feedback or invoke control/writers",
+      "required_facts": [
+        "GET_reads_do_not_generate_self_events",
+        "read_export_idempotent_without_external_events",
+        "no_control_or_history_config_account_writer_calls",
+        "protected_state_bytes_equal"
+      ]
+    },
+    "E17": {
+      "status": "NOT_RUN",
+      "purpose": "Cancellation/failure/lost response is bounded and non-replaying",
+      "required_facts": [
+        "actual_cancel_or_delivery_failure_boundary_observed",
+        "no_control_write_or_automatic_retry",
+        "subsequent_authorized_read_still_works",
+        "no_leaked_task_or_false_continuity"
+      ]
+    },
+    "E18": {
+      "status": "NOT_RUN",
+      "purpose": "Protected control/history and response policy unchanged",
+      "required_facts": [
+        "existing_control_parameter_permission_contract_preserved",
+        "existing_history_authorization_and_body_boundary_preserved",
+        "no_store_CSP_nosniff_frame_referrer_policy_preserved",
+        "existing_response_and_writer_policy_not_changed"
+      ]
+    }
+  },
+  "evaluator_controls": [
+    "test_complete_semantic_fact_set_positive",
+    "test_false_critical_fact_strictly_rejected",
+    "test_truthy_nonbool_NOT_RUN_and_missing_rejected",
+    "test_actual_secret_canary_detected_even_in_otherwise_successful_export",
+    "test_high_limit_bypass_cannot_pass_other_metadata",
+    "test_raw_alias_and_unknown_filter_cannot_pass",
+    "test_authorized_ID_spelling_not_magically_a_secret",
+    "test_stale_session_or_control_replay_is_not_masked",
+    "test_misleading_empty_diagnostics_and_unreported_loss_rejected"
+  ],
+  "implementation_binding": "Routes/codes/schema/capacity/cursor/time domains and actual aiohttp/core adapter DEFERRED; no new framework/product model/capability/response invented",
+  "future_replay": "REPLAY.md: existing real-byte Requests/prepare_state/control fixture; original safe_pytest import/network/process guard; explicit G output cache_dir outside immutable SOURCE",
+  "first_failures": "NONE: no product/evaluator run performed; preserve every future first attempt and source before execution",
+  "holds": [
+    "Full Advanced UI/runtime events/pause-resume/search/log-delivery UI remain HOLD",
+    "Management-only volatile core NOT_YET_QUALIFIED; useful config-unavailable diagnostics required",
+    "Human/Q/H/native/G00/G17/live/whole-product and existing logging holds unchanged"
+  ],
+  "privacy": "Public immutable source/Git hashes and synthetic literal evaluator inputs only; no actual state/credential/token/key/instance/history fingerprint, raw private profile/traffic/log or host access",
+  "operations": "Git immutable blob reads and own G source/custody writes only. No product imports/tests/browser/listener/network/VPN/Docker/global dependency/prod/policy edit, other owner tree/progress inspection, commit/push/index or polling.",
+  "next": "WAIT for explicit immutable candidate2 identity/manifest/wheel/early scope; then independently bind/freeze minimal actual adapter without changing original purpose or accepting metadata-only success."
+}

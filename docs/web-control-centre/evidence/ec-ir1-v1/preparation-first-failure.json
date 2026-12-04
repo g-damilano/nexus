@@ -1,0 +1,7 @@
+{
+  "source": "prepare-first.py",
+  "classification": "reviewer immutable-proof envelope format assumption; no product/test execution",
+  "exception": "AssertionError at len(proof)",
+  "correction": "Actual SHA-pinned proof uses source_commit/files mapping with git_blob fields, not the older list-of-path/blob format. Parse the fixed envelope and retain all2763 path/blob/SHA comparisons. No pin, predicate or artifact changed.",
+  "source_or_product_outputs_created": 0
+}

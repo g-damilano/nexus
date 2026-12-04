@@ -1,0 +1,15 @@
+{
+  "case": "E05",
+  "facts": {
+    "all_query_strings_rejected_400": true,
+    "no_query_value_echo": true,
+    "no_reader_exporter_invocation": true,
+    "no_change_to_existing_query_policy": true
+  },
+  "request_count": 8,
+  "statuses": {
+    "200": 2,
+    "400": 6
+  },
+  "outcome": "PASS"
+}

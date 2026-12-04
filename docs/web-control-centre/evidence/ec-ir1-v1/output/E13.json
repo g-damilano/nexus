@@ -1,0 +1,16 @@
+{
+  "case": "E13",
+  "facts": {
+    "read_export_still_useful_with_unavailable_config": true,
+    "retained_safe_records_not_blank_or_false_healthy": true,
+    "new_unproven_labels_not_admitted": true,
+    "no_config_repair_or_writer_invoked": true
+  },
+  "request_count": 7,
+  "statuses": {
+    "200": 5,
+    "503": 1,
+    "400": 1
+  },
+  "outcome": "PASS"
+}

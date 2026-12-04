@@ -1,0 +1,16 @@
+{
+  "case": "E04",
+  "facts": {
+    "bad_CSRF_403_before_body_use": true,
+    "no_rejected_query_export_work": true,
+    "valid_existing_session_CSRF_works": true,
+    "no_capability_in_error": true
+  },
+  "request_count": 11,
+  "statuses": {
+    "200": 4,
+    "403": 6,
+    "405": 1
+  },
+  "outcome": "PASS"
+}

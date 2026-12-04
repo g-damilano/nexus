@@ -1,0 +1,8 @@
+{
+  "classification": "reviewer adapter static SyntaxError before product import or execution",
+  "source": "test_core-before-syntax-fix.py",
+  "line": 320,
+  "exception": "unmatched closing parenthesis",
+  "correction": "Remove one unmatched closing parenthesis in E11 return expression; no frozen requirement, fact or test predicate changed.",
+  "product_cases_executed": 0
+}

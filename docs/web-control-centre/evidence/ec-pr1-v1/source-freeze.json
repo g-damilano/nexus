@@ -1,0 +1,33 @@
+{
+  "scope": "A07 core independent preparation before candidate source exposure",
+  "files": {
+    "ORACLE-FREEZE.md": "072055a1edd5acabb0c5611b010285b86b3c1e22059f0d9cee98dc9d081127b7",
+    "REPLAY.md": "7f9cf96a0e3df8a92ab0756e5ac1f8fdac4fa7fb1cbef705f2861a99033722f9",
+    "case-plan.json": "99178c624e51eb01aeacc91419a6a0129bab25c1764b7bb4fb825233a0c75ee6",
+    "freeze.py": "388730c5f09f0c19386b96f69de4e0babf181e16d6b8a65f53f3eb88fa22ccd6",
+    "frozen/docs/web-control-centre/OPENCODE-GOAL.txt": "e3a248679604234dfcfe3f7675fd80ac089312c7b06c4edef748542808c3f6a3",
+    "frozen/docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md": "8eb3256f41ad3b318ad4a0d9d738a0bbf43e2e39eee70be285784bf4bc2e85b6",
+    "frozen/docs/web-control-centre/design-system/UX-VERIFICATION-AUDIT-20261203.md": "1d7df1d0c395d1c859004e4ec1afd120fb64b56480937b7c2d845d36c23cc1d0",
+    "frozen/scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "frozen/src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+    "frozen/src/nexus/management/diagnostic_history.py": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+    "frozen/src/nexus/management/history_recovery.py": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+    "frozen/src/nexus/management/server.py": "e93b3ea1332df0a6a44d39d57bf9f17e67460d0a7b34de97852d1f537f106746",
+    "frozen/src/nexus/management/service_control.py": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+    "frozen/tests/test_management_security_review.py": "c2e824b9f2fe1386ab067bec0487097324c8b26e7f18e4749600abee1addab40",
+    "frozen/tests/test_management_server.py": "df88bd9f55334fb81966c642dddeb60c3d2108568c755fb2cf600c5c1bd4a515",
+    "frozen/tests/test_management_service_control_http.py": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+    "oracles.py": "98fbfbe841178c848b7a1802a12b20d6fae9d1cbd6c4934c441345da6bce119a",
+    "prerequisites.json": "4140f5907d5cc56fba5e852e4fda720543152b477fff045a0283c6eb00ff7d59",
+    "recover.py": "6305f8c3b4dbfcc7129d3f8daa8e1d512921438d613b7f0697df91b8b90f6ee0",
+    "test_oracles.py": "4b8a8b065d74eb303b28f0ab6047866f711cd118dc83a41af8e5d91b49152113"
+  },
+  "product_cases": 18,
+  "required_semantic_facts": 72,
+  "evaluator_control_sources": 9,
+  "candidate_inspected": false,
+  "execution": "NONE: source extraction and AST/byte custody only, no tests or product import",
+  "fixture_adapter": "DEFERRED until immutable candidate2 handoff; not mocked or invented",
+  "safe_launcher_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+  "mandatory_future_cache_option": "-o cache_dir=<own fresh G OUTPUT outside immutable SOURCE>"
+}

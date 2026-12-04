@@ -1,0 +1,17 @@
+{
+  "case": "E11",
+  "facts": {
+    "all_synthetic_secret_canaries_absent": true,
+    "raw_body_traffic_profile_exception_path_absent": true,
+    "only_fixed_catalogue_fields_and_trusted_service_label": true,
+    "export_name_and_errors_no_dynamic_private_text": true
+  },
+  "request_count": 7,
+  "statuses": {
+    "200": 4,
+    "409": 1,
+    "500": 1,
+    "400": 1
+  },
+  "outcome": "PASS"
+}

@@ -1,0 +1,57 @@
+{
+  "pins": [
+    "7ec1d787f461b6544750b001ac1c639f6335f762",
+    "4b0183c39d9dc1e8c6d40e62aa6d8a039cd51bb6"
+  ],
+  "files": {
+    "docs/web-control-centre/OPENCODE-GOAL.txt": {
+      "sha256": "e3a248679604234dfcfe3f7675fd80ac089312c7b06c4edef748542808c3f6a3",
+      "identical_at_both_pins": true
+    },
+    "docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md": {
+      "sha256": "8eb3256f41ad3b318ad4a0d9d738a0bbf43e2e39eee70be285784bf4bc2e85b6",
+      "identical_at_both_pins": true
+    },
+    "docs/web-control-centre/design-system/UX-VERIFICATION-AUDIT-20261203.md": {
+      "sha256": "1d7df1d0c395d1c859004e4ec1afd120fb64b56480937b7c2d845d36c23cc1d0",
+      "identical_at_both_pins": true
+    },
+    "src/nexus/management/server.py": {
+      "sha256": "e93b3ea1332df0a6a44d39d57bf9f17e67460d0a7b34de97852d1f537f106746",
+      "identical_at_both_pins": true
+    },
+    "src/nexus/management/bootstrap.py": {
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "identical_at_both_pins": true
+    },
+    "src/nexus/management/diagnostic_history.py": {
+      "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830",
+      "identical_at_both_pins": true
+    },
+    "src/nexus/management/history_recovery.py": {
+      "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c",
+      "identical_at_both_pins": true
+    },
+    "src/nexus/management/service_control.py": {
+      "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0",
+      "identical_at_both_pins": true
+    },
+    "tests/test_management_server.py": {
+      "sha256": "df88bd9f55334fb81966c642dddeb60c3d2108568c755fb2cf600c5c1bd4a515",
+      "identical_at_both_pins": true
+    },
+    "tests/test_management_security_review.py": {
+      "sha256": "c2e824b9f2fe1386ab067bec0487097324c8b26e7f18e4749600abee1addab40",
+      "identical_at_both_pins": true
+    },
+    "tests/test_management_service_control_http.py": {
+      "sha256": "fe5480e83a6e4d2dd9ed7eb33007d033dee8843bb06cb6aa6f4cc647425bef92",
+      "identical_at_both_pins": true
+    },
+    "scripts/safe_pytest.py": {
+      "sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "identical_at_both_pins": true
+    }
+  },
+  "candidate_inspected": false
+}

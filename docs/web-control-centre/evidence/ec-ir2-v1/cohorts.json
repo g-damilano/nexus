@@ -1,0 +1,39 @@
+{
+  "original_run1": {
+    "review_sha256": "21731faeff8b877a2e8a14cbfd82c8d35961e49404394c91fd924622d8842ec4",
+    "semantic_cases": 18,
+    "required_facts_PASS": 72,
+    "original_controls_PASS": 9,
+    "launcher_exit": 1,
+    "cleanup_WinError32_retained": true,
+    "replayed": false
+  },
+  "fresh_owned_probe": {
+    "product_API_cases": 0,
+    "actual_probe_tests": 1,
+    "launcher_exit": 0,
+    "guard_blocked_events": 0,
+    "hook_direct_call_after_actual_association": true,
+    "source_sha256": "2435532535c4b83c937e4af0f8a961e5a571c69116ed1f90fadc4ea2bed6bb9f"
+  },
+  "narrow_run2_first": {
+    "original_controls_PASS": 9,
+    "new_E06_negative_controls_PASS": 2,
+    "actual_E06_subcase": "INCOMPLETE_ADAPTER_ERROR_AFTER_B_LOGIN",
+    "launcher_exit": 1,
+    "cleanup_failure": false,
+    "guard_blocked_events": 0,
+    "source_sha256": "e8b94d225397568f5a5bc2bf643bf69e024d2a2180db112b7a86d82aab4d516e",
+    "failure": "narrow2-first-failure.json",
+    "preserved": true
+  },
+  "narrow_E06_corrected_only": {
+    "actual_E06_subcase_PASS": 1,
+    "supplementary_boolean_facts": 12,
+    "original9_or_other18_NOT_REPEATED": true,
+    "launcher_exit": 0,
+    "guard_blocked_events": 0,
+    "source_sha256": "fa0b7fe2c10a529046078129dba10308e8d3f35d9aa2859645c99ca13bdaa482",
+    "response_capture_only_diff": "replacement-attempt2/response-capture-only.diff"
+  }
+}

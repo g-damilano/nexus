@@ -1,0 +1,15 @@
+{
+  "case": "E08",
+  "facts": {
+    "exact_pages_no_missing_or_duplicate_records": true,
+    "cursor_types_bounds_rejected": true,
+    "every_page_within_hard_limit": true,
+    "expired_or_lost_cursor_truthful": true
+  },
+  "request_count": 11,
+  "statuses": {
+    "200": 8,
+    "400": 3
+  },
+  "outcome": "PASS"
+}

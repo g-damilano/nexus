@@ -1,0 +1,15 @@
+{
+  "case": "E10",
+  "facts": {
+    "service_context_from_trusted_canonical_configuration": true,
+    "service_filter_exact_subset": true,
+    "installation_and_service_scopes_not_confused": true,
+    "raw_request_alias_not_trusted": true
+  },
+  "request_count": 7,
+  "statuses": {
+    "200": 6,
+    "404": 1
+  },
+  "outcome": "PASS"
+}

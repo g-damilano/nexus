@@ -1,0 +1,431 @@
+{
+  "outcome": "HOLD_CLEAN_LAUNCHER_QUALIFICATION__18_SEMANTIC_CASES_PASS",
+  "application": "954098bcf491e68b70cab5493152608186e69a1d",
+  "handoff": "efff91e65fb5bb68ea2dbe70d15512863c1be515",
+  "wheel_sha256": "207c0bd074930c469d854251dd5f6915e5792b8ae3c14addf165a6de49bf0348",
+  "initial_prerequisite_packet_sha256": "545688dee6d5439ecbbfc1e20ef658efd09e671fc4d89ce121d0f95a8a7ed9f0",
+  "original_requirements_source_freeze_sha256": "5b294b612460df3245c3767ec2ab13ac574837ab910b445d72f1fbd802bc3fa1",
+  "original_oracles_unchanged": true,
+  "original_controls_unchanged": true,
+  "adapter_source_freeze_sha256": "0238f4e289dc281d6fcaa74b0cc30fc11b9cb90bbe64995c71f099e65b8114cc",
+  "adapter_test_source_sha256": "6a8729cbcbe966c03bc9b1fc30784a2972dab8127672c27e6fe4839a4712bc15",
+  "oracles_source_sha256": "98fbfbe841178c848b7a1802a12b20d6fae9d1cbd6c4934c441345da6bce119a",
+  "original_controls_source_sha256": "4b8a8b065d74eb303b28f0ab6047866f711cd118dc83a41af8e5d91b49152113",
+  "binding": "ADAPTER-BINDING.md; new real aiohttp adapter with exact original oracle/helper copies, no changed expectation",
+  "population": {
+    "actual_semantic_cases_completed": 18,
+    "actual_required_facts_PASS": 72,
+    "semantic_fact_FAIL": 0,
+    "original_strict_controls_PASS": 9,
+    "pytest_progress_PASS": 27,
+    "offline_guard_blocked_events": 0,
+    "launcher_exit": 1,
+    "cleanup_failure": 1,
+    "reruns": 0,
+    "no_global_or_installed_process_acceptance": true
+  },
+  "actual_cases": {
+    "E01": {
+      "case": "E01",
+      "facts": {
+        "actual_supported_events_observed": true,
+        "read_export_same_filtered_records": true,
+        "fixed_event_meanings_and_order_correct": true,
+        "management_only_volatile_scope_truthful": true
+      },
+      "request_count": 7,
+      "statuses": {
+        "200": 6,
+        "409": 1
+      },
+      "outcome": "PASS"
+    },
+    "E02": {
+      "case": "E02",
+      "facts": {
+        "all_event_routes_unauthorized_401": true,
+        "no_event_or_secret_disclosure": true,
+        "rejected_before_privileged_body_or_reader_use": true,
+        "cookie_not_session_authority": true
+      },
+      "request_count": 8,
+      "statuses": {
+        "200": 2,
+        "401": 6
+      },
+      "outcome": "PASS"
+    },
+    "E03": {
+      "case": "E03",
+      "facts": {
+        "host_origin_fetch_forwarding_denied": true,
+        "canonical_GET_origin_policy_preserved": true,
+        "POST_requires_same_origin": true,
+        "no_proxy_remote_or_cookie_authority_added": true
+      },
+      "request_count": 15,
+      "statuses": {
+        "200": 2,
+        "403": 13
+      },
+      "outcome": "PASS"
+    },
+    "E04": {
+      "case": "E04",
+      "facts": {
+        "bad_CSRF_403_before_body_use": true,
+        "no_rejected_query_export_work": true,
+        "valid_existing_session_CSRF_works": true,
+        "no_capability_in_error": true
+      },
+      "request_count": 11,
+      "statuses": {
+        "200": 4,
+        "403": 6,
+        "405": 1
+      },
+      "outcome": "PASS"
+    },
+    "E05": {
+      "case": "E05",
+      "facts": {
+        "all_query_strings_rejected_400": true,
+        "no_query_value_echo": true,
+        "no_reader_exporter_invocation": true,
+        "no_change_to_existing_query_policy": true
+      },
+      "request_count": 8,
+      "statuses": {
+        "200": 2,
+        "400": 6
+      },
+      "outcome": "PASS"
+    },
+    "E06": {
+      "case": "E06",
+      "facts": {
+        "stale_sessions_401": true,
+        "new_authorized_session_works": true,
+        "no_old_CSRF_or_cookie_revival": true,
+        "repeat_read_export_no_control_replay": true
+      },
+      "request_count": 9,
+      "statuses": {
+        "200": 5,
+        "401": 4
+      },
+      "outcome": "PASS"
+    },
+    "E07": {
+      "case": "E07",
+      "facts": {
+        "valid_limit_boundaries_match_actual_rows": true,
+        "overlimit_and_wrong_types_rejected": true,
+        "duplicate_unknown_nonfinite_inputs_rejected": true,
+        "body_size_and_parser_policy_preserved": true
+      },
+      "request_count": 17,
+      "statuses": {
+        "200": 4,
+        "400": 12,
+        "413": 1
+      },
+      "outcome": "PASS"
+    },
+    "E08": {
+      "case": "E08",
+      "facts": {
+        "exact_pages_no_missing_or_duplicate_records": true,
+        "cursor_types_bounds_rejected": true,
+        "every_page_within_hard_limit": true,
+        "expired_or_lost_cursor_truthful": true
+      },
+      "request_count": 11,
+      "statuses": {
+        "200": 8,
+        "400": 3
+      },
+      "outcome": "PASS"
+    },
+    "E09": {
+      "case": "E09",
+      "facts": {
+        "severity_exact_subset": true,
+        "time_exact_subset_and_boundary_rule": true,
+        "combined_filters_exact_intersection": true,
+        "unknown_enum_bad_ranges_types_rejected": true
+      },
+      "request_count": 10,
+      "statuses": {
+        "200": 6,
+        "400": 4
+      },
+      "outcome": "PASS"
+    },
+    "E10": {
+      "case": "E10",
+      "facts": {
+        "service_context_from_trusted_canonical_configuration": true,
+        "service_filter_exact_subset": true,
+        "installation_and_service_scopes_not_confused": true,
+        "raw_request_alias_not_trusted": true
+      },
+      "request_count": 7,
+      "statuses": {
+        "200": 6,
+        "404": 1
+      },
+      "outcome": "PASS"
+    },
+    "E11": {
+      "case": "E11",
+      "facts": {
+        "all_synthetic_secret_canaries_absent": true,
+        "raw_body_traffic_profile_exception_path_absent": true,
+        "only_fixed_catalogue_fields_and_trusted_service_label": true,
+        "export_name_and_errors_no_dynamic_private_text": true
+      },
+      "request_count": 7,
+      "statuses": {
+        "200": 4,
+        "409": 1,
+        "500": 1,
+        "400": 1
+      },
+      "outcome": "PASS"
+    },
+    "E12": {
+      "case": "E12",
+      "facts": {
+        "canonical_safe_ID_permitted_despite_secretlike_spelling": true,
+        "unconfigured_alias_never_exported": true,
+        "unknown_service_filter_rejected_without_echo": true,
+        "no_semantic_secret_classifier_claim": true
+      },
+      "request_count": 7,
+      "statuses": {
+        "200": 5,
+        "409": 1,
+        "400": 1
+      },
+      "outcome": "PASS"
+    },
+    "E13": {
+      "case": "E13",
+      "facts": {
+        "read_export_still_useful_with_unavailable_config": true,
+        "retained_safe_records_not_blank_or_false_healthy": true,
+        "new_unproven_labels_not_admitted": true,
+        "no_config_repair_or_writer_invoked": true
+      },
+      "request_count": 7,
+      "statuses": {
+        "200": 5,
+        "503": 1,
+        "400": 1
+      },
+      "outcome": "PASS"
+    },
+    "E14": {
+      "case": "E14",
+      "facts": {
+        "actual_retention_within_declared_hard_cap": true,
+        "response_and_export_sizes_bounded": true,
+        "eviction_loss_visible_and_counts_consistent": true,
+        "loss_never_implies_no_prior_incidents": true
+      },
+      "request_count": 5,
+      "statuses": {
+        "200": 5
+      },
+      "outcome": "PASS"
+    },
+    "E15": {
+      "case": "E15",
+      "facts": {
+        "fresh_core_does_not_restore_old_volatile_records": true,
+        "restart_loss_scope_truthful": true,
+        "old_cursor_not_current_continuity": true,
+        "no_persistent_log_or_runtime_collection_claim": true
+      },
+      "request_count": 3,
+      "statuses": {
+        "200": 3
+      },
+      "outcome": "PASS"
+    },
+    "E16": {
+      "case": "E16",
+      "facts": {
+        "GET_reads_do_not_generate_self_events": true,
+        "read_export_idempotent_without_external_events": true,
+        "no_control_or_history_config_account_writer_calls": true,
+        "protected_state_bytes_equal": true
+      },
+      "request_count": 9,
+      "statuses": {
+        "200": 9
+      },
+      "outcome": "PASS"
+    },
+    "E17": {
+      "case": "E17",
+      "facts": {
+        "actual_cancel_or_delivery_failure_boundary_observed": true,
+        "no_control_write_or_automatic_retry": true,
+        "subsequent_authorized_read_still_works": true,
+        "no_leaked_task_or_false_continuity": true
+      },
+      "request_count": 5,
+      "statuses": {
+        "200": 5
+      },
+      "outcome": "PASS"
+    },
+    "E18": {
+      "case": "E18",
+      "facts": {
+        "existing_control_parameter_permission_contract_preserved": true,
+        "existing_history_authorization_and_body_boundary_preserved": true,
+        "no_store_CSP_nosniff_frame_referrer_policy_preserved": true,
+        "existing_response_and_writer_policy_not_changed": true
+      },
+      "request_count": 0,
+      "statuses": {},
+      "outcome": "PASS"
+    }
+  },
+  "evaluator_tests": [
+    "test_complete_semantic_fact_set_positive",
+    "test_false_critical_fact_strictly_rejected",
+    "test_truthy_nonbool_NOT_RUN_and_missing_rejected",
+    "test_actual_secret_canary_detected_even_in_otherwise_successful_export",
+    "test_high_limit_bypass_cannot_pass_other_metadata",
+    "test_raw_alias_and_unknown_filter_cannot_pass",
+    "test_authorized_ID_spelling_not_magically_a_secret",
+    "test_stale_session_or_control_replay_is_not_masked",
+    "test_misleading_empty_diagnostics_and_unreported_loss_rejected"
+  ],
+  "first_run_failure": {
+    "classification": "POST_PYTEST_LAUNCHER_TEMP_CLEANUP_SHARING_VIOLATION",
+    "launcher_exit": 1,
+    "WinError": 32,
+    "affected_resource_kind": "own temporary log file",
+    "exact_private_trace_locator": "attempt1-private.log",
+    "raw_trace_not_published": true,
+    "traceback_source_frames": [
+      {
+        "file": "shutil.py",
+        "line": 633
+      },
+      {
+        "file": "safe_pytest.py",
+        "line": 143
+      },
+      {
+        "file": "safe_pytest.py",
+        "line": 38
+      },
+      {
+        "file": "tempfile.py",
+        "line": 950
+      },
+      {
+        "file": "tempfile.py",
+        "line": 954
+      },
+      {
+        "file": "tempfile.py",
+        "line": 934
+      },
+      {
+        "file": "shutil.py",
+        "line": 781
+      },
+      {
+        "file": "shutil.py",
+        "line": 635
+      },
+      {
+        "file": "tempfile.py",
+        "line": 909
+      }
+    ],
+    "exact_file_identity_kept_private": true,
+    "pytest_completed_progress": 27,
+    "reached100percent": true,
+    "guard_blocked_events": 0,
+    "product_case_failures_observed": 0,
+    "all18_fact_files_completed": true,
+    "cleanup_completed": false,
+    "root_cause": "Not independently established; do not infer a product defect or force cleanup",
+    "retry": 0,
+    "timeout_guard_predicate_changes": 0,
+    "no_successful_launcher_exit_claim": true
+  },
+  "coverage_precision": [
+    "E01 actual create/edit and unbound canonical plan/action yield saved/saved/blocked/rejected, not positive live-applied evidence",
+    "E04 unsupported POST event route still enforces inherited CSRF before405; no invented POST query/export API",
+    "E06 expiry/logout/restart/reauthorization observed; active-session replacement is source-qualified unchanged login invalidation, not separately isolated while old session remains active",
+    "E13 independently actual corrupted owned configuration: unfiltered both routes retain real events with zero config lookup; valid service filter503, malformed400",
+    "E17 actual synchronous export completion/discard/re-read; mid-stream cancellation NOT_RUN because no awaited GET reader seam",
+    "E18 original StubControl proves exact argument/response routing only; no simulated result promoted to lifecycle/admission success"
+  ],
+  "coverage_hold": "Clean launcher exit0 is NOT obtained. No repeat or predicate/guard/cleanup workaround performed. An additional isolated active-session replacement scenario would strengthen E06; it is not newly asserted as an executed subcase.",
+  "source_boundaries": {
+    "_json": {
+      "canonical_AST_unchanged": true
+    },
+    "session": {
+      "canonical_AST_unchanged": true
+    },
+    "login": {
+      "canonical_AST_unchanged": true
+    },
+    "logout": {
+      "canonical_AST_unchanged": true
+    },
+    "history_backup": {
+      "canonical_AST_unchanged": true
+    },
+    "history_preview": {
+      "canonical_AST_unchanged": true
+    },
+    "history_confirm": {
+      "canonical_AST_unchanged": true
+    },
+    "history_cancel": {
+      "canonical_AST_unchanged": true
+    },
+    "history_archives": {
+      "canonical_AST_unchanged": true
+    }
+  },
+  "source_custody": {
+    "raw2763_paths_blobs_and_population_before_after_equal": true,
+    "all93_source_root_wheel_installed_build_src_before_after_equal": true,
+    "all5_entrypoints_before_after_equal": true,
+    "no_source_cache_extras": true,
+    "package_manifest_sha256": "45e0e104bcd40a55b4935e88fb2f7f76af5ef936dc4b7746b6e3fe78ab3a6bd3",
+    "source_proof_sha256": "182cf6c9f756932e7a9e8252dfa3e8b95f6715559757c5b7cacbd03a49622d76",
+    "custody_before_sha256": "61d417ce4c99fee906e319c0eb7ca842bd6ec38d5974ec8ca475990378d677f6",
+    "custody_after_sha256": "61d417ce4c99fee906e319c0eb7ca842bd6ec38d5974ec8ca475990378d677f6",
+    "source_proof_locator": "G:/NexusQualification/management-events-core-runtime/candidate2-source-blob-proof.json"
+  },
+  "preserved_reviewer_failures": [
+    "preparation-first-failure.json: old envelope parser assumption before product import",
+    "adapter-syntax-first-failure.json: unmatched parenthesis before execution",
+    "first-run-failure.json: actual first guarded run ended in own-temp cleanup failure"
+  ],
+  "known_parent_history": "ca232 config-fault failure and repair disclosed AFTER independent requirements freeze; E13 is original-purpose independent execution, not a preblind discovery or replay of parent's2/227.",
+  "privacy": "Public boolean/count facts and immutable source/package hashes only. No raw actual responses, session/cursor/generation values, keys/config/instance/history fingerprints, profiles/traffic/private errors or raw logs copied. Restricted log digest/state coverage is local private-evidence-index.json.",
+  "remaining_holds": [
+    "Clean guarded launcher qualification",
+    "Full AdvancedUI/runtime events/pause-resume/search/full D02/A07 remains HOLD",
+    "Combined A01+93files/final full/integration parent-owned; no merge here",
+    "Ordinary install/live/human/native/G00/G17/Q/H/full-product unchanged",
+    "No positive live/admission or actual installed process claim"
+  ],
+  "next": "Parent disposition of exact retained cleanup failure and coverage limits; no product repair, blind retry, progress polling or broad old replay.",
+  "operations": "No sockets/listeners/DNS/process spawning/VPN/Docker/browser/GUI/native/creation in this A07 replay. No prod/oracle/guard/auth/writer policy edit or commit/push/index."
+}

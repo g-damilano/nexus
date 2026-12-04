@@ -1,0 +1,18 @@
+{
+  "source_commit": "954098bcf491e68b70cab5493152608186e69a1d",
+  "historical_trace_hash_verified_privately": true,
+  "sharing_error_count": 2,
+  "target_is_within_original_owned_temp": true,
+  "target_matches_actual_Nexus_default_file_sink_source": true,
+  "source_initialization": "nexus.logger facade imports nexus.utilities.logger.default_logger; _ensure_configured opens two default Loguru file sinks in DEFAULT_LOG_DIR, defaulting to process cwd set by safe_pytest",
+  "original_failure_phase": "TemporaryDirectory cleanup after pytest completion/zero guard events",
+  "historical_handle_or_process_not_inspected": true,
+  "exact_old_paths_and_raw_error_values_kept_private": true,
+  "unchanged_source_pins": {
+    "scripts/egress_diagnostic_test_cleanup.py": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+    "src/nexus/utilities/logger.py": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+    "src/nexus/logger.py": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+    "src/nexus/management/bootstrap.py": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465"
+  },
+  "fresh_owned_lock_close_probe_still_required": true
+}

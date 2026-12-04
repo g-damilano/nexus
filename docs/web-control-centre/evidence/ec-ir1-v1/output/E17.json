@@ -1,0 +1,14 @@
+{
+  "case": "E17",
+  "facts": {
+    "actual_cancel_or_delivery_failure_boundary_observed": true,
+    "no_control_write_or_automatic_retry": true,
+    "subsequent_authorized_read_still_works": true,
+    "no_leaked_task_or_false_continuity": true
+  },
+  "request_count": 5,
+  "statuses": {
+    "200": 5
+  },
+  "outcome": "PASS"
+}
