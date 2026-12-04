@@ -1,0 +1,34 @@
+{
+  "lifecycle": {
+    "source": "biui-ir2f",
+    "facts": 19,
+    "negatives": 7,
+    "rerun": false
+  },
+  "pure": {
+    "source": "biui-ir2e",
+    "facts": 8,
+    "negatives": 4,
+    "rerun": false
+  },
+  "matrix": {
+    "source": "biui-ir2f",
+    "facts": 28,
+    "rerun": false
+  },
+  "U07": {
+    "source": "biui-ir2b",
+    "facts": 21,
+    "rerun": false
+  },
+  "original12_retained26": "Carried, no rerun",
+  "prior_hiddenClose": {
+    "source": "biui-ir2f",
+    "facts_true": 6,
+    "helper_exception": 1,
+    "served_after": "NOT_OBTAINED",
+    "immutable": true
+  },
+  "original_U07_failure": "19true/onefalse, suffixNOTRUN/AFTERmissing immutable",
+  "other_previous_tool_and_capacity_failures": "Immutable source/packets retained; no atom/AFTER retrofill"
+}

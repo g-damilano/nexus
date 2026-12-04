@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Batch UI retention/cross-route fences exercised:** [29 true facts; suffix case-alias fixture HOLD](bulk-import-ui-suffix-fixture-hold-20261204.md).
+Visible route succeeds; File/retry disposal, safe ledger retention, accepted/
+uncertain+alias batch/single fences and fresh legacy201 exact body/bytes pass.
+Suffix expected success hits canonical `West`/existing `west` alias rejection.
+Explicit reviewed new-intent correction authorized; policy/product unchanged.
+Original failed predicate/absent AFTER retained; no complete UI/integration pass.
+
 **Batch UI observer/matrix PASS_SCOPED:** [lifecycle19 and installed matrix28; uncertainty route HOLD](bulk-import-ui-matrix-pass-route-hold-20261204.md).
 Seven lifecycle negatives reject; matrix actual parsed body/browser200/readback,
 served7 before/after and final guards pass. Uncertainty6 facts then hidden-Close

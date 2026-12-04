@@ -1,0 +1,15 @@
+{
+  "provenance": "Read-only source and owned synthetic fixture directory metadata after stop",
+  "preexisting_synthetic_location": "west",
+  "reviewed_suffix_location": "West",
+  "new_uppercase_folder_published": false,
+  "canonical_source": {
+    "path": "src/nexus/management/profile_library.py",
+    "commit": "2b459af9a309fe81a3bff222778d40fcfce460c1",
+    "lines": "127 and249-252",
+    "rule": "Different actual name with matching casefold rejected as case_alias_collision"
+  },
+  "observed_last_outcome": "blocked",
+  "observed_last_reason": "case_alias_collision",
+  "claim_limit": "No product defect established; failed acceptance oracle not upgraded; final exact request-body/bytes gate NOT_RUN"
+}

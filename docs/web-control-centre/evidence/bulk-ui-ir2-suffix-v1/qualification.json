@@ -1,0 +1,53 @@
+{
+  "status": "HOLD_SUFFIX_CASE_ALIAS_FIXTURE_ORACLE",
+  "new_cohort": {
+    "application_runs": 1,
+    "facts_true": 29,
+    "facts_false": 1,
+    "old_prefix_overlap": 6,
+    "complete": false
+  },
+  "expected": [
+    "accepted",
+    "unconfirmed",
+    "not_attempted",
+    "accepted"
+  ],
+  "actual": [
+    "accepted",
+    "unconfirmed",
+    "not_attempted",
+    "blocked"
+  ],
+  "actual_reason": "case_alias_collision",
+  "fixture_conflict": "Existing lowercase west, reviewed uppercase West",
+  "product_failure_established": false,
+  "route_correction_passed": true,
+  "passing_named_scope": [
+    "ordinary safe ledger retention/File-retry clearing",
+    "Control visible Resume and same draft",
+    "refresh no causal reconciliation/replay",
+    "same/ASCII-alias single and batch before-read/POST fences",
+    "fresh legacy single read1/POST201/exact body/bytes",
+    "explicit suffix review no hidden POST"
+  ],
+  "NOT_RUN_suffix": [
+    "final suffix body/accepted bytes",
+    "final same/protected bytes/actions/sinks",
+    "servedAFTER/completed guard",
+    "malformed/loss",
+    "currentcapacity13",
+    "remaining discovery/boundaries/account/fullU08"
+  ],
+  "served_pre": 7,
+  "served_post": "NOT_OBTAINED",
+  "final_guard": "NOT_OBTAINED",
+  "independent_all_eight_UI_acceptance": false,
+  "full_L03_product_acceptance": false,
+  "custody93_entries5_prepost": "PASS",
+  "bytecode": 0,
+  "raw3403_repeated": false,
+  "source_product_observer_evaluator_guard_changes": 0,
+  "own_push": false,
+  "next": "Parent-only fixture/oracle adjudication, preserve canonical case-alias rule; no automatic retry"
+}

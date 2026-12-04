@@ -1,0 +1,14 @@
+--- failed-v2/followup_driver_v2.py
++++ v3/followup_driver_v3.py
+@@ -236,6 +236,11 @@
+             await key("#import-single-mode");await key("#import-batch-mode")
+             await key("#library-overview");await key("#library-import");await key("#import-batch-mode")
+             await key("#status-tab");await key("#control-tab")
++            phase="ordinary-Control-overview-visible-return"
++            await require("Control_overview_exact_retained_draft_Resume_visible",await cdp.evaluate(
++                "controlView==='overview'&&!!draft&&"+same+
++                "&&document.getElementById('resume-edit').checkVisibility()&&!document.getElementById('resume-edit').disabled"))
++            await key("#resume-edit");await key("#editor-import")
+             await key("#library-close");await key("#editor-import");await key("#import-batch-mode")
+             await eq("all_ordinary_routes_keep_safe_ledger",await rows(),expected)
+             await require("ordinary_routes_dispose_all_File_retry_refs",await cdp.evaluate(
