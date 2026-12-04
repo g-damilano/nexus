@@ -1,0 +1,39 @@
+{
+  "base": "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4",
+  "source": "8057b732e923cee7fc2ea3dab1f26024e53ceefb",
+  "shipping": "48530d7cd92c4a04652966ed3e6370e3048bce96",
+  "exact94_source_root_blob_equality": true,
+  "sole_changed_member": "management/server.py",
+  "other93_unchanged": true,
+  "unchanged_function_hashes": {
+    "Management": "4d6764d578ec4266c9fe08cb5f20094918b6ca1bbc2c23d7e0631cd9a62d7bc3",
+    "protect": "c5a2b10aedc9328004ceb120c5445c260798991d1ba9e5534f3c7d6f2e8fbafa",
+    "runtime_logs": "a40f9f2faf3b4f5511a44b87310cffddb6bb210ec9482cb877bcaf73a7475be9",
+    "cleanup": "2996b035e6b16c95640dc0f214bd9004b1c7e6568661e73cfc235c9c7d9b25bb"
+  },
+  "source_shipping_diff": [
+    "A\tdocs/web-control-centre/evidence/runtime-log-owner-v1/installed-replay.py",
+    "A\tdocs/web-control-centre/evidence/runtime-log-owner-v1/installed-results.json",
+    "M\tdocs/web-control-centre/runtime-log-owner-receipt-v1.md"
+  ],
+  "static_recipe_five_bindings_only": {
+    "53fcfea39a4953cbf98b43292bbf8376eb63a45a": "8057b732e923cee7fc2ea3dab1f26024e53ceefb",
+    "0353059a00f8988bafe689def971bca686988673": "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4",
+    "a57acde5d997a4b3bc4fbc7e25d9b68176c54266f6d5cdc1f0e28cb11627abee": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+    "tests/test_runtime_log_api.py": "tests/test_runtime_log_owner.py",
+    "::test_real_retry_to_authenticated_snapshot_no_control_or_secret_flow": "::test_owned_startup_retry_api_shutdown_and_idempotent_cleanup"
+  },
+  "static_bound_recipe_sha256": "76d8719763b19b1b9326fc2b331c3e1c45c094f1ad060c47c39c890509610f37",
+  "dependency_source_pins": {
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\aiohttp\\web_app.py": "d644c9e91255c66ed236f54e08f2d629afa63f972c64b004415df31c30b5aa13",
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\aiohttp\\web_runner.py": "3c651d66cfdddaacccdd39dbeb2090428c5fc2a41916e56bfcd18824166af4cb",
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\_handler.py": "a9147c82ff9873652b8444b889025e2198caa7a098d12fb8862c5547545b63f4"
+  },
+  "prior_packets_readback_unchanged": {
+    "G:/NexusQualification/loga-independent-v1/loga-independent-v1-source-pass-shipping-pending.zip": "f79aebc6dd78ebc0134d92986254e1c2e25b9cdeb9d89ece54158db40b0ca04f",
+    "G:/NexusQualification/loga-independent-addendum-v2/loga-independent-final-addendum-v2.zip": "cbc6ab04c252209284080226bb435b2fd3080d923052eb12e8c98bced23af44c",
+    "G:/NexusQualification/logr-independent-v2/logr-independent-v2-source-pass-shipping-hold.zip": "8e6014f238736540fcc91985348ad496f0fa5739a7744506baf9c82c2d0673ac"
+  },
+  "frozen_inputs_unchanged_after_execution": true,
+  "shipping_execution": "NONE"
+}

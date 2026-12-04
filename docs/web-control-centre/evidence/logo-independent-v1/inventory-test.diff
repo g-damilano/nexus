@@ -1,0 +1,23 @@
+diff --git a/tests/test_management_batch_composition.py b/tests/test_management_batch_composition.py
+index a01acdaa..e3d17adb 100644
+--- a/tests/test_management_batch_composition.py
++++ b/tests/test_management_batch_composition.py
+@@ -89,6 +89,18 @@ def test_all_94_composed_package_members_and_mirrors_are_closed():
+     for path, change in delta["replaced"].items():
+         assert expected[path] == change["before"]
+         expected[path] = change["after"]
++    owner_path = ROOT / "docs/web-control-centre/evidence/runtime-log-owner-v1/inventory-delta.json"
++    owner_raw = owner_path.read_bytes().replace(b"\r\n", b"\n")
++    assert sha256(owner_raw).hexdigest() == "1160a6f423c7289acc3ec4d08f393c66ceaffa63dad766c5fd1fc56987a4b7b3"
++    owner = json.loads(owner_raw)
++    assert owner["parent"] == "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4"
++    assert owner["previous_delta"] == delta_path.relative_to(ROOT).as_posix()
++    assert owner["previous_delta_sha256"] == sha256(delta_raw).hexdigest()
++    assert owner["count"] == len(expected) == 94
++    assert set(owner["replaced"]) == {"src/nexus/management/server.py"}
++    for path, change in owner["replaced"].items():
++        assert expected[path] == change["before"]
++        expected[path] = change["after"]
+     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src/nexus").rglob("*") if p.is_file()}
+     assert actual == set(expected)
+     mirrored = {p.relative_to(ROOT).as_posix() for p in (ROOT / "nexus").rglob("*") if p.is_file()}

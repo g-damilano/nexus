@@ -1,11 +1,17 @@
 # Recoverable development index
 
-**LOG-A authenticated runtime-log caller PASS_SCOPED:**
+**LOG-O explicit opt-in source owner PASS_SCOPED:**
+[startup/final-control-retry/cleanup, producer12, independent6 and installed1](runtime-log-owner-receipt-v1.md).
+Installed producer evidence is independently reviewed, not independently replayed.
+Default/borrowed behavior and auth unchanged; no CLI/default source activation,
+held viewer or handoff work. Closure requires exact remote readback.
+
+**LOG-A authenticated runtime-log caller published PASS_SCOPED at3b1b3c46:**
 [fixed64 protected snapshot, affected38 source cases, independent source6,
 installed caller1 and retained custody failure](runtime-log-api-receipt-v1.md).
 Independent source passed; installed producer evidence independently reviewed,
-not independently replayed. Closure requires exact remote readback and README
-discovery. Borrowed source only; no default attachment, viewer or handoff work.
+not independently replayed. Borrowed source only; no default attachment, viewer
+or handoff work. LOG-O separately qualifies explicit application ownership.
 
 **LOG-R published PASS_SCOPED at0353059a:**
 [bounded runtime retry source, installed fixture recovery and retained failures](runtime-log-source-integrated-20261204.md).

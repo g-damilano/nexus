@@ -1,0 +1,58 @@
+diff --git a/src/nexus/management/server.py b/src/nexus/management/server.py
+index 05c82a25..b9354d8a 100644
+--- a/src/nexus/management/server.py
++++ b/src/nexus/management/server.py
+@@ -211,7 +211,7 @@ class Management:
+ 
+ 
+ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
+-               runtime_log_source=None) -> web.Application:
++               runtime_log_source=None, runtime_log_backend=None) -> web.Application:
+     """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
+ 
+     Embedders must retain the loopback binding. Forwarded headers are not trusted,
+@@ -219,9 +219,18 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
+     control_factory is a trusted Python embedding hook, never a request option.
+     runtime_log_source is a borrowed, explicitly attached source owned by the
+     embedder. Management never changes its logging subscription or lifecycle.
++    runtime_log_backend explicitly opts into application-owned source lifecycle;
++    the embedder must supply an already configured canonical Loguru backend.
+     """
++    if runtime_log_source is not None and runtime_log_backend is not None:
++        raise ValueError("Choose a borrowed source or an owned backend, not both.")
+     if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
+         raise ValueError("Management port must be from 1 to 65535.")
++    owned_source = None
++    if runtime_log_backend is not None:
++        from nexus.observability.runtime_logs import RuntimeLogSource
++        owned_source = RuntimeLogSource()
++        runtime_log_source = owned_source
+     manager = Management(state, port, control_factory, runtime_log_source=runtime_log_source)
+ 
+     @web.middleware
+@@ -653,7 +662,24 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
+     async def cleanup(application):
+         await manager.control.shutdown()
+ 
+-    app.on_cleanup.append(cleanup)
++    if owned_source is None:
++        app.on_cleanup.append(cleanup)
++    else:
++        async def runtime_log_lifecycle(application):
++            try:
++                owned_source.attach(runtime_log_backend)
++            except Exception:
++                owned_source.close()
++                raise
++            try:
++                yield
++            finally:
++                try:
++                    await cleanup(application)
++                finally:
++                    owned_source.close()
++
++        app.cleanup_ctx.append(runtime_log_lifecycle)
+     app.router.add_get("/", document)
+     for name in ASSETS:
+         app.router.add_get(f"/{name}", asset)

@@ -155,3 +155,43 @@ one installed seam. No broad capacity/framework or repeated setup/review cohort.
 Actual active/wait/compute/tokens/provider cost UNKNOWN; no measured efficiency
 claim. Parent independent review/integration/publication/README index pending.
 No push, canonical/main write, viewer/auth/handoff change, release or live action.
+
+## Parent independent acceptance and integration
+
+Independent reviewer recommends **ACCEPT_SCOPED**: independently qualified source
+plus producer-installed shipping independently evidence-reviewed, NOT independently
+replayed shipping. At exact8057b732, **6 selected lifecycle cases passed/4.08s**,
+exit0, guard[], outer logging-error/closed-stream markers0. Existing fixture-loop
+warning remains; no universally empty-stderr claim. Selected cases cover actual
+owned startup/final retry/API/idempotent cleanup, ordinary partial-attach failure,
+downstream startup failure, shutdown exception/cancellation identity and early
+ambiguous-argument rejection.
+
+[Independent review and exact commands](evidence/logo-independent-v1/REVIEW.md).
+Readback-verified public-safe ZIP SHA256
+`3fd7f27b44ed5e59c08c387427009f995b12e09e7a5ece4e9654a20a1439d799`.
+Coordinator verified and retained all17 manifest-listed payloads byte-for-byte.
+Source/pins, exact94 mirrors, other93 unchanged, and evidence-only8057→48530 delta
+were checked. Shipping recipe/evidence were reviewed without another build or
+installed replay. Independent6 are a subset of producer12, not new unique cases.
+
+Coordinator accepts only the frozen LOG-O contract and fast-forward integrated
+owner48530d7c from exact3b1b3c46, preserving both source and shipping commits.
+Coordinator custody also verifies sole mirrored production change server.py,
+unchanged94 paths, exact source hash and zero production/test delta after8057.
+No integration source edits or repeated unchanged source/installed suites.
+
+Own-source cleanup is qualified for these explicit lifecycle paths, not process
+kill, omitted cleanup, external backend changes, arbitrary framework failures or
+simultaneous close failure masking another error. Default/borrowed cleanup is
+unchanged, not newly certified globally idempotent. The embedder must supply an
+already configured canonical backend and invoke standard cleanup after startup
+failure. No CLI/UI/environment/config activation or default logging change.
+
+Publication contract: feature/integration refs plus owner48530d7c, exact remote
+commit/tree/parent and changed-blob readback, then README-only main discovery.
+G16 closure requires that external readback; no inferred product or whole-project
+G17 closure. Native/G00, viewer/full D02, ordinary installation/handoff,
+publisher/acquisition, update/rollback, broader security/accessibility, final
+regression/end-to-end/human/live remain distinct. No runtime main merge, release,
+real provisioning or live VPN operation.

@@ -1,0 +1,42 @@
+{
+  "command": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\logo-independent-v1\\input\\tests\\test_runtime_log_owner.py::test_owned_startup_retry_api_shutdown_and_idempotent_cleanup",
+    "G:\\NexusQualification\\logo-independent-v1\\input\\tests\\test_runtime_log_owner.py::test_ordinary_attach_failure_closes_partial_handle_and_preserves_identity",
+    "G:\\NexusQualification\\logo-independent-v1\\input\\tests\\test_runtime_log_owner.py::test_downstream_startup_failure_standard_cleanup_detaches",
+    "G:\\NexusQualification\\logo-independent-v1\\input\\tests\\test_runtime_log_owner.py::test_shutdown_failure_or_cancellation_always_detaches_original_identity[False]",
+    "G:\\NexusQualification\\logo-independent-v1\\input\\tests\\test_runtime_log_owner.py::test_shutdown_failure_or_cancellation_always_detaches_original_identity[True]",
+    "G:\\NexusQualification\\logo-independent-v1\\input\\tests\\test_runtime_log_owner.py::test_both_arguments_rejected_before_manager_or_state_effects",
+    "-q",
+    "-x",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\logo-independent-v1\\private\\cache",
+    "-p",
+    "loguru",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup"
+  ],
+  "cwd": "G:\\NexusQualification\\logo-independent-v1\\input",
+  "selected_nodes": [
+    "test_owned_startup_retry_api_shutdown_and_idempotent_cleanup",
+    "test_ordinary_attach_failure_closes_partial_handle_and_preserves_identity",
+    "test_downstream_startup_failure_standard_cleanup_detaches",
+    "test_shutdown_failure_or_cancellation_always_detaches_original_identity[False]",
+    "test_shutdown_failure_or_cancellation_always_detaches_original_identity[True]",
+    "test_both_arguments_rejected_before_manager_or_state_effects"
+  ],
+  "expected_passed": 6,
+  "frozen_inputs_sha256": "1ad2dc02189e61d66405a39b08e36eee3b170c3bed81a8250b60fe71eefcc189",
+  "stop": "first critical product/tool/safety failure; no fix/retry/suffix",
+  "environment_overrides": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\logo-independent-v1\\private\\local",
+    "TEMP": "G:\\NexusQualification\\logo-independent-v1\\private\\temp",
+    "TMP": "G:\\NexusQualification\\logo-independent-v1\\private\\temp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}
