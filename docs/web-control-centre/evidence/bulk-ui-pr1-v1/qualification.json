@@ -1,0 +1,56 @@
+{
+  "status": "LOCAL_BACKEND_BOUND_UI_CANDIDATE_PASS_SCOPED_INDEPENDENT_UI_REVIEW_HOLD",
+  "parent": "3915b3f66fd714b344688093386cf8bb2d0864f4",
+  "packaged_source_commit": "720b7b887856b7512b58873cf869a460336894c1",
+  "final_harness_commit": "780bda4ea8e51ac3edb4b8ad3e81bc48ad72ecb0",
+  "baseline_existing_source": 59,
+  "candidate_source": 70,
+  "source_cases_added": 11,
+  "source_cases_all_prior_59_retained": true,
+  "baseline_installed_task_actual_assertions": 6,
+  "passing_installed_executions": 13,
+  "final_task_selection": [
+    "core-proof",
+    "outcomes-proof",
+    "uncertain-proof",
+    "refresh-failure",
+    "prewrite",
+    "malformed",
+    "limits",
+    "layout-proof",
+    "fallback"
+  ],
+  "final_task_selection_actual_assertions": 128,
+  "single_combined_128_run": false,
+  "retained_layout_failed_attempts": 2,
+  "packaging_preparation_failure_retained": true,
+  "candidate_package_static_delta": [
+    "nexus/management/static/app.js",
+    "nexus/management/static/index.html",
+    "nexus/management/static/style.css"
+  ],
+  "all_93_pairs_five_entries_seven_served_assets_post_stable": true,
+  "no_source_test_oracles_relaxed": true,
+  "no_production_changes_after_packaged_commit": true,
+  "browser_version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.89",
+    "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "private_root": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1",
+  "authority": "Pinned v0.3 exact blob/SHA verified in memory; native/full-method holds unchanged",
+  "limitations": [
+    "No independent UI witness or parent integration acceptance",
+    "Local-only; no push/default-index update authorized",
+    "No native OS picker, wire-loss/cancellation, human/full assistive/zoom qualification",
+    "Short fixture resolves layout test only, not arbitrary Windows long-path product support",
+    "Legacy task heading still says Import one VPN profile above Several files subview; residual wording/visual review",
+    "No measured human cognitive-efficiency or paired new baseline screenshot claim",
+    "Venv/transitive dependencies not content-sealed; versions/locators recorded",
+    "No broad source/installed regression, new session transition/security probe, nativeDesktop/Docker/VPN/live/deploy/release"
+  ],
+  "G16_publication": "HOLD_PARENT_AUTHORIZATION",
+  "G17_native_whole_product": "HOLD"
+}

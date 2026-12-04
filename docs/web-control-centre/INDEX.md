@@ -1,5 +1,16 @@
 # Recoverable development index
 
+**Guided batch UI owner prototype published:** [exact12-file producer export and holds](bulk-import-ui-prototype-20261204.md).
+Source70/70 and installed named task cohorts pass; independent8-family UI review
+is underway. No L03/feature integration acceptance, native picker or genuinezoom.
+Backend remains separately qualified37 independent/482P1S combined.
+
+**A02 latest owner return repair:** checkpoint19038539/productba01a78b;
+`workspace-context-return-result-v1.md` on work/workspace-economy-v2 records
+accounts46/46, native controls13/13 and ordinary-scroll/fallback9/9 producer
+facts. Independent final-artifact replay underway; viewer/full/genuine200 holds
+unchanged. Earlier stopped cohorts and original failures below remain history.
+
 **Bulk import backend independent PASS_SCOPED:** [37 cases and retained cleanup HOLD](bulk-import-backend-independent-20261204.md).
 Bounded sequential batch route integrated with A01/event core; parent affected
 replay482P/1S, zero guard events, all3354/raw93 package bytes stable.
