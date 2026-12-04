@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**Batch UI original U07 independent replay passes:** [21 facts and followup observer HOLD](bulk-import-ui-u07-replay-tooling-hold-20261204.md).
+Fresh exact-wheel install has93 package files/no bytecode; original12 controls
+reject contradictions. Original U07 completes21 facts/served7 exact/zero events.
+Followup11 true/one false stops on observer post-handler JSON read: handler200
+became actual browser500. Not product failure or controlled-loss qualification;
+AFTER/final checks remain missing. Observer-only recovery authorized, all other
+critical UI families and integration held. Historical failures unchanged.
+
 **Repaired batch UI independent custody HOLD:** [zero-execution stop and fresh-wheel recovery](bulk-import-ui-custody-hold-20261204.md).
 Owner22b549de carries feedback retention/capacity/shared single-route fences;
 producer-only cohorts do not close L03. Independent raw3403/declared93/entry5

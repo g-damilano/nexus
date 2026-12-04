@@ -1,0 +1,32 @@
+{
+  "positive": "PASS",
+  "contradictory_negatives_rejected": [
+    "C01_partial_all_success",
+    "C02_identity_order",
+    "C02_managed_misassociation",
+    "C03_same_target_read",
+    "C03_alias_POST",
+    "C04_inventory_reconciles",
+    "C05_widened_members",
+    "C05_implicit_account",
+    "C06_raw_sink",
+    "C07_hidden_fanout",
+    "C08_lost_draft",
+    "C08_retained_raw_refs",
+    "C09_accepted_reversal",
+    "C09_refresh_POST",
+    "C10_invalid_accepted",
+    "C10_loss_false_suffix",
+    "C11_late_observer",
+    "C11_missing_health",
+    "C12_native_claim",
+    "capacity_eviction",
+    "capacity_empty_caption",
+    "capacity_overflow_read",
+    "fresh_blanket_disable",
+    "geometry_overflow",
+    "geometry_small_target",
+    "account_wrong_target"
+  ],
+  "scope": "Evaluator qualification only, not candidate acceptance"
+}

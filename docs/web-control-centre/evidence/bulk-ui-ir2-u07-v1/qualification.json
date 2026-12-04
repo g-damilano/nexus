@@ -1,0 +1,90 @@
+{
+  "status": "HOLD_REVIEWER_OBSERVER_FAILURE_AFTER_ORIGINAL_U07_PASS",
+  "original_hold": {
+    "application_runs": 0,
+    "controls": "NOT_RUN",
+    "served_pre": "NOT_OBTAINED",
+    "served_post": "NOT_OBTAINED",
+    "zip_sha256": "f115e555a08e4b8520d8945bd89d3820b6f15019df56ccccad8da3662c5ec295"
+  },
+  "new_materialization": {
+    "same_wheel": true,
+    "no_compile": true,
+    "raw": 3403,
+    "package": 93,
+    "entries": 5,
+    "bytecode": 0,
+    "extra_nexus_files": 0
+  },
+  "new_cohorts": {
+    "original_controls": {
+      "positive": "PASS",
+      "negative_rejected": 12
+    },
+    "original_U07": {
+      "application_runs": 1,
+      "true_facts": 21,
+      "false_facts": 0,
+      "strict_final_evaluator": "PASS",
+      "served_pre": 7,
+      "served_post": 7,
+      "guard_events": 0,
+      "blocked": 0,
+      "page_errors": 0
+    },
+    "followup_controls": {
+      "positive": "PASS",
+      "negative_rejected": 26
+    },
+    "matrix": {
+      "application_runs": 1,
+      "true_facts": 11,
+      "false_predicate": 1,
+      "origin": "reviewer instrumentation",
+      "handler_return_status": 200,
+      "delivered_status": 500,
+      "shown": [
+        "unconfirmed",
+        "unconfirmed"
+      ],
+      "served_pre": 7,
+      "served_post": "NOT_OBTAINED",
+      "guard_final": "NOT_OBTAINED"
+    },
+    "further_application_runs": 0
+  },
+  "semantic_denominator": "Original U01-U08 and C01-C12 unchanged; partial scope only",
+  "NOT_RUN_suffix": [
+    "matrix exact body and accepted-result completion",
+    "matrix final protected bytes/draft assertions",
+    "refresh-failure recovery",
+    "U04 controlled malformed/loss",
+    "U05 safe new intents",
+    "cross-route fences/fresh legacy",
+    "current-artifact capacity runtime13",
+    "full reset source boundary",
+    "empty/error discovery",
+    "server boundary variants",
+    "account actual save",
+    "remaining single-file/mode/navigation paths",
+    "pointer320/full accessibility",
+    "native picker",
+    "genuine200",
+    "actual wire loss",
+    "human/full product/native/G00/G17"
+  ],
+  "historical_failures": {
+    "original_U07": "19true/1false; original suffix NOT_RUN/servedAFTERmissing forever",
+    "producer_capacity_v1": "6true/1false; no atom or AFTER retrofill",
+    "producer_capacity_v2": "Old-artifact13 is not current runtime proof"
+  },
+  "overlap": {
+    "backend37_141_482_131_full_source_repeated": 0,
+    "old_capacity_UI_repeated": 0,
+    "new_original_U07_run": 1,
+    "new_followup_matrix_run": 1
+  },
+  "privacy": "Explicit allowlist; three individually inspected original synthetic frames; JSON derivatives labelled; no raw logs/state/canaries/header values/identity hashes",
+  "publication": "Reviewer no push/commit/index/worktree edits; parent owns publication",
+  "next": "Separate parent authorization for minimal validation-observer repair and frozen affected replay; no product repair or oracle weakening"
+}

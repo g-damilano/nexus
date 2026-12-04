@@ -1,0 +1,155 @@
+{
+  "provenance": "Exact recorded literal subprocess argv/cwd/process-local environment, not raw logs",
+  "materialization": {
+    "argv": [
+      "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-compile",
+      "--no-cache-dir",
+      "--target",
+      "G:\\NexusQualification\\biui-ir2b\\installed",
+      "G:\\NexusQualification\\biui-ir2b\\wheels\\nexus_router-0.1.0-py3-none-any.whl"
+    ],
+    "cwd": "G:\\NexusQualification\\biui-ir2b",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2b\\appdata",
+      "TEMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+      "TMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2b\\cache"
+    }
+  },
+  "stages": {
+    "controls": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2b\\evaluator.py"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2b",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2b\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2b\\cache"
+      },
+      "freeze_sha256": "2ff4f33b39fb7deabdcc42eecc83baa071b3b159a11a6bc4a220e9cd66fb2456",
+      "returncode": 0
+    },
+    "primary": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2b\\review_driver.py",
+        "--installed",
+        "G:\\NexusQualification\\biui-ir2b\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2b",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2b\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2b\\cache"
+      },
+      "freeze_sha256": "2ff4f33b39fb7deabdcc42eecc83baa071b3b159a11a6bc4a220e9cd66fb2456",
+      "returncode": 0
+    },
+    "followup-controls": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2b\\followup_evaluator.py"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2b",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2b\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2b\\cache"
+      },
+      "pins": {
+        "followup_driver.py": "06f289fb964e44fb2ac5bbf3d72fd2acd24c01e771ed5cf27452db8f9b2c8c36",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "followup_launch.py": "d4247b37189728419794308dffebdaf02acaf24806edd0e183c3907b0cbf12b9",
+        "FOLLOWUP-FREEZE-v1.md": "ed5e14928816ccce6730ff45ef71dfacb25822b8c0240c135b7967235595312b"
+      },
+      "returncode": 0
+    },
+    "followup-matrix": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2b\\followup_driver.py",
+        "--installed",
+        "G:\\NexusQualification\\biui-ir2b\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "matrix"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2b",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2b\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2b\\cache"
+      },
+      "pins": {
+        "followup_driver.py": "06f289fb964e44fb2ac5bbf3d72fd2acd24c01e771ed5cf27452db8f9b2c8c36",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "followup_launch.py": "d4247b37189728419794308dffebdaf02acaf24806edd0e183c3907b0cbf12b9",
+        "FOLLOWUP-FREEZE-v1.md": "ed5e14928816ccce6730ff45ef71dfacb25822b8c0240c135b7967235595312b"
+      },
+      "returncode": 1
+    }
+  },
+  "metadata_commands": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2b/materialize.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2b/custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2b/custody.py",
+      "post-primary"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2b/custody.py",
+      "post-stop"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2b/seal_review.py"
+    ]
+  ],
+  "metadata_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2b\\appdata",
+    "TEMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+    "TMP": "G:\\NexusQualification\\biui-ir2b\\temp",
+    "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2b\\cache"
+  },
+  "syntax_only_freeze": "ast.parse and SHA256 of four followup files before followup controls; no target import"
+}

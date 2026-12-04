@@ -1,0 +1,191 @@
+{
+  "provenance": "Allowlisted derivative; raw progress status200 is handler-return, NOT delivered. Request-body/response-ledger recording failed.",
+  "facts": {
+    "observer_attached_before_and_actual_health": true,
+    "mixed_original_members": true,
+    "count33_blocked_no_reads_POST": true,
+    "item1MiBplus1_blocked_no_reads_POST": true,
+    "total3MiB_blocked_no_reads_POST": true,
+    "exact_initial_review": true,
+    "explicit_reselection_removes_only_cancelled_row": true,
+    "long-review_geometry_320": true,
+    "long-review_native_Tab_focus_visible_320": true,
+    "long-review_geometry_1440": true,
+    "long-review_native_Tab_focus_visible_1440": true,
+    "actual_long_accepted_results": false
+  },
+  "phase": "review-clear-limits-layout",
+  "http": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/service-control",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/profiles/batch",
+      "handler_return_status": 200
+    }
+  ],
+  "delivered_browser_calls": [
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "actual_status": 200
+    },
+    {
+      "path": "/api/profiles/batch",
+      "method": "POST",
+      "actual_status": 500
+    }
+  ],
+  "displayed_outcomes": [
+    "unconfirmed",
+    "unconfirmed"
+  ],
+  "failure_focus": "batch-results-title",
+  "file_reference_count": 0,
+  "retained_rows": 2,
+  "observed_page_errors": 0,
+  "served_pre": {
+    "app.js": "7c7aaf6b2facc868c42edda6ee6a9ad3122139e9afa4efa36a0612a7cabc3b47",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "served_post": "NOT_OBTAINED",
+  "guard_at_observation": [],
+  "blocked_at_observation": 0,
+  "completed_guard_report": "NOT_OBTAINED",
+  "poststop_filesystem_only": {
+    "intended_two_profiles_exact_fixture_bytes": true,
+    "profile_file_count": 4,
+    "extra_profile_files": 0
+  },
+  "request_body_exact": "NOT_OBTAINED",
+  "actual_safe_response_ledger": "NOT_OBTAINED",
+  "source_cause": {
+    "observer": "followup_driver.py:64; post-handler original-request JSON read",
+    "route": "src/nexus/management/server.py:410; parses request.clone"
+  },
+  "exception": "JSONDecodeError; existing handler returned then observer raised before returning response",
+  "not_qualified": "No intended fault fixture, wire-loss/cancellation or product-failure conclusion"
+}
