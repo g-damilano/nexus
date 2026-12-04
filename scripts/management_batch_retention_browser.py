@@ -221,12 +221,12 @@ async def exercise(cdp, fixture, output):
         await cdp.evaluate("document.getElementById('batch-submit').click()")
         await require("full_capacity_refused_before_reads_keeps_old_fences",
             "window.__reads===1&&batchResultCount()===512&&document.getElementById('batch-submit').disabled"
-            "&&batchAttempts[0].rows[0].outcome==='unconfirmed'&&!document.getElementById('batch-empty').hidden")
+            "&&batchAttempts[0].rows[0].outcome==='unconfirmed'&&document.getElementById('batch-empty').hidden")
         await check("no_extra_boundary_POST",len(posts())==1)
         await reopen()
         await require("full_capacity_history_survives_ordinary_leave_no_raw_refs",
             "batchResultCount()===512&&batchAttempts.every(a=>a.rows.every(r=>!r.file&&!r.retry))"
-            "&&!document.getElementById('batch-empty').hidden&&document.getElementById('batch-blocker').textContent.includes('512')")
+            "&&document.getElementById('batch-empty').hidden&&document.getElementById('batch-blocker').textContent.includes('512')")
     await require("exact_draft_members_no_persistent_storage_changes",same+"""
       &&window.__retentionStorage===JSON.stringify({local:{...localStorage},
         session:{...sessionStorage},url:location.href})""")
