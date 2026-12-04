@@ -6,6 +6,10 @@ Human directive: maximise each subunit's useful contribution while minimising
 its context and breadth; deliver a complete, reusable result, then move on.
 This refines execution, not the product requirements or acceptance ceiling.
 It applies within the pinned orchestration, AGENTS and existing goal.
+Use the concurrent [bounded throughput trial](APPROACH-VALIDATION-20261204.md)
+for approach validation and its three-increment reassessment. Record its small
+cost/frontier fields in the same unit receipt; do not create a second ledger,
+preflight population or reporting cycle. Actual cost unavailable stays unknown.
 
 The current work demonstrates reuse of unchanged backend/UI cohorts and narrow
 affected replays. Repeated fixture corrections also show coordination/context

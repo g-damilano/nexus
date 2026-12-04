@@ -31,3 +31,7 @@ Read [Nexus design system v1.0](docs/web-control-centre/design-system/README.md)
 Follow [UX implementation plan v1](docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md) and [acceptance register](docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json). Reconcile latest code and baseline; implement bounded stages, test every applicable critical case and preserve all invariants. Retain exact before/after evidence, actual installed app replay, existing test populations and failures; no cosmetic-only closure, weakened oracle or new untested production behavior. Keep deployment/live and native-method holds separate. Continue independent work when blocked.
 
 Launch prompt: [OPENCODE-GOAL.txt](docs/web-control-centre/OPENCODE-GOAL.txt).
+
+## Execution approach validation (bounded process trial)
+
+Apply [VALIDATE_EXECUTION_APPROACH](docs/web-control-centre/APPROACH-VALIDATION-20261204.md) at each bounded increment: compare frontier actions, preflight changed/unproven family prerequisites, capture atoms, diagnose earliest cause, preserve critical and independent gates, record actual cost and newly closed acceptance obligations in existing receipts. Reassess after three-increment pilot. No speculative infrastructure, broad unnecessary repetition, safety-block circumvention or measured-efficiency claim without evidence. Continue independent authorized work when one scope is held.
