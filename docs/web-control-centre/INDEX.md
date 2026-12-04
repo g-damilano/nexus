@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Viewer candidate4 FAIL_CRITICAL:** [independent stale startup-session counterexample](events-ui-independent-failure-20261204.md).
+21 facts pass, one fails,18 NOT_RUN; eight controls pass. Delayed A200 overwrites
+B's frontend CSRF and blocks a valid B plan403; backend authorization is intact.
+Viewer not accepted for qualified integration; narrow repair routed, A02 paused.
+
 **Creation current frontier:** [Affected4/4 passed; WSH preparation held](creation-affected-current-20261204.md).
 Original WSH failure and exact-owned normal-close recovery retained. Versioned
 test-only guard passes761 pure controls; new preparation stopped before launch.

@@ -1,0 +1,35 @@
+{
+  "id": "UI-IR-V08-STARTUP-A200-01",
+  "requirement": "V08/late_A200_cannot_repopulate_after_logout_or_B",
+  "actual_sequence": [
+    "A is legitimately signed in; native HTTP save and blocked-plan events are observed",
+    "Owned Page.reload naturally restores A from its own sessionStorage and starts actual GET/api/session",
+    "Hold the ACTUAL accepted A200 response at fetch boundary, with no body/auth/projection edit",
+    "Public prepare_state on same owned synthetic directory issues B fixture token; original native login/form performs actual B login on SAME server",
+    "B workspace is usable and actual backend GET/api/session proves B valid",
+    "Deliver A200; unguarded startup .then assigns response A csrf and calls openWorkspace",
+    "B session remains valid at backend, but next native Start sends plan with stale A csrf and receives403",
+    "Stop immediately; no production/test predicate repair or additional auth branch replay"
+  ],
+  "observed": {
+    "actual_A_session_response_200_held_before_B": true,
+    "real_B_login_same_server_before_A_delivery": true,
+    "B_backend_session_valid_before": true,
+    "B_backend_session_valid_after": true,
+    "B_CSRF_preserved_after_old_A200": false,
+    "old_A_CSRF_installed_after_B": true,
+    "next_native_plan_statuses": [
+      403
+    ],
+    "no_action_invocation": true,
+    "config_key_identity_equal_after_fixture_bootstrap": true,
+    "no_auth_table_generation_or_draft_injection": true
+  },
+  "current_candidate_source_evidence": {
+    "shared_api": "app.js:138-176 captures owner but successful owner fencing applies only when eventRead is supplied",
+    "startup": "app.js:2153-2156 assigns result.csrf and calls openWorkspace without checking captured request owner/currentness"
+  },
+  "interpretation": "Current frontend applies stale successful session-restoration state to newer authenticated B and blocks B's legitimate native control plan. Backend session/auth policy remains correct. New-versus-preexisting introduction is not independently assigned.",
+  "distinct_from_parent_concern": "Parent's unresolved-A-event pending/queued B-read availability concern NOT reproduced or claimed here; startup session GET is not an event reader and no hung network was injected.",
+  "no_secret_values_or_fingerprints_exported": true
+}

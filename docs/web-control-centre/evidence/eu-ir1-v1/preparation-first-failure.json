@@ -1,0 +1,8 @@
+{
+  "classification": "reviewer manifest envelope assumption before source copy or execution",
+  "source": "prepare-first.py",
+  "exception": "AssertionError: package-manifest SHA interpreted as full receipt-file SHA",
+  "resolution": "Pinned add542:scripts/management_events_ui_custody.py lines47-48 defines package-manifest SHA over compact sort_keys JSON of raw_LF_package_sha256 only. Preserve exact9fed pin and verify that canonical derivation; do not normalize source, change artifact or weaken membership.",
+  "product_or_test_execution": false,
+  "outputs_before_failure": 0
+}

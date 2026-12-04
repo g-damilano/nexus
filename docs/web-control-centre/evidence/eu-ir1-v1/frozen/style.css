@@ -1,0 +1,35 @@
+/* Application composition only. Palette, controls and typography are canonical. */
+.nx [hidden] {display:none!important}
+.nx h1,.nx h2,.nx h3,.nx p,.nx label,.nx summary,.nx button {overflow-wrap:anywhere}
+.nx-brand {padding:var(--nx-space-2)}
+.nx-top .nx-grow {min-width:0}
+.nx fieldset {border:0;padding:0;margin:0;min-width:0}
+.nx legend {font-weight:650;margin-bottom:var(--nx-space-3);padding:0}
+.nx summary {min-height:var(--nx-control);padding-block:var(--nx-space-2);cursor:pointer}
+.nx .nx-check {cursor:pointer}
+.nx .nx-check:has(input:disabled) {cursor:not-allowed}
+.nx .nx-check input {margin:0}
+.nx .nx-check.nx-endpoint {align-items:flex-start;padding-block:var(--nx-space-3)}
+.nx-endpoint input {margin-top:var(--nx-space-1)!important}
+.nx-endpoint .nx-state {font-weight:400}
+.nx-review {margin:0;padding-inline-start:var(--nx-space-5);overflow-wrap:anywhere}
+.nx-empty {grid-column:1/-1}
+.nx-address {user-select:all}
+.nx-history-empty {min-height:var(--nx-control);border:1px dashed var(--nx-muted);border-radius:var(--nx-radius-sm);background:var(--nx-neutral-bg);padding:var(--nx-space-3);color:var(--nx-neutral)}
+.nx-skip {position:absolute;inset-inline-start:var(--nx-space-4);top:-100px;background:var(--nx-surface);padding:var(--nx-space-3);z-index:1}
+.nx-skip:focus {top:var(--nx-space-2)}
+.nx #message {scroll-margin-top:var(--nx-space-4)}
+.nx input[readonly] {background:var(--nx-neutral-bg)}
+.nx-input[type=number] {max-width:100%}
+.nx .nx-events {list-style:none;max-height:28rem;min-height:var(--nx-control);font-size:var(--nx-type-sm)}
+.nx .nx-event {padding-block:var(--nx-space-3);border-bottom:1px solid var(--nx-log-muted)}
+.nx .nx-event .nx-small {color:var(--nx-log-muted)}
+.nx input[type=datetime-local] {min-width:0;max-width:100%}
+.nx .nx-control-review {width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;color:var(--nx-text)}
+.nx .nx-control-review:not([open]) {display:none}
+@media (max-width:720px) {
+  .nx-top {padding-inline:var(--nx-space-4)}
+  .nx-indent {padding-inline-start:var(--nx-space-3)}
+  .nx-mode a {white-space:normal;min-width:0}
+  .nx .nx-btn {max-width:100%;white-space:normal}
+}

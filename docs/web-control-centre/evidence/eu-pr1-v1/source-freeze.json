@@ -1,0 +1,33 @@
+{
+  "phase": "REQUIREMENTS_BEFORE_UI_CANDIDATE_SOURCE_RATIONALE_OR_ADAPTER",
+  "files": {
+    "ORACLE-FREEZE.md": "1bd5c9464c5b9f306e938092d480aef542f6e753d60f9bf82ed059e4304b914d",
+    "REPLAY.md": "df3911e3928b4408acf40ddeb58ef071c8d364399a6d4eb2491c47475dd89751",
+    "freeze.py": "99dffc5b93027cead889e3bea8b5f96b8a280dfc3ca33f635feee97b9b414593",
+    "frozen/docs/web-control-centre/OPENCODE-GOAL.txt": "e3a248679604234dfcfe3f7675fd80ac089312c7b06c4edef748542808c3f6a3",
+    "frozen/docs/web-control-centre/design-system/README.md": "d0eb7057129b57becda66a862445bfe4674a2553c5fa84a35927b3152adeed45",
+    "frozen/docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md": "8eb3256f41ad3b318ad4a0d9d738a0bbf43e2e39eee70be285784bf4bc2e85b6",
+    "frozen/docs/web-control-centre/design-system/UX-VERIFICATION-AUDIT-20261203.md": "1d7df1d0c395d1c859004e4ec1afd120fb64b56480937b7c2d845d36c23cc1d0",
+    "frozen/docs/web-control-centre/design-system/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "frozen/docs/web-control-centre/design-system/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "frozen/docs/web-control-centre/design-system/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "frozen/docs/web-control-centre/design-system/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "frozen/docs/web-control-centre/management-events-core-contract-v1.md": "aa8c2a89ca4662ba95a6afa7c3847f31ca36187c840788b22a43e99dc010fc54",
+    "frozen/scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "frozen/src/nexus/management/events.py": "6164e6fd14e96419f670b844d6a03ebe9819d2db59591236fc63d28ab0247d23",
+    "frozen/src/nexus/management/server.py": "4beb1dd6a1b1a0c6b7b8c620b2b9f3b3f320bee7f5faef4b15606023121ae812",
+    "oracles.py": "409eb82896863fc27f54d5ac0428053888035e53fe18d8527b44fb71bdfbb011",
+    "prerequisites.json": "5d3c15997946e959a1b661037165e0fba8613095e4bff293d3149e8d6083b99b",
+    "recover.py": "156050a343c0c565dc92784986e71056eeed0ebf273e058d26d9a02e69c8605d",
+    "task-plan.json": "54d53d71a728a16a4906c9d01ed2c4bcb1d15490785fd37b6358a4dc8047872d",
+    "test_oracles.py": "dd2b0fd9327616150b22496e412f32f1d0b5d5ec8ecc6fd81c15e1170d3b0fde"
+  },
+  "user_task_families": 8,
+  "critical_facts": 40,
+  "evaluator_control_sources": 8,
+  "UI_candidate_inspected": false,
+  "browser_API_or_test_execution": false,
+  "candidate_adapter": "UNBOUND; defer until immutable UI handoff",
+  "candidate_paths_labels_selectors_poll_counts_export_schema": "UNBOUND",
+  "mandatory_cache_policy": "-o cache_dir=<own G output outside immutable SOURCE>; PYTHONDONTWRITEBYTECODE=1"
+}

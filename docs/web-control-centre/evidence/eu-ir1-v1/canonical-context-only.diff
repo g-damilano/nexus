@@ -1,0 +1,12 @@
+--- first/sampler.py
++++ v2/sampler-v2.py
+@@ -183,7 +183,8 @@
+         await settle()
+         headers = await cdp.evaluate("window.__irCalls.filter(r=>r.path==='/api/events').at(-1).headers")
+         expected_filter = fixture.ring.page({"limit": "128", "service": "browser-service",
+-            "severity": "info", "since": "2019-12-31T18:30:00.123000Z"})
++            "severity": "info", "since": "2019-12-31T18:30:00.123000Z"},
++            services={r["service_id"] for r in fixture.control.store.snapshot()["services"]})
+         fact("V02", "native_local_time_converts_to_exact_UTC6_headers",
+              headers.get("X-Nexus-Events-Since") == "2019-12-31T18:30:00.123000Z")
+         fact("V02", "service_severity_select_exact_actual_subset",

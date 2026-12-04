@@ -1,0 +1,665 @@
+"""Same-origin, authenticated loopback management, independent of VPN runtime."""
+from __future__ import annotations
+
+import asyncio
+import base64
+import binascii
+import hashlib
+import hmac
+import ipaddress
+import json
+from pathlib import Path
+import secrets
+import time
+
+from aiohttp import web
+
+from nexus.utilities.profile_inventory import ProfileInventory
+from nexus.utilities.vpn_registry import VPNRegistry
+from .bootstrap import BootstrapState
+from .accounts import AccountStore
+from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict, IdentityConflict, IDENTITY_PROTOCOL
+from .profile_library import MAX_PROFILE_BYTES, ProfileLibrary
+from .service_control import ControlError, ManagedServiceControl
+from .diagnostics import ServiceDiagnostics
+from .diagnostic_history import DiagnosticHistoryStore
+from .history_recovery import HistoryRecovery
+from .events import EventRequestError, ManagementEvents, safe_service
+
+
+COOKIE = "nexus_management_session"
+SESSION_HEADER = "X-Nexus-Session"
+SESSION_SECONDS = 8 * 60 * 60
+MAX_PROFILE_BASE64 = 4 * ((MAX_PROFILE_BYTES + 2) // 3)
+MAX_PROFILE_REQUEST = MAX_PROFILE_BASE64 + 8 * 1024
+STATIC = Path(__file__).with_name("static")
+ASSETS = {
+    "app.js": "text/javascript",
+    "style.css": "text/css",
+    "tokens.css": "text/css",
+    "components.css": "text/css",
+    "nexus-mark.svg": "image/svg+xml",
+    "icons.svg": "image/svg+xml",
+}
+
+
+class Management:
+    def __init__(self, state: BootstrapState, port: int, control_factory=None):
+        self.state = state
+        self.origin = f"http://127.0.0.1:{port}"
+        self.host = f"127.0.0.1:{port}"
+        self.store = ConfigurationStore(state.config_path)
+        self.accounts = AccountStore(self.store, state.key_path)
+        self.control = (
+            ManagedServiceControl(self.store, state.profiles_path)
+            if control_factory is None
+            else control_factory(self.store, state.profiles_path)
+        )
+        if self.control.store is not self.store:
+            raise ValueError("Service control must use the canonical configuration store.")
+        self.diagnostics = getattr(getattr(self.control, "adapter", None), "diagnostics", None) or ServiceDiagnostics(None)
+        try:
+            self.diagnostics.attach_store(DiagnosticHistoryStore(
+                state, clock=lambda: self.diagnostics.clock()))
+        except Exception:
+            self.diagnostics.storage_state = "unavailable"
+        self.sessions: dict[str, tuple[float, str]] = {}
+        self.login_failures = 0
+        self.login_blocked_until = 0.0
+        self.events = ManagementEvents()
+
+    def event_service(self, value, snapshot=None):
+        """Only a canonical authorized identity, never a requested-name fallback."""
+        try:
+            if not safe_service(value):
+                return None
+            rows = (snapshot if snapshot is not None else self.store.snapshot())["services"]
+            return next((row["service_id"] for row in rows
+                         if row["service_id"] == value and safe_service(row["service_id"])), None)
+        except Exception:
+            return None
+
+    def record_event(self, context, status):
+        # Local evidence failure cannot change an HTTP result or invoke control.
+        try:
+            outcome = context.get("outcome", "uncertain")
+            if status is not None and status >= 400:
+                outcome = "failed" if status >= 500 else "rejected"
+            elif status is None:
+                outcome = "uncertain"
+            self.events.record(context["operation"], outcome, status,
+                service_id=context.get("service_id"), action=context.get("action"))
+        except Exception:
+            self.events.delivery_failures += 1
+
+    @staticmethod
+    def control_event_result(event, result, execute):
+        """Observation must not reject or reshape an existing control response."""
+        try:
+            if not execute:
+                event["outcome"] = ("allowed" if result.get("allowed") is True else
+                                    "blocked" if result.get("allowed") is False else "uncertain")
+                return
+            row = next((row for row in result.get("services", [])
+                        if row.get("service_id") == event["service_id"]), {})
+            observed = row.get("observed") or {}
+            applied = (event["service_id"] is not None
+                and result.get("outcome") == "completed"
+                and observed.get("execution_scope") == "live"
+                and ((event["action"] in {"start", "reconnect"}
+                      and row.get("runtime_applied") is True
+                      and observed.get("lifecycle") == "active"
+                      and observed.get("current_admission") == "active")
+                     or (event["action"] == "stop"
+                         and observed.get("lifecycle") == "stopped"
+                         and observed.get("current_admission") == "inactive")))
+            event["outcome"] = "applied" if applied else "uncertain"
+        except Exception:
+            event["outcome"] = "uncertain"
+
+    def session(self, request: web.Request) -> tuple[float, str] | None:
+        # Cookies are shared across ports on a loopback host. Accept an explicit
+        # header only; the browser keeps this capability in origin-scoped storage.
+        token = request.headers.get(SESSION_HEADER, "")
+        digest = hashlib.sha256(token.encode()).hexdigest()
+        session = self.sessions.get(digest)
+        if session and session[0] > time.time():
+            return session
+        self.sessions.pop(digest, None)
+        return None
+
+    def inventory(self) -> list[dict]:
+        # Fresh registry and fresh static evidence; never trusts cached live state.
+        inventory = ProfileInventory(
+            VPNRegistry(regions_dir=self.state.profiles_path, dry_run=True),
+            allow_managed_auth=True,
+        )
+        # Metadata only: account availability must never gate inventory or Stop.
+        configured = set()
+        account_known = False
+        try:
+            metadata = self.accounts.snapshot()
+            account_known = metadata["state"] in {"managed", "unconfigured"}
+            configured = {
+                row["endpoint_id"] for row in metadata["accounts"]
+                if row["configured"] is True
+            }
+        except Exception:
+            pass
+        return [{
+            "endpoint_id": record.endpoint_id,
+            "region": record.region,
+            "status": record.status,
+            "connectivity": record.connectivity,
+            "credential_requirement": record.credential_requirement,
+            "account_state": (
+                "configured" if record.endpoint_id in configured and account_known
+                else "required" if account_known and record.credential_requirement == "managed_account"
+                else "unknown"
+            ),
+            "reasons": list(record.reasons),
+            "checked_at": record.checked_at.isoformat(),
+        } for record in inventory.snapshot()]
+
+    def service_status(self) -> dict:
+        """Expose missing observations honestly, separately from desired intent."""
+        snapshot = self.store.snapshot()
+        projection = {
+            "management": "available",
+            "runtime_observation": "not_collected",
+            "services": [{
+                "service_id": service["service_id"],
+                "port": service["port"],
+                "desired_revision": service["desired_revision"],
+                "recorded_applied_revision": service["recorded_applied_revision"],
+                "configured_address": service["configured_address"],
+                "availability": "unknown",
+                "last_observation": None,
+                "history": [],
+                "incidents": [],
+                "observation_coverage": "not_collected",
+                "reason": "No runtime availability observations have been collected.",
+            } for service in snapshot["services"]],
+        }
+        diagnostics = self.diagnostics
+        if diagnostics is not None:
+            try:
+                if diagnostics._retention():
+                    diagnostics._persist()
+            except Exception:
+                diagnostics.storage_state = "unavailable"
+            for row, service in zip(projection["services"], snapshot["services"]):
+                try:
+                    row.update(diagnostics.snapshot(service, snapshot["revision"],
+                        historical_only=diagnostics is not getattr(
+                            getattr(self.control, "adapter", None), "diagnostics", None)))
+                except Exception:
+                    row["reason"] = "Runtime diagnostics unavailable; availability unknown."
+            projection["runtime_observation"] = (
+                "retained_passive_request_history"
+                if any(row["history"] or row["incidents"] for row in projection["services"])
+                else "not_collected")
+        return projection
+
+
+def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None) -> web.Application:
+    """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
+
+    Embedders must retain the loopback binding. Forwarded headers are not trusted,
+    and reverse proxies/remote management are deliberately not supported.
+    control_factory is a trusted Python embedding hook, never a request option.
+    """
+    if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
+        raise ValueError("Management port must be from 1 to 65535.")
+    manager = Management(state, port, control_factory)
+
+    @web.middleware
+    async def protect(request: web.Request, handler):
+        event = None
+        try:
+            if request.remote is not None and not ipaddress.ip_address(request.remote).is_loopback:
+                raise web.HTTPForbidden(text="Remote management is not supported.")
+            if any(name in request.headers for name in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto")):
+                raise web.HTTPForbidden(text="Reverse-proxy management is not supported.")
+            # No URL carries credentials; access logging is also disabled at CLI.
+            if request.query_string:
+                raise web.HTTPBadRequest(text="Query parameters are not accepted.")
+            if request.headers.get("Host") != manager.host:
+                raise web.HTTPForbidden(text="Use the local management address.")
+            origin = request.headers.get("Origin")
+            if origin is not None and origin != manager.origin:
+                raise web.HTTPForbidden(text="Cross-origin access is not permitted.")
+            if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+                raise web.HTTPForbidden(text="Cross-site access is not permitted.")
+            public = (
+                request.path in {"/", "/health", "/api/login"}
+                or request.path.removeprefix("/") in ASSETS
+            )
+            session = manager.session(request)
+            if not public and session is None:
+                raise web.HTTPUnauthorized(text="Local login required.")
+            if request.method not in {"GET", "HEAD"}:
+                if origin != manager.origin:
+                    raise web.HTTPForbidden(text="A same-origin browser request is required.")
+                if request.path != "/api/login":
+                    csrf = request.headers.get("X-Nexus-CSRF", "")
+                    if session is None or not hmac.compare_digest(csrf, session[1]):
+                        raise web.HTTPForbidden(text="Reload the page before saving.")
+            # Only these real authenticated operation boundaries are instrumented.
+            # No auth/CSRF failure, GET, export or arbitrary route enters the ring.
+            operation = {
+                ("POST", "/api/services"): "create",
+                ("PUT", "/api/services"): "edit",
+                ("POST", "/api/service-control/plan"): "plan",
+                ("POST", "/api/service-control/action"): "action",
+            }.get((request.method, request.path))
+            if operation is not None:
+                event = {"operation": operation}
+                request["management_event"] = event
+            response = await handler(request)
+        except asyncio.CancelledError:
+            if event is not None:
+                manager.record_event(event, None)
+            raise
+        except web.HTTPException as exc:
+            response = exc
+        except ControlError as exc:
+            response = web.json_response(
+                {**exc.details, "error": exc.reason, "reason": exc.reason},
+                status=exc.status,
+            )
+        except IdentityConflict as exc:
+            response = web.json_response({"error": str(exc), "reason": "service_identity_changed"}, status=409)
+        except RevisionConflict as exc:
+            response = web.json_response({"error": str(exc)}, status=409)
+        except ConfigurationError as exc:
+            response = web.json_response({"error": str(exc)}, status=400)
+        except (ValueError, TypeError, KeyError):
+            response = web.json_response({"error": "Invalid management request."}, status=400)
+        except Exception:
+            # Never echo raw exceptions, request bodies, paths or secret-bearing config.
+            response = web.json_response({"error": "Management could not complete the operation."}, status=500)
+        if event is not None:
+            manager.record_event(event, response.status)
+        response.headers.update({
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+        })
+        return response
+
+    app = web.Application(middlewares=[protect], client_max_size=16 * 1024)
+
+    async def document(request):
+        return web.Response(body=(STATIC / "index.html").read_bytes(), content_type="text/html")
+
+    async def asset(request):
+        name = request.path.removeprefix("/")
+        if name not in ASSETS:
+            raise web.HTTPNotFound()
+        return web.Response(
+            body=(STATIC / name).read_bytes(),
+            content_type=ASSETS[name],
+        )
+
+    async def health(request):
+        return web.json_response({"management": "available"})
+
+    async def login(request):
+        if time.time() < manager.login_blocked_until:
+            raise web.HTTPTooManyRequests(text="Wait one minute before trying local login again.")
+        body = await _json(request)
+        token = body.get("token")
+        if not isinstance(token, str) or len(token) > 256:
+            token = ""
+        if not state.consume_login(token):
+            manager.login_failures += 1
+            if manager.login_failures >= 5:
+                manager.login_blocked_until = time.time() + 60
+                manager.login_failures = 0
+            raise web.HTTPUnauthorized(text="Invalid, used or expired token. Restart management for a new local token.")
+        manager.login_failures = 0
+        raw = secrets.token_urlsafe(32)
+        csrf = secrets.token_urlsafe(32)
+        # One operator session for this minimal local management flow.
+        manager.sessions.clear()
+        if hasattr(manager, "history_recovery"):
+            manager.history_recovery.cancel()
+        manager.sessions[hashlib.sha256(raw.encode()).hexdigest()] = (time.time() + SESSION_SECONDS, csrf)
+        return web.json_response({"authenticated": True, "csrf": csrf, "session": raw})
+
+    async def session(request):
+        return web.json_response({"authenticated": True, "csrf": manager.session(request)[1]})
+
+    async def logout(request):
+        raw = request.headers.get(SESSION_HEADER, "")
+        manager.sessions.pop(hashlib.sha256(raw.encode()).hexdigest(), None)
+        if hasattr(manager, "history_recovery"):
+            manager.history_recovery.cancel()
+        return web.json_response({"authenticated": False})
+
+    async def inventory(request):
+        return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
+
+    async def upload_profile(request):
+        # This route is reached only after authentication, origin and CSRF checks.
+        # All other routes retain the application's 16 KiB body limit.
+        def response(outcome, reasons=(), profile=None, *, status=400):
+            safe_profile = None if profile is None else {
+                key: profile[key] for key in
+                ("endpoint_id", "region", "status", "connectivity")
+            }
+            if safe_profile is not None and profile.get("credential_requirement") == "managed_account":
+                safe_profile["credential_requirement"] = "managed_account"
+            return web.json_response({
+                "outcome": outcome, "reasons": list(reasons),
+                "profile": safe_profile, "live_verification": "not_run",
+                "runtime_applied": False,
+            }, status=status)
+
+        if request.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
+            return response("rejected", ("content_encoding_not_supported",))
+        try:
+            body = await _json(request.clone(client_max_size=MAX_PROFILE_REQUEST))
+        except web.HTTPRequestEntityTooLarge:
+            return response("rejected", ("profile_too_large",), status=413)
+        except (web.HTTPBadRequest, web.HTTPUnsupportedMediaType) as exc:
+            return response("rejected", ("invalid_request_body",), status=exc.status)
+        required = {"region", "filename", "content_base64"}
+        if not required <= set(body) or set(body) - (required | {"credential_mode"}) or not all(
+            isinstance(body[key], str) for key in ("region", "filename", "content_base64")
+        ):
+            return response("rejected", ("invalid_upload_fields",))
+        if "credential_mode" in body and body["credential_mode"] != "managed":
+            return response("rejected", ("invalid_upload_fields",))
+        encoded = body["content_base64"]
+        if len(encoded) > MAX_PROFILE_BASE64:
+            return response("rejected", ("profile_too_large",), status=413)
+        try:
+            content = base64.b64decode(encoded, validate=True)
+        except (ValueError, binascii.Error):
+            return response("rejected", ("invalid_base64",))
+        if len(content) > MAX_PROFILE_BYTES:
+            return response("rejected", ("profile_too_large",), status=413)
+        result = ProfileLibrary(
+            state.profiles_path, allow_managed_auth="credential_mode" in body,
+        ).import_profile(
+            body["region"], body["filename"], content,
+        )
+        status = {"imported": 201, "conflict": 409, "validation_hold": 422, "rejected": 400}
+        return response(
+            result["outcome"], result["reasons"], result["profile"],
+            status=status[result["outcome"]],
+        )
+
+    def identity_protocol(request):
+        declared = request.headers.get("X-Nexus-Configuration-Protocol")
+        if declared is not None and declared != IDENTITY_PROTOCOL:
+            raise ConfigurationError("Unsupported configuration protocol.")
+        return declared is not None
+
+    async def configuration(request):
+        return web.json_response(manager.store.management_snapshot()
+            if identity_protocol(request) else manager.store.snapshot())
+
+    def account_metadata(snapshot):
+        # Explicit projection: trusted credential loading is never an HTTP API.
+        return {
+            "configuration_revision": snapshot["configuration_revision"],
+            "account_revision": snapshot["account_revision"],
+            "accounts": [
+                {"endpoint_id": row["endpoint_id"], "configured": row["configured"] is True}
+                for row in snapshot["accounts"]
+            ],
+            "state": snapshot["state"],
+            "live_verification": "not_run",
+            "runtime_applied": False,
+        }
+
+    async def accounts(request):
+        return web.json_response(account_metadata(manager.accounts.snapshot()))
+
+    async def save_accounts(request):
+        body = await _json(request)
+        if set(body) != {"expected_revision", "endpoint_ids", "username", "password"}:
+            raise ValueError
+        members = body["endpoint_ids"]
+        if (
+            not isinstance(body["expected_revision"], str)
+            or not isinstance(members, list) or not 1 <= len(members) <= 128
+            or not all(isinstance(member, str) for member in members)
+            or len(set(members)) != len(members)
+        ):
+            raise ConfigurationError("Select one to 128 unique explicit endpoints.")
+        async with manager.control.lock:
+            current = {record["endpoint_id"] for record in manager.inventory()}
+            if any(member not in current for member in members):
+                raise ConfigurationError("Selected account endpoints are missing. Refresh inventory before saving.")
+            result = manager.accounts.save(**body)
+        return web.json_response(account_metadata(result))
+
+    async def service_status(request):
+        return web.json_response(manager.service_status())
+
+    async def events(request):
+        try:
+            filters = {}
+            prefix = "x-nexus-events-"
+            for name in request.headers:
+                if name.lower().startswith(prefix):
+                    key = name.lower()[len(prefix):]
+                    if key in filters or len(request.headers.getall(name)) != 1:
+                        raise EventRequestError
+                    filters[key] = request.headers[name]
+            # Reading retained evidence must not depend on current configuration.
+            # Only a valid service filter needs fresh canonical membership.
+            services = ()
+            if "service" in filters:
+                if set(filters) - manager.events.HEADERS or not safe_service(filters["service"]):
+                    raise EventRequestError
+                try:
+                    services = {row["service_id"] for row in manager.store.snapshot()["services"]
+                                if safe_service(row["service_id"])}
+                except Exception:
+                    raise web.HTTPServiceUnavailable(
+                        text="Management event service filter context unavailable.") from None
+            page = manager.events.page(filters, services=services)
+        except EventRequestError:
+            raise web.HTTPBadRequest(text="Invalid management event filters.") from None
+        headers = {}
+        if request.path == "/api/events/export":
+            headers["Content-Disposition"] = 'attachment; filename="nexus-management-events.json"'
+        return web.json_response(page, headers=headers)
+
+    def recovery():
+        if not hasattr(manager, "history_recovery"):
+            manager.history_recovery = HistoryRecovery(state, manager.diagnostics, manager.store)
+        return manager.history_recovery
+
+    async def history_backup(request):
+        if await _json(request) != {}:
+            raise ValueError
+        return web.json_response(recovery().backup(), headers={
+            "Content-Disposition": 'attachment; filename="nexus-history.nxbak"'})
+
+    async def history_preview(request):
+        if request.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
+            raise web.HTTPUnsupportedMediaType(text="Compressed backups are not accepted.")
+        body = await _json(request.clone(client_max_size=HistoryRecovery.MAX_TRANSFER + 1024))
+        if set(body) != {"backup"}:
+            raise ValueError
+        operator = hashlib.sha256(request.headers[SESSION_HEADER].encode()).hexdigest()
+        return web.json_response(recovery().preview(body["backup"], operator))
+
+    async def history_confirm(request):
+        body = await _json(request)
+        if set(body) != {"preview_token"}:
+            raise ValueError
+        operator = hashlib.sha256(request.headers[SESSION_HEADER].encode()).hexdigest()
+        return web.json_response(recovery().confirm(body["preview_token"], operator))
+
+    async def history_cancel(request):
+        if await _json(request) != {}:
+            raise ValueError
+        recovery().cancel()
+        return web.json_response({"cancelled": True, "runtime_applied": False})
+
+    async def history_archives(request):
+        from .archive_custody import ArchiveCustody
+        body = await _json(request)
+        route = request.match_info["operation"]
+        fields = {"list": set(), "export": {"archive_id"},
+                  "preview": {"export_token", "saved_copy_confirmed"}, "confirm": {"preview_token"}}
+        if route not in fields or set(body) != fields[route]:
+            raise ValueError
+        owner = recovery()
+        if not hasattr(owner, "archive_custody"):
+            owner.archive_custody = ArchiveCustody(owner)
+        custody = owner.archive_custody
+        operator = hashlib.sha256(request.headers[SESSION_HEADER].encode()).hexdigest()
+        if route == "list":
+            value = custody.inventory()
+        elif route == "export":
+            value = custody.export(body["archive_id"], operator)
+        elif route == "preview":
+            value = custody.preview(body["export_token"], operator, body["saved_copy_confirmed"])
+        else:
+            value = custody.confirm(body["preview_token"], operator)
+        return web.json_response(value)
+
+    async def service_control(request):
+        return web.json_response(manager.control.snapshot())
+
+    async def control_request(request, *, execute):
+        body = await _json(request)
+        required = {
+            "service_id", "action", "expected_configuration_revision",
+            "expected_control_revision",
+        }
+        allowed = required | ({"impact_token"} if execute else set())
+        if not required <= set(body) or set(body) - allowed:
+            raise ValueError
+        if (
+            not isinstance(body["service_id"], str)
+            or not isinstance(body["action"], str)
+            or body["action"] not in {"start", "stop", "reconnect"}
+            or not isinstance(body["expected_configuration_revision"], str)
+            or isinstance(body["expected_control_revision"], bool)
+            or not isinstance(body["expected_control_revision"], int)
+            or body["expected_control_revision"] < 0
+            or ("impact_token" in body and not isinstance(body["impact_token"], str))
+        ):
+            raise ValueError
+        event = request["management_event"]
+        event["service_id"] = manager.event_service(body["service_id"])
+        event["action"] = body["action"]
+        operation = manager.control.act if execute else manager.control.plan
+        result = await operation(**body)
+        manager.control_event_result(event, result, execute)
+        return web.json_response(result)
+
+    async def plan_control(request):
+        return await control_request(request, execute=False)
+
+    async def act_control(request):
+        return await control_request(request, execute=True)
+
+    async def save_service(request):
+        body = await _json(request)
+        event = request["management_event"]
+        event["service_id"] = manager.event_service(body.get("service_id"))
+        fenced = identity_protocol(request)
+        allowed = {"expected_revision", "service_id", "port", "endpoint_ids", "region"}
+        if fenced:
+            allowed.add("expected_incarnation")
+            if "expected_incarnation" not in body:
+                raise ConfigurationError("The declared protocol requires an original identity precondition.")
+            if request.method == "POST":
+                if body.pop("expected_incarnation") is not None:
+                    raise ConfigurationError("A new service must explicitly request a new identity.")
+            elif not manager.store.valid_incarnation(body["expected_incarnation"]):
+                raise ConfigurationError("A valid original service incarnation is required.")
+        if set(body) - allowed or not {"expected_revision", "service_id", "port", "endpoint_ids"} <= set(body):
+            raise ValueError
+        members = body["endpoint_ids"]
+        if not isinstance(members, list) or not members or not all(isinstance(x, str) for x in members):
+            raise ConfigurationError("Select at least one explicit endpoint.")
+        async with manager.control.lock:
+            current = {record["endpoint_id"]: record for record in manager.inventory()}
+            if any(member not in current or current[member]["status"] != "static_valid" for member in members):
+                raise ConfigurationError("Selected endpoints are missing or blocked. Refresh inventory before saving.")
+            if int(body["port"]) == port:
+                raise ConfigurationError("The management port cannot also be a service listener.")
+            with manager.store._lock:
+                if request.method == "POST":
+                    result = manager.store.create_service(**body)
+                else:
+                    result = manager.store.edit_service(**body)
+                projection = manager.store.management_snapshot() if fenced else result["snapshot"]
+                event["service_id"] = manager.event_service(body["service_id"], result["snapshot"])
+                event["outcome"] = "saved"
+        # Browser does not expose store-local rollback capabilities in this slice.
+        return web.json_response(projection)
+
+    async def cleanup(application):
+        await manager.control.shutdown()
+
+    app.on_cleanup.append(cleanup)
+    app.router.add_get("/", document)
+    for name in ASSETS:
+        app.router.add_get(f"/{name}", asset)
+    app.router.add_get("/health", health)
+    app.router.add_post("/api/login", login)
+    app.router.add_get("/api/session", session)
+    app.router.add_post("/api/logout", logout)
+    app.router.add_get("/api/inventory", inventory)
+    app.router.add_post("/api/profiles", upload_profile)
+    app.router.add_get("/api/configuration", configuration)
+    app.router.add_get("/api/accounts", accounts)
+    app.router.add_put("/api/accounts", save_accounts)
+    app.router.add_get("/api/status", service_status)
+    app.router.add_get("/api/events", events)
+    app.router.add_get("/api/events/export", events)
+    app.router.add_post("/api/history/backup", history_backup)
+    app.router.add_post("/api/history/preview", history_preview)
+    app.router.add_post("/api/history/confirm", history_confirm)
+    app.router.add_post("/api/history/cancel", history_cancel)
+    app.router.add_post("/api/history/archives/{operation:list|export|preview|confirm}", history_archives)
+    app.router.add_get("/api/service-control", service_control)
+    app.router.add_post("/api/service-control/plan", plan_control)
+    app.router.add_post("/api/service-control/action", act_control)
+    app.router.add_post("/api/services", save_service)
+    app.router.add_put("/api/services", save_service)
+    return app
+
+
+async def _json(request: web.Request) -> dict:
+    if request.content_type != "application/json":
+        raise web.HTTPUnsupportedMediaType(text="Use a JSON request body.")
+    try:
+        def unique_object(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise ValueError("Duplicate request field")
+                result[key] = value
+            return result
+        body = await request.json(loads=lambda text: json.loads(text, object_pairs_hook=unique_object))
+    except (ValueError, UnicodeError):
+        raise web.HTTPBadRequest(text="Invalid request body.") from None
+    if not isinstance(body, dict):
+        raise web.HTTPBadRequest(text="A request object is required.")
+    return body
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Console entry point; bootstrap owns startup and loopback-only binding."""
+    from .bootstrap import main as bootstrap_main
+    return bootstrap_main(argv)
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())
