@@ -1,0 +1,24 @@
+{
+    "original_manifest_sha256":  "757201b805b90a37956a45f1fd9f8fef3b8b43fa30ce261654667b48811616d5",
+    "files":  [
+                  {
+                      "path":  "ADAPTER-v2.md",
+                      "sha256":  "cf6fcaee9a3511294ffa52e6688e8e4682edf574e4a8cf47ff858acc50a33100"
+                  },
+                  {
+                      "path":  "custody_v2.py",
+                      "sha256":  "29137cf88e8e5381b95c4d07f58a92af404811dcf6557dc8f3daac1e2e97c76f"
+                  },
+                  {
+                      "path":  "evaluator_v2.py",
+                      "sha256":  "f2530c3eb94277c922da2646416babfc869648099c4f611cb323b62256b74b1e"
+                  },
+                  {
+                      "path":  "replay_v2.py",
+                      "sha256":  "d159d3a0914ee425fd9f6f731f436a3079ab9ea2a96fa647a9182642097a7bb3"
+                  }
+              ],
+    "frozen_before_replay":  true,
+    "viewer":  "HOLD",
+    "zoom200":  "NOT_RUN"
+}

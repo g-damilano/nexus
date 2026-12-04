@@ -1,0 +1,414 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "initial-M0",
+      "passed": true
+    },
+    {
+      "name": "account-context-exact-Back",
+      "passed": true
+    },
+    {
+      "name": "account-Back-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Back-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "Back-stays-library-overview",
+      "passed": true
+    },
+    {
+      "name": "account-return-Back:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-exact-draft-Back",
+      "passed": true
+    },
+    {
+      "name": "account-exact-origin-visible-Back",
+      "passed": false
+    },
+    {
+      "name": "account-zero-write-submit-Back",
+      "passed": true
+    },
+    {
+      "name": "account-context-exact-Close",
+      "passed": true
+    },
+    {
+      "name": "account-Close-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-Close-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-return-Close:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-exact-draft-Close",
+      "passed": true
+    },
+    {
+      "name": "account-exact-origin-visible-Close",
+      "passed": true
+    },
+    {
+      "name": "account-zero-write-submit-Close",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "account-final-editor-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-intent",
+      "passed": true
+    },
+    {
+      "name": "no-event-reader",
+      "passed": true
+    },
+    {
+      "name": "served7-unchanged",
+      "passed": true
+    }
+  ],
+  "fixture_map": {
+    "a-001": "R-A:a-001",
+    "a-002": "R-A:SharedLabel",
+    "a-003": "R-A:a-003",
+    "a-004": "R-A:MiXeD-a-004",
+    "a-005": "R-A:a-005",
+    "a-006": "R-A:a-006",
+    "a-007": "R-A:a-007",
+    "a-008": "R-A:a-008",
+    "a-009": "R-A:a-009",
+    "a-010": "R-A:a-010",
+    "a-011": "R-A:a-011",
+    "a-012": "R-A:a-012",
+    "a-013": "R-A:a-013",
+    "a-014": "R-A:a-014",
+    "a-015": "R-A:a-015",
+    "a-016": "R-A:a-016",
+    "a-017": "R-A:a-017",
+    "a-018": "R-A:a-018",
+    "a-019": "R-A:a-019",
+    "a-020": "R-A:a-020",
+    "a-021": "R-A:a-021",
+    "a-022": "R-A:a-022",
+    "a-023": "R-A:a-023",
+    "a-024": "R-A:a-024",
+    "b-001": "R-B:b-001",
+    "b-002": "R-B:SharedLabel",
+    "b-003": "R-B:b-003",
+    "b-004": "R-B:b-004",
+    "b-005": "R-B:b-005",
+    "b-006": "R-B:b-006",
+    "b-007": "R-B:b-007",
+    "b-008": "R-B:b-008",
+    "b-009": "R-B:b-009",
+    "b-010": "R-B:b-010",
+    "b-011": "R-B:b-011",
+    "b-012": "R-B:b-012",
+    "b-013": "R-B:b-013",
+    "b-014": "R-B:b-014",
+    "b-015": "R-B:b-015",
+    "b-016": "R-B:b-016",
+    "b-017": "R-B:b-017",
+    "b-018": "R-B:b-018",
+    "b-019": "R-B:b-019",
+    "b-020": "R-B:b-020",
+    "b-021": "R-B:b-021",
+    "b-022": "R-B:b-022",
+    "b-023": "R-B:b-023",
+    "b-024": "R-B:b-024",
+    "c-001": "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "c-002": "R-C:c-002",
+    "c-003": "R-C:c-003",
+    "c-004": "R-C:c-004",
+    "c-005": "R-C:c-005",
+    "c-006": "R-C:c-006",
+    "c-007": "R-C:c-007",
+    "c-008": "R-C:c-008",
+    "c-009": "R-C:c-009",
+    "c-010": "R-C:c-010",
+    "c-011": "R-C:c-011",
+    "c-012": "R-C:c-012",
+    "c-013": "R-C:c-013",
+    "c-014": "R-C:c-014",
+    "c-015": "R-C:c-015",
+    "c-016": "R-C:c-016",
+    "c-017": "R-C:c-017",
+    "c-018": "R-C:c-018",
+    "c-019": "R-C:c-019",
+    "c-020": "R-C:c-020",
+    "c-021": "R-C:c-021",
+    "c-022": "R-C:c-022",
+    "c-023": "R-C:c-023",
+    "c-024": "R-C:c-024"
+  },
+  "served7_before": {
+    "/": "7fe73aabd3015acbe7fcf244d91a7292b95db2865625bde2d0dda1ae84ff8bcb",
+    "/app.js": "3bd296846d0ebc684c98295be9d923338f7934ed67b147108ec5a8df7cd15c39",
+    "/style.css": "c5aca3d3da0f62ee830d39b00e0afe220f3e962ee53dc78a4d6b2613572f8763",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "served7_after": {
+    "/": "7fe73aabd3015acbe7fcf244d91a7292b95db2865625bde2d0dda1ae84ff8bcb",
+    "/app.js": "3bd296846d0ebc684c98295be9d923338f7934ed67b147108ec5a8df7cd15c39",
+    "/style.css": "c5aca3d3da0f62ee830d39b00e0afe220f3e962ee53dc78a4d6b2613572f8763",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "trace": [
+    {
+      "action": "account-return-Back",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1031.5,
+          "top": 867.890625,
+          "bottom": 911.890625,
+          "width": 614,
+          "height": 44
+        },
+        "focusVisible": false,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 953.890625,
+          "bottom": 977.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1441.890625,
+          "bottom": 1485.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": null,
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": []
+      }
+    },
+    {
+      "action": "account-return-Close",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1031.5,
+          "top": 819.890625,
+          "bottom": 863.890625,
+          "width": 614,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 905.890625,
+          "bottom": 929.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1393.890625,
+          "bottom": 1437.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": null,
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": []
+      }
+    },
+    {
+      "action": "completed",
+      "state": {
+        "view": "editor",
+        "libraryTask": "accounts",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 48
+        },
+        "internal": [],
+        "focus": "endpoint-account:R-C:c-024",
+        "focusRect": {
+          "left": 417.5,
+          "right": 1031.5,
+          "top": 819.890625,
+          "bottom": 863.890625,
+          "width": 614,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 905.890625,
+          "bottom": 929.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1393.890625,
+          "bottom": 1437.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": null,
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": []
+      }
+    }
+  ],
+  "harness": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.89",
+      "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "guard_events": [],
+    "blocked_page_requests": 0,
+    "page_errors": 0
+  }
+}

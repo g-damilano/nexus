@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**A02 independent review stopped, not accepted:** [strict native-focus boundary](a02-independent-focus-hold-20261204.md).
+Inventory lower edge exceeds viewport by0.296875 CSS px; centre unoccluded,
+human impact not inferred. Candidate27/28 reached facts pass; remaining cases
+NOT_RUN. Original baseline focus failure retained; CSS-only clearance repair
+routed without lowering the frozen oracle. Viewer/genuine200/full holds remain.
+
 **A02 owner prototype published:** [paired source/render custody](a02-prototype-custody-20261204.md).
 Producer critical63/64→64/64 and economy2/16→16/16; exact70-entry packet and
 18 actual synthetic renders retained. Independent workspace review pending;

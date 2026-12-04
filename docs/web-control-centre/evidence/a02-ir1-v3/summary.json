@@ -1,0 +1,45 @@
+{
+  "viewer": "HOLD",
+  "zoom200": "NOT_RUN",
+  "status": "STOPPED_NOT_ACCEPTED",
+  "source": "5e6d5553d566608d47a3e92a05c8dcb29081a26f",
+  "runs": {
+    "baseline72": {
+      "status": "PASS_SCOPED",
+      "facts": 42,
+      "passed": 42,
+      "failed": []
+    },
+    "baseline216": {
+      "status": "PASS_SCOPED",
+      "facts": 42,
+      "passed": 42,
+      "failed": []
+    },
+    "baselineAccounts72": {
+      "status": "FAIL",
+      "facts": 30,
+      "passed": 29,
+      "failed": [
+        "account-exact-origin-visible-Back"
+      ]
+    },
+    "candidate72Stopped": {
+      "status": "CRITICAL_COUNTEREXAMPLE",
+      "facts": 28,
+      "passed": 27,
+      "failed": [
+        "Tab-focus-visible-3"
+      ]
+    }
+  },
+  "remainingCandidate": [
+    "T2/N72 explicit save",
+    "T3/N72",
+    "N216",
+    "T4/accounts",
+    "full T6"
+  ],
+  "custody_before_after_sha256": "3039b60238b91843d4f7a77feeb01998be6b76b30d2567fcd4e593fa2f59640e",
+  "candidate_raw_files": 2967
+}
