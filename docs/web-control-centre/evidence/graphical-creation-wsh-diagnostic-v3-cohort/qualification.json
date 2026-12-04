@@ -1,0 +1,282 @@
+{
+  "outcome": "HOLD_ONE_DIAGNOSTIC_V3_COHORT_INITIAL_EDIT",
+  "freeze_before_launch": {
+    "state": "FROZEN_BEFORE_ONE_AUTHORIZED_DIAGNOSTIC_V3_COHORT",
+    "base": "c526713fb246b29390ddf8c068cb013fd3b8b517",
+    "production_base": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+    "source_tests": {
+      "tests/creation_wsh_outer_v3.ps1": {
+        "sha256": "82762cad664c43e927e176fe0412d9cbc7b16448a6ff55a3a639302f52e7fce2",
+        "blob": "1e0cd1f83b5d3baad939af67675977469739cc37"
+      },
+      "tests/creation_wsh_outer_self_v2.ps1": {
+        "sha256": "022c00b8349e82957796c30b2aec33cbbb0eef80775bd4276a91426884382884",
+        "blob": "5a469b97059de5098dd741c5f83333eaf2ea52de"
+      },
+      "tests/creation_wsh_initial_entry_v3.ps1": {
+        "sha256": "bf97491f27bf86babcc5f69ec86738cd07e485458f96bc40d882f71dd2d3eac2",
+        "blob": "28ae08c9fd4ab63be7ec2379d36fd57cc6a3896c"
+      },
+      "tests/creation_wsh_initial_diagnostics_v3.ps1": {
+        "sha256": "ee98744f823b711e67b946cc3455af064b20f632e2038ed004c8039637973e29",
+        "blob": "0746402b4c1786d87eb287543947f81a09883ca0"
+      },
+      "tests/creation_wsh_cli_guard_v2.cs": {
+        "sha256": "ac170cd4c4e72e0681d8ab9dc14ed0cb2b3daa5ebd31ebdca247f9396a6f7733",
+        "blob": "965c475d62e42efaf36354be877be52cd280bd8a"
+      },
+      "tests/creation_wsh_initial_entry.cs": {
+        "sha256": "7bb3ddda9802786990b5e29f3d77d5bdcc4f5e66620a87f5af23f58ed0d59ac4",
+        "blob": "a50d588f01e87f44ef560a21e62c1d2e59cd6e3a"
+      },
+      "tests/creation_wsh_initial_entry_v2.ps1": {
+        "sha256": "e0385a3e8132fb63c746f9a51e0413ccdd36ce68191c4c199503a339dbcbd363",
+        "blob": "0ab1f5bfc95f70fd028222026525092e23e89857"
+      },
+      "tests/creation_wsh_initial_entry.ps1": {
+        "sha256": "1bdd8a9c1b6a8201e5f775c93b18863f199a328dcc8efd5566c002a21b7f3e07",
+        "blob": "f24d2fdaf8c7c84cb5f7216d29edd7b0ed4ae3a3"
+      },
+      "tests/creation_candidate_gui_broader_events_v2.ps1": {
+        "sha256": "e83f899d92fd1290c5ab9474129ea71ea53f92dc58e2135ded2850a3a2722b0c",
+        "blob": "5391d3645ad1b605c86b9f13afb781b94b87e013"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      },
+      "tests/creation_wsh_outer_v2.ps1": {
+        "sha256": "91a8f1d916ed7ca0184dc8be95b6feed43877f29a22f6852c21869a5358d91f5",
+        "blob": "c7f4e6eb907ccdd42f1bf00598066229d97d49b0"
+      }
+    },
+    "package": {
+      "base": "c526713fb246b29390ddf8c068cb013fd3b8b517",
+      "directory": "G:\\NexusQualification\\creation-wsh-diagnostic-v3-cohort-private-v1\\package-v1\\Create Nexus",
+      "archive": "G:\\NexusQualification\\creation-wsh-diagnostic-v3-cohort-private-v1\\package-v1\\Create Nexus source.zip",
+      "zip_sha256": "df9ed42b75a147ce5173da0169419aaac529e789707aa3742eaaf880a21f3196",
+      "manifest_sha256": "92a2739929eeef40238e118b34602e2dcf0dcf270ddecfd446730124e5427649",
+      "source": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "f881978aed36deebef4024b86fba63853e497f91",
+          "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+          "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+          "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+          "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+        },
+        "LaunchCreate.vbs": {
+          "path": "scripts/creation-v1/LaunchCreate.vbs",
+          "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+          "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+        },
+        "FirstAccess.ps1": {
+          "path": "scripts/first-access-v1/FirstAccess.ps1",
+          "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+          "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+        },
+        "NativeFirstAccess.cs": {
+          "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+          "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+          "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+        },
+        "New-FirstAccessCandidate.ps1": {
+          "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+          "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+          "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+        },
+        "LaunchFirstAccess.vbs": {
+          "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+          "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+          "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+        },
+        "Manage-NexusManagementCandidate.ps1": {
+          "path": "scripts/Manage-NexusManagementCandidate.ps1",
+          "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+          "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+        },
+        "Start-NexusManagementCandidate.ps1": {
+          "path": "scripts/Start-NexusManagementCandidate.ps1",
+          "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+          "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+        },
+        "tokens.css": {
+          "path": "docs/web-control-centre/design-system/tokens.css",
+          "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+          "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "nexus-mark.svg": {
+          "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+          "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+          "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        }
+      }
+    },
+    "outer_original": {
+      "sha256": "91a8f1d916ed7ca0184dc8be95b6feed43877f29a22f6852c21869a5358d91f5",
+      "blob": "c7f4e6eb907ccdd42f1bf00598066229d97d49b0"
+    },
+    "outer_diff": {
+      "sha256": "9d5945bdbad48ac281082a82bc9b62fec3e5e5e5fedbc833ee6b2cbcdc11a7c4",
+      "blob": "3c2616c6eba4c38383d47923c44c98f8ecbbfd5e"
+    },
+    "inverse_recovers_outer_v2_bytes": true,
+    "only_wrapper_change": "Entry filename v2 to v3; per-source expected hashes frozen in same existing manifest shape",
+    "LF_flags": [
+      "core.autocrlf=false",
+      "core.eol=lf"
+    ],
+    "authorization": "Exactly one diagnostic initial-entry/preconsent normal-close cohort; no retry or midrun edit",
+    "unchanged": "Production13, inspector, native CLI v2 guard, SafeEdit, identity/double-view/no-job checks, timeouts, reports, one-attempt marker, outer180s/EOF bounds",
+    "diagnostic_scope": "Already-existing Inspect first/last primitive snapshots; readable own exit states; only existing readers when both already terminal with5000ms each; failed UI remains HOLD",
+    "success_requires": "All original actual app+launcher exit0/internal EOF/identity/guarded normal-close/absence/source13 proofs; diagnostic EOF does not upgrade a HOLD",
+    "forbidden": "No extra Inspect/API/query loop, Check/Create/Consent/Read/Handoff/token/Docker/browser/clipboard/live, forced cleanup or unchanged suite replay",
+    "post_attempt": "Stop and report actual diagnostics/custody only; no further proposal or launch authority"
+  },
+  "cohort": {
+    "outcome": "HOLD_CANONICAL_WSH_INITIAL_ENTRY",
+    "launcher_attempts": 1,
+    "normal_close_messages": 0,
+    "forced_process_or_UI_cleanup": 0,
+    "no_Check_Create_Consent_Read_Handoff_actions": true,
+    "launcher_path_CLI_parent_creation_bound": true,
+    "child_path_full_CLI_STA_parent_creation_bound": true,
+    "initial_EDIT_diagnostic": {
+      "first_view": {
+        "MatchingWindows": 0,
+        "Edits": 0,
+        "EmptyEdits": 0,
+        "InitialLabelEdits": 0,
+        "Visible": false,
+        "WindowEnabled": false,
+        "InitialStatus": false,
+        "CheckEnabled": false,
+        "CreateDisabled": false,
+        "HandoffDisabled": false,
+        "CloseEnabled": false,
+        "ConsentDisabledUnchecked": false,
+        "ReadFailed": false,
+        "SafeEdit": false
+      },
+      "last_view": {
+        "MatchingWindows": 0,
+        "Edits": 0,
+        "EmptyEdits": 0,
+        "InitialLabelEdits": 0,
+        "Visible": false,
+        "WindowEnabled": false,
+        "InitialStatus": false,
+        "CheckEnabled": false,
+        "CreateDisabled": false,
+        "HandoffDisabled": false,
+        "CloseEnabled": false,
+        "ConsentDisabledUnchecked": false,
+        "ReadFailed": false,
+        "SafeEdit": false
+      },
+      "app": {
+        "present": true,
+        "has_exited_readable": true,
+        "has_exited": true,
+        "exit_code_readable": false,
+        "exit_code": null
+      },
+      "launcher": {
+        "present": true,
+        "has_exited_readable": true,
+        "has_exited": false,
+        "exit_code_readable": false,
+        "exit_code": null
+      },
+      "both_processes_already_terminal": false,
+      "streams": {
+        "stdout": {
+          "available": true,
+          "wait_attempted": false,
+          "eof_observed": false,
+          "private_capture_written": false,
+          "observation_failed": false
+        },
+        "stderr": {
+          "available": true,
+          "wait_attempted": false,
+          "eof_observed": false,
+          "private_capture_written": false,
+          "observation_failed": false
+        }
+      },
+      "both_existing_internal_reader_EOF": false,
+      "original_failure_still_HOLD": true
+    },
+    "fixed_failure": "initial_EDIT_state_unproved_no_close"
+  },
+  "outer_observer": {
+    "outcome": "OUTER_TERMINAL_NONZERO_HOLD",
+    "observer_launches": 1,
+    "forced_cleanup": 0,
+    "observer_exit": 1,
+    "outer_both_EOF": true
+  },
+  "observations": {
+    "first_last_canonical_matching_windows": [
+      0,
+      0
+    ],
+    "no_specific_control_failure_inferred_from_default_false_fields": true,
+    "app_already_exited_at_failure_snapshot": true,
+    "app_exit_code": "UNREADABLE_NO_EXIT0_ATTESTATION",
+    "launcher_still_running_at_failure_snapshot": true,
+    "internal_reader_waits": 0,
+    "internal_EOF": "UNPROVED; not drained because both processes were not already terminal",
+    "specific_app_exit_reason": "UNKNOWN",
+    "original_UI_HOLD_not_upgraded": true
+  },
+  "private_output_availability": [
+    {
+      "file": "observer-stdout-private.log",
+      "available": true
+    },
+    {
+      "file": "observer-stderr-private.log",
+      "available": true
+    },
+    {
+      "file": "run-v1\\initial-failure-stdout-private.log",
+      "available": false
+    },
+    {
+      "file": "run-v1\\initial-failure-stderr-private.log",
+      "available": false
+    }
+  ],
+  "custody": {
+    "self_observer_launcher_app_parent_and_creation_order_recorded": true,
+    "known_app_launcher_observer_PIDs_and_their_direct_children_absent_at_disposition": true,
+    "retained_known_hosts": 0,
+    "normal_WM_CLOSE": 0,
+    "forced_cleanup": 0,
+    "post_HOLD_UI_reads": 0,
+    "global_OS_or_other_owner_audit_claimed": false
+  },
+  "source13_and_manifest_zip_before_after_equal": true,
+  "all_frozen_sources_before_after_equal": true,
+  "original_v2_and_existing_owner_results_untouched": true,
+  "replays": "None: c52614pure/Emergency/Affected761/core/full/oldUI not replayed",
+  "new_Check_Create_Consent_Read_Handoff_token_Docker_browser_clipboard_live": 0,
+  "private_root": "G:\\NexusQualification\\creation-wsh-diagnostic-v3-cohort-private-v1",
+  "private_output_text_raw_CLI_handles_test_output_fingerprints_published": false,
+  "stop": "Exactly one cohort completed. No further proposal, diagnosis or launch; parent assessment only.",
+  "actual_creation": "CLOSED; no installation, method or human acceptance"
+}

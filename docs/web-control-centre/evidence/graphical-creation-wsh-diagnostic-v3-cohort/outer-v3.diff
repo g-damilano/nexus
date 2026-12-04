@@ -1,0 +1,11 @@
+--- a/tests/creation_wsh_outer_v2.ps1
++++ b/tests/creation_wsh_outer_v3.ps1
+@@ -27,7 +27,7 @@
+     $start=New-Object Diagnostics.ProcessStartInfo
+     $start.FileName='C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+     $start.Arguments='-NoProfile -NonInteractive -STA -ExecutionPolicy Bypass -File "'+
+-        "$p\raw\tests\creation_wsh_initial_entry_v2.ps1"+'" -Bundle "'+
++        "$p\raw\tests\creation_wsh_initial_entry_v3.ps1"+'" -Bundle "'+
+         "$p\package-v1\Create Nexus"+'" -Inspector "'+
+         "$p\raw\tests\creation_wsh_initial_entry.cs"+'" -Root "'+"$p\run-v1"+'"'
+     $start.UseShellExecute=$false;$start.CreateNoWindow=$true
