@@ -1,0 +1,110 @@
+{
+  "status": "PASS_SCOPED",
+  "phase": "complete",
+  "transition_attempts": 1,
+  "http": [
+    {"stage": "A", "name": "health", "status": 200},
+    {"stage": "A", "name": "unauthenticated", "status": 401},
+    {"stage": "A", "name": "login", "status": 200},
+    {"stage": "A", "name": "profile_upload", "status": 201},
+    {"stage": "A", "name": "profile_upload", "status": 201},
+    {"stage": "A", "name": "profile_upload", "status": 201},
+    {"stage": "A", "name": "inventory_before_accounts", "status": 200},
+    {"stage": "A", "name": "accounts_revision", "status": 200},
+    {"stage": "A", "name": "accounts_save", "status": 200},
+    {"stage": "A", "name": "service_create", "status": 200},
+    {"stage": "A", "name": "configuration", "status": 200},
+    {"stage": "A", "name": "accounts", "status": 200},
+    {"stage": "A", "name": "inventory", "status": 200},
+    {"stage": "B", "name": "old_session", "status": 401},
+    {"stage": "B", "name": "old_token", "status": 401},
+    {"stage": "B", "name": "fresh_login", "status": 200},
+    {"stage": "B", "name": "configuration", "status": 200},
+    {"stage": "B", "name": "accounts", "status": 200},
+    {"stage": "B", "name": "inventory", "status": 200}
+  ],
+  "artifact": {
+    "source_candidate": "8057b732e923cee7fc2ea3dab1f26024e53ceefb",
+    "prior_custody_sha256": "1e4322be4ed1c5faccb58d8547adfc4ad190c34c2bda9f370556b3cc94109e7c",
+    "wheel_sha256": "b71c34849dfd54c955d6b43bc2257519aa244a1af8384597acf3120821a64ae8",
+    "target_manifest_sha256": "509d9a27e0bf78bbdcb924a3af7ab1e399bdd383f55b6cf670a79804bc4e9249",
+    "exact_package_members": 94,
+    "other93_and_entries5": "carried_verified_proof",
+    "server_sha256": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+    "runtime_sha256": "883aa59568f9814450086876d67944e79484a0201054e776d7571db204c96230"
+  },
+  "seed": {
+    "profiles": 3,
+    "selected": 2,
+    "unselected": 1,
+    "selected_regions": 2,
+    "managed_accounts": 2,
+    "desired_services": 1,
+    "runtime_applied": false,
+    "plaintext_credentials_absent_on_disk": true
+  },
+  "A": {
+    "exit_code": 0,
+    "server": {
+      "status": "PASS_SCOPED",
+      "phase": "complete",
+      "cleanup": {
+        "sites_empty": true,
+        "server_none": true,
+        "listener_closed_by_runner": true,
+        "listener_closed_finally": true
+      },
+      "lock_acquired": true,
+      "lock_context_exited": true,
+      "installed_import_ownership": true,
+      "prepare_state_under_lock": true,
+      "loopback_listener": true,
+      "fixed_owned_stop_received": true,
+      "cleanup_completed_under_lock": true,
+      "guard": {"spawns": 0, "binds": 1, "connects": 0, "blocked": []}
+    },
+    "client_closed": true,
+    "diagnostics": {"logging_errors": 0, "closed_stream_errors": 0, "tracebacks": 0}
+  },
+  "A_exit_before_B_start": true,
+  "distinct_processes": true,
+  "persistent_bytes_equal": {
+    "identity": true,
+    "key": true,
+    "configuration": true,
+    "profiles": true,
+    "ciphertext": true
+  },
+  "bootstrap_token_rotated": true,
+  "fresh_login_consumed_one_time_files": true,
+  "desired_configuration_equal": true,
+  "managed_account_metadata_equal": true,
+  "stable_inventory_equal": true,
+  "account_snapshot_decryption_after_restart": true,
+  "response_secret_exclusion": true,
+  "B": {
+    "exit_code": 0,
+    "server": {
+      "status": "PASS_SCOPED",
+      "phase": "complete",
+      "cleanup": {
+        "sites_empty": true,
+        "server_none": true,
+        "listener_closed_by_runner": true,
+        "listener_closed_finally": true
+      },
+      "lock_acquired": true,
+      "lock_context_exited": true,
+      "installed_import_ownership": true,
+      "prepare_state_under_lock": true,
+      "loopback_listener": true,
+      "fixed_owned_stop_received": true,
+      "cleanup_completed_under_lock": true,
+      "guard": {"spawns": 0, "binds": 1, "connects": 0, "blocked": []}
+    },
+    "client_closed": true,
+    "diagnostics": {"logging_errors": 0, "closed_stream_errors": 0, "tracebacks": 0}
+  },
+  "parent_guard": {"spawns": 2, "binds": 0, "connects": 0, "blocked": []},
+  "outer_elapsed_seconds": 12.203
+}

@@ -113,3 +113,98 @@ unchanged; only this NEW qualification guard had the reported failure.
 G16 remote NOT_RUN; G00/G17/native and G12 comparative cost holds unchanged.
 Active/wait/compute/tokens/provider cost UNKNOWN;3.266s is not active time/cost
 or an efficiency comparison. No repeat process-reassessment ledger.
+
+## V2 fixture amendment frozen before execution
+
+Parent explicitly authorizes only Windows audit-command matching correction.
+Original v1 code/results/output and ac29bbaf failure remain unmodified; no retro
+pass. New wrapper SHA256
+`49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6`;
+full pre-execution predicate/control/identity/source proof in contract amendment.
+Three count-one literal replacements in SHA-pinned v1 only: guard context env
+anchor, exact predicate, launch env binding/clear. Wrapper supplies predicate in
+exec globals and its own __file__ launch binding. Original main path/roles,
+19HTTP/assertions/state/lifecycle/privacy oracles remain otherwise unchanged.
+
+Pure command, no filesystem state/server/process/HTTP operation:
+`F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay-v2.py --pure`.
+On PASS only, one fresh actual command:
+`F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay-v2.py --output G:/NexusQualification/state-restart-windows-private-v2`.
+No output directory reuse. Pure controls and actual new attempt results to append;
+new failure STOP, no automatic second repair or production change.
+
+Pure gate: **29 passed** (3 allowed/26 rejected), exit0, process/network audit
+events[]. No server/HTTP/state/Popen executed. Exact3 literal replacements and
+AST equality outside only scope_guard/launch passed; unchanged original host/
+REST/state/crypto/membership/auth/cleanup assertion proof. Adapted v1 text SHA256
+`35e4fa5e39c16b604bc5e110178d78dc8e7da2096a56469f9bb96996cfc00b97`.
+[Pure labels/proof](evidence/state-restart-windows-v1/controls-v2.json).
+
+## V2 actual single fresh transition — PASS_SCOPED
+
+Exactly ONE authorized new A→B attempt, fresh private-v2 directory, no v1 state/
+resource reuse. Parent exit0; two actual server child lives, each exit0.
+**19 real HTTP assertions passed**:13 A,6 B. Source/profile/account/auth/lifecycle
+oracles are unchanged from v1; no post-execution source/predicate/threshold fix.
+
+| Stage | Real HTTP outcomes |
+|---|---|
+| A | health200; unauth config401; login200; uploads201×3; pre-account inventory200; account-revision GET200; account PUT200; desired-service POST200; configuration/accounts/inventory GET200×3 |
+| B | old-session config GET401; old-token login POST401; fresh login POST200; configuration/accounts/inventory GET200×3 |
+
+Seed is nonempty:3 exact synthetic managed-auth profiles,2 selected members across
+2 regions/1 unselected inventory member;2 encrypted accounts and1 desired service.
+No manual config/profile/credential writer. Username/password plaintext absent
+from config disk; API response exclusions include plaintext credentials, both
+bootstrap tokens/sessions/CSRFs, key, private state path and actual ciphertext
+values. No secret/hash/payload/capability identity published.
+
+A full child exit/cleanup verified BEFORE B spawn; actual process identities
+distinct boolean true. Both use same canonical state and actual native
+instance_lock: acquired, prepare_state under lock, cleanup completed under lock,
+context exited successfully. B reacquired same lock after A exit without bypass,
+forced unlock or overlapping management. No competing-lock extra process test.
+
+After A's last canonical write and again after A shutdown, B prepare/startup,
+and B shutdown: identity, key, configuration, every profile and credential
+ciphertext match EXACT private parent-memory bytes. Stable desired service,
+revision and exact2-of3 mixed subset preserved; applied revision remains None/
+runtime_applied false. Account metadata equality and B AccountStore.snapshot200
+(mandatory decrypt) prove preserved key can decrypt existing managed entries;
+no extra plaintext credential reader/export. Inventory comparison excludes fresh
+checked_at by design, not service membership. Volatile sessions/incarnations/
+management events are not claimed persistent or treated as lost desired state.
+
+Fresh bootstrap token differs; old session/token both401 with NEW correct
+Host/Origin, fresh token200 and one-time files consumed. Authentication rotation
+was not logout or expired-time substitution. No new ordinary user handoff.
+
+Each server: one loopback bind, no blocked operations, zero child spawns.
+Parent: exactly2 admitted spawns, no blocked operations, Python connect events0
+(native Windows ConnectEx limitation carried, not absence of actual HTTP).
+Both parent clients closed; both runner sites empty/server None and exact owned
+listener closed by runner BEFORE defensive close. Fixed owned stdin stop only,
+no forced termination or closed-port probe. Loguru/closed-stream/traceback
+diagnostic markers0 in A and B private stdout/stderr. This is not a universally
+empty-stderr or native-syscall sandbox claim.
+
+Same readonly installed94/wheel/manifest verified; no rebuild/install/env copy,
+new runtime-log source activation, service engine/VPN/probe/plan/action, Docker,
+browser/viewer or old lab state operation. Source8057b732/server2b57.../
+runtime883aa..., wheelb71c3484..., manifest509d9a27... remain exact.
+[Full allowlisted new atoms](evidence/state-restart-windows-v1/results-v2.json).
+The result is a semantic copy of the new private public-results.json, not raw
+state/logs. Original v1 result/driver and private-v1 prefix remain unchanged.
+
+Scope: producer REAL same-version Windows/F: native expert management restart
+and nonempty persistence **PASS_SCOPED / LOCAL_ONLY**, not independent restart
+execution. Parent independent driver/evidence review/publication/index pending.
+Original Docker DEP-P, ordinary clean-host installation/distribution/handoff,
+update/rollback, viewer/full D02, broader security/human/live/native/full-product
+gates remain separate/held. Production/tests/existing guards/defaults unchanged.
+No push/canonical/main write or new authorization inferred.
+
+V2 outer12.203s is elapsed, NOT active/wait/compute/token/provider cost; those are
+UNKNOWN. V1's0-spawn/0-HTTP3.266s HOLD remains a failed prerequisite observation,
+not a retrospective clean pass. No repeated process ledger, efficiency dominance
+or convergence claim. G16 remote pending parent; G00/G17/native/G12 holds unchanged.

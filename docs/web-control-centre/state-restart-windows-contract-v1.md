@@ -75,3 +75,42 @@ pending. No independent restart execution/human/native/full-product acceptance
 inferred. Original Docker DEP-P row stays held. LOG-H three-increment process
 reassessment carries; active/wait/tokens/provider cost UNKNOWN, no efficiency or
 retrospective convergence claim.
+
+## V2 amendment — explicit parent-authorized fixture-origin correction
+
+Original ac29bbaf/v1 driverf3964892.../results and0-spawn/0-HTTP/3.266s HOLD remain
+permanent and unmodified. Authorization is ONLY the qualifier's Windows argument-
+representation correction, not OS permission, guard bypass or product repair.
+New checked wrapper `restart-replay-v2.py` SHA256
+`49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6`.
+
+Allow spawn ONLY parent is True, same nonempty known command list whose first
+argument is current pinned interpreter, spawns<2, exact4-field audit tuple,
+executable is None, cwd is None, exact base-str command line EQUAL to
+subprocess.list2cmdline(SAME known command), and audit env **is** same exact dict
+passed to create_subprocess_exec. No parser, strip/casefold/substrings/wildcards/
+shell/new process options. launch_env is created once, passed unchanged, and
+cleared with command context in finally after spawn. All other event bans remain.
+
+Readonly CPython3.12 source confirms env values pass unchanged via subprocess.py
+create_subprocess_exec218–228, base_events1729–1758, windows_events396–403/877–880,
+base_subprocess34–37, windows_utils152–154, Popen1026–1033, and audit1534 before
+native CreateProcess1538. **kwargs copies keyword containers, not the env object.
+No executable/cwd override is passed by the frozen launch call.
+
+BEFORE actual attempt: pure predicate controls only, no Popen/server/HTTP. Positive
+A/B and quoted known path fixture; reject changed interpreter/flags/script/switch/
+output/label/extra args/metachar/trailing command/whitespace, executable/cwd override,
+copied/missing env/anchor, parent false/nonboolean, no known command, third spawn,
+list/str-subclass audit command, wrong expected interpreter and tuple arity.
+Require all controls and no execution/transport audit events. Exact three asserted
+literal replacements plus AST equality outside scope_guard/launch prove unchanged
+HTTP/state/crypto/membership/auth/cleanup assertions; no oracle weakening.
+
+Only after pure PASS permit ONE new actual A→B attempt at fresh absent
+`G:/NexusQualification/state-restart-windows-private-v2`, same readonly artifact,
+unchanged19 HTTP/status/equality/cleanup predicates. No v1 output/state reuse,
+extra preflight server, retry/fallback/context switch or second automatic repair.
+New unexpected critical failure STOP with prefix/suffix hold. Parent reviews
+correction and evidence without duplicate host tests. Other authority/gates and
+unknown actual cost remain unchanged.
