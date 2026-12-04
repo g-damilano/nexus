@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**WSH latest actual cohort HOLD:** [initial EDIT state not proved](graphical-creation-wsh-outer-v2-cohort.md).
+One fresh canonical launch passed exact-self preparation and launcher/app
+discovery guards, then stopped before any UI action. Observer1/outer EOFs only;
+internal EOFs and app/launcher exit0 unproved. Known hosts absent, production13
+unchanged. No retry authorized; source-only observation-gap repair is separate.
+
 **Viewer candidate4 FAIL_CRITICAL:** [independent stale startup-session counterexample](events-ui-independent-failure-20261204.md).
 21 facts pass, one fails,18 NOT_RUN; eight controls pass. Delayed A200 overwrites
 B's frontend CSRF and blocks a valid B plan403; backend authorization is intact.
