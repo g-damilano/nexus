@@ -291,7 +291,7 @@ function closeLibrary() {
   accountContext = null;
   if (libraryOrigin === "editor" && draft) {
     resumeEditor("editor-title");
-    if (libraryReturnFocus?.selectionKey) restoreEndpointFocus(libraryReturnFocus.selectionKey);
+    if (libraryReturnFocus?.selectionKey) restoreEndpointFocus(libraryReturnFocus.selectionKey, true);
     else {
       const target = $(libraryReturnFocus?.id || "endpoint-search");
       (target && !target.disabled && target.getClientRects().length ? target : $("endpoint-search")).focus();
@@ -566,12 +566,12 @@ function endpointFocusKey() {
   return $("endpoints").contains(active) || $("selection-problems").contains(active)
     ? active.dataset.selectionKey : null;
 }
-function restoreEndpointFocus(key) {
+function restoreEndpointFocus(key, reveal = false) {
   if (!key || busy || !draft || !session || mode !== "control" || controlView !== "editor") return;
   const node = key === "search" ? $("endpoint-search")
     : [...$("editor").querySelectorAll("[data-selection-key]")].find((item) => item.dataset.selectionKey === key);
-  if (node && !node.disabled && node.getClientRects().length) node.focus({preventScroll: true});
-  else $("endpoint-search").focus({preventScroll: true});
+  if (node && !node.disabled && node.getClientRects().length) node.focus({preventScroll: !reveal});
+  else $("endpoint-search").focus({preventScroll: !reveal});
 }
 function updateReview() {
   updateDraftContext();

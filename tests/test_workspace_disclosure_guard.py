@@ -11,6 +11,9 @@ NEW = 'if (event.key === "Enter" && !["BUTTON", "SUMMARY"].includes(event.target
 
 
 def normalize_disclosure_guard(text):
+    # Explicit origin-return reveal is separately pinned; preserve historical guard/app hashes.
+    from tests.test_workspace_context_return import normalize_context_return
+    text = normalize_context_return(text)
     assert text.count(NEW) == 1, "Missing or altered literal BUTTON/SUMMARY Enter guard"
     normalized = text.replace(NEW, OLD, 1)
     prior = json.loads((ROOT / "docs/web-control-centre/evidence/workspace-economy-v1/package-candidate3.json").read_bytes())

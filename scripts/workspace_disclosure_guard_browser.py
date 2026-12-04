@@ -43,11 +43,126 @@ async def main(args):
                 result = await original.exercise(cdp, fixture, output)
                 await t6.observe(cdp, fixture, output, original)
                 return result
+            if args.mode == "focus-preservation":
+                return await preservation(cdp, fixture, output)
             return await controls(cdp, fixture, output)
         except original.CriticalCounterexample:
             shot = await cdp.call("Page.captureScreenshot", format="png", captureBeyondViewport=False)
             (output / "ACTUAL-FAILURE.png").write_bytes(base64.b64decode(shot["data"]))
             raise
+
+    async def preservation(cdp, fixture, output):
+        facts, trace = {}, []
+        original_config = fixture.state.config_path.read_bytes()
+
+        async def check(name, passed):
+            facts[name] = passed is True
+            (output / "focus-preservation-facts.json").write_text(json.dumps(
+                {"facts":facts,"trace":trace,"scope":"Default focus and explicit helper probes; setup scroll is not human effort"},
+                indent=2),encoding="utf-8")
+            if passed is not True:
+                raise original.CriticalCounterexample(name)
+
+        async def sample(label):
+            value = await cdp.evaluate("""(()=>{
+              const e=document.activeElement,r=e.getBoundingClientRect();
+              const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+              return {focus:e.id||e.dataset.selectionKey,window:{x:scrollX,y:scrollY},
+                internal:{top:document.getElementById('endpoints').scrollTop},
+                rect:{top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height},
+                visible:e.checkVisibility()&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth,
+                unoccluded:hit===e||e.contains(hit),viewport:{width:innerWidth,height:innerHeight}};})()""")
+            trace.append({"label":label,"state":value})
+            return value
+
+        async def assets():
+            value = json.loads(await cdp.evaluate("""(async()=>JSON.stringify(Object.fromEntries(await Promise.all(
+              ['/','/app.js','/style.css','/components.css','/tokens.css','/icons.svg','/nexus-mark.svg'].map(async p=>{
+              const r=await fetch(p);if(!r.ok)throw Error('asset');const h=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());
+              return [p,[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')]})))))()"""))
+            expected = {"/" if p.name == "index.html" else "/" + p.name:sha256(p.read_bytes()).hexdigest()
+                for p in (args.installed / "nexus/management/static").iterdir() if p.is_file()}
+            assert len(value) == 7 and value == expected
+            return value
+
+        async def setup_focus(selector):
+            await cdp.evaluate(f"""(()=>{{const e=document.querySelector({json.dumps(selector)});
+              if(!e||e.disabled||!e.checkVisibility())throw Error('setup target unavailable');
+              e.scrollIntoView({{block:'center'}});e.focus();}})()""")
+            await cdp.settle("!busy")
+            return await sample("setup_focus_scroll:" + selector)
+
+        async def text(selector, value):
+            await setup_focus(selector)
+            await cdp.evaluate(f"document.querySelector({json.dumps(selector)}).select()")
+            await cdp.call("Input.insertText", text=value)
+            await cdp.settle("!busy")
+
+        async def intent_unchanged():
+            return await cdp.evaluate("""draft===window.__focusDraft&&draft.base===window.__focusBase
+              &&Object.isFrozen(draft.base)&&JSON.stringify({values:draft.values,selected:[...draft.selected].sort(),
+                revision:draft.revision,dirty:draft.dirty})===window.__focusIntent""")
+
+        before_assets = await assets()
+        await cdp.evaluate("""window.__economyKeys=[];window.__focusCalls=[];window.__focusSubmits=[];
+          document.addEventListener('submit',e=>window.__focusSubmits.push({id:e.submitter?.id,trusted:e.isTrusted}),true);
+          const real=window.fetch;
+          window.fetch=async(path,options={})=>{const row={path:String(path),method:options.method||'GET'};
+            window.__focusCalls.push(row);const r=await real(path,options);row.status=r.status;return r;};""")
+        await cdp.call("Emulation.setDeviceMetricsOverride", width=320, height=800, deviceScaleFactor=1, mobile=False)
+        await key(cdp, 'button[data-service-id="browser-service"]')
+        await text("#port", "18081")
+        await cdp.evaluate("""window.__focusDraft=draft;window.__focusBase=draft.base;
+          window.__focusIntent=JSON.stringify({values:draft.values,selected:[...draft.selected].sort(),
+            revision:draft.revision,dirty:draft.dirty});""")
+        await setup_focus("#endpoint-search")
+        old = await sample("before_native_search")
+        await cdp.call("Input.insertText", text="R-A")
+        await cdp.settle("!busy")
+        new = await sample("after_native_search")
+        await check("ordinary_native_search_preserves_focus_scroll_and_dirty_intent",
+            new["focus"] == old["focus"] == "endpoint-search"
+            and new["window"] == old["window"] and new["internal"] == old["internal"] and await intent_unchanged())
+        region = 'input[data-selection-key="region:R-A"]'
+        await setup_focus(region)
+        old = await sample("before_actual_renderEndpoints_default_caller")
+        await cdp.evaluate("renderEndpoints()")
+        await cdp.settle("!busy")
+        new = await sample("after_actual_renderEndpoints_default_caller")
+        await check("ordinary_render_default_retains_focus_and_exact_scroll",
+            new["focus"] == old["focus"] == "region:R-A" and new["window"] == old["window"]
+            and new["internal"] == old["internal"] and await intent_unchanged())
+
+        for name, target in (("existing", "region:R-A"), ("missing", "missing-context-origin"),
+                             ("disabled", "expand:R-A")):
+            if name == "disabled":
+                assert await cdp.evaluate("document.querySelector('button[data-selection-key=\"expand:R-A\"]').disabled")
+            old = await setup_focus("#port")
+            await cdp.evaluate(f"restoreEndpointFocus({json.dumps(target)})")
+            await cdp.settle("!busy")
+            new = await sample(name + "_default_helper_no_scroll")
+            expected_focus = target if name == "existing" else "endpoint-search"
+            await check(name + "_default_helper_keeps_scroll",
+                new["focus"] == expected_focus and new["window"] == old["window"]
+                and new["internal"] == old["internal"] and not new["visible"] and await intent_unchanged())
+            if name != "existing":
+                await setup_focus("#port")
+                await cdp.evaluate(f"restoreEndpointFocus({json.dumps(target)}, true)")
+                await cdp.settle("!busy")
+                new = await sample(name + "_explicit_reveal_safe_search")
+                await check(name + "_explicit_fallback_reveals_safe_search",
+                    new["focus"] == "endpoint-search" and new["visible"] and new["unoccluded"]
+                    and new["rect"]["top"] >= 6 and new["rect"]["bottom"] + 6 <= new["viewport"]["height"]
+                    and await intent_unchanged())
+        await check("no_writes_runtime_or_saved_configuration_change",
+            not fixture.requests and not fixture.adapter.calls
+            and fixture.state.config_path.read_bytes() == original_config
+            and await cdp.evaluate("window.__focusCalls.every(r=>['GET','HEAD'].includes(r.method))&&window.__focusSubmits.length===0"))
+        after_assets = await assets()
+        await check("served7_prepost_exact", before_assets == after_assets)
+        (output / "focus-preservation-assets.json").write_text(json.dumps(
+            {"before":before_assets,"after":after_assets},indent=2),encoding="utf-8")
+        return facts, []
 
     async def controls(cdp, fixture, output):
         facts = {}
@@ -159,5 +274,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("packet", "state", "installed", "browser"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--mode", choices=("original-t6","original-accounts-t6","guard-controls"), required=True)
+    parser.add_argument("--mode", choices=("original-t6","original-accounts-t6","guard-controls","focus-preservation"), required=True)
     print(asyncio.run(main(parser.parse_args())))
