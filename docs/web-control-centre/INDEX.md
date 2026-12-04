@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**Batch UI current capacity/discovery PASS_SCOPED:** [13+4 capacity facts, discovery and exact-byte CDP HOLD](bulk-import-ui-capacity-discovery-pass-cdp-hold-20261204.md).
+Readiness21 controls qualify; real current-artifact512 budget case completes,
+served7/final guards exact. Existing/empty/error discovery18 facts each complete.
+Actual32-file/pending duplicate prefix passes six facts; next exact-byte task
+hits4MiB CDP message ceiling. Large upload outcome/frame/AFTER unknown. Explicit
+finite8MiB owned-test connection correction authorized, app limits/guards intact.
+Remaining boundaries/account/UI and batch integration held; historical failures retained.
+
 **Batch UI independent uncertainty/delivery PASS_SCOPED:** [37/61 fact cohorts and capacity startup HOLD](bulk-import-ui-delivery-pass-startup-hold-20261204.md).
 Corrected reviewed suffix intent and nine controlled delivery variants complete;
 both served7 before/after/final guards exact. Not real wire-loss qualification.

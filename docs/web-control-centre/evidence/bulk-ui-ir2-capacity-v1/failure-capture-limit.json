@@ -1,0 +1,10 @@
+{
+  "primary_error": "WSMessageTypeError / MESSAGE_TOO_BIG1009",
+  "observed_message_bytes": 6525702,
+  "unchanged_ceiling_bytes": 4194304,
+  "complete_message_or_event_type": "NOT_CAPTURED",
+  "failure_screenshot": "NOT_OBTAINED",
+  "failure_capture_error": "ClientConnectionResetError while same channel closing",
+  "no_reconnect_limit_change_or_alternate_route": true,
+  "large_request_outcome": "NOT_OBTAINED, not an instrumented zero-write or rejection PASS"
+}

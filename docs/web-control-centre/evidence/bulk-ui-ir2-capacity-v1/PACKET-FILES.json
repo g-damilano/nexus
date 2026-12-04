@@ -1,0 +1,131 @@
+{
+  "status": "HOLD_EXACT_BYTE_CDP_MESSAGE_CEILING_AFTER_CAPACITY_DISCOVERY_PASS",
+  "files": [
+    {
+      "path": "actual-commands.json",
+      "sha256": "327cdc3d83f01ee755af536c0dd7a6563b2e0bfe85f6ac1fe1735cde81162604",
+      "bytes": 13619
+    },
+    {
+      "path": "actual-readiness-status.json",
+      "sha256": "f1e2fcffa65c6bc09deafb8a9bd2dbe66e5182fc5eca638cde6db682b16f2836",
+      "bytes": 421
+    },
+    {
+      "path": "boundary-progress.json",
+      "sha256": "72154dc4b920fc0bb2cf63126db4dce11c4daae3bff034868574a22c04bfbe44",
+      "bytes": 8230
+    },
+    {
+      "path": "capacity-result.json",
+      "sha256": "b4f540fbeb0a61b2ce1d40b1799cce211144da1d1b59914360b3f7825a02ff36",
+      "bytes": 2565
+    },
+    {
+      "path": "capacity-served-and-http.json",
+      "sha256": "cd73f05aae03d2333e17ae2b64861bfad67c7d99e9b4677cd82f66708b0e9e98",
+      "bytes": 9587
+    },
+    {
+      "path": "carried-capacity-controls.json",
+      "sha256": "b6a06b44b8f8b3a5356e430ea571a6def7459cd1fd1c95e122d131978fd0649c",
+      "bytes": 298
+    },
+    {
+      "path": "cohorts-and-holds.json",
+      "sha256": "7aabfbd6e9b9b4b141e74490ab067249724c503d73232303ee99e90236757232",
+      "bytes": 1866
+    },
+    {
+      "path": "custody-facts.json",
+      "sha256": "125437a3d8d952dbcbc066de8e4e5e2ff960d03748bb5d2bf36cb127d75f17c8",
+      "bytes": 1609
+    },
+    {
+      "path": "empty-discovery.json",
+      "sha256": "cbe3294ec5fd7e74d321087df0f272ab8e5058dbc8a5c98409e025923bfd99d2",
+      "bytes": 7815
+    },
+    {
+      "path": "error-discovery.json",
+      "sha256": "4e54b0c04bb188ef09eeedd8feb3afa24d10ced36ec0001f99682546809a2102",
+      "bytes": 8048
+    },
+    {
+      "path": "existing-discovery.json",
+      "sha256": "3ac4a355205d323f86e4e7d4e4325e8c8fb210a9a0a47126cccb1793f3073671",
+      "bytes": 8008
+    },
+    {
+      "path": "failure-capture-limit.json",
+      "sha256": "4f70458dd03cae63773425a628155eddfa22122c62553b1da010d519a5100cc5",
+      "bytes": 476
+    },
+    {
+      "path": "first-failure.json",
+      "sha256": "601513445f8ce4bd57b4f9f31fa4b19eabaf6c705fe2f62675dd501adc9280f3",
+      "bytes": 336
+    },
+    {
+      "path": "owned_browser_readiness.py",
+      "sha256": "d77ec1612c68d20d9a7091ba7ac44c386b18840a8319a50625450aaddceabef0",
+      "bytes": 4305
+    },
+    {
+      "path": "preparation-write-block.json",
+      "sha256": "4a9394ad36e6a1cafa5cc38c0afd0fde1cd17d5310ea678c689c0679fadff52e",
+      "bytes": 446
+    },
+    {
+      "path": "readiness-controls.json",
+      "sha256": "55160bf4471b2dbeae07b7e83e1f74eb4e87b33c2f8f7a592a34d566e46bb0b9",
+      "bytes": 13479
+    },
+    {
+      "path": "READINESS-FREEZE-v1.md",
+      "sha256": "ceb43c77833d000b114c26cb2cbbd3d3d72530a68eefad4823223a1e225cc2cc",
+      "bytes": 4076
+    },
+    {
+      "path": "readiness-overlay.diff",
+      "sha256": "c9ea52846ff820cd5c75ea893120d96b747fa44b32bb09e89421475008fc4670",
+      "bytes": 1162
+    },
+    {
+      "path": "readiness-pins.json",
+      "sha256": "a4306a4af848a2b3bced2e391d7db3bbb3beafa9c394918da833a9442a75a28c",
+      "bytes": 1319
+    },
+    {
+      "path": "readiness_controls.py",
+      "sha256": "68335bce7adc76011a8e2b7c4613fb4c91f933807a259233f936c0fd6451ae35",
+      "bytes": 6741
+    },
+    {
+      "path": "remaining-evaluator-controls.json",
+      "sha256": "705975a03f32adcd806ab676a738c1ed4a86076fbf63e7b334af660a1017f152",
+      "bytes": 485
+    },
+    {
+      "path": "REMAINING-FREEZE-v1.md",
+      "sha256": "31cac7008aea75633dcf051eb9187a5a5ba231e6fc361c57e0c18c45e6aee709",
+      "bytes": 4610
+    },
+    {
+      "path": "remaining-pins.json",
+      "sha256": "f1292263384957c699287c9d87cdc1b75ad650d78ea3845d06cc353f564df3dc",
+      "bytes": 808
+    },
+    {
+      "path": "remaining_contract.py",
+      "sha256": "7cfacaf1609f7a096e6575e3c9a977253f7f378b74c9312bae03ef5c1aeb5090",
+      "bytes": 2432
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "cc59c14c398bd40d68fec1e94268c0ddd6296ec41bce9f810e3b696a11c9e9e4",
+      "bytes": 11377
+    }
+  ],
+  "privacy": "Explicit safe code/control and semantic derivative allowlist; no raw bodies/state/identities/credentials/private logs; no failure image exists"
+}

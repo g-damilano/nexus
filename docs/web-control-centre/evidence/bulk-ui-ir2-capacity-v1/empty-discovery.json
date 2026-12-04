@@ -1,0 +1,272 @@
+{
+  "case": "empty",
+  "facts": {
+    "observer_before_tasks_actual_configuration_health": true,
+    "actual_inventory_count_not_placeholder": true,
+    "actual_inventory200_observed": true,
+    "Control_geometry_320": true,
+    "library_open_focus_320": true,
+    "discovery-several_geometry_320": true,
+    "explicit_single_and_multi_no_advanced_320": true,
+    "Control_origin_focus_320": true,
+    "Control_geometry_1440": true,
+    "library_open_focus_1440": true,
+    "discovery-several_geometry_1440": true,
+    "explicit_single_and_multi_no_advanced_1440": true,
+    "Control_origin_focus_1440": true,
+    "discovery_zero_mutations_and_files_exact": true,
+    "identity_key_original_profiles_preserved": true,
+    "configuration_bytes_exact": true,
+    "no_runtime_service_actions": true,
+    "served7_prepost_exact": true
+  },
+  "http": [
+    {
+      "method": "GET",
+      "path": "/",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 401,
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/service-control",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/configuration",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/components.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/icons.svg",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/nexus-mark.svg",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tokens.css",
+      "body_status": "NOT_OBTAINED",
+      "parser_calls": 0,
+      "handler_return_status": 200,
+      "status": 200
+    }
+  ],
+  "served_pre": {
+    "app.js": "7c7aaf6b2facc868c42edda6ee6a9ad3122139e9afa4efa36a0612a7cabc3b47",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "served_post": {
+    "app.js": "7c7aaf6b2facc868c42edda6ee6a9ad3122139e9afa4efa36a0612a7cabc3b47",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "scope": "Owned installed app/HTTP; synthetic Files and controlled outbound body rejection fixtures; no OS picker/wire loss/live",
+  "completed_guard_events": [],
+  "completed_page_errors": 0,
+  "completed_blocked_requests": 0,
+  "provenance": "Safe task derivative; actual file/config snapshots omitted"
+}

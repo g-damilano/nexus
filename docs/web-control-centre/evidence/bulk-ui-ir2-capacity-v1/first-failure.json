@@ -1,0 +1,8 @@
+{
+  "case": "boundaries",
+  "phase": "exact1MiB_each_2MiB_total",
+  "error_type": "WSMessageTypeError",
+  "reason": "Received message 258:WebSocketError(<WSCloseCode.MESSAGE_TOO_BIG: 1009>, 'Message size 6525702 exceeds limit 4194304') is not WSMsgType.TEXT",
+  "served_after": "NOT_OBTAINED",
+  "guard_final": "NOT_OBTAINED"
+}

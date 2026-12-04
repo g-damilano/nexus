@@ -1,0 +1,21 @@
+{
+  "positive": "PASS",
+  "negative_rejected": [
+    "late_observer",
+    "error_as_empty",
+    "navigation_write",
+    "wrong32",
+    "wrong_order_or_body",
+    "pending_double_submit",
+    "wrong_decoded_bytes",
+    "rejection_wrote",
+    "requeue_accepted",
+    "implicit_account",
+    "wrong_account_target",
+    "member_widen",
+    "credential_retention",
+    "plaintext_echo",
+    "live_inflation"
+  ],
+  "scope": "Evaluator only, not UI product evidence"
+}

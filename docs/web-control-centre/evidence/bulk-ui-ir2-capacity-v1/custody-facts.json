@@ -1,0 +1,30 @@
+{
+  "package_pairs": 93,
+  "console_entries": {
+    "nexus-config": "nexus.utilities.config_tools:main",
+    "nexus-diagnostics": "nexus.testing_cli:main",
+    "nexus-management": "nexus.management.bootstrap:main",
+    "nexus-runtime": "nexus.runtime_service:main",
+    "nexus-secrets": "nexus.utilities.secret_tools:main"
+  },
+  "wheel_sha256": "3e84eae6c771e953b1a279354fec3888f9f1a272149452b6c18df09441bd8d62",
+  "bytecode": 0,
+  "extra_nexus_files": 0,
+  "original_raw_framework_sha256": {
+    "management_batch_import_browser.py": "629d777d37e043e2a0b287c7a68830df41e7f31a79140f22e7d567125e391ebc",
+    "management_batch_retention_browser.py": "fc8cfcd588735eb91f57c3a61765e981cd59a63652ff75551f04f5df75da9a2c",
+    "management_browser_smoke.py": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+    "management_control_browser.py": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+    "management_diagnostics_browser.py": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e"
+  },
+  "test_overlay_exception": {
+    "path": "transport/scripts/management_diagnostics_browser.py",
+    "sha256": "14b0dea97c1c9ccd3383f7a11e87ba873414d5c61afc65479a339abf9848e17f",
+    "original_sha256": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e",
+    "scope": "ONE selected test-launcher readiness span; other raw/framework bytes unchanged"
+  },
+  "raw3403": "Prior immutable original source carried, not modified/rescanned",
+  "pre_post_identical": true,
+  "raw3403_rescan": false,
+  "prior_packet_unchanged": true
+}
