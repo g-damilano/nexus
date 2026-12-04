@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**Current stage table and recovery frontier:** [current status](CURRENT-STATUS.md).
+Qualified A02 and integrated batch backend are distinct from owner-only batch UI
+and viewer. Latest reviewer recovery ended with a provider usage-limit error;
+no subsequent completion packet or extra passes inferred. Previous verified
+capacity/discovery evidence and exact-byte transport HOLD remain authoritative.
+
 **Batch UI current capacity/discovery PASS_SCOPED:** [13+4 capacity facts, discovery and exact-byte CDP HOLD](bulk-import-ui-capacity-discovery-pass-cdp-hold-20261204.md).
 Readiness21 controls qualify; real current-artifact512 budget case completes,
 served7/final guards exact. Existing/empty/error discovery18 facts each complete.
