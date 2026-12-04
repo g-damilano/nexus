@@ -1655,6 +1655,14 @@ function batchLimit(files) {
   if (files.reduce((total, row) => total + row.file.size, 0) > 2 * BATCH_MIB) return "The selected files exceed 2 MiB total.";
   return "";
 }
+function retainedImportTargetFenced(region, filename) {
+  // Canonical names are ASCII; compare its rejected case aliases without
+  // changing the reviewed labels or using inventory as publication evidence.
+  const fold = (value) => value.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+  return batchAttempts.some((attempt) => attempt.rows.some((row) =>
+    ["accepted", "unconfirmed"].includes(row.outcome)
+    && fold(row.region) === fold(region) && fold(row.filename) === fold(filename)));
+}
 function batchResultCount() {
   return batchAttempts.reduce((total, attempt) => total + attempt.rows.length, 0);
 }
@@ -1664,8 +1672,7 @@ function batchHasCapacity(count) {
 function updateBatchControls() {
   const capacityBlocked = batchResultCount() >= MAX_BATCH_RESULT_ROWS
     || (batchFiles.length > 0 && !batchHasCapacity(batchFiles.length));
-  const fenced = batchFiles.some((file) => batchAttempts.some((attempt) => attempt.rows.some((row) =>
-    ["accepted", "unconfirmed"].includes(row.outcome) && row.region === file.region && row.filename === file.filename)));
+  const fenced = batchFiles.some((file) => retainedImportTargetFenced(file.region, file.filename));
   $("batch-blocker").textContent = capacityBlocked ? BATCH_CAPACITY_NOTICE : fenced
     ? "Previously accepted or unconfirmed targets are fenced. Do not resend them."
     : batchFiles.some((row) => !row.region.trim()) ? "Enter a location for every reviewed file." : "";
@@ -1836,6 +1843,10 @@ $("batch-refresh").addEventListener("click", async () => {
 });
 $("batch-submit").addEventListener("click", async () => {
   if (busy || !batchActive() || $("batch-submit").disabled) return;
+  if (batchFiles.some((row) => retainedImportTargetFenced(row.region, row.filename))) {
+    $("batch-blocker").textContent = "Previously accepted or unconfirmed targets are fenced. Do not resend them.";
+    return;
+  }
   if (!batchHasCapacity(batchFiles.length)) {
     $("batch-blocker").textContent = BATCH_CAPACITY_NOTICE;
     return;
@@ -2067,6 +2078,10 @@ $("import-form").addEventListener("submit", async (event) => {
   if (busy || batchMode || mode !== "control" || controlView !== "library" || libraryTask !== "import") return;
   const file = $("import-file").files[0];
   if (!file) return;
+  if (retainedImportTargetFenced($("import-region").value, file.name)) {
+    showImportResult("This target is fenced by a retained accepted or unconfirmed batch result. No file was read or request sent. Use existing library profiles where appropriate, or choose a different unfenced target. Inventory identity alone cannot reconcile an unconfirmed import.", true);
+    return;
+  }
   if (file.size > 1024 * 1024) {
     showImportResult("Profile is too large. Choose one .ovpn file up to 1 MiB.", true);
     return;

@@ -50,4 +50,5 @@ def test_retained_metadata_has_no_persistence_and_reselection_is_explained():
                       "URLSearchParams", "indexedDB"):
         assert forbidden not in batch
     assert "Reselect the file for a new explicit reviewed intent" in batch
-    assert '["accepted", "unconfirmed"].includes(row.outcome) && row.region === file.region' in batch
+    assert '["accepted", "unconfirmed"].includes(row.outcome)' in batch
+    assert "retainedImportTargetFenced(file.region, file.filename)" in batch
