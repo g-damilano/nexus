@@ -1,0 +1,102 @@
+{
+  "text": "\n          Manage accounts & import profiles\n          \n          Import one VPN profile\n          Close library\n          Import a VPN profileManage endpoint accounts\n          Back to library overview\n          Check the existing profile inventory in endpoint selection first: discovered profiles need no reimport. Import only additional .ovpn files. Profiles are inspected without running scripts or VPNs. Account setup does not verify connectivity or make blocked profiles ready.\n          \n            \n              Review requested account target\n              This changes account assignment only, not service membership. Existing account selections are not merged automatically.\n              Use only the reviewed endpoint\n            \n            \n              Configure endpoint accounts\n              0 endpoint accounts configured \u00b7 credentials never displayed \u00b7 connectivity unverified\n              Account editing saves desired credentials only. Choose individual existing endpoints, including blocked profiles. Both blank fields must be replaced for every save; old usernames and passwords are never displayed. Accounts are encrypted with this installation's key.\n              North:sameNo managed account \u00b7 Profile valid \u2014 account setup required \u2014 connectivity unverifiedSouth:sameNo managed account \u00b7 Profile valid \u2014 connectivity unverifiedeast:alphaNo managed account \u00b7 Profile valid \u2014 connectivity unverified\n              Account save targets: North:same. Service membership is unchanged.\n              New VPN account username\n              New VPN account password\n              Save desired accounts only. An active runtime retains its old credentials until stopped, rebound through trusted integration and freshly qualified. No automatic start or live verification.\n              Save desired accounts\n            \n            \n          \n          \n            Import a VPN profile\n            \n              One fileSeveral files\n              \n                Add to the profile library\n                Location label\n                VPN profile (.ovpn)\n                Choose a location label to group this profile. One file, up to 1 MiB. No archives, scripts or automatic selection. Existing files are never overwritten. Profiles needing separate credentials remain blocked unless you explicitly choose managed account setup below. Missing dependencies remain blocked and are not retained.\n                Import for managed account setup\n                Allows only a bare auth-user-pass directive, without a filename or arguments. No credential files, key passphrases or scripts. After import, choose the endpoint in Configure endpoint accounts above and save its account. Import does not assign an account, select service members, start routing or verify authentication or connectivity.\n                Inspect and import profile\n              \n              \n                Review several profiles\n                Choose 1\u201332 .ovpn files, up to 1 MiB each and 2 MiB total (3 MiB request). Assign every location explicitly and review the original filenames. Managed setup is opt-in per file, not an account assignment. No archives, directories, companion files, overwrite or automatic service selection.\n                \n                  Files and explicit locations\n                  VPN profiles (.ovpn)\n                  \n                  No files chosen.\n                  \n                  Import reviewed files once\n                \n                One ordered request, not an atomic transaction. Accepted files stay imported. Unconfirmed files may have been written and are fenced against retry; refresh cannot prove which request created a profile. Import does not verify connections, select service members, assign accounts, start or apply routing.\n                Refresh evidence \u2014 never reimport\n                \n                  Per-file results\n                  No batch submitted.\n                  \n                  Review explicitly selected remaining files\n                \n              \n              \n              Set up imported endpoint account\n              Return to endpoint selection\n            \n          \n          \n          ",
+  "focus": "batch-files",
+  "rows": [],
+  "files": 0,
+  "attempts": 0,
+  "calls": [
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/profiles/batch",
+      "method": "POST",
+      "envelope": [
+        "files"
+      ],
+      "files": [
+        {
+          "filename": "same.ovpn",
+          "region": "North",
+          "managed": true,
+          "fields": [
+            "content_base64",
+            "credential_mode",
+            "filename",
+            "region"
+          ]
+        },
+        {
+          "filename": "same.ovpn",
+          "region": "South",
+          "managed": false,
+          "fields": [
+            "content_base64",
+            "filename",
+            "region"
+          ]
+        },
+        {
+          "filename": "alpha.ovpn",
+          "region": "east",
+          "managed": false,
+          "fields": [
+            "content_base64",
+            "filename",
+            "region"
+          ]
+        },
+        {
+          "filename": "blocked.ovpn",
+          "region": "West",
+          "managed": false,
+          "fields": [
+            "content_base64",
+            "filename",
+            "region"
+          ]
+        },
+        {
+          "filename": "unsupported.ovpn",
+          "region": "West",
+          "managed": false,
+          "fields": [
+            "content_base64",
+            "filename",
+            "region"
+          ]
+        }
+      ],
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "heading": "Import one VPN profile",
+  "pageErrors": 0
+}

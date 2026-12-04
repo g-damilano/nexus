@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**Guided batch UI critical feedback failure:** [U07 actual account-return witness](bulk-import-ui-feedback-hold-20261204.md).
+One installed task19 facts pass/one fails: completed five-row ledger is lost
+after account review/return, falsely showing No batch submitted. Raw secrets
+clear correctly; L03 UI not accepted. Bounded nonsecret-result retention repair
+routed; remaining UI tasks and stopped served7-after remain NOT_RUN.
+
 **Guided batch UI owner prototype published:** [exact12-file producer export and holds](bulk-import-ui-prototype-20261204.md).
 Source70/70 and installed named task cohorts pass; independent8-family UI review
 is underway. No L03/feature integration acceptance, native picker or genuinezoom.

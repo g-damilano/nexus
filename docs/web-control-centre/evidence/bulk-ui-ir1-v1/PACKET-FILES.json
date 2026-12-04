@@ -1,0 +1,71 @@
+{
+  "status": "FAIL_CRITICAL_U07_STOPPED_L03_UI_HOLD",
+  "owner_commit": "0860f08ba57a5401f1d067457dbf6e5e09605c7b",
+  "source_commit": "720b7b887856b7512b58873cf869a460336894c1",
+  "files": [
+    {
+      "path": "FREEZE.md",
+      "sha256": "e0955b30ed718666829eb512d72c7b8e5fec9ecb3a31b840292d126c83cdcd84",
+      "bytes": 20384
+    },
+    {
+      "path": "ADAPTER-FREEZE-v1.md",
+      "sha256": "5db6808c523564620023122061344613e76a4789966dd66642a647a63ec1e928",
+      "bytes": 7853
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "b186abfe585174f60dc097714d63a1e4cf803ba523f50ebebb3a141f55083100",
+      "bytes": 10007
+    },
+    {
+      "path": "evaluator.py",
+      "sha256": "72a513d042e77466098a5afe4a082368a240b4da738d44a5ff72557b1267acfa",
+      "bytes": 2865
+    },
+    {
+      "path": "review_driver.py",
+      "sha256": "78d9be4d659bc8e5434913b62afd9aa3d1056241877a1c3163bd3a20d5022216",
+      "bytes": 15768
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "aa66219e7b9c67a245d0d213b915345ca6dd872ca2d03b060cb678afc9bb47b7",
+      "bytes": 4526
+    },
+    {
+      "path": "source-pins.json",
+      "sha256": "831b038c1c59e933f90e11270fa0f80a431e8c1826553743a16bd5d0f4973314",
+      "bytes": 12177
+    },
+    {
+      "path": "independent-progress.json",
+      "sha256": "5efee7e5547e13a8392eeb818e5f5875e7225f2b4cc5d3d71bc95085b174edbd",
+      "bytes": 7678
+    },
+    {
+      "path": "first-failure.json",
+      "sha256": "41f6cd9dda98c6df9bbee267f9bb7a032a235d2120b19a73bc88e85dbab35cda",
+      "bytes": 278
+    },
+    {
+      "path": "failure-frame.json",
+      "sha256": "e13cad2eb766fa01d754c73f81402c117835f30f8c022782e1a4e1a7880ae27a",
+      "bytes": 6433
+    },
+    {
+      "path": "failure-frame.png",
+      "sha256": "1cba1ab06fc6971185a081e423dbb907ab7dede6e6f76889a373b7aef986bd6e",
+      "bytes": 92824
+    },
+    {
+      "path": "controls.json",
+      "sha256": "f29e9d822328fc0322b7ec60f00dad0e29554c459507a00e20d5dfcbe9e0e4bc",
+      "bytes": 322
+    }
+  ],
+  "scope": "One actual installed primary mixed task;19 passing subordinate facts/one critical failure; remaining tasks NOT_RUN",
+  "privacy": "Synthetic profiles only; no raw content/state credentials/capabilities/private logs/header values/state fingerprints",
+  "served7_after": "NOT_OBTAINED",
+  "guard_final": "NOT_OBTAINED; observation boundary explicit"
+}
