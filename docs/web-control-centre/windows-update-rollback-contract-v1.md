@@ -256,3 +256,39 @@ silent retry. Do not normalize keys/state or weaken DACL oracle. Original cleanu
 one fixed owned stop semantics and parent live-lane closure signal unchanged.
 No Docker/canonical/main/index/subagent/build/install/old-state operations.
 Actual cost UNKNOWN; prerequisite observations are not update/rollback acceptance.
+
+## V4 preauthorized native fixture namespace locator amendment
+
+Parent confirms static originating cause and explicitly authorizes routine helper
+locator correction, without changing any oracle or requesting a user decision.
+Original19a5f290.../v3 SHA22aa98c2.../native KeyError HOLD remain immutable.
+New `evidence/windows-update-rollback-v1/replay-v4.py` SHA256:
+`8959448d90a9dc510c74e54a13f9e8c65f4a84292011d78ebdbfb4facefea89f`.
+
+Hash-pinned v3 wrapper is adapted through3 count-one literals only: fresh v4
+native fixture path; before mkdir, initialize accepted adapted helper namespace;
+one `ns["environment"]` locator becomes `helper_namespace["environment"]`.
+Initialization reuses original649 main's exact operation pattern: adapted_source,
+compile/exec in dict(ns) with __name__/__file__, explicit SCRIPT/TARGET/SERVER_SHA/
+ROLE=A binding. Assert required dictionary bindings/callables BEFORE creating
+fixture/importing Nexus. No parent_process/server_process/main invocation here.
+
+Proof restores exactly NATIVE assignment, removes only exact inserted AST
+statements and restores only one environment call expression. Whole remaining
+v3 AST must equal; no whole-function masks. Existing metadata, role/predicate,
+projection8, native reader, private_write/backup/DACL,28 HTTP/cuts/cleanup remain
+unchanged. Wrapper __file__/SCRIPT consistently binds actual v4 child commands;
+ROOT remains repository. Existing raw3 cache untouched; no Git in execution.
+
+Carry metadata14/preflight94 pair from v3 and role13 from v2 by exact code/input/
+dependency scope. Do not rerun unaffected prerequisites. Only binding-proof,
+fresh nonsecret native prerequisite at
+`G:/NexusQualification/windows-update-rollback-native-prerequisite-v4`,
+then iff PASS ONE original28-HTTP triplet at absent
+`G:/NexusQualification/windows-update-rollback-private-v4`.
+Per-child installed94/wheel freshness remains mandatory inside actual journey.
+No old native/state/root reuse. Routine proven helper-namespace locator errors
+before Nexus state/server creation can be corrected only with retained prefix/
+definition/no-oracle-change proof; native/permission/ABI/metadata/role/product
+semantic failure stops with no safety/oracle repair or actual journey retry.
+Parent resource-lane closure signal and all original boundaries remain unchanged.

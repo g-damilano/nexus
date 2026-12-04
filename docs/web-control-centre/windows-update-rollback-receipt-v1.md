@@ -366,3 +366,160 @@ locator defect before stateful operations but this is NOT measured throughput
 dominance/savings; no new ledger/framework or repeated broad cohort. Costs/
 elapsed UNKNOWN. G00/G17/native/G12 and ordinary deployment/human/live/security/
 whole-product gates remain separate/held.
+
+## V4 freeze — preauthorized fixture locator only
+
+Parent static review confirms accepted environment() exists only in the executed
+adapted restart-helper namespace; original649 main386–389 already establishes
+that namespace correctly. Routine source-proven locator correction is explicitly
+authorized, not a native/permission/oracle relaxation. V3 code/results/failure
+remain exact. New wrapper SHA256:
+`8959448d90a9dc510c74e54a13f9e8c65f4a84292011d78ebdbfb4facefea89f`.
+
+Three count-one literals over pinned v3: new native-v4 directory, pre-mkdir
+accepted helper initialization/binding assertions, one environment call locator.
+Exact-node AST proof, no whole-function restore; all reader/projection/metadata/
+role/backup/HTTP/state/cleanup oracles unchanged. Original28 HTTP triplet
+remains conditional; no source/test/guard/helper/artifact/environment change.
+
+Carry v3 metadata14 and full pair94 freshness plus v2 role13; unchanged populations
+not rerun. Actual per-child freshness remains inside original triplet. Existing
+raw3 cache read-only; no materialization/Git, new build/install, Docker or old
+state access. New binding-proof is static-only; native fixture is nonsecret
+and uses installed A bootstrap, never canonical state.
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v4.py --binding-proof
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v4.py --native-prerequisite
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v4.py --output G:/NexusQualification/windows-update-rollback-private-v4
+```
+
+Each next command requires prior PASS; fresh native-v4 and private-v4 outputs
+absent at freeze. New semantic/native/permission failure STOP without repair/
+actual retry. Cost UNKNOWN; original holds and independent review remain separate.
+
+## V4 actual shared triplet — both cuts PASS_SCOPED / LOCAL_ONLY
+
+ONE corrected namespace-binding proof, ONE new nonsecret native prerequisite,
+then ONE actual fresh A→B→A triplet. Commands above all exit0. No post-run code/
+oracle/threshold change, extra smoke server, old-state reuse or actual retry.
+Wrapper remains frozen SHA8959448d.... Prior v1/v2/v3 failures remain immutable,
+not retroactively passed or erased.
+
+### Corrected locator / native prerequisite
+
+[Narrow v4 proof](evidence/windows-update-rollback-v1/binding-proof-v4.json):
+3 count-one literals, exact inserted-statement match and two single-node restores;
+whole remaining v3 AST equal. Adapted v3 wrapper SHA256:
+`d9d0651a6ac19a5de7a54a612f22eecac136608f1706dc83c08b763aa4696e18`.
+Accepted helper namespace initialized and necessary bindings checked BEFORE
+native fixture mkdir or installed import; actual wrapper child paths consistent.
+Only routine helper locator changed, no second namespace error/correction.
+
+[Native gate](evidence/windows-update-rollback-v1/native-prerequisite-v4.json):
+PASS_SCOPED, exact installed A bootstrap module/hash ownership,8 exact-original-
+AST projection controls passed (2 accepted/6 rejected). Actual canonical private
+directory and nonsecret-file protection/readback passed with unchanged Win32
+reader: current-user owner, protected DACL current user+SYSTEM full control only.
+No negative ACE applied to real files, observed SID/SDDL published or OS privilege
+change. Audited process/network events[]. No server/state/key/token/backup in
+this prerequisite. New native-v4 fixture retained unchanged.
+
+Metadata14, pair94 and role13 carried by exact relevant code/dependencies, not
+rerun merely for wrapper identity. Original actual driver necessarily verifies
+pair freshness again, and EACH actual child verifies its own full94/wheel/
+installed module binding as its mandatory startup oracle; these are not extra
+standalone preflight or server populations.
+
+### Actual three process lives and one canonical seed
+
+[Exact allowlisted driver output](evidence/windows-update-rollback-v1/results-v4.json)
+matches private public-results.json semantically; generated Windows CRLF JSON
+is stored by Git as LF. Only public JSON representation differs, not executable
+source/custody bytes or any fact. No raw logs/state/credential material.
+[Separated population/outcome summary](evidence/windows-update-rollback-v1/summary-v4.json).
+All actual processes use Windows/F:Python3.12.10/aiohttp3.14.5/Loguru0.8.0,
+fresh G: environment before installed imports, -B -P/no PYTHONPATH.
+
+| Phase | Artifact / assertions | Actual HTTP |
+|---|---|---|
+| A initial | A/source8057.../server2b570...; one seed | health200, unauth401, login200, uploads201×3, inventory200, accounts revision200/save200, desired service200, configuration/accounts/inventory200×3, export404 |
+| B forward | B/source0825.../server8e499...; same state | old session401, old token401, fresh login200, configuration/accounts/inventory200×3, export503 |
+| C reverse | A/source8057.../server2b570...; same latest state, no restore | old B session401, old B token401, fresh login200, configuration/accounts/inventory200×3, export404 |
+
+**Exactly28 real HTTP assertions: A14+B7+C7.** One canonical nonempty seed:
+3 qualified synthetic managed profiles,2 selected across2 regions/1 unselected,
+2 encrypted accounts,1 desired service. Desired revision1, applied None/runtime
+false. All writes canonical HTTP; no manual configuration/key/profile writer.
+Default application has no log-source attachment; B503 versus A/C404 proves
+route implementation boundary, not logging-source availability or service health.
+
+Each child full94/wheel custody verification passed; actual Nexus/server module
+paths belong to its correct installed target, all loaded Nexus modules owned,
+actual server hashes A/B/A correct. No reused module cache across children.
+Exactly3 admitted parent spawns,0 blocked operations; each child0 spawns/1
+loopback bind/0 blocked. Native Windows ConnectEx visibility limitation remains:
+Python connect audit0 is not absence of real HTTP or an OS sandbox claim.
+
+### Quiescent protected backup and two separately accepted cuts
+
+A complete fixed-stop/client/runner cleanup, native lock release and exit0
+verified BEFORE backup or B start. Exact parent-memory persistent bytes remain
+equal after A exit. THEN one protected critical-state backup: **5 logical groups,
+6 files** (identity/key/configuration with ciphertext +3 profile files).
+Canonical _private_permissions/private_write, exact file-set/byte readback and
+unchanged native owner/protected user+SYSTEM DACL oracle pass for every backup
+directory/file. Volatile bootstrap/session/incarnations/history/logs excluded;
+not a complete installation/history backup or ordinary restore facility.
+
+**DEP-U-W PASS_SCOPED:** B actual artifact/import proof; all identity/key/config/
+profiles/ciphertext bytes equal, desired configuration/revision/exact2-of3 mixed
+subset and stable six-field inventory equal, managed-account metadata equal,
+AccountStore.snapshot mandatory decrypt successful. A session/token401 with
+correct B origin; fresh distinct B token200 and one-time files consumed.
+Responses exclude actual sensitive values. Backup remains equal/protected.
+B fixed stop/cleanup/lock release/exit0 and raw state equality verified before
+forward status is recorded and BEFORE C start.
+
+**DEP-R-W PASS_SCOPED:** C uses original A artifact against SAME latest state,
+**no backup restore or config mutation**. Independently observed exact five-group
+byte equality, desired revision/member subset/account metadata/stable inventory
+and mandatory decrypt preserved. B session/token401 on C origin; distinct fresh
+C token200/one-time files consumed, response exclusions pass. C fixed stop/
+cleanup/lock release/exit0, raw state equality and backup unchanged/protected
+verified before reverse PASS. Backup retained, never rewritten/restored.
+
+### Actual owned resource closure — parent lane completion signal
+
+**All3 children exited0; all owned children closed; no owned listener remains.**
+A exit BEFORE B and B exit BEFORE C; three distinct process identities boolean
+true. Each real instance_lock held through prepare_state/startup/runner cleanup,
+then context exited. All3 parent clients closed, runner sites empty/server None,
+listeners closed BY runner BEFORE defensive close. Only fixed stdin stop; no
+forced termination, PID/name enumeration, closed-port probe or cleanup bypass.
+All outer Loguru-error/closed-stream/traceback diagnostic marker counts0.
+This is successful actual three-life cleanup, not merely no server created.
+
+Scope is REAL Windows expert **ARTIFACT-REVISION compatible-state forward and
+reverse** producer qualification, independently evidence review still pending.
+Both package versions0.1.0. No released semver/package-manager/installer update,
+atomic rollback, arbitrary migration/backup restore/update-fault recovery,
+ordinary clean-host installation/first-access, human/live/security/native/
+whole-product acceptance. Parent may coordinate its separate Docker lane using
+this closure signal; this owner performed0 Docker operations or binding writes.
+
+All historical original failures/control outputs and accepted scopes preserved.
+No production/tests/old guards/helpers/artifact mutations, new image/build/
+install/environment copy/subagent, canonical/current-status/index/main write,
+push or live service/VPN/probe/plan/action. Fresh synthetic state/critical backup
+retained privately; public only source pins/status/counts/equality/protection.
+Parent owns independent review, serialized publication/exact remote readback/
+README discovery. G16 remote pending; G00/G17/native/full-product limits unchanged.
+
+Population accounting: newly executed native projection8 + actual native2/readback
+prerequisite and one28-HTTP journey; metadata14/role13 carried, old29/19/source
+cohorts not repeated. No summation as unlike "product test" count. Shared one
+setup/seed/state and two dependent cuts closed the named producer obligations
+without duplicated4-life labs. Actual triplet outer19.875s is elapsed only;
+active/wait/token/provider/compute cost UNKNOWN, no measured-throughput/efficiency
+or convergence claim and no new process ledger.
