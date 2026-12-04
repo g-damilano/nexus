@@ -1,0 +1,12 @@
+{
+  "parent": "0353059a00f8988bafe689def971bca686988673",
+  "previous_extension": "docs/web-control-centre/evidence/runtime-log-source-v1/inventory-extension-v2.json",
+  "previous_extension_sha256": "ebf0999ae52691f4c39fffb35e410b31641518c044aabad2dbede25b97fa6b91",
+  "count": 94,
+  "replaced": {
+    "src/nexus/management/server.py": {
+      "before": "ffaa509750be3fc417d55f6d53442072b264a7566b400d494c6eb40643585016",
+      "after": "a57acde5d997a4b3bc4fbc7e25d9b68176c54266f6d5cdc1f0e28cb11627abee"
+    }
+  }
+}

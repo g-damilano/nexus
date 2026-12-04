@@ -77,6 +77,18 @@ def test_all_94_composed_package_members_and_mirrors_are_closed():
     assert len(expected) == 93
     assert not set(extension["added"]) & set(expected)
     expected.update(extension["added"])
+    delta_path = ROOT / "docs/web-control-centre/evidence/runtime-log-api-v1/inventory-delta.json"
+    delta_raw = delta_path.read_bytes().replace(b"\r\n", b"\n")
+    assert sha256(delta_raw).hexdigest() == "ece0f185c51bc3a5e346d53c04cdef723fd4678f52d4508eff435f1e99d88bb2"
+    delta = json.loads(delta_raw)
+    assert delta["parent"] == "0353059a00f8988bafe689def971bca686988673"
+    assert delta["previous_extension"] == extension_path.relative_to(ROOT).as_posix()
+    assert delta["previous_extension_sha256"] == sha256(extension_raw).hexdigest()
+    assert delta["count"] == len(expected) == 94
+    assert set(delta["replaced"]) == {"src/nexus/management/server.py"}
+    for path, change in delta["replaced"].items():
+        assert expected[path] == change["before"]
+        expected[path] = change["after"]
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src/nexus").rglob("*") if p.is_file()}
     assert actual == set(expected)
     mirrored = {p.relative_to(ROOT).as_posix() for p in (ROOT / "nexus").rglob("*") if p.is_file()}
