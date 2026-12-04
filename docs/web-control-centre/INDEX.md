@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**Bulk import backend independent PASS_SCOPED:** [37 cases and retained cleanup HOLD](bulk-import-backend-independent-20261204.md).
+Bounded sequential batch route integrated with A01/event core; parent affected
+replay482P/1S, zero guard events, all3354/raw93 package bytes stable.
+Original217P/1F producer failure and37-collected/zero-run hold
+retained. No L03 UI/installed/human/full closure; guided UI prototype separate.
+
 **A02 candidate3 still not accepted:** [focus repaired; native summary Enter fails](a02-independent-disclosure-hold-20261204.md).
 Independent72/216 original exercises45/45 each; T6 stops2P/1F at native scope
 disclosure. Actual failure PNG retained, no added write. Minimal form-guard

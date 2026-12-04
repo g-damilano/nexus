@@ -1,0 +1,58 @@
+{
+  "scope": "Independent bounded backend only; original HOLD preserved; followup37PASS; not installed/UI/human/full acceptance",
+  "candidate": "a14c621edae943ea5305a385434abf9e2618ccf7",
+  "files": [
+    {
+      "path": "FREEZE-v1.md",
+      "bytes": 13438,
+      "sha256": "87f5df9c05c52235deaf1c9e666b1f7db8f5478e8fee11d0c01a467eec989f66"
+    },
+    {
+      "path": "ADAPTER-FREEZE-v1.md",
+      "bytes": 6461,
+      "sha256": "deb4d0508f613566d572dd73dd7a8b1d559db0be3231b9975d26596a89f19aea"
+    },
+    {
+      "path": "REVIEW-v1.md",
+      "bytes": 8357,
+      "sha256": "e3cb01d0da32a0520ee8d6c4234598af6a7eb87522914cab89490d473c04d07f"
+    },
+    {
+      "path": "COMMAND-ADAPTER-v2.md",
+      "bytes": 4290,
+      "sha256": "a01436295df3720245d59c33b5fbf4ff9f5f5f5d726d4ba56b834a2639069f82"
+    },
+    {
+      "path": "REVIEW-v2.md",
+      "bytes": 8167,
+      "sha256": "c4e29056df7338773f7919bacb9acd193f9fbcd33ea6e24f89f757da2e165aef"
+    },
+    {
+      "path": "evaluator.py",
+      "bytes": 3559,
+      "sha256": "8c15b0dbde0908f8b426da64ed7ad71fde6de73160169bce4e95e48859853be9"
+    },
+    {
+      "path": "test_independent_contract.py",
+      "bytes": 12903,
+      "sha256": "42abfa3a59be1e90a1e0f8b0ee8d45b60220003db4afae1d324520715a76fe95"
+    },
+    {
+      "path": "results/post-custody-and-population.json",
+      "bytes": 1989,
+      "sha256": "945997aa4b32585b67a5f38b9142a83227ca2a283ed9252921c5a6cc60ccd792"
+    },
+    {
+      "path": "results/collection-v2-summary.json",
+      "bytes": 1898,
+      "sha256": "b7b29ab9181262a53be819a8ef89adcaccc5005198e6398bb40258c961dbbb81"
+    },
+    {
+      "path": "results/qualification-v2.json",
+      "bytes": 7679,
+      "sha256": "8d151e9eca29fd1fdedddfacd026d883262bcc1d87a69445beed90b26599c3fb"
+    }
+  ],
+  "raw_logs_state_source_archive_and_private_methods_excluded": true,
+  "metadata_note": "First packet-construction inline script had a SyntaxError before any code or file writes; corrected metadata command only, no application retry."
+}

@@ -60,3 +60,21 @@ No production modification or replay occurred in this parent receipt. A02 and
 the repaired viewer remain owner prototypes, not qualified feature integration.
 Bulk-import review proceeds separately. No live, desktop, installation, human,
 native-method or release acceptance. G16 awaits feature/default-index readback.
+
+## Subsequent producer candidate, separate cohort
+
+Owner checkpoint `2afe920fa3485c7d5b07103986674d932477cccd`, product
+`38d48c3c5d1bcc4ef9f3a826992c38d1ba6868c8`, records
+`docs/web-control-centre/workspace-disclosure-guard-result-v1.md`.
+The one-predicate change permits native SUMMARY alongside BUTTON Enter; ordinary
+inputs remain guarded. Producer original T6 now opens the scope disclosure,
+then stops6P/1F at Import-button full visibility: bottom800.296875 at800px
+viewport. N216 fixture setup45/45 and ten source/guard controls pass; subsequent
+browser cohorts remain NOT_RUN. This is not a new independent pass.
+
+Both original disclosure failure and new producer focus failure remain retained
+at their immutable sources. No human severity is inferred from fractional
+clipping. The next bounded repair uses reusable canonical CSS focus clearance
+across the focused workspace's interactive controls, not another one-control
+patch, oracle tolerance or JavaScript workaround. Viewer/genuine200/A02 holds
+remain; no product integration is authorized by that proposed repair.

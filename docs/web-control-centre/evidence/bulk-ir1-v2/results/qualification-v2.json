@@ -1,0 +1,270 @@
+{
+  "candidate": "a14c621edae943ea5305a385434abf9e2618ccf7",
+  "status": "PASS_SCOPED_INDEPENDENT_BACKEND_ONLY",
+  "original_collection": {
+    "exit": 1,
+    "collected": 37,
+    "executed": 0,
+    "blocker": "WinError32 own temporary log cleanup; preserved"
+  },
+  "followup_collection": {
+    "exit": 0,
+    "collected": 37,
+    "exact_original_nodes": true,
+    "normal_temp_cleanup": true,
+    "guard_events": []
+  },
+  "followup_execution": {
+    "exit": 0,
+    "selected": 37,
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "JUnit_seconds": "22.576",
+    "pytest_seconds": 22.58,
+    "guard_events": [],
+    "normal_temp_cleanup": true,
+    "warnings": [
+      "Existing asyncio_default_fixture_loop_scope unset PytestDeprecationWarning",
+      "One aiohttp NotAppKeyWarning at server request management_event assignment"
+    ]
+  },
+  "custody": {
+    "raw_files_unchanged": 3227,
+    "mirror_pairs_equal": 93,
+    "entrypoints_unchanged": {
+      "nexus-runtime": "nexus.runtime_service:main",
+      "nexus-config": "nexus.utilities.config_tools:main",
+      "nexus-secrets": "nexus.utilities.secret_tools:main",
+      "nexus-diagnostics": "nexus.testing_cli:main",
+      "nexus-management": "nexus.management.bootstrap:main"
+    },
+    "extra_files": [],
+    "pyc_files": 0,
+    "original_frozen_files_unchanged": {
+      "FREEZE-v1.md": "87f5df9c05c52235deaf1c9e666b1f7db8f5478e8fee11d0c01a467eec989f66",
+      "ADAPTER-FREEZE-v1.md": "deb4d0508f613566d572dd73dd7a8b1d559db0be3231b9975d26596a89f19aea",
+      "REVIEW-v1.md": "e3cb01d0da32a0520ee8d6c4234598af6a7eb87522914cab89490d473c04d07f",
+      "evaluator.py": "8c15b0dbde0908f8b426da64ed7ad71fde6de73160169bce4e95e48859853be9",
+      "test_independent_contract.py": "42abfa3a59be1e90a1e0f8b0ee8d45b60220003db4afae1d324520715a76fe95"
+    },
+    "helper_logger_pins": {
+      "scripts/egress_diagnostic_test_cleanup.py": {
+        "candidate_sha256": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+        "qualified_sha256": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+        "matches_qualified_freeze": true
+      },
+      "src/nexus/utilities/logger.py": {
+        "candidate_sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+        "qualified_sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+        "matches_qualified_freeze": true
+      },
+      "src/nexus/logger.py": {
+        "candidate_sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+        "qualified_sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46",
+        "matches_qualified_freeze": true
+      }
+    },
+    "guard_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0",
+      "aiohttp": "3.14.5",
+      "loguru": "0.8.0",
+      "cryptography": "51.0.0"
+    }
+  },
+  "population": [
+    {
+      "node": "test_B01_B02_B08_order_mixed_existing_and_state",
+      "outcome": "passed",
+      "seconds": "0.373"
+    },
+    {
+      "node": "test_B03_preflight[empty]",
+      "outcome": "passed",
+      "seconds": "0.470"
+    },
+    {
+      "node": "test_B03_preflight[count]",
+      "outcome": "passed",
+      "seconds": "0.383"
+    },
+    {
+      "node": "test_B03_preflight[type]",
+      "outcome": "passed",
+      "seconds": "0.775"
+    },
+    {
+      "node": "test_B03_preflight[extra]",
+      "outcome": "passed",
+      "seconds": "0.118"
+    },
+    {
+      "node": "test_B03_preflight[late-null]",
+      "outcome": "passed",
+      "seconds": "0.602"
+    },
+    {
+      "node": "test_B03_preflight[late-field]",
+      "outcome": "passed",
+      "seconds": "0.418"
+    },
+    {
+      "node": "test_B03_preflight[late-b64]",
+      "outcome": "passed",
+      "seconds": "0.369"
+    },
+    {
+      "node": "test_B03_preflight[late-mode]",
+      "outcome": "passed",
+      "seconds": "0.304"
+    },
+    {
+      "node": "test_B03_preflight[missing]",
+      "outcome": "passed",
+      "seconds": "0.081"
+    },
+    {
+      "node": "test_B03_preflight[json]",
+      "outcome": "passed",
+      "seconds": "0.372"
+    },
+    {
+      "node": "test_B03_preflight[duplicate]",
+      "outcome": "passed",
+      "seconds": "0.339"
+    },
+    {
+      "node": "test_B03_preflight[nested-duplicate]",
+      "outcome": "passed",
+      "seconds": "0.362"
+    },
+    {
+      "node": "test_B03_preflight[NaN]",
+      "outcome": "passed",
+      "seconds": "0.336"
+    },
+    {
+      "node": "test_B03_preflight[media]",
+      "outcome": "passed",
+      "seconds": "0.306"
+    },
+    {
+      "node": "test_B03_preflight[encoding]",
+      "outcome": "passed",
+      "seconds": "0.028"
+    },
+    {
+      "node": "test_B03_preflight[item-limit]",
+      "outcome": "passed",
+      "seconds": "0.332"
+    },
+    {
+      "node": "test_B03_preflight[total-limit]",
+      "outcome": "passed",
+      "seconds": "0.362"
+    },
+    {
+      "node": "test_B04_decoded_boundaries[1048575-1]",
+      "outcome": "passed",
+      "seconds": "0.677"
+    },
+    {
+      "node": "test_B04_decoded_boundaries[1048576-1]",
+      "outcome": "passed",
+      "seconds": "0.880"
+    },
+    {
+      "node": "test_B04_decoded_boundaries[1048576-2]",
+      "outcome": "passed",
+      "seconds": "0.611"
+    },
+    {
+      "node": "test_B04_decoded_boundaries[65536-32]",
+      "outcome": "passed",
+      "seconds": "2.036"
+    },
+    {
+      "node": "test_B04_raw_utf8_and_legacy_caps[-1]",
+      "outcome": "passed",
+      "seconds": "0.374"
+    },
+    {
+      "node": "test_B04_raw_utf8_and_legacy_caps[0]",
+      "outcome": "passed",
+      "seconds": "0.351"
+    },
+    {
+      "node": "test_B04_raw_utf8_and_legacy_caps[1]",
+      "outcome": "passed",
+      "seconds": "0.404"
+    },
+    {
+      "node": "test_B05_B07_single_file_parity[entry0]",
+      "outcome": "passed",
+      "seconds": "0.431"
+    },
+    {
+      "node": "test_B05_B07_single_file_parity[entry1]",
+      "outcome": "passed",
+      "seconds": "0.353"
+    },
+    {
+      "node": "test_B05_B07_single_file_parity[entry2]",
+      "outcome": "passed",
+      "seconds": "0.441"
+    },
+    {
+      "node": "test_B05_B07_single_file_parity[entry3]",
+      "outcome": "passed",
+      "seconds": "0.776"
+    },
+    {
+      "node": "test_B05_B07_single_file_parity[entry4]",
+      "outcome": "passed",
+      "seconds": "0.419"
+    },
+    {
+      "node": "test_B05_B07_single_file_parity[entry5]",
+      "outcome": "passed",
+      "seconds": "0.444"
+    },
+    {
+      "node": "test_B06_B07_uncertainty[before]",
+      "outcome": "passed",
+      "seconds": "0.543"
+    },
+    {
+      "node": "test_B06_B07_uncertainty[after]",
+      "outcome": "passed",
+      "seconds": "0.578"
+    },
+    {
+      "node": "test_B06_B07_uncertainty[projection]",
+      "outcome": "passed",
+      "seconds": "0.383"
+    },
+    {
+      "node": "test_B06_B07_uncertainty[reason]",
+      "outcome": "passed",
+      "seconds": "0.357"
+    },
+    {
+      "node": "test_B06_B07_uncertainty[sync]",
+      "outcome": "passed",
+      "seconds": "0.347"
+    },
+    {
+      "node": "test_B09_controlled_lost_delivery",
+      "outcome": "passed",
+      "seconds": "0.385"
+    }
+  ],
+  "historical_held_temp_untouched": true,
+  "no_private_state_or_raw_log_export": true
+}
