@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**DEP-B source-free current candidate PASS_SCOPED:**
+[integrated artifact, protected-browser evidence and independent raw-LF guard review](compose-artifact-integrated-20261204.md).
+Actual bundle entry outside checkout reaches stopped exact binding, health200/
+API401, current served7 and canonical browser login/empty configuration.
+Producer49 and independent49 guard cases pass; image93/entry5/17 dependencies
+match. No app change, image rebuild for repair or independent Docker replay.
+Ordinary token handoff/publisher trust/acquisition/lifecycle/live gates remain.
+
 **Batch UI+A02 selectively integrated and installed seams PASS_SCOPED:**
 [UI-I exact source/213 tests](ui-i-selective-integration-20261204.md) and
 [UI-X one artifact/two original caller workflows](ui-x-combined-installed-20261204.md).

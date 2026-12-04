@@ -4,6 +4,9 @@ Functional source checkpoint `f6bf7577add2909fcff0f7ceeeea76400737029c`:
 batch UI+A02 selective integration,213 affected source passes and independent
 combined installed caller-seam PASS_SCOPED. Later publication documentation does
 not change its93 package files. This table is not a new test execution.
+Deployment adapter source additionally integrates owner4887e989; its source-free
+existing-engine candidate and independent raw-LF guard scope are qualified in
+[DEP-B](compose-artifact-integrated-20261204.md), separately from application code.
 Historical failures and scoped results remain in the linked receipts.
 
 | Stage | Current status |
@@ -11,7 +14,7 @@ Historical failures and scoped results remain in the linked receipts.
 | 00–05 | Qualified in recorded scopes, including blocker composition. A02 presentation-only improvements are integrated without the held viewer; combined installed editor45/45 and native216/216, accounts30/30 and native46/46 pass as separate fact cohorts. |
 | 06 | Single-file/accounts and batch backend qualified in recorded scopes. Batch UI passes independent original U01–U08 bounded critical mapping; selectively integrated with A02. Source213 affected tests and two independent combined installed seam cohorts pass. No whole-product/install/live acceptance. |
 | 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. Viewer remains owner-branch-only: producer installed results do not replace blocked independent qualification. Full runtime logs remain unfinished. |
-| 08 | Docker lifecycle, protected first-access IO and emergency custody qualified in recorded scopes. Graphical creation is stopped at the actual desktop-context gate. Ordinary installation/distribution, current-image delivery and update/rollback remain unfinished. |
+| 08 | Earlier lifecycle/first-access IO/emergency scopes retained. New source-free current-image Compose candidate reaches protected browser on the qualified existing Windows Docker/Linux engine; independent guard49 passes. Image acquisition, ordinary token handoff, publisher trust, GUI desktop and update/rollback remain unfinished. New core bytes do not migrate old lifecycle authority. |
 | 09 | Pending coherent final installation, security, accessibility and end-to-end acceptance. No whole-product, human or live-service acceptance. |
 
 ## Batch UI: integrated; component and combined caller scopes qualified
@@ -46,9 +49,9 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Continue the next unblocked delivery unit: one approved runtime-log source or
-   one supported-target ordinary-installation gap, recovering its exact existing
-   evidence first. Do not rebuild already-qualified components by default.
+1. Continue a distinct remaining gap: approved runtime-log source, protected
+   operator handoff, acquisition/trust or version-bound lifecycle. DEP-B fresh
+   startup stays closed; do not rebuild/replay it without invalidated evidence.
 2. Qualify remaining zoom/accessibility/security/final coherent regression and
    end-to-end obligations at their actual prerequisites and meaningful checkpoints.
 3. Keep held viewer/desktop/native/live/human scopes separate; no safety bypass,

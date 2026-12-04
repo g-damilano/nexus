@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPED",
+  "complete_operational_delivery": false,
+  "native_passed": 49,
+  "native_executions": 1,
+  "new_unique_cases": 0,
+  "prior_stop_native_executed": 0,
+  "prior_stop_native_not_run": 49,
+  "prior_packet_sha256": "e4241fe4bac1a5723241e5d8a77e1fcc9ae577ec275cf004eac2a03cbdfe819c",
+  "shell": "Windows PowerShell 5.1.26100.9818",
+  "manager_source": {
+    "commit": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+    "path": "scripts/Manage-NexusManagementCandidate.ps1",
+    "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "evidence": "dependencies/manager-authority-excerpt.txt"
+  },
+  "product_code_changes": 0,
+  "product_tests_modified": 0,
+  "independently_replayed_docker_browser": false,
+  "cost_time_tokens_compute": "UNKNOWN except native subprocess elapsed in execution.json"
+}

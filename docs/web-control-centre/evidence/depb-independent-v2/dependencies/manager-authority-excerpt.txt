@@ -1,0 +1,25 @@
+39: }
+40: . $script:NexusOwnedCore
+41: 
+42: function Get-NexusOwnedHashes {
+43:     return @{core=(Get-FileHash -LiteralPath $script:NexusOwnedCore -Algorithm SHA256).Hash.ToLowerInvariant()
+44:         manager=(Get-FileHash -LiteralPath $script:NexusOwnedSource -Algorithm SHA256).Hash.ToLowerInvariant()}
+45: }
+201:         $Data.volume_mountpoint.StartsWith('/') -and $Data.volume_mountpoint.Length -le 4096) 'owned_volume_identity_rejected'
+202:     $identity=Get-NexusOwnedHostIdentity
+203:     $hashes=Get-NexusOwnedHashes
+204:     Assert-NexusCandidate ($Data.user_sid -ceq $identity.user_sid -and
+205:         $Data.machine_guid -ceq $identity.machine_guid) 'owned_host_or_user_mismatch'
+206:     Assert-NexusCandidate ($Data.core_sha256 -ceq $hashes.core -and
+207:         $Data.manager_sha256 -ceq $hashes.manager) 'owned_source_authority_stale'
+208:     $parent=Split-Path ([IO.Path]::GetFullPath($ManifestPath)) -Parent
+265:         $volume.CreatedAt -ceq $data.volume_created_at -and $volume.Mountpoint -ceq $data.volume_mountpoint) 'owned_volume_replaced_or_mismatched'
+266:     $network=Get-NexusDockerObject 'network' $data.network
+267:     Assert-NexusCandidate ($network.Name -ceq $data.network -and $network.Id -ceq $data.network_id -and
+268:         $network.Labels.'nexus.qualification.session' -ceq $data.nonce -and
+269:         $network.Driver -ceq 'bridge' -and $network.Scope -ceq 'local' -and
+270:         $network.Internal -is [bool] -and $network.Internal -eq $false) 'owned_network_replaced_or_mismatched'
+271:     $info=Get-NexusDockerObject 'container' $data.container
+272:     Assert-NexusCandidate ($info.State.Running -is [bool]) 'owned_running_state_unknown'
+273:     Assert-NexusStoppedBinding $info $Authority.plan $data.nonce $data.container_id $info.State.Running
+274:     Assert-NexusCandidate ($info.Mounts[0].Source -ceq $data.volume_mountpoint) 'owned_volume_source_mismatch'

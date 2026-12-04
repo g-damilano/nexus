@@ -1,0 +1,15 @@
+[
+  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "-NoProfile",
+  "-NonInteractive",
+  "-File",
+  "G:\\NexusQualification\\depb-independent-v2\\tests\\management_compose_binding_offline.ps1",
+  "-Adapter",
+  "G:\\NexusQualification\\depb-independent-v2\\source\\Start-NexusManagementCandidate.ps1",
+  "-OriginalAdapter",
+  "G:\\NexusQualification\\depb-independent-v2\\dependencies\\Start-NexusManagementCandidate.ps1",
+  "-FixtureSource",
+  "G:\\NexusQualification\\depb-independent-v2\\dependencies\\management_launch_candidate_offline.ps1",
+  "-Root",
+  "G:\\NexusQualification\\depb-independent-v2\\native-execution-v1\\results"
+]

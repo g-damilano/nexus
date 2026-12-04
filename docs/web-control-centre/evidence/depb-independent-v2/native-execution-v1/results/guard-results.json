@@ -1,0 +1,247 @@
+[
+    {
+        "name":  "original_actual_equivalent_rejected",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "positive_compose_False_running_False",
+        "expected_accept":  true,
+        "accepted":  true
+    },
+    {
+        "name":  "positive_compose_True_running_False",
+        "expected_accept":  true,
+        "accepted":  true
+    },
+    {
+        "name":  "positive_compose_False_running_True",
+        "expected_accept":  true,
+        "accepted":  true
+    },
+    {
+        "name":  "positive_compose_True_running_True",
+        "expected_accept":  true,
+        "accepted":  true
+    },
+    {
+        "name":  "compose_rejects_host_path",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_docker_socket",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_extra_bind",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_null_extra_bind",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_wrong_bind_name",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_wrong_bind_target",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_wrong_bind_mode",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_missing_bind_mode",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_scalar_bind",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_anonymous",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_mixed_structured",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_forged_host_bind_type",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_observed_name",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_observed_target",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_observed_readonly",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_observed_rw_type",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_observed_extra",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "compose_rejects_device_requests",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "invalid_plan_volume",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "invalid_plan_volume",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "invalid_plan_volume",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "invalid_plan_volume",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_id",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_image",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_running",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_running_type",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_cap_add",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_cap_drop",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_privileged",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_privileged_type",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_readonly_root",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_rw_type",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_shadow_mount",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_host_exposure",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_wrong_port",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_extra_port",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_tun",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_socket",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_custom_arg",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_custom_entrypoint",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_duplicate_state_env",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_tmpfs_shadow",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_unbounded_pids",
+        "expected_accept":  false,
+        "accepted":  false
+    },
+    {
+        "name":  "legacy_guard_extra_network",
+        "expected_accept":  false,
+        "accepted":  false
+    }
+]

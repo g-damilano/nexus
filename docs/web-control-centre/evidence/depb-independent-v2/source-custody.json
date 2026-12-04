@@ -1,0 +1,66 @@
+[
+  {
+    "commit": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+    "git_path": "scripts/Start-NexusManagementCandidate.ps1",
+    "packet_path": "source/Start-NexusManagementCandidate.ps1",
+    "sha256": "1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee",
+    "bytes": 24338,
+    "exact_raw_git": true
+  },
+  {
+    "commit": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+    "git_path": "scripts/Start-NexusComposeCandidate.ps1",
+    "packet_path": "source/Start-NexusComposeCandidate.ps1",
+    "sha256": "fa51170b6a243b5e88e85784ec07bfd9648af1bbcce1efe78aaa158775a8b147",
+    "bytes": 5138,
+    "exact_raw_git": true
+  },
+  {
+    "commit": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+    "git_path": "scripts/management_compose_bundle.py",
+    "packet_path": "source/management_compose_bundle.py",
+    "sha256": "c5e440680c540e2bad223af5b50720bfb11814cd400931f30b30b7cd4fde5094",
+    "bytes": 6068,
+    "exact_raw_git": true
+  },
+  {
+    "commit": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+    "git_path": "tests/management_compose_binding_offline.ps1",
+    "packet_path": "tests/management_compose_binding_offline.ps1",
+    "sha256": "731f7f0ed1a10b60be53aa21f7b12e2aacfd861801499ff5cc791497d50f0959",
+    "bytes": 5383,
+    "exact_raw_git": true
+  },
+  {
+    "commit": "c542e1443e19a7895eca1468b156312ff0ee39d8",
+    "git_path": "scripts/Start-NexusManagementCandidate.ps1",
+    "packet_path": "dependencies/Start-NexusManagementCandidate.ps1",
+    "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8",
+    "bytes": 23709,
+    "exact_raw_git": true
+  },
+  {
+    "commit": "c542e1443e19a7895eca1468b156312ff0ee39d8",
+    "git_path": "tests/management_launch_candidate_offline.ps1",
+    "packet_path": "dependencies/management_launch_candidate_offline.ps1",
+    "sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+    "bytes": 21042,
+    "exact_raw_git": true
+  },
+  {
+    "commit": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+    "git_path": "docs/web-control-centre/evidence/compose-artifact-v1/qualification.json",
+    "packet_path": "evidence/producer-qualification.json",
+    "sha256": "970602b78ee7c40764b499ed619aa76dfcba38fd041eb31615142f7e7f482a1c",
+    "bytes": 12325,
+    "exact_raw_git": true
+  },
+  {
+    "commit": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+    "git_path": "docs/web-control-centre/compose-artifact-v1.md",
+    "packet_path": "evidence/producer-receipt.md",
+    "sha256": "2b3be2ac63b1f7946ce7f82aa3dec059e7e94699e5e7be80b3e622a54b9567ee",
+    "bytes": 27758,
+    "exact_raw_git": true
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "comparison": "actual-tested-file-vs-raw-git-lf-v2",
+  "allowed_transform": "replace CRLF bytes with LF bytes ONLY",
+  "owner_head": "4887e9899ac113a204bb5217ff953bf7f358bcab",
+  "base": "c542e1443e19a7895eca1468b156312ff0ee39d8",
+  "actual_bytes": 24736,
+  "actual_sha256": "dd37c10e55e78dc4e2efe5415478f7da753817d0333b0482e872015e967ff28e",
+  "actual_crlf_count": 398,
+  "actual_standalone_lf_count": 13,
+  "actual_standalone_cr_count": 0,
+  "candidate_manifest_sha256": "8a830fe959c067c66f15eca4ca6c21101dca9e5f5941824a0021c1d922702fbc",
+  "manifest_core_sha256": "dd37c10e55e78dc4e2efe5415478f7da753817d0333b0482e872015e967ff28e",
+  "raw_git_bytes": 24338,
+  "raw_git_sha256": "1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee",
+  "normalized_actual_sha256": "1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee",
+  "complete_content_equal_after_only_crlf_to_lf": true,
+  "previous_stop_packet_unchanged": true,
+  "previous_uniform_reconstruction": "hypothetical, not actual tested file; validation custody assumption error, not product defect",
+  "passed": true
+}
