@@ -1,0 +1,696 @@
+{
+  "status": "NO_CHANGE_BASELINE_PASS_SCOPED_BATCH_PROPOSAL_HOLD",
+  "base": "b6f60e3bee6dc4c22a92f5160a0a69be5ce55010",
+  "requirements_first_commit": "6bca08044816c0c42191fe45a2bf8be688fe9b96",
+  "source_freeze": {
+    "tests/test_profile_library.py": {
+      "git_blob": "cdfd1fe1595836b7ff7a291da4d9e226da9d549f",
+      "git_LF_sha256": "28b91592af40231dc54836967e09e4ce0dff3534361808e3421b2ae4f8425ebe",
+      "executed_worktree_sha256": "e845aca3c6295b534bfbb09bce69771398317d2f36418aff183459a91c805cd6",
+      "only_checkout_EOL_difference": true
+    },
+    "tests/test_management_profile_upload.py": {
+      "git_blob": "cf74f101825b8440bf067eaf6add310a156cf4d1",
+      "git_LF_sha256": "520bec81b8f4930b2ad897e8ec2482d0f8c535aedb867a03ef12e1486daac941",
+      "executed_worktree_sha256": "1ff6ef9b81dfd9f0708ef9f93e0cf25e8b5d0afa100b6ba4d41231085f266f09",
+      "only_checkout_EOL_difference": true
+    },
+    "tests/test_management_credential_onboarding_http.py": {
+      "git_blob": "010f6b65e81db14edfc620fa29993df1eb33f437",
+      "git_LF_sha256": "adf4824886760a537885a54b096592327fbf15b2fc237183eb6ef252d885171f",
+      "executed_worktree_sha256": "e93ef192042b82cf9aecf5b67a3582a73affe07e13a8a0ca164c0d01eebd8cf1",
+      "only_checkout_EOL_difference": true
+    },
+    "tests/test_management_visual_contract.py": {
+      "git_blob": "a5a9b059365245dc3ecba6713c12bf591cd87976",
+      "git_LF_sha256": "8f2a6e473d79d06f85edf83911a0413b2983a19285647547cde4bbb0f917786a",
+      "executed_worktree_sha256": "955c029a4c32f903894600dd1d1cfdde15bfb695e0b6873db77d2c3a137d86b6",
+      "only_checkout_EOL_difference": true
+    },
+    "tests/test_bulk_profile_import_baseline.py": {
+      "git_blob": "01254311fdcfeb0dc4ae0c5abd9285c6426258f6",
+      "git_LF_sha256": "7e21439a650bb8542739c995347cf40ea0e6e49d36b6b8fed3f78a16b44e1ef7",
+      "executed_worktree_sha256": "7e21439a650bb8542739c995347cf40ea0e6e49d36b6b8fed3f78a16b44e1ef7",
+      "only_checkout_EOL_difference": false
+    },
+    "scripts/safe_pytest.py": {
+      "git_blob": "55fd07a71d2a2cd978e1592e8d4922a4e83cd3da",
+      "git_LF_sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+      "executed_worktree_sha256": "3c6a07c9a682505cbd1bc2229741fb2bc6569523bba6c83cba413f7553f88ed4",
+      "only_checkout_EOL_difference": true
+    },
+    "pyproject.toml": {
+      "git_blob": "14c4a8fa7e41127987fccd59d0a3f1c5b593173e",
+      "git_LF_sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec",
+      "executed_worktree_sha256": "b1fd81d0829e44ea092e64f4013256ae2c5bbc954543d3842d43a6575673b41c",
+      "only_checkout_EOL_difference": true
+    },
+    "src/nexus/management/profile_library.py": {
+      "git_blob": "41ee6f5a1bd0beb3619e876291a68d1945fce8d7",
+      "git_LF_sha256": "4b64b82083913b9f8bef0f274777f631b121871d02efe610ed23c55e68afac6b",
+      "executed_worktree_sha256": "1d26308066f29961a94e575557a9f63d454f2c56d6c18cadd59d181ebb8919a4",
+      "only_checkout_EOL_difference": true
+    },
+    "src/nexus/management/server.py": {
+      "git_blob": "0102cd67f47fef2c995049256f8ced9ef55ed86a",
+      "git_LF_sha256": "4beb1dd6a1b1a0c6b7b8c620b2b9f3b3f320bee7f5faef4b15606023121ae812",
+      "executed_worktree_sha256": "bde0a73a0ec2a386045312bb89d40c0476d9b18a16a6e9abb26adf8cf58b0b7c",
+      "only_checkout_EOL_difference": true
+    },
+    "src/nexus/utilities/profile_inventory.py": {
+      "git_blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+      "git_LF_sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666",
+      "executed_worktree_sha256": "ef84ae118e8aae8f2051e3c15b2fcf38a82e0b127f3ed4302456df6ceb1c5b60",
+      "only_checkout_EOL_difference": true
+    },
+    "src/nexus/utilities/vpn_registry.py": {
+      "git_blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+      "git_LF_sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd",
+      "executed_worktree_sha256": "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+      "only_checkout_EOL_difference": true
+    },
+    "src/nexus/management/bootstrap.py": {
+      "git_blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+      "git_LF_sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "executed_worktree_sha256": "fcd446f356acd0364253409a0730fc5787ffb4b1db36e5f1668fdbdb008c67dd",
+      "only_checkout_EOL_difference": true
+    },
+    "src/nexus/management/accounts.py": {
+      "git_blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+      "git_LF_sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "executed_worktree_sha256": "def11a6f2433473bfae0e54ea4deffc6a0f9dabfb7e27d224f76713398f5aff8",
+      "only_checkout_EOL_difference": true
+    },
+    "src/nexus/management/configuration.py": {
+      "git_blob": "bff27032da00f03595e6f9f83a37f1db3218d0ac",
+      "git_LF_sha256": "6c6d7041189dfff07275abf81829887fec2cb521945cda4b83b163cee4dff5b2",
+      "executed_worktree_sha256": "b1116dcd55edee9a6ddc5692876addb026fb03676713207f85ef987758e5801c",
+      "only_checkout_EOL_difference": true
+    },
+    "docs/web-control-centre/evidence/bulk-profile-import-v1/requirements-cohort-v1.json": {
+      "git_blob": "7963e07df395fb56fd08bdca5e8d10e539f3cd70",
+      "git_LF_sha256": "a87e62ceb6d05d8e909b9fda8f3d439be0108b11873fd77be3357857c519cd10",
+      "executed_worktree_sha256": "a87e62ceb6d05d8e909b9fda8f3d439be0108b11873fd77be3357857c519cd10",
+      "only_checkout_EOL_difference": false
+    }
+  },
+  "side_effect_review": "Synthetic own tmp_path state/keys/tokens/profile files only; existing Windows bootstrap protection of newly created own fixture state; socket-free aiohttp app._handle and real body parser/importer; no listener, network DNS, runtime factory or application subprocess. Symlink cases use own paths and retain platform skip if unavailable. Existing offline guard permits only stdlib asyncio self-wakeup socketpair.",
+  "test_scope": "Socket-free real aiohttp middleware/body parser/route/importer and synthetic own filesystem; mocked request transport; no listener/browser/WSH/VPN/product-process operation. Existing fixture-state protection and stdlib asyncio self-wakeup socketpair unchanged.",
+  "command": "F: supported python -P scripts/safe_pytest.py <frozen absolute function selectors> -v -ra --tb=short -o addopts= -o cache_dir=<own G: cache> --junitxml=<own G: XML>",
+  "selected_functions": {
+    "tests/test_profile_library.py": [
+      "test_snapshot_missing_library_is_read_only",
+      "test_bad_components_never_create_library",
+      "test_only_single_registry_compatible_ovpn_suffix",
+      "test_input_bounds_before_directory_creation",
+      "test_case_alias_collision_is_not_silent_identity_change",
+      "test_new_existing_dependency_reuse_and_freshness",
+      "test_final_atomic_publication_does_not_clobber_late_file",
+      "test_destination_symlinks_rejected_without_touching_target"
+    ],
+    "tests/test_management_profile_upload.py": [
+      "test_security_precedes_body_read",
+      "test_invalid_and_duplicate_json",
+      "test_exact_create_only_fields",
+      "test_base64_strict_validation",
+      "test_each_size_boundary",
+      "test_maximum_profile_and_other_routes_still_bounded",
+      "test_library_validation_and_safe_projection",
+      "test_persistence_conflict_fresh_inventory_and_membership_unchanged",
+      "test_media_type",
+      "test_content_encoding_rejected_before_read"
+    ],
+    "tests/test_management_credential_onboarding_http.py": [
+      "test_unsafe_still_held_without_dependency_read_or_configuration_change"
+    ],
+    "tests/test_management_visual_contract.py": [
+      "test_import_recovery_distinguishes_unconfirmed_and_imported_intent"
+    ],
+    "tests/test_bulk_profile_import_baseline.py": []
+  },
+  "population": {
+    "selected": 131,
+    "passed": 131,
+    "failed": 0,
+    "skipped": 0,
+    "existing_unchanged": 118,
+    "new_NO_CHANGE_app_cases": 5,
+    "proposal_canaries": 8,
+    "warnings": 1,
+    "JUnit_seconds": 7.328
+  },
+  "warning": "Existing pytest_asyncio asyncio_default_fixture_loop_scope unset deprecation; not suppressed or repaired",
+  "python": "3.12.10",
+  "guard_self_check_exit0": true,
+  "collection_exit0": true,
+  "guard_events_during_tests": [],
+  "node_ids_frozen_before_execution": true,
+  "actual_population": [
+    {
+      "node_id": "tests/test_profile_library.py::test_snapshot_missing_library_is_read_only",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-.]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-..]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-../escape]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-/absolute]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-C:\\\\drive]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-C:drive]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-one\\\\two]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-one/two]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-region:stream]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-trailing.]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-trailing ]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region- leading]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-CON]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-nul]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-LPT1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-com9]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-PRN.more]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-with\\nnewline]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-with\\rnewline]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-with\\ttab]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-with\\x00nul]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-nonascii-\\xe9]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-eight~1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[region-component24]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-.]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-..]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-../escape]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-/absolute]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-C:\\\\drive]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-C:drive]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-one\\\\two]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-one/two]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-region:stream]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-trailing.]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-trailing ]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename- leading]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-CON]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-nul]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-LPT1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-com9]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-PRN.more]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-with\\nnewline]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-with\\rnewline]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-with\\ttab]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-with\\x00nul]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-nonascii-\\xe9]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-eight~1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_bad_components_never_create_library[filename-component24]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_only_single_registry_compatible_ovpn_suffix[archive.zip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_only_single_registry_compatible_ovpn_suffix[archive.tar]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_only_single_registry_compatible_ovpn_suffix[profile]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_only_single_registry_compatible_ovpn_suffix[.ovpn]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_only_single_registry_compatible_ovpn_suffix[PROFILE.OVPN]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_only_single_registry_compatible_ovpn_suffix[profile.ovpn.exe]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_only_single_registry_compatible_ovpn_suffix[profile.ovpn:stream]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_input_bounds_before_directory_creation[not bytes-content_must_be_bytes]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_input_bounds_before_directory_creation[content1-content_must_be_bytes]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_input_bounds_before_directory_creation[content2-profile_too_large]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_case_alias_collision_is_not_silent_identity_change",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_new_existing_dependency_reuse_and_freshness",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_final_atomic_publication_does_not_clobber_late_file",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_destination_symlinks_rejected_without_touching_target[root]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_destination_symlinks_rejected_without_touching_target[ancestor]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_destination_symlinks_rejected_without_touching_target[region]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_profile_library.py::test_destination_symlinks_rejected_without_touching_target[profile]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers0-401]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers1-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers2-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers3-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers4-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_security_precedes_body_read[headers5-403]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[[]]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[null]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[true]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[\\xff]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{\"region\":\"first\",\"region\":\"second\",\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{\"region\":\"UK\",\"filename\":\"a.ovpn\",\"content_base64\":\"\",\"nested\":{\"x\":1,\"x\":2}}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_invalid_and_duplicate_json[{\"region\":NaN,\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields2]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields3]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields4]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_exact_create_only_fields[fields5]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[!!!!]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[YQ]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[YQ==\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[\\xe9]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_base64_strict_validation[YQ==junk]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_each_size_boundary[raw]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_each_size_boundary[encoded]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_each_size_boundary[decoded]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_maximum_profile_and_other_routes_still_bounded",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields0-content0-400-rejected-invalid_region]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields1-content1-400-rejected-invalid_filename]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields2-PK\\x03\\x04-400-rejected-invalid_filename]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields3-content3-422-validation_hold-unsafe_directive]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields4-content4-422-validation_hold-credential_prerequisite_unverified]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields5-content5-422-validation_hold-dependency_missing]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_library_validation_and_safe_projection[fields6-content6-422-validation_hold-unsafe_dependency_path]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_persistence_conflict_fresh_inventory_and_membership_unchanged",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_media_type",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[gzip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[deflate]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[br]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[identity, gzip]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_profile_upload.py::test_content_encoding_rejected_before_read[]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_credential_onboarding_http.py::test_unsafe_still_held_without_dependency_read_or_configuration_change[up /untrusted\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_credential_onboarding_http.py::test_unsafe_still_held_without_dependency_read_or_configuration_change[auth-user-pass credentials.txt\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_credential_onboarding_http.py::test_unsafe_still_held_without_dependency_read_or_configuration_change[askpass\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_credential_onboarding_http.py::test_unsafe_still_held_without_dependency_read_or_configuration_change[askpass key.txt\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_credential_onboarding_http.py::test_unsafe_still_held_without_dependency_read_or_configuration_change[auth-user-pass\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_credential_onboarding_http.py::test_unsafe_still_held_without_dependency_read_or_configuration_change[auth-user-pass one two\\n]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_management_visual_contract.py::test_import_recovery_distinguishes_unconfirmed_and_imported_intent",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_existing_discovery_and_mixed_singles_preserve_success_and_accounts",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_postpublication_fault_rejected_response_does_not_prove_no_write",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_confirmed_import_then_inventory_fault_keeps_success_without_reimport",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_current_route_has_no_batch_body_contract[body0]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_current_route_has_no_batch_body_contract[body1]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[None]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[all_accepted]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[overwrite]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[retry_unconfirmed]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[auto_select]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[secret]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[unbounded]",
+      "outcome": "PASSED"
+    },
+    {
+      "node_id": "tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[unproved_atomic]",
+      "outcome": "PASSED"
+    }
+  ],
+  "evidence_parser_first_failure": "Initial receipt parser assumed verbose lines began tests/ and parsed zero, rejected before export. Original logs unchanged; corrected only the known isolated-CWD Windows source-file prefix; parameter identities remain exact. No test rerun or oracle relaxation.",
+  "observations": {
+    "mixed_single_requests": "201/409/422/400 with accepted bytes retained, old file/config/key unchanged, canonical IDs and managed account still required",
+    "postpublication_fault": "Injected _sync_directory RuntimeError after actual publish:400/rejected/profile_write_failed with accepted bytes on disk; not natural fault or exactly-once proof",
+    "refresh_fault": "Confirmed201 then injected inventory500; retained bytes/mtime, recovered GET, no second POST",
+    "current_batch_body": "JSON array and files envelope rejected; no batch implementation",
+    "loss_of_transport": "NOT_RUN; historical Stage06 and source-only recovery assertion retained"
+  },
+  "method_authority_hash_only": {
+    "locator": "g-damilano/Kairos@afbfb5a8ea6921713491b47f15e93b3f2329bccd:docs/orchestration/adaptive-role-gated-v03.md",
+    "expected_blob": "d8754b550fbc6033d2319a2e126eec5a9d77d093",
+    "expected_sha256": "8e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7",
+    "private_source_copied": false,
+    "native_execution_claimed": false,
+    "verified": true
+  },
+  "review": "Single-agent; requirements-first textual ranking, source map, scoped NO_CHANGE tests and proposal canaries only; no native method/independent/human acceptance",
+  "production_UI_route_dependency_or_framework_edit": false,
+  "L01_L02": "PASS_SCOPED history preserved",
+  "L03_A08": "HOLD; parent contract review required before implementation",
+  "no_push_main_index_or_integration": true,
+  "raw_private_logs_credentials_profile_contents_or_method_bytes_published": false
+}
