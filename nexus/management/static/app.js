@@ -247,11 +247,12 @@ function renderLibraryTask() {
   $("account-form").hidden = libraryTask !== "accounts";
   $("profile-import").hidden = libraryTask !== "import";
   $("profile-import").open = libraryTask === "import";
+  $("library-import-help").hidden = libraryTask !== "import";
   $("library-task-title").textContent = libraryTask === "accounts" ? "Manage endpoint accounts"
     : libraryTask === "import" ? "Import one VPN profile" : "VPN library tasks";
   $("account-context").hidden = !accountContext;
   $("account-context-targets").textContent = accountContext
-    ? `Requested endpoint: ${accountContext.endpoint_id}. Current account selection: ${[...accountSelected].join(", ") || "(none)"}.` : "";
+    ? `Requested endpoint: ${accountContext.endpoint_id}. ${accountSelected.size} endpoint${accountSelected.size === 1 ? "" : "s"} currently selected for accounts; exact targets remain listed below.` : "";
   $("account-use-context").disabled = busy || !accountContext || !accountEditable()
     || !endpoints.some((row) => row.endpoint_id === accountContext.endpoint_id);
   $("account-fields").disabled = busy || !accountEditable() || Boolean(accountContext && !accountContext.reviewed);
@@ -671,7 +672,10 @@ function renderEndpoints() {
     toggle.dataset.blocked = String(Boolean(query));
     toggle.disabled = busy || Boolean(query);
     if (query) toggle.title = "Search expands matching locations. Clear search to restore your disclosure choice.";
-    const counts = element("p", `${selectedValid.length} selected of ${valid.length} ${accountInventoryFresh ? "eligible for desired configuration" : "last-known eligible; current eligibility unknown"} · ${matches.length} search match${matches.length === 1 ? "" : "es"} of ${all.length} profiles · ${selectedProblems.length} selected requiring review · connectivity unverified`, "nx-muted");
+    const scope = [`${selectedValid.length} selected of ${valid.length} ${accountInventoryFresh ? "eligible for desired configuration" : "last-known eligible; current eligibility unknown"}`];
+    if (query) scope.push(`${matches.length} search match${matches.length === 1 ? "" : "es"} of ${all.length} profiles`);
+    if (selectedProblems.length) scope.push(`${selectedProblems.length} selected requiring review`);
+    const counts = element("p", scope.join(" · "), "nx-muted");
     counts.id = rows.id + "-counts";
     locationBox.setAttribute("aria-describedby", counts.id);
     header.append(label, toggle);

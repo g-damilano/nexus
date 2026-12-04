@@ -23,7 +23,8 @@ def test_qualified_A01_control_editor_reconcile_history_function_spans_preserved
     # all14 other spans raw-exact and the two default bodies exact after removing
     # only literal qualified guards/plumbing. Negative controls reject omissions.
     from tests.test_management_startup_v08 import normalize_startup_restore
-    app = normalize_startup_restore(app)
+    from tests.test_workspace_economy import normalize_workspace_economy
+    app = normalize_startup_restore(normalize_workspace_economy(app))
     definitions = list(re.finditer(r"^(?:async )?function (\w+)\(", app, re.M))
     spans = {m[1]: app[m.start():definitions[i + 1].start()].rstrip()
              for i, m in enumerate(definitions[:-1])}

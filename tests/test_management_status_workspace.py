@@ -101,6 +101,7 @@ def test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control():
     assert len(proof["task_facts"]) == 12 and all(value is True for value in proof["task_facts"].values())
     assert proof["guard_events"] == [] and proof["page_errors"] == proof["blocked_page_requests"] == 0
     from tests.test_management_startup_v08 import normalize_startup_restore
-    assert sha256(normalize_startup_restore(APP).encode()).hexdigest() == proof["artifact_custody"]["package_sha256"]["nexus/management/static/app.js"]
+    from tests.test_workspace_economy import normalize_workspace_economy
+    assert sha256(normalize_startup_restore(normalize_workspace_economy(APP)).encode()).hexdigest() == proof["artifact_custody"]["package_sha256"]["nexus/management/static/app.js"]
     assert "/api/logs" not in APP + html
     assert "setInterval" not in APP  # No unbounded interval/probing loop; disclosure-gated timeout only.

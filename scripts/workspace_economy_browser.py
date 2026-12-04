@@ -107,6 +107,19 @@ async def economy(cdp):
 
 async def exercise(cdp, fixture, output):
     critical, economics, measures, captures = {}, {}, {}, []
+    stage_layouts = []
+    async def served():
+        hashes = json.loads(await cdp.evaluate("""(async()=>JSON.stringify(Object.fromEntries(
+          await Promise.all(['/','/app.js','/style.css','/components.css','/tokens.css','/icons.svg','/nexus-mark.svg'].map(async path=>{
+            const r=await fetch(path,{credentials:'omit'});if(!r.ok)throw Error('Asset fetch failed');
+            const digest=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());
+            return [path,[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')];
+          })))) )()"""))
+        installed = {"/" if p.name == "index.html" else "/" + p.name:sha256(p.read_bytes()).hexdigest()
+                     for p in (args_installed / "nexus/management/static").iterdir() if p.is_file()}
+        assert hashes == installed and len(hashes) == 7
+        return hashes
+    before_assets = await served()
     await setup_trace(cdp)
     async def capture(stage):
         image = await cdp.call("Page.captureScreenshot", format="png")
@@ -118,9 +131,25 @@ async def exercise(cdp, fixture, output):
             focus:document.activeElement.id||document.activeElement.dataset.selectionKey||document.activeElement.tagName,
             focus_rect:rect(document.activeElement),save_rect:rect(document.getElementById('save')),
             selected_count_rect:rect(document.getElementById('selected-count')),
+            inventory_scroll:{top:document.getElementById('endpoints').scrollTop,
+              height:document.getElementById('endpoints').clientHeight,total:document.getElementById('endpoints').scrollHeight},
             native_activations:[...window.__economyKeys]};
         })())"""))
         (output / f"{case}-{stage}-geometry.json").write_text(json.dumps(sample,indent=2),encoding="utf-8")
+        stage_layouts.append(json.loads(await cdp.evaluate(controls.LAYOUT)))
+    async def review_link():
+        if not await cdp.evaluate("!!document.querySelector('a[href=\"#editor-review\"]')"):
+            return {"present":False,"tested":False}
+        before = await cdp.evaluate("window.__economyCalls.filter(r=>r.method!=='GET').length")
+        await cdp.evaluate("window.__economyReviewDraft=draft;window.__economyReviewBase=draft.base")
+        await key(cdp, 'a[href="#editor-review"]')
+        proof = await cdp.evaluate("""document.activeElement.id==='editor-review'
+          &&draft===window.__economyReviewDraft&&draft.base===window.__economyReviewBase
+          &&document.getElementById('save-review').getBoundingClientRect().top>=0
+          &&document.getElementById('save-review').getBoundingClientRect().bottom<=innerHeight""")
+        assert proof is True and await cdp.evaluate("window.__economyCalls.filter(r=>r.method!=='GET').length") == before
+        await capture("native-review-link")
+        return {"present":True,"tested":True,"exact_draft_base_no_write_focus_review":True}
     async def check(name, expression):
         critical[name] = await cdp.evaluate(expression) is True
     async def same_members(values):
@@ -138,6 +167,7 @@ async def exercise(cdp, fixture, output):
     await cdp.evaluate("""window.__economyDraft=draft;window.__economyBase=draft.base;
       window.__economyOriginal=JSON.stringify({values:draft.values,selected:[...draft.selected].sort(),revision:draft.revision});""")
     phase = case
+    navigation = {"present":False,"tested":False}
     try:
         if case == "port72":
             critical["initial_members_exact"] = await same_members(fixture.members[:2])
@@ -190,6 +220,7 @@ async def exercise(cdp, fixture, output):
             measures = await economy(cdp)
             await capture("selection-complete")
             economics = {k: measures[k] for k in ("no_inactive_search_counts", "no_zero_problem_counts", "one_optional_scope", "review_save_access", "selected_count_visible")}
+            navigation = await review_link()
             await fill(cdp, "service-id", f"economy-{fixture.population}")
             await fill(cdp, "port", str(19100 + fixture.population))
             await expected(cdp)
@@ -255,11 +286,15 @@ async def exercise(cdp, fixture, output):
           return e.checkVisibility()&&r.top>=0&&r.bottom<=innerHeight&&(hit===e||e.contains(hit));
         })()""")
         layout = json.loads(await cdp.evaluate(controls.LAYOUT))
-        critical["names_44px_no_page_overflow"] = not layout["pageOverflow"] and all(c["target44"] and bool(c["name"]) for c in layout["controls"])
         await capture("completed")
+        critical["names_44px_no_page_overflow"] = all(not row["pageOverflow"] and all(
+            c["target44"] and bool(c["name"]) for c in row["controls"]) for row in [layout,*stage_layouts])
+        after_assets = await served()
+        assert after_assets == before_assets
+        (output / "served7.json").write_text(json.dumps({"before":before_assets,"after":after_assets},indent=2),encoding="utf-8")
         # Save's ordinary flow is tested by actual keyboard activation above.
         (output / "economy-facts.json").write_text(json.dumps({"case":case,"baseline":BASELINE,
-            "critical":critical,"economy":economics,"observations":measures,
+            "critical":critical,"economy":economics,"observations":measures,"review_navigation":navigation,
             "requests":[{k:row[k] for k in ("path","method","status") if k in row} for row in calls]},indent=2),encoding="utf-8")
         registry = json.loads((Path(__file__).resolve().parents[1] /
             "docs/web-control-centre/evidence/workspace-economy-v1/cohort.json").read_bytes())
@@ -276,8 +311,9 @@ async def exercise(cdp, fixture, output):
 
 
 async def main(args):
-    global CASE, BASELINE
+    global CASE, BASELINE, args_installed
     CASE, BASELINE = args.case, not args.candidate
+    args_installed = args.installed.resolve()
     output = await run(args, fixture_class=EconomyFixture, exercise_case=exercise)
     return output
 

@@ -46,7 +46,8 @@ def normalize_startup_restore(text):
 def test_only_startup_gates_change_all_other_qualified_candidate4_app_bytes_exact():
     proof = json.loads((ROOT /
         "docs/web-control-centre/evidence/management-events-ui-v1/candidate4-functional.json").read_bytes())
-    assert sha256(normalize_startup_restore(APP).encode()).hexdigest() == proof[
+    from tests.test_workspace_economy import normalize_workspace_economy
+    assert sha256(normalize_startup_restore(normalize_workspace_economy(APP)).encode()).hexdigest() == proof[
         "artifact_custody"]["package_sha256"]["nexus/management/static/app.js"]
 
 

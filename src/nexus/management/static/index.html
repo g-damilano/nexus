@@ -57,10 +57,10 @@
             <fieldset class="nx-stack">
               <legend>1 · Choose endpoints</legend>
               <div class="nx-field"><label for="endpoint-search">Search locations or endpoints</label><input id="endpoint-search" class="nx-input" type="search" autocomplete="off" aria-describedby="selection-help"></div>
-              <p id="selection-help" class="nx-muted">Location selection affects all currently statically valid members of that location, including search-hidden rows. Whole-location deselection removes eligible members only; selected problems require explicit removal. Connectivity is unverified. Refresh never adds members to your draft.</p>
+              <details><summary>Selection scope and eligibility</summary><p id="selection-help" class="nx-muted">Location selection affects all currently statically valid members of that location, including search-hidden rows. Whole-location deselection removes eligible members only; selected problems require explicit removal. Connectivity is unverified. Refresh never adds members to your draft.</p></details>
               <p id="selection-evidence" class="nx-muted" role="status"></p>
               <div class="nx-row"><button id="editor-import" class="nx-btn" type="button">Import a VPN profile</button><button id="editor-library" class="nx-btn nx-btn-quiet" type="button">VPN library &amp; accounts</button></div>
-              <div id="endpoints" class="nx-tight"></div>
+              <div id="endpoints" class="nx-tight nx-endpoint-list" role="region" aria-label="Available endpoint profiles" tabindex="0"></div>
               <section id="selection-problems" class="nx-note nx-tight" aria-labelledby="selection-problems-title" hidden>
                 <h3 id="selection-problems-title">Selected profiles needing review</h3>
                 <p>These remain selected regardless of search or collapsed locations. Remove explicitly to change this draft; no replacement is automatic.</p>
@@ -69,6 +69,7 @@
               <div class="nx-selected nx-tight">
                 <h3 id="selected-count" aria-live="polite">0 endpoints selected</h3>
                 <details><summary>Review exact selection</summary><ul id="selection-review" class="nx-review"></ul></details>
+                <a class="nx-btn" href="#editor-review">Review and save</a>
               </div>
             </fieldset>
             <fieldset class="nx-stack">
@@ -76,7 +77,7 @@
               <div class="nx-field"><label for="service-id">Service name / stable identity</label><input id="service-id" class="nx-input" required maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9_.:\-]*" aria-describedby="identity-help"><p id="identity-help" class="nx-muted">Unique among saved services. Use letters, digits, dots, underscores, colons or hyphens. An existing identity is preserved when editing.</p></div>
               <div class="nx-field"><label for="port">Local proxy port</label><input class="nx-input" id="port" type="number" min="1" max="65535" required aria-describedby="port-help"><p id="port-help" class="nx-muted">Suggested from saved configuration only, not an operating-system availability check. The management port is excluded.</p></div>
             </fieldset>
-            <div class="nx-tight"><h3>3 · Review and save</h3><p id="save-review" class="nx-muted"></p><p id="save-blocker" class="nx-muted"></p><p id="save-observation" class="nx-note" role="status" hidden></p><div><button id="review-updated" class="nx-btn" type="button" hidden>Review updated settings</button></div></div>
+            <div id="editor-review" class="nx-tight" tabindex="-1"><h3>3 · Review and save</h3><p id="save-review" class="nx-muted"></p><p id="save-blocker" class="nx-muted"></p><p id="save-observation" class="nx-note" role="status" hidden></p><div><button id="review-updated" class="nx-btn" type="button" hidden>Review updated settings</button></div></div>
             <div class="nx-row"><button type="submit" class="nx-btn nx-btn-primary" id="save">Save configuration</button><button type="button" class="nx-btn" id="cancel-edit">Cancel</button></div>
           </form>
           <section id="conflict-review" class="nx-note nx-stack" aria-labelledby="conflict-title" hidden>
@@ -97,7 +98,7 @@
           <div><button id="library-close" class="nx-btn nx-btn-quiet" type="button">Close library</button></div>
           <div id="library-actions" class="nx-row"><button id="library-import" class="nx-btn" type="button">Import a VPN profile</button><button id="library-accounts" class="nx-btn" type="button">Manage endpoint accounts</button></div>
           <div><button id="library-overview" class="nx-btn nx-btn-quiet" type="button" hidden>Back to library overview</button></div>
-          <p class="nx-muted">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>
+          <p id="library-import-help" class="nx-muted" hidden>Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>
           <form id="account-form" class="nx-form nx-stack" autocomplete="off">
             <section id="account-context" class="nx-note nx-tight" aria-labelledby="account-context-title" hidden>
               <h4 id="account-context-title">Review requested account target</h4><p id="account-context-targets"></p>
