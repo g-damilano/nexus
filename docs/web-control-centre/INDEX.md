@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**A02 candidate3 still not accepted:** [focus repaired; native summary Enter fails](a02-independent-disclosure-hold-20261204.md).
+Independent72/216 original exercises45/45 each; T6 stops2P/1F at native scope
+disclosure. Actual failure PNG retained, no added write. Minimal form-guard
+repair routed; accounts/remainingT6/genuine200 NOT_RUN, viewer HOLD unchanged.
+
 **A02 independent review stopped, not accepted:** [strict native-focus boundary](a02-independent-focus-hold-20261204.md).
 Inventory lower edge exceeds viewport by0.296875 CSS px; centre unoccluded,
 human impact not inferred. Candidate27/28 reached facts pass; remaining cases

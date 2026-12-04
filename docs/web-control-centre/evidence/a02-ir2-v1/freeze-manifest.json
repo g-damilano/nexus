@@ -1,0 +1,84 @@
+{
+    "schema":  "nexus-a02-independent-freeze-v1",
+    "date":  "2026-12-04",
+    "source_root":  "G:/NexusQualification/integrate-ux-docker-v1",
+    "reported_checkpoint":  "096c758b",
+    "head_verified":  false,
+    "head_blocker":  "Git dubious ownership; no exception or bypass",
+    "execution_count":  0,
+    "viewer":  "HOLD",
+    "sources":  [
+                    {
+                        "path":  "AGENTS.md",
+                        "sha256":  "be22f1daa215abdd1d05b321dac69996042798c35eaa07d89c775ee527977107",
+                        "ranges":  [
+                                       [
+                                           13,
+                                           19
+                                       ],
+                                       [
+                                           25,
+                                           31
+                                       ]
+                                   ]
+                    },
+                    {
+                        "path":  "docs/web-control-centre/OPENCODE-GOAL.txt",
+                        "sha256":  "7aa635c55324f19319cb1b761639507c392d1659e00339340b5e0e36e76ca61f",
+                        "ranges":  [
+                                       3,
+                                       9
+                                   ]
+                    },
+                    {
+                        "path":  "docs/web-control-centre/design-system/README.md",
+                        "sha256":  "a565cdf7944fb24b2b79dd48d0cb42c1d771555bff6a996b61deea58f807a21b",
+                        "ranges":  [
+                                       [
+                                           18,
+                                           28
+                                       ],
+                                       [
+                                           33,
+                                           36
+                                       ]
+                                   ]
+                    },
+                    {
+                        "path":  "docs/web-control-centre/design-system/UX-IMPLEMENTATION-PLAN-v1.md",
+                        "sha256":  "d45309a56d5d4099503e49e76d05fd3d96392a164be86c95b6a4610f1cd0a8be",
+                        "ranges":  [
+                                       [
+                                           79,
+                                           88
+                                       ],
+                                       [
+                                           90,
+                                           100
+                                       ],
+                                       [
+                                           113,
+                                           122
+                                       ]
+                                   ]
+                    },
+                    {
+                        "path":  "docs/web-control-centre/design-system/UX-VERIFICATION-AUDIT-20261203.md",
+                        "sha256":  "18bdd45a8112babd309d868e4a62c15a64e8d7ad7f6cf86908f996f55f62f596",
+                        "ranges":  [
+                                       49,
+                                       50
+                                   ]
+                    }
+                ],
+    "artifacts":  [
+                      {
+                          "path":  "FREEZE.md",
+                          "sha256":  "050f73e7ed8df2610fdc05a896b3a80a56459af41253ee47e4f0640fd6f88077"
+                      },
+                      {
+                          "path":  "requirement-excerpts.txt",
+                          "sha256":  "7435a04dbe41a029c5bccb717f045b496b7af8d5e8d88640f91b27d0f9715048"
+                      }
+                  ]
+}

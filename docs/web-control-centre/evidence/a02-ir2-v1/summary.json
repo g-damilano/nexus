@@ -1,0 +1,38 @@
+{
+  "status": "STOPPED_NOT_ACCEPTED",
+  "product": "a71bfa457f143054fa29b1ed4b7731f9fa48637f",
+  "receipt": "6549baf44d56fc6a9487a3400e6fbb9adc143f74",
+  "viewer": "HOLD",
+  "original_freeze_sha256": "757201b805b90a37956a45f1fd9f8fef3b8b43fa30ce261654667b48811616d5",
+  "package_pre_post_sha256": "a18e40b5a1803ff649f6e67d1e6934017ce8e6a25d70e0a80c0487e83a90b811",
+  "runs": {
+    "72": {
+      "facts": 45,
+      "passed": 45,
+      "status": "PASS_SCOPED"
+    },
+    "216": {
+      "facts": 45,
+      "passed": 45,
+      "status": "PASS_SCOPED"
+    }
+  },
+  "composites": {
+    "original-N72": "PASS_SCOPED",
+    "original-N216": "PASS_SCOPED",
+    "T4/accounts": "NOT_RUN",
+    "full-T6": "FAIL/incomplete",
+    "genuine200": "NOT_RUN",
+    "A02": "STOPPED_NOT_ACCEPTED",
+    "full_accessibility/human/native/product": "HOLD"
+  },
+  "T6": {
+    "facts": 3,
+    "passed": 2,
+    "failed": [
+      "scope-accessible-meaningful-320"
+    ],
+    "actual_failure_png_sha256": "e3f6686adb890a52aeef5f477281895c9b98de76fb4939192a1dac2ce41e91d4",
+    "served7_after": "NOT_RUN"
+  }
+}

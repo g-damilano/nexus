@@ -1,0 +1,1204 @@
+{
+  "status": "PASS_SCOPED",
+  "raw_artifact_sha256": "b59cbce842c5c058a906cf76b85302338140ae74a1d6bb58e70f494e646c11cc",
+  "fixture_map": {
+    "a-001": "R-A:a-001",
+    "a-002": "R-A:SharedLabel",
+    "a-003": "R-A:a-003",
+    "a-004": "R-A:MiXeD-a-004",
+    "a-005": "R-A:a-005",
+    "a-006": "R-A:a-006",
+    "a-007": "R-A:a-007",
+    "a-008": "R-A:a-008",
+    "a-009": "R-A:a-009",
+    "a-010": "R-A:a-010",
+    "a-011": "R-A:a-011",
+    "a-012": "R-A:a-012",
+    "a-013": "R-A:a-013",
+    "a-014": "R-A:a-014",
+    "a-015": "R-A:a-015",
+    "a-016": "R-A:a-016",
+    "a-017": "R-A:a-017",
+    "a-018": "R-A:a-018",
+    "a-019": "R-A:a-019",
+    "a-020": "R-A:a-020",
+    "a-021": "R-A:a-021",
+    "a-022": "R-A:a-022",
+    "a-023": "R-A:a-023",
+    "a-024": "R-A:a-024",
+    "b-001": "R-B:b-001",
+    "b-002": "R-B:SharedLabel",
+    "b-003": "R-B:b-003",
+    "b-004": "R-B:b-004",
+    "b-005": "R-B:b-005",
+    "b-006": "R-B:b-006",
+    "b-007": "R-B:b-007",
+    "b-008": "R-B:b-008",
+    "b-009": "R-B:b-009",
+    "b-010": "R-B:b-010",
+    "b-011": "R-B:b-011",
+    "b-012": "R-B:b-012",
+    "b-013": "R-B:b-013",
+    "b-014": "R-B:b-014",
+    "b-015": "R-B:b-015",
+    "b-016": "R-B:b-016",
+    "b-017": "R-B:b-017",
+    "b-018": "R-B:b-018",
+    "b-019": "R-B:b-019",
+    "b-020": "R-B:b-020",
+    "b-021": "R-B:b-021",
+    "b-022": "R-B:b-022",
+    "b-023": "R-B:b-023",
+    "b-024": "R-B:b-024",
+    "c-001": "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "c-002": "R-C:c-002",
+    "c-003": "R-C:c-003",
+    "c-004": "R-C:c-004",
+    "c-005": "R-C:c-005",
+    "c-006": "R-C:c-006",
+    "c-007": "R-C:c-007",
+    "c-008": "R-C:c-008",
+    "c-009": "R-C:c-009",
+    "c-010": "R-C:c-010",
+    "c-011": "R-C:c-011",
+    "c-012": "R-C:c-012",
+    "c-013": "R-C:c-013",
+    "c-014": "R-C:c-014",
+    "c-015": "R-C:c-015",
+    "c-016": "R-C:c-016",
+    "c-017": "R-C:c-017",
+    "c-018": "R-C:c-018",
+    "c-019": "R-C:c-019",
+    "c-020": "R-C:c-020",
+    "c-021": "R-C:c-021",
+    "c-022": "R-C:c-022",
+    "c-023": "R-C:c-023",
+    "c-024": "R-C:c-024"
+  },
+  "checks": [
+    {
+      "name": "initial-M0",
+      "passed": true
+    },
+    {
+      "name": "port-edited-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "port-edited-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "port-edited-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "port-edited-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "port-edited-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "port-native-Enter-does-not-submit",
+      "passed": true
+    },
+    {
+      "name": "Review-pointer-no-submit",
+      "passed": true
+    },
+    {
+      "name": "Review-native-focus-unchanged-draft",
+      "passed": true
+    },
+    {
+      "name": "Review-Enter-no-submit",
+      "passed": true
+    },
+    {
+      "name": "T1-final-M0",
+      "passed": true
+    },
+    {
+      "name": "explicit-save-exact-body-readback-browser-service-0",
+      "passed": true
+    },
+    {
+      "name": "save-origin-focus-0",
+      "passed": true
+    },
+    {
+      "name": "whole-region-hidden-search-MA",
+      "passed": true
+    },
+    {
+      "name": "native-indeterminate",
+      "passed": true
+    },
+    {
+      "name": "T2-exact-M1",
+      "passed": true
+    },
+    {
+      "name": "T2-selection-no-submit",
+      "passed": true
+    },
+    {
+      "name": "mixed-completed-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "mixed-completed-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "mixed-completed-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "mixed-completed-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "mixed-completed-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "review-exact-stable-identities",
+      "passed": true
+    },
+    {
+      "name": "scope-and-unverified-qualification-retained",
+      "passed": true
+    },
+    {
+      "name": "Tab-focus-visible-0",
+      "passed": true
+    },
+    {
+      "name": "Tab-focus-visible-1",
+      "passed": true
+    },
+    {
+      "name": "Tab-focus-visible-2",
+      "passed": true
+    },
+    {
+      "name": "Tab-focus-visible-3",
+      "passed": true
+    },
+    {
+      "name": "Tab-focus-visible-4",
+      "passed": true
+    },
+    {
+      "name": "Tab-focus-visible-5",
+      "passed": true
+    },
+    {
+      "name": "explicit-save-exact-body-readback-a02-mixed-1",
+      "passed": true
+    },
+    {
+      "name": "save-origin-focus-1",
+      "passed": true
+    },
+    {
+      "name": "T3-invalid-and-new-member-no-widening",
+      "passed": true
+    },
+    {
+      "name": "T3-problems-outside-search-save-blocked",
+      "passed": true
+    },
+    {
+      "name": "invalid-retained-360:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "invalid-retained-768:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "invalid-retained-1440:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "invalid-retained-320:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "invalid-retained-1920:names44overflow",
+      "passed": true
+    },
+    {
+      "name": "T3-explicit-removal-exact-M2",
+      "passed": true
+    },
+    {
+      "name": "explicit-save-exact-body-readback-a02-mixed-2",
+      "passed": true
+    },
+    {
+      "name": "save-origin-focus-2",
+      "passed": true
+    },
+    {
+      "name": "no-runtime-intent",
+      "passed": true
+    },
+    {
+      "name": "no-event-reader",
+      "passed": true
+    },
+    {
+      "name": "served7-unchanged",
+      "passed": true
+    }
+  ],
+  "served7_before": {
+    "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+    "/app.js": "f652b3679b6e43c72ebb75db6b4a609a0cae0b935b664b1903828f3a43a4bb9e",
+    "/style.css": "72947da3fe70638c61ee333530167f63b263ed01f637215582c4b11ca384630b",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "served7_after": {
+    "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+    "/app.js": "f652b3679b6e43c72ebb75db6b4a609a0cae0b935b664b1903828f3a43a4bb9e",
+    "/style.css": "72947da3fe70638c61ee333530167f63b263ed01f637215582c4b11ca384630b",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "trace": [
+    {
+      "action": "Review-native-Enter",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 722
+        },
+        "internal": [],
+        "focus": "editor-review",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 726.296875,
+          "bottom": 795.296875,
+          "width": 638,
+          "height": 69
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "2 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 271.296875,
+          "bottom": 295.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 811.296875,
+          "bottom": 855.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 355.296875,
+          "bottom": 399.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [],
+        "draft": {
+          "selected": [
+            "R-A:a-001",
+            "R-B:SharedLabel"
+          ],
+          "values": {
+            "service_id": "browser-service",
+            "port": "18081",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": []
+      }
+    },
+    {
+      "action": "T2-exact-M1",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 9
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 360,
+            "total": 2244
+          }
+        ],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 428.296875,
+          "bottom": 472.296875,
+          "width": 638,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "25 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 1034.296875,
+          "bottom": 1058.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1574.296875,
+          "bottom": 1618.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 1118.296875,
+          "bottom": 1162.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-003",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-B:b-003",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "service-1",
+            "port": "8000",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "native_Tab_3",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 122
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 360,
+            "total": 2244
+          }
+        ],
+        "focus": "endpoints",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 532.296875,
+          "bottom": 892.296875,
+          "width": 638,
+          "height": 360
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "25 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 921.296875,
+          "bottom": 945.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1461.296875,
+          "bottom": 1505.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 1005.296875,
+          "bottom": 1049.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-003",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-B:b-003",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "T3-invalid-and-new-member-no-widening",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 0
+        },
+        "internal": [],
+        "focus": "BODY",
+        "focusRect": {
+          "left": 0,
+          "right": 1425,
+          "top": 0,
+          "bottom": 1873.296875,
+          "width": 1425,
+          "height": 1873.296875
+        },
+        "focusVisible": false,
+        "focusUnoccluded": false,
+        "focusOutline": "none",
+        "count": "25 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 1223.296875,
+          "bottom": 1247.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1784.296875,
+          "bottom": 1828.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 1307.296875,
+          "bottom": 1351.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-003",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-B:b-003",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "T3-explicit-removal-exact-M2",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 388
+        },
+        "internal": [],
+        "focus": "endpoint-search",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 49.296875,
+          "bottom": 93.296875,
+          "width": 638,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "23 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 515.890625,
+          "bottom": 539.890625,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1055.890625,
+          "bottom": 1099.890625,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 599.890625,
+          "bottom": 643.890625,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "completed",
+      "state": {
+        "view": "overview",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [],
+        "focus": "a02-mixed",
+        "focusRect": {
+          "left": 737.5,
+          "right": 854.3125,
+          "top": 595.59375,
+          "bottom": 639.59375,
+          "width": 116.8125,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "0 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": null,
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "outer_harness_summary": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.89",
+      "revision": "@1de57fa19722fa6d6841d4f596c394d015580656",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "guard_events": [],
+    "blocked_page_requests": 0,
+    "page_errors": 0
+  }
+}

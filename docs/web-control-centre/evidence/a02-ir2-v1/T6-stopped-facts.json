@@ -1,0 +1,3216 @@
+{
+  "scope": "T6 candidate3 extension only; original exercise already complete",
+  "checks": [
+    {
+      "name": "t6-scope-320:names44pageOverflow",
+      "passed": true
+    },
+    {
+      "name": "t6-scope-320:noInternalHorizontalOverflow",
+      "passed": true
+    },
+    {
+      "name": "scope-accessible-meaningful-320",
+      "passed": false
+    }
+  ],
+  "accessibility": [
+    {
+      "label": "t6-scope-320",
+      "nodes": [
+        {
+          "role": "RootWebArea",
+          "name": "Nexus \u00b7 Local management",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "link",
+          "name": "Skip to content",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "banner",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "main",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Skip to content",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Nexus",
+          "properties": []
+        },
+        {
+          "role": "navigation",
+          "name": "Management views",
+          "properties": []
+        },
+        {
+          "role": "checkbox",
+          "name": "Advanced",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Local management",
+          "properties": []
+        },
+        {
+          "role": "status",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Skip to content",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Nexus",
+          "properties": []
+        },
+        {
+          "role": "link",
+          "name": "Control",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "link",
+          "name": "Service status",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Local management",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Desired configuration saved. No runtime apply or connectivity verification has occurred.",
+          "properties": []
+        },
+        {
+          "role": "button",
+          "name": "Refresh evidence",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "name": "Sign out",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "region",
+          "name": "Control",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Control",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Service status",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Desired configuration saved. No ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "runtime apply or connectivity ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "verification has occurred.",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Refresh evidence",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Sign out",
+          "properties": []
+        },
+        {
+          "role": "region",
+          "name": "Configure service",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Control",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Service status",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Refresh evidence",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Sign out",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "heading",
+          "name": "Configure service",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "form",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "button",
+          "name": "Back to Control",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Configure service",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Choose endpoints first, then review the local listener. No automatic selection or activation.",
+          "properties": []
+        },
+        {
+          "role": "group",
+          "name": "1 \u00b7 Choose endpoints",
+          "properties": []
+        },
+        {
+          "role": "group",
+          "name": "2 \u00b7 Local listener",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "name": "Save configuration",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Back to Control",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Configure service",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Choose endpoints first, then review ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "the local listener. No automatic ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "selection or activation.",
+          "properties": []
+        },
+        {
+          "role": "Legend",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "LabelText",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "searchbox",
+          "name": "Search locations or endpoints",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "group",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "status",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "button",
+          "name": "Import a VPN profile",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "button",
+          "name": "VPN library & accounts",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "region",
+          "name": "Available endpoint profiles",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "heading",
+          "name": "71 endpoints selected",
+          "properties": []
+        },
+        {
+          "role": "group",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "button",
+          "name": "Review and save",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "Legend",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "LabelText",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "textbox",
+          "name": "Service name / stable identity",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "LabelText",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "spinbutton",
+          "name": "Local proxy port",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "heading",
+          "name": "3 \u00b7 Review and save",
+          "properties": []
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Save configuration",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Cancel",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Back to Control",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "1 \u00b7 Choose endpoints",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Search locations or endpoints",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Selection scope and eligibility",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "focused",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "expanded",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": false
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Profile inventory inspected for desired configuration only. Connectivity is unverified.",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Import a VPN profile",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "VPN library & accounts",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "71 endpoints selected",
+          "properties": []
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Review exact selection",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "expanded",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": false
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Review and save",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "2 \u00b7 Local listener",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Service name / stable identity",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Unique among saved services. Use letters, digits, dots, underscores, colons or hyphens. An existing identity is preserved when editing.",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Local proxy port",
+          "properties": []
+        },
+        {
+          "role": "generic",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Suggested from saved configuration only, not an operating-system availability check. The management port is excluded.",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "3 \u00b7 Review and save",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "a02-mixed \u00b7 local port 18082 \u00b7 71 explicit members. Save only; no runtime apply or verification.",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Save configuration",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Cancel",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "1 \u00b7 Choose endpoints",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Search locations or endpoints",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Selection scope and eligibility",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Profile inventory inspected for desired ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "configuration only. Connectivity is ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "unverified.",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Import a VPN profile",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "VPN library & accounts",
+          "properties": []
+        },
+        {
+          "role": "LabelText",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "button",
+          "name": "Expand R-A",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "expanded",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": false
+              }
+            }
+          ]
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "LabelText",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "button",
+          "name": "Expand R-B",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "expanded",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": false
+              }
+            }
+          ]
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "LabelText",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "button",
+          "name": "Expand R-C",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "expanded",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": false
+              }
+            }
+          ]
+        },
+        {
+          "role": "paragraph",
+          "name": "",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "71 endpoints selected",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Review exact selection",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Review and save",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "2 \u00b7 Local listener",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Service name / stable identity",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "a02-mixed",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Unique among saved services. Use ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "letters, digits, dots, underscores, ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "colons or hyphens. An existing identity ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "is preserved when editing.",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Local proxy port",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "18082",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Suggested from saved configuration ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "only, not an operating-system ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "availability check. The management ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "port is excluded.",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "3 \u00b7 Review and save",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "a02-mixed \u00b7 local port 18082 \u00b7 71 ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "explicit members. Save only; no ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "runtime apply or verification.",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Selection scope and eligibility",
+          "properties": []
+        },
+        {
+          "role": "checkbox",
+          "name": "Select entire location R-A (72 profiles)",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Select entire location R-A (72 profiles)",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Expand",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "70 selected of 72 eligible for desired configuration",
+          "properties": []
+        },
+        {
+          "role": "checkbox",
+          "name": "Select entire location R-B (71 profiles)",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Select entire location R-B (71 profiles)",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Expand",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "0 selected of 71 eligible for desired configuration",
+          "properties": []
+        },
+        {
+          "role": "checkbox",
+          "name": "Select entire location R-C (72 profiles)",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "role": "StaticText",
+          "name": "Select entire location R-C (72 profiles)",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "Expand",
+          "properties": []
+        },
+        {
+          "role": "StaticText",
+          "name": "1 selected of 72 eligible for desired configuration",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Review exact selection",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "a02-mixed",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "18082",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Select entire ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "location R-A ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "(72 profiles)",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Expand",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "70 selected of 72 eligible for desired ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "configuration",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Select entire ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "location R-B ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "(71 profiles)",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Expand",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "0 selected of 71 eligible for desired ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "configuration",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Select entire ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "location R-C ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "(72 profiles)",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "Expand",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "1 selected of 72 eligible for desired ",
+          "properties": []
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "configuration",
+          "properties": []
+        }
+      ]
+    }
+  ],
+  "zoom200": "NOT_RUN",
+  "status": "CRITICAL_COUNTEREXAMPLE",
+  "served7_before": {
+    "/": "eb36fe68a1e9f1347c8dd89698e8232608f7a4befeb3df77aef8f2367b9f0078",
+    "/app.js": "f652b3679b6e43c72ebb75db6b4a609a0cae0b935b664b1903828f3a43a4bb9e",
+    "/style.css": "72947da3fe70638c61ee333530167f63b263ed01f637215582c4b11ca384630b",
+    "/components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "/tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+    "/icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "/nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  "expected_selected": [
+    "R-A:MiXeD-a-004",
+    "R-A:a-001",
+    "R-A:a-005",
+    "R-A:a-006",
+    "R-A:a-007",
+    "R-A:a-008",
+    "R-A:a-009",
+    "R-A:a-010",
+    "R-A:a-011",
+    "R-A:a-012",
+    "R-A:a-013",
+    "R-A:a-014",
+    "R-A:a-015",
+    "R-A:a-016",
+    "R-A:a-017",
+    "R-A:a-018",
+    "R-A:a-019",
+    "R-A:a-020",
+    "R-A:a-021",
+    "R-A:a-022",
+    "R-A:a-023",
+    "R-A:a-024",
+    "R-A:a-025",
+    "R-A:a-026",
+    "R-A:a-027",
+    "R-A:a-028",
+    "R-A:a-029",
+    "R-A:a-030",
+    "R-A:a-031",
+    "R-A:a-032",
+    "R-A:a-033",
+    "R-A:a-034",
+    "R-A:a-035",
+    "R-A:a-036",
+    "R-A:a-037",
+    "R-A:a-038",
+    "R-A:a-039",
+    "R-A:a-040",
+    "R-A:a-041",
+    "R-A:a-042",
+    "R-A:a-043",
+    "R-A:a-044",
+    "R-A:a-045",
+    "R-A:a-046",
+    "R-A:a-047",
+    "R-A:a-048",
+    "R-A:a-049",
+    "R-A:a-050",
+    "R-A:a-051",
+    "R-A:a-052",
+    "R-A:a-053",
+    "R-A:a-054",
+    "R-A:a-055",
+    "R-A:a-056",
+    "R-A:a-057",
+    "R-A:a-058",
+    "R-A:a-059",
+    "R-A:a-060",
+    "R-A:a-061",
+    "R-A:a-062",
+    "R-A:a-063",
+    "R-A:a-064",
+    "R-A:a-065",
+    "R-A:a-066",
+    "R-A:a-067",
+    "R-A:a-068",
+    "R-A:a-069",
+    "R-A:a-070",
+    "R-A:a-071",
+    "R-A:a-072",
+    "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "exception_type": "CriticalCounterexample",
+  "exception": "T6:scope-accessible-meaningful-320",
+  "served7_after": "NOT_RUN",
+  "trace": [
+    {
+      "action": "before_setup_focus_scroll:button[data-service-id=\"a02-mixed\"]",
+      "state": {
+        "view": "overview",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [],
+        "focus": "a02-mixed",
+        "focusRect": {
+          "left": 737.5,
+          "right": 854.3125,
+          "top": 595.59375,
+          "bottom": 639.59375,
+          "width": 116.8125,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "0 endpoints selected",
+        "countRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "saveRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "reviewRect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": null,
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "native_Enter_after_setup:button[data-service-id=\"a02-mixed\"]",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [],
+        "focus": "editor-title",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 163,
+          "bottom": 187.296875,
+          "width": 638,
+          "height": 24.296875
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "71 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 849.296875,
+          "bottom": 873.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1389.296875,
+          "bottom": 1433.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 933.296875,
+          "bottom": 977.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-A:a-025",
+            "R-A:a-026",
+            "R-A:a-027",
+            "R-A:a-028",
+            "R-A:a-029",
+            "R-A:a-030",
+            "R-A:a-031",
+            "R-A:a-032",
+            "R-A:a-033",
+            "R-A:a-034",
+            "R-A:a-035",
+            "R-A:a-036",
+            "R-A:a-037",
+            "R-A:a-038",
+            "R-A:a-039",
+            "R-A:a-040",
+            "R-A:a-041",
+            "R-A:a-042",
+            "R-A:a-043",
+            "R-A:a-044",
+            "R-A:a-045",
+            "R-A:a-046",
+            "R-A:a-047",
+            "R-A:a-048",
+            "R-A:a-049",
+            "R-A:a-050",
+            "R-A:a-051",
+            "R-A:a-052",
+            "R-A:a-053",
+            "R-A:a-054",
+            "R-A:a-055",
+            "R-A:a-056",
+            "R-A:a-057",
+            "R-A:a-058",
+            "R-A:a-059",
+            "R-A:a-060",
+            "R-A:a-061",
+            "R-A:a-062",
+            "R-A:a-063",
+            "R-A:a-064",
+            "R-A:a-065",
+            "R-A:a-066",
+            "R-A:a-067",
+            "R-A:a-068",
+            "R-A:a-069",
+            "R-A:a-070",
+            "R-A:a-071",
+            "R-A:a-072",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "T6-initial",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [],
+        "focus": "editor-title",
+        "focusRect": {
+          "left": 393.5,
+          "right": 1031.5,
+          "top": 163,
+          "bottom": 187.296875,
+          "width": 638,
+          "height": 24.296875
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "71 endpoints selected",
+        "countRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 849.296875,
+          "bottom": 873.296875,
+          "width": 612,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 393.5,
+          "right": 538.65625,
+          "top": 1389.296875,
+          "bottom": 1433.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 406.5,
+          "right": 1018.5,
+          "top": 933.296875,
+          "bottom": 977.296875,
+          "width": 612,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-A:a-025",
+            "R-A:a-026",
+            "R-A:a-027",
+            "R-A:a-028",
+            "R-A:a-029",
+            "R-A:a-030",
+            "R-A:a-031",
+            "R-A:a-032",
+            "R-A:a-033",
+            "R-A:a-034",
+            "R-A:a-035",
+            "R-A:a-036",
+            "R-A:a-037",
+            "R-A:a-038",
+            "R-A:a-039",
+            "R-A:a-040",
+            "R-A:a-041",
+            "R-A:a-042",
+            "R-A:a-043",
+            "R-A:a-044",
+            "R-A:a-045",
+            "R-A:a-046",
+            "R-A:a-047",
+            "R-A:a-048",
+            "R-A:a-049",
+            "R-A:a-050",
+            "R-A:a-051",
+            "R-A:a-052",
+            "R-A:a-053",
+            "R-A:a-054",
+            "R-A:a-055",
+            "R-A:a-056",
+            "R-A:a-057",
+            "R-A:a-058",
+            "R-A:a-059",
+            "R-A:a-060",
+            "R-A:a-061",
+            "R-A:a-062",
+            "R-A:a-063",
+            "R-A:a-064",
+            "R-A:a-065",
+            "R-A:a-066",
+            "R-A:a-067",
+            "R-A:a-068",
+            "R-A:a-069",
+            "R-A:a-070",
+            "R-A:a-071",
+            "R-A:a-072",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "before_setup_focus_scroll:#service-form details:has(#selection-help) > summary",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 144
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "editor-title",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 305,
+          "bottom": 329.296875,
+          "width": 239,
+          "height": 24.296875
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "71 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1141.296875,
+          "bottom": 1165.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1807.296875,
+          "bottom": 1851.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1225.296875,
+          "bottom": 1269.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-A:a-025",
+            "R-A:a-026",
+            "R-A:a-027",
+            "R-A:a-028",
+            "R-A:a-029",
+            "R-A:a-030",
+            "R-A:a-031",
+            "R-A:a-032",
+            "R-A:a-033",
+            "R-A:a-034",
+            "R-A:a-035",
+            "R-A:a-036",
+            "R-A:a-037",
+            "R-A:a-038",
+            "R-A:a-039",
+            "R-A:a-040",
+            "R-A:a-041",
+            "R-A:a-042",
+            "R-A:a-043",
+            "R-A:a-044",
+            "R-A:a-045",
+            "R-A:a-046",
+            "R-A:a-047",
+            "R-A:a-048",
+            "R-A:a-049",
+            "R-A:a-050",
+            "R-A:a-051",
+            "R-A:a-052",
+            "R-A:a-053",
+            "R-A:a-054",
+            "R-A:a-055",
+            "R-A:a-056",
+            "R-A:a-057",
+            "R-A:a-058",
+            "R-A:a-059",
+            "R-A:a-060",
+            "R-A:a-061",
+            "R-A:a-062",
+            "R-A:a-063",
+            "R-A:a-064",
+            "R-A:a-065",
+            "R-A:a-066",
+            "R-A:a-067",
+            "R-A:a-068",
+            "R-A:a-069",
+            "R-A:a-070",
+            "R-A:a-071",
+            "R-A:a-072",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "native_Enter_after_setup:#service-form details:has(#selection-help) > summary",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 303
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "SUMMARY",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "71 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 982.296875,
+          "bottom": 1006.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1648.296875,
+          "bottom": 1692.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1066.296875,
+          "bottom": 1110.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-A:a-025",
+            "R-A:a-026",
+            "R-A:a-027",
+            "R-A:a-028",
+            "R-A:a-029",
+            "R-A:a-030",
+            "R-A:a-031",
+            "R-A:a-032",
+            "R-A:a-033",
+            "R-A:a-034",
+            "R-A:a-035",
+            "R-A:a-036",
+            "R-A:a-037",
+            "R-A:a-038",
+            "R-A:a-039",
+            "R-A:a-040",
+            "R-A:a-041",
+            "R-A:a-042",
+            "R-A:a-043",
+            "R-A:a-044",
+            "R-A:a-045",
+            "R-A:a-046",
+            "R-A:a-047",
+            "R-A:a-048",
+            "R-A:a-049",
+            "R-A:a-050",
+            "R-A:a-051",
+            "R-A:a-052",
+            "R-A:a-053",
+            "R-A:a-054",
+            "R-A:a-055",
+            "R-A:a-056",
+            "R-A:a-057",
+            "R-A:a-058",
+            "R-A:a-059",
+            "R-A:a-060",
+            "R-A:a-061",
+            "R-A:a-062",
+            "R-A:a-063",
+            "R-A:a-064",
+            "R-A:a-065",
+            "R-A:a-066",
+            "R-A:a-067",
+            "R-A:a-068",
+            "R-A:a-069",
+            "R-A:a-070",
+            "R-A:a-071",
+            "R-A:a-072",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "action": "t6-scope-320",
+      "state": {
+        "view": "editor",
+        "libraryTask": "overview",
+        "viewport": {
+          "width": 320,
+          "height": 800,
+          "dpr": 1
+        },
+        "window": {
+          "x": 0,
+          "y": 303
+        },
+        "internal": [
+          {
+            "id": "endpoints",
+            "tag": "DIV",
+            "top": 0,
+            "height": 320,
+            "total": 430
+          }
+        ],
+        "focus": "SUMMARY",
+        "focusRect": {
+          "left": 33,
+          "right": 272,
+          "top": 378.296875,
+          "bottom": 422.296875,
+          "width": 239,
+          "height": 44
+        },
+        "focusVisible": true,
+        "focusUnoccluded": true,
+        "focusOutline": "solid",
+        "count": "71 endpoints selected",
+        "countRect": {
+          "left": 46,
+          "right": 259,
+          "top": 982.296875,
+          "bottom": 1006.296875,
+          "width": 213,
+          "height": 24
+        },
+        "saveRect": {
+          "left": 33,
+          "right": 178.15625,
+          "top": 1648.296875,
+          "bottom": 1692.296875,
+          "width": 145.15625,
+          "height": 44
+        },
+        "reviewRect": {
+          "left": 46,
+          "right": 259,
+          "top": 1066.296875,
+          "bottom": 1110.296875,
+          "width": 213,
+          "height": 44
+        },
+        "submits": [
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          },
+          {
+            "form": "service-form",
+            "submitter": "save",
+            "trusted": true
+          }
+        ],
+        "draft": {
+          "selected": [
+            "R-A:MiXeD-a-004",
+            "R-A:a-001",
+            "R-A:a-005",
+            "R-A:a-006",
+            "R-A:a-007",
+            "R-A:a-008",
+            "R-A:a-009",
+            "R-A:a-010",
+            "R-A:a-011",
+            "R-A:a-012",
+            "R-A:a-013",
+            "R-A:a-014",
+            "R-A:a-015",
+            "R-A:a-016",
+            "R-A:a-017",
+            "R-A:a-018",
+            "R-A:a-019",
+            "R-A:a-020",
+            "R-A:a-021",
+            "R-A:a-022",
+            "R-A:a-023",
+            "R-A:a-024",
+            "R-A:a-025",
+            "R-A:a-026",
+            "R-A:a-027",
+            "R-A:a-028",
+            "R-A:a-029",
+            "R-A:a-030",
+            "R-A:a-031",
+            "R-A:a-032",
+            "R-A:a-033",
+            "R-A:a-034",
+            "R-A:a-035",
+            "R-A:a-036",
+            "R-A:a-037",
+            "R-A:a-038",
+            "R-A:a-039",
+            "R-A:a-040",
+            "R-A:a-041",
+            "R-A:a-042",
+            "R-A:a-043",
+            "R-A:a-044",
+            "R-A:a-045",
+            "R-A:a-046",
+            "R-A:a-047",
+            "R-A:a-048",
+            "R-A:a-049",
+            "R-A:a-050",
+            "R-A:a-051",
+            "R-A:a-052",
+            "R-A:a-053",
+            "R-A:a-054",
+            "R-A:a-055",
+            "R-A:a-056",
+            "R-A:a-057",
+            "R-A:a-058",
+            "R-A:a-059",
+            "R-A:a-060",
+            "R-A:a-061",
+            "R-A:a-062",
+            "R-A:a-063",
+            "R-A:a-064",
+            "R-A:a-065",
+            "R-A:a-066",
+            "R-A:a-067",
+            "R-A:a-068",
+            "R-A:a-069",
+            "R-A:a-070",
+            "R-A:a-071",
+            "R-A:a-072",
+            "R-C:LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+          ],
+          "values": {
+            "service_id": "a02-mixed",
+            "port": "18082",
+            "region": "*"
+          },
+          "baseFrozen": true
+        },
+        "http": [
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "POST",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/services",
+            "method": "PUT",
+            "status": 200,
+            "desired_only": true
+          },
+          {
+            "path": "/api/inventory",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/configuration",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/status",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/service-control",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/api/accounts",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/app.js",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/style.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/components.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/tokens.css",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/icons.svg",
+            "method": "GET",
+            "status": 200
+          },
+          {
+            "path": "/nexus-mark.svg",
+            "method": "GET",
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "raw_artifact_sha256": "906e48049b0015bfa49fb566d36b1382ba8f8c18dc8cb2692a047023e407f353",
+  "accessibility_boundary": "nonignored roles/names/selected properties only; AX descriptions NOT_CAPTURED"
+}

@@ -1,0 +1,16 @@
+{
+  "packet_sha256": "fdc950033f7fb02c87fb10ebf0e5f44c3d3b6154abd1b88b9769879389323bbb",
+  "previous_parent_locator": "docs/web-control-centre/evidence/a02-ir1-v3",
+  "original_baselines": "42/42;42/42;accounts29/30 NOT_RERUN",
+  "old_candidate": "27/28 strict0.296875pxfullrect failure retained; old served7after NOT_RUN",
+  "controls": "12 negative +17 missing-field rejections historical NOT_RERUN",
+  "preserved_seals": {
+    "freeze-manifest.json": "757201b805b90a37956a45f1fd9f8fef3b8b43fa30ce261654667b48811616d5",
+    "adapter-seal-v2.json": "2d072ed2ebee47b8173883765d6f31df713968f44655b14c128a91ad1748f110",
+    "acquisition-seal-v3.json": "1b13be843109a4e80a4cf62f0d1ca28a4dee9269aff4f9f565f97962c09b8b0e",
+    "fixture-path-seal-v3.json": "e0d7c95c086348b86e1613406d6922b7aa65f8ffd267424eb96051d7ccba7f26",
+    "ACQUISITION-CORRECTION-v3.md": "48d6ce0e0b6771146d711a351b862f282be4fba9163629e0d5630adef15d6e76",
+    "FIXTURE-PATH-v3.md": "93f2e9eef2064cad791344371531cd677ed10b0f2ed10dfec2c6736c763f72b4",
+    "review-seal-v3.json": "ded6f8305eea90f0c3fe2b9647f8765215ce919698ea91e41fcdb015ffd1990e"
+  }
+}
