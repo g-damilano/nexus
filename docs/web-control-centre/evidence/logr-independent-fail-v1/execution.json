@@ -1,0 +1,33 @@
+{
+  "command": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_connection_executor.py::test_connection_executor_dry_run_returns_structure",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_connection_executor.py::test_connection_executor_non_dry_run_uses_credentials",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_runtime_log_source.py::test_real_retry_projection_and_legacy_noninterference[True]",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_runtime_log_source.py::test_observer_failure_during_real_retry_no_raw_fallback[projection]",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks",
+    "-q",
+    "-x",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\logr-independent-v1\\private\\cache",
+    "-p",
+    "loguru",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup"
+  ],
+  "cwd": "G:\\NexusQualification\\logr-independent-v1\\input",
+  "environment_overrides": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\logr-independent-v1\\private\\local",
+    "TEMP": "G:\\NexusQualification\\logr-independent-v1\\private\\temp",
+    "TMP": "G:\\NexusQualification\\logr-independent-v1\\private\\temp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOGR_FACTS": "G:\\NexusQualification\\logr-independent-v1\\facts.json"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": 9.031000000002678
+}

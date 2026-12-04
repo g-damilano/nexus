@@ -1,0 +1,30 @@
+{
+  "owner": "9cc6cf4dd4f87506b79ffc36b3f5d62d4a7b5d67",
+  "base": "6bc96d67a04c45357b69531ff2c3a9d8807d2ea4",
+  "old_count": 93,
+  "current_count": 94,
+  "old93_blob_ids_unchanged": true,
+  "exact_source_mirror_tree_equal": true,
+  "sole_addition": "observability/runtime_logs.py",
+  "inventory_extension_sha256": "b39957c53edb6f7d9082b7efdd55da720fd71739f9de0345478a32314458051d",
+  "immutable_old_authority_sha256": "4af142400038583119fe951431078a40594758b38068bade3d03b5e82d68442e",
+  "loguru_version": "0.8.0",
+  "python_executable": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+  "source_and_test_pins": {
+    "G:\\NexusQualification\\logr-independent-v1\\input\\src\\nexus\\observability\\runtime_logs.py": "b2082aef54a5d324997da97f30f6095c60bd96039c593c953a7a23f11c9682f8",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\nexus\\observability\\runtime_logs.py": "b2082aef54a5d324997da97f30f6095c60bd96039c593c953a7a23f11c9682f8",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\src\\nexus\\utilities\\logger.py": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\src\\nexus\\executors\\connection_executor.py": "ee85d3b11421b46176532ba47d1555b6028ab48466bb46d7b9c9632416e20019",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\src\\nexus\\executors\\base_executor.py": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_runtime_log_source.py": "0286514908575787223cdeac0f2a1e9b5a49d56d102a900550a4c89199678cb9",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_connection_executor.py": "d8caffc774d8e18aceb407743b35c9bce4b9a3cbcd7bb3e1374b9805df604403",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\tests\\test_independent_preformat.py": "9c8d16821d8bd6466d690891ca07e1bf80c021ef1cc974a09c1b8f74cc0ab86b",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\scripts\\safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "G:\\NexusQualification\\logr-independent-v1\\input\\scripts\\egress_diagnostic_test_cleanup.py": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\__init__.py": "b04ada6775aa65721da60275ac7f599d5c16a7c1c61b56e5f8c2419fe2172248",
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\_logger.py": "62bb8c5caa9bf0222a4ea61169dfe9fea9bb341cbe98c5e4a1885298fc0d6b60",
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\_handler.py": "a9147c82ff9873652b8444b889025e2198caa7a098d12fb8862c5547545b63f4",
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\_better_exceptions.py": "9a789f67ca4c1b3a94c7e503329bcc6b5da4a76b495a63fed4d2d77c18fb1a82",
+    "F:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\_recattrs.py": "a9238e94aa0c81919a62298e7e5eb8138af936ef2aac60466ae4d7bae0f53d9e"
+  }
+}

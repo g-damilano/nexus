@@ -1,0 +1,49 @@
+{
+  "stage": "pure",
+  "command": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[missing_exception]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[attached_exception]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[hostile_key]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[extra_key]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[extra_oversize]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[record_oversize]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[timezone]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_rejects_before_any_reflection[not_record]",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_filter_does_not_mutate_or_double_count",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_threaded_filter_delivery_attach_close_owns_only_its_handle",
+    "-q",
+    "-x",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\logr-independent-v2\\private\\pure\\cache",
+    "-p",
+    "loguru",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup"
+  ],
+  "cwd": "G:\\NexusQualification\\logr-independent-v2\\input",
+  "environment_overrides": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\logr-independent-v2\\private\\pure\\local",
+    "TEMP": "G:\\NexusQualification\\logr-independent-v2\\private\\pure\\temp",
+    "TMP": "G:\\NexusQualification\\logr-independent-v2\\private\\pure\\temp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOGR_FACTS": "G:\\NexusQualification\\logr-independent-v2\\pure-facts.json"
+  },
+  "exit_code": 0,
+  "outer_elapsed_seconds": 3.5319999999919673,
+  "summary": [
+    "Packaged imports: <repo>/src/nexus; offline guard active",
+    "10 passed in 1.60s",
+    "Offline guard blocked events: []"
+  ],
+  "outer_diagnostics": {
+    "loguru_error_headers": 0,
+    "closed_stream_errors": 0
+  },
+  "accepted_execution": true
+}

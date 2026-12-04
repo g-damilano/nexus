@@ -1,0 +1,82 @@
+{
+  "order": [
+    "first",
+    "matching",
+    "pure",
+    "retry",
+    "filter_failure"
+  ],
+  "groups": {
+    "first": [
+      [
+        "test_independent_preformat.py",
+        "test_foreign_exception_no_additional_format_callbacks"
+      ]
+    ],
+    "matching": [
+      [
+        "test_runtime_log_prefilter.py",
+        "test_matching_exception_rejected_before_format"
+      ]
+    ],
+    "pure": [
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[missing_exception]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[attached_exception]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[hostile_key]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[extra_key]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[extra_oversize]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[record_oversize]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[timezone]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_rejects_before_any_reflection[not_record]"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_does_not_mutate_or_double_count"
+      ],
+      [
+        "test_runtime_log_prefilter.py",
+        "test_threaded_filter_delivery_attach_close_owns_only_its_handle"
+      ]
+    ],
+    "retry": [
+      [
+        "test_runtime_log_source.py",
+        "test_real_retry_projection_and_legacy_noninterference[True]"
+      ]
+    ],
+    "filter_failure": [
+      [
+        "test_runtime_log_prefilter.py",
+        "test_filter_failure_contained_before_real_retry"
+      ]
+    ]
+  },
+  "separate_process_per_group": true,
+  "unchanged_original_first": true,
+  "stop": "nonzero exit, missing guard result, new outer Loguru/closed-stream diagnostic",
+  "shipping": "NOT_RUN / known owner fixture HOLD",
+  "input_manifest_sha256": "f8dfb93697c23729921615715e78eba34b2f7a19aabc3e0a6c7699e9d86dbfe7"
+}

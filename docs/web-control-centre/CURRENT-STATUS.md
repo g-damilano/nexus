@@ -9,6 +9,13 @@ existing-engine candidate and independent raw-LF guard scope are qualified in
 [DEP-B](compose-artifact-integrated-20261204.md), separately from application code.
 Historical failures and scoped results remain in the linked receipts.
 
+LOG-R adds one explicitly attached runtime retry-log source, now94 paired package
+members with the old93 unchanged. [Integration and retained counterexample](runtime-log-source-integrated-20261204.md):
+independent source14 passes; isolated installed producer nodes pass after measured
+fixture-lifetime recovery, independently evidence-reviewed. LOG-R PASS_SCOPED;
+remote publication/readback is the remaining custody step. No API,
+viewer, default logging activation or full D02 acceptance.
+
 | Stage | Current status |
 |---|---|
 | 00–05 | Qualified in recorded scopes, including blocker composition. A02 presentation-only improvements are integrated without the held viewer; combined installed editor45/45 and native216/216, accounts30/30 and native46/46 pass as separate fact cohorts. |
@@ -49,7 +56,8 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Continue a distinct remaining gap: approved runtime-log source, protected
+1. After LOG-R publication/readback, continue a distinct remaining gap:
+   runtime-log caller integration, protected
    operator handoff, acquisition/trust or version-bound lifecycle. DEP-B fresh
    startup stays closed; do not rebuild/replay it without invalidated evidence.
 2. Qualify remaining zoom/accessibility/security/final coherent regression and

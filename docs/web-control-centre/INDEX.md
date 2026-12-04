@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**LOG-R PASS_SCOPED; exact remote publication/readback required:**
+[bounded runtime retry source, installed fixture recovery and retained failures](runtime-log-source-integrated-20261204.md).
+Independent source14 passes; producer isolated shipping is independently
+evidence-reviewed, not independently replayed. No default attachment, API or
+viewer delivery; full D02 remains open.
+
 **DEP-B source-free current candidate PASS_SCOPED:**
 [integrated artifact, protected-browser evidence and independent raw-LF guard review](compose-artifact-integrated-20261204.md).
 Actual bundle entry outside checkout reaches stopped exact binding, health200/

@@ -1,0 +1,40 @@
+{
+  "stage": "retry",
+  "command": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_source.py::test_real_retry_projection_and_legacy_noninterference[True]",
+    "-q",
+    "-x",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\logr-independent-v2\\private\\retry\\cache",
+    "-p",
+    "loguru",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup"
+  ],
+  "cwd": "G:\\NexusQualification\\logr-independent-v2\\input",
+  "environment_overrides": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\logr-independent-v2\\private\\retry\\local",
+    "TEMP": "G:\\NexusQualification\\logr-independent-v2\\private\\retry\\temp",
+    "TMP": "G:\\NexusQualification\\logr-independent-v2\\private\\retry\\temp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOGR_FACTS": "G:\\NexusQualification\\logr-independent-v2\\retry-facts.json"
+  },
+  "exit_code": 0,
+  "outer_elapsed_seconds": 8.34299999999348,
+  "summary": [
+    "Packaged imports: <repo>/src/nexus; offline guard active",
+    "1 passed in 6.59s",
+    "Offline guard blocked events: []"
+  ],
+  "outer_diagnostics": {
+    "loguru_error_headers": 0,
+    "closed_stream_errors": 0
+  },
+  "accepted_execution": true
+}

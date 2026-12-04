@@ -1,0 +1,40 @@
+{
+  "stage": "matching",
+  "command": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\logr-independent-v2\\input\\tests\\test_runtime_log_prefilter.py::test_matching_exception_rejected_before_format",
+    "-q",
+    "-x",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\logr-independent-v2\\private\\matching\\cache",
+    "-p",
+    "loguru",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup"
+  ],
+  "cwd": "G:\\NexusQualification\\logr-independent-v2\\input",
+  "environment_overrides": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\logr-independent-v2\\private\\matching\\local",
+    "TEMP": "G:\\NexusQualification\\logr-independent-v2\\private\\matching\\temp",
+    "TMP": "G:\\NexusQualification\\logr-independent-v2\\private\\matching\\temp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOGR_FACTS": "G:\\NexusQualification\\logr-independent-v2\\matching-facts.json"
+  },
+  "exit_code": 0,
+  "outer_elapsed_seconds": 4.6560000000026776,
+  "summary": [
+    "Packaged imports: <repo>/src/nexus; offline guard active",
+    "1 passed in 2.08s",
+    "Offline guard blocked events: []"
+  ],
+  "outer_diagnostics": {
+    "loguru_error_headers": 0,
+    "closed_stream_errors": 0
+  },
+  "accepted_execution": true
+}
