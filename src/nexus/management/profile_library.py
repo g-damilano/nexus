@@ -1,4 +1,4 @@
-"""Single-profile browser import; no archive extraction or runtime activation.
+"""Canonical profile writer and bounded batch adapter; no archives or activation.
 
 Only the conservative static-valid subset is saved; trusted managed-auth opt-in
 also permits bare account syntax, without requiring or configuring an account.
@@ -13,6 +13,8 @@ replacement cannot exclude an external write between its final check and rename.
 """
 from __future__ import annotations
 
+import base64
+import binascii
 from dataclasses import asdict
 from hashlib import sha256
 import os
@@ -264,3 +266,140 @@ class ProfileLibrary:
                 os.close(fd)
         except OSError:
             pass
+
+
+# The batch adapter owns no writer or parser: it bounds the complete envelope
+# first, then calls the same create-only importer in explicit input order.
+MAX_BATCH_FILES = 32
+MAX_BATCH_BYTES = 2 * MAX_PROFILE_BYTES
+MAX_BATCH_REQUEST = 3 * 1024 * 1024
+_BATCH_ENCODED_ITEM = 4 * ((MAX_PROFILE_BYTES + 2) // 3)
+_BATCH_ENCODED_TOTAL = 4 * ((MAX_BATCH_BYTES + 2) // 3) + 4 * (MAX_BATCH_FILES - 1)
+_BATCH_REASON_CODES = frozenset({
+    "invalid_region", "invalid_filename", "content_must_be_bytes", "profile_too_large",
+    "invalid_expected_sha256", "profile_exists", "replacement_target_missing",
+    "profile_revision_conflict", "unsafe_destination", "linked_library_path",
+    "unsafe_library_directory", "library_directory_must_be_private", "case_alias_collision",
+    "inputs_changed_during_import", "profile_write_failed", "profile_missing", "profile_unreadable",
+    "path_outside_library", "path_escape", "linked_path", "not_regular_file", "file_too_large",
+    "file_changed_during_read", "unsafe_dependency_path", "dependency_missing",
+    "dependency_unreadable", "dependency_empty", "unsupported_encoding",
+    "unsupported_control_character", "empty_inline_block", "unsupported_inline_syntax",
+    "unsupported_directive_encoding", "unsupported_escape_syntax", "unsupported_quoting",
+    "unsafe_directive", "credential_prerequisite_unverified", "duplicate_credential_directive",
+    "unsupported_dependency_syntax", "unsupported_arguments", "unsupported_device",
+    "unsupported_protocol", "unsupported_remote", "unsupported_directive",
+    "unterminated_inline_block", "required_client_directive_missing", "certificate_key_pair_incomplete",
+})
+
+
+class ProfileBatchError(ValueError):
+    """Fixed pre-mutation envelope error, never input or exception text."""
+
+    def __init__(self, reason: str, status: int = 400):
+        super().__init__(reason)
+        self.status = status
+
+
+def _prepare_batch(body: dict) -> list[tuple[str, str, bytes, bool]]:
+    if not isinstance(body, dict) or set(body) != {"files"} or not isinstance(body["files"], list):
+        raise ProfileBatchError("invalid_batch_fields")
+    if not 1 <= len(body["files"]) <= MAX_BATCH_FILES:
+        raise ProfileBatchError("invalid_batch_count")
+    prepared = []
+    encoded_total = decoded_total = 0
+    required = {"region", "filename", "content_base64"}
+    for item in body["files"]:
+        if (
+            not isinstance(item, dict) or not required <= set(item)
+            or set(item) - (required | {"credential_mode"})
+            or not all(isinstance(item[key], str) for key in required)
+            or ("credential_mode" in item and item["credential_mode"] != "managed")
+        ):
+            raise ProfileBatchError("invalid_upload_fields")
+        encoded = item["content_base64"]
+        if len(encoded) > _BATCH_ENCODED_ITEM:
+            raise ProfileBatchError("profile_too_large", 413)
+        encoded_total += len(encoded)
+        if encoded_total > _BATCH_ENCODED_TOTAL:
+            raise ProfileBatchError("batch_too_large", 413)
+    for item in body["files"]:
+        encoded = item["content_base64"]
+        try:
+            content = base64.b64decode(encoded, validate=True)
+        except (ValueError, binascii.Error):
+            raise ProfileBatchError("invalid_base64") from None
+        if len(content) > MAX_PROFILE_BYTES:
+            raise ProfileBatchError("profile_too_large", 413)
+        decoded_total += len(content)
+        if decoded_total > MAX_BATCH_BYTES:
+            raise ProfileBatchError("batch_too_large", 413)
+        prepared.append((item["region"], item["filename"], content, "credential_mode" in item))
+    return prepared
+
+
+def _batch_row(index, result, region, filename, managed):
+    # Canonical reasons are fixed codes. Unexpected result/projection data may
+    # follow a write, so fail closed to unconfirmed without echoing any of it.
+    outcome, reasons, profile = result["outcome"], result["reasons"], result["profile"]
+    if not isinstance(reasons, list) or len(reasons) > 1 or any(
+        not isinstance(reason, str) or reason not in _BATCH_REASON_CODES for reason in reasons
+    ):
+        raise ValueError("unexpected_import_result")
+    if reasons == ["profile_write_failed"]:
+        return {"index": index, "outcome": "unconfirmed", "reasons": reasons[:], "profile": None}
+    if outcome == "imported" and not reasons and profile is not None:
+        mapped = "accepted"
+    elif outcome == "conflict" and reasons == ["profile_exists"] and profile is None:
+        mapped = "duplicate_existing"
+    elif outcome in {"validation_hold", "rejected"} and reasons:
+        mapped = "unsupported" if outcome == "validation_hold" and reasons[0].startswith("unsupported_") else "blocked"
+    else:
+        raise ValueError("unexpected_import_result")
+    safe = None
+    if profile is not None:
+        if (
+            not isinstance(profile, dict) or not _component(region, 80)
+            or not _component(filename, 128) or not filename.endswith(".ovpn")
+            or not _component(filename[:-5], 123)
+            or profile["endpoint_id"] != f"{region}:{filename[:-5]}"
+            or profile["region"] != region or profile["connectivity"] != "unverified"
+            or profile["status"] not in {"static_valid", "blocked", "missing"}
+            or (mapped == "accepted" and profile["status"] != "static_valid")
+            or profile.get("credential_requirement", "none") not in (
+                {"none", "managed_account"} if managed else {"none"})
+        ):
+            raise ValueError("unexpected_import_projection")
+        safe = {key: profile[key] for key in ("endpoint_id", "region", "status", "connectivity")}
+        if profile.get("credential_requirement") == "managed_account":
+            safe["credential_requirement"] = "managed_account"
+    return {"index": index, "outcome": mapped, "reasons": reasons[:], "profile": safe}
+
+
+def import_profile_batch(root: Path | str, body: dict) -> dict:
+    """Bounded sequential create-only adapter, not a transaction or retry API.
+
+    Complete preflight before any import. Definite holds/conflicts continue;
+    ambiguous publication or unexpected exceptions stop the suffix. No journal,
+    rollback, rename, implicit account/selection change or automatic retry.
+    """
+    prepared = _prepare_batch(body)
+    rows = []
+    uncertain = False
+    for index, (region, filename, content, managed) in enumerate(prepared):
+        if uncertain:
+            row = {"index": index, "outcome": "not_attempted",
+                   "reasons": ["prior_import_unconfirmed"], "profile": None}
+        else:
+            try:
+                result = ProfileLibrary(root, allow_managed_auth=managed).import_profile(
+                    region, filename, content, expected_sha256=None)
+                row = _batch_row(index, result, region, filename, managed)
+            except Exception:
+                row = {"index": index, "outcome": "unconfirmed",
+                       "reasons": ["profile_import_unconfirmed"], "profile": None}
+            uncertain = row["outcome"] == "unconfirmed"
+        rows.append(row)
+    return {"outcome": "unconfirmed" if uncertain else "completed",
+            "reasons": ["import_unconfirmed"] if uncertain else [], "results": rows,
+            "live_verification": "not_run", "runtime_applied": False}

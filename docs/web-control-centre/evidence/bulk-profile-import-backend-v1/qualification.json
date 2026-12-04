@@ -1,0 +1,169 @@
+{
+  "status": "BACKEND_CANDIDATE_PASS_SCOPED_L03_UI_INDEPENDENT_REVIEW_HOLD",
+  "contract_commit": "88fc1de4828b31806daa87cb09cac0d0b6e06cbd",
+  "requirements_first_commit": "6bca08044816c0c42191fe45a2bf8be688fe9b96",
+  "NO_CHANGE_baseline_commit": "6ff406294df50ab6fcce7d68545dbddbe4223bf2",
+  "published_parent": "b6f60e3bee6dc4c22a92f5160a0a69be5ce55010",
+  "route": "POST /api/profiles/batch",
+  "source_custody": {
+    "final_key_sources": {
+      "docs/web-control-centre/bulk-profile-import-v1-backend-contract.md": {
+        "blob": "e344535b42c82e85f1eb13bd2229b3a97dc45bbb",
+        "sha256": "235fb3622f8b11a853df16af8fc8b6d961b294edbd367c0d821cf45dfdb80085"
+      },
+      "nexus/management/profile_library.py": {
+        "blob": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+        "sha256": "265e5ad9c35beb22eb463d68bda50c96a5895d3c84c9857bb6a6d2f6dcfcebf2"
+      },
+      "nexus/management/server.py": {
+        "blob": "63a2ff3224ea52d985bc14442996c9e53a7684c5",
+        "sha256": "ffaa509750be3fc417d55f6d53442072b264a7566b400d494c6eb40643585016"
+      },
+      "pyproject.toml": {
+        "blob": "14c4a8fa7e41127987fccd59d0a3f1c5b593173e",
+        "sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec"
+      },
+      "scripts/safe_pytest.py": {
+        "blob": "55fd07a71d2a2cd978e1592e8d4922a4e83cd3da",
+        "sha256": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0"
+      },
+      "src/nexus/management/profile_library.py": {
+        "blob": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+        "sha256": "265e5ad9c35beb22eb463d68bda50c96a5895d3c84c9857bb6a6d2f6dcfcebf2"
+      },
+      "src/nexus/management/server.py": {
+        "blob": "63a2ff3224ea52d985bc14442996c9e53a7684c5",
+        "sha256": "ffaa509750be3fc417d55f6d53442072b264a7566b400d494c6eb40643585016"
+      },
+      "src/nexus/utilities/profile_inventory.py": {
+        "blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+        "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666"
+      },
+      "tests/test_management_profile_batch.py": {
+        "blob": "fd6e2ee8514911e87e0a6a9b9b803ddd6f8a8e97",
+        "sha256": "29067ebe4cd8d09cda11ba710acc031d430b4281b3c832c27395002738e7fce4"
+      },
+      "tests/test_management_profile_upload.py": {
+        "blob": "cf74f101825b8440bf067eaf6add310a156cf4d1",
+        "sha256": "520bec81b8f4930b2ad897e8ec2482d0f8c535aedb867a03ef12e1486daac941"
+      }
+    },
+    "failed_candidate_changed_sources": {
+      "nexus/management/profile_library.py": {
+        "blob": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+        "sha256": "265e5ad9c35beb22eb463d68bda50c96a5895d3c84c9857bb6a6d2f6dcfcebf2"
+      },
+      "nexus/management/server.py": {
+        "blob": "3aaf1336da63b12009b19401221ee79b0200c9a8",
+        "sha256": "b7f610550b665cf42309eade239f2e2d13e2d22fd0f13f152ddaa5860e20dc58"
+      },
+      "src/nexus/management/profile_library.py": {
+        "blob": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+        "sha256": "265e5ad9c35beb22eb463d68bda50c96a5895d3c84c9857bb6a6d2f6dcfcebf2"
+      },
+      "src/nexus/management/server.py": {
+        "blob": "3aaf1336da63b12009b19401221ee79b0200c9a8",
+        "sha256": "b7f610550b665cf42309eade239f2e2d13e2d22fd0f13f152ddaa5860e20dc58"
+      },
+      "tests/test_management_profile_batch.py": {
+        "blob": "df6b973def490888a0daa145bc8e43c4f0747aca",
+        "sha256": "bc1fbaf93a2e6c866e0ff901466b7ecf518117ea1f1e1c2dab619d8d01fb1b6e"
+      }
+    },
+    "final_raw_source_files": 192,
+    "raw_source_manifest_sha256": "c7de1f7e2da8c8e0eaf334594164f966a887393896675d4a58826eb10b7b7476",
+    "exact_raw_Git_pre_post": true,
+    "source_root_pairs_pre_post": 93,
+    "unchanged_entrypoint_declarations": {
+      "nexus-runtime": "nexus.runtime_service:main",
+      "nexus-config": "nexus.utilities.config_tools:main",
+      "nexus-secrets": "nexus.utilities.secret_tools:main",
+      "nexus-diagnostics": "nexus.testing_cli:main",
+      "nexus-management": "nexus.management.bootstrap:main"
+    },
+    "legacy_AST_parity": [
+      "ProfileLibrary",
+      "ProfileLibraryError",
+      "_component",
+      "_public",
+      "_result",
+      "Management",
+      "protect",
+      "upload_profile"
+    ],
+    "shared_JSON_repair": "Optional strict_constants flag defaultsFalse; only new route true. Legacy loader implementation changed but default semantics preserved,43 existing upload/body tests replayed.",
+    "failed_to_final_source_diff": {
+      "path": "first-run-to-final.diff",
+      "sha256": "efce3adfa30ef63d1b6cdbc490797f53b0da816e8aed52aee3e17c208023a694",
+      "format": "Unified zero-context diff; raw input/output source hashes retained"
+    },
+    "parser_accounts_config_runtime_app_hooks_events_entrypoints_dependencies_unchanged": true,
+    "wheel_install": "NOT_RUN_NOT_NEEDED_FOR_SOURCE_BACKEND_SCOPE"
+  },
+  "population_history": {
+    "first_run": {
+      "selected": 218,
+      "passed": 217,
+      "failed": 1,
+      "skipped": 0,
+      "warnings": 1,
+      "JUnit_seconds": 10.665,
+      "node_population_frozen_before_execution": true,
+      "guard_events": []
+    },
+    "first_failure": {
+      "scope": "First frozen218 backend run,217 passed/1 failed/0 skipped",
+      "node": "tests/test_management_profile_batch.py::test_json_refusals_before_import[{\"files\":[{\"region\":NaN,\"filename\":\"a.ovpn\",\"content_base64\":\"\"}]}]",
+      "expected": "400 rejected invalid_request_body",
+      "actual": "400 rejected invalid_upload_fields",
+      "origin": "Shared legacy JSON loader accepts NaN, field-type preflight rejects it; batch contract requires strict JSON",
+      "repair": "New-route-only strict_constants=True; shared loader optional flag defaultsFalse preserving legacy constant handling. Original failed oracle unchanged; addInfinity/-Infinity controls.",
+      "replay": "Affected new batch and original upload/body parsing only; other first-run passes retained"
+    },
+    "affected_replay": {
+      "selected": 141,
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "JUnit_seconds": 9.981,
+      "node_population_frozen_before_execution": true,
+      "guard_events": []
+    },
+    "additional_encoded_boundaries": {
+      "selected": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "JUnit_seconds": 5.235,
+      "node_population_frozen_before_execution": true,
+      "guard_events": []
+    },
+    "boundary_scope": "Three additional exact encoded-total edge controls, no production or previous test definition change; preflight reaches real decoded limit at/below encoded ceiling and rejects above before decode",
+    "retained_unaffected_first_passes": 79,
+    "named_union": 223,
+    "single_union_test_execution_claimed": false,
+    "original_NaN_oracle_weakened": false,
+    "added_infinity_controls": 2,
+    "warning": "Existing pytest_asyncio default fixture loop scope deprecation; retained",
+    "guard_self_check_exit0": true
+  },
+  "coverage": [
+    "Auth/origin/CSRF before body; exact envelope/types/opt-in; duplicate JSON/non-finite constants/media/encoding",
+    "Count1/31/32 accepted,0/33 rejected; per-file1MiB below/at/above; decoded aggregate2MiB at/above; encoded aggregate and raw3MiB below/at/above; zero import on late preflight failure",
+    "Canonical per-item path/control/reserved/case/link/dependency policy, same target without overwrite, accepted prefix retained, no account/service/key/profile widening or import events",
+    "Actual postpublication exception path, unexpected before/after-write result/exception/projection, unconfirmed fence and not-attempted suffix with exact call count",
+    "Synthetic cancellation and lost delivery after bounded synchronous imports; no rollback or retry; confirmed success retained through inventory failure",
+    "Safe response fields and five actual-response corruption canaries; current canonical reason coverage without parser expansion"
+  ],
+  "scope": "Explicit existing F: Python; exact raw-Git src/nexus imports; own external G: cache/temp/synthetic fixtures; bytecode off. Socket-free app._handle with real middleware/parser/importer and mocked payload transport; no real HTTP wire/browser/installed-wheel acceptance.",
+  "python": "3.12.10",
+  "side_effect_review": "Reviewed selected baseline tests and entire new batch test. Own synthetic tmp_path bootstrap state only; real middleware/JSON/importer with mocked request payload transport. Existing own-state ACL protection and asyncio self-wakeup socketpair only; no application bind/connect/DNS/process, browser/native inspection, Docker/VPN or operator profiles. Symlinks remain synthetic and platform skips retained.",
+  "tooling_review_native_fullmethod_human_product_holds": true,
+  "L01_L02_history_preserved": true,
+  "L03_UI_and_independent_review": "HOLD",
+  "no_management_events_or_UI_work": true,
+  "raw_private_logs_profile_credentials_method_bytes_or_test_output_fingerprints_published": false,
+  "next": "Parent independent assessment/API handoff; no UI work or integration/main index by this owner"
+}
