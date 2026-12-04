@@ -1,0 +1,29 @@
+--- a/outer-original-root-parameterized.ps1
++++ b/tests/creation_wsh_outer_v2.ps1
+@@ -1,6 +1,7 @@
+ param([Parameter(Mandatory=$true)][ValidatePattern('^G:\\')][string]$EvidenceRoot)
+ $ErrorActionPreference='Stop'
+ $p=$EvidenceRoot
++. (Join-Path $PSScriptRoot 'creation_wsh_outer_self_v2.ps1')
+ if(Test-Path -LiteralPath "$p\attempt-started.json"){throw 'one_attempt_only'}
+ $record=[ordered]@{outcome='HOLD_OUTER_OBSERVER';observer_launches=0;forced_cleanup=0}
+ $proc=$null
+@@ -15,13 +16,12 @@
+             throw 'frozen_source_mismatch_no_launch'
+         }
+     }
+-    $chain=@();$at=$PID
+-    for($n=0;$n -lt 16 -and $at -ne 0;$n++){
+-        $i=Get-CimInstance Win32_Process -Filter ("ProcessId = "+$at)
+-        if(-not $i){throw 'parent_identity_unavailable_no_launch'}
+-        $chain+=,(Identity $i);$at=$i.ParentProcessId
+-    }
++    $self=@(Get-CimInstance Win32_Process -Filter ("ProcessId = "+$PID))
++    $chain=@($self|ForEach-Object {Identity $_})
++    if(-not (Test-CreationOuterSelfV2 -OwnPid $PID -Samples $chain)){throw 'self_identity_unavailable_no_launch'}
+     $chain|ConvertTo-Json -Depth 6|Set-Content -LiteralPath "$p\observer-parents-private.json"
++    @{scope='Exact outer self only';full_ancestry=$false}|ConvertTo-Json|
++        Set-Content -LiteralPath "$p\observer-parents-scope.json"
+     @{one_attempt_authorized=$true;frozen_before_launch=$true}|ConvertTo-Json|
+         Set-Content -LiteralPath "$p\attempt-started.json"
+     $start=New-Object Diagnostics.ProcessStartInfo
