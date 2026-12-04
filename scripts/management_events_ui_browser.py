@@ -245,9 +245,18 @@ async def exercise(cdp, fixture, output):
 
         phase = "keyboard-reflow"
         await cdp.evaluate("document.getElementById('event-pause').focus()")
-        await cdp.call("Input.dispatchKeyEvent", type="keyDown", key="Enter", code="Enter", windowsVirtualKeyCode=13)
+        await cdp.settle("document.activeElement.id==='event-pause'&&!managementEvents.pending")
+        before_key = json.loads(await cdp.evaluate("""JSON.stringify({paused:managementEvents.paused,
+          pending:managementEvents.pending,visible:eventVisible(),focused:document.activeElement.id})"""))
+        (output / "keyboard-before.json").write_text(json.dumps(before_key), encoding="utf-8")
+        assert before_key == {"paused": False, "pending": False, "visible": True, "focused": "event-pause"}
+        # Use the same complete native Enter stimulus as the existing qualified
+        # composition harness, not .click() or a synthetic DOM key event.
+        await cdp.call("Input.dispatchKeyEvent", type="keyDown", key="Enter", text="\r", code="Enter", windowsVirtualKeyCode=13)
         await cdp.call("Input.dispatchKeyEvent", type="keyUp", key="Enter", code="Enter", windowsVirtualKeyCode=13)
-        assert await cdp.evaluate("managementEvents.paused&&document.activeElement.id==='event-pause'")
+        await cdp.settle("managementEvents.paused&&document.activeElement.id==='event-pause'")
+        (output / "keyboard-after.json").write_text(json.dumps(
+            {"native_enter_paused": True, "focus_retained": True}), encoding="utf-8")
         previous = controls.VIEWPORTS
         controls.VIEWPORTS = ((320, 800), (1440, 900), (1920, 1080))
         try:
