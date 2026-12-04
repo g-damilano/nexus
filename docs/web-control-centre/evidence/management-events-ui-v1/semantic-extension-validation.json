@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ONLY_POST_FUNCTIONAL_PROOF_ORACLE_EXTENSION_PASS_SCOPED",
+  "application_source_commit": "add542a888442340129d97cbb7ed1f68d2d347d9",
+  "source_qualified_A01": "532e4ae1291d1b69febe164b5fb9743796a7afe6",
+  "other_A01_app_bytes_exact_after_removing_only_signedOut_api_showAdvanced_spans_and_new_viewer_block": true,
+  "protected_16_spans_and_backend90_same": true,
+  "original_status_workspace_sha256": "e8354ddbbbba6f700f5b77107a5a8f603a6db7cc935d2765526a86ff80b56507",
+  "updated_status_workspace_sha256": "463ac964849cc8244e655ad2343a4d9c8bbb75cd4c5ca7655553e577062fc37f",
+  "same_original_definition_names": true,
+  "only_changed_definition": [
+    "test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control"
+  ],
+  "changed_oracle_provenance": "After actual UI12 proof, replaces only historical unavailable-feature assertions with truthful runtime-unavailable + bounded bound-control/backend/timer/auth/guard evidence. Same case ID; all other original definitions/decorators unchanged. No original secret/timer check relaxed.",
+  "historical_oracle_expected_failure": "candidate1 1FAIL/0.14s guard[]; retained exact file/body/hash; not skipped or all-green relabeled",
+  "source_API_populations": [
+    {
+      "name": "baseline",
+      "private_log": "G:\\NexusQualification\\management-events-ui-runtime\\baseline.log",
+      "summary": "15 passed in 0.76s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[true]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_original_baseline_false_facts_remain_collectible_not_acceptance",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_status_aggregate_reuses_bound_service_presentation_not_raw_status_health",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_contextual_status_navigation_never_sends_plan_action_or_creates_editor",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_recovery_uses_existing_controls_and_explicit_focused_native_tasks",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_candidate2_backend_and_other90_package_files_are_unchanged_and_mirrored",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_qualified_A01_control_editor_reconcile_history_function_spans_preserved",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_canonical_tokens_components_mark_icons_and_five_entrypoints_unchanged",
+          "outcome": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "pre-freeze-custody",
+      "private_log": "G:\\NexusQualification\\management-events-ui-runtime\\pre-freeze-custody.log",
+      "summary": "3 passed in 0.08s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_candidate2_backend_and_other90_package_files_are_unchanged_and_mirrored",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_qualified_A01_control_editor_reconcile_history_function_spans_preserved",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_canonical_tokens_components_mark_icons_and_five_entrypoints_unchanged",
+          "outcome": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "candidate1-historical-oracle",
+      "private_log": "G:\\NexusQualification\\management-events-ui-runtime\\candidate1-historical-oracle.log",
+      "summary": "1 failed in 0.14s",
+      "exit": 1,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_status_workspace.py::test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control",
+          "outcome": "FAILED"
+        }
+      ]
+    },
+    {
+      "name": "candidate1-api-custody",
+      "private_log": "G:\\NexusQualification\\management-events-ui-runtime\\candidate1-api-custody.log",
+      "summary": "25 passed, 1 warning in 9.96s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-missing-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-missing-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-corrupt-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-corrupt-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-read_denied-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[0-read_denied-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[../PRIVATE_ALIAS-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[../PRIVATE_ALIAS-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[PRIVATE_ALIAS-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[PRIVATE_ALIAS-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[-/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_malformed_service_filter_400_before_unavailable_context_no_echo[-/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_and_auth_reject_never_read_config_service_filter_reads_once[/api/events]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_config_failure.py::test_unfiltered_and_auth_reject_never_read_config_service_filter_reads_once[/api/events/export]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_ui_custody.py::test_candidate2_backend_and_other90_package_files_are_unchanged_and_mirrored",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_ui_custody.py::test_qualified_A01_control_editor_reconcile_history_function_spans_preserved",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate1-source\\tests\\test_management_events_ui_custody.py::test_canonical_tokens_components_mark_icons_and_five_entrypoints_unchanged",
+          "outcome": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "candidate4-custody-api-guard",
+      "private_log": "G:\\NexusQualification\\management-events-ui-runtime\\candidate4-custody-api-guard.log",
+      "summary": "4 passed in 0.10s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\candidate4-source\\tests\\test_management_events_ui_custody.py::test_candidate2_backend_and_other90_package_files_are_unchanged_and_mirrored",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate4-source\\tests\\test_management_events_ui_custody.py::test_qualified_A01_control_editor_reconcile_history_function_spans_preserved",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate4-source\\tests\\test_management_events_ui_custody.py::test_canonical_tokens_components_mark_icons_and_five_entrypoints_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\candidate4-source\\tests\\test_management_events_ui_custody.py::test_shared_api_revokes_only_captured_current_session_before_viewer_context_discard",
+          "outcome": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "post-proof-semantic-extension",
+      "private_log": "G:\\NexusQualification\\management-events-ui-runtime\\post-proof-semantic-extension.log",
+      "summary": "16 passed in 0.26s",
+      "exit": 0,
+      "guard_events": [],
+      "exact_nodes": [
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[False]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[None]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[0]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[1]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[true]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad5]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad6]",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_original_baseline_false_facts_remain_collectible_not_acceptance",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_status_aggregate_reuses_bound_service_presentation_not_raw_status_health",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_contextual_status_navigation_never_sends_plan_action_or_creates_editor",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_recovery_uses_existing_controls_and_explicit_focused_native_tasks",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_status_workspace.py::test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_candidate2_backend_and_other90_package_files_are_unchanged_and_mirrored",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_qualified_A01_control_editor_reconcile_history_function_spans_preserved",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_canonical_tokens_components_mark_icons_and_five_entrypoints_unchanged",
+          "outcome": "PASSED"
+        },
+        {
+          "node": "..\\..\\..\\..\\management-events-ui-v1\\tests\\test_management_events_ui_custody.py::test_shared_api_revokes_only_captured_current_session_before_viewer_context_discard",
+          "outcome": "PASSED"
+        }
+      ]
+    }
+  ],
+  "functional_proof": "candidate4-functional.json",
+  "application_changed_after_UI12": false,
+  "limits": [
+    "No broad/full source/installed/browser suite; actual backend22 selected config failures plus three custody cases belong to candidate1 cohort, unchanged backend proof carried only by exact hashes",
+    "Current16 source tests consist of all original12 case IDs with one explicit semantic extension plus4 custody/API-guard cases",
+    "No private config/key/history/incarnation digest or capability values/public payload hashes included; raw logs and fixture data remain G private"
+  ]
+}

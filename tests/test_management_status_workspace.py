@@ -69,8 +69,35 @@ def test_recovery_uses_existing_controls_and_explicit_focused_native_tasks():
 
 
 def test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control():
+    # Versioned A07 extension: the original unavailable-only body/hash and its
+    # actual first failure are retained. Runtime logs remain unavailable; the
+    # actual management-only viewer is now bound to qualified backend evidence.
+    from hashlib import sha256
+    import json
+
     html = (ROOT / "src/nexus/management/static/index.html").read_text(encoding="utf-8")
-    assert "Logs unavailable in this installation" in html
-    assert "Live log filters, pause/resume and redacted log export are not delivered." in html
+    assert "Runtime and process logs unavailable." in html
+    assert "not VPN health, a durable audit or continuous uptime" in html
+    assert "Memory holds at most 512 events and is lost on restart" in html
+    assert "Live log filters, pause/resume and redacted log export are not delivered." not in html
+    ids = document().ids
+    for name in ("event-pause", "event-refresh", "event-next", "event-export", "event-clear-service"):
+        tag, attrs = ids[name]
+        assert tag == "button" and attrs["type"] == "button"
+    assert ids["event-since"][1]["type"] == ids["event-until"][1]["type"] == "datetime-local"
+    assert ids["event-search"][1]["maxlength"] == "128"
+    viewer = APP[APP.index("// Management-only read state:"):APP.index('if (session) api("/api/session")')]
+    assert '"/api/events/export" : "/api/events", "GET"' in viewer
+    assert "eventVisible() && owner === session && epoch === state.epoch" in viewer
+    assert '!$("advanced-panel").hidden && !document.hidden' in viewer
+    assert "!managementEvents.paused && !managementEvents.dirty" in viewer
+    assert "setBusy(" not in viewer  # Reads cannot clear or acquire mutation fences.
+    assert "localStorage" not in viewer and "sessionStorage" not in viewer
+    assert 'document.addEventListener("visibilitychange", syncManagementEvents)' in viewer
+    assert "JSON.stringify(page) !== JSON.stringify(state.page)" in viewer
+    proof = json.loads((ROOT / "docs/web-control-centre/evidence/management-events-ui-v1/candidate4-functional.json").read_bytes())
+    assert len(proof["task_facts"]) == 12 and all(value is True for value in proof["task_facts"].values())
+    assert proof["guard_events"] == [] and proof["page_errors"] == proof["blocked_page_requests"] == 0
+    assert sha256(APP.encode()).hexdigest() == proof["artifact_custody"]["package_sha256"]["nexus/management/static/app.js"]
     assert "/api/logs" not in APP + html
-    assert "setInterval" not in APP  # No active diagnostic polling/probing added.
+    assert "setInterval" not in APP  # No unbounded interval/probing loop; disclosure-gated timeout only.
