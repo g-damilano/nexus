@@ -155,3 +155,50 @@ publication/readback/README discovery once accepted. Native/G00/G17, G16 remote,
 human/live/security/full product holds remain; no runtime main merge/release.
 Actual active/wait/tokens/provider/compute cost UNKNOWN, no measured efficiency/
 convergence claim or speculative new framework.
+
+## Independent acceptance and parallel integration
+
+Independent reviewer recommends **ACCEPT_SCOPED**: independently qualified source
+plus producer-installed export seam independently evidence-reviewed, NOT
+independently replayed shipping or client durable-save proof. Selected unchanged
+cases: **6 passed,3 deselected/4.35s**, exit0, guard[], outer logging-error/
+closed-stream markers0. Existing loop-scope warning retained. This is a subset of
+the9 producer export cases, not extra unique coverage; other3 negatives remain
+reviewed/carried rather than independently executed.
+
+[Independent review, commands and custody](evidence/loge-independent-v1/REVIEW.md).
+Readback-verified public-safe ZIP SHA256:
+`df79f71e10015a5079e2f8ef8729a680688b2e5130a8a3e8ba72d0b5a1836a84`.
+Coordinator verified all17 payloads byte-for-byte. Review verifies exact94 mirrors,
+unchanged middleware/lifecycle/source boundary, only-server delta, closed-file
+header/privacy/bounds and source→shipping evidence-only difference. Installed
+recipe was reviewed without another build, install or replay.
+
+Coordinator accepts only the frozen LOG-E contract. Parallel owner inputcb6066b9
+and intervening restart checkpoint4c7d4ff7 have disjoint write sets. Restart adds
+only documentation/evidence, no production/test/script change. Serialized merge
+`537c432f9de0b077d2c98935869bb0faf6de0abc` preserves both original parents:
+first4c7d4ff7, secondce97c851. No rebase, history discard, conflict resolution or
+projection rewrite. Combined production/tests/scripts are byte-identical to
+qualified export ownerce97c851; every committed restart path is unchanged.
+Current server/mirror hash remains8e4998..., other93 members unchanged.
+No source or installed rerun merely for the unchanged combined program tree.
+
+Both small workpackages used isolated write sets, shared immutable dependencies
+and one existing reviewer, with serialized shared integration/index writes.
+Actual active/wait/tokens/provider/compute cost UNKNOWN; concurrency is observed
+execution structure, not a measured throughput/savings or convergence claim.
+
+The attachment is one bounded current snapshot, not a complete historical archive.
+Pairwise body equality was measured in a quiescent test window, not promised
+across concurrent new records. HEAD, real HTTP download and client durable-save
+are not qualified here. Default logging/source ownership and the held viewer/
+handoff remain unchanged.
+
+Publication requires owner and feature/integration refs, exact remote commits/
+trees/parents/changed blobs, then README-only main discovery. G16 closure is
+conditional on that external readback. Original restart failure and accepted
+version-pinned restart evidence remain intact. Native/G00/G17, full D02/viewer,
+ordinary install/handoff, publisher/image trust, Docker recreate/update/rollback,
+broader security/accessibility/human/live/final product gates remain separate.
+No runtime main merge, release, real provisioning or live VPN.

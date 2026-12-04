@@ -1,10 +1,18 @@
 # Recoverable development index
 
-**DEP-P-W same-version Windows expert restart PASS_SCOPED:**
+**LOG-E parallel bounded runtime-log export PASS_SCOPED:**
+[producer11 source cases and installed export1](runtime-log-export-receipt-v1.md).
+Same fixed64 closed-field snapshot; fixed JSON attachment only on successful
+authenticated export, not on unavailable/error/auth responses. Independent source6
+passed; producer installed seam independently evidence-reviewed, not replayed.
+Serialized merge preserves the restart checkpoint and both owner histories.
+Closure requires exact remote readback. No viewer or client durable-save proof.
+
+**DEP-P-W same-version Windows expert restart published PASS_SCOPED at4c7d4ff7:**
 [two-process nonempty state/key/account/auth preservation](state-restart-windows-receipt-v1.md).
 Producer19 HTTP assertions independently driver/evidence-reviewed; independent
-pure29 controls passed. Original zero-child guard failure retained. Exact remote
-readback required for closure; Docker DEP-P/recreate/update/rollback stay open.
+pure29 controls passed. Original zero-child guard failure retained.
+Docker DEP-P/recreate/update/rollback stay open.
 
 **LOG-H real installed loopback journey published PASS_SCOPED atcb6066b9:**
 [one Windows/Python startup/login/log-delivery/logout/cleanup journey](runtime-log-host-receipt-v1.md).
