@@ -1,0 +1,48 @@
+{
+  "status": "HOLD",
+  "phase": "source_plan_native",
+  "requested_image": "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1",
+  "stateful_attempts": 0,
+  "fresh_labs": 0,
+  "restart_transitions": 0,
+  "http_requests": 0,
+  "source_pair": {
+    "Start-NexusManagementCandidate.ps1": {
+      "sha256": "1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee",
+      "bytes": 24338,
+      "raw_git_lf": true
+    },
+    "Manage-NexusManagementCandidate.ps1": {
+      "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+      "bytes": 24668,
+      "raw_git_lf": true
+    }
+  },
+  "native_exit_code": 1,
+  "native": {
+    "phase": "source_plan_native",
+    "powershell51": true,
+    "x64": true,
+    "outcome": "BLOCKED",
+    "code": "image_not_qualified",
+    "adapter_exit_code": 1,
+    "creation_approval_supplied": false,
+    "management_change_approval_supplied": false,
+    "docker_events": 0,
+    "docker_state_events": 0,
+    "creation_evidence_exists": false
+  },
+  "native_stderr_empty": true,
+  "hold": "requested_image_excluded_by_unchanged_owned_core_plan",
+  "NOT_RUN": [
+    "daemon_context_image_storage_acl_port_preflight",
+    "creation_consent_and_launch",
+    "fresh_authority",
+    "canonical_http_seed",
+    "private_state_reads",
+    "guarded_stop_start",
+    "persistence_auth_rotation",
+    "final_guarded_stop"
+  ],
+  "outer_elapsed_seconds": 0.687
+}

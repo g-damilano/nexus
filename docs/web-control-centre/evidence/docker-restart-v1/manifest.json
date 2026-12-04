@@ -1,0 +1,27 @@
+{
+  "source_commit": "0787338cbf8d4950a1b01e1864c69f1e785d3512",
+  "driver_sha256": "0026a95d8b3b9e0e53662e6fbb52e5c02aaabc6e81d9a759782b5ec03366b9c8",
+  "source_format": "exact_raw_Git_blob_LF",
+  "files": {
+    "Start-NexusManagementCandidate.ps1": {
+      "source_path": "scripts/Start-NexusManagementCandidate.ps1",
+      "sha256": "1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee",
+      "bytes": 24338
+    },
+    "Manage-NexusManagementCandidate.ps1": {
+      "source_path": "scripts/Manage-NexusManagementCandidate.ps1",
+      "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+      "bytes": 24668
+    }
+  },
+  "requested_image": "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1",
+  "carried_DEP_B_wheel_sha256": "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952",
+  "carried_package_members": 93,
+  "carried_console_entries": 5,
+  "carried_dependencies": 17,
+  "new_live_image_observation": "NOT_RUN_source_gate_failed",
+  "fresh_ownership_authority_created": false,
+  "independent_review": "PENDING_parent",
+  "remote_publication": "NOT_RUN",
+  "cost": "UNKNOWN"
+}
