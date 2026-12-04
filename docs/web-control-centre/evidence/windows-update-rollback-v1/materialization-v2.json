@@ -1,0 +1,40 @@
+{
+  "status": "PASS_CUSTODY",
+  "phase": "materialization_before_pure",
+  "git_read_subprocesses": 3,
+  "server_processes": 0,
+  "cache_files": 3,
+  "raw_inputs": {
+    "original-driver.py": {
+      "commit": "8c3ae9179eeb82b90dc6f1172d4c662350dc0e85",
+      "path": "docs/web-control-centre/evidence/windows-update-rollback-v1/replay.py",
+      "sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6",
+      "bytes": 20873,
+      "exact_readback": true
+    },
+    "restart-replay.py": {
+      "commit": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+      "path": "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py",
+      "sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+      "bytes": 25186,
+      "exact_readback": true
+    },
+    "restart-replay-v2.py": {
+      "commit": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+      "path": "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay-v2.py",
+      "sha256": "49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6",
+      "bytes": 8408,
+      "exact_readback": true
+    }
+  },
+  "binding_proof": {
+    "original_driver_sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6",
+    "literal_replacements": 1,
+    "only_changed_ast_region": "HELPERS_assignment",
+    "all_other_ast_equal": true,
+    "original13_controls_and_journey_oracles_unchanged": true,
+    "adapted_driver_sha256": "025d488b2f7e8a4989c455ca5a26e95b3b9af92ff3d6f6722d5e5f4dfe27aa20",
+    "wrapper_file_child_command_binding": true,
+    "repository_ROOT_preserved": true
+  }
+}

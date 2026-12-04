@@ -1,0 +1,75 @@
+{
+  "status": "HOLD",
+  "phase": "artifact_A_metadata_version_literal",
+  "attempts": {
+    "materialization": 1,
+    "pure_gate": 1,
+    "artifact_preflight": 1,
+    "triplet": 0
+  },
+  "materialization": {
+    "status": "PASS_CUSTODY",
+    "git_read_subprocesses": 3,
+    "raw_files": 3,
+    "all_three_pinned_hashes_and_exact_readbacks": true,
+    "proof_file": "materialization-v2.json"
+  },
+  "binding_amendment": {
+    "literal_replacements": 1,
+    "only_changed_ast_region": "HELPERS_assignment",
+    "all_other_ast_equal": true,
+    "original_driver_sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6",
+    "wrapper_sha256": "51e3dec049e27871ae35bac8b7966969dfe60db19833f51256a945c5d67e363b",
+    "adapted_original_driver_sha256": "025d488b2f7e8a4989c455ca5a26e95b3b9af92ff3d6f6722d5e5f4dfe27aa20",
+    "repository_ROOT_and_wrapper_child_commands_preserved": true
+  },
+  "pure": {
+    "status": "PASS_SCOPED",
+    "count": 13,
+    "admitted_controls": 3,
+    "rejected_controls": 10,
+    "process_network_events": [],
+    "proof_file": "controls-v2.json",
+    "old29_rerun": false
+  },
+  "artifact_preflight": {
+    "status": "HOLD",
+    "artifact_A_target94_wheel94_pinned_hash_prefix": "PASS",
+    "first_failure": "strict_LF_version_literal_does_not_match_CRLF_wheel_METADATA",
+    "metadata_version_diagnosis_only": "0.1.0",
+    "artifact_B_and_pair_suffix": "NOT_RUN",
+    "proof_file": "preflight-v2.json"
+  },
+  "DEP-U-W": "NOT_RUN",
+  "DEP-R-W": "NOT_RUN",
+  "server_children": 0,
+  "http_requests": 0,
+  "canonical_seeds": 0,
+  "state_preparations": 0,
+  "backup_creations": 0,
+  "forward_cuts_completed": 0,
+  "rollback_cuts_completed": 0,
+  "actual_child_import_bindings": "NOT_RUN",
+  "backup_permissions_equality": "NOT_RUN",
+  "state_decryption_membership_auth_rotation": "NOT_RUN",
+  "native_lock_and_runner_cleanup": "NOT_RUN_no_server_created",
+  "private_output_directory_absent": true,
+  "all_owned_children_closed": true,
+  "owned_children_ever_created": false,
+  "owned_listener_remains": false,
+  "closed_port_probe_performed": false,
+  "Git_calls_by_pure_preflight_or_server_code": 0,
+  "docker_calls": 0,
+  "original_HOLD_and_driver_unchanged": true,
+  "second_repair_retry_or_triplet_attempt": false,
+  "cost": {
+    "active": "UNKNOWN",
+    "wait": "UNKNOWN",
+    "elapsed": "UNKNOWN",
+    "tokens": "UNKNOWN",
+    "provider": "UNKNOWN",
+    "compute": "UNKNOWN"
+  },
+  "independent_review": "PENDING_parent",
+  "remote_publication": "NOT_RUN"
+}

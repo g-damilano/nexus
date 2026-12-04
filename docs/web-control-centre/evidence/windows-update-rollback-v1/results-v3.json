@@ -1,0 +1,94 @@
+{
+  "status": "HOLD",
+  "phase": "native_prerequisite_fresh_environment_helper_lookup",
+  "attempts": {
+    "metadata_controls": 1,
+    "artifact_preflight": 1,
+    "native_prerequisite": 1,
+    "triplet": 0
+  },
+  "source": {
+    "wrapper_sha256": "22aa98c2b56a7cb50d9dcee9c27b61f9b70d36c0ca52a8821a6043d60622066f",
+    "adapted_original_sha256": "890c38a0c51e2cda4a59749380476b18c929025adcc4c6671ac14c9b0a473f21",
+    "literal_replacements": 2,
+    "only_changed_AST_nodes": [
+      "HELPERS_assignment",
+      "verify_artifact_one_version_assert"
+    ],
+    "all_other_AST_equal": true,
+    "native_reader_AST_unchanged": true
+  },
+  "metadata_controls": {
+    "status": "PASS_SCOPED",
+    "count": 14,
+    "positive": 3,
+    "negative": 11,
+    "process_network_events": [],
+    "proof_file": "metadata-controls-v3.json"
+  },
+  "role13": "CARRIED_controls-v2.json_not_rerun",
+  "artifact_pair": {
+    "status": "PASS_PREFLIGHT",
+    "both_target94_and_wheel94_equal_pinned_custody": true,
+    "both_full_wheel_digests_equal_pins": true,
+    "both_exactly_one_Version_header_equals_0_1_0": true,
+    "both_installed_entries_match_wheel_and_entry_count5": true,
+    "entries5_identical": true,
+    "other93_identical": true,
+    "delta": ["nexus/management/server.py"],
+    "A_target_map_sha256": "509d9a27e0bf78bbdcb924a3af7ab1e399bdd383f55b6cf670a79804bc4e9249",
+    "B_target_map_sha256": "9b527b42f881a5c26d8a5b1534bf2f3f2d85e512d7fa0c72e344efaea17f6cf9",
+    "full94_maps_file": "preflight-v3.json"
+  },
+  "prior_metadata_failure_diagnosis": {
+    "artifact": "A",
+    "wheel_METADATA_sha256": "3fcbfa7495d73eadc93a230d98320cd7d42fa71d65ac26921676f04f98ac9de1",
+    "hash_scope": "public_package_artifact_not_user_state"
+  },
+  "native_prerequisite": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "phase": "fresh_environment",
+    "exception_class": "KeyError",
+    "source_lookup": "ns['environment']",
+    "origin": "new_fixture_helper_namespace_locator",
+    "installed_Nexus_import": "NOT_RUN",
+    "projection8": "NOT_RUN",
+    "native_directory_DACL_write_or_read": "NOT_RUN",
+    "native_file_private_write_or_DACL_read": "NOT_RUN",
+    "actual_owner_SID_or_SDDL_published": false,
+    "process_network_events": [],
+    "native_root_file_count": 2,
+    "native_root_child_directory_count": 0,
+    "files_created_scope": "nonsecret_private_stdout_and_public_prerequisite_result_only",
+    "proof_file": "native-prerequisite-v3.json"
+  },
+  "DEP-U-W": "NOT_RUN",
+  "DEP-R-W": "NOT_RUN",
+  "server_children": 0,
+  "http_requests": 0,
+  "canonical_seeds": 0,
+  "state_preparations": 0,
+  "keys_tokens_or_backups": 0,
+  "backup_permissions_equality": "NOT_RUN",
+  "native_lock_runner_and_listener_cleanup": "NOT_RUN_no_server_created",
+  "actual_child_import_bindings": "NOT_RUN",
+  "actual_v3_state_output_absent": true,
+  "all_owned_children_closed": true,
+  "owned_listener_remains": false,
+  "closed_port_probe": false,
+  "Git_materialization_or_recopy_in_v3": false,
+  "docker_calls": 0,
+  "repair_retry_or_triplet_after_failure": false,
+  "original_v1_and_v2_code_results_unchanged": true,
+  "cost": {
+    "active": "UNKNOWN",
+    "wait": "UNKNOWN",
+    "elapsed": "UNKNOWN",
+    "tokens": "UNKNOWN",
+    "provider": "UNKNOWN",
+    "compute": "UNKNOWN"
+  },
+  "independent_review": "PENDING_parent",
+  "remote_publication": "NOT_RUN"
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS_SCOPED",
+  "controls": [
+    {
+      "name": "known_A",
+      "allowed": true
+    },
+    {
+      "name": "known_B",
+      "allowed": true
+    },
+    {
+      "name": "known_C",
+      "allowed": true
+    },
+    {
+      "name": "fourth_spawn",
+      "allowed": false
+    },
+    {
+      "name": "premature_C",
+      "allowed": false
+    },
+    {
+      "name": "repeated_A",
+      "allowed": false
+    },
+    {
+      "name": "unknown_role",
+      "allowed": false
+    },
+    {
+      "name": "changed_argv",
+      "allowed": false
+    },
+    {
+      "name": "copied_environment_C",
+      "allowed": false
+    },
+    {
+      "name": "executable_override_C",
+      "allowed": false
+    },
+    {
+      "name": "cwd_override_C",
+      "allowed": false
+    },
+    {
+      "name": "child_cannot_spawn",
+      "allowed": false
+    },
+    {
+      "name": "negative_count",
+      "allowed": false
+    }
+  ],
+  "count": 13,
+  "process_network_events": [],
+  "proof": {
+    "prior": {
+      "v1_sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+      "literal_replacements": 3,
+      "only_changed_ast_regions": [
+        "scope_guard",
+        "launch"
+      ],
+      "all_http_state_lifecycle_assertions_unchanged": true,
+      "adapted_v1_sha256": "35e4fa5e39c16b604bc5e110178d78dc8e7da2096a56469f9bb96996cfc00b97"
+    },
+    "literal_count": 15,
+    "changed_top_level_functions": [
+      "installed",
+      "parent_process",
+      "scope_guard",
+      "server_process"
+    ],
+    "all_other_ast_equal": true,
+    "profile_exact_qualified_fixture": true,
+    "adapted_sha256": "0761de894a2279506beda3ac5b51b685e894a507bc6b9419cca2e6d906831751"
+  }
+}
