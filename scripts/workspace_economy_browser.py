@@ -1,6 +1,7 @@
 """Small A02 NO_CHANGE/paired tasks, actual installed HTTP/Chrome, synthetic only."""
 import argparse
 import asyncio
+import base64
 from contextlib import asynccontextmanager
 from copy import deepcopy
 from hashlib import sha256
@@ -50,6 +51,7 @@ async def key(cdp, selector, *, checkbox=False):
       if(!e||e.disabled||!e.checkVisibility())throw Error('Native task target unavailable');
       e.scrollIntoView({{block:'center'}});e.focus();}})()""")
     await cdp.settle("document.activeElement===document.querySelector(" + json.dumps(selector) + ")")
+    await cdp.evaluate("window.__economyKeys.push(" + json.dumps(selector) + ")")
     value, code, number, text = (" ", "Space", 32, " ") if checkbox else ("Enter", "Enter", 13, "\r")
     await cdp.call("Input.dispatchKeyEvent", type="keyDown", key=value, code=code,
                    windowsVirtualKeyCode=number, text=text)
@@ -63,7 +65,7 @@ async def fill(cdp, identity, value):
 
 
 async def setup_trace(cdp):
-    await cdp.evaluate("""window.__economyCalls=[];window.__economyFetch=window.fetch;
+    await cdp.evaluate("""window.__economyKeys=[];window.__economyCalls=[];window.__economyFetch=window.fetch;
       window.fetch=async(path,options={})=>{
         const row={path,method:options.method||'GET'};window.__economyCalls.push(row);
         if(path==='/api/services'&&row.method!=='GET'){
@@ -106,6 +108,19 @@ async def economy(cdp):
 async def exercise(cdp, fixture, output):
     critical, economics, measures, captures = {}, {}, {}, []
     await setup_trace(cdp)
+    async def capture(stage):
+        image = await cdp.call("Page.captureScreenshot", format="png")
+        (output / f"{case}-{stage}.png").write_bytes(base64.b64decode(image["data"]))
+        sample = json.loads(await cdp.evaluate("""JSON.stringify((()=>{
+          const rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();
+            return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};};
+          return {scroll:{x:scrollX,y:scrollY},viewport:{width:innerWidth,height:innerHeight},
+            focus:document.activeElement.id||document.activeElement.dataset.selectionKey||document.activeElement.tagName,
+            focus_rect:rect(document.activeElement),save_rect:rect(document.getElementById('save')),
+            selected_count_rect:rect(document.getElementById('selected-count')),
+            native_activations:[...window.__economyKeys]};
+        })())"""))
+        (output / f"{case}-{stage}-geometry.json").write_text(json.dumps(sample,indent=2),encoding="utf-8")
     async def check(name, expression):
         critical[name] = await cdp.evaluate(expression) is True
     async def same_members(values):
@@ -130,6 +145,7 @@ async def exercise(cdp, fixture, output):
             await fill(cdp, "port", "19091")
             await cdp.evaluate("document.getElementById('port').scrollIntoView({block:'center'})")
             measures = await economy(cdp)
+            await capture("port-edited")
             economics = {k: measures[k] for k in ("no_inactive_search_counts", "no_zero_problem_counts", "one_optional_scope", "review_save_access")}
             await expected(cdp)
             await key(cdp, "#save")
@@ -172,6 +188,7 @@ async def exercise(cdp, fixture, output):
             await cdp.evaluate(f"""(()=>{{const e=document.querySelector('input[data-selection-key="endpoint:{group[-1]}"]');
               e.scrollIntoView({{block:'center'}});e.focus();}})()""")
             measures = await economy(cdp)
+            await capture("selection-complete")
             economics = {k: measures[k] for k in ("no_inactive_search_counts", "no_zero_problem_counts", "one_optional_scope", "review_save_access", "selected_count_visible")}
             await fill(cdp, "service-id", f"economy-{fixture.population}")
             await fill(cdp, "port", str(19100 + fixture.population))
@@ -201,6 +218,7 @@ async def exercise(cdp, fixture, output):
               no_unrelated_import_help:[...document.querySelectorAll('#library p')].filter(e=>e.checkVisibility()).every(e=>!/^Import one existing/.test(e.textContent)),
               concise_context_selection:!document.getElementById('account-context-targets').textContent.includes(""" + json.dumps(fixture.members[0]) + """)
             })"""))
+            await capture("context-before-review")
             await key(cdp, "#account-use-context")
             await check("explicit_use_only_exact_target", f"accountSelected.size===1&&accountSelected.has({json.dumps(fixture.target)})&&accountContext.reviewed")
             await fill(cdp, "account-username", "PRIVATE_ECONOMY_USER_CANARY")
@@ -238,6 +256,7 @@ async def exercise(cdp, fixture, output):
         })()""")
         layout = json.loads(await cdp.evaluate(controls.LAYOUT))
         critical["names_44px_no_page_overflow"] = not layout["pageOverflow"] and all(c["target44"] and bool(c["name"]) for c in layout["controls"])
+        await capture("completed")
         # Save's ordinary flow is tested by actual keyboard activation above.
         (output / "economy-facts.json").write_text(json.dumps({"case":case,"baseline":BASELINE,
             "critical":critical,"economy":economics,"observations":measures,
