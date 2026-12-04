@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "qualification": "HOLD",
+  "phase": "pure_load_pinned_v2_helper",
+  "exit_code": 1,
+  "exception_class": "AssertionError",
+  "predicate_controls_completed": 0,
+  "adapted_source_proof": "NOT_RUN",
+  "process_network_audit_list_serialized": false,
+  "first_failure": "checked_out_v2_bytes_do_not_match_pinned_raw_LF_hash",
+  "retry": false
+}

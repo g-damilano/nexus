@@ -1,0 +1,39 @@
+{
+  "base": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+  "branch": "work/windows-update-rollback-v1",
+  "driver_sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6",
+  "artifact_scope": "ARTIFACT_REVISION_not_semver_installer_or_atomic_rollback",
+  "freshness_verification": "NOT_RUN_after_pure_helper_custody_failure",
+  "A": {
+    "target_locator": "G:/NexusQualification/runtime-log-owner-private-v1/shipping/target",
+    "full94_map_locator": "G:/NexusQualification/runtime-log-owner-private-v1/shipping/custody.json#package",
+    "custody_sha256": "1e4322be4ed1c5faccb58d8547adfc4ad190c34c2bda9f370556b3cc94109e7c",
+    "source": "8057b732e923cee7fc2ea3dab1f26024e53ceefb",
+    "wheel_sha256": "b71c34849dfd54c955d6b43bc2257519aa244a1af8384597acf3120821a64ae8",
+    "server_sha256": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+    "prior_target_map_sha256": "509d9a27e0bf78bbdcb924a3af7ab1e399bdd383f55b6cf670a79804bc4e9249",
+    "package_version": "0.1.0"
+  },
+  "B": {
+    "target_locator": "G:/NexusQualification/runtime-log-export-private-v1/shipping/target",
+    "full94_map_locator": "G:/NexusQualification/runtime-log-export-private-v1/shipping/custody.json#package",
+    "custody_sha256": "68e88059ff7181f0ced5761f23cbc60a9ddbf4fbeb3cd2b4043cbf152cee4808",
+    "source": "0825cda330ec68066b09b5ba64235943eda5cfff",
+    "wheel_sha256": "145d17674506a84d0c0d1111f4e5b91104bb0eee543dcd076196ef328bd5635b",
+    "server_sha256": "8e4998b485beb99d047c12502257f458a160a71868d76bdd2cb8166921d5ef08",
+    "package_version": "0.1.0"
+  },
+  "intended_roles": {
+    "A": "artifact_A",
+    "B": "artifact_B",
+    "C": "artifact_A"
+  },
+  "actual_roles_executed": [],
+  "prior_same_schema_other93_entries5_proof": "CARRIED_not_freshly_executed",
+  "accepted_helpers": {
+    "v1_sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+    "v2_sha256": "49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6",
+    "independent_acceptance_commit": "2df2b4a800567248a47516622a2d36ce7b4a9dce",
+    "unchanged_scopes_carried": ["restart19", "pure29", "LOG-R", "LOG-A", "LOG-O", "LOG-H", "LOG-E"]
+  }
+}

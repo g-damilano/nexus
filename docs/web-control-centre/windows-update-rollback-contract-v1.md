@@ -1,0 +1,141 @@
+# DEP-U-W / DEP-R-W — frozen shared artifact-revision contract
+
+Exact input `b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3`, isolated
+`work/windows-update-rollback-v1`. Qualification ONLY. No production, test-suite,
+guard/default, canonical/main/index, push, subagent or Docker changes/operations.
+Parent owns independent driver/evidence review and serialized publication.
+
+## Authority and carried proof
+
+Recovered AGENTS, handoff, goal, deployment specification §4 state/updates,
+accepted Windows restart contract/receipt and immutable v1/v2 helpers, LOG-O/E
+shipping custody. Original pinned private directive SHA2568e0522... and separately
+recovered original methods carry by explicit instruction; latest/full native
+G00/G17 remain HOLD. Single-agent structured source/requirements/oracle review,
+not native method certification or independent triplet execution.
+Unchanged restart19/pure29, LOG-R/A/O/H/E, original v1 FAIL/ac29bbaf and accepted
+v2/2df2b4a8 remain immutable/carried, not replayed or relabelled new.
+
+The independently authorized Windows/F: expert management context is not a
+reroute around Docker/viewer/desktop guards. No Docker binding fix, old-image
+fallback, FirstAccess/GUI/browser/viewer/handoff, plan/action/probe/service engine,
+VPN, installer, release, live provisioning, build/install/pip/environment copy.
+
+## Immutable artifact pair
+
+Existing readonly `G:/NexusQualification/<shipping>/shipping/target`:
+
+| Pin | A (`runtime-log-owner-private-v1`) | B (`runtime-log-export-private-v1`) |
+|---|---|---|
+| Source | `8057b732e923cee7fc2ea3dab1f26024e53ceefb` | `0825cda330ec68066b09b5ba64235943eda5cfff` |
+| Wheel SHA256 | `b71c34849dfd54c955d6b43bc2257519aa244a1af8384597acf3120821a64ae8` | `145d17674506a84d0c0d1111f4e5b91104bb0eee543dcd076196ef328bd5635b` |
+| Custody SHA256 | `1e4322be4ed1c5faccb58d8547adfc4ad190c34c2bda9f370556b3cc94109e7c` | `68e88059ff7181f0ced5761f23cbc60a9ddbf4fbeb3cd2b4043cbf152cee4808` |
+| Server SHA256 | `2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915` | `8e4998b485beb99d047c12502257f458a160a71868d76bdd2cb8166921d5ef08` |
+
+Both metadata versions **0.1.0**. This is ARTIFACT-REVISION compatibility,
+not semver, package-manager/installer update, atomic rollback, migration restore
+or update-fault recovery. Same schema; no migration required. Full94 target and
+wheel package maps must equal pinned custody; identical94 paths, other93 exact,
+only server differs, entry points5 identical. Preflight records full public maps
+and verifies wheel/installed metadata. Each child repeats full94/wheel verification
+and proves actual module paths/server bytes and every loaded Nexus module owned
+by its correct installed target. Fresh processes prohibit Nexus cache reuse.
+
+## Frozen driver and changed-risk gate
+
+`evidence/windows-update-rollback-v1/replay.py` SHA256:
+`649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6`.
+It loads exact raw-LF v2 SHA49ed3922..., which verifies immutable raw-LF v1
+SHAf3964892...; checked count-one literals and AST equality outside explicitly
+changed scope_guard/installed/server_process/parent_process. Existing environment,
+state_bytes, PROFILE, HTTP/status/seed/DTO/privacy and native cleanup oracles are
+reused, not a cloned generic launcher. PROFILE AST equals existing upload fixture
+plus managed suffix. New fixed C cut mirrors B's preservation/auth/decrypt oracles.
+
+Before server operations: new **13 pure controls only**, no process/network,
+known A/B/C commands with exact roles/order; third spawn admitted; FOURTH rejected;
+premature C, repeated A, unknown role, extra argv, copied environment, executable/
+cwd overrides, child spawn and negative count rejected. Old29 not rerun.
+Pure PASS then artifact preflight PASS are prerequisites for ONE actual triplet.
+Pure/preflight failure stops, no source/oracle repair or retry.
+
+Guard is exact Windows list2cmdline string, executable/cwd None, identical launch
+environment dict object passed to create_subprocess_exec; trusted context stores
+exact three known commands and count0/1/2. No arbitrary commands/roles/counts,
+shell, interpreter/flag changes. Context cleared in finally. Existing process-
+local transport guard retains bans; connect-event ceiling changes19→28 for new
+finite HTTP population. Native Windows ConnectEx visibility limitation carries;
+guard is not an OS sandbox or environment immutability guarantee.
+
+## One state, one seed, three successive child lifetimes
+
+Actual Windows64/F:Python3.12.10/aiohttp3.14.5/Loguru0.8.0; `-B -P`,
+no PYTHONPATH, fresh G: cwd/log/regions/DNS/temp/local environment BEFORE imports.
+Default create_app with no runtime-log backend. All children use unchanged
+canonical instance_lock→prepare_state→reserved numeric loopback SockSite/Runner
+startup→fixed stdin stop→cleanup under lock→context exit→exit0. Require complete
+prior exit before next spawn, distinct process identities boolean, closed client,
+empty runner sites/server None/listener closed BY runner before defensive close.
+No forced kill, competing extra process, closed-port probe or broad process kill.
+If fixed owned stop fails, retain context/record hold; do not retry stop or force.
+
+A uses artifact A, seeds via canonical HTTP ONLY: exact synthetic managed
+profiles North:alpha/South:beta/North:spare; encrypted accounts2; desired service1
+`restart-scope`, port19080, region*, exact first2 members across2 regions,
+desired revision1/applied None/runtime false. No configuration/key/profile manual
+writer. Parent raw expectations, auth, username/password and comparisons MEMORY
+ONLY, except canonical protected files and explicitly authorized private backup.
+Correct active Host/Origin, trust_env false, DummyCookieJar, no redirect/retry,
+finite5s requests. No secret in argv/env/URL/clipboard/public evidence or new
+ordinary handoff channel. Expert qualifier reads canonical token in memory.
+
+A13 seed/auth/read HTTP + authenticated export404; full A stop/exit0 and raw
+identity/key/configuration/profiles/ciphertext equality BEFORE backup and B.
+
+### Protected quiescent critical-state backup
+
+Create new private `critical-backup` ONLY after A fully exits. Canonical installed
+_private_permissions/private_write(create_only) protect root/subdirectories/files.
+Byte-for-byte identity, key, configuration (includes ciphertext) and every profile;
+five logical critical groups, six files. Readback exact file set/bytes; native
+owner equals process user, protected DACL allows only current user/SYSTEM full
+access, read back for every directory/file via Win32 API. No permissions bypass.
+Exclude volatile bootstrap/session/incarnations, history/logs/lock; NOT a complete
+installation/history backup, restore facility or new persistence policy.
+Retain unchanged, reverify after forward and after final rollback stop. Backup
+failure stops before B, never weakens ACL oracle or substitutes an unprotected copy.
+
+B uses artifact B, SAME state: exact raw five groups/DTO/account metadata/stable
+inventory six-field projection; mandatory AccountStore.snapshot decrypt200;
+old A session401 and A token401 on B origin; different fresh B token login200,
+one-time files consumed. Export503 confirms route present but unconfigured, NOT
+source available/health. No B configuration writes. Verify backup unchanged,
+stop B/exit0/lock release and raw state equality. Only then DEP-U-W PASS_SCOPED.
+
+C uses artifact A, SAME latest state, **no backup restoration**: independently
+repeat cut byte/DTO/revision/membership/decrypt checks, old B session/token401,
+fresh unique C token200/consumed, export404. Full C stop/exit0/lock release,
+state and backup unchanged. Only then DEP-R-W PASS_SCOPED.
+Exactly28 actual HTTP: A14+B7+C7. No extra test server/smoke/retry.
+
+Separate forward/back acceptance remains NOT_RUN until its own conjunction
+passes; later rollback failure never invalidates the already observed forward
+cut or passes unrun suffix. Any new critical tool/fixture/product/safety failure:
+STOP prefix, cleanup exact owned child using one fixed stop if not already
+attempted, no repair/retry/context/elevation. Preserve phase and actual atoms.
+
+## Evidence and ceilings
+
+Fresh output only:
+`G:/NexusQualification/windows-update-rollback-private-v1`.
+Raw diagnostics/protocol private G:; public only fixed status/count/equality/
+protection facts and source/artifact pins/full package maps, no PID/port/state
+hash/ciphertext/auth/private raw logs. Sources/contract frozen before gates;
+receipt appends actual separate results afterward.
+
+Producer qualification, parent independent evidence review pending; no ordinary
+installation/first-access/semver update/atomic rollback/human/live/native/whole-
+product acceptance. Docker HOLD unchanged; G16 publication parent-pending.
+Shared setup and dependent cuts selected over two duplicated environments/four
+lifetimes. No new infrastructure/ledger or measured throughput claim.
+Active/wait/token/provider/compute cost UNKNOWN.

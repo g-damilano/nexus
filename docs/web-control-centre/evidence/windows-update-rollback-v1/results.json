@@ -1,0 +1,71 @@
+{
+  "status": "HOLD",
+  "phase": "pure_load_pinned_v2_helper",
+  "attempts": {
+    "pure_gate": 1,
+    "artifact_preflight": 0,
+    "triplet": 0
+  },
+  "DEP-U-W": "NOT_RUN",
+  "DEP-R-W": "NOT_RUN",
+  "server_children": 0,
+  "http_requests": 0,
+  "canonical_seeds": 0,
+  "state_preparations": 0,
+  "backup_creations": 0,
+  "forward_cuts_completed": 0,
+  "rollback_cuts_completed": 0,
+  "actual_import_bindings": "NOT_RUN",
+  "artifact_full94_wheel_freshness": "NOT_RUN",
+  "backup_protection_and_equality": "NOT_RUN",
+  "persistent_state_decryption_membership_auth_rotation": "NOT_RUN",
+  "native_lock_and_listener_cleanup": "NOT_RUN_no_owned_server",
+  "private_output_directory_absent": true,
+  "frozen_driver_sha256": "649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6",
+  "first_failure": {
+    "gate_exit_code": 1,
+    "exception_class": "AssertionError",
+    "function": "load_v2",
+    "predicate_controls_completed": 0,
+    "origin": "qualifier_helper_materialization_custody",
+    "product_failure_demonstrated": false
+  },
+  "readonly_diagnosis": {
+    "restart-replay.py": {
+      "worktree_sha256": "e98380e4231e5c1ea56b0c9a06088578edf0c42feb6e92cd1f99b05f2f4a9471",
+      "worktree_CRLF_count": 493,
+      "raw_git_sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+      "raw_git_matches_pin": true,
+      "CRLF_to_LF_matches_pin": true
+    },
+    "restart-replay-v2.py": {
+      "worktree_sha256": "b7578f68eb9af3259074c5befa81f27d088df0f6070b2d5a663e9179da9ee312",
+      "worktree_CRLF_count": 187,
+      "raw_git_sha256": "49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6",
+      "raw_git_matches_pin": true,
+      "CRLF_to_LF_matches_pin": true
+    }
+  },
+  "NOT_RUN_suffix": [
+    "adapted_source_literal_and_AST_proof",
+    "new13_pure_role_count_controls",
+    "artifact_pair_full94_wheel_entry_metadata_freshness",
+    "A_launch_import_lock_seed_shutdown",
+    "quiescent_protected_backup",
+    "B_forward_artifact_state_auth_decryption_shutdown",
+    "C_rollback_artifact_state_auth_decryption_shutdown",
+    "backup_unchanged_final_cleanup"
+  ],
+  "repair_retry_or_context_change": false,
+  "docker_calls": 0,
+  "cost": {
+    "active": "UNKNOWN",
+    "wait": "UNKNOWN",
+    "elapsed": "UNKNOWN",
+    "tokens": "UNKNOWN",
+    "provider": "UNKNOWN",
+    "compute": "UNKNOWN"
+  },
+  "independent_review": "PENDING_parent",
+  "remote_publication": "NOT_RUN"
+}
