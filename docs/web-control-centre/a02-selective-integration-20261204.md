@@ -66,7 +66,26 @@ and event APIs remain byte-unchanged.
 
 ## Integrated qualification frontier
 
-One bounded combined source replay follows this source/test/receipt checkpoint.
+The first bounded combined source replay on
+`a64f9226a2b260432a74c8158fe86d31c8fdd4bd` records **282 passed/one failed**,
+zero guard events, all3441 raw Git files and93 package pairs unchanged. The
+failed case is
+`test_management_workspace.py::test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard`:
+its exact old source string permits BUTTON only. The independently demonstrated
+native SUMMARY defect requires the approved BUTTON/SUMMARY predicate instead.
+All14 new projection checks already pass; the production code does not change
+in response to this source assertion.
+
+The original case/body/source and failure remain retained. Only that literal
+source oracle is versioned to the exact new predicate; a new unique-keydown
+assertion supplements the unchanged one-submit/editor/draft-save exclusions.
+Closed source projection and six negative controls reject INPUT widening,
+removed/default-changed behavior or accidental submit. Independent native
+Enter/Space/pointer and ordinary field no-submit evidence grounds the revision;
+no skip, xfail, comment containing old syntax or weakened browser oracle.
+A narrowly affected replay of that case plus14 projection cases follows; the
+other282 original outcomes are retained, not silently relabelled as a new run.
+
 Installed/genuine-zoom qualification will use the coherent combined candidate,
 not substitute owner screenshots or repeat full regression between every
 component. Guided batch UI remains on its separate owner branch with U07

@@ -1,0 +1,1700 @@
+[
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_authority_and_parent_are_explicit",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[style.css]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[app.js]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[index.html]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[style.css]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-function restoreEndpointFocus(key, reveal = false)-function restoreEndpointFocus(key, reveal = true)]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-[\"BUTTON\", \"SUMMARY\"].includes(event.target.tagName)-[\"BUTTON\", \"SUMMARY\", \"INPUT\"].includes(event.target.tagName)]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-restoreEndpointFocus(libraryReturnFocus.selectionKey, true);-restoreEndpointFocus(libraryReturnFocus.selectionKey);]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx :is(#editor,#library)-.nx :is(#editor,#library,#status)]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx-endpoint-list {max-height:min(24rem,40dvh)-.nx-endpoint-list {max-height:min(10rem,40dvh)]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[index.html-id=\"editor-review-open\" class=\"nx-btn\" type=\"button\"-id=\"editor-review-open\" class=\"nx-btn\" type=\"submit\"]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_held_viewer_and_startup_changes_are_not_imported",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_authorized_draft_positive",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[id]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[port]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[members]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[revision]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[target]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[dirty]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[id-wrong-service]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[port-19092]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[members-replacement2]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[members-replacement3]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[revision-new-revision]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[target-same-port-different-identity]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[dirty-False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[id-None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[id-]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[port-None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[port-0]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[port-65536]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[revision-None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[revision-]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[dirty-true]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-replacement8]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-replacement10]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-replacement11]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[target-]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[sample1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[sample2]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_requires_all_actual_proofs",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-signed_out]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-draft_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-fields_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-secrets_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-previews_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-notice_visible]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-notice_reports_loss]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-notice_generic]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-protected_text_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-signed_out]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-draft_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-fields_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-secrets_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-previews_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-notice_visible]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-notice_reports_loss]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-notice_generic]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-protected_text_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-signed_out]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-draft_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-fields_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-secrets_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-previews_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-notice_visible]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-notice_reports_loss]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-notice_generic]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-protected_text_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-signed_out]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-draft_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-fields_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-secrets_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-previews_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-notice_visible]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-notice_reports_loss]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-notice_generic]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-protected_text_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_one_editor_form_not_inside_overview_or_library",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_resume_and_auth_messages_stay_in_correct_authority_scope",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard",
+    "outcome": "failed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_workspace_canonical_root_mirror_equal[app.js]",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_workspace_canonical_root_mirror_equal[index.html]",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_workspace_canonical_root_mirror_equal[style.css]",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_exact_mixed_case_membership_not_labels_or_order",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[bad1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[bad4]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[bad5]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[bad6]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[bad7]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_duplicate_or_widened_members_do_not_pass[bad8]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_positive_actual_save_proof",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_save_proof_never_passes[exact_body]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_save_proof_never_passes[current_revision]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_save_proof_never_passes[persisted_members]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_save_proof_never_passes[unrelated_preserved]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_save_proof_never_passes[zero_runtime]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_save_proof_never_passes[write_count]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_missing_save_proof_never_passes[status]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[exact_body-False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[current_revision-False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[persisted_members-False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[unrelated_preserved-False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[zero_runtime-False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[zero_runtime-1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[write_count-0]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[write_count-2]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[write_count-True]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[status-409]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_wrong_authority_retry_runtime_or_missing_response_rejected[status-None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_source_root_endpoint_assets_equal[app.js]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_source_root_endpoint_assets_equal[index.html]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_source_root_endpoint_assets_equal[style.css]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_problem_review_not_inside_group_or_exact_selection_disclosure",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_endpoint_workspace",
+    "name": "test_layout_adapter_must_not_rescue_hidden_submit_negative",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_exact_targets_positive",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values2]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values3]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values4]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values5]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values6]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values7]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_missing_duplicate_case_rewritten_or_widened_targets_never_pass[values8]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_target_review_is_native_and_outside_disabled_account_fields",
+    "outcome": "passed",
+    "seconds": "0.014"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_library_task_buttons_are_not_new_forms_or_submits",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_existing_single_writer_handlers_remain_with_task_fences",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_account_scope_replacement_is_bound_to_explicit_native_review_action",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_layout_replay_never_rescues_hidden_service_submit_negative",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_library_workspace",
+    "name": "test_legacy_cleanup_uses_explicit_native_decision_not_private_dirty_write",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_canonical_assets_exact_bytes_and_pinned_git_text_blob[tokens.css-b6857fdc7da4acc1f7a28007498404b3883b61ca]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_canonical_assets_exact_bytes_and_pinned_git_text_blob[components.css-cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_canonical_assets_exact_bytes_and_pinned_git_text_blob[nexus-mark.svg-04ff014c96e38e0fcf5948eb193d769849ffb54a]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_canonical_assets_exact_bytes_and_pinned_git_text_blob[icons.svg-9986cd8c5fd1d7c21e398ba4992d4a22f019848c]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_all_static_assets_have_exact_root_mirrors",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_actual_shell_reuses_components_brand_and_sprite_without_reference_data",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_static_form_and_navigation_accessibility_structure_not_browser_claim",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_style_is_composition_not_new_palette_and_retains_responsive_baseline",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_client_source_auth_status_and_only_canonical_operation_endpoints",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_control_review_has_native_modal_structure_and_named_explicit_buttons",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_draft_membership_is_explicit_and_not_derived_from_filtered_dom",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_profile_import_is_separate_from_service_form_and_not_activation",
+    "outcome": "passed",
+    "seconds": "0.003"
+  },
+  {
+    "classname": "tests.test_management_visual_contract",
+    "name": "test_import_recovery_distinguishes_unconfirmed_and_imported_intent",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[focused_single_editor]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[status_library_back_resume_exact_draft]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[rejected_incompatible_and_cancel_keep_draft]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[explicit_discard_exact_origin]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[search_enter_never_saves]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[navigation_has_no_mutation]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[failed_save_refresh_preserves_without_retry]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[real_409_preserved_and_fenced_without_retry]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[expiry_clears_protected_draft_secrets_preview_with_notice]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[direct_retained_stop_during_failed_reads]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_named_oracle_has_an_explicit_positive_control[back_stop_resume_preserves_exact_draft]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[focused_single_editor-one_submit_handler]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[focused_single_editor-one_form]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[status_library_back_resume_exact_draft-back_observed]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[status_library_back_resume_exact_draft-resume_exact_editor_focus]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[rejected_incompatible_and_cancel_keep_draft-cancel_decision_observed]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[explicit_discard_exact_origin-exact_origin_focus]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[search_enter_never_saves-no_service_mutation]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[navigation_has_no_mutation-no_non_auth_mutation]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[navigation_has_no_mutation-no_storage_url_console_leak]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[failed_save_refresh_preserves_without_retry-real_server_500]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[real_409_preserved_and_fenced_without_retry-save_fenced]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[expiry_clears_protected_draft_secrets_preview_with_notice-signedout_protected_values_cleared]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[expiry_clears_protected_draft_secrets_preview_with_notice-loss_notice]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[direct_retained_stop_during_failed_reads-stop_visible_enabled_exact]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_missing_actual_proof_cannot_be_compensated[back_stop_resume_preserves_exact_draft-cancel_exact_stop_focus]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_exact_draft_does_not_accept_loss_widening_rebase_or_wrong_target[members-value0]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_exact_draft_does_not_accept_loss_widening_rebase_or_wrong_target[members-value1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_exact_draft_does_not_accept_loss_widening_rebase_or_wrong_target[port-19124]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_exact_draft_does_not_accept_loss_widening_rebase_or_wrong_target[revision-latest-not-reviewed]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_exact_draft_does_not_accept_loss_widening_rebase_or_wrong_target[id-other-service]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_exact_draft_does_not_accept_loss_widening_rebase_or_wrong_target[dirty-1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_unknown_or_missing_draft_is_not_evidence",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_hidden_stop_wrong_focus_and_unreviewed_mutation_are_rejected",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_population_requires_every_exact_strict_pass",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_JS_capacity_oracle_has_an_explicit_positive_control",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage03_review",
+    "name": "test_JS_capacity_requires_attempt_rejection_and_partial_draft_detection",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[whole_location_native_exact]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[refresh_missing_scope_exact]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[separate_disclosure_keyboard]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[selected_blocked_problem_reachable]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[canonical_POST_PUT_persisted_exact]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[stale_inventory_draft_and_retained_stop]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[duplicate_basename_unknown_single_and_server_reject]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_each_named_oracle_accepts_explicit_positive_control[selector_detours_Enter_auth_no_persistence]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[whole_location_native_exact-whole_ABC]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[whole_location_native_exact-native_indeterminate]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[refresh_missing_scope_exact-new_f_no_growth]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[refresh_missing_scope_exact-missing_c_retained]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[separate_disclosure_keyboard-actual_collapse]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[selected_blocked_problem_reachable-problem_visible_outside_filter]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[canonical_POST_PUT_persisted_exact-actual_POST]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[canonical_POST_PUT_persisted_exact-persisted_mixed_AD]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[stale_inventory_draft_and_retained_stop-prior_stale_label]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[stale_inventory_draft_and_retained_stop-direct_allowed_Stop]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[duplicate_basename_unknown_single_and_server_reject-no_false_ready]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_missing_false_or_nonboolean_proof_never_compensated[selector_detours_Enter_auth_no_persistence-no_restore_or_replay]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_wrong_actual_membership_rejected[wrong0]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_wrong_actual_membership_rejected[wrong1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_wrong_actual_membership_rejected[wrong2]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_wrong_actual_membership_rejected[wrong3]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_wrong_actual_membership_rejected[None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_draft_target_base_port_and_dirty_proof_are_exact",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_exact_population_allows_no_missing_extra_or_unexecuted_cases",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage04_review",
+    "name": "test_selected_blocked_presence_does_not_prove_actual_removal",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[conflict_fence]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[explicit_review_CAS]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[identity_second_race]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[lost_response_fence]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[uncertain_reconciliation]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[confirmed_refresh_failure]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[auth_boundary]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_strict_required_actual_proofs[cleanup_focus]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_exact_D_excludes_union_wrong_port_or_base",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_presence_without_reviewed_save_or_persistence_fails",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_exact_critical_population_no_compensated_NOT_RUN",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_final_body_requires_original_proof_and_all_original_fields",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_ux_stage05_review",
+    "name": "test_final_body_cannot_use_missing_proof_or_legacy_fallback",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_strict_positive_control",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_missing_false_or_nonboolean_cannot_prove_review[None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_missing_false_or_nonboolean_cannot_prove_review[False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_missing_false_or_nonboolean_cannot_prove_review[0]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_missing_false_or_nonboolean_cannot_prove_review[1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_missing_false_or_nonboolean_cannot_prove_review[true]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_missing_false_or_nonboolean_cannot_prove_review[bad5]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_missing_false_or_nonboolean_cannot_prove_review[bad6]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_empty_population_cannot_prove_recovery",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_observed_replace_race_then_restore_cannot_resurrect_identity",
+    "outcome": "passed",
+    "seconds": "0.022"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_replace_failure_observation_policy_and_no_failed_token_rotation[final_read]",
+    "outcome": "passed",
+    "seconds": "0.013"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_replace_failure_observation_policy_and_no_failed_token_rotation[replace_unchanged]",
+    "outcome": "passed",
+    "seconds": "0.011"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_legacy_projection_keeps_every_old_field_and_demands_correct_new_proof",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_opt_in_projection_default_and_anonymous_shape_bytes_unchanged",
+    "outcome": "passed",
+    "seconds": "0.008"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_same_store_edit_and_actual_account_transactions_retain_identity",
+    "outcome": "passed",
+    "seconds": "0.023"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_canonical_byte_identical_remove_create_changes_token_and_fences_fresh_CAS",
+    "outcome": "passed",
+    "seconds": "0.011"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_failed_transaction_does_not_rotate_or_modify_bytes[revision]",
+    "outcome": "passed",
+    "seconds": "0.004"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_failed_transaction_does_not_rotate_or_modify_bytes[validation]",
+    "outcome": "passed",
+    "seconds": "0.005"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_failed_transaction_does_not_rotate_or_modify_bytes[replace]",
+    "outcome": "passed",
+    "seconds": "0.005"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_unknown_external_revision_cannot_use_old_proof_even_before_projection",
+    "outcome": "passed",
+    "seconds": "0.009"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_observed_external_state_cannot_resurrect_identity_by_restored_digest[ ]",
+    "outcome": "passed",
+    "seconds": "0.006"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_observed_external_state_cannot_resurrect_identity_by_restored_digest[not-json]",
+    "outcome": "passed",
+    "seconds": "0.011"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_rollback_restores_bytes_but_never_identity_history",
+    "outcome": "passed",
+    "seconds": "0.008"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_legacy_direct_edit_retains_compatibility_and_new_instance_has_new_identity",
+    "outcome": "passed",
+    "seconds": "0.006"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_malformed_identity_precondition_never_mutates[None]",
+    "outcome": "passed",
+    "seconds": "0.004"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_malformed_identity_precondition_never_mutates[]",
+    "outcome": "passed",
+    "seconds": "0.005"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_malformed_identity_precondition_never_mutates[True]",
+    "outcome": "passed",
+    "seconds": "0.004"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_malformed_identity_precondition_never_mutates[12]",
+    "outcome": "passed",
+    "seconds": "0.004"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_malformed_identity_precondition_never_mutates[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+    "outcome": "passed",
+    "seconds": "0.004"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_malformed_identity_precondition_never_mutates[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+    "outcome": "passed",
+    "seconds": "0.004"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_malformed_identity_precondition_never_mutates[proof6]",
+    "outcome": "passed",
+    "seconds": "0.004"
+  },
+  {
+    "classname": "tests.test_management_conflict_workspace",
+    "name": "test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401",
+    "outcome": "passed",
+    "seconds": "0.182"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_stage02_preserves_baseline_authority_function[servicePresentations-9d0c314b2cc36ee601aa6d58946cfb064527c8c1e1548f352ff11582bad393c1]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_stage02_preserves_baseline_authority_function[controlBlocker-e87ab7132570d82a56b3aa4ced3833d0cd72b9bf9d1181c1a918fe1fa9326978]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_stage02_preserves_baseline_authority_function[requestControl-72c3de18bb46cc9880b6e3eab363cd6f1a821cffe95897c9565f051bc9319fb0]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_conceptual_guidance_is_advanced_only_not_normal_context",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_library_uses_existing_single_forms_in_closed_native_disclosure[account-form]",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_library_uses_existing_single_forms_in_closed_native_disclosure[import-form]",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_stage02_keeps_root_mirror_exact[app.js]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_stage02_keeps_root_mirror_exact[index.html]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_composition",
+    "name": "test_stage02_keeps_root_mirror_exact[style.css]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[False]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[None]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[0]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[1]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[true]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad5]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_critical_task_gate_never_accepts_false_or_truthy_nonboolean[bad6]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_original_baseline_false_facts_remain_collectible_not_acceptance",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_status_aggregate_reuses_bound_service_presentation_not_raw_status_health",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_contextual_status_navigation_never_sends_plan_action_or_creates_editor",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_recovery_uses_existing_controls_and_explicit_focused_native_tasks",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_status_workspace",
+    "name": "test_logs_unavailable_is_plain_truth_not_unimplemented_fake_control",
+    "outcome": "passed",
+    "seconds": "0.000"
+  }
+]
