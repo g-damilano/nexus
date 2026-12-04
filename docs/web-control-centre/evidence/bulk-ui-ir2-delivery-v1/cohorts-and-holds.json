@@ -1,0 +1,63 @@
+{
+  "status": "HOLD_CAPACITY_OWNED_CHROME_STARTUP_AFTER_NAMED_UI_PASSES",
+  "new_cohorts": {
+    "uncertainty": {
+      "runs": 1,
+      "true_facts": 37,
+      "complete": true,
+      "overlap_prior_facts": 29,
+      "served_pre": 7,
+      "served_post": 7,
+      "guard_page_blocked": 0
+    },
+    "malformed_delivery": {
+      "runs": 1,
+      "variants": 9,
+      "true_facts": 61,
+      "complete": true,
+      "served_pre": 7,
+      "served_post": 7,
+      "guard_page_blocked": 0
+    },
+    "capacity_evaluator": {
+      "positive": "PASS",
+      "negative_rejected": 8,
+      "product_proof": false
+    },
+    "capacity_runner": {
+      "startup_attempts": 1,
+      "exercise_runs": 0,
+      "runtime13": "NOT_RUN",
+      "reason": "Owned Chrome control-file PermissionError"
+    }
+  },
+  "carried_not_rerun": [
+    "lifecycle19/seven negatives",
+    "pure8/four negatives",
+    "matrix28",
+    "U0721/original12/retained26"
+  ],
+  "old_uppercase_case_alias_witness": "29true/onefalse remains FAILED; corrected explicit lowercase new intent is distinct",
+  "old_capacity": "6true/onefalse and old-artifact corrected13 not upgraded",
+  "other_old_missing_atoms_AFTER": "Remain missing; no retrofill",
+  "independent_all_eight_acceptance": false,
+  "L03_full_product_human_native_G00_G17": "HOLD",
+  "NOT_RUN": [
+    "capacity512 runtime13",
+    "remaining discovery empty/error/Control-entry",
+    "exact32/byte/server400_413_415/pending duplicate-action branches",
+    "account confirmed save",
+    "other definite-nonwrite/prewrite retry branches",
+    "full native pointer320/focus/assistive",
+    "genuine200",
+    "native OS picker",
+    "wire loss",
+    "host installation/live/native platform"
+  ],
+  "narrow_custody93_entries5": "PASS",
+  "bytecode": 0,
+  "raw3403_repeated": false,
+  "production_observer_guard_evaluator_framework_changes": 0,
+  "own_push": false,
+  "next": "Parent tooling recovery authority; no guessed cause, permission change, alternate launcher or retry"
+}

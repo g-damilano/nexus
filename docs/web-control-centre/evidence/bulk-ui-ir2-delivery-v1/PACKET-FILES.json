@@ -1,0 +1,96 @@
+{
+  "status": "HOLD_CAPACITY_OWNED_CHROME_STARTUP_AFTER_NAMED_UI_PASSES",
+  "files": [
+    {
+      "path": "actual-commands.json",
+      "sha256": "774400fb55e0cbfcef68981aff081ee9e2cbba82165269f685dd0880c11981ac",
+      "bytes": 7607
+    },
+    {
+      "path": "capacity-controls.json",
+      "sha256": "b6a06b44b8f8b3a5356e430ea571a6def7459cd1fd1c95e122d131978fd0649c",
+      "bytes": 298
+    },
+    {
+      "path": "CAPACITY-FREEZE-v1.md",
+      "sha256": "b65710360c5854004c0ef31a7d5d6f06d4906ef80d5f4bff079daeca28fd0720",
+      "bytes": 2796
+    },
+    {
+      "path": "capacity-pins.json",
+      "sha256": "860beee2195e9b885b434d77a48002dd145f1d99b331245a0e4d2add7603c2e5",
+      "bytes": 790
+    },
+    {
+      "path": "capacity-source.json",
+      "sha256": "b081fdae3d54cc421859c50a581c2300e43dab5efe340c6f6f14088c65740a0e",
+      "bytes": 354
+    },
+    {
+      "path": "capacity-startup-failure.json",
+      "sha256": "ceb6179f10abdbf8632837e769652a9449b43430f9555a73f75acdd9a063445b",
+      "bytes": 855
+    },
+    {
+      "path": "capacity_contract.py",
+      "sha256": "2799547f8826abc04c34e670ae8b05af739891e8674ed49afedf7c55283406b0",
+      "bytes": 1195
+    },
+    {
+      "path": "cohorts-and-holds.json",
+      "sha256": "6ce03bc4df25d6903cfab341a0c6575a7defbd051f6db776c1990dd4f3d181d7",
+      "bytes": 2058
+    },
+    {
+      "path": "custody-facts.json",
+      "sha256": "a8e03aaaf11326ddc93abe540e018e6ac72f23c2c403685c0981f41c9cd380cb",
+      "bytes": 1695
+    },
+    {
+      "path": "malformed-result.json",
+      "sha256": "4ac23ad04a41d146c2adace48bdaee58db02df08f54bf15efb2eb72338b66530",
+      "bytes": 25663
+    },
+    {
+      "path": "NEW-INTENT-FREEZE-v4.md",
+      "sha256": "826501d9cebe2b5211192204d9c4bcd969fd0d7123a22ce8343e71cb17410543",
+      "bytes": 2995
+    },
+    {
+      "path": "new-intent-v4-pins.json",
+      "sha256": "7ade7bc1d77ebc6537851d0c7ce90767f391210dba96ada03ac1ce8be5b1b55a",
+      "bytes": 774
+    },
+    {
+      "path": "new-intent-v4.diff",
+      "sha256": "f47a0d607f93eed59b4ed0ca8ba4ed6a81b999d79c4fda492cf479eb9a7fff9a",
+      "bytes": 1966
+    },
+    {
+      "path": "retained-uncertainty-1440.json",
+      "sha256": "e1d14c615e7b4a4773ba26bd5a4e09d6834c8025e616c4712f067dd79967cbe8",
+      "bytes": 5409
+    },
+    {
+      "path": "retained-uncertainty-320.json",
+      "sha256": "a9ebb2c8cc6fae6670045ebdc3aa95e4f511c4ee1a7067799f32350f51ec7746",
+      "bytes": 5385
+    },
+    {
+      "path": "retained-uncertainty-320.png",
+      "sha256": "73011dfdd98cbd1efffc9b6f7d900f073dc0104caffb28274989a9df5d5378dd",
+      "bytes": 115204
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "82e27ac1dbc268fca6cea9c52c90f9b1fbad42e9bd63d2d7d1647a22aa746e75",
+      "bytes": 10604
+    },
+    {
+      "path": "uncertainty-result.json",
+      "sha256": "2d56421bcd63248bc7cc5ac836b27c36ea208a67587bbacf79ef31273d33c2ff",
+      "bytes": 15774
+    }
+  ],
+  "privacy": "Explicit safe derivative allowlist, no raw bodies/state/profiles/identities/logs; one inspected original synthetic frame"
+}

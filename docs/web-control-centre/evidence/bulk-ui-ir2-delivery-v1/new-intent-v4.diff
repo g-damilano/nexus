@@ -1,0 +1,21 @@
+--- failed-West/followup_driver_v3.py
++++ explicit-new-intent-west/followup_driver_v4.py
+@@ -278,13 +278,15 @@
+                 await cdp.settle("!busy")
+                 await require("batch_fence_before_read_POST_"+region,await cdp.evaluate("window.__reads")==reads and len(writes())==posts)
+             phase="new-intent-trusted-suffix"
+-            await choose([("suffix.ovpn","West",PROFILE,False)])
++            await choose([("suffix.ovpn","west",PROFILE,False)])
+             await require("new_suffix_review_no_implicit_POST",len(writes())==2 and await cdp.evaluate("!document.getElementById('batch-submit').disabled&&batchFiles[0].filename==='suffix.ovpn'"))
++            await require("explicit_corrected_location_review_original_ledger_unchanged",len(writes())==2
++                and await cdp.evaluate("batchFiles.length===1&&batchFiles[0].region==='west'&&document.getElementById('batch-region-0').value==='west'&&batchAttempts[0].rows[2].region==='West'&&batchAttempts[0].rows[2].outcome==='not_attempted'"))
+             await pointer("#batch-submit")
+             await eq("explicit_suffix_only_new_intent",await rows(),expected+["accepted"])
+             await require("suffix_exact_body_and_bytes",len(writes())==3 and writes()[-1]["body"]=={"files":[{
+-                "region":"West","filename":"suffix.ovpn","content_base64":base64.b64encode(PROFILE.encode()).decode()}]}
+-                and (fixture.state.profiles_path/"West/suffix.ovpn").read_bytes()==PROFILE.encode())
++                "region":"west","filename":"suffix.ovpn","content_base64":base64.b64encode(PROFILE.encode()).decode()}]}
++                and (fixture.state.profiles_path/"west/suffix.ovpn").read_bytes()==PROFILE.encode())
+         elif CASE=="malformed":
+             phase="controlled-invalid-delivery"
+             for fault in ("missing","extra","reordered","duplicate-index","wrong-region","projection","private-field","truncated","loss"):

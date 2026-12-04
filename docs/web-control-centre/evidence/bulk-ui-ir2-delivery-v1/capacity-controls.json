@@ -1,0 +1,14 @@
+{
+  "positive": "PASS",
+  "contradictory_negatives_rejected": [
+    "rows",
+    "shown_rows",
+    "empty_hidden",
+    "old_metadata_exact",
+    "fence_retained",
+    "file_reads",
+    "batch_posts",
+    "submit_disabled"
+  ],
+  "scope": "Evaluator only; not capacity runtime proof"
+}

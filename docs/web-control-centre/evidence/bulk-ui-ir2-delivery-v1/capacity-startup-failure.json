@@ -1,0 +1,20 @@
+{
+  "provenance": "Authored explicit redacted derivative of exact retained private stderr; no app frame was obtained",
+  "error_type": "PermissionError",
+  "errno": 13,
+  "reason": "Permission denied reading owned Chrome DevToolsActivePort",
+  "location": "Unchanged scripts/management_diagnostics_browser.py:154, before CDP connection",
+  "cause_or_lock_holder": "UNKNOWN; no probe/intervention",
+  "runner_attempts": 1,
+  "returncode": 1,
+  "capacity_exercise_entered": false,
+  "runtime13": "NOT_RUN",
+  "synthetic511_rows": "NOT_SEEDED",
+  "task_read_POST_qualification": "NOT_OBTAINED; not an instrumented zero-write PASS",
+  "served_before": "NOT_OBTAINED",
+  "served_after": "NOT_OBTAINED",
+  "frame": "NOT_OBTAINED",
+  "guard_final": "NOT_OBTAINED",
+  "routine_login": "NOT_RUN",
+  "repair_retry_or_permission_change": false
+}

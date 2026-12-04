@@ -1,5 +1,13 @@
 # Recoverable development index
 
+**Batch UI independent uncertainty/delivery PASS_SCOPED:** [37/61 fact cohorts and capacity startup HOLD](bulk-import-ui-delivery-pass-startup-hold-20261204.md).
+Corrected reviewed suffix intent and nine controlled delivery variants complete;
+both served7 before/after/final guards exact. Not real wire-loss qualification.
+Capacity evaluator qualifies, but owned Chrome control-file PermissionError stops
+before task/CDP/login; runtime13/metadata seed/HTTP/served evidence NOT_RUN.
+Bounded owned-file launcher readiness correction authorized; no permissions/
+product changes or alternate browser. Remaining families/integration held.
+
 **Batch UI retention/cross-route fences exercised:** [29 true facts; suffix case-alias fixture HOLD](bulk-import-ui-suffix-fixture-hold-20261204.md).
 Visible route succeeds; File/retry disposal, safe ledger retention, accepted/
 uncertain+alias batch/single fences and fresh legacy201 exact body/bytes pass.

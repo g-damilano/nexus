@@ -1,0 +1,160 @@
+{
+  "provenance": "Exact recorded argv/cwd/process-local env; no raw log/profile control-file path",
+  "stages": {
+    "uncertain": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2h\\followup_driver_v4.py",
+        "--installed",
+        "G:\\NexusQualification\\biui-ir2h\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "uncertain"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2h",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2h\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2h\\cache"
+      },
+      "pins": {
+        "followup_driver_v4.py": "68cd854776abb233b53b883418cd56cd1360d01299314562203fe3bb0455eed3",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "launch_v7.py": "2637a2bea3625ae0df6e55bb8ef6d03931cbb683f132f547044da93fa55b3c04",
+        "NEW-INTENT-FREEZE-v4.md": "826501d9cebe2b5211192204d9c4bcd969fd0d7123a22ce8343e71cb17410543",
+        "new-intent-v4.diff": "f47a0d607f93eed59b4ed0ca8ba4ed6a81b999d79c4fda492cf479eb9a7fff9a",
+        "carried-observer-controls.json": "6e86da88ad7ffeab92054365dd3f83bdd7e67e8578ccd7f1fada320bf345b178",
+        "carried-flow-controls.json": "1ee0853f9de82a703bb27a9486ee7064d9866e68b94639b73ca05bcd97f2d40f"
+      },
+      "returncode": 0
+    },
+    "malformed": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2h\\followup_driver_v4.py",
+        "--installed",
+        "G:\\NexusQualification\\biui-ir2h\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "malformed"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2h",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2h\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2h\\cache"
+      },
+      "pins": {
+        "followup_driver_v4.py": "68cd854776abb233b53b883418cd56cd1360d01299314562203fe3bb0455eed3",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "launch_v7.py": "2637a2bea3625ae0df6e55bb8ef6d03931cbb683f132f547044da93fa55b3c04",
+        "NEW-INTENT-FREEZE-v4.md": "826501d9cebe2b5211192204d9c4bcd969fd0d7123a22ce8343e71cb17410543",
+        "new-intent-v4.diff": "f47a0d607f93eed59b4ed0ca8ba4ed6a81b999d79c4fda492cf479eb9a7fff9a",
+        "carried-observer-controls.json": "6e86da88ad7ffeab92054365dd3f83bdd7e67e8578ccd7f1fada320bf345b178",
+        "carried-flow-controls.json": "1ee0853f9de82a703bb27a9486ee7064d9866e68b94639b73ca05bcd97f2d40f"
+      },
+      "returncode": 0
+    },
+    "capacity-controls": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2h\\capacity_contract.py"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2h",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2h\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2h\\cache"
+      },
+      "pins": {
+        "capacity_contract.py": "2799547f8826abc04c34e670ae8b05af739891e8674ed49afedf7c55283406b0",
+        "capacity_driver.py": "9c5de601af3cd34835bdee48e7ef49cb6a033b4d0cec6a8afda353ee646340cc",
+        "launch_capacity.py": "4782c9ab34e2fd2f0996213108197d9b0d278a4cea79cb25934e9835ddee57ec",
+        "CAPACITY-FREEZE-v1.md": "b65710360c5854004c0ef31a7d5d6f06d4906ef80d5f4bff079daeca28fd0720",
+        "capacity-source.json": "b081fdae3d54cc421859c50a581c2300e43dab5efe340c6f6f14088c65740a0e",
+        "raw/scripts/management_batch_retention_browser.py": "fc8cfcd588735eb91f57c3a61765e981cd59a63652ff75551f04f5df75da9a2c",
+        "followup_driver_v4.py": "68cd854776abb233b53b883418cd56cd1360d01299314562203fe3bb0455eed3",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d"
+      },
+      "returncode": 0
+    },
+    "capacity-runtime": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2h\\capacity_driver.py",
+        "--installed",
+        "G:\\NexusQualification\\biui-ir2h\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2h",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2h\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2h\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2h\\cache"
+      },
+      "pins": {
+        "capacity_contract.py": "2799547f8826abc04c34e670ae8b05af739891e8674ed49afedf7c55283406b0",
+        "capacity_driver.py": "9c5de601af3cd34835bdee48e7ef49cb6a033b4d0cec6a8afda353ee646340cc",
+        "launch_capacity.py": "4782c9ab34e2fd2f0996213108197d9b0d278a4cea79cb25934e9835ddee57ec",
+        "CAPACITY-FREEZE-v1.md": "b65710360c5854004c0ef31a7d5d6f06d4906ef80d5f4bff079daeca28fd0720",
+        "capacity-source.json": "b081fdae3d54cc421859c50a581c2300e43dab5efe340c6f6f14088c65740a0e",
+        "raw/scripts/management_batch_retention_browser.py": "fc8cfcd588735eb91f57c3a61765e981cd59a63652ff75551f04f5df75da9a2c",
+        "followup_driver_v4.py": "68cd854776abb233b53b883418cd56cd1360d01299314562203fe3bb0455eed3",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d"
+      },
+      "returncode": 1
+    }
+  },
+  "metadata_commands": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2h/prepare.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2h/prepare_capacity.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2h/custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2h/custody.py",
+      "post-stop"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2h/seal_review.py"
+    ]
+  ],
+  "freezes": "Syntax-only ast/difflib/hash and individually manifest-verified source recovery before control/app stages",
+  "NOT_RUN_after_block": [
+    "capacity runtime13 tasks",
+    "discovery/serverboundary/accountsave/remaining UI",
+    "no U07/pure/lifecycle/matrix/12/26/backend/full/source/oldcapacity replay"
+  ]
+}
