@@ -1587,6 +1587,10 @@ $("advanced").addEventListener("change", () => {
 });
 $("add-service").addEventListener("click", () => { if (!busy && snapshot) openEditor(); });
 $("cancel-edit").addEventListener("click", () => closeEditor());
+$("editor-review-open").addEventListener("click", () => {
+  $("editor-review").focus();
+  $("editor-review").scrollIntoView({block: "start"});
+});
 $("endpoint-search").addEventListener("input", renderEndpoints);
 function showImportResult(text, error = false) {
   $("import-result").textContent = text;

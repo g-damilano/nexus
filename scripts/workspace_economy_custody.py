@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-def verify(source, installed, wheel, proof, root):
+def verify(source, installed, wheel, proof, root, manifest_name="package-candidate1.json"):
     evidence = json.loads(proof.read_bytes())
     assert evidence["archive_configs"] == {"core.autocrlf": "false", "core.eol": "lf"}
     assert {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()} == set(evidence["files"])
@@ -15,7 +15,8 @@ def verify(source, installed, wheel, proof, root):
         raw = (source / name).read_bytes()
         assert sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == row["git_blob"], name
         assert sha256(raw).hexdigest() == row["sha256"], name
-    manifest = json.loads((source / "docs/web-control-centre/evidence/workspace-economy-v1/package-candidate1.json").read_bytes())
+    assert manifest_name in {"package-candidate1.json", "package-candidate2.json"}
+    manifest = json.loads((source / "docs/web-control-centre/evidence/workspace-economy-v1" / manifest_name).read_bytes())
     package = manifest["package_sha256"]
     assert len(package) == 93
     assert {p.relative_to(installed).as_posix() for p in (installed / "nexus").rglob("*") if p.is_file()} == set(package)
@@ -45,5 +46,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "installed", "wheel", "proof", "root"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--manifest-name", default="package-candidate1.json")
     args = parser.parse_args()
     print(json.dumps(verify(**vars(args)), indent=2))

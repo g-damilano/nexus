@@ -138,11 +138,11 @@ async def exercise(cdp, fixture, output):
         (output / f"{case}-{stage}-geometry.json").write_text(json.dumps(sample,indent=2),encoding="utf-8")
         stage_layouts.append(json.loads(await cdp.evaluate(controls.LAYOUT)))
     async def review_link():
-        if not await cdp.evaluate("!!document.querySelector('a[href=\"#editor-review\"]')"):
+        if not await cdp.evaluate("!!document.getElementById('editor-review-open')"):
             return {"present":False,"tested":False}
         before = await cdp.evaluate("window.__economyCalls.filter(r=>r.method!=='GET').length")
         await cdp.evaluate("window.__economyReviewDraft=draft;window.__economyReviewBase=draft.base")
-        await key(cdp, 'a[href="#editor-review"]')
+        await key(cdp, '#editor-review-open')
         proof = await cdp.evaluate("""document.activeElement.id==='editor-review'
           &&draft===window.__economyReviewDraft&&draft.base===window.__economyReviewBase
           &&document.getElementById('save-review').getBoundingClientRect().top>=0

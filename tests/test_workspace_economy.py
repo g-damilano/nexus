@@ -7,13 +7,16 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/web-control-centre/evidence/workspace-economy-v1"
-DELTA = json.loads((EVIDENCE / "approved-app-delta-v1.json").read_bytes())
+DELTA = json.loads((EVIDENCE / "approved-app-delta-v2.json").read_bytes())
 
 
 def normalize_workspace_economy(text):
     for row in DELTA["function_changes"]:
         assert text.count(row["after"]) == 1, "Missing or changed approved A02 presentation span"
         text = text.replace(row["after"], row["before"], 1)
+    for added in DELTA["navigation_additions"]:
+        assert text.count(added) == 1, "Missing or altered read-only native navigation"
+        text = text.replace(added, "", 1)
     assert sha256(text.encode()).hexdigest() == DELTA["baseline_app_sha256"]
     return text
 
@@ -45,7 +48,8 @@ def test_scope_detail_and_native_review_link_do_not_clone_writer_or_overlay():
     assert ids["editor-review"][1]["tabindex"] == "-1"
     assert ids["save"][1]["type"] == "submit"
     html = (root / "src/nexus/management/static/index.html").read_text(encoding="utf-8")
-    assert 'href="#editor-review">Review and save</a>' in html
+    assert ids["editor-review-open"][1]["type"] == "button"
+    assert html.count('id="editor-review-open"') == 1
     style = (root / "src/nexus/management/static/style.css").read_text(encoding="utf-8")
     assert "max-height:min(24rem,40dvh);overflow:auto" in style
     assert "position:sticky" not in style and "position:fixed" not in style
