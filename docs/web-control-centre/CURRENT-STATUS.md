@@ -9,14 +9,22 @@ existing-engine candidate and independent raw-LF guard scope are qualified in
 [DEP-B](compose-artifact-integrated-20261204.md), separately from application code.
 Historical failures and scoped results remain in the linked receipts.
 
+LOG-H records one real installed Windows/Python loopback embedding journey:
+[host contract and results](runtime-log-host-receipt-v1.md).
+Producer PASS_SCOPED: canonical login, authenticated dry-run retry-log delivery,
+logout and exact listener/source-handler cleanup. Handler counts3→4→3; eight
+HTTP results200/401/200/200/403/200/200/401. Independently driver/evidence-reviewed,
+not independently host-replayed; LOG-H PASS_SCOPED, closure requires exact remote
+readback. No production/default/guard change or artifact rebuild.
+
 LOG-O qualifies explicit application-owned source startup/cleanup:
 [owner contract, source and installed qualification](runtime-log-owner-receipt-v1.md).
 Source8057b732 and evidence48530d7c are integrated; producer12 affected cases,
 independent6 selected cases and producer-installed1 pass, with independent
 shipping evidence review (not replay). Attach on startup, capture control's final
 retry then detach in finally, including qualified shutdown error/cancellation.
-Default/borrowed behavior and authentication unchanged. Closure requires exact
-remote readback. No CLI/default activation or viewer/handoff change.
+Default/borrowed behavior and authentication unchanged. Published at45d23f9f.
+No CLI/default activation or viewer/handoff change.
 
 LOG-A adds an authenticated, fixed64 read of an explicitly supplied LOG-R source:
 [caller contract and qualification](runtime-log-api-receipt-v1.md).
@@ -38,7 +46,7 @@ LOG-A separately qualifies the optional authenticated caller.
 |---|---|
 | 00–05 | Qualified in recorded scopes, including blocker composition. A02 presentation-only improvements are integrated without the held viewer; combined installed editor45/45 and native216/216, accounts30/30 and native46/46 pass as separate fact cohorts. |
 | 06 | Single-file/accounts and batch backend qualified in recorded scopes. Batch UI passes independent original U01–U08 bounded critical mapping; selectively integrated with A02. Source213 affected tests and two independent combined installed seam cohorts pass. No whole-product/install/live acceptance. |
-| 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. LOG-R source and LOG-A authenticated API qualified; LOG-O explicit opt-in application ownership/startup/cleanup PASS_SCOPED with independent source6 and reviewed producer-installed evidence. Viewer remains owner-branch-only: producer installed results do not replace blocked independent qualification. No default CLI activation; full D02 remains unfinished. |
+| 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. LOG-R source, LOG-A authenticated API and LOG-O explicit opt-in ownership qualified. LOG-H actual installed Windows loopback journey PASS_SCOPED as producer execution independently driver/evidence-reviewed, not independently replayed. Viewer remains owner-branch-only: producer results do not replace blocked independent qualification. No default CLI activation; full D02 remains unfinished. |
 | 08 | Earlier lifecycle/first-access IO/emergency scopes retained. New source-free current-image Compose candidate reaches protected browser on the qualified existing Windows Docker/Linux engine; independent guard49 passes. Image acquisition, ordinary token handoff, publisher trust, GUI desktop and update/rollback remain unfinished. New core bytes do not migrate old lifecycle authority. |
 | 09 | Pending coherent final installation, security, accessibility and end-to-end acceptance. No whole-product, human or live-service acceptance. |
 
@@ -74,9 +82,9 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. After LOG-O exact publication/readback, continue a distinct remaining gap:
-   supported-host explicit embedder activation or an authorized deployment/
-   lifecycle unit (no default logging change inferred), protected
+1. After LOG-H exact publication/readback, continue a distinct authorized
+   deployment/lifecycle gap or supported operator activation (no default logging
+   change inferred), protected
    operator handoff, acquisition/trust or version-bound lifecycle. DEP-B fresh
    startup stays closed; do not rebuild/replay it without invalidated evidence.
 2. Qualify remaining zoom/accessibility/security/final coherent regression and

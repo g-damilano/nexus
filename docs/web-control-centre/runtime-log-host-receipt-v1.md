@@ -151,3 +151,39 @@ accessibility, human/live VPN/release/provisioning remain separate and unqualifi
 Three-increment reassessment above retained: bounded approach, no measured cost
 dominance, no retrospective clean rounds. Active/wait/tokens/provider/compute
 cost UNKNOWN. Next is parent evidence review, not another environment/build.
+
+## Independent disposition and parent integration
+
+Independent reviewer recommends **ACCEPT_SCOPED**: producer REAL installed
+Windows loopback embedding journey, independently driver/evidence-reviewed,
+NOT independently replayed host execution or human acceptance. No new host,
+test, build/install or network execution in review.
+
+[Independent review and reconstruction](evidence/logh-independent-v1/REVIEW.md).
+Public-safe packet SHA256
+`8af3877a918f45aabd5dbea3ed3b30309a3f1b5106a697ddc79aa1c5b80c1b88`;
+coordinator verified and retained all11 manifest-listed payloads byte-for-byte.
+Review checked exact four-file-only diff, unchanged94 production blobs/mirrors,
+artifact/import binding, eight actual-request assertions, privacy projection,
+and cleanup measurements before defensive socket close. No missing critical
+success-phase assertion found for this bounded journey.
+
+Limits remain explicit: import ownership assertion precedes the journey, not an
+exhaustive post-journey import-hook/tamper audit; no post-journey artifact rehash.
+Python audit is not a native syscall sandbox. State equality begins after normal
+application construction, not a claim of zero initialization writes. Cleanup
+finally blocks do not guarantee completion under arbitrary hang/kill. Producer
+host execution is not independently replayed or ordinary-user/human acceptance.
+
+Coordinator accepts the named LOG-H contract and fast-forward integrated
+`b7c03828b20156691d84e2309474d1d1d9af70c4` from exact45d23f9f.
+Coordinator custody confirms exact parent, frozen driver hash, and only four
+qualification files added: production/tests/scripts/existing guards unchanged.
+No host replay, artifact rebuild or environment duplication for integration.
+
+Publication contract: owner and feature/integration refs, exact remote commit/
+tree/parent/changed-blob readback, then README-only main discovery. G16 closes
+only when that external readback succeeds. Whole-product G17/native authority,
+ordinary installation/distribution/handoff, viewer/full D02/default CLI activation,
+security/accessibility, final regression/end-to-end/human/live remain separate.
+No runtime merge into main, release, actual server provisioning or live VPN.

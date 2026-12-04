@@ -1,0 +1,58 @@
+{
+  "owner": "b7c03828b20156691d84e2309474d1d1d9af70c4",
+  "direct_parent": "45d23f9f2ea4f48bc0f47d3bc408a02b2551aec7",
+  "exact_diff": [
+    "A\tdocs/web-control-centre/evidence/runtime-log-host-v1/host-replay.py",
+    "A\tdocs/web-control-centre/evidence/runtime-log-host-v1/results.json",
+    "A\tdocs/web-control-centre/runtime-log-host-contract-v1.md",
+    "A\tdocs/web-control-centre/runtime-log-host-receipt-v1.md"
+  ],
+  "recovered_files": {
+    "docs/web-control-centre/evidence/runtime-log-host-v1/host-replay.py": {
+      "sha256": "93503302a0bedf20005b33b0a1c0c03ccb267e79c84d324d992fbca2a9c1117a",
+      "bytes": 19324,
+      "git_blob": "815b8324d22be761b1cca4e38758826a3b812161"
+    },
+    "docs/web-control-centre/evidence/runtime-log-host-v1/results.json": {
+      "sha256": "5700c52fc6bb144cf1aad0619fb01977e4633deb6e16bbd8c9d23e6259bb4d33",
+      "bytes": 2365,
+      "git_blob": "dd06e783100b9c85da94f852f5ee409b8feaec07"
+    },
+    "docs/web-control-centre/runtime-log-host-contract-v1.md": {
+      "sha256": "4fbb3bbd5f38f2c0572bd473898805f1e0ef18f5030790993dc22e8ba96bd8fd",
+      "bytes": 4975,
+      "git_blob": "ff7c31e4fc5ea637fba3d56a2da979fbc1168bf4"
+    },
+    "docs/web-control-centre/runtime-log-host-receipt-v1.md": {
+      "sha256": "539ab9b1c237262a55861e4b364fe6713c46d80f14607d7153b57e4a2bd7f166",
+      "bytes": 9088,
+      "git_blob": "1380e06087640d418ea58da0f607b9ec6a82ae21"
+    },
+    "AGENTS.md": {
+      "sha256": "2b15f98ec1fea452ccf0636362e120d4dc75ee12f28edf26be1ddd9849178312",
+      "bytes": 5620,
+      "git_blob": "bae65a7e1758f5a43913c1c5fefdd97082a30add"
+    },
+    "docs/web-control-centre/OPENCODE-HANDOFF.md": {
+      "sha256": "6a790bd01f23a47d124586490458eec48bbcd2122cb68fbac68507bcd7f326d9",
+      "bytes": 11265,
+      "git_blob": "37ec00f286d74831e34b12e98ecd543ca8167602"
+    },
+    "docs/web-control-centre/OPENCODE-GOAL.txt": {
+      "sha256": "84e31e3849a08b454c3e43f916a9cd22b5693173b4679743269114dcffeedb3f",
+      "bytes": 6616,
+      "git_blob": "d3a0d56c40da4d925ff7bceb6340f1829d17301d"
+    }
+  },
+  "all94_production_blobs_unchanged_and_exact_mirrors": true,
+  "production_source_pins": {
+    "src/nexus/management/server.py": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+    "src/nexus/observability/runtime_logs.py": "883aa59568f9814450086876d67944e79484a0201054e776d7571db204c96230"
+  },
+  "prior_packets_readback_unchanged": {
+    "G:/NexusQualification/logo-independent-v1/logo-independent-v1-accept-scoped.zip": "3fd7f27b44ed5e59c08c387427009f995b12e09e7a5ece4e9654a20a1439d799",
+    "G:/NexusQualification/loga-independent-addendum-v2/loga-independent-final-addendum-v2.zip": "cbc6ab04c252209284080226bb435b2fd3080d923052eb12e8c98bced23af44c",
+    "G:/NexusQualification/logr-independent-addendum-v3/logr-independent-final-addendum-v3.zip": "17152f66d4fc0c0559ff0c2086a623dbc9966221f9c70455f501c2952a81e67e"
+  },
+  "host_application_test_build_execution": "NONE; read-only Git and public evidence review"
+}

@@ -1,0 +1,58 @@
+{
+  "status": "PASS_SCOPED",
+  "phase": "complete",
+  "host_attempts": 1,
+  "artifact": {
+    "source_candidate": "8057b732e923cee7fc2ea3dab1f26024e53ceefb",
+    "prior_custody_sha256": "1e4322be4ed1c5faccb58d8547adfc4ad190c34c2bda9f370556b3cc94109e7c",
+    "wheel_sha256": "b71c34849dfd54c955d6b43bc2257519aa244a1af8384597acf3120821a64ae8",
+    "target_manifest_sha256": "509d9a27e0bf78bbdcb924a3af7ab1e399bdd383f55b6cf670a79804bc4e9249",
+    "exact_package_members": 94,
+    "other93_and_entries5": "carried_verified_proof",
+    "server_sha256": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+    "runtime_sha256": "883aa59568f9814450086876d67944e79484a0201054e776d7571db204c96230"
+  },
+  "child_exit_code": 0,
+  "journey": {
+    "status": "PASS_SCOPED",
+    "phase": "complete",
+    "http": [
+      {"name": "health", "status": 200},
+      {"name": "unauthenticated", "status": 401},
+      {"name": "login", "status": 200},
+      {"name": "attached_empty", "status": 200},
+      {"name": "wrong_host", "status": 403},
+      {"name": "runtime_row", "status": 200},
+      {"name": "logout", "status": 200},
+      {"name": "old_session", "status": 401}
+    ],
+    "guard": {"blocked": [], "owned_binds": 1, "exact_port_connect_events": 0},
+    "cleanup": {
+      "client_closed": true,
+      "runner_sites_empty": true,
+      "runner_server_none": true,
+      "handler_set_restored": true,
+      "final_handler_count": 3,
+      "listener_closed_by_runner": true,
+      "listener_closed_finally": true
+    },
+    "dependencies": {"python": "3.12.10", "aiohttp": "3.14.5", "loguru": "0.8.0"},
+    "installed_import_ownership": true,
+    "baseline_handler_count": 3,
+    "construction_handler_set_unchanged": true,
+    "startup_added_handler_count": 1,
+    "owned_listener_is_loopback": true,
+    "one_time_files_consumed": true,
+    "empty_is_attached_volatile_not_health": true,
+    "controlled_retry_calls": 2,
+    "controlled_retry_result_identity": true,
+    "closed_row_and_protection_headers": true,
+    "secret_exclusion": true,
+    "retained_rows": 1,
+    "reads_logout_handler_set_unchanged": true,
+    "state_unchanged_during_started_journey": true,
+    "phase_before_cleanup": "old_session"
+  },
+  "outer": {"stderr_nonempty": false, "logging_errors": 0, "closed_stream_errors": 0, "tracebacks": 0},
+  "outer_elapsed_seconds": 4.515
+}

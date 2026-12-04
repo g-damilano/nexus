@@ -1,10 +1,17 @@
 # Recoverable development index
 
-**LOG-O explicit opt-in source owner PASS_SCOPED:**
+**LOG-H real installed loopback journey PASS_SCOPED:**
+[one Windows/Python startup/login/log-delivery/logout/cleanup journey](runtime-log-host-receipt-v1.md).
+Producer host execution independently driver/evidence-reviewed, not independently
+replayed. Existing artifact read-only, new private synthetic state; no rebuild,
+production change, ordinary installation/handoff, viewer or live VPN claim.
+Closure requires exact remote readback.
+
+**LOG-O explicit opt-in source owner published PASS_SCOPED at45d23f9f:**
 [startup/final-control-retry/cleanup, producer12, independent6 and installed1](runtime-log-owner-receipt-v1.md).
 Installed producer evidence is independently reviewed, not independently replayed.
 Default/borrowed behavior and auth unchanged; no CLI/default source activation,
-held viewer or handoff work. Closure requires exact remote readback.
+held viewer or handoff work.
 
 **LOG-A authenticated runtime-log caller published PASS_SCOPED at3b1b3c46:**
 [fixed64 protected snapshot, affected38 source cases, independent source6,
