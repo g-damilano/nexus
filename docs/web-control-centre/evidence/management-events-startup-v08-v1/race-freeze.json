@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "REQUIREMENTS_FROZEN_BEFORE_PRODUCT_EDIT_NOT_RUN",
+  "base": "6c247aae37fa21d6d65b52d73c42017edc6e3f7f",
+  "original_candidate": "add542a888442340129d97cbb7ed1f68d2d347d9",
+  "review_packet_sha256": "ff00fb5f7ac86ad0f5a74ff110cc54f92017067ed9a944e2384aec9c2308cdd8",
+  "review_sha256": "08830d43b97a68030d8341766d1bd6ad811bedaee84c6c5ce26524ca15e1ba0c",
+  "sampler_v2_sha256": "98d676d49254f8de5eb5ace4ca9be57b98612fa532bb1f17516c79139f2d1939",
+  "original_oracles_sha256": "409eb82896863fc27f54d5ac0428053888035e53fe18d8527b44fb71bdfbb011",
+  "all_packet_manifest_members_verified": 35,
+  "original_result": "21 PASS/1 critical V08 FAIL/18 NOT_RUN; eight evaluator controls PASS; immutable candidate4",
+  "races": {
+    "R1": "Unchanged original sampler: accepted startup A200 held, real B login, releaseA, Bcsrf preserved/nativeplan200/noaction",
+    "R2": "Current genuine A200 startup restores; current genuine A401 startup after real backend logout clears; no replay",
+    "R3": "Denied startup A401 held through real B login; release does not revoke B or overwrite B message; native B plan valid",
+    "R4": "Real A startup openWorkspace refresh config200 held through real B login/save/new draft; release cannot overwrite B projections/draft/CAS or message"
+  },
+  "replay_order": [
+    "unchanged independent sampler-v2 first on immutable new candidate",
+    "producer R2/R3/R4 narrow cases",
+    "affected original UI12 once if needed"
+  ],
+  "pending_event_B_read_availability": "NOT_RUN_DISTINCT_NOT_CLAIMED",
+  "A02_pause_checkpoint": "9775aeb7f4fa8d6a31407e5d6fbd6675fa89fe9b",
+  "scope": "Frontend startup/read-projection gating only; no API response blanket change/backend/core/parent/main; all production unchanged at this requirements freeze"
+}
