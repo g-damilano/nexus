@@ -32,8 +32,8 @@ function Get-NexusLaunchPlan {
     elseif ($InstanceName -cnotmatch '^nexus-[a-z0-9][a-z0-9-]{0,55}$') { $code = 'instance_name_rejected' }
     elseif ($Port -lt 1024 -or $Port -gt 65535) { $code = 'port_rejected' }
     elseif ($ImageId -isnot [string] -or
-        ($ImageId -cne 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f' -and
-         $ImageId -cne 'sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1')) {
+        (-not [string]::Equals($ImageId, 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f', [StringComparison]::Ordinal) -and
+         -not [string]::Equals($ImageId, 'sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1', [StringComparison]::Ordinal))) {
         $code = 'image_not_qualified'
     }
     if ($code) { return [pscustomobject]@{ outcome = 'BLOCKED'; code = $code; exit_code = 1

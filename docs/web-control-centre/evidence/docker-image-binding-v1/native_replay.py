@@ -18,7 +18,7 @@ TESTS = ("management_launch_candidate_offline.ps1", "management_owned_candidate_
 PS = "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 
 
-def main(output, baseline):
+def main(output, baseline, counterexample=False):
     assert os.name == "nt" and sys.version.split()[0] == "3.12.10" and sys.dont_write_bytecode
     assert output.is_relative_to(Path("G:/NexusQualification").resolve())
     output.mkdir(parents=True, exist_ok=False)
@@ -29,7 +29,7 @@ def main(output, baseline):
         return subprocess.check_output(git + ["show", spec])
 
     started = time.monotonic()
-    manifest = {"base": BASE, "baseline": baseline, "files": {}}
+    manifest = {"base": BASE, "baseline": baseline, "counterexample_first": counterexample, "files": {}}
     bundle = output / "bundle"
     bundle.mkdir()
     for name in ("temp", "cache", "local/Temp/opencode", "logs"):
@@ -47,8 +47,8 @@ def main(output, baseline):
             ).replace(
                 b"elseif ($ImageId -cne 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f') {",
                 b"elseif ($ImageId -isnot [string] -or\n"
-                b"        ($ImageId -cne 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f' -and\n"
-                b"         $ImageId -cne 'sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1')) {"
+                b"        (-not [string]::Equals($ImageId, 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f', [StringComparison]::Ordinal) -and\n"
+                b"         -not [string]::Equals($ImageId, 'sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1', [StringComparison]::Ordinal))) {"
             )
             assert raw == expected, "outside_frozen_production_delta"
         else:
@@ -61,6 +61,11 @@ def main(output, baseline):
         assert b"\r" not in raw
         (bundle / name).write_bytes(raw)
         manifest["files"]["tests/" + name] = {"sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
+    probe_path = "docs/web-control-centre/evidence/docker-image-binding-v1/ordinal-counterexample.ps1"
+    probe = blob(":" + probe_path)
+    assert sha256(probe).hexdigest() == "4e31b622beee3bc8d17f7c10a6a5841cf5b30cf67f14fe04a9469566fa4ae87f"
+    (bundle / "ordinal-counterexample.ps1").write_bytes(probe)
+    manifest["files"][probe_path] = {"sha256": sha256(probe).hexdigest(), "bytes": len(probe)}
     for path, record in manifest["files"].items():
         assert sha256((bundle / Path(path).name).read_bytes()).hexdigest() == record["sha256"]
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -75,10 +80,14 @@ def main(output, baseline):
                "-Root", str(output / "fixtures")]
     if baseline:
         command.append("-Baseline")
+    if counterexample:
+        command = [PS, "-NoProfile", "-NonInteractive", "-File",
+                   str(bundle / "ordinal-counterexample.ps1"),
+                   "-Core", str(bundle / "Start-NexusManagementCandidate.ps1")]
     (output / "command-private.json").write_text(json.dumps(command, indent=2) + "\n")
     with (output / "stdout-private.txt").open("wb") as out, (output / "stderr-private.txt").open("wb") as err:
         result = subprocess.run(command, cwd=output, env=env, stdout=out, stderr=err, timeout=180)
-    facts = {"baseline": baseline, "native_exit_code": result.returncode,
+    facts = {"baseline": baseline, "counterexample_first": counterexample, "native_exit_code": result.returncode,
              "stderr_empty": (output / "stderr-private.txt").stat().st_size == 0,
              "outer_elapsed_seconds": round(time.monotonic() - started, 3)}
     if result.returncode == 0:
@@ -92,6 +101,7 @@ def main(output, baseline):
 
 if __name__ == "__main__":
     assert len(sys.argv) in (3, 4) and sys.argv[1] == "--output"
-    baseline = len(sys.argv) == 4
-    assert not baseline or sys.argv[3] == "--baseline"
-    raise SystemExit(main(Path(sys.argv[2]).resolve(), baseline))
+    option = sys.argv[3] if len(sys.argv) == 4 else ""
+    assert option in ("", "--baseline", "--counterexample-first")
+    raise SystemExit(main(Path(sys.argv[2]).resolve(), option == "--baseline",
+                          option == "--counterexample-first"))

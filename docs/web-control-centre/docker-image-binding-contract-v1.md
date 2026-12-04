@@ -80,3 +80,29 @@ no private copy or fresh native-method certification. G00/G17/full-product,
 ordinary installation/first access, UI/viewer, update/rollback/live holds remain.
 Independent parent review pending. Actual cost/time/tokens/provider UNKNOWN;
 no efficiency claim. Live acceptance is NOT_RUN until separately evidenced.
+
+## Ordinal exactness amendment — independent critical counterexample
+
+`0fbb1bb09a436e6403b3fa7782e77e661afe54bd`/core f8ca violated this contract:
+PowerShell `-cne` is case-sensitive **culture-aware**, not ordinal. Independent
+unchanged probe4e31 demonstrated EF+U+0000 admitted as PLAN_ONLY despite distinct
+ordinal identity. The independent native32 PASS did not close exact eligibility.
+Historical failure is permanent, not a framework/tool/permission problem.
+
+Approved minimal repair: preserve string-type guard and every other validation,
+but compare **both** fixed literals with explicit
+`[string]::Equals(...,[StringComparison]::Ordinal)`. No trimming, normalization,
+case folding, broad digest pattern or additional field-hardening scope.
+
+Freeze new raw source/test hashes **before** first native replay; run the exact
+independent counterexample unchanged before any matrix. Only after that passes,
+run the affected40-case matrix: prior32 roles plus NUL begin/middle/end for each
+canonical digest and representative zero-width-space/soft-hyphen cases. Signed
+immediate-prior f8ca source authority must stale before state access and never
+refresh. No old70/44/49/full-product replay. Unexpected critical failure stops
+the suffix, no automatic second repair or Docker attempt.
+
+Draft full Docker executor work is retained locally, not discarded. Its old
+source pins are **not eligible for execution/freezing**. Update/freeze only after
+new production source is accepted and independently reviewed. Actual resource
+gate remains CLOSED; no live/readiness/port operation or old-resource access.

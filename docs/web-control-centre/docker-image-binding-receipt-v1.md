@@ -1,4 +1,9 @@
-# Exact Docker image binding v1 — source/native PASS; Docker HOLD
+# Exact Docker image binding v1 — ordinal repair/native PASS; review/live HOLD
+
+**Current status:** original0fbb/core f8ca is **source HOLD** after an independent
+ordinal-identity counterexample. Its32-case passes below remain historical
+observations, not exact-image acceptance. The new ordinal repair is recorded at
+the end; no Docker operation has occurred in either scope.
 
 Input `b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3`, owner
 `work/docker-image-binding-v1`. [Frozen contract](docker-image-binding-contract-v1.md).
@@ -141,3 +146,97 @@ carry from published custody, no private source copied or fresh native
 certification inferred. G00/latest-native/G17, remote G16, full product,
 ordinary installer/first access, UI/viewer/human/live VPN, recreation/update/
 rollback and app94-image obligations remain separate and unclosed.
+
+## Independent critical source HOLD — original f8ca is not accepted
+
+Verified independent packet SHA256
+`df7e8b6634bc4f8cf7446fe4ee2e2741f46b88658d6715f806fcb32abcdcd385`.
+Independent native32 PASS is separate from the decisive pure-plan counterexample:
+canonical EF true, EF+trailing U+0000 is a string/length+1, ordinal_equal=false,
+PowerShell case-sensitive equality=true, **actual PLAN_ONLY** retaining the
+variant versus unchanged expected `BLOCKED/image_not_qualified`; native exit1,
+stderr empty, no stateful operation. [Exact historical fixed facts](evidence/docker-image-binding-v1/independent-counterexample-results.json).
+No compensation from32 passing cases. Earlier exact-identity claims for f8ca are
+withdrawn in this affected scope; tests/results/initial fixture AccessDenied and
+all source snapshots remain immutable in0fbb and prior evidence.
+
+Earliest cause is a **production predicate defect**: `-cne` is culture-aware.
+Repair only both comparisons to explicit ordinal String.Equals, retain actual
+string-type guard, validation priority, defaults and all other core/manager
+functions. No broader field change, regexp/normalization, oracle relaxation or
+new authority grant. No user question or additional live operation.
+
+## New frozen ordinal candidate and actual bounded native replay
+
+[Pre-replay frozen inputs](evidence/docker-image-binding-v1/ordinal-frozen-inputs.json):
+
+- Raw-Git-LF core **8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023**,
+  24580 bytes.
+- Manager86 unchanged; focused harness
+  `1c8bf1f4b84845b1a5acb006800e554f5d99c373e8d437b8851c216bcc8f922e`.
+- Driver `c00eef1c6976e55bfbcb1a58ac8c58d5eacdb0b0d65d9ce3060d2936438f9fbb`;
+  versioned exact whole-core byte whitelist requires the two explicit ordinal
+  comparisons, not arbitrary current bytes. Prior driver remains in0fbb.
+- Independent probe **byte-for-byte equal** to packet's exactness-probe.ps1,
+  SHA256 `4e31b622beee3bc8d17f7c10a6a5841cf5b30cf67f14fe04a9469566fa4ae87f`.
+
+First native operation after freeze was that **unchanged independent probe**,
+against only the new core. Actual Windows PS5.1 x64/F:Python3.12.10 -B -P,
+fresh G: source/TEMP/cache/logs, no execution-policy/privilege change:
+canonical EF PLAN_ONLY; EF+U+0000 ordinally unequal, culture equality still true,
+now **BLOCKED/image_not_qualified**, returned_image_is_variant=false; exit0,
+stderr empty, no stateful operation. [First result](evidence/docker-image-binding-v1/ordinal-first-results.json)
+and [manifest](evidence/docker-image-binding-v1/ordinal-first-manifest.json).
+
+Only after that passed, one affected **40/40** native matrix, exit0/stderr empty:
+prior32 case roles (stale-source fixture now immediately prior **f8ca**) plus
+6 NUL begin/middle/end cases across both old033/EF, 1 EF interior U+200B and
+1 old033 interior U+00AD. Each rejects `BLOCKED/image_not_qualified` with zero
+Docker callback. Both canonical image/actual owned no-consent positives remain.
+The NUL end EF probe overlaps the matrix; do **not** sum as41 unique cases or
+combine prior32 histories into a larger population.
+
+[Exact40 results](evidence/docker-image-binding-v1/ordinal-matrix-results.json) /
+[manifest](evidence/docker-image-binding-v1/ordinal-matrix-manifest.json).
+All12 unaffected core function AST extents again identical to baseline and
+manager byte-equal86. Real unchanged native writer/HMAC/host/current-source/
+file-security/reader/provenance contracts issue/read back fresh fixtures for
+both images. MAC/edited-image/signed-unknown/f8ca-source-stale/host/launch-evidence
+refusals occur before state calls and preserve original fixture authority bytes.
+No authority migration/refresh/re-signing of older retained fixtures.
+
+The original fixture construction correction remains in place: negative data
+created before original read-only writes. No repeat of the original AccessDenied
+or permission change. Real Docker/HTTP/socket/port/browser/VPN calls **0**;
+matrix Start/Stop counts are existing mock callbacks only. No actual resources
+or source/guard/live suffix operation. No old70/44/49/full-product rerun.
+
+Commands (each output absent; first probe must pass before the matrix):
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P
+  docs/web-control-centre/evidence/docker-image-binding-v1/native_replay.py
+  --output G:/NexusQualification/docker-image-binding-ordinal-FIRST-NEW
+  --counterexample-first
+
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P
+  docs/web-control-centre/evidence/docker-image-binding-v1/native_replay.py
+  --output G:/NexusQualification/docker-image-binding-ordinal-MATRIX-NEW
+```
+
+Actual private roots `...ordinal-first-v1` and `...ordinal-matrix-v1` retain exact
+source/native stdout/stderr/fixture snapshots. Public files only source pins/
+fixed facts, no host IDs/keys/MACs/state fingerprints/actual Docker identities.
+Outer elapsed first1.469s/matrix4.688s, **not** active/wait/cost. Actual costs/
+tokens/provider/compute UNKNOWN. No efficiency/convergence claim.
+
+## Remaining boundary / retained draft work
+
+Draft full fresh-Docker executor remains this worker's uncommitted local work,
+preserved rather than discarded. It was not run and its old f8ca/0fbb source pins
+are not eligible; no completion/freeze against them. Freeze/update only after
+new production candidate acceptance and independent affected-source review.
+Parent recipe inspection and explicit resource release still required. Original
+bcb/b004 HOLD remains permanent. No Windows-worker poll, own subagent, push/
+publication/index/main/current-status write. G00/G17/native-latest/G16/full
+product/UI/viewer/ordinary deployment/human/live VPN/update/rollback holds stay.

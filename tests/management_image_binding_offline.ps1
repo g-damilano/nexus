@@ -102,6 +102,37 @@ foreach($item in $bad) {
             $script:Calls.Count -eq 0) 'unqualified_image_accepted'
     }
 }
+foreach($image in @($old,$new)) {
+    foreach($position in @('begin','middle','end')) {
+        $script:OrdinalVariant=switch($position) {
+            'begin' { [string][char]0+$image }
+            'middle' { $image.Insert(20,[string][char]0) }
+            'end' { $image+[char]0 }
+        }
+        $script:OrdinalCanonical=$image
+        Run-Case ('ordinal_nul_'+$image.Substring(7,5)+'_'+$position) {
+            Check (-not [string]::Equals($script:OrdinalCanonical,$script:OrdinalVariant,
+                [StringComparison]::Ordinal)) 'ordinal_fixture_not_distinct'
+            $r=Plan $script:OrdinalVariant
+            Check ($r.outcome -ceq 'BLOCKED' -and $r.code -ceq 'image_not_qualified' -and
+                $script:Calls.Count -eq 0) 'ordinal_nul_variant_accepted'
+        }
+    }
+}
+foreach($item in @(
+    @{name='zero_width_space';canonical=$new;value=$new.Insert(20,[string][char]0x200b)},
+    @{name='soft_hyphen';canonical=$old;value=$old.Insert(20,[string][char]0x00ad)}
+)) {
+    $script:OrdinalVariant=$item.value
+    $script:OrdinalCanonical=$item.canonical
+    Run-Case ('ordinal_ignorable_'+$item.name) {
+        Check (-not [string]::Equals($script:OrdinalCanonical,$script:OrdinalVariant,
+            [StringComparison]::Ordinal)) 'ordinal_fixture_not_distinct'
+        $r=Plan $script:OrdinalVariant
+        Check ($r.outcome -ceq 'BLOCKED' -and $r.code -ceq 'image_not_qualified' -and
+            $script:Calls.Count -eq 0) 'ordinal_ignorable_variant_accepted'
+    }
+}
 foreach($item in @(
     @{name='missing_state';args=@($new,'nexus-unit','','/var/lib/nexus',18772);code='explicit_state_volume_missing'},
     @{name='wrong_target';args=@($new,'nexus-unit','nexus-unit-state','/wrong',18772);code='state_destination_mismatch'},
@@ -174,7 +205,7 @@ foreach($mode in @('mac','edited_image','signed_unknown','source_stale','wrong_h
         switch($script:FailureMode) {
             'edited_image' {$data.image=$old}
             'signed_unknown' {$data.image='sha256:'+('a'*64)}
-            'source_stale' {$data.core_sha256='1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee'}
+            'source_stale' {$data.core_sha256='f8ca6b5406d3c32d845239b8dadcbe14cef757bf0b0aac698b6f452e1f898846'}
             'wrong_host' {$data.machine_guid='synthetic-other-host'}
         }
         if ($script:FailureMode -eq 'launch_changed') {
