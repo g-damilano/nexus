@@ -1,0 +1,85 @@
+{
+  "status": "HOLD_PREAPPLICATION_CUSTODY_STOP",
+  "first_failure": {
+    "stage": "preflight",
+    "type": "AssertionError",
+    "check": "Exact installed nexus file set equals93-member source/wheel manifest",
+    "expected_package_files": 93,
+    "actual_package_files": 172,
+    "missing_files": 0,
+    "extra_files": 79,
+    "extra_kind": "CPython3.12 cached bytecode; not present in supplied package_sha256 manifest",
+    "inference": "Potential runtime code provenance not established; -B disables writes, not bytecode loading",
+    "not_observed": "No bytecode was imported and no UI/product behavior was tested"
+  },
+  "metadata_only_poststop": {
+    "raw_git_files_exact": 3403,
+    "source_root_wheel_installed_declared_members_equal": 93,
+    "actual_installed_console_entries_equal": 5,
+    "all_copied_install_bytes_equal_supplied_artifact": true,
+    "extra_bytecode_already_in_supplied_install": 79,
+    "bytecode_created_by_reviewer": 0,
+    "original_driver_evaluator_byte_unchanged": true
+  },
+  "owner_commit": "22b549de69e31c870108f22c62e946a730ec4d13",
+  "product_commit": "2b459af9a309fe81a3bff222778d40fcfce460c1",
+  "wheel_sha256": "3e84eae6c771e953b1a279354fec3888f9f1a272149452b6c18df09441bd8d62",
+  "archive_sha256": "6fa25b3894e3d2ef05871b77720b4e46f5165b3f27fa089166908d662fc634b5",
+  "source_manifest_sha256": "7def89a8c9547ea0f3caad52161b89008f4f2f79295ef6e678bf87b4659e2a6e",
+  "custody": "LOCAL_ONLY, independently checked exact local Git objects; no fresh remote readback",
+  "new_execution": {
+    "evaluator_controls": "NOT_RUN",
+    "application_runs": 0,
+    "U01-U08": "NOT_RUN",
+    "capacity_runtime13": "NOT_RUN",
+    "cross_route_fence": "NOT_RUN",
+    "served7_before": "NOT_OBTAINED",
+    "served7_after": "NOT_OBTAINED",
+    "HTTP_trace": "NOT_STARTED",
+    "actual_frame": "NOT_OBTAINED",
+    "guard_final": "NOT_STARTED",
+    "result_atoms": "NONE; no application run"
+  },
+  "served7_expected_artifact_hashes": {
+    "app.js": "7c7aaf6b2facc868c42edda6ee6a9ad3122139e9afa4efa36a0612a7cabc3b47",
+    "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+    "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+    "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+    "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+    "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+    "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  "installed_console_entries": {
+    "nexus-config": "nexus.utilities.config_tools:main",
+    "nexus-diagnostics": "nexus.testing_cli:main",
+    "nexus-management": "nexus.management.bootstrap:main",
+    "nexus-runtime": "nexus.runtime_service:main",
+    "nexus-secrets": "nexus.utilities.secret_tools:main"
+  },
+  "failure_history_preserved": {
+    "original_packet_manifest_sha256": "f52ff76c3b3f32b89742c7a43df0030f96aecb415b38bf52c610bf60d3422f69",
+    "original_independent_U07": "19 true/one false; failure unchanged; suffix NOT_RUN and served7 AFTER missing",
+    "producer_capacity_v1": "six true/one false; original wrong empty-caption predicate retained; no retrofill",
+    "old_capacity_v2": "Historical13 facts are not current-candidate runtime proof",
+    "this_review": "One preflight failure; no controls/app retry, cache removal, oracle change or alternate install"
+  },
+  "overlap_cohorts": {
+    "backend37_141_482_131": 0,
+    "full_source": 0,
+    "producer_UI_runs": 0,
+    "original_U07_application_replays": 0
+  },
+  "method": "Exact pinned orchestration recovered/hash-verified; original RVR source recovered separately; latest native applicability unresolved. Bounded independent contract/custody review, not native certification.",
+  "holds": [
+    "Independent L03/UI",
+    "native/G00/G17",
+    "human/full product",
+    "native OS picker",
+    "genuine200 zoom",
+    "wire loss",
+    "ordinary host installation",
+    "Docker/native desktop/VPN/live/release",
+    "viewer/session/security"
+  ],
+  "next_prerequisite": "Parent adjudication of supplied cached bytecode provenance or separately authorized exact fresh bytecode-free materialization; retain this first failure. No automatic repair/retry authorized."
+}

@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Repaired batch UI independent custody HOLD:** [zero-execution stop and fresh-wheel recovery](bulk-import-ui-custody-hold-20261204.md).
+Owner22b549de carries feedback retention/capacity/shared single-route fences;
+producer-only cohorts do not close L03. Independent raw3403/declared93/entry5
+verify, but79 unmanifested bytecode files stop before any app/control replay.
+No stale-code claim; fresh exact bytecode-free wheel materialization authorized,
+old artifacts/failures preserved. No batch UI integration.
+
 **A02 independent presentation scope passes:** [selective integration excluding held viewer](a02-selective-integration-20261204.md).
 Final accounts/editor/native/focus cohorts pass; exact A02-only three-file
 projection preserves all other A01 bytes. Parent source282P/one legacy literal

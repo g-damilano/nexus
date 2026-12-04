@@ -1,0 +1,84 @@
+{
+  "provenance": "Authored command facts from actual tool output; no invented raw subprocess logs",
+  "python": "3.12.10",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOCALAPPDATA": "G:/NexusQualification/biui-ir2/appdata",
+    "TEMP": "G:/NexusQualification/biui-ir2/temp",
+    "TMP": "G:/NexusQualification/biui-ir2/temp",
+    "PIP_CACHE_DIR": "G:/NexusQualification/biui-ir2/cache"
+  },
+  "cwd": "G:/NexusQualification/integrate-ux-docker-v1",
+  "actual": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=G:/NexusQualification/bulk-profile-import-ui-v1",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "-C",
+        "G:/NexusQualification/bulk-profile-import-ui-v1",
+        "rev-parse",
+        "HEAD",
+        "work/bulk-profile-import-ui-v1",
+        "22b549de69e31c870108f22c62e946a730ec4d13",
+        "2b459af9"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:/NexusQualification/biui-ir2/prepare.py"
+      ],
+      "exit": 0,
+      "nested_git_commands": "Exact byte-oriented ls-tree/rev-parse/show argv construction retained in prepare.py"
+    },
+    {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:/NexusQualification/biui-ir2/verify.py",
+        "pre"
+      ],
+      "exit": 1,
+      "observation": "AssertionError at verify.py line20; complete file-set equality; no app execution"
+    },
+    {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "-c",
+        "from pathlib import Path; import json; r=Path('G:/NexusQualification/biui-ir2'); e=set(json.loads((r/'artifact-custody-original.json').read_bytes())['package_sha256']); a={p.relative_to(r/'installed').as_posix() for p in (r/'installed/nexus').rglob('*') if p.is_file()}; result={'expected':len(e),'actual':len(a),'extra':sorted(a-e),'missing':sorted(e-a)}; (r/'results/custody-first-failure.json').write_text(json.dumps(result,indent=2)+'\\n'); print(json.dumps(result,indent=2))"
+      ],
+      "exit": 0,
+      "environment_delta": "PYTHONDONTWRITEBYTECODE=1 only explicitly set; no target imports"
+    },
+    {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:/NexusQualification/biui-ir2/metadata_audit.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:/NexusQualification/biui-ir2/package_review.py"
+      ],
+      "purpose": "This metadata-only packaging command"
+    }
+  ],
+  "not_executed": [
+    "launch.py controls",
+    "launch.py primary",
+    "review_driver.py",
+    "evaluator.py"
+  ]
+}

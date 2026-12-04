@@ -1,0 +1,48 @@
+{
+  "status": "HOLD_PREAPPLICATION_CUSTODY_STOP",
+  "files": [
+    {
+      "path": "REVIEW.md",
+      "sha256": "f3e4427930476a4bf93dfa3d210a1d6e3c79e438f71c4083152f3b7511503e8e",
+      "bytes": 4904
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "5cc51eb50f523d8916461add61d7b4178962e795ca12ee32a57a54c39c5349df",
+      "bytes": 4399
+    },
+    {
+      "path": "ADAPTER-FREEZE-v1.md",
+      "sha256": "4c8c675bfaf1bd50138504a27c34496097042abd519454a112e90d64abcc92f3",
+      "bytes": 4175
+    },
+    {
+      "path": "actual-commands.json",
+      "sha256": "99ddf5ba5c89cab7e5ed08cd5ad50622c39f2dac1c9487defe3aa86760a21d2f",
+      "bytes": 2844
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "896676dc332cfd21f6de58939a1d9c706aaff5010426269376a57e57bf0b6df5",
+      "bytes": 5389
+    },
+    {
+      "path": "verify.py",
+      "sha256": "2d1ef2a43a135f9d663b15b05d60cda58068548ae9fabe446d3f13ee1431e09d",
+      "bytes": 2418
+    },
+    {
+      "path": "metadata_audit.py",
+      "sha256": "60b205289150afca31651090ad7d6222808afced326bc1302e418413aa10050a",
+      "bytes": 5610
+    },
+    {
+      "path": "launch.py",
+      "sha256": "6b305ee20d664ac401ab8ba862b62684f52d7160aba322ec8e958900297a2dfc",
+      "bytes": 1737
+    }
+  ],
+  "privacy": "Explicit allowlist, authored redacted metadata derivatives; no target execution evidence exists",
+  "original_driver_sha256": "78d9be4d659bc8e5434913b62afd9aa3d1056241877a1c3163bd3a20d5022216",
+  "original_evaluator_sha256": "72a513d042e77466098a5afe4a082368a240b4da738d44a5ff72557b1267acfa"
+}
