@@ -1,0 +1,71 @@
+{
+  "status": "HOLD_LIFECYCLE_POSTREAD_WATERMARK_ORACLE",
+  "files": [
+    {
+      "path": "actual-commands.json",
+      "sha256": "144304e462ad35e3790a742110c9975fe60beda43feef8bbee1cce805e110661",
+      "bytes": 3995
+    },
+    {
+      "path": "custody-facts.json",
+      "sha256": "97f9b0f1fb08f4382705cce49ccdb30e47803864e5f81f06cf0b46637ef4b0db",
+      "bytes": 1414
+    },
+    {
+      "path": "first-failure.json",
+      "sha256": "10af70fc4011bb4c0d734891d26b3c80299c7e49ba496dbfe6b19fbbe97e5295",
+      "bytes": 1115
+    },
+    {
+      "path": "FLOW-ORACLE-FREEZE-v4.md",
+      "sha256": "ea9b3edc1b6d56eaacdd44fa0d06b6464954dc46999bcb538c5ed96ba5389c2a",
+      "bytes": 3636
+    },
+    {
+      "path": "flow_controls_v4.py",
+      "sha256": "7c30ae3dffbcba3b5b03f22a62660b9baf8d0caca266c9614d8b1dff24c630a7",
+      "bytes": 4187
+    },
+    {
+      "path": "flow_protocol.py",
+      "sha256": "43e9431310ea864c3a0aa6a1a10a808f0095e5128f247b9458c05a584b0eb366",
+      "bytes": 442
+    },
+    {
+      "path": "observer-lifecycle-progress.json",
+      "sha256": "9d797571dfd6bafa2fa31406793f8ac89c33a53e9cfbdd1699f637cc6be45320",
+      "bytes": 6638
+    },
+    {
+      "path": "oracle-observability-v4.diff",
+      "sha256": "b3873b06529cafc4779f4db743e2950d9b349d8a34e654797a688108d3a9cef5",
+      "bytes": 15270
+    },
+    {
+      "path": "oracle-v4-pins.json",
+      "sha256": "6a937648ef4f0b95d39498fb79671865b8625eb0fe6cbc8a3bfe8d1c7ea69617",
+      "bytes": 862
+    },
+    {
+      "path": "pure-flow-controls.json",
+      "sha256": "1ee0853f9de82a703bb27a9486ee7064d9866e68b94639b73ca05bcd97f2d40f",
+      "bytes": 4648
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "c55214dfa70a04c5ad7b90c135b23ae4e8d27319f4ab44fcdc876eec0c23bdd9",
+      "bytes": 1682
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "1fe83334ee48cae02bfb5486390b1fe864bf43f0621f76f1fa6873b5ce98ca1d",
+      "bytes": 6650
+    },
+    {
+      "path": "source-authority.json",
+      "sha256": "72a5cb7c9220006989f6b32c79225980e2f3f99ba9a0f85dcd2a57188931766a",
+      "bytes": 719
+    }
+  ],
+  "privacy": "Explicit safe facts/pins/diff/control atoms, no raw private evidence"
+}

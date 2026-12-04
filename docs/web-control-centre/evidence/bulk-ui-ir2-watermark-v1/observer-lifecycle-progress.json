@@ -1,0 +1,224 @@
+{
+  "phase": "oversize_actual_json_clone_413_not_flow_stub",
+  "facts": {
+    "actual_route_clone_parser_success_body_exact_once200": true,
+    "context_reset_after_valid_request": true,
+    "invalid_JSON_status_error_body_UNKNOWN_once": true,
+    "strict_nonfinite_status_error_body_UNKNOWN_once": true,
+    "missing_body_status_error_body_UNKNOWN_once": true,
+    "duplicate_JSON_field_status_error_body_UNKNOWN_once": true,
+    "unsupported_type_status_error_body_UNKNOWN_once": true,
+    "unchanged_size_limit_status_error_body_UNKNOWN_once": true,
+    "oversize_actual_json_clone_413_not_flow_stub": false
+  },
+  "actual_atoms": {
+    "parser_invocations": 7,
+    "importer_invocations": 1,
+    "stream_buffered_bytes": 0,
+    "stream_watermarks": [
+      3145728,
+      6291456
+    ],
+    "paused": false,
+    "pause_calls": 1,
+    "resume_calls": 2,
+    "entry_parser_calls": 1,
+    "body_status": "NOT_OBTAINED",
+    "parser_error_type": "HTTPRequestEntityTooLarge",
+    "handler_return_status": 413,
+    "observation_failed": false
+  },
+  "observations": [
+    {
+      "phase": "actual_route_clone_parser_success_body_exact_once200",
+      "atoms": {
+        "parser_invocations": 1,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 2,
+        "entry_parser_calls": 1,
+        "body_status": "PARSED",
+        "parser_error_type": null,
+        "handler_return_status": 200,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "context_reset_after_valid_request",
+      "atoms": {
+        "parser_invocations": 1,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 2,
+        "entry_parser_calls": 1,
+        "body_status": "PARSED",
+        "parser_error_type": null,
+        "handler_return_status": 200,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "invalid_JSON_status_error_body_UNKNOWN_once",
+      "atoms": {
+        "parser_invocations": 2,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 2,
+        "entry_parser_calls": 1,
+        "body_status": "NOT_OBTAINED",
+        "parser_error_type": "HTTPBadRequest",
+        "handler_return_status": 400,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "strict_nonfinite_status_error_body_UNKNOWN_once",
+      "atoms": {
+        "parser_invocations": 3,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 2,
+        "entry_parser_calls": 1,
+        "body_status": "NOT_OBTAINED",
+        "parser_error_type": "HTTPBadRequest",
+        "handler_return_status": 400,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "missing_body_status_error_body_UNKNOWN_once",
+      "atoms": {
+        "parser_invocations": 4,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 1,
+        "entry_parser_calls": 1,
+        "body_status": "NOT_OBTAINED",
+        "parser_error_type": "HTTPBadRequest",
+        "handler_return_status": 400,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "duplicate_JSON_field_status_error_body_UNKNOWN_once",
+      "atoms": {
+        "parser_invocations": 5,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 2,
+        "entry_parser_calls": 1,
+        "body_status": "NOT_OBTAINED",
+        "parser_error_type": "HTTPBadRequest",
+        "handler_return_status": 400,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "unsupported_type_status_error_body_UNKNOWN_once",
+      "atoms": {
+        "parser_invocations": 6,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 12,
+        "stream_watermarks": [
+          65536,
+          131072
+        ],
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 1,
+        "entry_parser_calls": 1,
+        "body_status": "NOT_OBTAINED",
+        "parser_error_type": "HTTPUnsupportedMediaType",
+        "handler_return_status": 415,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "unchanged_size_limit_status_error_body_UNKNOWN_once",
+      "atoms": {
+        "parser_invocations": 7,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 1,
+        "resume_calls": 2,
+        "entry_parser_calls": 1,
+        "body_status": "NOT_OBTAINED",
+        "parser_error_type": "HTTPRequestEntityTooLarge",
+        "handler_return_status": 413,
+        "observation_failed": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "oversize_actual_json_clone_413_not_flow_stub",
+      "atoms": {
+        "parser_invocations": 7,
+        "importer_invocations": 1,
+        "stream_buffered_bytes": 0,
+        "stream_watermarks": [
+          3145728,
+          6291456
+        ],
+        "paused": false,
+        "pause_calls": 1,
+        "resume_calls": 2,
+        "entry_parser_calls": 1,
+        "body_status": "NOT_OBTAINED",
+        "parser_error_type": "HTTPRequestEntityTooLarge",
+        "handler_return_status": 413,
+        "observation_failed": false
+      },
+      "predicate_value": false
+    }
+  ],
+  "complete": false,
+  "exception_name": "AssertionError"
+}

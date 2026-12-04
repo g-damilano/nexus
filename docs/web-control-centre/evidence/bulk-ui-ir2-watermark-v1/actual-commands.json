@@ -1,0 +1,89 @@
+{
+  "provenance": "Literal subprocess argv/cwd/process-local environment; raw stderr private",
+  "stages": {
+    "flow-controls": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2e\\flow_controls_v4.py"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2e",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2e\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2e\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2e\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2e\\cache"
+      },
+      "pins": {
+        "flow_protocol.py": "43e9431310ea864c3a0aa6a1a10a808f0095e5128f247b9458c05a584b0eb366",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+        "followup_driver_v2.py": "e561acb0c0934ffbf600acc0b247315794b8b0279c0ec2c0f61942c027f88185",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "flow_controls_v4.py": "7c30ae3dffbcba3b5b03f22a62660b9baf8d0caca266c9614d8b1dff24c630a7",
+        "observer_controls_v4.py": "0b969c3d0f00e247c2d62c7b0cb0c2d021c879714260d246559052c64010a05e",
+        "launch_v4.py": "3dd443e5c8076a15497d588f7255a14107a3e7c0f13567f59b330e924339d911",
+        "FLOW-ORACLE-FREEZE-v4.md": "ea9b3edc1b6d56eaacdd44fa0d06b6464954dc46999bcb538c5ed96ba5389c2a",
+        "oracle-observability-v4.diff": "b3873b06529cafc4779f4db743e2950d9b349d8a34e654797a688108d3a9cef5"
+      },
+      "returncode": 0
+    },
+    "observer-controls": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2e\\observer_controls_v4.py"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2e",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2e\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2e\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2e\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2e\\cache"
+      },
+      "pins": {
+        "flow_protocol.py": "43e9431310ea864c3a0aa6a1a10a808f0095e5128f247b9458c05a584b0eb366",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+        "followup_driver_v2.py": "e561acb0c0934ffbf600acc0b247315794b8b0279c0ec2c0f61942c027f88185",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "flow_controls_v4.py": "7c30ae3dffbcba3b5b03f22a62660b9baf8d0caca266c9614d8b1dff24c630a7",
+        "observer_controls_v4.py": "0b969c3d0f00e247c2d62c7b0cb0c2d021c879714260d246559052c64010a05e",
+        "launch_v4.py": "3dd443e5c8076a15497d588f7255a14107a3e7c0f13567f59b330e924339d911",
+        "FLOW-ORACLE-FREEZE-v4.md": "ea9b3edc1b6d56eaacdd44fa0d06b6464954dc46999bcb538c5ed96ba5389c2a",
+        "oracle-observability-v4.diff": "b3873b06529cafc4779f4db743e2950d9b349d8a34e654797a688108d3a9cef5"
+      },
+      "returncode": 1
+    }
+  },
+  "metadata_commands": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2e/prepare.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2e/custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2e/custody.py",
+      "post-stop"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2e/seal_review.py"
+    ]
+  ],
+  "freeze": "Syntax-only ast/difflib/SHA256 before controls",
+  "not_executed": [
+    "matrix/other apps",
+    "U07/original12/retained26",
+    "backend/full/source/oldcapacity"
+  ]
+}

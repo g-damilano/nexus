@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Batch UI pure flow qualifies; lifecycle post-read oracle HOLD:** [actual parser413 and phase correction](bulk-import-ui-watermark-oracle-hold-20261204.md).
+Pure8 facts/four negatives pass. Lifecycle8 true/one false compound stops:
+canonical aiohttp read legitimately changes internal watermarks. Construction
+check moves before parse; exact parser/limit/UNKNOWN/no-import oracles unchanged.
+No app/served replay; remaining lifecycle/UI families/integration held.
+Prior failures stay failed; repeated fixture work earns no product convergence.
+
 **Batch UI pure resume-oracle HOLD:** [four facts and exact-count false-fail risk](bulk-import-ui-flow-oracle-hold-20261204.md).
 Flow fixture reaches real drain; `not paused && resume_calls==1` fails without
 retained atom values. Callback uniqueness is not the resume contract. Test-only

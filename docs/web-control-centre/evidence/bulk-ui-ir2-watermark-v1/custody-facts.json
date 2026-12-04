@@ -1,0 +1,28 @@
+{
+  "package_pairs": 93,
+  "console_entries": {
+    "nexus-config": "nexus.utilities.config_tools:main",
+    "nexus-diagnostics": "nexus.testing_cli:main",
+    "nexus-management": "nexus.management.bootstrap:main",
+    "nexus-runtime": "nexus.runtime_service:main",
+    "nexus-secrets": "nexus.utilities.secret_tools:main"
+  },
+  "wheel_sha256": "3e84eae6c771e953b1a279354fec3888f9f1a272149452b6c18df09441bd8d62",
+  "bytecode": 0,
+  "extra_nexus_files": 0,
+  "framework": {
+    "management_batch_import_browser.py": "629d777d37e043e2a0b287c7a68830df41e7f31a79140f22e7d567125e391ebc",
+    "management_browser_smoke.py": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a",
+    "management_control_browser.py": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+    "management_diagnostics_browser.py": "ad8f849eb101e432a7574f4713383918121d5802a571c476d23532d72326e31e"
+  },
+  "original_unchanged": {
+    "review_driver.py": "78d9be4d659bc8e5434913b62afd9aa3d1056241877a1c3163bd3a20d5022216",
+    "evaluator.py": "72a513d042e77466098a5afe4a082368a240b4da738d44a5ff72557b1267acfa"
+  },
+  "followup_evaluator_sha256": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+  "raw3403": "Prior verified custody carried forward, not rescanned/replayed",
+  "pre_post_identical": true,
+  "prior_packets_unchanged": true,
+  "raw3403_rescan": false
+}

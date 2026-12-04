@@ -1,0 +1,16 @@
+{
+  "scope": "Read-only installed dependency source custody, not new executable framework",
+  "web_request": {
+    "module": "aiohttp/web_request.py",
+    "sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+    "lines": "747-751",
+    "behavior": "Request.read calls payload.set_read_chunk_size(client_max_size)"
+  },
+  "streams": {
+    "module": "aiohttp/streams.py",
+    "sha256": "14c7f018cea18a4b83bc0336a07c16e5d3e4b07479a6192893c9b3bddf43ecb7",
+    "lines": "179-183 and563-567",
+    "behavior": "set_read_chunk_size raises low/high to n/2n; per-chunk drain may repeatedly call resume"
+  },
+  "claim_limit": "Fresh observations do not retrofill previous missing atoms"
+}

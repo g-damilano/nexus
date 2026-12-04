@@ -1,0 +1,32 @@
+{
+  "phase": "oversize_actual_json_clone_413_not_flow_stub",
+  "type": "AssertionError",
+  "true_facts": 8,
+  "false_conjunction": 1,
+  "actual_atoms": {
+    "parser_invocations": 7,
+    "importer_invocations": 1,
+    "stream_buffered_bytes": 0,
+    "stream_watermarks": [
+      3145728,
+      6291456
+    ],
+    "paused": false,
+    "pause_calls": 1,
+    "resume_calls": 2,
+    "entry_parser_calls": 1,
+    "body_status": "NOT_OBTAINED",
+    "parser_error_type": "HTTPRequestEntityTooLarge",
+    "handler_return_status": 413,
+    "observation_failed": false
+  },
+  "known_false_atom": "Post-canonical-read stream watermarks differ from asserted65536/131072",
+  "unrecorded_specific_atoms": "Do not reconstruct unpersisted request identity/kwargs/input-length comparisons",
+  "origin": "Validation-oracle extra post-read constraint; canonical aiohttp adjusts internal read chunk watermarks",
+  "product_failure_established": false,
+  "app_runs": 0,
+  "frame": "NOT_OBTAINED; no browser",
+  "served_before": "NOT_OBTAINED",
+  "served_after": "NOT_OBTAINED",
+  "retry_repair": false
+}

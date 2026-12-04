@@ -1,0 +1,251 @@
+--- frozen-v3/flow_controls.py
++++ v4/flow_controls_v4.py
+@@ -1,30 +1,77 @@
+-"""Pure real-StreamReader/stub-contract controls; no Nexus/listener/HTTP parser."""
++"""Adjudicated resume contract + per-gate actual atoms; no target imports."""
+ import asyncio
++import copy
+ import json
+ from pathlib import Path
++import sys
+ from aiohttp import StreamReader
+ from flow_protocol import FlowProtocol
+ ROOT=Path(__file__).resolve().parent
++
++def qualify_resume(atoms):
++    assert atoms["paused"] is False
++    assert atoms["resume_calls"]>=1
++    assert atoms["watermarks"]==[2**16,2**17]
++    assert atoms["drained_length"]==2**17+1 and atoms["drained_exact"] is True
++
+ async def main():
+-    facts={}
+-    def require(name,value):
+-        facts[name]=value is True
+-        (ROOT/"results/flow-controls-progress.json").write_text(json.dumps(facts,indent=2)+"\n")
+-        if value is not True:raise AssertionError(name)
++    facts={};observations=[];phase="initialize";complete=False
+     protocol=FlowProtocol()
+     stream=StreamReader(protocol,2**16,loop=asyncio.get_running_loop())
+-    require("unchanged_low65536_high131072",stream.get_read_buffer_limits()==(2**16,2**17))
+-    stream.feed_data(b"x"*(2**17))
+-    require("at_high_water_not_paused",not protocol._reading_paused and protocol.pause_calls==0)
+-    stream.feed_data(b"x")
+-    require("above_high_water_pauses",protocol._reading_paused and protocol.pause_calls==1)
+-    drained=await stream.readany()
+-    require("drain_bytes_exact",drained==b"x"*(2**17+1))
+-    require("below_low_water_resumes_on_drain",not protocol._reading_paused and protocol.resume_calls==1)
+-    stream.feed_eof()
+-    require("EOF_resume_parser_false_contract_supported",stream.at_eof() and not protocol._reading_paused)
+-    result={"facts":facts,"scope":"Pure socket-free predecoded transport-flow stub contract, not real HTTP/OS transport boundary",
+-            "limits_unchanged":True,"Nexus_imports":0,"listeners":0}
+-    (ROOT/"results/flow-controls-result.json").write_text(json.dumps(result,indent=2)+"\n")
+-    print(json.dumps(result,indent=2))
++    drained=b""
++    def atoms():
++        return {"paused":protocol._reading_paused,"pause_calls":protocol.pause_calls,
++            "resume_calls":protocol.resume_calls,"buffered_bytes":stream._size,
++            "watermarks":list(stream.get_read_buffer_limits()),"drained_length":len(drained),
++            "drained_exact":drained==b"x"*(2**17+1),"at_eof":stream.at_eof()}
++    def flush(exception=None):
++        (ROOT/"results/flow-controls-progress.json").write_text(json.dumps({
++            "phase":phase,"facts":facts,"actual_atoms":atoms(),"observations":observations,
++            "complete":complete,"exception_name":exception},indent=2)+"\n")
++    def require(name,value):
++        nonlocal phase
++        phase=name
++        observations.append({"phase":name,"atoms":atoms(),"predicate_value":value is True})
++        flush()
++        facts[name]=value is True
++        flush("AssertionError" if value is not True else None)
++        if value is not True:raise AssertionError(name)
++    try:
++        require("unchanged_low65536_high131072",stream.get_read_buffer_limits()==(2**16,2**17))
++        stream.feed_data(b"x"*(2**17))
++        require("at_high_water_not_paused",not protocol._reading_paused and protocol.pause_calls==0)
++        stream.feed_data(b"x")
++        require("above_high_water_pauses",protocol._reading_paused and protocol.pause_calls==1)
++        drained=await stream.readany()
++        require("drain_bytes_exact",drained==b"x"*(2**17+1))
++        require("below_low_water_resumes_on_drain",not protocol._reading_paused and protocol.resume_calls>=1)
++        actual_resume_atoms=atoms()
++        qualify_resume(actual_resume_atoms)
++        rejected=[]
++        for name,alter in (
++            ("still_paused",lambda a:a.update(paused=True)),
++            ("zero_resume_callbacks",lambda a:a.update(resume_calls=0)),
++            ("wrong_drained_bytes",lambda a:a.update(drained_exact=False,drained_length=0)),
++            ("altered_watermark",lambda a:a.update(watermarks=[2**17,2**18]))):
++            phase="contradiction_"+name;flush()
++            wrong=copy.deepcopy(actual_resume_atoms);alter(wrong)
++            try:qualify_resume(wrong)
++            except AssertionError:rejected.append(name)
++            else:raise AssertionError("Flow evaluator accepted "+name)
++        require("four_semantic_contradictions_rejected",len(rejected)==4)
++        stream.feed_eof()
++        require("EOF_resume_parser_false_contract_supported",stream.at_eof() and not protocol._reading_paused)
++        protocol.resume_reading()
++        require("explicit_repeat_resume_idempotently_unpaused",not protocol._reading_paused and protocol.resume_calls>=1)
++        complete=True;phase="complete";flush()
++        result={"facts":facts,"observations":observations,"actual_resume_atoms":actual_resume_atoms,
++            "final_atoms":atoms(),"contradictions_rejected":rejected,"complete":True,
++            "scope":"Pure real StreamReader/socket-free predecoded flow stub, not real HTTP boundary",
++            "source_authority":"Installed aiohttp streams.py _read_nowait_chunk resumes for each drained chunk below low watermark; invocation count is not unique",
++            "old_missing_atoms":"Remain NOT_RETAINED; these counts are fresh measurements only"}
++        (ROOT/"results/flow-controls-result.json").write_text(json.dumps(result,indent=2)+"\n")
++        print(json.dumps(result,indent=2))
++    finally:
++        error=sys.exc_info()[0]
++        flush(error.__name__ if error else None)
+ if __name__=="__main__":asyncio.run(main())
+--- frozen-v3/observer_controls_v3.py
++++ v4/observer_controls_v4.py
+@@ -31,10 +31,31 @@
+     os.environ["NEXUS_LOG_DIR"]=str(ROOT/"results/control-private-logs")
+     os.environ["NEXUS_LOG_LEVEL"]="CRITICAL"
+     guard=SafetyGuard();sys.addaudithook(guard)
+-    facts={}
++    facts={};calls=[];imports=[];streams=[];entries=[];observations=[];phase="setup";complete=False
++    def atoms():
++        stream=streams[-1] if streams else None
++        protocol=stream._protocol if stream is not None else None
++        entry=entries[-1] if entries else {}
++        return {"parser_invocations":len(calls),"importer_invocations":len(imports),
++            "stream_buffered_bytes":stream._size if stream is not None else None,
++            "stream_watermarks":list(stream.get_read_buffer_limits()) if stream is not None else None,
++            "paused":protocol._reading_paused if protocol is not None else None,
++            "pause_calls":protocol.pause_calls if protocol is not None else None,
++            "resume_calls":protocol.resume_calls if protocol is not None else None,
++            "entry_parser_calls":entry.get("parser_calls"),"body_status":entry.get("body_status"),
++            "parser_error_type":entry.get("parser_error_type"),"handler_return_status":entry.get("handler_return_status"),
++            "observation_failed":entry.get("observation_failed",False)}
++    def flush(exception=None):
++        (ROOT/"results/observer-controls-progress.json").write_text(json.dumps({
++            "phase":phase,"facts":facts,"actual_atoms":atoms(),"observations":observations,
++            "complete":complete,"exception_name":exception},indent=2)+"\n")
+     def require(name,value):
++        nonlocal phase
++        phase=name
++        observations.append({"phase":name,"atoms":atoms(),"predicate_value":value is True})
++        flush()
+         facts[name]=value is True
+-        (ROOT/"results/observer-controls-progress.json").write_text(json.dumps(facts,indent=2)+"\n")
++        flush("AssertionError" if value is not True else None)
+         if value is not True:raise AssertionError(name)
+     try:
+         fixture=Fixture(ROOT/"s-controls")
+@@ -42,7 +63,6 @@
+         actual_handler=next(r.handler for r in app.router.routes()
+             if r.method=="POST" and r.resource.canonical=="/api/profiles/batch")
+         original=server._json
+-        calls=[];imports=[]
+         async def delegated_original(request,*args,**kwargs):
+             calls.append((request,args,kwargs))
+             return await original(request,*args,**kwargs)
+@@ -54,12 +74,14 @@
+         def request(raw=b"",*,eof=True,content_type="application/json"):
+             stream=StreamReader(FlowProtocol(),2**16,
+                                 loop=asyncio.get_running_loop())
++            streams.append(stream)
+             if raw:stream.feed_data(raw)
+             if eof:stream.feed_eof()
+             req=make_mocked_request("POST","/api/profiles/batch",headers={"Content-Type":content_type},
+                 payload=stream,app=app,client_max_size=16*1024)
+             return req,stream
+         async def invoke(req,entry,early=False):
++            entries.append(entry)
+             token=observer.enter(entry)
+             try:
+                 response=web.Response(status=403,text="Fixture early return, no auth probe") if early else await actual_handler(req)
+@@ -72,6 +94,7 @@
+             wanted=body("one")
+             req,_=request(json.dumps(wanted).encode());entry={}
+             response=await invoke(req,entry)
++            phase="valid_body_gate";flush()
+             qualify(entry,wanted,200,delivered=response.status)
+             require("actual_route_clone_parser_success_body_exact_once200",
+                 len(calls)==1 and calls[0][0] is not req and calls[0][0].content is req.content
+@@ -87,6 +110,7 @@
+                 ("unsupported_type",b'{"files":[]}',"text/plain",415),
+                 ("unchanged_size_limit",b" "* (server.MAX_BATCH_REQUEST+1),"application/json",413)):
+                 before=len(calls);before_imports=len(imports)
++                phase="fixture_"+label;flush()
+                 req,_=request(raw,content_type=ctype);bad={}
+                 response=await invoke(req,bad)
+                 require(label+"_status_error_body_UNKNOWN_once",
+@@ -101,15 +125,18 @@
+                         and calls[-1][0]._client_max_size==server.MAX_BATCH_REQUEST
+                         and calls[-1][2]=={"strict_constants":True}
+                         and bad.get("parser_error_type")=="HTTPRequestEntityTooLarge")
++                phase="UNKNOWN_rejection_"+label;flush()
+                 try:qualify(bad,{},status,delivered=status)
+                 except AssertionError:pass
+                 else:raise AssertionError(label+" wrongly qualified UNKNOWN")
++            phase="fixture_early_return";flush()
+             early={};req,_=request(json.dumps(body("early")).encode())
+             before=len(calls);response=await invoke(req,early,early=True)
+             require("fixture_protection_early_return_no_parse_UNKNOWN",
+                 response.status==403 and len(calls)==before and early["parser_calls"]==0
+                 and early["body_status"]=="NOT_OBTAINED" and "body" not in early)
+             # Direct delegated parser errors still propagate unchanged to caller.
++            phase="direct_error_propagation";flush()
+             req,_=request(b"{")
+             token=observer.enter({})
+             try:
+@@ -117,6 +144,7 @@
+                 except web.HTTPBadRequest:require("original_parse_error_propagates_not_swallowed",True)
+                 else:raise AssertionError("Original parser error swallowed")
+             finally:observer.exit(token)
++            phase="concurrent_reverse_completion";flush()
+             a=body("concurrent-A");b=body("concurrent-B")
+             req_a,stream_a=request(eof=False);req_b,stream_b=request(eof=False)
+             entry_a={};entry_b={}
+@@ -127,12 +155,14 @@
+             rb=await tb
+             stream_a.feed_data(json.dumps(a).encode());stream_a.feed_eof()
+             ra=await ta
+-            qualify(entry_a,a,200,delivered=ra.status);qualify(entry_b,b,200,delivered=rb.status)
++            phase="concurrent_A_body_gate";flush();qualify(entry_a,a,200,delivered=ra.status)
++            phase="concurrent_B_body_gate";flush();qualify(entry_b,b,200,delivered=rb.status)
+             require("concurrent_same_route_reverse_completion_exact_association",
+                 entry_a["body"]==a and entry_b["body"]==b and observer.current.get() is None)
+             # Reuse same entry name/route in a fresh invocation, never global-last-body.
+             req,_=request(json.dumps(body("repeat")).encode());repeat={}
+             response=await invoke(req,repeat)
++            phase="repeated_body_gate";flush()
+             qualify(repeat,body("repeat"),200,delivered=response.status)
+             require("repeated_route_fresh_entry_no_previous_body_reuse",
+                 entry_a["body"]==a and entry_b["body"]==b)
+@@ -145,6 +175,7 @@
+             require("observation_failure_preserves_handler200_and_marks_UNKNOWN",
+                 response.status==200 and refused["observation_failed"] is True
+                 and refused["body_status"]=="NOT_OBTAINED" and "body" not in refused)
++            phase="failed_sink_cannot_qualify";flush()
+             try:qualify(refused,body("sink"),200,delivered=200)
+             except AssertionError:require("observation_failure_cannot_qualify_PASS",True)
+             else:raise AssertionError("Observation failure qualified")
+@@ -164,15 +195,21 @@
+                 ("duplicate_parse",lambda e:e.update(parser_calls=2),True,200),
+                 ("missing_body_claimed_pass",lambda e:e.update(body_status="NOT_OBTAINED",body=None),True,200)):
+                 bad=copy.deepcopy(entry);mutate(bad)
++                phase="contradiction_"+label;flush()
+                 try:qualify(bad,wanted,200,attached=attached,delivered=delivered)
+                 except AssertionError:negative.append(label)
+                 else:raise AssertionError("Observer gate accepted "+label)
+             require("all_seven_lifecycle_contradictions_rejected",len(negative)==7)
+         require("socket_free_guard_events_zero",not guard.events)
++        complete=True;phase="complete";flush()
+         result={"scope":"Socket-free actual installed batch handler/Request.clone/original strict _json; importer only stubbed; no listener/auth probe or application replay",
+-                "facts":facts,"negative_traces_rejected":negative,"original_parser_calls":len(calls),
+-                "actual_parser_arguments_unchanged":True,"raw_bodies":"PRIVATE; public facts only"}
++                 "facts":facts,"negative_traces_rejected":negative,"original_parser_calls":len(calls),
++                "actual_parser_arguments_unchanged":True,"raw_bodies":"PRIVATE; public facts only",
++                "observations":observations,"final_atoms":atoms(),"complete":True}
+         (ROOT/"results/observer-controls-result.json").write_text(json.dumps(result,indent=2)+"\n")
+         print(json.dumps(result,indent=2))
+-    finally:guard.enabled=False
++    finally:
++        error=sys.exc_info()[0]
++        flush(error.__name__ if error else None)
++        guard.enabled=False
+ if __name__=="__main__":asyncio.run(controls())
