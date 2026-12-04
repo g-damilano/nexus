@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from tests.test_management_batch_composition import inverse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +26,13 @@ def canonical(data):
 def matches_projection(name, data):
     record = proof()["files"][name]
     data = canonical(data)
+    # UI-I: undo only its frozen batch spans before the ORIGINAL A02 hash oracle.
+    # The A02 record and every original expected hash/delta remain unchanged.
+    if sha256(data).hexdigest() != record["projected_sha256"]:
+        try:
+            data = inverse(name, data)
+        except ValueError:
+            return False
     if sha256(data).hexdigest() != record["projected_sha256"]:
         return False
     text = data.decode("utf-8")

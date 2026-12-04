@@ -31,3 +31,5 @@
   .nx-mode a {white-space:normal;min-width:0}
   .nx .nx-btn {max-width:100%;white-space:normal}
 }
+.nx-batch-row { min-width: 0; padding-block: var(--nx-space-3); border-bottom: 1px solid var(--nx-control-border); overflow-wrap: anywhere; }
+.nx-batch-row .nx-field, .nx-batch-row .nx-check { min-width: 0; }
