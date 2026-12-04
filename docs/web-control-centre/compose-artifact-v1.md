@@ -198,3 +198,93 @@ Local checkpoint initially failed because this worktree had no Git author
 configuration. Reused the parent checkpoint's author identity through
 command-local `-c user.name`/`-c user.email` only; no repository/global identity
 or trust configuration was changed. This custody retry did not rerun tests/build.
+
+## Authorized continuation — corrected build PASS, actual entry HOLD
+
+Parent explicitly authorized **one additional build**, not a machine change or
+unbounded retry. Original failed recipe/log, denied metadata resolution and its
+NOT_RUN suffix above remain immutable. No product/test/oracle bytes changed.
+No Python50/native2/source93 baseline was replayed.
+
+Refreshed only the existing G: storage guard and exact local base identity/config.
+Proved fresh alias `nexus-depb-local-base:depb-67ac4bb39617` absent, tagged the
+existing immutable base, then proved alias ID/config exactly equal before build.
+Retained the alias. Frozen corrected recipe's **actual Dockerfile bytes SHA256**:
+`54599ad7eb3a802983af09958d25ea10c30674bc08c46aea7034056cb673785d`.
+The separate normalized recipe-string hash is not its Windows file-byte hash.
+
+```dockerfile
+FROM nexus-depb-local-base:depb-67ac4bb39617
+USER 0
+COPY nexus_router-0.1.0-py3-none-any.whl /candidate.whl
+COPY expected.json /candidate-expected.json
+COPY verify.py /candidate-verify.py
+# Capture installed dependency versions, then install the renamed exact wheel:
+# python -m pip install --no-compile --no-index --no-deps --force-reinstall WHEEL
+# verify exact93/no orphan/no package pyc/entry5/dependency equality; remove inputs.
+USER 10001:10001
+```
+
+Exactly four allowlisted context files; wheel unchanged. Actual build used
+`--pull=false --network=none --iidfile NEW_FILE`; cached base resolved to exact
+`sha256:12197b8a…`. No explicit pull, registry authentication/fallback, daemon/
+builder/context/storage/permission change or layer download was observed.
+This is a derivative build, not canonical release-Dockerfile qualification.
+
+| Newly executed continuation | Actual result |
+|---|---|
+| Corrected derivative build (one allowance) | **PASS**, image `sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1` |
+| Installed content before any app startup | **93/93 exact**, no orphan package files, no package `.pyc`; canonical5 metadata and generated bootstrap script |
+| Installed dependency identity | **17/17 equal** before/after; exact public versions in qualification JSON |
+| Image entry/Cmd/user/workdir/env/state-volume declaration | Equal to inspected base |
+| Actual bundled PS5.1 entry outside checkout, explicit consent, no host Python | **BLOCKED exit1**, `device_or_bind_rejected`, before Start |
+| Exact fresh resource custody | **PASS**; two never-started retained containers (one inspector), one named state volume, one dedicated bridge, zero anonymous volumes |
+| Actual health/API401/current served7/browser login/empty config | **NOT_RUN**, because stopped binding rejected |
+
+**Earliest cause: real Compose-to-canonical-adapter representation mismatch.**
+Compose5.8.1 created the intended named RW volume at `/var/lib/nexus`, observed
+as `Mounts[0].Type=volume`, exact selected name/destination/RW. However it also
+encoded that named-volume attachment as
+`HostConfig.Binds=["SELECTED_NAMED_VOLUME:/var/lib/nexus:rw"]`.
+The unchanged canonical guard refuses **every nonempty Binds array** (line206),
+so `device_or_bind_rejected` is the expected strict rejection. Do not relabel it
+success, weaken the guard, normalize away evidence or assume ordinary host-bind
+permission. The generated Compose candidate is not yet compatible with the
+canonical launch contract. Parent review/new repair authority is required.
+
+Native event sequence proves **one stopped Compose creation, zero Start and zero
+Stop calls**; cleanup read back the same exact labelled nonrunning container.
+Separate read-only final custody verified exact image/session ownership for that
+container, volume/bridge and inspector; workload status remains `created`/PID0.
+No app/bootstrap token/session/key/profile/config was produced or read, no browser
+child was spawned, no prior lab/resource was touched, nothing was deleted.
+Expected loopback18841 is only a stopped publication declaration, not a verified
+management URL. All resources, candidate image and fresh base alias remain retained.
+
+Current unqualified consumer bundle:
+`G:/NexusQualification/compose-artifact-private-v1/corrected/candidate-bundle`.
+Manifest SHA256:
+`0f5c7fca8350f7bb7c8b5c34248a8f7e63f0ff4b442b89f649d7c329b6d8fa96`.
+It genuinely binds the current image/wheel/package; it must **not** be presented
+as a successful installation or approved for blind retry on retained names.
+Protected handoff/publisher authenticity/ordinary installation gates stay held.
+
+Private continuation: `.../compose-artifact-private-v1/corrected/`, containing
+prebuild freeze, corrected recipe/build log, stopped-inspector metadata/proof,
+actual ordinary-entry command/stdout/native events and final exact custody.
+Reproduction harnesses are `prepare-corrected.py` (parent private root),
+`corrected/installed-proof.py`, `corrected/launch-and-browser.py` and
+`corrected/custody-readback.py`; the last is read-only. Do not rerun the build or
+workload without new authority. Public summary appends hashes/observations to the
+same qualification JSON; original failure fields remain unchanged.
+
+Approach update: authorized producer repair unlocked installed-artifact evidence,
+not protected-browser delivery. Two total build attempts, one successful image;
+one actual entry stopped at the first critical adapter failure. No repeated
+unchanged test population, browser batch or alternate infrastructure. Source
+repair deferred as directed; single-agent evidence, independent review pending.
+Active/wait/token/provider cost unavailable; zero newly closed installation
+obligations, no efficiency/convergence claim. Next decision: parent selects a
+bounded representation-compatible repair **without changing host-mount authority,
+copy-up/ownership semantics or canonical security conditions**, then authorizes
+only affected seam validation. G16 publication/index and full G17 remain held.
