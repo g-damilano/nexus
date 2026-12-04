@@ -1,0 +1,280 @@
+{
+  "outcome": "HOLD_ONE_AUTHORIZED_WSH_V2_COHORT_INITIAL_EDIT_UNPROVED_NO_CLOSE",
+  "freeze_before_execution": {
+    "state": "FROZEN_BEFORE_PURE_SELF_CONTROLS_AND_ONE_AUTHORIZED_COHORT",
+    "base": "c2c39d3c45f2483797b083696624800eca224dfd",
+    "production_base": "09fcd05bd0e43c68466e90b457f490c8ab7861c3",
+    "package": {
+      "base": "c2c39d3c45f2483797b083696624800eca224dfd",
+      "directory": "G:\\NexusQualification\\creation-wsh-outer-v2-cohort-private-v1\\package-v1\\Create Nexus",
+      "archive": "G:\\NexusQualification\\creation-wsh-outer-v2-cohort-private-v1\\package-v1\\Create Nexus source.zip",
+      "zip_sha256": "33a674d1816b68d7652eaf6d5adbbf3db6d492448ae8478688246fde7a4eba8f",
+      "manifest_sha256": "901d1df5858d6b6c315dc5d072052feb816e3b3f4a196038033cc6119009f9bc",
+      "source": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "f881978aed36deebef4024b86fba63853e497f91",
+          "sha256": "c2a0b5e1386186691dabe01a2d030403cac79c33eb72593e7d39efe88487cdb7"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "3a5da78352fd5e114634a7217cbb80405a93417f",
+          "sha256": "8c609e3b90517f3009b1f18896e4a6310e18c7825807b5e94cd6b492c6cdd31a"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "fb022e99d7642182d81950da999e59b8c423327f",
+          "sha256": "acc92ec1829ba1a1afadd5bb94c28cf93145123488ff291bcab513a5d4af69a5"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "25fd8eba4f25a43213ad64c815dbf05bd0d09272",
+          "sha256": "342edc8d3ff0df86268db17cb63dc093afbab8b6497d194a3e16f2e4dd66d7d3"
+        },
+        "LaunchCreate.vbs": {
+          "path": "scripts/creation-v1/LaunchCreate.vbs",
+          "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+          "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+        },
+        "FirstAccess.ps1": {
+          "path": "scripts/first-access-v1/FirstAccess.ps1",
+          "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+          "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+        },
+        "NativeFirstAccess.cs": {
+          "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+          "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+          "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+        },
+        "New-FirstAccessCandidate.ps1": {
+          "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+          "blob": "d3bd91d2e187d1e8a81caeecdcabade8629df85d",
+          "sha256": "684c5fd7ae77081ec0727804ea9075a5c6ed4d849d365dd197893b9cf40dc4bf"
+        },
+        "LaunchFirstAccess.vbs": {
+          "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+          "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+          "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+        },
+        "Manage-NexusManagementCandidate.ps1": {
+          "path": "scripts/Manage-NexusManagementCandidate.ps1",
+          "blob": "d81117c9493152916ead4484ac00b08e8db46f7e",
+          "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+        },
+        "Start-NexusManagementCandidate.ps1": {
+          "path": "scripts/Start-NexusManagementCandidate.ps1",
+          "blob": "a0ab6a4faf1b649ea4bfb2c5c01c4285311c1ad1",
+          "sha256": "ef35a62cdb173eba1ebff82072914b8f6b7f9faaf43c8e3e076894fa630716a8"
+        },
+        "tokens.css": {
+          "path": "docs/web-control-centre/design-system/tokens.css",
+          "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+          "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+        },
+        "nexus-mark.svg": {
+          "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+          "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+          "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+        }
+      }
+    },
+    "source_tests": {
+      "tests/creation_wsh_outer_self_v2.ps1": {
+        "sha256": "022c00b8349e82957796c30b2aec33cbbb0eef80775bd4276a91426884382884",
+        "blob": "5a469b97059de5098dd741c5f83333eaf2ea52de"
+      },
+      "tests/creation_wsh_outer_self_v2_pure.ps1": {
+        "sha256": "c141b3ba4522bc34f1a5b672d794652b9a49eb5cfdc0ed87027a27b9f5a6ceda",
+        "blob": "550493c9aa840a2eb86c257dd228d6153917d5da"
+      },
+      "tests/creation_wsh_outer_v2.ps1": {
+        "sha256": "91a8f1d916ed7ca0184dc8be95b6feed43877f29a22f6852c21869a5358d91f5",
+        "blob": "c7f4e6eb907ccdd42f1bf00598066229d97d49b0"
+      },
+      "tests/creation_wsh_initial_entry_v2.ps1": {
+        "sha256": "e0385a3e8132fb63c746f9a51e0413ccdd36ce68191c4c199503a339dbcbd363",
+        "blob": "0ab1f5bfc95f70fd028222026525092e23e89857"
+      },
+      "tests/creation_wsh_cli_guard_v2.cs": {
+        "sha256": "ac170cd4c4e72e0681d8ab9dc14ed0cb2b3daa5ebd31ebdca247f9396a6f7733",
+        "blob": "965c475d62e42efaf36354be877be52cd280bd8a"
+      },
+      "tests/creation_wsh_initial_entry.cs": {
+        "sha256": "7bb3ddda9802786990b5e29f3d77d5bdcc4f5e66620a87f5af23f58ed0d59ac4",
+        "blob": "a50d588f01e87f44ef560a21e62c1d2e59cd6e3a"
+      },
+      "scripts/package_creation_candidate.py": {
+        "sha256": "2edfd89b2033838a6da35c1849b870300761c2cc8744e79e135efbf4eafd9ed7",
+        "blob": "bc797e0e25ca7fdb7e29b6b5413fb55677c0324f"
+      },
+      "tests/creation_candidate_gui_broader_events_v2.ps1": {
+        "sha256": "e83f899d92fd1290c5ab9474129ea71ea53f92dc58e2135ded2850a3a2722b0c",
+        "blob": "5391d3645ad1b605c86b9f13afb781b94b87e013"
+      },
+      "tests/creation_wsh_initial_entry.ps1": {
+        "sha256": "1bdd8a9c1b6a8201e5f775c93b18863f199a328dcc8efd5566c002a21b7f3e07",
+        "blob": "f24d2fdaf8c7c84cb5f7216d29edd7b0ed4ae3a3"
+      }
+    },
+    "LF_flags": [
+      "core.autocrlf=false",
+      "core.eol=lf"
+    ],
+    "original_outer_source": {
+      "sha256": "020c6b075defc9b5a058f37f3e58d14fad47cc792749ca18020d6273ca99ae02",
+      "blob": "b28e7d1e95eb10fd32416209ab25f23ff0c7f0a0"
+    },
+    "parameterized_original_outer": {
+      "sha256": "02e33daba8b930a5ce0ded3a7e6178053290af78da666ab8194293ba94e5df64",
+      "blob": "3b7c1bdc16bc94e31e854bf9fb17976cf45ebee0"
+    },
+    "outer_preparation_diff": {
+      "sha256": "aad4d33e29c8be2005816a8128c808ad1462b159e8ca8a68111e09d571d05d5d",
+      "blob": "d7c426aabf4870e0c78163bc102721fb736d777e"
+    },
+    "inverse_recovers_original_private_bytes": true,
+    "outer_changes_only": [
+      "Groot parameter instead of private literal",
+      "Import shared pure self predicate",
+      "One self lookup instead of upward ancestry walk",
+      "Same identity record immediately persisted; separate explicit not-full-ancestry scope record"
+    ],
+    "unchanged": "Direct child Process handle/stream custody, source hashes, marker,180000ms observation,5000ms outer EOF waits, all outer report/exit behavior; frozen v2 entry/guard/inspector/oracle/production13/assertions/timeouts/reports/internal EOF",
+    "authorization": "After actual shared self predicate passes existing ten synthetic controls, exactly one fresh canonical WSH initial-entry/preconsent normal-close cohort; stop after first outcome",
+    "full_ancestry_claimed": false,
+    "expected_success": "Actual source+launcher exit0, both internal EOF, guarded initial no-job/source-owned WM_CLOSE only, zero owned descendants, production13 equal",
+    "forbidden": "No retry, forced cleanup, Check/Create/Consent/Read/Handoff/token/Docker/browser/clipboard/live or unchanged suite replay"
+  },
+  "actual_shared_self_predicate_pure": {
+    "results": [
+      {
+        "name": "self_only_no_older_ancestry_required",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "name": "self_parent_zero_no_root_lookup",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "name": "self_parent_missing_from_snapshot",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "name": "missing_self",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "wrong_self_PID",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "ambiguous_self",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "unavailable_self_path",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "unavailable_self_CLI",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "unavailable_self_creation",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "invalid_self_creation",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ],
+    "negative": 7,
+    "synthetic_only": true,
+    "WSH_GUI_launches": 0,
+    "controls": 10,
+    "Windows_CIM_queries": 0,
+    "failed": 0,
+    "outcome": "PASS_ACTUAL_SELF_PREDICATE_PURE",
+    "positive": 3
+  },
+  "pure_scope": "Same ten synthetic vectors, field names mapped to actual identity record; not Windows CIM integration",
+  "actual_Windows_self_capture": {
+    "passed_before_marker_and_launch": true,
+    "records": 1,
+    "shape_unchanged": true,
+    "separate_explicit_full_ancestry_false": true,
+    "self_observer_WScript_app_parent_and_creation_order_bound": true
+  },
+  "cohort": {
+    "outcome": "HOLD_CANONICAL_WSH_INITIAL_ENTRY",
+    "launcher_attempts": 1,
+    "normal_close_messages": 0,
+    "forced_process_or_UI_cleanup": 0,
+    "no_Check_Create_Consent_Read_Handoff_actions": true,
+    "launcher_path_CLI_parent_creation_bound": true,
+    "child_path_full_CLI_STA_parent_creation_bound": true,
+    "fixed_failure": "initial_EDIT_state_unproved_no_close"
+  },
+  "outer_observer": {
+    "outcome": "OUTER_TERMINAL_NONZERO_HOLD",
+    "observer_launches": 1,
+    "forced_cleanup": 0,
+    "observer_exit": 1,
+    "outer_both_EOF": true
+  },
+  "limits": {
+    "initial_EDIT_no_job_state": "NOT_PROVED",
+    "specific_initial_control_or_app_early_exit_reason": "UNKNOWN; frozen failure branch does not persist view",
+    "app_launcher_exit0": "NOT_PROVED",
+    "both_internal_EOF": "NOT_ATTESTED; outer EOF is insufficient",
+    "normal_WM_CLOSE": 0,
+    "retry": 0,
+    "forced_cleanup": 0,
+    "post_HOLD_UI_inspection": 0,
+    "new_Check_Create_Consent_Read_Handoff_token_Docker_browser_clipboard_live": 0
+  },
+  "read_only_disposition": {
+    "known_launcher_app_observer_PIDs_absent": true,
+    "launcher_app_direct_child_snapshot_empty": true,
+    "retained_known_hosts_for_parent_disposition": 0,
+    "full_OS_or_unmeasured_descendant_audit_claimed": false,
+    "private_receipts": [
+      "run-v1/launcher-private.json",
+      "run-v1/source-app-private.json",
+      "run-v1/disposition-private.json",
+      "observer-private.json"
+    ]
+  },
+  "source13_before_after_equal09fcd": true,
+  "frozen_tests_inspector_oracle_and_new_outer_before_after_equal": true,
+  "history": {
+    "original_WSH": "HOLD/exit1/internal EOF unavailable, unchanged",
+    "original_zero_launch_preparation": "HOLD/failed ancestor UNKNOWN, unchanged",
+    "c2c39d": "Preserved diagnosis/proposal and source; included in owner-branch history",
+    "Affected4of4_Emergency_761controls": "NOT_REPLAYED"
+  },
+  "private_root": "G:\\NexusQualification\\creation-wsh-outer-v2-cohort-private-v1",
+  "raw_private_CLI_logs_test_output_fingerprints_published": false,
+  "actual_creation_full_method_human_installation_acceptance": "CLOSED_NOT_CLAIMED",
+  "next": "Stopped after exactly one cohort; parent assessment before any further action"
+}
