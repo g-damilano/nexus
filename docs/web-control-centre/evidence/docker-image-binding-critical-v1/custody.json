@@ -1,0 +1,12 @@
+{
+  "candidate": "0fbb1bb09a436e6403b3fa7782e77e661afe54bd",
+  "base": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+  "frozen_inputs_unchanged_after_all_execution": true,
+  "all94_packaged_members_unchanged_exact_root_mirrors": true,
+  "native32_source_and_harness_match_producer_final": true,
+  "production_delta": "two exact byte replacements; manager unchanged; native12 other extents equal",
+  "critical_first_counterexample": "trailing_u0000 rejected by ordinal equality but accepted as PLAN_ONLY",
+  "post_counterexample_native_docker_source_repair": "NOT_RUN",
+  "live_resource_gate": "NOT_RELEASED",
+  "git_index_used_or_changed": false
+}

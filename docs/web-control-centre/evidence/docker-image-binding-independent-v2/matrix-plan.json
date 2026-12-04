@@ -1,0 +1,33 @@
+{
+  "phase": "matrix",
+  "command": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\bundle\\management_image_binding_offline.ps1",
+    "-Manager",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\bundle\\Manage-NexusManagementCandidate.ps1",
+    "-CoreHarness",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\bundle\\management_launch_candidate_offline.ps1",
+    "-OwnedHarness",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\bundle\\management_owned_candidate_offline.ps1",
+    "-BaselineCore",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\bundle\\baseline-core.ps1",
+    "-Root",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-matrix\\fixtures"
+  ],
+  "cwd": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-matrix",
+  "timeout_seconds": 180,
+  "environment_overrides": {
+    "TEMP": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-matrix\\temp",
+    "TMP": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-matrix\\temp",
+    "LOCALAPPDATA": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-matrix\\local",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PSModuleAnalysisCachePath": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-matrix\\cache\\module-analysis.bin"
+  },
+  "source_proof_sha256": "8861c3f1fd3912e66177ab18e6e11ac28aa24b0507dba059b7cf619494c7767f",
+  "first_unchanged_evaluator_required": true,
+  "git_index_used_or_changed": false,
+  "stop": "first critical failure; no repair/retry/matrix/live suffix"
+}

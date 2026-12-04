@@ -15,7 +15,9 @@ Exact raw owned core accepts only033746..., not the requested DEP-B ef1bf... ima
 the separately qualified Compose startup wrapper is not owned-lifecycle authority.
 Native BLOCKED/image_not_qualified, zero Docker CLI/state/HTTP calls or labs.
 Daemon/image/storage/port and all restart/preservation/auth checks remain NOT_RUN.
-Separate explicit source/image-binding authorization is needed; no workaround.
+Exact-image binding implementation/testing is now explicitly approved; the
+parallel source/native workpackage is in progress. Original current-guard refusal
+remains HOLD/NOT_RUN; no workaround or repeated approval request.
 
 LOG-E is the parallel bounded export workpackage:
 [authenticated fixed64 attachment](runtime-log-export-receipt-v1.md).
@@ -108,9 +110,11 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Docker DEP-P needs explicit authorization for a separate source/image-binding
-   implementation/qualification; do not change the image gate or substitute the
-   old image merely to pass. Other distinct authorized gaps include protected
+1. Execute the approved exact-image source/ownership binding with native controls,
+   then one fresh guarded Docker restart when shared-host prerequisites permit.
+   Independently qualify the pinned Windows artifact update/rollback pair using
+   one shared fixture. Preserve the original block; no arbitrary image allowance
+   or old-image substitution. Other distinct authorized gaps include protected
    operator handoff, acquisition/trust or version-bound lifecycle. DEP-B fresh
    startup stays closed; do not rebuild/replay it without invalidated evidence.
 2. Qualify remaining zoom/accessibility/security/final coherent regression and

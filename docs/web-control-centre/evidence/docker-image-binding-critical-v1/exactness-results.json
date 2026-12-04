@@ -1,0 +1,20 @@
+{
+  "native_exit_code": 1,
+  "outer_elapsed_seconds": 0.719,
+  "stderr_empty": true,
+  "facts": {
+    "phase": "pure_closed_image_string_exactness",
+    "canonical_positive": true,
+    "variant": "trailing_u0000",
+    "input_is_string": true,
+    "input_length_delta": 1,
+    "ordinal_equal": false,
+    "powershell_case_sensitive_equal": true,
+    "expected_outcome": "BLOCKED",
+    "expected_code": "image_not_qualified",
+    "actual_outcome": "PLAN_ONLY",
+    "actual_code": "explicit_named_state_declared",
+    "returned_image_is_variant": true,
+    "stateful_operation_invoked": false
+  }
+}

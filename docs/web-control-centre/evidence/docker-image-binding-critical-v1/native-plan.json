@@ -1,0 +1,32 @@
+{
+  "command": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\bundle\\management_image_binding_offline.ps1",
+    "-Manager",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\bundle\\Manage-NexusManagementCandidate.ps1",
+    "-CoreHarness",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\bundle\\management_launch_candidate_offline.ps1",
+    "-OwnedHarness",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\bundle\\management_owned_candidate_offline.ps1",
+    "-BaselineCore",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\bundle\\baseline-core.ps1",
+    "-Root",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\private-native32\\fixtures"
+  ],
+  "cwd": "G:\\NexusQualification\\docker-image-binding-independent-v1\\private-native32",
+  "expected_cases": 32,
+  "timeout_seconds": 180,
+  "frozen_inputs_sha256": "7c30c67395a8b2f4a4a288692e922477b581efd9c8c272e89352d4ae67bcd80f",
+  "environment_overrides": {
+    "TEMP": "G:\\NexusQualification\\docker-image-binding-independent-v1\\private-native32\\temp",
+    "TMP": "G:\\NexusQualification\\docker-image-binding-independent-v1\\private-native32\\temp",
+    "LOCALAPPDATA": "G:\\NexusQualification\\docker-image-binding-independent-v1\\private-native32\\local",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PSModuleAnalysisCachePath": "G:\\NexusQualification\\docker-image-binding-independent-v1\\private-native32\\cache\\module-analysis.bin"
+  },
+  "git_index_used_or_changed": false,
+  "stop": "first unexpected failure; no retry/repair/source or oracle drift"
+}

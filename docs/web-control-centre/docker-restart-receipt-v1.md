@@ -159,3 +159,18 @@ image identities, attestation/source checks, no adoption/old-manifest rewriting
 and all lifecycle/security invariants if that unit is authorized. Until then,
 stop this scope; no guard change, image substitution, alternate entry or retry.
 No runtime main merge, release, real provisioning, viewer/handoff or live VPN.
+
+## Subsequent user directive — exact binding approved
+
+The user approved implementing/testing the exact ef1bf... image binding while
+preserving old-image behavior and all ownership/security checks, and directed
+autonomous handling of such in-scope development decisions. Do not request this
+same approval again. A separate product source/image-binding workpackage is now
+authorized; its source/native validation runs independently of the Windows
+artifact update/rollback qualification. Shared live-host operations remain
+coordinated. Missing credentials/permissions or ungranted destructive/live
+operations are not authorized by this coding directive.
+
+The original native image rejection and all NOT_RUN outcomes above remain
+unchanged. This approval is not a guard bypass, a qualification pass, permission
+to adopt old instances or a change to the held viewer/handoff scopes.

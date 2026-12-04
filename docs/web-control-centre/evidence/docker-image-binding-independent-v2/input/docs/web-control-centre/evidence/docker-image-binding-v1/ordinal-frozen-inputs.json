@@ -1,0 +1,15 @@
+{
+  "parent": "0fbb1bb09a436e6403b3fa7782e77e661afe54bd",
+  "original_base": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+  "frozen_before_first_native_replay": true,
+  "core_sha256": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023",
+  "manager_unchanged_sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+  "native_matrix_sha256": "1c8bf1f4b84845b1a5acb006800e554f5d99c373e8d437b8851c216bcc8f922e",
+  "native_driver_sha256": "c00eef1c6976e55bfbcb1a58ac8c58d5eacdb0b0d65d9ce3060d2936438f9fbb",
+  "unchanged_independent_probe_sha256": "4e31b622beee3bc8d17f7c10a6a5841cf5b30cf67f14fe04a9469566fa4ae87f",
+  "independent_critical_hold_packet_sha256": "df7e8b6634bc4f8cf7446fe4ee2e2741f46b88658d6715f806fcb32abcdcd385",
+  "first_native_operation": "unchanged_independent_counterexample_plan_only",
+  "matrix_requires_first_probe_pass": true,
+  "unexpected_critical_failure": "STOP_no_second_repair_no_matrix_or_live_suffix",
+  "actual_docker_resource_gate": "CLOSED"
+}

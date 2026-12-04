@@ -1,0 +1,122 @@
+{
+  "REVIEW.md": {
+    "sha256": "b47fdb02b044c23eafe80354d22f7857e5fc68f8efa9850e3d5a31edad4bb2cc",
+    "bytes": 9424
+  },
+  "recover.py": {
+    "sha256": "7158b7e695e60db81442ab2c6ef352b23c8891bfab39224426c9fbc3215a3d7c",
+    "bytes": 4223
+  },
+  "run-native.py": {
+    "sha256": "97e89834fb88300618dbea34c7ad55381b4d31701584ffd8399141eb580d0191",
+    "bytes": 3871
+  },
+  "run-exactness.py": {
+    "sha256": "53b7b14ef52922f5cdac5fb707ade0f6a157698b803315ae44cadb542a25cff2",
+    "bytes": 2256
+  },
+  "exactness-probe.ps1": {
+    "sha256": "4e31b622beee3bc8d17f7c10a6a5841cf5b30cf67f14fe04a9469566fa4ae87f",
+    "bytes": 1410
+  },
+  "seal.py": {
+    "sha256": "168d004441dddac961c29d11717d6a8d6bfa5afeb820f5665ec92ad01254fc96",
+    "bytes": 4444
+  },
+  "frozen-inputs.json": {
+    "sha256": "7c30c67395a8b2f4a4a288692e922477b581efd9c8c272e89352d4ae67bcd80f",
+    "bytes": 5893
+  },
+  "custody.json": {
+    "sha256": "53c0268c942c8385d4adee346eb26d1b604f48ceb31fc845eda4424607b6d817",
+    "bytes": 656
+  },
+  "core.diff": {
+    "sha256": "81b90afdba2c1ef63ad9f2518382d0568cc71c6e17d58a35cf2f92dcd0142aa0",
+    "bytes": 1584
+  },
+  "native-plan.json": {
+    "sha256": "4961a4f349e82da399be942855047d86adbfe1fe1989936a7d6eca9fcbcf3247",
+    "bytes": 1773
+  },
+  "native-results.json": {
+    "sha256": "506fa9fc0c3b7f95b5ddbbfebbe0a9adcbab51a626ea14122581790277491f48",
+    "bytes": 8801
+  },
+  "exactness-plan.json": {
+    "sha256": "2ef76930a5d4a82c8a3f26349bef68c5247f7c38b0a38704f8e549d3019cf1a9",
+    "bytes": 896
+  },
+  "exactness-results.json": {
+    "sha256": "3942a13651b2efacd16b1d5dca421026f82acad258e6b41fedac669a24388cf4",
+    "bytes": 614
+  },
+  "bundle/Start-NexusManagementCandidate.ps1": {
+    "sha256": "f8ca6b5406d3c32d845239b8dadcbe14cef757bf0b0aac698b6f452e1f898846",
+    "bytes": 24484
+  },
+  "bundle/Manage-NexusManagementCandidate.ps1": {
+    "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "bytes": 24668
+  },
+  "bundle/management_launch_candidate_offline.ps1": {
+    "sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+    "bytes": 21042
+  },
+  "bundle/management_owned_candidate_offline.ps1": {
+    "sha256": "ea1173ddf4b4e6b4a5a029b71d2f0f29ce5c9c03b878a7020380ee158b1d9f5e",
+    "bytes": 12078
+  },
+  "bundle/management_image_binding_offline.ps1": {
+    "sha256": "991b3a74a7b1ba9909c81253abdddff9e9e443f54aa7ee9ebb2cca751edff8bf",
+    "bytes": 11790
+  },
+  "bundle/baseline-core.ps1": {
+    "sha256": "1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee",
+    "bytes": 24338
+  },
+  "input/docs/web-control-centre/docker-image-binding-contract-v1.md": {
+    "sha256": "18b5f7c65efd697864058f35e1894322210e5ee3a724e6623267b7cc326c42f8",
+    "bytes": 5006
+  },
+  "input/docs/web-control-centre/docker-image-binding-receipt-v1.md": {
+    "sha256": "3d612b4727f4d8e9d297677c7c697dd3be597a67db4bc2ea466a200c6da1620f",
+    "bytes": 8403
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/baseline-manifest.json": {
+    "sha256": "b42cca4e5dbc74470cf889503241343f42893bfd048fc39a65e77e291e7a1d31",
+    "bytes": 919
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/baseline-results.json": {
+    "sha256": "d70728abfec2bfddd3a225bd3c295e89897219f5e4062dae9e64be6ac59ebd40",
+    "bytes": 308
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/candidate-final-manifest.json": {
+    "sha256": "fab8d533c6d197d933cd5906c2814db96ab2052c7532561be8cfbb27c27603f3",
+    "bytes": 921
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/candidate-final-results.json": {
+    "sha256": "b151d25448baaf308261996b74b06acbe9e50d595c211e7a01fa7792e7fd56d7",
+    "bytes": 8384
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/candidate-initial-manifest.json": {
+    "sha256": "44d198b9feb79eecd37e32c83815e3c1ee94e218660bca31bbc3c5bf58551dcb",
+    "bytes": 920
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/candidate-initial-results.json": {
+    "sha256": "2040278352f1f4d4be25a7eafcb115ae2abed3d020cef8608e75fa7c04527ca3",
+    "bytes": 164
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/candidate-repaired-manifest.json": {
+    "sha256": "b085461f91632cf140e62c2901a7788a24de81451984cde6648c9523ff951b69",
+    "bytes": 920
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/candidate-repaired-results.json": {
+    "sha256": "79bbcff58b11e4568ee7a53c8d0c5c266b8e2c03ad06ae2567292d429ffaa927",
+    "bytes": 8336
+  },
+  "input/docs/web-control-centre/evidence/docker-image-binding-v1/native_replay.py": {
+    "sha256": "9dbce0c96473eed7e807ddcab7b511e150e4c75af6b64279d8aa36a907899f3f",
+    "bytes": 5169
+  }
+}

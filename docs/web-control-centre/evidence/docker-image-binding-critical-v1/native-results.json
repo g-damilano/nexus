@@ -1,0 +1,338 @@
+{
+  "native_exit_code": 0,
+  "outer_elapsed_seconds": 3.985,
+  "stderr_empty": true,
+  "actual_docker_host_network_execution": "NONE; existing mocked seams",
+  "native": {
+    "outcome": "PASS",
+    "cases": 32,
+    "results": [
+      {
+        "case": "plan_positive_03374",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_positive_ef1bf",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_unknown_sha",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_tag",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_repo_digest",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_prefix",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_trailing_space",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_trailing_lf",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_uppercase",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_short",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_empty",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_null",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_number",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_boolean",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_array_one",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_array_both",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_array_mixed",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_object",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_missing_state",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_wrong_target",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_bad_state",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_bad_instance",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_low_port",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "plan_reject_high_port",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_actual_authority_restart_03374",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 1,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_actual_authority_restart_ef1bf",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 1,
+        "stops": 1,
+        "health_checks": 1,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_authority_refusal_mac",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_authority_refusal_edited_image",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_authority_refusal_signed_unknown",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_authority_refusal_source_stale",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_authority_refusal_wrong_host",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      },
+      {
+        "case": "fresh_authority_refusal_launch_changed",
+        "outcome": "PASS",
+        "volume_creates": 0,
+        "container_creates": 0,
+        "starts": 0,
+        "stops": 0,
+        "health_checks": 0,
+        "browser_requests": 0
+      }
+    ],
+    "actual_host_source_hmac_file_security_reader": true,
+    "real_docker_calls": 0,
+    "http_calls": 0,
+    "unchanged_core_function_ast_extents": 12,
+    "scope": "Existing Docker/network/storage mocks; actual native private fixture authority only"
+  },
+  "status": "PASS_NATIVE32"
+}

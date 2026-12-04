@@ -1,0 +1,26 @@
+{
+  "base": "b004acba5fb64a0d5e35b3d6ad78ce8af4bdc2c3",
+  "baseline": false,
+  "files": {
+    "scripts/Start-NexusManagementCandidate.ps1": {
+      "sha256": "f8ca6b5406d3c32d845239b8dadcbe14cef757bf0b0aac698b6f452e1f898846",
+      "bytes": 24484
+    },
+    "scripts/Manage-NexusManagementCandidate.ps1": {
+      "sha256": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+      "bytes": 24668
+    },
+    "tests/management_launch_candidate_offline.ps1": {
+      "sha256": "a30baee4c4b1f89d21e0a5f2fa2474c53df871fa0e0bcf078b4be405e7ffea9b",
+      "bytes": 21042
+    },
+    "tests/management_owned_candidate_offline.ps1": {
+      "sha256": "ea1173ddf4b4e6b4a5a029b71d2f0f29ce5c9c03b878a7020380ee158b1d9f5e",
+      "bytes": 12078
+    },
+    "tests/management_image_binding_offline.ps1": {
+      "sha256": "991b3a74a7b1ba9909c81253abdddff9e9e443f54aa7ee9ebb2cca751edff8bf",
+      "bytes": 11790
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "baseline": true,
+  "native_exit_code": 0,
+  "stderr_empty": true,
+  "outer_elapsed_seconds": 1.093,
+  "native": {
+    "real_docker_calls": 0,
+    "cases": 2,
+    "outcome": "PASS",
+    "new_entry": "BLOCKED",
+    "new_code": "image_not_qualified",
+    "http_calls": 0,
+    "old_plan": "PLAN_ONLY"
+  }
+}

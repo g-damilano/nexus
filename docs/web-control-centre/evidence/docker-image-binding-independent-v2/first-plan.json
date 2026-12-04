@@ -1,0 +1,25 @@
+{
+  "phase": "first",
+  "command": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\bundle\\exactness-probe.ps1",
+    "-Core",
+    "G:\\NexusQualification\\docker-image-binding-independent-v2\\bundle\\Start-NexusManagementCandidate.ps1"
+  ],
+  "cwd": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-first",
+  "timeout_seconds": 180,
+  "environment_overrides": {
+    "TEMP": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-first\\temp",
+    "TMP": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-first\\temp",
+    "LOCALAPPDATA": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-first\\local",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PSModuleAnalysisCachePath": "G:\\NexusQualification\\docker-image-binding-independent-v2\\private-first\\cache\\module-analysis.bin"
+  },
+  "source_proof_sha256": "8861c3f1fd3912e66177ab18e6e11ac28aa24b0507dba059b7cf619494c7767f",
+  "first_unchanged_evaluator_required": true,
+  "git_index_used_or_changed": false,
+  "stop": "first critical failure; no repair/retry/matrix/live suffix"
+}

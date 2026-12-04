@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\exactness-probe.ps1",
+    "-Core",
+    "G:\\NexusQualification\\docker-image-binding-independent-v1\\bundle\\Start-NexusManagementCandidate.ps1"
+  ],
+  "cwd": "G:\\NexusQualification\\docker-image-binding-independent-v1\\private-exactness",
+  "risk": "ordinal exact-string policy versus culture-aware comparison",
+  "scope": "Get-NexusLaunchPlan only; canonical positive control and one trailing-u0000 variant",
+  "probe_sha256": "4e31b622beee3bc8d17f7c10a6a5841cf5b30cf67f14fe04a9469566fa4ae87f",
+  "production_core_sha256": "f8ca6b5406d3c32d845239b8dadcbe14cef757bf0b0aac698b6f452e1f898846",
+  "stop": "on first counterexample, no source/oracle repair, retry or live suffix"
+}

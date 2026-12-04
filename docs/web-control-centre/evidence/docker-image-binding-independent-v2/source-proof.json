@@ -1,0 +1,9 @@
+{
+  "candidate": "312c4df339df2b083cbbcecf00c2fb8d4674d9f7",
+  "whole_core_exact_two_count_one_byte_replacements": true,
+  "predicate": "type guard plus exactly two explicit StringComparison.Ordinal calls",
+  "original_critical_archive_evaluator_byte_equal": true,
+  "source_core_sha256": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023",
+  "frozen_inputs_sha256": "c07d1a88e5df69633d785792c66c76526e452d78505222cd32bf7314fd29c396",
+  "native_execution": "NONE; counterexample must be FIRST"
+}
