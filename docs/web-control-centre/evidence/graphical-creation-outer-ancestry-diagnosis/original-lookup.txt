@@ -1,0 +1,7 @@
+    $chain=@();$at=$PID
+    for($n=0;$n -lt 16 -and $at -ne 0;$n++){
+        $i=Get-CimInstance Win32_Process -Filter ("ProcessId = "+$at)
+        if(-not $i){throw 'parent_identity_unavailable_no_launch'}
+        $chain+=,(Identity $i);$at=$i.ParentProcessId
+    }
+    $chain|ConvertTo-Json -Depth 6|Set-Content -LiteralPath "$p\observer-parents-private.json"

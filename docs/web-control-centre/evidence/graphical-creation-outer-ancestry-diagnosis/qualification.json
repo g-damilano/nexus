@@ -1,0 +1,121 @@
+{
+  "status": "READONLY_DIAGNOSIS_UNKNOWN_FAILED_PID_PROPOSAL_NOT_APPLIED",
+  "base": "4c4bf769fd8611acc939fa9e022c95cabc6091bf",
+  "original_private_outer_source_sha256": "020c6b075defc9b5a058f37f3e58d14fad47cc792749ca18020d6273ca99ae02",
+  "verbatim_excerpt": {
+    "path": "original-lookup.txt",
+    "original_lines": [
+      17,
+      23
+    ],
+    "sha256": "0bf850548dbe849b39347c62fd9f1a776da33ba66f26a0b0a0ee97f853d778f6",
+    "exact_original_bytes": true,
+    "private_paths_values_substituted": false,
+    "variables_only": true
+  },
+  "original_failure": {
+    "outcome": "HOLD_OUTER_OBSERVER",
+    "observer_launches": 0,
+    "forced_cleanup": 0,
+    "fixed_failure": "parent_identity_unavailable_no_launch"
+  },
+  "observations": {
+    "empty_CIM_result_supported": true,
+    "PID0_queried": false,
+    "partial_chain_persisted": false,
+    "missing_PID_iteration_reason": "UNKNOWN",
+    "actual_parent_or_older_ancestor": "UNKNOWN",
+    "access_error_or_terminated_ancestor": "NOT_ESTABLISHED",
+    "unmodified_outer_walk_is_ancillary_to_direct_child_handle_and_stream_ownership": true,
+    "walk_caps_at16_without_root_completion_assertion": true
+  },
+  "proposal": {
+    "applied": false,
+    "change": "Replace upward ancillary walk only with single exact-self capture and immediate persistence; missing/ambiguous/incomplete self identity still HOLD",
+    "retain": "Existing launch marker, source hashes, direct child identity/path/parent/creation/fullCLI custody, original/v2 WSH/app guards, graph/UI assertions, actual exit0/internal EOF/absence requirements, reports and observation bounds",
+    "new_launch_authority": false
+  },
+  "pure_proposal_controls": {
+    "source": "proposal-controls.py",
+    "source_sha256": "9e29ac4df99ec0a27f40f373b6acc9dcec8e66ac8f657f765723c316435f4284",
+    "scope": "Synthetic proposed preparation gate only, not implemented observer/native/launch integration",
+    "passed": 10,
+    "failed": 0,
+    "positive": 3,
+    "negative": 7,
+    "results": [
+      {
+        "name": "self_only_no_older_ancestry_required",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "name": "self_parent_zero_no_root_lookup",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "name": "self_parent_missing_from_snapshot",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "name": "missing_self",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "wrong_self_PID",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "ambiguous_self",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "unavailable_self_path",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "unavailable_self_CLI",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "unavailable_self_creation",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "invalid_self_creation",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ],
+    "OS_ancestry_queries": 0,
+    "GUI_native_WSH_launches": 0
+  },
+  "preservation": {
+    "original_preparation_HOLD_unknown_record_unchanged": true,
+    "frozen_sources_and_production13_unchanged": true,
+    "ancestry_query_loop_repeated": false,
+    "old_tests_replayed": false,
+    "forced_cleanup": false,
+    "private_raw_CLI_logs_test_output_fingerprints_published": false
+  },
+  "blocker": "Failed lookup identity was not persisted; no safely approved replacement preparation capacity exists yet",
+  "next": "Parent assessment before preparation or launch; no new authority assumed"
+}
