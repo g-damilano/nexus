@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Execution policy:** [contract-bound subunits](DEVELOPMENT-UNITS.md) now governs
+the goal: minimal-context complete outcomes, version-bound evidence reuse,
+scoped revalidation and closed units with explicit reopening triggers. Cross-unit
+and final acceptance gates remain; no new product acceptance follows from this policy.
+
 **Current stage table and recovery frontier:** [current status](CURRENT-STATUS.md).
 Qualified A02 and integrated batch backend are distinct from owner-only batch UI
 and viewer. Latest reviewer recovery ended with a provider usage-limit error;

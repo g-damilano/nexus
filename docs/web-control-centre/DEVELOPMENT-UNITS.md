@@ -1,0 +1,116 @@
+# Contract-bound development units
+
+## Purpose and evidence
+
+Human directive: maximise each subunit's useful contribution while minimising
+its context and breadth; deliver a complete, reusable result, then move on.
+This refines execution, not the product requirements or acceptance ceiling.
+It applies within the pinned orchestration, AGENTS and existing goal.
+
+The current work demonstrates reuse of unchanged backend/UI cohorts and narrow
+affected replays. Repeated fixture corrections also show coordination/context
+waste. This supports adopting the approach, **not a measured token-saving claim**.
+
+## Unit contract — one small card, not another framework
+
+Before execution, state:
+
+- **Outcome:** one useful observable capability, correction or decisive qualification.
+- **Boundary:** owned paths/interface or state transition; immutable input versions;
+  only necessary dependency manifests and governing constraints.
+- **Preserve:** relevant invariants; dependency results carried with exact versions.
+- **Oracle:** observable success, counterexamples, affected commands and stop condition.
+- **Authority:** permitted product/test/fixture changes, environment and reviewer role.
+- **Exit:** source/tests/compact receipt, exact publication/readback, residual gates
+  and the conditions that would invalidate this result.
+
+Split a proposed unit if it needs unrelated contracts or independent acceptance
+decisions. Do not split a working outcome into disconnected implementation,
+testing and documentation tasks that leave an unusable half-result.
+Choose by expected operator value/dependency release/uncertainty reduction against
+total execution, context, integration and future maintenance cost. Avoid invented
+numeric precision. Prefer the smallest sufficient high-value outcome.
+
+## Execution and closure
+
+**Lean means no multiplication of overhead.** Unit boundaries select applicable
+canonical checks; they do not redefine acceptance. Reuse existing harnesses,
+fixtures, oracles, installations and exact version-bound results where valid.
+No unit-specific bypass, skip/xfail, relaxed threshold, fake success, duplicate
+oracle or production-default override to make a unit pass.
+
+Do not create a wrapper, framework, evaluator-control cohort, reviewer session,
+environment rebuild, manifest copy or publication cycle merely because a unit
+exists. Shared setup and combined execution are preferable where isolation and
+request/result attribution remain valid. Reference existing evidence instead of
+copying or rerunning it. Requalify a tool only when its relevant behavior changes.
+Any additional test/run/tool must resolve a named new risk, changed dependency
+or missing acceptance observation; otherwise omit it. Record reused evidence as
+carried, not freshly executed. A necessary overlapping setup is not new coverage.
+
+Fixture corrections remain versioned test maintenance, never an override of the
+contract or deletion of its failure. Do not split units so finely that duplicated
+setup, context, review and reporting cost exceeds the independence gained.
+
+1. Resolve only relevant indexed immutable inputs. Do not reload all history;
+   investigate additional dependencies only when a concrete seam requires them.
+2. Execute one active outcome per worker. Delegate independent units only when
+   their write sets and contracts permit it; avoid duplicate investigations.
+3. Freeze semantic oracles before implementation/replay. The unit may explicitly
+   authorise routine fixture-name, locator or observation corrections within its
+   test boundary. Retain the original failure, justify/version the correction,
+   then rerun only its affected checks. No parent round-trip is needed inside
+   that authority. Product defects route to their owner.
+4. Stop for safety/permission blocks, new authority, changed product contracts or
+   unexpected scope. Do not bypass safeguards or silently relax an oracle.
+5. Carry unchanged, hash-bound evidence; test changed behavior, negative controls
+   and directly affected interactions. New callers or changed dependencies require
+   seam checks, not automatic reruns of every dependency's internal suite.
+6. Publish one coherent source/tests/receipt checkpoint for the bounded increment,
+   including failed attempts. Verify exact remote content and discovery index.
+   Do not create a new broad handoff/publication for every subordinate assertion.
+7. Mark **CLOSED_SCOPED** only for the named verified contract. Keep it immutable.
+   Reopen only on an actual defect, contract change or evidence invalidation;
+   identify the affected dependency closure and reuse everything outside it.
+
+“Closed” is not a promise that code can never change. It means no speculative
+rework or repeated qualification. Unexecuted independent/human/platform gates
+stay explicit. Cross-unit regression and final coherent installation/security/
+accessibility/end-to-end acceptance remain required at meaningful integration
+checkpoints; local passes cannot replace them.
+
+## Current decomposition
+
+Start from the latest [status](CURRENT-STATUS.md) and [index](INDEX.md), not old
+stage tables. The rows below are work boundaries, **not acceptance claims**.
+
+| Unit | Standalone outcome and minimal closure evidence | Dependency/state |
+|---|---|---|
+| UI-F | Verify actual visible focus after batch validation and results at320/1440; active-element/geometry/occlusion evidence, not title visibility. | Active reviewer; carry all completed functional cohorts. |
+| UI-Q | Seal batch candidate's eight-family critical coverage, exact artifacts and residuals in one compact final review packet. | UI-F plus carried boundary/account evidence. No app replay merely to assemble a packet. |
+| UI-I | Selectively compose the accepted batch presentation/lifecycle delta with A02, preserving both contracts and excluding viewer/startup changes; exact source/mirror projection plus affected tests. | UI-Q acceptance. One known HTML integration overlap; no whole-owner-app copy. |
+| UI-X | Verify combined installed artifact at the actual batch↔editor/account seams: exact drafts/members, results/fences and served bytes. | UI-I. Reuse component internals; reopen only demonstrated integration defects. |
+| LOG-V | Resolve permitted independent viewer qualification against its frozen contract. | Separate safety/tooling prerequisite; do not route around existing block. Does not block unrelated units. |
+| LOG-R | Qualify one approved redacted runtime-log source/adapter and its secret-filtering contract, distinct from volatile management events. | Source/authority recovery and frozen test contract first; split further if multiple unrelated sources. Not full D02 closure. |
+| DEP-B | Complete one selected supported target's clean-host/empty-state install→protected browser-entry gap with actual artifact/preflight evidence. | Recover existing deployment evidence; choose target before execution. No repeated qualified bootstrap cohorts or real host provisioning. |
+| DEP-P | Qualify state/key/config preservation across one supported restart/recreate transition. | Exact DEP-B artifact/state contract; carry earlier applicable lifecycle evidence. |
+| DEP-U | Qualify one version-pinned update transition with preservation and failure recovery. | Exact installation/version pair; no release publication. |
+| DEP-R | Qualify rollback of that same version pair and compatible state, with safe backup/readback. | DEP-U; independent rollback outcome, not implied by successful update. |
+| DEP-D | Qualify uninstall on that target without deleting operator data by default. | Exact install/state contract; isolated owned fixtures only. |
+| ACC-Z | Qualify genuine200% zoom on the coherent installed UI using an actually supported mechanism. | Working zoom prerequisite; no CSS/half-width substitute or old timeout retry loop. |
+| ACC-S | Execute remaining security and accessibility acceptance obligations as separately frozen risk/interaction units. | First enumerate missing original cases; split by contract, not a broad “audit everything” task. No blocked probes. |
+| E2E | Verify the final coherent installation→configuration→service/recovery journey and retained regression population. | Relevant units complete. Live VPN/human/platform gates require their own evidence and authority. |
+
+Each platform gets explicit qualified support; success on one does not certify
+others. Graphical work stays held until a suitable desktop context and authority
+exist. Do not expand these rows into new infrastructure before a concrete task
+needs it. Future findings can refine unit boundaries without changing fixed points.
+
+## Compact handoff and efficiency check
+
+Return: outcome/status; changed commit/paths; exact executed tests/facts and
+overlap; evidence manifest; failed attempts; residuals; next executable unit.
+Use immutable links instead of copied narratives or private data.
+Track only actionable waste: repeated unchanged runs, unnecessary context reads,
+handoff cycles and reopened units with their causes. No token benchmark or
+convergence claim without actual measurement.
