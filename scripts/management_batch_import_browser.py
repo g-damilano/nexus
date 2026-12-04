@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import tempfile
 from pathlib import Path
 from contextlib import asynccontextmanager
 from unittest.mock import patch
@@ -19,10 +20,15 @@ PLAIN = "client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHE
 MANAGED = PLAIN + "auth-user-pass\n"
 BASELINE = False
 CASE = "core"
+SHORT_LAYOUT = False
 
 
 class BatchFixture(Fixture):
     def __init__(self, directory):
+        if CASE == "layout" and SHORT_LAYOUT:
+            # Keep the exact long-label task; only shorten this owned synthetic
+            # state prefix so legacy Win32 path limits do not preclude its file.
+            directory = Path(tempfile.mkdtemp(prefix="bpiui-lay-", dir="G:/NexusQualification"))
         super().__init__(directory)
         self.document["batch_unrelated"] = "SYNTHETIC-PRESERVE"
         self.write_configuration()
@@ -68,11 +74,14 @@ async def exercise(cdp, fixture, output):
     before = fixture.state.config_path.read_bytes()
     assets = await served_assets(fixture)
     evidence = {"baseline": BASELINE, "case": CASE, "served_pre": assets,
+                "fixture_state": str(fixture.state.directory),
                 "file_picker": "NOT_RUN: DOM File/DataTransfer"}
 
     async def check(name, expression):
         results[name] = await cdp.evaluate(expression) is True
         (output/"task-progress.json").write_text(json.dumps(results, indent=2)+"\n")
+        (output/"task-calls-progress.json").write_text(json.dumps(
+            await cdp.evaluate("window.__batchCalls||[]"), indent=2)+"\n")
 
     async def activate(selector):
         await cdp.evaluate(f"""(()=>{{const e=document.querySelector({json.dumps(selector)});
@@ -102,6 +111,7 @@ async def exercise(cdp, fixture, output):
           options={...options,body:JSON.stringify(b)};
         }
         const response=await window.__batchFetch(url,options);row.status=response.status;
+        if(url==='/api/profiles/batch')row.actual_ledger=await response.clone().json();
         if(url==='/api/profiles/batch'&&window.__batchResponseFault){
           const fault=window.__batchResponseFault;window.__batchResponseFault='';
           row.synthetic_response_fault=fault;
@@ -358,7 +368,9 @@ if __name__ == "__main__":
     parser.add_argument("--installed", required=True, type=Path)
     parser.add_argument("--browser", required=True, type=Path)
     parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--short-layout-root", action="store_true",
+                        help="Fresh owned short G: synthetic state prefix; unchanged long labels/oracles")
     parser.add_argument("--case", choices=("core","outcomes","uncertain","refresh-failure","malformed","limits","layout","prewrite"), default="core")
     args = parser.parse_args()
-    BASELINE, CASE = args.baseline, args.case
+    BASELINE, CASE, SHORT_LAYOUT = args.baseline, args.case, args.short_layout_root
     print(asyncio.run(run(args, fixture_class=BatchFixture, exercise_case=exercise)))
