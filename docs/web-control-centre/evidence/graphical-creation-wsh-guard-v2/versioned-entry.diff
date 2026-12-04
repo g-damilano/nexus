@@ -1,0 +1,28 @@
+--- a/tests/creation_wsh_initial_entry.ps1
++++ b/tests/creation_wsh_initial_entry_v2.ps1
+@@ -10,6 +10,7 @@
+ [void](Test-CreationBundle $Bundle)
+ [void](New-Item -ItemType Directory -Path $Root)
+ Add-Type -Path $Inspector
++Add-Type -Path (Join-Path $PSScriptRoot 'creation_wsh_cli_guard_v2.cs')
+ $launcher=$null;$app=$null;$out=$null;$err=$null;$closeSent=$false
+ $facts=[ordered]@{outcome='HOLD_NOT_COMPLETED';launcher_attempts=0;normal_close_messages=0
+     forced_process_or_UI_cleanup=0;no_Check_Create_Consent_Read_Handoff_actions=$true}
+@@ -47,7 +48,7 @@
+     $watch=[Diagnostics.Stopwatch]::StartNew();$candidate=$null
+     while($watch.ElapsedMilliseconds -lt 30000){
+         $children=@(Get-CimInstance Win32_Process -Filter ("ParentProcessId = "+$launcher.Id))
+-        $matches=@($children|Where-Object {$_.ExecutablePath -ieq $expectedPS -and $_.CommandLine -ceq $expectedCLI})
++        $matches=@($children|Where-Object {$_.ExecutablePath -ieq $expectedPS -and [CreationWshCliGuardV2]::Matches($_.CommandLine,$expectedCLI)})
+         if($matches.Count -gt 1){throw 'multiple_source_children_refused'}
+         if($matches.Count -eq 1){$candidate=$matches[0];break}
+         if($launcher.HasExited){break}
+@@ -70,7 +71,7 @@
+     # the sole WM_CLOSE. No title-only adoption and no security-prompt action.
+     $again=Get-CimInstance Win32_Process -Filter ("ProcessId = "+$app.Id)
+     if(-not $again -or $again.ParentProcessId -ne $launcher.Id -or $again.ExecutablePath -ine $expectedPS -or
+-        $again.CommandLine -cne $expectedCLI -or $again.CreationDate -ne $candidate.CreationDate){
++        -not [CreationWshCliGuardV2]::Matches($again.CommandLine,$expectedCLI) -or $again.CreationDate -ne $candidate.CreationDate){
+         throw 'source_identity_changed_no_close'
+     }
+     [void](Test-CreationBundle $Bundle)

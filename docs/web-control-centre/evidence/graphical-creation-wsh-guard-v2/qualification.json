@@ -1,0 +1,260 @@
+{
+  "status": "EARLY_REVIEW_PACKET_PURE_ONLY_ENTRY_NOT_AUTHORIZED",
+  "freeze": {
+    "state": "FROZEN_PURE_CONTROLS_ONLY_NO_ENTRY_AUTHORITY",
+    "base": "158de61d631499685d169ade04924c7ddf17d428",
+    "original_checkpoint": "19cb81c727eb4298fb6ac8aa8f224fcabd763484",
+    "original_entry": {
+      "path": "tests/creation_wsh_initial_entry.ps1",
+      "sha256": "1bdd8a9c1b6a8201e5f775c93b18863f199a328dcc8efd5566c002a21b7f3e07",
+      "git_blob": "f24d2fdaf8c7c84cb5f7216d29edd7b0ed4ae3a3"
+    },
+    "sources": {
+      "tests/creation_wsh_cli_guard_v2.cs": {
+        "sha256": "ac170cd4c4e72e0681d8ab9dc14ed0cb2b3daa5ebd31ebdca247f9396a6f7733",
+        "git_blob": "965c475d62e42efaf36354be877be52cd280bd8a"
+      },
+      "tests/creation_wsh_cli_guard_v2_pure.ps1": {
+        "sha256": "8dbfada9926fd5564faa7b7051e32d1e571bdbf63673e8968577b88e59136aff",
+        "git_blob": "099e3d761994356cf8a1c07a9eb1bd51bf0be59a"
+      },
+      "tests/creation_wsh_initial_entry_v2.ps1": {
+        "sha256": "e0385a3e8132fb63c746f9a51e0413ccdd36ce68191c4c199503a339dbcbd363",
+        "git_blob": "0ab1f5bfc95f70fd028222026525092e23e89857"
+      }
+    },
+    "versioned_entry_diff": {
+      "sha256": "549385ab315f7ae927f395f40523017033516e6735d28bcc891bb3ac99a9de2e",
+      "git_blob": "11f5e98cdc483862673ec917204e045d6a4821c3"
+    },
+    "reverse_diff_recovers_original_bytes": true,
+    "only_entry_changes": [
+      "Import test-only matcher",
+      "Child discovery CLI predicate",
+      "Immediate preclose CLI predicate"
+    ],
+    "original_all_other_bytes_preserved": true,
+    "production13_original_guard_oracle_inspector_report_timeouts_unchanged": true,
+    "native_adapter": "CommandLineToArgvW/Marshal/LocalFree; same API and adapter procedure as private read-only recovery, no tracked native adapter found",
+    "allowed": "Exactly expectedCLI or expectedCLI with one additional ASCII32 immediately after closing executable quote; both must parse to nine ordinal-equal ordered tokens",
+    "pure_command": "Windows PowerShell5.1 -NoProfile -NonInteractive -File <raw/tests/creation_wsh_cli_guard_v2_pure.ps1> -Guard <raw/tests/creation_wsh_cli_guard_v2.cs> -Result <pure-result.json>",
+    "entry_GUI_WSH_launches_authorized": 0,
+    "future_cohort": "Requires explicit parent review and authorization; not run",
+    "preparation_failure": "First freeze asserted git diff HEAD empty, unintentionally including the three intended staged additions; failed before root creation or any control execution. Corrected to assert unstaged diff empty plus exact three staged additions.",
+    "first_pure_attempt": "Private-v1 preserved: PowerShell5.1 generic-list array subexpression threw Argument types do not match before result serialization. Pure harness now uses List.ToArray(); matcher and versioned entry unchanged. No WSH/GUI launch."
+  },
+  "pure_controls": {
+    "outcome": "PASS_PURE_GUARD_CONTROLS",
+    "attempts": 2,
+    "first_attempt": "Preserved private-v1: generic-list array conversion failed during summary construction; no result or launch. New pure harness only changed to ToArray(), matcher/entry unchanged.",
+    "final_population": 761,
+    "passed": 761,
+    "failed": 0,
+    "negative_controls": 757,
+    "positive_guard_controls": 2,
+    "positive_native_nine_ordinal_token_vectors": 2,
+    "named_control_results": [
+      {
+        "control": "exact_expected",
+        "expected_accept": true,
+        "actual_accept": true,
+        "pass": true
+      },
+      {
+        "control": "exact_one_extra_separator_ASCII32",
+        "expected_accept": true,
+        "actual_accept": true,
+        "pass": true
+      },
+      {
+        "control": "exact_expected_native_nine_tokens",
+        "tokens": 9,
+        "ordinal_order_values_pass": true,
+        "pass": true
+      },
+      {
+        "control": "extra_separator_native_nine_tokens",
+        "tokens": 9,
+        "ordinal_order_values_pass": true,
+        "pass": true
+      },
+      {
+        "control": "additional_flag",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "missing_flag",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "reordered_flags",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "wrong_STA",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "STA_case_mutation",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "wrong_File",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "exe_mutation",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "exe_case_mutation",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "source_mutation",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "source_case_mutation",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "source_interior_extra_space",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "path_separator_mutation",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "extra_trailing_token",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "trailing_space",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "leading_space",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "two_extra_separator_spaces",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "space_inside_exe_quote",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "unquoted_exe",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "quoted_flag_same_argv",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "empty_quotes_in_flag_same_argv",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "doubled_source_quotes",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "embedded_NUL",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "null_body",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "empty_body",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "expected_eight_tokens",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      },
+      {
+        "control": "expected_ten_tokens",
+        "expected_accept": false,
+        "actual_accept": false,
+        "pass": true
+      }
+    ],
+    "systematic_control_results": {
+      "population": 731,
+      "all_pass": true,
+      "method": "Every ASCII32 insertion offset except the two yielding the identical declared allowed body; every TAB/LF/CR insertion offset; TAB/LF/CR replacements of every existing space"
+    },
+    "native_PS": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "entry_parse_only": "PASS",
+    "WSH_GUI_product_launches": 0
+  },
+  "source_preservation": {
+    "production13_against_original_frozen_package": true,
+    "original_guard_oracle_observer_inspector_untouched": true,
+    "all_original_entry_other_assertions_timeouts_reporting_unchanged": true,
+    "reverse_entry_diff_recovers_original_LF_bytes": true
+  },
+  "prior_state": "Affected4/4 PASS_SCOPED; original WSH HOLD/exit1/no internal EOF unchanged; exact-owned recovery only",
+  "raw_private_CLI_logs_or_test_output_fingerprints_published": false,
+  "private_attempts": [
+    "G:/NexusQualification/creation-wsh-guard-v2-private-v1",
+    "G:\\NexusQualification\\creation-wsh-guard-v2-private-v2"
+  ],
+  "next_gate": "Parent assessment and explicit authorization required before any new WSH cohort"
+}
