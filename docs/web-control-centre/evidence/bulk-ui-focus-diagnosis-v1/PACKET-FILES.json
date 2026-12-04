@@ -1,0 +1,92 @@
+{
+  "allowlist": true,
+  "scope": "One observation-only diagnostic; original assertion failed; proposal not executed",
+  "files": [
+    {
+      "path": "carried-focus-controls.json",
+      "sha256": "af77673b7d483225ae9169fca06c08c7710a0f558cc1f09d6ce320606c9c036d",
+      "bytes": 315
+    },
+    {
+      "path": "cohort.json",
+      "sha256": "a37b334b9c6a0e9db28beef15566b79608c867b5ad3d613e7880283760d99aca",
+      "bytes": 7166
+    },
+    {
+      "path": "commands.json",
+      "sha256": "ed7f04b45334859c3931019362f4d81a0320c428f4da50c0f0183ca2b1e85220",
+      "bytes": 1444
+    },
+    {
+      "path": "custody.json",
+      "sha256": "a371b769ba1bee76846f4d2f001155bbac91abc5d5149134a5caebd8cc0bc027",
+      "bytes": 2787
+    },
+    {
+      "path": "DIAGNOSTIC-FREEZE.md",
+      "sha256": "2d825ed01e12fcafd2991ad4ba7a6b70c5b27661fce9a3671c88fa840ce2067e",
+      "bytes": 2743
+    },
+    {
+      "path": "diagnostic-pins.json",
+      "sha256": "7d31f1df47e5aaa642fae793cac65eac5422b5cac058ab9302eef830fa795bba",
+      "bytes": 1883
+    },
+    {
+      "path": "focus-first-failure.json",
+      "sha256": "4870c5c7ccba9751a9f19a26956382aa65bfcf316a20bfa8c6194e63b65b7a1b",
+      "bytes": 317
+    },
+    {
+      "path": "focus_atoms.js",
+      "sha256": "01606303b15d2bd65ab549bd5099303188fad773e4b4f05df9b9b16d9404739a",
+      "bytes": 2718
+    },
+    {
+      "path": "focus_evaluator.py",
+      "sha256": "e975125c92ac3fb7813e5900abe09073b03fcbee2a86ea860d960102c8a3ebdd",
+      "bytes": 2562
+    },
+    {
+      "path": "hit_observation.js",
+      "sha256": "8d11253b61ee826b4ddcbd0291c198f830fa201b4116df8e349528457e49da19",
+      "bytes": 3079
+    },
+    {
+      "path": "hit_sidecar.py",
+      "sha256": "7a596d16a63939459f0558d5d283db059f4ab84f02916b1952acbbd2cd43a51a",
+      "bytes": 1170
+    },
+    {
+      "path": "observation-only.diff",
+      "sha256": "675ccc3702a929d2c1fe06d597cf13c4983338052181510e2185660f04476a93",
+      "bytes": 1414
+    },
+    {
+      "path": "original-sample-hits.json",
+      "sha256": "db2c40fffd8cc0bc21c225703dcad403ea52ed79d7327494be96e43a8624a7cd",
+      "bytes": 37860
+    },
+    {
+      "path": "PROPOSAL.md",
+      "sha256": "d6537e0f4b93e509de8e499d0e9ddb76ae5d1188ace6cd307c76d1519e7c20be",
+      "bytes": 3491
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "13f958453404d7d1b7357402553a96f3ee41fcca022f4c78dc6a4effc30987c3",
+      "bytes": 4481
+    },
+    {
+      "path": "validation-320.json",
+      "sha256": "a4b30a42327c2cffa090eb76f1ca544596f5c6f188cf190e02ee966a07a1e9cc",
+      "bytes": 1671
+    },
+    {
+      "path": "validation-320.png",
+      "sha256": "82b966761c742ac6e3d734b813dce611a610c15c3b661dd81b0b540dbc251f20",
+      "bytes": 35450
+    }
+  ],
+  "image": "Actual synthetic-only preassert validation320 frame individually inspected"
+}

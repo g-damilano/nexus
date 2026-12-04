@@ -1,0 +1,23 @@
+{
+  "positive": "PASS",
+  "negative_rejected": [
+    "omitted_limit",
+    "unlimited_zero",
+    "too_large_16MiB",
+    "nonmatching_connection",
+    "extra_connection_change",
+    "guard_changed",
+    "Fetch_inspection_removed"
+  ],
+  "guard_CDP_filter_raw_files_unchanged": {
+    "management_control_browser.py": "730b068fe0a2017a1c63427c0f152105d5405d36b7282cd7750025283d961fb2",
+    "management_browser_smoke.py": "88a65f7c365d69e41f7bccd04696df05cb2139f5867f32926348c82dbed7361a"
+  },
+  "original_active_overlay_sha256": "14b0dea97c1c9ccd3383f7a11e87ba873414d5c61afc65479a339abf9848e17f",
+  "new_active_overlay_sha256": "7b0ae686def270e466f0b864db8ed6ba17f59d2b74079fac7abb998db889a612",
+  "client_control_ceiling_bytes": 8388608,
+  "finite": true,
+  "endpoint_and_owned_child_readiness": "Byte-exact prior source except allowed ws keyword, no URL/port/command/filter changes",
+  "memory_scope": "Finite per incoming control-message ceiling grows4MiB to8MiB; not total process RSS or product upload budget",
+  "scope": "Offline source/AST controls only; no socket/browser/app; old message method/payload NOT_CAPTURED"
+}

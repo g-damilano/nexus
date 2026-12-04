@@ -1,0 +1,151 @@
+{
+  "build": {
+    "argv": [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation",
+      "--no-cache-dir",
+      "--wheel-dir",
+      "G:\\NexusQualification\\uix1\\wheels",
+      "G:\\NexusQualification\\uix1\\build"
+    ],
+    "cwd": "G:\\NexusQualification\\uix1",
+    "returncode": 0,
+    "subprocess_wall_seconds": 9.23399999999674,
+    "environment": {
+      "TEMP": "G:\\NexusQualification\\uix1\\temp",
+      "TMP": "G:\\NexusQualification\\uix1\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uix1\\appdata",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uix1\\cache",
+      "PYTHONPATH": "G:/NexusQualification/ux-runtime/venv/Lib/site-packages"
+    }
+  },
+  "install": {
+    "argv": [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-compile",
+      "--no-cache-dir",
+      "--target",
+      "G:\\NexusQualification\\uix1\\installed",
+      "G:\\NexusQualification\\uix1\\wheels\\nexus_router-0.1.0-py3-none-any.whl"
+    ],
+    "cwd": "G:\\NexusQualification\\uix1",
+    "returncode": 0,
+    "subprocess_wall_seconds": 3.875,
+    "environment": {
+      "TEMP": "G:\\NexusQualification\\uix1\\temp",
+      "TMP": "G:\\NexusQualification\\uix1\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uix1\\appdata",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uix1\\cache",
+      "PYTHONPATH": "G:/NexusQualification/ux-runtime/venv/Lib/site-packages"
+    }
+  },
+  "primary": {
+    "argv": [
+      "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+      "-B",
+      "G:\\NexusQualification\\uix1\\primary_launch.py",
+      "--installed",
+      "G:\\NexusQualification\\uix1\\installed",
+      "--browser",
+      "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    ],
+    "cwd": "G:\\NexusQualification\\uix1",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uix1\\appdata",
+      "TEMP": "G:\\NexusQualification\\uix1\\temp",
+      "TMP": "G:\\NexusQualification\\uix1\\temp",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uix1\\cache"
+    },
+    "returncode": 0,
+    "subprocess_wall_seconds": 11.547000000005937
+  },
+  "focus": {
+    "argv": [
+      "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+      "-B",
+      "G:\\NexusQualification\\uix1\\focus_driver.py",
+      "--installed",
+      "G:\\NexusQualification\\uix1\\installed",
+      "--browser",
+      "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    ],
+    "cwd": "G:\\NexusQualification\\uix1",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uix1\\appdata",
+      "TEMP": "G:\\NexusQualification\\uix1\\temp",
+      "TMP": "G:\\NexusQualification\\uix1\\temp",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uix1\\cache"
+    },
+    "returncode": 0,
+    "subprocess_wall_seconds": 10.843999999997322
+  },
+  "source_git": {
+    "git_prefix": [
+      "git",
+      "-c",
+      "safe.directory=G:/NexusQualification/integrate-ux-docker-v1",
+      "-c",
+      "core.commitGraph=false",
+      "-c",
+      "core.autocrlf=false",
+      "-c",
+      "core.eol=lf",
+      "-C",
+      "G:\\NexusQualification\\integrate-ux-docker-v1"
+    ],
+    "source": "f6bf7577add2909fcff0f7ceeeea76400737029c",
+    "operations": [
+      "rev-parse exactcommit",
+      "show exactcommit:projection",
+      "archive exactcommit selected188",
+      "ls-tree exactcommit selected188"
+    ],
+    "no_repository_writes": true
+  },
+  "metadata_commands": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uix1\\prepare.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uix1\\custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uix1\\custody.py",
+      "post"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uix1\\seal.py"
+    ]
+  ],
+  "builds": 1,
+  "installs": 1,
+  "app_cohorts": 2,
+  "retries": 0,
+  "control_replays": 0,
+  "active_wait_token_provider_cost": "UNKNOWN"
+}

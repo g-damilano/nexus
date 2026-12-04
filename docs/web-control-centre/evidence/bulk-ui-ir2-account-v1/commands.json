@@ -1,0 +1,35 @@
+{
+  "account": {
+    "argv": [
+      "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+      "-B",
+      "G:\\NexusQualification\\biui-ir2k\\remaining_launch_overlay.py",
+      "--installed",
+      "G:\\NexusQualification\\biui-ir2k\\installed",
+      "--browser",
+      "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "--case",
+      "account"
+    ],
+    "cwd": "G:\\NexusQualification\\biui-ir2k",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2k\\appdata",
+      "TEMP": "G:\\NexusQualification\\biui-ir2k\\temp",
+      "TMP": "G:\\NexusQualification\\biui-ir2k\\temp",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2k\\cache"
+    }
+  },
+  "returncode": 0,
+  "interpreter": "Existing Python3.12.10, -B; offline dependencies unchanged",
+  "metadata_scripts": [
+    "prepare.py",
+    "freeze.py",
+    "custody.py pre",
+    "check_sinks.py",
+    "custody.py post",
+    "seal_review.py"
+  ],
+  "source_freeze_preparation": "Initial shell -c quoting SyntaxError before freeze; standalone freeze.py succeeded before sole app call",
+  "replays": "ONE fresh account only; no historical/controls/boundary/backend task repeats"
+}

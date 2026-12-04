@@ -1,0 +1,11 @@
+--- failed-Aux/remaining_driver.py
++++ Secondary-fixture/remaining_driver.py
+@@ -186,7 +186,7 @@
+                 await check("boundary_tasks_exact_original_draft",await cdp.evaluate(same))
+             elif CASE=="account":
+                 phase="managed_import_one_explicit_account"
+-                rows=[("managed.ovpn","Account",PROFILE+"auth-user-pass\n",True),("plain.ovpn","Aux",PROFILE,False)]
++                rows=[("managed.ovpn","Account",PROFILE+"auth-user-pass\n",True),("plain.ovpn","Secondary",PROFILE,False)]
+                 await choose(rows);await pointer("#batch-submit")
+                 await check("managed_import_exact_no_implicit_account",len(writes())==1 and writes()[0]["body"]==envelope(rows)
+                     and await last_outcomes()==["accepted","accepted"] and fixture.state.config_path.read_bytes()==protected[fixture.state.config_path])

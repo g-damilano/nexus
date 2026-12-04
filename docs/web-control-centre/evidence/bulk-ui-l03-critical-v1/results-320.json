@@ -1,0 +1,1437 @@
+{
+  "id": "batch-results-title",
+  "tag": "H4",
+  "role": "heading",
+  "name": "Per-file results",
+  "rect": {
+    "left": 33,
+    "top": 471.390625,
+    "right": 272,
+    "bottom": 495.390625,
+    "width": 239,
+    "height": 24
+  },
+  "outlineRect": {
+    "left": 27,
+    "top": 465.390625,
+    "right": 278,
+    "bottom": 501.390625
+  },
+  "viewport": {
+    "width": 320,
+    "height": 800
+  },
+  "scroll": {
+    "x": 0,
+    "y": 1591
+  },
+  "visible": true,
+  "disabled": false,
+  "focusVisible": true,
+  "outlineWidth": 3,
+  "outlineOffset": 3,
+  "outlineStyle": "solid",
+  "outlineColor": "rgb(36, 90, 145)",
+  "fullRect": true,
+  "fullOutline": true,
+  "clipped": false,
+  "unoccluded": true,
+  "hitSamples": {
+    "element": [
+      [
+        33,
+        471.390625
+      ],
+      [
+        271,
+        471.390625
+      ],
+      [
+        33,
+        494.390625
+      ],
+      [
+        271,
+        494.390625
+      ],
+      [
+        152.5,
+        483.390625
+      ]
+    ],
+    "outline": [
+      [
+        30,
+        483.390625
+      ],
+      [
+        275,
+        483.390625
+      ],
+      [
+        152.5,
+        468.390625
+      ],
+      [
+        152.5,
+        498.390625
+      ]
+    ]
+  },
+  "blocker": "Per-file results retained. No automatic retry or service selection.",
+  "submitDisabled": true,
+  "nativeBefore": true,
+  "helperAfterTransition": false,
+  "helperSerial": 3,
+  "transitionHelperMark": 3,
+  "transitionComplete": true,
+  "events": [
+    {
+      "type": "change",
+      "target": "batch-files",
+      "trusted": true
+    },
+    {
+      "type": "change",
+      "target": "batch-files",
+      "trusted": true
+    }
+  ],
+  "paint": {
+    "version": 1,
+    "focusId": "batch-results-title",
+    "rect": {
+      "left": 33,
+      "top": 471.390625,
+      "right": 272,
+      "bottom": 495.390625,
+      "width": 239,
+      "height": 24
+    },
+    "viewport": {
+      "width": 320,
+      "height": 800
+    },
+    "scroll": {
+      "x": 0,
+      "y": 1591
+    },
+    "helperSerial": 3,
+    "transitionHelperMark": 3,
+    "radii": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "borders": [
+      "0px",
+      "0px",
+      "0px",
+      "0px"
+    ],
+    "borderStyles": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ],
+    "outlineWidth": "3px",
+    "outlineOffset": "3px",
+    "outlineStyle": "solid",
+    "outlineColor": "rgb(36, 90, 145)",
+    "opacity": "1",
+    "pointerEvents": "auto",
+    "points": [
+      {
+        "key": "original-element-0",
+        "x": 33,
+        "y": 471.390625,
+        "kind": "element",
+        "hit": {
+          "tag": "H4",
+          "id": "batch-results-title",
+          "classes": [],
+          "relationship": "focus"
+        },
+        "stack": [
+          {
+            "tag": "H4",
+            "id": "batch-results-title",
+            "classes": [],
+            "relationship": "focus"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-element-1",
+        "x": 271,
+        "y": 471.390625,
+        "kind": "element",
+        "hit": {
+          "tag": "H4",
+          "id": "batch-results-title",
+          "classes": [],
+          "relationship": "focus"
+        },
+        "stack": [
+          {
+            "tag": "H4",
+            "id": "batch-results-title",
+            "classes": [],
+            "relationship": "focus"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-element-2",
+        "x": 33,
+        "y": 494.390625,
+        "kind": "element",
+        "hit": {
+          "tag": "H4",
+          "id": "batch-results-title",
+          "classes": [],
+          "relationship": "focus"
+        },
+        "stack": [
+          {
+            "tag": "H4",
+            "id": "batch-results-title",
+            "classes": [],
+            "relationship": "focus"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-element-3",
+        "x": 271,
+        "y": 494.390625,
+        "kind": "element",
+        "hit": {
+          "tag": "H4",
+          "id": "batch-results-title",
+          "classes": [],
+          "relationship": "focus"
+        },
+        "stack": [
+          {
+            "tag": "H4",
+            "id": "batch-results-title",
+            "classes": [],
+            "relationship": "focus"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-element-4",
+        "x": 152.5,
+        "y": 483.390625,
+        "kind": "element",
+        "hit": {
+          "tag": "H4",
+          "id": "batch-results-title",
+          "classes": [],
+          "relationship": "focus"
+        },
+        "stack": [
+          {
+            "tag": "H4",
+            "id": "batch-results-title",
+            "classes": [],
+            "relationship": "focus"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-outline-0",
+        "x": 30,
+        "y": 483.390625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "library",
+          "classes": [
+            "nx-panel",
+            "nx-tight"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-outline-1",
+        "x": 275,
+        "y": 483.390625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "library",
+          "classes": [
+            "nx-panel",
+            "nx-tight"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-outline-2",
+        "x": 152.5,
+        "y": 468.390625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "",
+          "classes": [
+            "nx-stack"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "original-outline-3",
+        "x": 152.5,
+        "y": 498.390625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "",
+          "classes": [
+            "nx-stack"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "outline-corner-tl",
+        "x": 28.5,
+        "y": 466.890625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "library",
+          "classes": [
+            "nx-panel",
+            "nx-tight"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "outline-corner-tr",
+        "x": 276.5,
+        "y": 466.890625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "library",
+          "classes": [
+            "nx-panel",
+            "nx-tight"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "outline-corner-bl",
+        "x": 28.5,
+        "y": 499.890625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "library",
+          "classes": [
+            "nx-panel",
+            "nx-tight"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "outline-corner-br",
+        "x": 276.5,
+        "y": 499.890625,
+        "kind": "outline",
+        "hit": {
+          "tag": "SECTION",
+          "id": "library",
+          "classes": [
+            "nx-panel",
+            "nx-tight"
+          ],
+          "relationship": "ancestor"
+        },
+        "stack": [
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      },
+      {
+        "key": "center",
+        "x": 152.5,
+        "y": 483.390625,
+        "kind": "paint",
+        "hit": {
+          "tag": "H4",
+          "id": "batch-results-title",
+          "classes": [],
+          "relationship": "focus"
+        },
+        "stack": [
+          {
+            "tag": "H4",
+            "id": "batch-results-title",
+            "classes": [],
+            "relationship": "focus"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "batch-import",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "FORM",
+            "id": "import-form",
+            "classes": [
+              "nx-form",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "profile-import",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DETAILS",
+            "id": "library-tasks",
+            "classes": [],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "library",
+            "classes": [
+              "nx-panel",
+              "nx-tight"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "SECTION",
+            "id": "control",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "DIV",
+            "id": "workspace",
+            "classes": [
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "classes": [
+              "nx-shell",
+              "nx-stack"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "classes": [
+              "nx"
+            ],
+            "relationship": "ancestor"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "classes": [],
+            "relationship": "ancestor"
+          }
+        ]
+      }
+    ]
+  },
+  "domRole": "heading",
+  "domName": "Per-file results",
+  "AXFocused": true
+}

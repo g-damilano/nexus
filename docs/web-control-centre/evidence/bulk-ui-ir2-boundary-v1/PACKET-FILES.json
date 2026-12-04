@@ -1,0 +1,81 @@
+{
+  "status": "HOLD_ACCOUNT_RESERVED_LOCATION_FIXTURE_AFTER_BOUNDARY_PASS",
+  "files": [
+    {
+      "path": "account-prerequisite-frame.png",
+      "sha256": "9f8a31e8ee1745e02dabf186738b3a25f9526bb4e98582d5b26536c3c731dd7b",
+      "bytes": 114045
+    },
+    {
+      "path": "account-prerequisite-progress.json",
+      "sha256": "3409f32135e206d1e04292b4114915d946f5798791045d017e619cd06369e9ff",
+      "bytes": 8598
+    },
+    {
+      "path": "actual-commands.json",
+      "sha256": "179b62f97d0130080aceefb7609100b2af9e86cd11822830cbf9c52908318e4c",
+      "bytes": 8087
+    },
+    {
+      "path": "boundaries-result.json",
+      "sha256": "b887d65c1c884b518209c69c278fd8eb2715ef87f0f6a407ad80355805aaf67e",
+      "bytes": 15238
+    },
+    {
+      "path": "combined-overlay.diff",
+      "sha256": "295bb478838008d1fada87fc87824b973392de2631cdf068732fc7c2d3f701e6",
+      "bytes": 1639
+    },
+    {
+      "path": "critical-denominator.json",
+      "sha256": "65f45f191a97645b8cd8500fd05f501876b6d5b6be6d2b132363cb1f70a2d663",
+      "bytes": 1983
+    },
+    {
+      "path": "custody-facts.json",
+      "sha256": "827d67bd10a31fe0826be9dc052bb10ba0444bdebdc7db3ff790bc073fdad382",
+      "bytes": 1731
+    },
+    {
+      "path": "first-failure.json",
+      "sha256": "c1cd577bfe31c6d1e01ae5469e9b13bbcfd5f3d4a650a0441761c4319da29f18",
+      "bytes": 239
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "8764314dcfa6aba9bb408b5cd7a98c8968ab990a0e69ff1bd011406c7db1b6f6",
+      "bytes": 10331
+    },
+    {
+      "path": "source-cause.json",
+      "sha256": "f0ed35ef4f13860593da42845c085b12f63cb1259301e8fd574f1de4af95a8da",
+      "bytes": 561
+    },
+    {
+      "path": "transport-controls.json",
+      "sha256": "f0921a3d53494f9266de86c633d187edd72d8d8be90e56a225470cd91f585578",
+      "bytes": 1147
+    },
+    {
+      "path": "transport_controls.py",
+      "sha256": "bd6e6e3b871c543e426065fe8f36dfc47ff3c4f78372f779e6f394a45acdb618",
+      "bytes": 3328
+    },
+    {
+      "path": "ws-additional-span.diff",
+      "sha256": "98a747d9a177fb375f9fc0ff7ea29e14a38c39b6b2bd365c653e37d481796de1",
+      "bytes": 767
+    },
+    {
+      "path": "WS-CEILING-FREEZE-v1.md",
+      "sha256": "3a9f49ce5ef6a96df833969ebab3e3ec230bc7775c66e4ea240c75bb306fc257",
+      "bytes": 3098
+    },
+    {
+      "path": "ws-pins.json",
+      "sha256": "577bf21e93b177fd570f116510d024dc9d0720cdcd56bc514c131eb43b98838e",
+      "bytes": 1424
+    }
+  ],
+  "privacy": "Explicit safe semantic/source-control allowlist; original synthetic account-prerequisite image inspected before publication"
+}

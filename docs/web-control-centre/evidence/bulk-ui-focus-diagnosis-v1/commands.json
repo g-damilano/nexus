@@ -1,0 +1,51 @@
+{
+  "actual_app_command": {
+    "argv": [
+      "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+      "-B",
+      "G:\\NexusQualification\\uifd2\\focus_driver.py",
+      "--installed",
+      "G:\\NexusQualification\\uifd2\\installed",
+      "--browser",
+      "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    ],
+    "cwd": "G:\\NexusQualification\\uifd2",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\uifd2\\appdata",
+      "TEMP": "G:\\NexusQualification\\uifd2\\temp",
+      "TMP": "G:\\NexusQualification\\uifd2\\temp",
+      "PIP_CACHE_DIR": "G:\\NexusQualification\\uifd2\\cache"
+    }
+  },
+  "actual_app_exit": {
+    "returncode": 1,
+    "subprocess_wall_seconds": 10.781999999991967
+  },
+  "metadata_commands": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uifd2\\prepare.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uifd2\\custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uifd2\\custody.py",
+      "post-stop"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uifd2\\seal.py"
+    ]
+  ],
+  "blocked_owner_Git_retry": false,
+  "controls_executed": false
+}

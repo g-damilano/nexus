@@ -1,0 +1,1436 @@
+{
+  "purpose": "OBSERVATION ONLY: original sample coordinates and hitOK, no alternate points/oracle",
+  "activeId": "batch-files",
+  "focusRect": {
+    "left": 33,
+    "top": 748.125,
+    "right": 272,
+    "bottom": 792.125,
+    "width": 239,
+    "height": 44
+  },
+  "viewport": {
+    "width": 320,
+    "height": 800
+  },
+  "scroll": {
+    "x": 0,
+    "y": 757
+  },
+  "helperSerial": 2,
+  "transitionHelperMark": 2,
+  "samples": [
+    {
+      "kind": "element",
+      "index": 0,
+      "x": 33,
+      "y": 748.125,
+      "hit": "hit-0",
+      "stack": [
+        "hit-0",
+        "hit-1",
+        "hit-2",
+        "hit-3",
+        "hit-4",
+        "hit-5",
+        "hit-6",
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": false
+    },
+    {
+      "kind": "element",
+      "index": 1,
+      "x": 271,
+      "y": 748.125,
+      "hit": "hit-0",
+      "stack": [
+        "hit-0",
+        "hit-1",
+        "hit-2",
+        "hit-3",
+        "hit-4",
+        "hit-5",
+        "hit-6",
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": false
+    },
+    {
+      "kind": "element",
+      "index": 2,
+      "x": 33,
+      "y": 791.125,
+      "hit": "hit-0",
+      "stack": [
+        "hit-0",
+        "hit-1",
+        "hit-2",
+        "hit-3",
+        "hit-4",
+        "hit-5",
+        "hit-6",
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": false
+    },
+    {
+      "kind": "element",
+      "index": 3,
+      "x": 271,
+      "y": 791.125,
+      "hit": "hit-0",
+      "stack": [
+        "hit-0",
+        "hit-1",
+        "hit-2",
+        "hit-3",
+        "hit-4",
+        "hit-5",
+        "hit-6",
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": false
+    },
+    {
+      "kind": "element",
+      "index": 4,
+      "x": 152.5,
+      "y": 770.125,
+      "hit": "hit-13",
+      "stack": [
+        "hit-13",
+        "hit-0",
+        "hit-1",
+        "hit-2",
+        "hit-3",
+        "hit-4",
+        "hit-5",
+        "hit-6",
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": true
+    },
+    {
+      "kind": "outline",
+      "index": 0,
+      "x": 30,
+      "y": 770.125,
+      "hit": "hit-7",
+      "stack": [
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": true
+    },
+    {
+      "kind": "outline",
+      "index": 1,
+      "x": 275,
+      "y": 770.125,
+      "hit": "hit-7",
+      "stack": [
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": true
+    },
+    {
+      "kind": "outline",
+      "index": 2,
+      "x": 152.5,
+      "y": 745.125,
+      "hit": "hit-0",
+      "stack": [
+        "hit-0",
+        "hit-1",
+        "hit-2",
+        "hit-3",
+        "hit-4",
+        "hit-5",
+        "hit-6",
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": true
+    },
+    {
+      "kind": "outline",
+      "index": 3,
+      "x": 152.5,
+      "y": 795.125,
+      "hit": "hit-1",
+      "stack": [
+        "hit-1",
+        "hit-2",
+        "hit-3",
+        "hit-4",
+        "hit-5",
+        "hit-6",
+        "hit-7",
+        "hit-8",
+        "hit-9",
+        "hit-10",
+        "hit-11",
+        "hit-12"
+      ],
+      "originalHitOK": true
+    }
+  ],
+  "elements": [
+    {
+      "ref": "hit-0",
+      "selector": "#batch-fields > div:nth-of-type(1)",
+      "tag": "DIV",
+      "id": "",
+      "classes": [
+        "nx-field"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 33,
+        "top": 723.125,
+        "right": 272,
+        "bottom": 792.125,
+        "width": 239,
+        "height": 69
+      },
+      "AX": [
+        {
+          "ignored": true,
+          "role": "none",
+          "safeName": null
+        }
+      ]
+    },
+    {
+      "ref": "hit-1",
+      "selector": "#batch-fields",
+      "tag": "FIELDSET",
+      "id": "batch-fields",
+      "classes": [
+        "nx-stack"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 33,
+        "top": 687.125,
+        "right": 272,
+        "bottom": 945.125,
+        "width": 239,
+        "height": 258
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "group",
+          "safeName": "Files and explicit locations"
+        }
+      ]
+    },
+    {
+      "ref": "hit-2",
+      "selector": "#batch-import",
+      "tag": "SECTION",
+      "id": "batch-import",
+      "classes": [
+        "nx-stack"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 33,
+        "top": 420.59375,
+        "right": 272,
+        "bottom": 1437.65625,
+        "width": 239,
+        "height": 1017.0625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "region",
+          "safeName": "Review several profiles"
+        }
+      ]
+    },
+    {
+      "ref": "hit-3",
+      "selector": "#import-form",
+      "tag": "FORM",
+      "id": "import-form",
+      "classes": [
+        "nx-form",
+        "nx-stack"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 33,
+        "top": 360.59375,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1153.0625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "form",
+          "safeName": ""
+        }
+      ]
+    },
+    {
+      "ref": "hit-4",
+      "selector": "#profile-import",
+      "tag": "DETAILS",
+      "id": "profile-import",
+      "classes": [],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 33,
+        "top": 316.59375,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1197.0625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "group",
+          "safeName": ""
+        }
+      ]
+    },
+    {
+      "ref": "hit-5",
+      "selector": "#library-tasks > div:nth-of-type(1)",
+      "tag": "DIV",
+      "id": "",
+      "classes": [
+        "nx-stack"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 33,
+        "top": -27.40625,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1541.0625
+      },
+      "AX": [
+        {
+          "ignored": true,
+          "role": "none",
+          "safeName": null
+        }
+      ]
+    },
+    {
+      "ref": "hit-6",
+      "selector": "#library-tasks",
+      "tag": "DETAILS",
+      "id": "library-tasks",
+      "classes": [],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 33,
+        "top": -91.40625,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1605.0625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "group",
+          "safeName": ""
+        }
+      ]
+    },
+    {
+      "ref": "hit-7",
+      "selector": "#library",
+      "tag": "SECTION",
+      "id": "library",
+      "classes": [
+        "nx-panel",
+        "nx-tight"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 16,
+        "top": -268,
+        "right": 289,
+        "bottom": 1530.65625,
+        "width": 273,
+        "height": 1798.65625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "region",
+          "safeName": "VPN library & account setup"
+        }
+      ]
+    },
+    {
+      "ref": "hit-8",
+      "selector": "#control",
+      "tag": "SECTION",
+      "id": "control",
+      "classes": [
+        "nx-stack"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 16,
+        "top": -268,
+        "right": 289,
+        "bottom": 1530.65625,
+        "width": 273,
+        "height": 1798.65625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "region",
+          "safeName": "Control"
+        }
+      ]
+    },
+    {
+      "ref": "hit-9",
+      "selector": "#workspace",
+      "tag": "DIV",
+      "id": "workspace",
+      "classes": [
+        "nx-stack"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 16,
+        "top": -445,
+        "right": 289,
+        "bottom": 1530.65625,
+        "width": 273,
+        "height": 1975.65625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "generic",
+          "safeName": ""
+        }
+      ]
+    },
+    {
+      "ref": "hit-10",
+      "selector": "#main",
+      "tag": "MAIN",
+      "id": "main",
+      "classes": [
+        "nx-shell",
+        "nx-stack"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 0,
+        "top": -564,
+        "right": 305,
+        "bottom": 1546.65625,
+        "width": 305,
+        "height": 2110.65625
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "main",
+          "safeName": ""
+        }
+      ]
+    },
+    {
+      "ref": "hit-11",
+      "selector": "html:nth-of-type(1) > body:nth-of-type(1)",
+      "tag": "BODY",
+      "id": "",
+      "classes": [
+        "nx"
+      ],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 0,
+        "top": -757,
+        "right": 305,
+        "bottom": 1546.65625,
+        "width": 305,
+        "height": 2303.65625
+      },
+      "AX": [
+        {
+          "ignored": true,
+          "role": "none",
+          "safeName": null
+        }
+      ]
+    },
+    {
+      "ref": "hit-12",
+      "selector": "html:nth-of-type(1)",
+      "tag": "HTML",
+      "id": "",
+      "classes": [],
+      "relationship": "focus-ancestor",
+      "rect": {
+        "left": 0,
+        "top": -757,
+        "right": 305,
+        "bottom": 1546.65625,
+        "width": 305,
+        "height": 2303.65625
+      },
+      "AX": [
+        {
+          "ignored": true,
+          "role": "none",
+          "safeName": null
+        }
+      ]
+    },
+    {
+      "ref": "hit-13",
+      "selector": "#batch-files",
+      "tag": "INPUT",
+      "id": "batch-files",
+      "classes": [
+        "nx-input"
+      ],
+      "relationship": "focus",
+      "rect": {
+        "left": 33,
+        "top": 748.125,
+        "right": 272,
+        "bottom": 792.125,
+        "width": 239,
+        "height": 44
+      },
+      "AX": [
+        {
+          "ignored": false,
+          "role": "button",
+          "safeName": "VPN profiles (.ovpn)"
+        }
+      ]
+    }
+  ],
+  "focusAndAncestors": [
+    {
+      "ref": "hit-13",
+      "style": {
+        "borderTopLeftRadius": "10px",
+        "borderTopRightRadius": "10px",
+        "borderBottomLeftRadius": "10px",
+        "borderBottomRightRadius": "10px",
+        "borderTopWidth": "1px",
+        "borderRightWidth": "1px",
+        "borderBottomWidth": "1px",
+        "borderLeftWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderRightStyle": "solid",
+        "borderBottomStyle": "solid",
+        "borderLeftStyle": "solid",
+        "borderTopColor": "rgb(130, 146, 159)",
+        "borderRightColor": "rgb(130, 146, 159)",
+        "borderBottomColor": "rgb(130, 146, 159)",
+        "borderLeftColor": "rgb(130, 146, 159)",
+        "paddingTop": "8px",
+        "paddingRight": "12px",
+        "paddingBottom": "8px",
+        "paddingLeft": "12px",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "clip",
+        "overflowY": "clip",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "block",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 90, 145)",
+        "scrollMarginBlockStart": "8px",
+        "scrollMarginBlockEnd": "8px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": 748.125,
+        "right": 272,
+        "bottom": 792.125,
+        "width": 239,
+        "height": 44
+      },
+      "clientClipBounds": {
+        "left": 34,
+        "top": 749.125,
+        "right": 271,
+        "bottom": 791.125
+      },
+      "clientWidth": 237,
+      "clientHeight": 42,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-0",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": 723.125,
+        "right": 272,
+        "bottom": 792.125,
+        "width": 239,
+        "height": 69
+      },
+      "clientClipBounds": {
+        "left": 33,
+        "top": 723.125,
+        "right": 272,
+        "bottom": 792.125
+      },
+      "clientWidth": 239,
+      "clientHeight": 69,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-1",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": 687.125,
+        "right": 272,
+        "bottom": 945.125,
+        "width": 239,
+        "height": 258
+      },
+      "clientClipBounds": {
+        "left": 33,
+        "top": 687.125,
+        "right": 272,
+        "bottom": 945.125
+      },
+      "clientWidth": 239,
+      "clientHeight": 258,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-2",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": 420.59375,
+        "right": 272,
+        "bottom": 1437.65625,
+        "width": 239,
+        "height": 1017.0625
+      },
+      "clientClipBounds": {
+        "left": 33,
+        "top": 420.59375,
+        "right": 272,
+        "bottom": 1437.59375
+      },
+      "clientWidth": 239,
+      "clientHeight": 1017,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-3",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": 360.59375,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1153.0625
+      },
+      "clientClipBounds": {
+        "left": 33,
+        "top": 360.59375,
+        "right": 272,
+        "bottom": 1513.59375
+      },
+      "clientWidth": 239,
+      "clientHeight": 1153,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-4",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "block",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": 316.59375,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1197.0625
+      },
+      "clientClipBounds": {
+        "left": 33,
+        "top": 316.59375,
+        "right": 272,
+        "bottom": 1513.59375
+      },
+      "clientWidth": 239,
+      "clientHeight": 1197,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-5",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": -27.40625,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1541.0625
+      },
+      "clientClipBounds": {
+        "left": 33,
+        "top": -27.40625,
+        "right": 272,
+        "bottom": 1513.59375
+      },
+      "clientWidth": 239,
+      "clientHeight": 1541,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-6",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "block",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 33,
+        "top": -91.40625,
+        "right": 272,
+        "bottom": 1513.65625,
+        "width": 239,
+        "height": 1605.0625
+      },
+      "clientClipBounds": {
+        "left": 33,
+        "top": -91.40625,
+        "right": 272,
+        "bottom": 1513.59375
+      },
+      "clientWidth": 239,
+      "clientHeight": 1605,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-7",
+      "style": {
+        "borderTopLeftRadius": "14px",
+        "borderTopRightRadius": "14px",
+        "borderBottomLeftRadius": "14px",
+        "borderBottomRightRadius": "14px",
+        "borderTopWidth": "1px",
+        "borderRightWidth": "1px",
+        "borderBottomWidth": "1px",
+        "borderLeftWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderRightStyle": "solid",
+        "borderBottomStyle": "solid",
+        "borderLeftStyle": "solid",
+        "borderTopColor": "rgb(224, 230, 235)",
+        "borderRightColor": "rgb(224, 230, 235)",
+        "borderBottomColor": "rgb(224, 230, 235)",
+        "borderLeftColor": "rgb(224, 230, 235)",
+        "paddingTop": "16px",
+        "paddingRight": "16px",
+        "paddingBottom": "16px",
+        "paddingLeft": "16px",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 16,
+        "top": -268,
+        "right": 289,
+        "bottom": 1530.65625,
+        "width": 273,
+        "height": 1798.65625
+      },
+      "clientClipBounds": {
+        "left": 17,
+        "top": -267,
+        "right": 288,
+        "bottom": 1530
+      },
+      "clientWidth": 271,
+      "clientHeight": 1797,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-8",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 16,
+        "top": -268,
+        "right": 289,
+        "bottom": 1530.65625,
+        "width": 273,
+        "height": 1798.65625
+      },
+      "clientClipBounds": {
+        "left": 16,
+        "top": -268,
+        "right": 289,
+        "bottom": 1531
+      },
+      "clientWidth": 273,
+      "clientHeight": 1799,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-9",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 16,
+        "top": -445,
+        "right": 289,
+        "bottom": 1530.65625,
+        "width": 273,
+        "height": 1975.65625
+      },
+      "clientClipBounds": {
+        "left": 16,
+        "top": -445,
+        "right": 289,
+        "bottom": 1531
+      },
+      "clientWidth": 273,
+      "clientHeight": 1976,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-10",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "16px",
+        "paddingRight": "16px",
+        "paddingBottom": "16px",
+        "paddingLeft": "16px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "grid",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 0,
+        "top": -564,
+        "right": 305,
+        "bottom": 1546.65625,
+        "width": 305,
+        "height": 2110.65625
+      },
+      "clientClipBounds": {
+        "left": 0,
+        "top": -564,
+        "right": 305,
+        "bottom": 1547
+      },
+      "clientWidth": 305,
+      "clientHeight": 2111,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-11",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(37, 55, 70)",
+        "borderRightColor": "rgb(37, 55, 70)",
+        "borderBottomColor": "rgb(37, 55, 70)",
+        "borderLeftColor": "rgb(37, 55, 70)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgb(246, 248, 250)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "block",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(37, 55, 70)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 0,
+        "top": -757,
+        "right": 305,
+        "bottom": 1546.65625,
+        "width": 305,
+        "height": 2303.65625
+      },
+      "clientClipBounds": {
+        "left": 0,
+        "top": -757,
+        "right": 305,
+        "bottom": 1547
+      },
+      "clientWidth": 305,
+      "clientHeight": 2304,
+      "scrollLeft": 0,
+      "scrollTop": 0
+    },
+    {
+      "ref": "hit-12",
+      "style": {
+        "borderTopLeftRadius": "0px",
+        "borderTopRightRadius": "0px",
+        "borderBottomLeftRadius": "0px",
+        "borderBottomRightRadius": "0px",
+        "borderTopWidth": "0px",
+        "borderRightWidth": "0px",
+        "borderBottomWidth": "0px",
+        "borderLeftWidth": "0px",
+        "borderTopStyle": "none",
+        "borderRightStyle": "none",
+        "borderBottomStyle": "none",
+        "borderLeftStyle": "none",
+        "borderTopColor": "rgb(0, 0, 0)",
+        "borderRightColor": "rgb(0, 0, 0)",
+        "borderBottomColor": "rgb(0, 0, 0)",
+        "borderLeftColor": "rgb(0, 0, 0)",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "pointerEvents": "auto",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "clip": "auto",
+        "clipPath": "none",
+        "opacity": "1",
+        "visibility": "visible",
+        "display": "block",
+        "position": "static",
+        "zIndex": "auto",
+        "transform": "none",
+        "outlineWidth": "3px",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(0, 0, 0)",
+        "scrollMarginBlockStart": "0px",
+        "scrollMarginBlockEnd": "0px"
+      },
+      "borderRect": {
+        "left": 0,
+        "top": -757,
+        "right": 305,
+        "bottom": 1546.65625,
+        "width": 305,
+        "height": 2303.65625
+      },
+      "clientClipBounds": {
+        "left": 0,
+        "top": -757,
+        "right": 305,
+        "bottom": 43
+      },
+      "clientWidth": 305,
+      "clientHeight": 800,
+      "scrollLeft": 0,
+      "scrollTop": 757
+    }
+  ]
+}

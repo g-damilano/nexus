@@ -1,0 +1,40 @@
+{
+  "tree": "8c400802516c42a438555a500703d4c36e4196b8",
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests/test_management_a02_projection.py",
+    "tests/test_management_workspace.py",
+    "tests/test_management_batch_composition.py",
+    "tests/test_management_batch_import_ui.py",
+    "tests/test_management_batch_retention.py",
+    "tests/test_management_import_target_fence.py",
+    "tests/test_management_library_workspace.py",
+    "tests/test_management_endpoint_workspace.py",
+    "tests/test_management_visual_contract.py",
+    "-o",
+    "addopts=",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\ui-i-post-\\3ef10add57a1\\cache",
+    "-v",
+    "-ra",
+    "--tb=short",
+    "--junitxml=G:\\NexusQualification\\ui-i-post-\\3ef10add57a1\\results.xml"
+  ],
+  "environment": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\ui-i-post-\\3ef10add57a1\\AppData",
+    "TEMP": "G:\\NexusQualification\\ui-i-post-\\3ef10add57a1",
+    "TMP": "G:\\NexusQualification\\ui-i-post-\\3ef10add57a1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "phase": "source-only",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "status": "COMPLETED",
+  "exit": 0,
+  "wall_seconds": 8.72,
+  "source_postflight_equal_preflight": true,
+  "log_sha256": "762a36d0e731c53380004ef7c46de87ed71a63849e25a5b6a48f7bbd274ee7a7"
+}

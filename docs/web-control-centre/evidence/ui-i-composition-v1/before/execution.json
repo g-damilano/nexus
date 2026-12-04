@@ -1,0 +1,33 @@
+{
+  "tree": "193187e704d0eb1d11f744a2132939ed5d583f40",
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests/test_management_a02_projection.py",
+    "tests/test_management_workspace.py",
+    "-o",
+    "addopts=",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\ui-i-baseline-\\571bc2f40907\\cache",
+    "-v",
+    "-ra",
+    "--tb=short",
+    "--junitxml=G:\\NexusQualification\\ui-i-baseline-\\571bc2f40907\\results.xml"
+  ],
+  "environment": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\ui-i-baseline-\\571bc2f40907\\AppData",
+    "TEMP": "G:\\NexusQualification\\ui-i-baseline-\\571bc2f40907",
+    "TMP": "G:\\NexusQualification\\ui-i-baseline-\\571bc2f40907",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "phase": "source-only",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "status": "COMPLETED",
+  "exit": 0,
+  "wall_seconds": 8.97,
+  "source_postflight_equal_preflight": true,
+  "log_sha256": "365aa36781ef566f94a4837166cf782be42c9468535dfeccc201d429fc26b34c"
+}

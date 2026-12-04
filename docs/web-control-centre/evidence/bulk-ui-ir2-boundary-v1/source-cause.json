@@ -1,0 +1,14 @@
+{
+  "product": "2b459af9a309fe81a3bff222778d40fcfce460c1",
+  "path": "src/nexus/management/profile_library.py",
+  "lines": "34-36,43-49,106-107",
+  "rule": "Reserved AUX rejected after component uppercasing; actual fixture location Aux is not valid",
+  "observed_reason": "invalid_region",
+  "scope": "Fixture success prerequisite conflict, not established product/account-save failure",
+  "not_run": [
+    "account context/action/selection",
+    "credential entry",
+    "PUT/save/readback/encryption",
+    "final preservation/AFTER/guards"
+  ]
+}

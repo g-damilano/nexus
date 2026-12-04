@@ -1,0 +1,56 @@
+{
+  "allowlist": true,
+  "files": [
+    {
+      "path": "account-fixture.diff",
+      "bytes": 889,
+      "sha256": "d5fad845600032c89088fd9792c0c100c0a6b9dd28e94aa66a7d83c5fce4ca19"
+    },
+    {
+      "path": "ACCOUNT-FREEZE.md",
+      "bytes": 1076,
+      "sha256": "5946e01732b4815a6dc2a6d32d684b010b8cccf3d8a26b08a010d1c7a48f76dd"
+    },
+    {
+      "path": "account-pins.json",
+      "bytes": 1214,
+      "sha256": "3f352fa7ba58f17f031c110308a83769f9a89ceebf529f9a1a1bb04f0e55f800"
+    },
+    {
+      "path": "account-result.json",
+      "bytes": 11469,
+      "sha256": "095439bd2aa59dd8a9ee32995809d9fe4e9481a71f2dd86d8d62051975605b04"
+    },
+    {
+      "path": "carried-boundary-result.json",
+      "bytes": 2758,
+      "sha256": "ac7b629f0a8f3af97766ab22e95c787ad570719482ffa360d89a9957f956f4fa"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 1248,
+      "sha256": "fbfa24d6007c7dc3858ce24096d957a6a17128100323ceb7fb524270e71dd0d4"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 1539,
+      "sha256": "c29e17099b9e28395e319f3e58de90dbf87164e1100afbb368afc9b3edf55ca0"
+    },
+    {
+      "path": "custody.json",
+      "bytes": 815,
+      "sha256": "507503734ed6926c25c45e7fb5412a5bffa0e217b6143d9f4dd87f0c30dd6e10"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 4574,
+      "sha256": "394179e1289973f1f5060fe0f68c9626c97974fb0f925268d7892d2d3cc36967"
+    },
+    {
+      "path": "sink-scan.json",
+      "bytes": 560,
+      "sha256": "ad1cbb4fa46693dbcc914d951f9734447801ad71c5d7af8e85a37813e1819e5a"
+    }
+  ],
+  "scope": "Account pass, carried boundary; required U08 focus qualification open"
+}

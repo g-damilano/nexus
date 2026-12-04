@@ -1,0 +1,34 @@
+--- /dev/null
++++ owned/primary_launch.py
+@@ -0,0 +1,31 @@
++"""Select qualified transport; unchanged original U07 workflow/evaluator plus read-only success evidence."""
++import argparse
++import asyncio
++import base64
++import json
++from pathlib import Path
++import runpy
++import sys
++ROOT=Path(__file__).resolve().parent
++sys.path[:0]=[str(ROOT/"transport"),str(ROOT/"raw"),str(ROOT)]
++from scripts.management_diagnostics_browser import run
++assert Path(sys.modules["scripts.management_diagnostics_browser"].__file__).resolve()==ROOT/"transport/scripts/management_diagnostics_browser.py"
++original=runpy.run_path(str(ROOT/"review_driver.py"),run_name="original_u07")
++async def exercise(cdp,fixture,output):
++    facts,captures=await original["exercise"](cdp,fixture,output)
++    # Only AFTER original success/unsaved credentials cleared. No focus/scroll/input action.
++    frame=await cdp.call("Page.captureScreenshot",format="png",captureBeyondViewport=True)
++    (output/"primary-success.png").write_bytes(base64.b64decode(frame["data"]))
++    atom=await cdp.evaluate("""({focus:document.activeElement.id,
++      outcomes:[...document.querySelectorAll('#batch-results [data-outcome]')].map(e=>e.dataset.outcome),
++      fileRefs:batchFiles.length,inputFiles:document.getElementById('batch-files').files.length,
++      credentialsEmpty:!document.getElementById('account-username').value&&!document.getElementById('account-password').value,
++      pageErrors:window.__diagnosticErrors})""")
++    summary=dict(facts=facts,atom=atom,
++        http=[{k:v for k,v in r.items() if k in ("method","path","status","outcomes","reasons")} for r in fixture.http],
++        canonical_imports=fixture.imports,scope="Original U07 caller seam, no account SAVE")
++    (output/"primary-seam-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
++    return facts,captures
++if __name__=="__main__":
++    p=argparse.ArgumentParser();p.add_argument("--installed",type=Path,required=True);p.add_argument("--browser",type=Path,required=True)
++    print(asyncio.run(run(p.parse_args(),fixture_class=original["ObservedFixture"],exercise_case=exercise)))

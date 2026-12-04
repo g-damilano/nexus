@@ -1,0 +1,15 @@
+# Finite8MiB owned CDP client test transport — one additional span
+
+Parent explicitly authorized ONLY `http.ws_connect(page["webSocketDebuggerUrl"], max_msg_size=8 * 1024 * 1024)` in the existing owned diagnostic readiness overlay. Finite8MiB is the smallest power-of-two above observed6525702-byte message; per-message ceiling doubles4→8MiB, not a total-memory bound or production upload increase. No0/unlimited, other size/budget, server3MiB, per-file1MiB, decoded2MiB, protocol/browser/guard/Fetch URL inspection change.
+
+ONE selected test-framework overlay now has TWO declared changes: original owned-child readability readiness + this client WS keyword. Raw original framework files remain byte-exact. Original CDP class/allowed_request/guards/ownloopbackURL/port/child command/teardown/readiness helper unchanged. Additional single-span and full-original diffs/hashes frozen before controls/runtime.
+
+Old incoming event type/payload NOT_CAPTURED. Old large task potentially written UNKNOWN; frame/AFTER/guards missing remain immutable. No inference of event identity, no claimed reproduction of old failure, no reconnect/retry of old channel/state/profile. Optional new method-size instrumentation omitted to avoid framework changes/raw messages.
+
+FIRST offline existing stdlib source/AST controls qualify literal finite8MiB/unchanged endpoint/only allowed span. Reject omitted/infinite0/too-large16/nonmatching endpoint/extra connection option/guard port/Fetch filter changes; compare raw control/guard/CDP/filter source bytes and unchanged ownership helper. No network mock/framework/socket/browser project.
+
+Then ONE fresh boundary task using BYTE-UNCHANGED remaining_driver.py/oracles. Six prior32/pending facts repeat as shared prerequisites, not new unique coverage. Need actual exact1MiB/2MiB completion, ordered parsed body/canonical bytes, real server400/413/415 vs client-blocked distinction, explicit definite-nonwrite new intent, exact draft/members/protected state/served7/finalguard. No app inference from WS delivery. If boundary completes, same frozen explicit account-save task may run once. No readiness21/capacity13/discovery18/uncertainty37/delivery61/matrix28/U0721/lifecycle19/pure8/original12/retained26/backend/full/source/oldcapacity replay. Remaining evaluator15 controls carried source-bound, not rerun.
+
+First unexpected critical/tool/product failure STOP current atoms/frame/status/suffix; no further ceiling increase, alternate connection, reconnect or auto-fix. If8MiB insufficient, HOLD. Existing real1MiB/2MiB task and server rejections unchanged, no silent fixture/oracle relaxation.
+
+Same artifact93/root/wheel/install/actual metadata5/no caches narrow pre/post; raw3403 authority carry. Existing F:Python3.12.10 -B/bytecodeOFF/owned G appdata/TEMP/cache. No dependency/global/production/observer/evaluator/guard/sourceworktree/branch/index/push changes. No viewer/session/auth/security/nativeDesktop/Docker/VPN/live/operator/clipboard/nativepicker/genuinezoom/wireloss/provision/release. Parent publishes; no full product/all-eight acceptance by sum.

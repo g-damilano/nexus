@@ -1,0 +1,11 @@
+--- readiness-only/management_diagnostics_browser.py
++++ readiness-and-8MiB/management_diagnostics_browser.py
+@@ -152,7 +152,7 @@
+             async with aiohttp.ClientSession(trust_env=False) as http:
+                 async with http.get(f"http://127.0.0.1:{port}/json/list") as response:
+                     page = next(t for t in await response.json() if t["type"] == "page")
+-                async with http.ws_connect(page["webSocketDebuggerUrl"]) as ws:
++                async with http.ws_connect(page["webSocketDebuggerUrl"], max_msg_size=8 * 1024 * 1024) as ws:
+                     cdp = CDP(ws, fixture.base)
+                     await cdp.call("Fetch.enable", patterns=[{"urlPattern": "*"}])
+                     await cdp.call("Page.enable")

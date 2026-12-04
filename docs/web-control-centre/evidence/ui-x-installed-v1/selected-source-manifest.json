@@ -1,0 +1,942 @@
+[
+  {
+    "path": "README.md",
+    "blob": "9949060bb39d5871dcde687ac572a47a0fc842ca",
+    "sha256": "9e2c30f6778c4cae014f89846488958e52f266fac19338caecac4d07a7867d65"
+  },
+  {
+    "path": "nexus/__init__.py",
+    "blob": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+    "sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81"
+  },
+  {
+    "path": "nexus/cli.py",
+    "blob": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+    "sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2"
+  },
+  {
+    "path": "nexus/config.py",
+    "blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+    "sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b"
+  },
+  {
+    "path": "nexus/connection_pool.py",
+    "blob": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+    "sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450"
+  },
+  {
+    "path": "nexus/controllers/__init__.py",
+    "blob": "70f74a637d9613926b711c68f08a61e4077df443",
+    "sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561"
+  },
+  {
+    "path": "nexus/controllers/base_controller.py",
+    "blob": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+    "sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805"
+  },
+  {
+    "path": "nexus/controllers/connection_controller.py",
+    "blob": "b69a30de3788df7785da051ea241fce1c4fad7df",
+    "sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a"
+  },
+  {
+    "path": "nexus/controllers/transaction_controller.py",
+    "blob": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+    "sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757"
+  },
+  {
+    "path": "nexus/database/db_handler.py",
+    "blob": "2d654a3e818afea7f03e41839081773e45c1aba1",
+    "sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545"
+  },
+  {
+    "path": "nexus/debug/__init__.py",
+    "blob": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+    "sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a"
+  },
+  {
+    "path": "nexus/debug/connection_flow_tracer.py",
+    "blob": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+    "sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85"
+  },
+  {
+    "path": "nexus/executors/__init__.py",
+    "blob": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+    "sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f"
+  },
+  {
+    "path": "nexus/executors/base_executor.py",
+    "blob": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+    "sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5"
+  },
+  {
+    "path": "nexus/executors/connection_executor.py",
+    "blob": "3e0a2995748c9bd6964756beff3c15a4f82188bd",
+    "sha256": "ee85d3b11421b46176532ba47d1555b6028ab48466bb46d7b9c9632416e20019"
+  },
+  {
+    "path": "nexus/executors/transaction_executor.py",
+    "blob": "3613e1c3163cef146e77c25505d89506a6bb1252",
+    "sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e"
+  },
+  {
+    "path": "nexus/log_compat.py",
+    "blob": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+    "sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659"
+  },
+  {
+    "path": "nexus/logger.py",
+    "blob": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+    "sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46"
+  },
+  {
+    "path": "nexus/management/__init__.py",
+    "blob": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+    "sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b"
+  },
+  {
+    "path": "nexus/management/accounts.py",
+    "blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+    "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738"
+  },
+  {
+    "path": "nexus/management/archive_custody.py",
+    "blob": "7697a275bdfeb3e74258b1b11d8dc3105dd69195",
+    "sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0"
+  },
+  {
+    "path": "nexus/management/bootstrap.py",
+    "blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+    "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465"
+  },
+  {
+    "path": "nexus/management/configuration.py",
+    "blob": "bff27032da00f03595e6f9f83a37f1db3218d0ac",
+    "sha256": "6c6d7041189dfff07275abf81829887fec2cb521945cda4b83b163cee4dff5b2"
+  },
+  {
+    "path": "nexus/management/container_transport.py",
+    "blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+    "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375"
+  },
+  {
+    "path": "nexus/management/diagnostic_history.py",
+    "blob": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+    "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830"
+  },
+  {
+    "path": "nexus/management/diagnostics.py",
+    "blob": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+    "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba"
+  },
+  {
+    "path": "nexus/management/events.py",
+    "blob": "e780168f1f1c0ec31242288c2da1b40aa85622f1",
+    "sha256": "6164e6fd14e96419f670b844d6a03ebe9819d2db59591236fc63d28ab0247d23"
+  },
+  {
+    "path": "nexus/management/history_recovery.py",
+    "blob": "27d1f939e49c1328d2734e8fb1fe0187f37692c5",
+    "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c"
+  },
+  {
+    "path": "nexus/management/integration.py",
+    "blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+    "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c"
+  },
+  {
+    "path": "nexus/management/namespace_probe.py",
+    "blob": "43ec4bc6dfa10495c96a37202b9aa5a801f9a5b8",
+    "sha256": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064"
+  },
+  {
+    "path": "nexus/management/namespace_worker.py",
+    "blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+    "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66"
+  },
+  {
+    "path": "nexus/management/probe_broker.py",
+    "blob": "17830ee1887f65c84489da35bc9ed60d329934c0",
+    "sha256": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5"
+  },
+  {
+    "path": "nexus/management/probe_custody.py",
+    "blob": "4bed1d3cb97b325787c814019c83c1cdbd53949f",
+    "sha256": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28"
+  },
+  {
+    "path": "nexus/management/probe_service.py",
+    "blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+    "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb"
+  },
+  {
+    "path": "nexus/management/probe_socket.py",
+    "blob": "b8f2e8106b20ccc9131124416e8131cd09827d91",
+    "sha256": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6"
+  },
+  {
+    "path": "nexus/management/probe_supervisor.py",
+    "blob": "ff0677d3c406336655be4ea080feaaedfb6e211d",
+    "sha256": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9"
+  },
+  {
+    "path": "nexus/management/profile_library.py",
+    "blob": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+    "sha256": "265e5ad9c35beb22eb463d68bda50c96a5895d3c84c9857bb6a6d2f6dcfcebf2"
+  },
+  {
+    "path": "nexus/management/qualification.py",
+    "blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+    "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c"
+  },
+  {
+    "path": "nexus/management/runtime_adapter.py",
+    "blob": "03e61f87116150016c548ca42c0406098cbdba12",
+    "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f"
+  },
+  {
+    "path": "nexus/management/server.py",
+    "blob": "63a2ff3224ea52d985bc14442996c9e53a7684c5",
+    "sha256": "ffaa509750be3fc417d55f6d53442072b264a7566b400d494c6eb40643585016"
+  },
+  {
+    "path": "nexus/management/service_assets/nexus-management.service",
+    "blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+    "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783"
+  },
+  {
+    "path": "nexus/management/service_assets/nexus-probe.service",
+    "blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+    "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c"
+  },
+  {
+    "path": "nexus/management/service_assets/nexus-probe.socket",
+    "blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+    "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59"
+  },
+  {
+    "path": "nexus/management/service_assets/nexus.sysusers",
+    "blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+    "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a"
+  },
+  {
+    "path": "nexus/management/service_assets/probe-policy.disabled.json",
+    "blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+    "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f"
+  },
+  {
+    "path": "nexus/management/service_assets/service-contract.json",
+    "blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+    "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd"
+  },
+  {
+    "path": "nexus/management/service_control.py",
+    "blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+    "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0"
+  },
+  {
+    "path": "nexus/management/service_packaging.py",
+    "blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+    "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3"
+  },
+  {
+    "path": "nexus/management/static/app.js",
+    "blob": "a6dbde667837a69d365bbe53dbe01015eefbd0cc",
+    "sha256": "a08039bb2f620a065562329410d7061a14fa30e1993c0c9fe0b17ce8de24b3d7"
+  },
+  {
+    "path": "nexus/management/static/components.css",
+    "blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+    "sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20"
+  },
+  {
+    "path": "nexus/management/static/icons.svg",
+    "blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+    "sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  },
+  {
+    "path": "nexus/management/static/index.html",
+    "blob": "eef1a09b720e24b13b1d5b53db29cb39217ed14b",
+    "sha256": "a3450cb9185503b60f83d5c86dfdcbe619899542564ef9be374b38666923a48d"
+  },
+  {
+    "path": "nexus/management/static/nexus-mark.svg",
+    "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+    "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  {
+    "path": "nexus/management/static/style.css",
+    "blob": "1f37d42cbe3d83dc374502494615662a5eee5b84",
+    "sha256": "fb53b28290b62a88d7cf77c670f0a30031e8261b083f48e4536ae5fa8512ec08"
+  },
+  {
+    "path": "nexus/management/static/tokens.css",
+    "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+    "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  {
+    "path": "nexus/nexus_config.sample.json",
+    "blob": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+    "sha256": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed"
+  },
+  {
+    "path": "nexus/observability/__init__.py",
+    "blob": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+    "sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906"
+  },
+  {
+    "path": "nexus/observability/metrics_server.py",
+    "blob": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+    "sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c"
+  },
+  {
+    "path": "nexus/observability/prometheus.py",
+    "blob": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+    "sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532"
+  },
+  {
+    "path": "nexus/proxy/__init__.py",
+    "blob": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+    "sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf"
+  },
+  {
+    "path": "nexus/proxy/proxy_controller.py",
+    "blob": "7298185bf535a46194786295432d0fc8f5543a68",
+    "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208"
+  },
+  {
+    "path": "nexus/proxy/proxy_executor.py",
+    "blob": "542b7ab57961412d6849d7654884e93240209d07",
+    "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea"
+  },
+  {
+    "path": "nexus/proxy/proxy_listener.py",
+    "blob": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+    "sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3"
+  },
+  {
+    "path": "nexus/runtime.py",
+    "blob": "aa716f47a175f82469c0f1cb86e8f52d373d1621",
+    "sha256": "b4ef92a4daac29f0d6cbc19cbbbcbb677cfdaa3a5d0f0ee2693860a011747f92"
+  },
+  {
+    "path": "nexus/runtime_config.py",
+    "blob": "1446fea3dab64fa90a578af21d112d198316d829",
+    "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c"
+  },
+  {
+    "path": "nexus/runtime_service.py",
+    "blob": "6aeb027887399a50020b41050134f1858f6285a2",
+    "sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a"
+  },
+  {
+    "path": "nexus/testing_cli.py",
+    "blob": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+    "sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee"
+  },
+  {
+    "path": "nexus/tracers/__init__.py",
+    "blob": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+    "sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2"
+  },
+  {
+    "path": "nexus/tracers/base_tracer.py",
+    "blob": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+    "sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457"
+  },
+  {
+    "path": "nexus/tracers/connection_tracer.py",
+    "blob": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+    "sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f"
+  },
+  {
+    "path": "nexus/tracers/transaction_tracer.py",
+    "blob": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+    "sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988"
+  },
+  {
+    "path": "nexus/utilities/__init__.py",
+    "blob": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+    "sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e"
+  },
+  {
+    "path": "nexus/utilities/config_tools.py",
+    "blob": "1084570213fc98fe402b185acc5e8481efc717d5",
+    "sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306"
+  },
+  {
+    "path": "nexus/utilities/credentials_store.py",
+    "blob": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+    "sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2"
+  },
+  {
+    "path": "nexus/utilities/endpoint_selection.py",
+    "blob": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+    "sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c"
+  },
+  {
+    "path": "nexus/utilities/logger.py",
+    "blob": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+    "sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623"
+  },
+  {
+    "path": "nexus/utilities/profile_inventory.py",
+    "blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+    "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666"
+  },
+  {
+    "path": "nexus/utilities/secret_tools.py",
+    "blob": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+    "sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8"
+  },
+  {
+    "path": "nexus/utilities/secrets.py",
+    "blob": "4231d416c9a4727d188e829eb8e04e00dde16195",
+    "sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb"
+  },
+  {
+    "path": "nexus/utilities/vpn_populator.py",
+    "blob": "452be28d923ae50b519ac86b14dec62949cfef7f",
+    "sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2"
+  },
+  {
+    "path": "nexus/utilities/vpn_registry.py",
+    "blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+    "sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd"
+  },
+  {
+    "path": "nexus/utils/__init__.py",
+    "blob": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+    "sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69"
+  },
+  {
+    "path": "nexus/utils/async_tools.py",
+    "blob": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+    "sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278"
+  },
+  {
+    "path": "nexus/utils/credentials_store.py",
+    "blob": "34f404288017cfe4192b04676c66a4700e5e3fab",
+    "sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a"
+  },
+  {
+    "path": "nexus/utils/policies.py",
+    "blob": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+    "sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e"
+  },
+  {
+    "path": "nexus/utils/structured_error.py",
+    "blob": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+    "sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a"
+  },
+  {
+    "path": "nexus/utils/vpn_populator.py",
+    "blob": "5eea2e076930663b49af7dc04e43c62d92d85407",
+    "sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f"
+  },
+  {
+    "path": "nexus/utils/vpn_registry.py",
+    "blob": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+    "sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259"
+  },
+  {
+    "path": "nexus/utils/vpn_scoring.py",
+    "blob": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+    "sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab"
+  },
+  {
+    "path": "nexus/vpn_loader.py",
+    "blob": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+    "sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0"
+  },
+  {
+    "path": "nexus/wrappers/__init__.py",
+    "blob": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+    "sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1"
+  },
+  {
+    "path": "nexus/wrappers/base_wrapper.py",
+    "blob": "a945352de44f2331c9e5688c27a10861b1273840",
+    "sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad"
+  },
+  {
+    "path": "nexus/wrappers/http_wrapper.py",
+    "blob": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+    "sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30"
+  },
+  {
+    "path": "nexus/wrappers/https_wrapper.py",
+    "blob": "9c3148279712d4d2fef986469dc237fafab148e2",
+    "sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584"
+  },
+  {
+    "path": "pyproject.toml",
+    "blob": "14c4a8fa7e41127987fccd59d0a3f1c5b593173e",
+    "sha256": "803807f79dc32a1f5ac8e359620511cce977daff51c74f0025d124a2edac31ec"
+  },
+  {
+    "path": "src/nexus/__init__.py",
+    "blob": "086472a3ddeccc6f5af20285fea25b9ece78c43a",
+    "sha256": "b545263251deeffd3b6e7b2a21379bd110010825c54632dde8d30578a0101e81"
+  },
+  {
+    "path": "src/nexus/cli.py",
+    "blob": "dc029597c578999501fde75b97b44ab5bdfc79b5",
+    "sha256": "41eb81bd4beb0cb36b8eb8628d3237a7eded400988ed0a85d7b8ab693b8b1fa2"
+  },
+  {
+    "path": "src/nexus/config.py",
+    "blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+    "sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b"
+  },
+  {
+    "path": "src/nexus/connection_pool.py",
+    "blob": "c38909c50d7c28cb9248dc710ed7d090281b6bab",
+    "sha256": "2fb8623bcea531ab12bd9d4f67b24610df2d6a8d730a92acfd3597a62a99c450"
+  },
+  {
+    "path": "src/nexus/controllers/__init__.py",
+    "blob": "70f74a637d9613926b711c68f08a61e4077df443",
+    "sha256": "793dc01343eaebef3ae82e17cba6990803617f14a79c2acb6881edd7b175f561"
+  },
+  {
+    "path": "src/nexus/controllers/base_controller.py",
+    "blob": "66a5d021e38dd881c06c27fdccdd8a7753ce0e83",
+    "sha256": "d547cb136474eef8144fff743ede1f2574ad40306f4327feea8f49ecfddce805"
+  },
+  {
+    "path": "src/nexus/controllers/connection_controller.py",
+    "blob": "b69a30de3788df7785da051ea241fce1c4fad7df",
+    "sha256": "b0a4f894ab5824557cf97d259f54e726e758bb3a458db633b9d5b19868f6ea9a"
+  },
+  {
+    "path": "src/nexus/controllers/transaction_controller.py",
+    "blob": "dc35b2033c799c2438a884ecf3c9dbb570fa254c",
+    "sha256": "963552c56353963cd4bd0ff46cb4cf0cfa6f8d529c30ea8df0463e05183e4757"
+  },
+  {
+    "path": "src/nexus/database/db_handler.py",
+    "blob": "2d654a3e818afea7f03e41839081773e45c1aba1",
+    "sha256": "c4f55cb711a8cac3030012ba2cc661277f8c829fb0f90e7f36ad14daf437c545"
+  },
+  {
+    "path": "src/nexus/debug/__init__.py",
+    "blob": "fc05577d023ab722e4ca83dec2d6f7f608a1242f",
+    "sha256": "2cb4100d7458ff6347ae4e2abf8061249726470f3c8acb8eef537cdb582cc71a"
+  },
+  {
+    "path": "src/nexus/debug/connection_flow_tracer.py",
+    "blob": "e9807daf5d4a02ca756fc08415d03a824a391e54",
+    "sha256": "87c74f1d3db1267539981b35373917114008a2a3abbe3146f0a2031c75af7c85"
+  },
+  {
+    "path": "src/nexus/executors/__init__.py",
+    "blob": "50dd75ed4ea0e986ade943108ad4a877d020cf0a",
+    "sha256": "b2f779b6380daa2ef7575d2474c9894c0492268f8a1742adcdbf2cd69d6c877f"
+  },
+  {
+    "path": "src/nexus/executors/base_executor.py",
+    "blob": "8f72d40b2cf369acfc734ba85a64034a13d0462a",
+    "sha256": "158baf9c8e1b2c1db0ddccf0654d9c229b8a5dfb0df61c03a16a2ea7dc743bf5"
+  },
+  {
+    "path": "src/nexus/executors/connection_executor.py",
+    "blob": "3e0a2995748c9bd6964756beff3c15a4f82188bd",
+    "sha256": "ee85d3b11421b46176532ba47d1555b6028ab48466bb46d7b9c9632416e20019"
+  },
+  {
+    "path": "src/nexus/executors/transaction_executor.py",
+    "blob": "3613e1c3163cef146e77c25505d89506a6bb1252",
+    "sha256": "f2ab6c319b863ca7b0c9db58bda27564c7954d00f9d48afd5e1e6851d6c1498e"
+  },
+  {
+    "path": "src/nexus/log_compat.py",
+    "blob": "82a8d786bfc2ffd57b4f7f968a5c0fe03bb9a96a",
+    "sha256": "883d7b4aa78897fdb5dc3fe892f21346f4abbb488aef144cad0f7d40f0c0d659"
+  },
+  {
+    "path": "src/nexus/logger.py",
+    "blob": "5a96523cdaa2e7f0108862f52f76875fa65a8f2d",
+    "sha256": "f136d24f9eb93ed19aa77fd3ebae574f29d948da394ca35bcca3b5db255b4c46"
+  },
+  {
+    "path": "src/nexus/management/__init__.py",
+    "blob": "41c4dd2eed76fd2aaad1cac4e7ea48b9adb9da93",
+    "sha256": "b65e1b334499615f50db46c6f9219ca7bf6d3d7d29dae495ae7cc2f5ffcf6b4b"
+  },
+  {
+    "path": "src/nexus/management/accounts.py",
+    "blob": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+    "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738"
+  },
+  {
+    "path": "src/nexus/management/archive_custody.py",
+    "blob": "7697a275bdfeb3e74258b1b11d8dc3105dd69195",
+    "sha256": "846899dcab68c3204950a7c6b8909242c6053cad61028a14f33e821996dc08e0"
+  },
+  {
+    "path": "src/nexus/management/bootstrap.py",
+    "blob": "f6b0250fe1a5bbadeebcdab17ea9ad23fd3ed3b4",
+    "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465"
+  },
+  {
+    "path": "src/nexus/management/configuration.py",
+    "blob": "bff27032da00f03595e6f9f83a37f1db3218d0ac",
+    "sha256": "6c6d7041189dfff07275abf81829887fec2cb521945cda4b83b163cee4dff5b2"
+  },
+  {
+    "path": "src/nexus/management/container_transport.py",
+    "blob": "2d783d9fad6a9f6c317a26c224dd52262fb9c3c6",
+    "sha256": "c6233202bc2667559b2719fe781b3b3f98a38f6a1e491cb5f676e1b623505375"
+  },
+  {
+    "path": "src/nexus/management/diagnostic_history.py",
+    "blob": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+    "sha256": "79c5b3c1a4e919bfb384d85184d3eaa3f4dffeb64760a0aac4c35774b6295830"
+  },
+  {
+    "path": "src/nexus/management/diagnostics.py",
+    "blob": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+    "sha256": "6b8255c5041796f908cc27b71bf354b403f2478f5bff51b27724207b4ce075ba"
+  },
+  {
+    "path": "src/nexus/management/events.py",
+    "blob": "e780168f1f1c0ec31242288c2da1b40aa85622f1",
+    "sha256": "6164e6fd14e96419f670b844d6a03ebe9819d2db59591236fc63d28ab0247d23"
+  },
+  {
+    "path": "src/nexus/management/history_recovery.py",
+    "blob": "27d1f939e49c1328d2734e8fb1fe0187f37692c5",
+    "sha256": "38a5da7a241b3529eba722e8ab1cfc4b0105ecf747b4c57a2c092cf5f5f5670c"
+  },
+  {
+    "path": "src/nexus/management/integration.py",
+    "blob": "7be0d926461291a46f7c09dc827cb87303715f62",
+    "sha256": "b0f3715e4be1b5f316f57f16ffc7e984ab9f6db23c3b123ea3dac679a97b835c"
+  },
+  {
+    "path": "src/nexus/management/namespace_probe.py",
+    "blob": "43ec4bc6dfa10495c96a37202b9aa5a801f9a5b8",
+    "sha256": "795cbda7ccc70fc8602a4d39276d1356bdb67b17c6184f236e87dd4b326aa064"
+  },
+  {
+    "path": "src/nexus/management/namespace_worker.py",
+    "blob": "ff736709ed0d18c2731535ec21b2f72246f48bd0",
+    "sha256": "97c2eb3202c0ac6b071afc67667826ca7e7833b4ec3efe13322ac8c20f773e66"
+  },
+  {
+    "path": "src/nexus/management/probe_broker.py",
+    "blob": "17830ee1887f65c84489da35bc9ed60d329934c0",
+    "sha256": "7a9bf06ab16b8943c710a09053091ad51cb4c05526fd353e252ebf7c5870d5e5"
+  },
+  {
+    "path": "src/nexus/management/probe_custody.py",
+    "blob": "4bed1d3cb97b325787c814019c83c1cdbd53949f",
+    "sha256": "3f8142c8d04f639311406259a3b584a9415ecfb1888c83314b2af7899b7a1b28"
+  },
+  {
+    "path": "src/nexus/management/probe_service.py",
+    "blob": "aa32fd3c18e5c000467d8da467270ac9a6112235",
+    "sha256": "45df6cf1666ed8fcb7a676332f352c4bf34610cad3e7213168cf7c3b8d2255bb"
+  },
+  {
+    "path": "src/nexus/management/probe_socket.py",
+    "blob": "b8f2e8106b20ccc9131124416e8131cd09827d91",
+    "sha256": "23122188c22b1d0d5c09766dc30d9217d02c93890b590f2dc5a54e15aa88b8c6"
+  },
+  {
+    "path": "src/nexus/management/probe_supervisor.py",
+    "blob": "ff0677d3c406336655be4ea080feaaedfb6e211d",
+    "sha256": "1bc17e4ebcb4c2553356369532ab1d863bdcb98dd2e089b9396f18b2438ad9e9"
+  },
+  {
+    "path": "src/nexus/management/profile_library.py",
+    "blob": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+    "sha256": "265e5ad9c35beb22eb463d68bda50c96a5895d3c84c9857bb6a6d2f6dcfcebf2"
+  },
+  {
+    "path": "src/nexus/management/qualification.py",
+    "blob": "46e21629cc1aa4db3efcbbafb9b35852480cf971",
+    "sha256": "218a8a6e3ccb8b4d1d8837c6f6a055ab9bf437980d263716da6572caa1b5ba4c"
+  },
+  {
+    "path": "src/nexus/management/runtime_adapter.py",
+    "blob": "03e61f87116150016c548ca42c0406098cbdba12",
+    "sha256": "8717ae4b16f175022b8aabd9f43e8081c34c9659ce7f319db208adb2dcf8316f"
+  },
+  {
+    "path": "src/nexus/management/server.py",
+    "blob": "63a2ff3224ea52d985bc14442996c9e53a7684c5",
+    "sha256": "ffaa509750be3fc417d55f6d53442072b264a7566b400d494c6eb40643585016"
+  },
+  {
+    "path": "src/nexus/management/service_assets/nexus-management.service",
+    "blob": "8b98be9a05ebaa3a7c04fb9fb4e3f490d41d7f56",
+    "sha256": "a3f5e044a769ea5e76a867f9ace6fd7140b8589e4a4712dbb986567ba043b783"
+  },
+  {
+    "path": "src/nexus/management/service_assets/nexus-probe.service",
+    "blob": "694af60919390eef3e1d1adf969bfbebed209a1f",
+    "sha256": "a06b105a3c40f76c4a8d7800cf52719da95ae7db378ea60891ecbd79e6811b4c"
+  },
+  {
+    "path": "src/nexus/management/service_assets/nexus-probe.socket",
+    "blob": "eb4b8be0bd5962fa862374f83f43003a3ccb969a",
+    "sha256": "455b1c5d9d8305b91aea269793649ec2d027e91741b0ce5221b65a5eac711e59"
+  },
+  {
+    "path": "src/nexus/management/service_assets/nexus.sysusers",
+    "blob": "7795412d9783b196555e3e47a9fcbb32651eeb03",
+    "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a"
+  },
+  {
+    "path": "src/nexus/management/service_assets/probe-policy.disabled.json",
+    "blob": "4cba2500c7d7e76a8fa0aaaf7c84e6b86c6d5266",
+    "sha256": "c000a7d86a127bb078a12b98972caf252ac91b6ffcc67d1ab5875b4f8c02df0f"
+  },
+  {
+    "path": "src/nexus/management/service_assets/service-contract.json",
+    "blob": "e22ac16ce072c7b7681dc55d3427e1f24fe37051",
+    "sha256": "e2a528f6404af0f591adb96039f2c69b4c3a646906155c1a79d006a280132bbd"
+  },
+  {
+    "path": "src/nexus/management/service_control.py",
+    "blob": "f270ffe88a9b07cacf078ab4e1bec4fec2143553",
+    "sha256": "fd213e6f1a50ef25667ff23eb6b5a9e66c5d05729ba2184841a2f2110fb490a0"
+  },
+  {
+    "path": "src/nexus/management/service_packaging.py",
+    "blob": "b2512bf74f6207e2ebadcd3b6629be44a5c8fd64",
+    "sha256": "2995005c9db1972f7d1fb81b639f099ddd8f0537d149366502133faadeecfdf3"
+  },
+  {
+    "path": "src/nexus/management/static/app.js",
+    "blob": "a6dbde667837a69d365bbe53dbe01015eefbd0cc",
+    "sha256": "a08039bb2f620a065562329410d7061a14fa30e1993c0c9fe0b17ce8de24b3d7"
+  },
+  {
+    "path": "src/nexus/management/static/components.css",
+    "blob": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+    "sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20"
+  },
+  {
+    "path": "src/nexus/management/static/icons.svg",
+    "blob": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+    "sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1"
+  },
+  {
+    "path": "src/nexus/management/static/index.html",
+    "blob": "eef1a09b720e24b13b1d5b53db29cb39217ed14b",
+    "sha256": "a3450cb9185503b60f83d5c86dfdcbe619899542564ef9be374b38666923a48d"
+  },
+  {
+    "path": "src/nexus/management/static/nexus-mark.svg",
+    "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+    "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+  },
+  {
+    "path": "src/nexus/management/static/style.css",
+    "blob": "1f37d42cbe3d83dc374502494615662a5eee5b84",
+    "sha256": "fb53b28290b62a88d7cf77c670f0a30031e8261b083f48e4536ae5fa8512ec08"
+  },
+  {
+    "path": "src/nexus/management/static/tokens.css",
+    "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+    "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+  },
+  {
+    "path": "src/nexus/nexus_config.sample.json",
+    "blob": "b5920d66e86cc680170fa29a95d2b5591dd435ca",
+    "sha256": "00596e4153032fb1b14e60b50686f23d559d5b8ed9ba4b8fdc87d3075febf8ed"
+  },
+  {
+    "path": "src/nexus/observability/__init__.py",
+    "blob": "ce585438ca2ca3f869d3ebd8dccac9b7714eea4b",
+    "sha256": "01d94e30bf7a3dbda0f1dc49916e6abeca186884bd129a31fb74f27b73160906"
+  },
+  {
+    "path": "src/nexus/observability/metrics_server.py",
+    "blob": "a997c1a082dbe94f16f7a67672fb19cbd48bd3a4",
+    "sha256": "b774f598841a2b38b7b5880cb060af1bbbac45fe75c57cc6250c747ced5fe00c"
+  },
+  {
+    "path": "src/nexus/observability/prometheus.py",
+    "blob": "f911bf825ec344a1c9cd1d48ea1aa9ba38ed40b3",
+    "sha256": "85bde5bc2a039aa7ff60774b516274020fdd4af39b4414fd55ba84cc71d93532"
+  },
+  {
+    "path": "src/nexus/proxy/__init__.py",
+    "blob": "6376e87ee1dd3f0e63eee3a96d725f71fedf6398",
+    "sha256": "b5a0f4b33d54c9878e523a787729fd0b2d0687ec695fc080b4573ede9252b3bf"
+  },
+  {
+    "path": "src/nexus/proxy/proxy_controller.py",
+    "blob": "7298185bf535a46194786295432d0fc8f5543a68",
+    "sha256": "c7be503eeda79ca5f50870cb748b4db0195849a841892cd6981f1ff784e89208"
+  },
+  {
+    "path": "src/nexus/proxy/proxy_executor.py",
+    "blob": "542b7ab57961412d6849d7654884e93240209d07",
+    "sha256": "4a2dcaf553db85d346e5a2de7716b364a956e0f4f39208d3937b2f505281f7ea"
+  },
+  {
+    "path": "src/nexus/proxy/proxy_listener.py",
+    "blob": "69dcd8533fceed2758dfbe9b35d6ca682cdcc2e5",
+    "sha256": "fcf146e09d54b810467f6bac693ed8c9184f71831c26404949e53b4c8154e0e3"
+  },
+  {
+    "path": "src/nexus/runtime.py",
+    "blob": "aa716f47a175f82469c0f1cb86e8f52d373d1621",
+    "sha256": "b4ef92a4daac29f0d6cbc19cbbbcbb677cfdaa3a5d0f0ee2693860a011747f92"
+  },
+  {
+    "path": "src/nexus/runtime_config.py",
+    "blob": "1446fea3dab64fa90a578af21d112d198316d829",
+    "sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c"
+  },
+  {
+    "path": "src/nexus/runtime_service.py",
+    "blob": "6aeb027887399a50020b41050134f1858f6285a2",
+    "sha256": "3fc8138aef818ec4cf0db41c7d9955817c7651d20c27af3d340c3adca98fdf8a"
+  },
+  {
+    "path": "src/nexus/testing_cli.py",
+    "blob": "976c85cedc41b7e15f3cfc6368ff5f5feb563780",
+    "sha256": "bcc8f01c3755c653a70bc40cc31a5496c3f32cee905d53a0bf007f5ea77d06ee"
+  },
+  {
+    "path": "src/nexus/tracers/__init__.py",
+    "blob": "fcac9ae490c1cef7f6d71214e5a5374de7e4df9e",
+    "sha256": "a4b0b7d03ac43344e8d36ab84e15cea6a54ee478433f278c0a60534bb427e3e2"
+  },
+  {
+    "path": "src/nexus/tracers/base_tracer.py",
+    "blob": "48753875f0c2dd092e3d69a5b821d3a448c4f250",
+    "sha256": "3e8282bb7cef31627f43679febddca740e4ebd6a5bb385293956cd45495d2457"
+  },
+  {
+    "path": "src/nexus/tracers/connection_tracer.py",
+    "blob": "3ec6021339051b0cdc4fc68b9dce329d129b0537",
+    "sha256": "de0339cba85d20cbde835f07198ea20098283ec9f4f1b2939ca451ccc796a08f"
+  },
+  {
+    "path": "src/nexus/tracers/transaction_tracer.py",
+    "blob": "40ebe1125925d84ba69eee1f3441373e01cf7185",
+    "sha256": "44eb27388bf1429e5068f21b64f656f584e1f9b096ab62dc4561fbaa06b88988"
+  },
+  {
+    "path": "src/nexus/utilities/__init__.py",
+    "blob": "d88c2e0ee2fd2f87a0ec87784d89a6c7c0a8e512",
+    "sha256": "5059b0b5d296d8a6babc888465a6da1d41ef0bdf3a06e3da6b82cda0448e013e"
+  },
+  {
+    "path": "src/nexus/utilities/config_tools.py",
+    "blob": "1084570213fc98fe402b185acc5e8481efc717d5",
+    "sha256": "45e3b4eee93cb53d89d85f4d7eb401492557ec867cdc556402086716be1f9306"
+  },
+  {
+    "path": "src/nexus/utilities/credentials_store.py",
+    "blob": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+    "sha256": "89132201ac3ddc0e6390837cde17283f36c397748acd1d10ada9b9216c6c67f2"
+  },
+  {
+    "path": "src/nexus/utilities/endpoint_selection.py",
+    "blob": "b8fe9a7fd5d5cf79faa620443f08d970537936ec",
+    "sha256": "8bd6f1d2436fc801b3a70e9e5473e81a5a651194eca0b44c84c644fe3a16e78c"
+  },
+  {
+    "path": "src/nexus/utilities/logger.py",
+    "blob": "840e8784bfa9e60ff17204169ffcdd73decdb515",
+    "sha256": "8a3af066633f5dc94b8fdcd2f48376a2e86884ad7bb7ef9ae528c7b6f974e623"
+  },
+  {
+    "path": "src/nexus/utilities/profile_inventory.py",
+    "blob": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+    "sha256": "7fbcb07983aa704e4424b18fef7b593142fb759531b53d7006aaf2fc09f28666"
+  },
+  {
+    "path": "src/nexus/utilities/secret_tools.py",
+    "blob": "92cd996600d874e4b74ef7bb3041a7fd15389d04",
+    "sha256": "a23738fbfcba3aad23294c01f55eb830170ea126fadc1d83f6844191a792d5e8"
+  },
+  {
+    "path": "src/nexus/utilities/secrets.py",
+    "blob": "4231d416c9a4727d188e829eb8e04e00dde16195",
+    "sha256": "d81b648cc048c15dcc15faf9e91a5b9dec925d27cbc55bdd07883526ad7705cb"
+  },
+  {
+    "path": "src/nexus/utilities/vpn_populator.py",
+    "blob": "452be28d923ae50b519ac86b14dec62949cfef7f",
+    "sha256": "b0c9bb5af6da4fad14aaa40428348da30adc70b674d2910ba2968a9f8d7f15c2"
+  },
+  {
+    "path": "src/nexus/utilities/vpn_registry.py",
+    "blob": "47f792c5726adabc155b19799327b4b15024bd8d",
+    "sha256": "3441f5c2d912580384d2840a88eff4a696a6fcc1099496fd6551280bf3ca42fd"
+  },
+  {
+    "path": "src/nexus/utils/__init__.py",
+    "blob": "2b716f8635edffe40a90bd94c0cd952525c4c9aa",
+    "sha256": "7b90421021502cd4b7d2e735c0ffe6f11f3a60391fc664c5eea64e2708ed3e69"
+  },
+  {
+    "path": "src/nexus/utils/async_tools.py",
+    "blob": "2b08f88a401c87feee66a6de93c017b8a688ca9c",
+    "sha256": "d9cb22898ad3f99ccb0fc5d1304552dcde97cbb263134fee53f1673412c91278"
+  },
+  {
+    "path": "src/nexus/utils/credentials_store.py",
+    "blob": "34f404288017cfe4192b04676c66a4700e5e3fab",
+    "sha256": "d11959621a0791d58b6ca005506f232d86bb7b5d7883cf354d96c7183d1a419a"
+  },
+  {
+    "path": "src/nexus/utils/policies.py",
+    "blob": "ee63086d9fee9867c23e5821e82713625a6a0edd",
+    "sha256": "c9926fcf8b5105fa02ab9a5f2d3127feebc7176abcd73801b2415347ec099f9e"
+  },
+  {
+    "path": "src/nexus/utils/structured_error.py",
+    "blob": "c81fe2b6f834f1dbd91bc84dbe998fe29f7b09d3",
+    "sha256": "ecf1c6135941a21a3eb6ac4c94e47107556d37355ea8f3fbf7007f5f3d47ad2a"
+  },
+  {
+    "path": "src/nexus/utils/vpn_populator.py",
+    "blob": "5eea2e076930663b49af7dc04e43c62d92d85407",
+    "sha256": "cb0a96bda5655511237a6c7a859b9c3bf2841535a8ae862bd49c6b98b107b19f"
+  },
+  {
+    "path": "src/nexus/utils/vpn_registry.py",
+    "blob": "4ec327fe9560f6df590b7336cb65b4f8cf5a0e02",
+    "sha256": "c1f4570dd0236e288f3563a768388af1dfb3b1ec68393fa5f4920b53dd94b259"
+  },
+  {
+    "path": "src/nexus/utils/vpn_scoring.py",
+    "blob": "664e1cb0cdc97cf93e080346670a5daf0d04cc3c",
+    "sha256": "0c3082d7b8f85ddde4a739cd14422c60b98aef8ff1f541586932a703e38d07ab"
+  },
+  {
+    "path": "src/nexus/vpn_loader.py",
+    "blob": "4df82bd04a8e436090d90692d40dc321ef4169b3",
+    "sha256": "82d6169b13083bcb0576e570e8a952f90d640d3c3899c56974830cabfdbb4cb0"
+  },
+  {
+    "path": "src/nexus/wrappers/__init__.py",
+    "blob": "ccea589ddea73b76fce6245e2abed7e6b01db9ff",
+    "sha256": "93dbfa8b82a428045d644de3c46164cbc763f46915d2143757570680aff8a5b1"
+  },
+  {
+    "path": "src/nexus/wrappers/base_wrapper.py",
+    "blob": "a945352de44f2331c9e5688c27a10861b1273840",
+    "sha256": "d447623258c7d31640bc3c17d64425a7ded9e71c87ed3820bc95bc57e4086aad"
+  },
+  {
+    "path": "src/nexus/wrappers/http_wrapper.py",
+    "blob": "9e4c491006c33c477a083e11da9748ab2e51b8ca",
+    "sha256": "a19ee4028c273c002be3c40c6fe348134406743b37f757f31d9d2b411ed16c30"
+  },
+  {
+    "path": "src/nexus/wrappers/https_wrapper.py",
+    "blob": "9c3148279712d4d2fef986469dc237fafab148e2",
+    "sha256": "659dd254a7715d0c235f7c265200abe76f4f7b760d331eabb05c118c1ee7f584"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "actual": {
+    "controls": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\uiff1\\changed_controls.py"
+      ],
+      "cwd": "G:\\NexusQualification\\uiff1",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\uiff1\\appdata",
+        "TEMP": "G:\\NexusQualification\\uiff1\\temp",
+        "TMP": "G:\\NexusQualification\\uiff1\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\uiff1\\cache"
+      },
+      "returncode": 0,
+      "subprocess_wall_seconds": 0.9850000000005821
+    },
+    "focus": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\uiff1\\focus_driver.py",
+        "--installed",
+        "G:\\NexusQualification\\uiff1\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe"
+      ],
+      "cwd": "G:\\NexusQualification\\uiff1",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\uiff1\\appdata",
+        "TEMP": "G:\\NexusQualification\\uiff1\\temp",
+        "TMP": "G:\\NexusQualification\\uiff1\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\uiff1\\cache"
+      },
+      "returncode": 0,
+      "subprocess_wall_seconds": 10.625
+    }
+  },
+  "metadata": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uiff1\\prepare.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uiff1\\custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uiff1\\custody.py",
+      "post"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\uiff1\\seal.py"
+    ]
+  ],
+  "active_wait_token_provider_cost": "UNKNOWN",
+  "efficiency_claim": false
+}

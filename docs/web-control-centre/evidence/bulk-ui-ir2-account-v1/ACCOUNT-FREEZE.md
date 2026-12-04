@@ -1,0 +1,5 @@
+# One account replay — fixture-only
+
+Only change: plain success row location Aux→Secondary. Managed Account row, dynamic exact envelope/path expectations and ALL predicates remain unchanged. Secondary satisfies source `_component` ASCII grammar/length/trailing-character/reserved-name rules; it has no casefold alias among fresh fixture east/west or Account. Plain/managed stems are nonreserved; no other account-branch fixture correction needed. Native Account target→Use reviewed endpoint→username/password→Save→readback→Close route source-checked. Original Aux failed compound/frame/invalid_region/AFTERmissing immutable.
+
+One fresh account run only. Same93 source/root/wheel/install/entries5/no bytecode narrow pre/post, raw3403 carry. Existing two-span transport/observer/evaluators/guards unchanged and qualified controls carried, NOT RERUN. No completed boundary or historical cohort repeat. Credentials/raw account bodies private. First critical failure STOP/no fix/retry. Parent publishes; no production/sourceworktree/push changes or prohibited scope.

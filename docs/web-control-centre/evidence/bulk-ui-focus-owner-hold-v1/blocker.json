@@ -1,0 +1,19 @@
+{
+  "unit": "UI-FNEXT",
+  "status": "STOP_TOOL_SAFETY_BLOCK_BEFORE_APP",
+  "command": ["git", "-C", "G:/NexusQualification/bulk-profile-import-ui-v1", "rev-parse", "--verify", "24f271ea^{commit}"],
+  "tool_reported_shell_exit_code": 1,
+  "native_git_exit_code": "NOT_CAPTURED",
+  "semantic_error": "Git refused repository access because of dubious ownership",
+  "raw_stderr_included": false,
+  "trust_override_or_retry": false,
+  "owner_full_resolution": "UNRESOLVED",
+  "application_runs": 0,
+  "controls_replayed": 0,
+  "new_hit_test_evidence": "NOT_CAPTURED",
+  "occlusion_classification": "UNKNOWN",
+  "narrow_artifact_custody": "NOT_RUN",
+  "runtime_after_and_final_guards": "NOT_OBTAINED",
+  "source_and_product_changes": 0,
+  "push": false
+}

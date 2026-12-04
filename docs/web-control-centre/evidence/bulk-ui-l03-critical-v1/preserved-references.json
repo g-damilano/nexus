@@ -1,0 +1,33 @@
+[
+  {
+    "packet": "bulk-ui-ir2-8mib-boundary-pass-account-fixture-hold-v1.zip",
+    "sha256": "8059468e68b9d1dfcf9d11a8770e116a43b540abd4b27a0580daa58f44a65278",
+    "status": "Boundary17 carried; original Aux failure immutable"
+  },
+  {
+    "packet": "bulk-ui-ir2-account-pass-critical-focus-open-v1.zip",
+    "sha256": "db633ab5805486284b1ca735fff0a30e3793c9b16a9feaa02483a126e7244bf2",
+    "status": "Account14 carried; earlier focus coverage open remains historical"
+  },
+  {
+    "packet": "bulk-ui-ir2-focus-validation320-stop-v1.zip",
+    "sha256": "6ebb6abd0c54665556d31d1840f1667f777193a8b6b373367138ba18fd9fcdfc",
+    "status": "Original800.125/806.125 overflow FAILED forever"
+  },
+  {
+    "packet": "ui-fnext-owner-resolution-blocker-v1.zip",
+    "sha256": "8f4d3f622fb82c4fe42fb9bba9159665c2e70753eeeb924ae77ddbc21a68b4df",
+    "status": "0app blocker/UNKNOWN preserved"
+  },
+  {
+    "packet": "ui-fnext-rounded-corner-diagnosis-v1.zip",
+    "sha256": "b7fa85c11b7eff035770969c3264b1c494239f8c6c2e04b47ca88cba71b8bcc4",
+    "status": "Original unoccluded assertion FAILED; actual diagnostic cause retained"
+  },
+  {
+    "producer_receipt": "bulk-profile-import-ui-f-receipt.md",
+    "owner": "24f271ea6fb084216c42cc1088e588db89e8fdad",
+    "source": "479c1885419749ec401e00a5fad987898254ba9e",
+    "status": "Producer original unoccluded failure remains failed/missing AFTER/guards"
+  }
+]

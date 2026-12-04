@@ -1,5 +1,20 @@
 # Recoverable development index
 
+**Batch UI+A02 selectively integrated and installed seams PASS_SCOPED:**
+[UI-I exact source/213 tests](ui-i-selective-integration-20261204.md) and
+[UI-X one artifact/two original caller workflows](ui-x-combined-installed-20261204.md).
+U01–U08 component critical acceptance carried; original U07 and four focus
+transitions pass on the combined artifact,93 package/entry5/served7 exact,
+completed guards0. Account SAVE carried, not rerun. No viewer imported, broad
+final regression/human/install/live acceptance or runtime main merge inferred.
+
+**Batch UI scoped independent L03 acceptance:** [original U01–U08 critical mapping complete](bulk-import-ui-critical-acceptance-20261204.md).
+Boundary17/account14 and all four320/1440 validation/results focus transitions
+pass with carried component evidence. Strict containment is preserved;
+paint-aware occlusion corrects a demonstrated transparent-corner falseFAIL.
+All original failures stay recorded. UI-F/UI-Q close on the owner artifact;
+selective A02 integration and combined installed seam qualification are next.
+
 **Execution policy:** [contract-bound subunits](DEVELOPMENT-UNITS.md) now governs
 the goal: minimal-context complete outcomes, version-bound evidence reuse,
 scoped revalidation and closed units with explicit reopening triggers. Cross-unit

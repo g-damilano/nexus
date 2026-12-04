@@ -1,0 +1,28 @@
+--- original/focus_driver.py
++++ observed/focus_driver.py
+@@ -11,6 +11,7 @@
+ from scripts.management_batch_import_browser import served_assets
+ import followup_driver_v4 as existing
+ from focus_evaluator import evaluate
++from hit_sidecar import observe_hits, DiagnosticStop
+ existing.CASE="focus"
+ ATOMS=(ROOT/"focus_atoms.js").read_text()
+ def dump(path,value):path.write_text(json.dumps(value,indent=2)+"\n")
+@@ -53,6 +54,8 @@
+         # Read AX only; no focus/scroll/Tab/settlement helpers after transition.
+         observations.append(dict(kind=kind,width=width,atom=atom));save()
+         dump(output/f"{kind}-{width}.json",atom)
++        if kind=="validation" and width==320:
++            await observe_hits(cdp,output,atom)
+         image=await cdp.call("Page.captureScreenshot",format="png",captureBeyondViewport=False)
+         (output/f"{kind}-{width}.png").write_bytes(base64.b64decode(image["data"]))
+         doc=await cdp.call("DOM.getDocument")
+@@ -66,6 +69,8 @@
+         dump(output/f"{kind}-{width}.json",atom)
+         assert atom["AXFocused"],"AX focused state"
+         evaluate(atom,kind)
++        if kind=="validation" and width==320:
++            raise DiagnosticStop("Original validation320 assertion returned PASS; diagnostic ends here")
+         check(f"{kind}_actual_visible_focus_{width}",True)
+         completed.append(f"{kind}-{width}");save()
+     try:

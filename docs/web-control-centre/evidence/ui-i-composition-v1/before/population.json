@@ -1,0 +1,447 @@
+[
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_projection_authority_and_parent_are_explicit",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[style.css]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[app.js]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[index.html]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[style.css]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-function restoreEndpointFocus(key, reveal = false)-function restoreEndpointFocus(key, reveal = true)]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-[\"BUTTON\", \"SUMMARY\"].includes(event.target.tagName)-[\"BUTTON\", \"SUMMARY\", \"INPUT\"].includes(event.target.tagName)]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-restoreEndpointFocus(libraryReturnFocus.selectionKey, true);-restoreEndpointFocus(libraryReturnFocus.selectionKey);]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx :is(#editor,#library)-.nx :is(#editor,#library,#status)]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx-endpoint-list {max-height:min(24rem,40dvh)-.nx-endpoint-list {max-height:min(10rem,40dvh)]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[index.html-id=\"editor-review-open\" class=\"nx-btn\" type=\"button\"-id=\"editor-review-open\" class=\"nx-btn\" type=\"submit\"]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_a02_projection",
+    "name": "test_held_viewer_and_startup_changes_are_not_imported",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_authorized_draft_positive",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[id]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[port]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[members]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[revision]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[target]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_missing_proof_never_proves_continuity[dirty]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[id-wrong-service]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[port-19092]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[members-replacement2]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[members-replacement3]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[revision-new-revision]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[target-same-port-different-identity]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_exact_target_fields_members_revision_not_interchangeable[dirty-False]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[id-None]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[id-]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[port-None]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[port-0]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[port-65536]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[revision-None]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[revision-]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[dirty-true]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-replacement8]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-None]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-replacement10]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[members-replacement11]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_identical_but_invalid_samples_cannot_pass[target-]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[None]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[sample1]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[sample2]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_absent_samples_are_not_draft_evidence[False]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_requires_all_actual_proofs",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-signed_out]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-draft_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-fields_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-secrets_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-previews_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-notice_visible]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-notice_reports_loss]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-notice_generic]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[None-protected_text_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-signed_out]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-draft_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-fields_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-secrets_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-previews_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-notice_visible]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-notice_reports_loss]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-notice_generic]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[False-protected_text_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-signed_out]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-draft_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-fields_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-secrets_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-previews_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-notice_visible]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-notice_reports_loss]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-notice_generic]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[true-protected_text_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-signed_out]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-draft_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-fields_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-secrets_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-previews_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-notice_visible]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-notice_reports_loss]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-notice_generic]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_auth_boundary_missing_or_partial_proof_rejected[1-protected_text_cleared]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_one_editor_form_not_inside_overview_or_library",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_resume_and_auth_messages_stay_in_correct_authority_scope",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_workspace_canonical_root_mirror_equal[app.js]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_workspace_canonical_root_mirror_equal[index.html]",
+    "outcome": "passed"
+  },
+  {
+    "class": "tests.test_management_workspace",
+    "name": "test_workspace_canonical_root_mirror_equal[style.css]",
+    "outcome": "passed"
+  }
+]

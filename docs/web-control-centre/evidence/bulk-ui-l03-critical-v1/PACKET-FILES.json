@@ -1,0 +1,131 @@
+{
+  "allowlist": true,
+  "scope": "Prospective scoped L03 critical PASS; old failures immutable",
+  "files": [
+    {
+      "path": "actual-result.json",
+      "sha256": "085aaa2642595f84e8fcf72c20a819d3fc53a213545e7268cdebff2e9bc43e21",
+      "bytes": 11206
+    },
+    {
+      "path": "changed-controls.json",
+      "sha256": "12d23134e29320269f77551fe3509d4e730665204ee564897ade8abf13e32609",
+      "bytes": 1801
+    },
+    {
+      "path": "changed_controls.py",
+      "sha256": "de75e5909a591910b8118dd655d666964f243079038a846daf6708ce5260f270",
+      "bytes": 4533
+    },
+    {
+      "path": "commands.json",
+      "sha256": "aecebe1f6c2ceac4ee1f024aa2039b784a2f15f288f7b6383483a2ef0c1e0edc",
+      "bytes": 2080
+    },
+    {
+      "path": "coverage.json",
+      "sha256": "d1fe22e0e42785c47867c0add4f48c3db4e331ff2722b344053f403a476d694b",
+      "bytes": 1062
+    },
+    {
+      "path": "custody.json",
+      "sha256": "bdff1b709d76d4b2f0258969771ce027c7f5bc4e7cf5c29812c7074874dfd961",
+      "bytes": 3581
+    },
+    {
+      "path": "focus_evaluator.py",
+      "sha256": "c4aa2a0ee11cdb3ae871888d91563259ebac0ec71774ab6c4afa9f19f3427ae0",
+      "bytes": 2604
+    },
+    {
+      "path": "frame-review.json",
+      "sha256": "203c4df16f7a88dbb1b9f690db4040ed2428f261d4a6eb217fd6421dc92db3cc",
+      "bytes": 1419
+    },
+    {
+      "path": "FREEZE.md",
+      "sha256": "26a2bb9b8b0ee4b3093d66dd4fd4940787029aa478430b298c19e79f4db87751",
+      "bytes": 4156
+    },
+    {
+      "path": "oracle-only.diff",
+      "sha256": "a8cca48aaa9b3fc271140b67dcf487e06b8eb49beae005cc09a8aabed60f2733",
+      "bytes": 4313
+    },
+    {
+      "path": "original-focus_atoms.js",
+      "sha256": "01606303b15d2bd65ab549bd5099303188fad773e4b4f05df9b9b16d9404739a",
+      "bytes": 2718
+    },
+    {
+      "path": "original-focus_evaluator.py",
+      "sha256": "e975125c92ac3fb7813e5900abe09073b03fcbee2a86ea860d960102c8a3ebdd",
+      "bytes": 2562
+    },
+    {
+      "path": "paint_capture.js",
+      "sha256": "14395273ba9dfe469ab102a3a031509bc2c06cc29cf12a327b7e84654395589e",
+      "bytes": 2732
+    },
+    {
+      "path": "paint_evaluator.py",
+      "sha256": "0c292e3ed80de9b9759f7a1d22432678a766ec67a2c3fe4e14f17db0c84bd750",
+      "bytes": 4009
+    },
+    {
+      "path": "pins.json",
+      "sha256": "8d16455c360ea0680ba6f7d39767d133524fdca19f8d2c43b370737f4bcce8e6",
+      "bytes": 2067
+    },
+    {
+      "path": "preserved-references.json",
+      "sha256": "b8defb3f939335239170ed6f1e20f38a4a9e482e962ed86109057594130df3f0",
+      "bytes": 1436
+    },
+    {
+      "path": "results-1440.json",
+      "sha256": "1ab3426a2110ae2fd1cdb723b88725e3d04cfdb2c15edde085ef9702e436cb16",
+      "bytes": 36580
+    },
+    {
+      "path": "results-1440.png",
+      "sha256": "8e7ea9cc4da428fc0f42ff0f3e052f7af9b4e33ceed0e6225270333b79e5f5e2",
+      "bytes": 46116
+    },
+    {
+      "path": "results-320.json",
+      "sha256": "3c92edb5262e046bf433a5cce20e69cbeeb3f8cbb81d9e0fd483edd8b7f32d1d",
+      "bytes": 33633
+    },
+    {
+      "path": "results-320.png",
+      "sha256": "93c2b8d97233db5712ed5944c5ea3d52bd12046343e8d7154cbb0f738e4488fb",
+      "bytes": 28761
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "9350d198aee150e026ba5869e402c7e90e34aa4b7dea53149586612fc16db59e",
+      "bytes": 5579
+    },
+    {
+      "path": "validation-1440.json",
+      "sha256": "d718099bcceb6ffaff6bcd0df9eda8d6cd1c7ac6b792675890d422354176337a",
+      "bytes": 63198
+    },
+    {
+      "path": "validation-1440.png",
+      "sha256": "12345b504eac11d584ac8224ca9b5c2b81acf90ad7d47c837c335933294e8a3e",
+      "bytes": 56313
+    },
+    {
+      "path": "validation-320.json",
+      "sha256": "cf2488b84b2188c30b8fc719e2273d40bca1570c86de6345213dd2aafef4db06",
+      "bytes": 61037
+    },
+    {
+      "path": "validation-320.png",
+      "sha256": "82b966761c742ac6e3d734b813dce611a610c15c3b661dd81b0b540dbc251f20",
+      "bytes": 35450
+    }
+  ]
+}

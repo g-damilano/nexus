@@ -1,0 +1,25 @@
+--- immutable-original/management_diagnostics_browser.py
++++ ONE-owned-overlay/management_diagnostics_browser.py
+@@ -145,18 +145,14 @@
+                 "--disable-sync", "--disable-extensions", "--no-proxy-server", "about:blank"]
+             guard.browser_command = tuple(command)
+             process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+-            for _ in range(100):
+-                if (profile / "DevToolsActivePort").exists():
+-                    break
+-                if process.poll() is not None:
+-                    raise RuntimeError("Owned browser exited")
+-                await asyncio.sleep(.1)
+-            port = int((profile / "DevToolsActivePort").read_text().splitlines()[0])
++            from owned_browser_readiness import wait_owned_control_file
++            port = await wait_owned_control_file(process, profile,
++                owned_output=output, expected_command=command)
+             guard.ports.add(port)
+             async with aiohttp.ClientSession(trust_env=False) as http:
+                 async with http.get(f"http://127.0.0.1:{port}/json/list") as response:
+                     page = next(t for t in await response.json() if t["type"] == "page")
+-                async with http.ws_connect(page["webSocketDebuggerUrl"]) as ws:
++                async with http.ws_connect(page["webSocketDebuggerUrl"], max_msg_size=8 * 1024 * 1024) as ws:
+                     cdp = CDP(ws, fixture.base)
+                     await cdp.call("Fetch.enable", patterns=[{"urlPattern": "*"}])
+                     await cdp.call("Page.enable")

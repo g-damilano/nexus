@@ -36,7 +36,8 @@ Original failed/unknown focus evidence stays failed/unknown.
 
 [Closed projection](evidence/ui-i-composition-v1/projection.json), SHA256
 `4af142400038583119fe951431078a40594758b38068bade3d03b5e82d68442e`,
-is UTF-8/LF JSON (`git check-attr text`: `auto`). It pins base/parent/batch/merged
+is UTF-8/LF JSON (at test freeze `git check-attr text`: `auto`; publication adds
+`-text` to preserve exact evidence bytes). It pins base/parent/batch/merged
 hashes, byte-offset/length/SHA closed spans, literal boundary/replacement text,
 90 unchanged members and owner dependency locators. Inverse batch spans recover
 the exact old A02 parent before its **unchanged original hash oracle** runs;
@@ -91,6 +92,14 @@ No owner test/harness adaptation needed. The 89 overlapping cases are preservati
 replay, not 89 new acceptance obligations. No old browser/backend/full cohorts run.
 
 Public-safe execution evidence (outside repository, retained for parent packaging):
+
+The consolidated publication retains exact command records/logs and safe node
+populations in [before](evidence/ui-i-composition-v1/before/execution.json) and
+[after](evidence/ui-i-composition-v1/after/execution.json), with the original
+JUnit/source-manifest hashes and locators in
+[custody](evidence/ui-i-composition-v1/execution-custody.json).
+The [exact thin invocation](evidence/ui-i-composition-v1/replay.py) is retained;
+no source tests were repeated for packaging. Full original artifacts stay below.
 
 | Evidence | Baseline `G:/NexusQualification/ui-i-baseline-/571bc2f40907/` SHA256 | Post `G:/NexusQualification/ui-i-post-/3ef10add57a1/` SHA256 |
 |---|---|---|
