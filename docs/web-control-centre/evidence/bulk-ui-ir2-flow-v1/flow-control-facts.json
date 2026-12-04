@@ -1,0 +1,14 @@
+{
+  "provenance": "Exact recorded booleans; no invented runtime per-atom values",
+  "facts": {
+    "unchanged_low65536_high131072": true,
+    "at_high_water_not_paused": true,
+    "above_high_water_pauses": true,
+    "drain_bytes_exact": true,
+    "below_low_water_resumes_on_drain": false
+  },
+  "actual_paused_flag_at_failure": "NOT_RETAINED",
+  "actual_resume_calls_at_failure": "NOT_RETAINED",
+  "EOF_contract": "NOT_RUN",
+  "transport_scope": "Socket-free predecoded flow stub, not actual HTTP boundary"
+}

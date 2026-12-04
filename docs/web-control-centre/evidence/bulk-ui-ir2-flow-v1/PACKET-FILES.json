@@ -1,0 +1,61 @@
+{
+  "status": "HOLD_PURE_FLOW_CONTROL_ORACLE",
+  "files": [
+    {
+      "path": "actual-commands.json",
+      "sha256": "dbdd56e151e489a8f7ece8301a28d1a52abbcd79b8759c169a4428ef503984af",
+      "bytes": 2713
+    },
+    {
+      "path": "custody-facts.json",
+      "sha256": "97f9b0f1fb08f4382705cce49ccdb30e47803864e5f81f06cf0b46637ef4b0db",
+      "bytes": 1414
+    },
+    {
+      "path": "first-failure.json",
+      "sha256": "6209511985a8abb591c81ea94cabdd4b02b6dc211681832b3c4de92b35c92668",
+      "bytes": 544
+    },
+    {
+      "path": "flow-control-facts.json",
+      "sha256": "be3a65c4bb9b121858b4ad385bff2e647f3da3c547b0d90d2bc9a48c0b3801d8",
+      "bytes": 525
+    },
+    {
+      "path": "FLOW-FIXTURE-FREEZE-v1.md",
+      "sha256": "f3f7893e8cba48ed19160d1e37739615a7e2084c00038b64a9e4eeeaa6eb6dcd",
+      "bytes": 3742
+    },
+    {
+      "path": "flow-fixture-pins.json",
+      "sha256": "9bb3cd9efb7cf39a0bc03ad1b6ddd5b97f5a476b97753c474d2db3c6ca7b9cec",
+      "bytes": 849
+    },
+    {
+      "path": "flow-fixture.diff",
+      "sha256": "cb736bb2da9b7c686c369e56299aa92e0907e4767a9a4cf3046b2a9a9d9904fd",
+      "bytes": 2224
+    },
+    {
+      "path": "flow_controls.py",
+      "sha256": "eb5ce61427b46904127b68fc5d7526a95b21cb62c6b5c7838aea2014ffce6eb0",
+      "bytes": 1637
+    },
+    {
+      "path": "flow_protocol.py",
+      "sha256": "43e9431310ea864c3a0aa6a1a10a808f0095e5128f247b9458c05a584b0eb366",
+      "bytes": 442
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "fd2ba939d44c32e1f4510898bf93f216fefb5e3d33a97c7700b37235983509ef",
+      "bytes": 1788
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "33a8e97cfcedaa7026861375e104e813ce14eb6574cee128c75b2e297bca0abb",
+      "bytes": 5182
+    }
+  ],
+  "privacy": "Explicit safe allowlist, authored status derivatives; no raw private evidence"
+}

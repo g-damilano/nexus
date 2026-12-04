@@ -1,0 +1,41 @@
+--- frozen-v2/observer_controls.py
++++ v3/observer_controls_v3.py
+@@ -11,6 +11,7 @@
+ from parser_observer import ParserObserver
+ from followup_evaluator import evaluate
+ from scripts.management_control_browser import Fixture,SafetyGuard
++from flow_protocol import FlowProtocol
+ 
+ def qualify(entry, body, status, *, attached=True, delivered=None):
+     # Exact equality evaluator unchanged. UNKNOWN can never satisfy body evidence.
+@@ -23,7 +24,6 @@
+ 
+ async def controls():
+     from aiohttp import web,StreamReader
+-    from aiohttp.base_protocol import BaseProtocol
+     from aiohttp.test_utils import make_mocked_request
+     from nexus.management import server
+     for key in tuple(os.environ):
+@@ -52,7 +52,7 @@
+             return {"outcome":"completed","results":[],"reasons":[],"runtime_applied":False,
+                     "live_verification":"not_run"}
+         def request(raw=b"",*,eof=True,content_type="application/json"):
+-            stream=StreamReader(BaseProtocol(asyncio.get_running_loop()),2**16,
++            stream=StreamReader(FlowProtocol(),2**16,
+                                 loop=asyncio.get_running_loop())
+             if raw:stream.feed_data(raw)
+             if eof:stream.feed_eof()
+@@ -94,6 +94,13 @@
+                     and bad["body_status"]=="NOT_OBTAINED" and "body" not in bad
+                     and len(calls)==before+1 and len(imports)==before_imports
+                     and observer.current.get() is None)
++                if label=="unchanged_size_limit":
++                    require("oversize_actual_json_clone_413_not_flow_stub",
++                        len(raw)==server.MAX_BATCH_REQUEST+1 and req.content.get_read_buffer_limits()==(2**16,2**17)
++                        and calls[-1][0] is not req
++                        and calls[-1][0]._client_max_size==server.MAX_BATCH_REQUEST
++                        and calls[-1][2]=={"strict_constants":True}
++                        and bad.get("parser_error_type")=="HTTPRequestEntityTooLarge")
+                 try:qualify(bad,{},status,delivered=status)
+                 except AssertionError:pass
+                 else:raise AssertionError(label+" wrongly qualified UNKNOWN")

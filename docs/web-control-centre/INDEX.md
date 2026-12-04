@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Batch UI pure resume-oracle HOLD:** [four facts and exact-count false-fail risk](bulk-import-ui-flow-oracle-hold-20261204.md).
+Flow fixture reaches real drain; `not paused && resume_calls==1` fails without
+retained atom values. Callback uniqueness is not the resume contract. Test-only
+semantic correction and explicit atom capture authorized; stub/parser/product
+unchanged. No lifecycle/app/served run; previous failures and original U0721
+remain distinct. Independent remaining UI and integration held.
+
 **Batch UI observer lifecycle fixture HOLD:** [seven partial controls and no new app run](bulk-import-ui-observer-fixture-hold-20261204.md).
 Actual cloned-parser controls pass seven facts; oversized-body fixture fails
 before handler at bare-protocol flow control. Remaining controls/matrix NOT_RUN,

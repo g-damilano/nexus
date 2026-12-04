@@ -1,0 +1,16 @@
+{
+  "phase": "Pure flow-fixture control / drain resume predicate",
+  "type": "AssertionError",
+  "predicate": "not protocol._reading_paused and protocol.resume_calls == 1",
+  "true_facts": 4,
+  "false_facts": 1,
+  "per_atom_values": "NOT_RETAINED",
+  "origin": "Validation-control oracle HOLD",
+  "product_failure_established": false,
+  "new_lifecycle_runs": 0,
+  "new_application_runs": 0,
+  "served_before": "NOT_OBTAINED",
+  "served_after": "NOT_OBTAINED",
+  "frame": "NOT_OBTAINED; no browser",
+  "repair_or_retry": false
+}
