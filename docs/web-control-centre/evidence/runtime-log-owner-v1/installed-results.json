@@ -1,0 +1,23 @@
+{
+  "candidate": "8057b732e923cee7fc2ea3dab1f26024e53ceefb",
+  "parent": "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4",
+  "server_sha256": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+  "immutable_recipe_sha256": "ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc",
+  "binding_wrapper_sha256": "f672b7d380dd7a61d0f94ed78048d0d6cfddc97599416f2dde59bb51d78a84a3",
+  "wheel_sha256": "b71c34849dfd54c955d6b43bc2257519aa244a1af8384597acf3120821a64ae8",
+  "package_members": 94,
+  "unchanged_parent_members": 93,
+  "sole_changed_package_member": "src/nexus/management/server.py",
+  "entry_points_unchanged": 5,
+  "wheel_and_target_exact_inventory": true,
+  "passed": 1,
+  "pytest_seconds": 3.99,
+  "exit_code": 0,
+  "guard_events": [],
+  "outer_loguru_error_markers": 0,
+  "outer_closed_stream_markers": 0,
+  "default_logging_activated": false,
+  "independent_acceptance": "PENDING_parent",
+  "remote_publication": "NOT_RUN",
+  "cost": "UNKNOWN"
+}

@@ -96,3 +96,62 @@ Selected explicit opt-in lifecycle over NO_CHANGE/automatic default/global wirin
 Actual active/wait/tokens/compute/provider cost UNKNOWN; no efficiency claim.
 G16 remote/index pending parent. Viewer/handoff/auth expansion/security/human/live/
 ordinary install/full D02/whole-product acceptance remain separate and held.
+
+## Exact source checkpoint and installed owner seam
+
+Source/tests/contract/receipt checkpoint
+`8057b732e923cee7fc2ea3dab1f26024e53ceefb`, parent exact3b1b3c46.
+Only production member changed is mirrored server.py. Subsequent shipping files
+and this appended receipt do not change that source/test candidate.
+
+One offline wheel from candidate Git blobs, old94 file paths unchanged; only
+server differs from exact parent. Existing readonly G: backend reused, F: pip
+`--no-index --no-deps --no-compile --no-cache-dir` to fresh owned target.
+Wheel/target exact94 inventories and bytes verified; other93 and all5 entries
+unchanged. Wheel SHA256:
+`b71c34849dfd54c955d6b43bc2257519aa244a1af8384597acf3120821a64ae8`.
+
+Reused immutable base LOG-A recipe, raw Git SHA256
+`ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc`.
+[Small binding wrapper](evidence/runtime-log-owner-v1/installed-replay.py),
+SHA256 `f672b7d380dd7a61d0f94ed78048d0d6cfddc97599416f2dde59bb51d78a84a3`,
+asserts exactly one occurrence per replacement: candidate, parent, expected
+server hash, test filename and owner-node name ONLY. Guard, import check,
+build/install, inventory/entry assertions and test source unchanged. Canonical
+safe_pytest module.SRC points to installed target; its literal src/nexus banner
+is stale as in prior recipe, not actual import ownership.
+
+Exact command under same external G environment:
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P
+  docs/web-control-centre/evidence/runtime-log-owner-v1/installed-replay.py
+  --source G:/NexusQualification/runtime-log-owner-v1
+  --output G:/NexusQualification/runtime-log-owner-private-v1/shipping
+```
+
+Original owner node
+`test_owned_startup_retry_api_shutdown_and_idempotent_cleanup` against installed
+bytes: **1 passed/3.99s, exit0, guard[]**, outer Loguru/closed-stream markers0.
+Same actual startup/control-final-retry/authenticated API/repeated-cleanup/
+other-handler assertions; no substituted smoke or normal service start.
+This repeats one source case for shipping, not a new unique functional cohort.
+No capsys fixture, image/browser/dependency rebuild or real listening socket.
+[Allowlisted installed atoms](evidence/runtime-log-owner-v1/installed-results.json).
+
+LOG-O source and installed owner seams **PASS_SCOPED / LOCAL_ONLY**.
+All executions passed on first attempt; no unexpected critical failures,
+locator/evaluator corrections, ignored-file deletion or oracle changes.
+No38/47/213/369/full populations rerun; baseline2 and source12 remain separate.
+Qualified capability is an explicit trusted Python embedding owner, NOT CLI/UI/
+environment/config activation, ordinary viewer delivery or deployment acceptance.
+Embedder still must supply a configured backend and execute standard cleanup on
+startup failure. Missing cleanup, kill/fatal attach interruption and external
+handler reconfiguration remain honest limits.
+
+Approach trial: nearest unblocked lifecycle obligation, one cleanup context and
+one exact inventory delta, carried source/API authorities,12 affected cases and
+one installed seam. No broad capacity/framework or repeated setup/review cohort.
+Actual active/wait/compute/tokens/provider cost UNKNOWN; no measured efficiency
+claim. Parent independent review/integration/publication/README index pending.
+No push, canonical/main write, viewer/auth/handoff change, release or live action.
