@@ -1,0 +1,132 @@
+{
+  "provenance": "Exact recorded argv/cwd/process-local env, raw logs private",
+  "stages": {
+    "observer-controls": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2f\\observer_controls_v5.py"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2f",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2f\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2f\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2f\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2f\\cache"
+      },
+      "pins": {
+        "flow_protocol.py": "43e9431310ea864c3a0aa6a1a10a808f0095e5128f247b9458c05a584b0eb366",
+        "flow_controls_v4.py": "7c30ae3dffbcba3b5b03f22a62660b9baf8d0caca266c9614d8b1dff24c630a7",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+        "followup_driver_v2.py": "e561acb0c0934ffbf600acc0b247315794b8b0279c0ec2c0f61942c027f88185",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "observer_controls_v5.py": "0bfa98fd16a8a28c2698d2d4e70e14e1a6ba8a10bca2b6bb363b6e65d257a335",
+        "launch_v5.py": "242962663cba9b9ca61aba682eaf4a2aa4f70d4ee638206962d49d176cada129",
+        "PHASE-FIX-FREEZE-v5.md": "23f541a5bc991ba2df31b7c283aa5224146ac247e0b126a5ec4b421b31d0d2b8",
+        "phase-v5.diff": "1c1028d8703ec0d82facb3997b798016a7d323411de2ca2d13203f28c74729ee",
+        "carried-flow-controls-result.json": "1ee0853f9de82a703bb27a9486ee7064d9866e68b94639b73ca05bcd97f2d40f"
+      },
+      "returncode": 0
+    },
+    "matrix": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2f\\followup_driver_v2.py",
+        "--installed",
+        "G:\\NexusQualification\\biui-ir2f\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "matrix"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2f",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2f\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2f\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2f\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2f\\cache"
+      },
+      "pins": {
+        "flow_protocol.py": "43e9431310ea864c3a0aa6a1a10a808f0095e5128f247b9458c05a584b0eb366",
+        "flow_controls_v4.py": "7c30ae3dffbcba3b5b03f22a62660b9baf8d0caca266c9614d8b1dff24c630a7",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+        "followup_driver_v2.py": "e561acb0c0934ffbf600acc0b247315794b8b0279c0ec2c0f61942c027f88185",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "observer_controls_v5.py": "0bfa98fd16a8a28c2698d2d4e70e14e1a6ba8a10bca2b6bb363b6e65d257a335",
+        "launch_v5.py": "242962663cba9b9ca61aba682eaf4a2aa4f70d4ee638206962d49d176cada129",
+        "PHASE-FIX-FREEZE-v5.md": "23f541a5bc991ba2df31b7c283aa5224146ac247e0b126a5ec4b421b31d0d2b8",
+        "phase-v5.diff": "1c1028d8703ec0d82facb3997b798016a7d323411de2ca2d13203f28c74729ee",
+        "carried-flow-controls-result.json": "1ee0853f9de82a703bb27a9486ee7064d9866e68b94639b73ca05bcd97f2d40f"
+      },
+      "returncode": 0
+    },
+    "uncertain": {
+      "argv": [
+        "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\NexusQualification\\biui-ir2f\\followup_driver_v2.py",
+        "--installed",
+        "G:\\NexusQualification\\biui-ir2f\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "uncertain"
+      ],
+      "cwd": "G:\\NexusQualification\\biui-ir2f",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\biui-ir2f\\appdata",
+        "TEMP": "G:\\NexusQualification\\biui-ir2f\\temp",
+        "TMP": "G:\\NexusQualification\\biui-ir2f\\temp",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\biui-ir2f\\cache"
+      },
+      "pins": {
+        "flow_protocol.py": "43e9431310ea864c3a0aa6a1a10a808f0095e5128f247b9458c05a584b0eb366",
+        "flow_controls_v4.py": "7c30ae3dffbcba3b5b03f22a62660b9baf8d0caca266c9614d8b1dff24c630a7",
+        "parser_observer.py": "e6d58482fa4ac8c16f01c16040df1e47befc956d4e4cf1b36a33f46e216ed25d",
+        "followup_driver_v2.py": "e561acb0c0934ffbf600acc0b247315794b8b0279c0ec2c0f61942c027f88185",
+        "followup_evaluator.py": "f0265c5061d8318987c71a76f383ab5a391a9010220d1d0ac57daf63e2a64f08",
+        "observer_controls_v5.py": "0bfa98fd16a8a28c2698d2d4e70e14e1a6ba8a10bca2b6bb363b6e65d257a335",
+        "launch_v5.py": "242962663cba9b9ca61aba682eaf4a2aa4f70d4ee638206962d49d176cada129",
+        "PHASE-FIX-FREEZE-v5.md": "23f541a5bc991ba2df31b7c283aa5224146ac247e0b126a5ec4b421b31d0d2b8",
+        "phase-v5.diff": "1c1028d8703ec0d82facb3997b798016a7d323411de2ca2d13203f28c74729ee",
+        "carried-flow-controls-result.json": "1ee0853f9de82a703bb27a9486ee7064d9866e68b94639b73ca05bcd97f2d40f"
+      },
+      "returncode": 1
+    }
+  },
+  "pure_flow": "CARRIED_NOT_RERUN; exact source-bound8facts/4negative result in carried-flow-result.json",
+  "metadata_commands": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2f/prepare.py"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2f/custody.py",
+      "pre"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2f/custody.py",
+      "post-stop"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:/NexusQualification/biui-ir2f/seal_review.py"
+    ]
+  ],
+  "freeze": "Syntax-only ast/difflib/SHA256 before controls; exact hashes in phase-v5-pins.json",
+  "NOT_RUN": [
+    "U07/original12/retained26 repetitions",
+    "malformed/fence/fresh-single/capacity suffix",
+    "backend/full/source cohorts"
+  ]
+}

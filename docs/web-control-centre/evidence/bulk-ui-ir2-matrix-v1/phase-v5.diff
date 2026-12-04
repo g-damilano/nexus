@@ -1,0 +1,21 @@
+--- failed-v4/observer_controls_v4.py
++++ v5/observer_controls_v5.py
+@@ -112,6 +112,9 @@
+                 before=len(calls);before_imports=len(imports)
+                 phase="fixture_"+label;flush()
+                 req,_=request(raw,content_type=ctype);bad={}
++                if label=="unchanged_size_limit":
++                    require("oversize_initial_construction_watermarks",
++                        req.content.get_read_buffer_limits()==(2**16,2**17))
+                 response=await invoke(req,bad)
+                 require(label+"_status_error_body_UNKNOWN_once",
+                     response.status==status and bad["handler_return_status"]==status
+@@ -120,7 +123,7 @@
+                     and observer.current.get() is None)
+                 if label=="unchanged_size_limit":
+                     require("oversize_actual_json_clone_413_not_flow_stub",
+-                        len(raw)==server.MAX_BATCH_REQUEST+1 and req.content.get_read_buffer_limits()==(2**16,2**17)
++                        len(raw)==server.MAX_BATCH_REQUEST+1
+                         and calls[-1][0] is not req
+                         and calls[-1][0]._client_max_size==server.MAX_BATCH_REQUEST
+                         and calls[-1][2]=={"strict_constants":True}

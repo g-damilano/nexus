@@ -1,0 +1,63 @@
+{
+  "status": "HOLD_UNCERTAINTY_TASK_ADAPTER_AFTER_LIFECYCLE_MATRIX_PASS",
+  "cohorts": {
+    "pure_flow": "CARRIED8facts/4negative, no rerun",
+    "lifecycle": {
+      "runs": 1,
+      "facts_true": 19,
+      "negative_rejected": 7,
+      "complete": true,
+      "overlap_prior_facts": 8
+    },
+    "matrix": {
+      "runs": 1,
+      "facts_true": 28,
+      "complete": true,
+      "served_pre": 7,
+      "served_post": 7,
+      "final_guards": 0,
+      "overlap_prior_prefix": 11
+    },
+    "uncertainty": {
+      "runs": 1,
+      "facts_true": 6,
+      "facts_false": 0,
+      "helper_exception": 1,
+      "complete": false,
+      "served_pre": 7,
+      "served_post": "NOT_OBTAINED"
+    }
+  },
+  "first_stop": "After Status\u2192Control, attempted library-close while actual task collapsed/overview active",
+  "retained_frame_rows": [
+    "accepted",
+    "unconfirmed",
+    "not_attempted"
+  ],
+  "history_loss_established": false,
+  "product_failure_established": false,
+  "observer_qualified_under_named_scope": true,
+  "whole_UI_accepted": false,
+  "NOT_RUN_suffix": [
+    "contextual reopen/retention/ref assertions after mode change",
+    "refresh noncausal fence",
+    "same/alias batch-single before-read fence",
+    "fresh legacy single201/body/bytes",
+    "explicit suffix new intent",
+    "malformed/lost delivery",
+    "currentcapacity13",
+    "discovery/serverboundary/accountsave/fullU08"
+  ],
+  "historical_zip_hashes": [
+    "f115e555a08e4b8520d8945bd89d3820b6f15019df56ccccad8da3662c5ec295",
+    "d8735f957b54695b738e51d98dcc17cfee817c51c01c03a5d848c57ef6b97841",
+    "dc42885b6c4482b20d2f220a34f46f2d1cfb2152e6ddbda443ef7015b3d0f705",
+    "eb802d9cbaf48003cf85093236279716e5e66f4b0ca5b2eea891fac97d01fdf9",
+    "cbfedfbd9ee1867a0167c2a417a60ede954e74d00a70d861b934e50d440feadc"
+  ],
+  "custody93_entries5_prepost": "PASS",
+  "bytecode": 0,
+  "raw3403_repeated": false,
+  "scope": "No full/L03/human/native/G00/G17 qualification; no production/sourceworktree/push changes",
+  "next": "Separate parent authorization for minimum visible task route adapter correction; no auto-fix/retry"
+}

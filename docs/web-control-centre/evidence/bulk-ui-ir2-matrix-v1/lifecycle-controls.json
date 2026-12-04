@@ -1,0 +1,37 @@
+{
+  "scope": "Socket-free actual installed batch handler/Request.clone/original strict _json; importer only stubbed; no listener/auth probe or application replay",
+  "facts": {
+    "actual_route_clone_parser_success_body_exact_once200": true,
+    "context_reset_after_valid_request": true,
+    "invalid_JSON_status_error_body_UNKNOWN_once": true,
+    "strict_nonfinite_status_error_body_UNKNOWN_once": true,
+    "missing_body_status_error_body_UNKNOWN_once": true,
+    "duplicate_JSON_field_status_error_body_UNKNOWN_once": true,
+    "unsupported_type_status_error_body_UNKNOWN_once": true,
+    "oversize_initial_construction_watermarks": true,
+    "unchanged_size_limit_status_error_body_UNKNOWN_once": true,
+    "oversize_actual_json_clone_413_not_flow_stub": true,
+    "fixture_protection_early_return_no_parse_UNKNOWN": true,
+    "original_parse_error_propagates_not_swallowed": true,
+    "concurrent_same_route_reverse_completion_exact_association": true,
+    "repeated_route_fresh_entry_no_previous_body_reuse": true,
+    "observation_failure_preserves_handler200_and_marks_UNKNOWN": true,
+    "observation_failure_cannot_qualify_PASS": true,
+    "response_observation_failure_does_not_change_response": true,
+    "all_seven_lifecycle_contradictions_rejected": true,
+    "socket_free_guard_events_zero": true
+  },
+  "negative_traces_rejected": [
+    "wrong_body",
+    "wrong_entry",
+    "wrong_handler_status",
+    "handler200_delivered500",
+    "late_instrumentation",
+    "duplicate_parse",
+    "missing_body_claimed_pass"
+  ],
+  "original_parser_calls": 12,
+  "actual_parser_arguments_unchanged": true,
+  "raw_bodies": "PRIVATE; public facts only",
+  "complete": true
+}

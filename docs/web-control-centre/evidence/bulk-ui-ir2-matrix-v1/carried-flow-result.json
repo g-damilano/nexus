@@ -1,0 +1,186 @@
+{
+  "facts": {
+    "unchanged_low65536_high131072": true,
+    "at_high_water_not_paused": true,
+    "above_high_water_pauses": true,
+    "drain_bytes_exact": true,
+    "below_low_water_resumes_on_drain": true,
+    "four_semantic_contradictions_rejected": true,
+    "EOF_resume_parser_false_contract_supported": true,
+    "explicit_repeat_resume_idempotently_unpaused": true
+  },
+  "observations": [
+    {
+      "phase": "unchanged_low65536_high131072",
+      "atoms": {
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 0,
+        "buffered_bytes": 0,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 0,
+        "drained_exact": false,
+        "at_eof": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "at_high_water_not_paused",
+      "atoms": {
+        "paused": false,
+        "pause_calls": 0,
+        "resume_calls": 0,
+        "buffered_bytes": 131072,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 0,
+        "drained_exact": false,
+        "at_eof": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "above_high_water_pauses",
+      "atoms": {
+        "paused": true,
+        "pause_calls": 1,
+        "resume_calls": 0,
+        "buffered_bytes": 131073,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 0,
+        "drained_exact": false,
+        "at_eof": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "drain_bytes_exact",
+      "atoms": {
+        "paused": false,
+        "pause_calls": 1,
+        "resume_calls": 2,
+        "buffered_bytes": 0,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 131073,
+        "drained_exact": true,
+        "at_eof": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "below_low_water_resumes_on_drain",
+      "atoms": {
+        "paused": false,
+        "pause_calls": 1,
+        "resume_calls": 2,
+        "buffered_bytes": 0,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 131073,
+        "drained_exact": true,
+        "at_eof": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "four_semantic_contradictions_rejected",
+      "atoms": {
+        "paused": false,
+        "pause_calls": 1,
+        "resume_calls": 2,
+        "buffered_bytes": 0,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 131073,
+        "drained_exact": true,
+        "at_eof": false
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "EOF_resume_parser_false_contract_supported",
+      "atoms": {
+        "paused": false,
+        "pause_calls": 1,
+        "resume_calls": 3,
+        "buffered_bytes": 0,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 131073,
+        "drained_exact": true,
+        "at_eof": true
+      },
+      "predicate_value": true
+    },
+    {
+      "phase": "explicit_repeat_resume_idempotently_unpaused",
+      "atoms": {
+        "paused": false,
+        "pause_calls": 1,
+        "resume_calls": 4,
+        "buffered_bytes": 0,
+        "watermarks": [
+          65536,
+          131072
+        ],
+        "drained_length": 131073,
+        "drained_exact": true,
+        "at_eof": true
+      },
+      "predicate_value": true
+    }
+  ],
+  "actual_resume_atoms": {
+    "paused": false,
+    "pause_calls": 1,
+    "resume_calls": 2,
+    "buffered_bytes": 0,
+    "watermarks": [
+      65536,
+      131072
+    ],
+    "drained_length": 131073,
+    "drained_exact": true,
+    "at_eof": false
+  },
+  "final_atoms": {
+    "paused": false,
+    "pause_calls": 1,
+    "resume_calls": 4,
+    "buffered_bytes": 0,
+    "watermarks": [
+      65536,
+      131072
+    ],
+    "drained_length": 131073,
+    "drained_exact": true,
+    "at_eof": true
+  },
+  "contradictions_rejected": [
+    "still_paused",
+    "zero_resume_callbacks",
+    "wrong_drained_bytes",
+    "altered_watermark"
+  ],
+  "complete": true,
+  "scope": "Pure real StreamReader/socket-free predecoded flow stub, not real HTTP boundary",
+  "source_authority": "Installed aiohttp streams.py _read_nowait_chunk resumes for each drained chunk below low watermark; invocation count is not unique",
+  "old_missing_atoms": "Remain NOT_RETAINED; these counts are fresh measurements only"
+}
