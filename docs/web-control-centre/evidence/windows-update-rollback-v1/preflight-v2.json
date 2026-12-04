@@ -1,0 +1,34 @@
+{
+  "status": "FAIL",
+  "qualification": "HOLD",
+  "phase": "artifact_A_metadata_version_literal",
+  "exit_code": 1,
+  "exception_class": "AssertionError",
+  "original_driver_function": "verify_artifact",
+  "original_driver_line": 72,
+  "failed_expression": "b'\\nVersion: 0.1.0\\n' in metadata",
+  "artifact_A_prefix_assertions_passed": [
+    "pinned_custody_hash",
+    "pinned_source_candidate",
+    "actual_target94_equals_custody94",
+    "prior_other93_and_entries5_counts",
+    "pinned_server_hash",
+    "pinned_wheel_hash",
+    "wheel94_path_set_equals_target",
+    "wheel94_member_hashes_equal_target"
+  ],
+  "artifact_A_remaining_assertions": "NOT_RUN",
+  "artifact_B_verification": "NOT_RUN",
+  "pair_delta_and_entry_comparison": "NOT_RUN",
+  "full_pair_manifest_emitted": false,
+  "diagnosis_only": {
+    "metadata_name": "nexus-router",
+    "metadata_version": "0.1.0",
+    "metadata_CRLF_count": 1179,
+    "strict_LF_version_literal_matches": false,
+    "CRLF_version_literal_matches": true,
+    "origin": "qualifier_metadata_newline_representation_oracle",
+    "product_version_failure_demonstrated": false
+  },
+  "repair_retry": false
+}

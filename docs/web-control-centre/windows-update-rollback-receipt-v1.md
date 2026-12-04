@@ -116,3 +116,124 @@ semver/installer/atomic rollback/migration/fault recovery, security/human/live/
 whole-product gates remain separate/held. G16 remote publication belongs to
 parent after review; no push. Local source/evidence commit and exact local
 readback are the only remaining operations in this stopped unit.
+
+## V2 custody amendment — authorized before new gates
+
+Parent authorizes the originating raw-byte dependency amendment plus one fresh
+attempt, without a further user question. Original8c3ae917.../driver649f1ea5.../
+failure results remain exact. New wrapper SHA256
+`51e3dec049e27871ae35bac8b7966969dfe60db19833f51256a945c5d67e363b`;
+[contract amendment](windows-update-rollback-contract-v1.md#v2-authorized-raw-dependency-custody-amendment)
+pins three exact Git locators, fresh fixed raw cache and one HELPERS-only literal/
+AST proof. No original driver/helper/oracle edits. Production/guards untouched.
+
+Immutable raw-byte dependencies must be verified/materialized BEFORE a new family
+gate; source checkout line endings are not authority.
+
+The earlier no-Docker-authorization wording records its then-current boundary:
+parent reports user approval for another lane's binding source work now, while
+this owner still performs no Docker operations or writes and reports actual owned
+children/listener closure before parent releases that separate live lane.
+
+Commands in strict sequence, each only after prior PASS, no output reuse:
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v2.py --materialize
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v2.py --pure
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v2.py --preflight
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/windows-update-rollback-v1/replay-v2.py --output G:/NexusQualification/windows-update-rollback-private-v2
+```
+
+Custody phase's3 read-only Git subprocesses are explicit, not pure0-events or
+server executions. All subsequent entries ONLY read verified cache; no pre-guard
+Git in children. One raw binding adaptation, no new environment/framework/
+ledger, control skips or broadened roles. Fresh triplet and independent review
+remain NOT_RUN at this freeze; append actual outcomes after gates. Costs UNKNOWN.
+
+## V2 actual results — custody13 PASS, artifact-prefix HOLD
+
+Commands ran once in frozen order: materialize exit0; pure exit0; artifact
+preflight exit1. **No triplet command was issued.** Wrapper remains exact
+SHA51e3dec0..., no second amendment, locator correction or retry.
+
+### Materialization / changed-region proof
+
+[Exact custody output](evidence/windows-update-rollback-v1/materialization-v2.json):
+3 read-only Git subprocesses,0 server processes,3 raw cache files. Original
+driver20873 bytes, accepted v1 helper25186 bytes, v2 helper8408 bytes; all exact
+pinned hashes/readback. No fourth cache manifest or secret file. No hidden Git
+in pure/preflight/children. Cache retained unchanged.
+
+One count-one HELPERS assignment replacement; restoring that assignment yields
+whole-original-driver AST equality. Adapted original SHA256
+`025d488b2f7e8a4989c455ca5a26e95b3b9af92ff3d6f6722d5e5f4dfe27aa20`.
+Repository ROOT preserved, wrapper __file__/child commands consistent. This is
+the ONLY v2 amendment to original driver input; no role/guard/HTTP/backup/DACL/
+state/auth/cleanup oracle change.
+
+### Original13 pure controls — PASS_SCOPED
+
+[Exact output](evidence/windows-update-rollback-v1/controls-v2.json):13 passed,
+3 allowed/10 rejected, process/network audit events[]. A/B/C ordered commands
+admitted, fourth/premature C/repeated A/unknown role/extra argv/copied environment/
+executable/cwd override/child spawn/negative count rejected. No server, network
+or state operations. Old29 not rerun. Accepted v2 helper's3 replacements/AST
+proof and original paired driver's15 count-one replacements/AST/PROFILE proof
+passed without changes. Adapted reused journey SHA256
+`0761de894a2279506beda3ac5b51b685e894a507bc6b9419cca2e6d906831751`.
+
+### Artifact gate — new critical failure, STOP
+
+Preflight reached artifact **A**, verify_artifact line72 of immutable original
+driver: `assert b"\nVersion: 0.1.0\n" in metadata`, AssertionError/exit1.
+Tool trace source line display uses wrapper __file__, so its displayed source
+snippet is not the exec'd original line; raw original source identifies line72
+unambiguously. No exception handler turned this into passed driver JSON.
+
+Reached successful A assertions BEFORE that failure: custody/source pins,
+actual target94 hash map equals pinned custody, prior93/5 counts, actual pinned
+server hash, wheel digest, exact94 wheel path set and all wheel member hashes
+equal current target. A remaining entry-file/count/target-map-summary assertions,
+all B verification, other93/entry/delta pair comparison and emitted full pair
+manifest are NOT_RUN. No completed artifact preflight acceptance is claimed.
+Existing full94 map locators remain in original manifests/inputs.json; no new
+successful pair map was manufactured after the stopped gate.
+
+Read-only diagnosis ONLY: Python standard email BytesParser reads that same
+wheel METADATA Name=`nexus-router`, Version=`0.1.0`; metadata contains1179 CRLF
+pairs; exact LF-only version literal false, exact CRLF version literal true.
+No archive/metadata/helper write, newline normalization, alternative preflight
+or semantic-parser substitution was executed. Origin is new qualifier's metadata
+newline representation oracle, not demonstrated package-version/product failure.
+Fixing that oracle is outside the HELPERS-only amendment; it is not a routine
+locator correction. Per stop rule there is **no second automatic repair/retry**.
+
+[Structured preflight failure](evidence/windows-update-rollback-v1/preflight-v2.json)
+is manually transcribed from the observed exception plus read-only diagnosis,
+not successful preflight output (stdout was empty). Original metadata and wheel
+pins remain untouched. [V2 outcome summary](evidence/windows-update-rollback-v1/results-v2.json)
+keeps separate forward/back outcomes.
+
+### Separate acceptance and parent lane completion signal
+
+**DEP-U-W NOT_RUN; DEP-R-W NOT_RUN.**0 server children,0 HTTP,0 canonical seeds/
+state preparations/backups/forward cuts/rollback cuts. New private-v2 directory
+absent; actual child import/lock/listener/backup permissions/decryption/auth/
+membership assertions ALL NOT_RUN. No ordinary installation/semver/atomic rollback/
+migration-restore/failure-recovery acceptance.
+
+**All owned children closed / no owned listener remains:** no server child or
+listener was ever created in this amendment; no process enumeration, termination,
+closed-port probe or cleanup operation needed. Parent may use this as this lane's
+closure signal, NOT as authority from this owner to release another live lane.
+No actual Docker operation, binding-worker/parent/current-status/main/index write,
+push, subagent, environment/install/build or privilege change.
+
+Original8c3ae917... failure/control/results/driver preserved byte-for-byte;
+prior19/29/LOG scopes unchanged. This second non-product prerequisite HOLD is
+returned to coordinator for process-engineer review before another costly
+attempt; autonomy is not an endless fixture-repair loop. New useful scope is
+raw-input custody plus13 pure controls, not artifact update/rollback. No new
+process framework/ledger or repeated broad cohort. Parent independent evidence
+review/publication pending; G00/G17/native/G12, ordinary deployment/human/live/
+security/whole-product holds remain. Actual costs/elapsed UNKNOWN.

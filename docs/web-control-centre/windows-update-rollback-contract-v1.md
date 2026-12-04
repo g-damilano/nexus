@@ -139,3 +139,50 @@ product acceptance. Docker HOLD unchanged; G16 publication parent-pending.
 Shared setup and dependent cuts selected over two duplicated environments/four
 lifetimes. No new infrastructure/ledger or measured throughput claim.
 Active/wait/token/provider/compute cost UNKNOWN.
+
+## V2 authorized raw-dependency custody amendment
+
+Parent expressly authorizes originating-custody correction and ONE fresh attempt.
+Original `8c3ae9179eeb82b90dc6f1172d4c662350dc0e85`, driver649f1ea5...,
+first failure/control0/results remain immutable. Original v1 contract's Docker
+authorization wording is historical; another lane now has user approval for
+binding source work, but this Windows owner does no Docker work and parent
+withholds actual Docker release until this lane's owned children are closed.
+
+New `evidence/windows-update-rollback-v1/replay-v2.py` SHA256:
+`51e3dec049e27871ae35bac8b7966969dfe60db19833f51256a945c5d67e363b`.
+Only dependency input materialization/loading changes; every original13 control,
+role/predicate, transport, HTTP/state/auth, backup/DACL and cleanup oracle stays
+exact. One asserted count-one literal replaces original HELPERS assignment with
+the fixed new raw-cache path. Restoring that one AST assignment proves all
+other AST equal. Wrapper __file__ gives consistent wrapper child commands;
+original ROOT stays this owner repository, not the cache's directory.
+
+Explicit `--materialize` is the FIRST phase, outside pure/child audit scope:
+three `git cat-file blob` reads ONLY, into absent fixed
+`G:/NexusQualification/windows-update-rollback-inputs-v2`, exactly three files:
+- `original-driver.py`: exact8c3ae917... path
+  `docs/web-control-centre/evidence/windows-update-rollback-v1/replay.py`,
+  SHA256649f1ea5e01530ec3012c98adfa68accf0628f5c83bc1c7d128af55adbe04df6;
+- `restart-replay.py`: exactb004acba... path
+  `docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py`,
+  SHA256f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd;
+- `restart-replay-v2.py`: same exact base/path directory,
+  SHA25649ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6.
+
+Verify raw hashes and exact disk readback, then record custody subprocess count3
+separately from server count0. No CRLF normalization, helper rewrite, relaxed pin,
+Git configuration change, new source authority, environment/install/privilege
+change or hidden pre-guard Git execution. Every later wrapper entry reads and
+verifies the same3 files; pure/preflight/parent/children perform NO Git calls.
+Accepted v2.__file__ points to raw cache with its sibling raw v1 as intended.
+No cached secrets, logs or state are inputs.
+
+Only after materialization PASS: original13 pure controls once, original artifact
+preflight once, then ONE fresh A→B→A triplet at absent
+`G:/NexusQualification/windows-update-rollback-private-v2`.
+No v1 private output or seed/backup reuse. A new critical failure stops, preserving
+prefix/unknown suffix, no second automatic repair or attempt. Only a routine
+preauthorized fixture locator correction before operations is eligible; no oracle
+changes. Public v2 facts use new files, never overwrite original failure records.
+Parent independent review/publication remains separate; cost UNKNOWN.
