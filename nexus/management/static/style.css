@@ -19,6 +19,7 @@
 .nx-skip {position:absolute;inset-inline-start:var(--nx-space-4);top:-100px;background:var(--nx-surface);padding:var(--nx-space-3);z-index:1}
 .nx-skip:focus {top:var(--nx-space-2)}
 .nx #message {scroll-margin-top:var(--nx-space-4)}
+.nx #library :is(button,input,select,textarea,summary,[tabindex]) {scroll-margin-block:var(--nx-space-2)}
 .nx input[readonly] {background:var(--nx-neutral-bg)}
 .nx-input[type=number] {max-width:100%}
 .nx .nx-control-review {width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;color:var(--nx-text)}
