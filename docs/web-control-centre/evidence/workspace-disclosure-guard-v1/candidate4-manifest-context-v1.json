@@ -1,0 +1,10 @@
+{
+  "classification": "APPEND_ONLY_MANIFEST_CONTEXT_CORRECTION_NOT_SOURCE_REDACTION",
+  "immutable_product": "38d48c3c5d1bcc4ef9f3a826992c38d1ba6868c8",
+  "raw_manifest": "docs/web-control-centre/evidence/workspace-economy-v1/package-candidate4.json",
+  "raw_manifest_sha256": "f0a809debb14d2dba71f49fad535ed5c30a6b4bb2cd48811f8da52a0f190c36f",
+  "current_unchanged92_from_candidate3": true,
+  "current_unchanged91_from_candidate2": true,
+  "correction": "The raw candidate4 manifest inherits unchanged92_from_candidate2 and exact_css_delta from candidate3. Those fields are historical predecessor metadata, NOT current candidate4 counts/delta. Current production delta is only app.js guard relative to candidate3; cumulative app+style relative to candidate2. Exact raw package93 hashes remain correct and unchanged.",
+  "no_artifact_rewrite": true
+}
