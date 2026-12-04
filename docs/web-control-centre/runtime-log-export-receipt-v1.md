@@ -99,3 +99,59 @@ old proof data and other93 unchanged. [Allowlisted atoms](evidence/runtime-log-e
 No old full source/API/lifecycle/host populations repeated. Source checkpoint
 local commit and installed candidate binding follow; this is not independent
 acceptance or whole-product closure.
+
+## Source checkpoint / installed original export seam
+
+Source/tests/contract/receipt checkpoint:
+`0825cda330ec68066b09b5ba64235943eda5cfff`, parent exactcb6066b9.
+Only server.py and mirror change in production; all other93 source bytes and
+94 path set unchanged. Shipping follow-up is evidence/receipt ONLY.
+
+One offline wheel from exact candidate Git bytes plus pyproject/README, existing
+readonly G: backend reused. F: pip target install
+`--no-index --no-deps --no-compile --no-cache-dir`; no global/new environment.
+Exact wheel/target94 sets/hashes verified, other93 byte-identical to parent,
+all5 console entries unchanged. Wheel SHA256:
+`145d17674506a84d0c0d1111f4e5b91104bb0eee543dcd076196ef328bd5635b`.
+
+[Closed installed binding wrapper](evidence/runtime-log-export-v1/installed-replay.py),
+SHA256 `c90ed3855c5bff1e8024553d8da40c62d4609500cb7c73085760fdb3961f056b`.
+It reads immutable base LOG-A recipe by Git/SHA
+`ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc`,
+asserts five count-one replacements ONLY (candidate, parent, expected server hash,
+test filename, original new export node). All guard/import-owner/build/inventory/
+entry/test assertions unchanged. Existing safe_pytest module.SRC installed binding
+is used; its literal src/nexus banner is stale, not actual import ownership.
+
+Exact command, same external owned G: environment above:
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P
+  docs/web-control-centre/evidence/runtime-log-export-v1/installed-replay.py
+  --source G:/NexusQualification/runtime-log-export-v1
+  --output G:/NexusQualification/runtime-log-export-private-v1/shipping
+```
+
+Original new node `test_real_retry_export_matches_get_without_secret_or_feedback`
+against target-installed bytes: **1 passed/4.31s, exit0, guard[]**, outer Loguru/
+closed-stream markers0. Actual retry/source/protected GET/export body/header/
+privacy/nonfeedback/borrowed-cleanup assertions unchanged. One source case repeated
+for shipping, not a new unique functional population. No browser/host/listener
+or image rebuild. [Allowlisted installed atoms](evidence/runtime-log-export-v1/installed-results.json).
+Raw synthetic logs/state/capabilities remain in fresh owned private output only.
+
+LOG-E **PASS_SCOPED / LOCAL_ONLY**, source and installed producer seams, not
+independent acceptance. All executions passed first attempt; no failure, locator/
+oracle correction, suppression/skip or source repair loop. Baseline2, source11,
+installed1 kept separate with overlap explicit. No restart work/progress checked,
+canonical/main/current-status/index/other-worker source modified or push.
+
+Outcome is one authenticated bounded attachment of the qualified snapshot, not
+complete historical logs, continuous/durable audit, client durable-save proof,
+viewer/full D02, ordinary operator handoff or default source activation. Existing
+source/window/lifecycle/auth/engine behavior and qualified scopes carry unchanged.
+Parent serializes integration and existing reviewer capacity, then coherent
+publication/readback/README discovery once accepted. Native/G00/G17, G16 remote,
+human/live/security/full product holds remain; no runtime main merge/release.
+Actual active/wait/tokens/provider/compute cost UNKNOWN, no measured efficiency/
+convergence claim or speculative new framework.
