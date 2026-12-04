@@ -59,13 +59,28 @@ def test_frozen_inputs_and_unchanged_a02_authority():
         assert record["base_sha256"] == a02["files"][name]["baseline_sha256"]
 
 
-def test_all_93_package_members_and_mirrors_are_closed():
+def test_all_94_composed_package_members_and_mirrors_are_closed():
+    extension_path = ROOT / "docs/web-control-centre/evidence/runtime-log-source-v1/inventory-extension.json"
+    extension_raw = extension_path.read_bytes().replace(b"\r\n", b"\n")
+    assert sha256(extension_raw).hexdigest() == "b39957c53edb6f7d9082b7efdd55da720fd71739f9de0345478a32314458051d"
+    extension = json.loads(extension_raw)
+    assert extension["parent"] == "6bc96d67a04c45357b69531ff2c3a9d8807d2ea4"
+    assert extension["old_authority"] == PROOF.relative_to(ROOT).as_posix()
+    assert extension["old_authority_sha256"] == PROOF_SHA256
+    assert extension["old_count"] == 93
+    assert extension["new_count"] == 94
+    assert set(extension["added"]) == {"src/nexus/observability/runtime_logs.py"}
     expected = dict(proof()["unchanged_package"])
     assert len(expected) == 90
     for name, record in proof()["files"].items():
         expected["src/nexus/management/static/" + name] = record["merged_sha256"]
+    assert len(expected) == 93
+    assert not set(extension["added"]) & set(expected)
+    expected.update(extension["added"])
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src/nexus").rglob("*") if p.is_file()}
     assert actual == set(expected)
+    mirrored = {p.relative_to(ROOT).as_posix() for p in (ROOT / "nexus").rglob("*") if p.is_file()}
+    assert mirrored == {path.removeprefix("src/") for path in expected}
     for path, digest in expected.items():
         raw = (ROOT / path).read_bytes()
         assert sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == digest, path
