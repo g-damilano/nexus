@@ -1,5 +1,7 @@
 # Recoverable development index
 
+**Execution approach validation:** [bounded throughput trial and retrospective evidence](APPROACH-VALIDATION-20261204.md). Apply per-increment procedure; no product change, gate relaxation or measured improvement claimed. Current product status below is unchanged.
+
 **Current stage table and recovery frontier:** [current status](CURRENT-STATUS.md).
 Qualified A02 and integrated batch backend are distinct from owner-only batch UI
 and viewer. Latest reviewer recovery ended with a provider usage-limit error;
