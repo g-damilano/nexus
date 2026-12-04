@@ -1,0 +1,732 @@
+{
+  "ordinary": {
+    "case": "ordinary",
+    "artifact": "G:\\NexusQualification\\bu07-r1\\appdata\\Temp\\opencode\\nexus-diagnostics-browser-n_ao4cdr",
+    "driver_sha256": "a32d749086df25aacbf833e4d9486f89d6db8e89209ef5c9bc6d7aee1dd2460b",
+    "facts": {
+      "observer_health": true,
+      "retained_order_1": true,
+      "actual_backend_ledger": true,
+      "both_current_and_retry_refs_present_before_leave": true,
+      "mode_change_disposes_refs_not_feedback": true,
+      "retained_order_5": true,
+      "retained_order_6": true,
+      "raw_disposal_draft_focus_7": true,
+      "retained_order_8": true,
+      "retained_not_empty_no_retry_refs_reselection_guidance": true,
+      "accepted_unconfirmed_still_fenced_after_leave": true,
+      "no_navigation_or_fence_POST": true,
+      "new_reselection_is_reviewed_not_implicit_POST": true,
+      "still_one_POST_until_explicit_submit": true,
+      "retained_order_14": true,
+      "only_explicit_remaining_intent_writes": true,
+      "exact_draft_members_no_persistent_storage_changes": true,
+      "configuration_key_identity_original_profile_bytes_unchanged": true,
+      "served7_post_equal": true
+    },
+    "http": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/profiles/batch",
+        "status": 200,
+        "ledger": {
+          "outcome": "completed",
+          "reasons": [],
+          "results": [
+            {
+              "index": 0,
+              "outcome": "accepted",
+              "reasons": [],
+              "profile": {
+                "endpoint_id": "North:kept",
+                "region": "North",
+                "status": "static_valid",
+                "connectivity": "unverified"
+              }
+            },
+            {
+              "index": 1,
+              "outcome": "blocked",
+              "reasons": [
+                "unsafe_directive"
+              ],
+              "profile": {
+                "endpoint_id": "West:fix",
+                "region": "West",
+                "status": "blocked",
+                "connectivity": "unverified"
+              }
+            }
+          ],
+          "live_verification": "not_run",
+          "runtime_applied": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/profiles/batch",
+        "status": 200,
+        "ledger": {
+          "outcome": "completed",
+          "reasons": [],
+          "results": [
+            {
+              "index": 0,
+              "outcome": "accepted",
+              "reasons": [],
+              "profile": {
+                "endpoint_id": "West:fix",
+                "region": "West",
+                "status": "static_valid",
+                "connectivity": "unverified"
+              }
+            }
+          ],
+          "live_verification": "not_run",
+          "runtime_applied": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      }
+    ],
+    "served_pre": {
+      "app.js": "7376246550068bb2a9f6fc6f0750bb024a1e4084d79034aace375eab7cc416ea",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "served_post": {
+      "app.js": "7376246550068bb2a9f6fc6f0750bb024a1e4084d79034aace375eab7cc416ea",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "captures": [
+      {
+        "name": "320x800-retained-ordinary",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "1440x900-retained-ordinary",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      }
+    ],
+    "guard_events": [],
+    "page_errors": 0,
+    "blocked_page_requests": 0,
+    "capacity_seed": null
+  },
+  "uncertain": {
+    "case": "uncertain",
+    "artifact": "G:\\NexusQualification\\bu07-r1\\appdata\\Temp\\opencode\\nexus-diagnostics-browser-1klk5nqx",
+    "driver_sha256": "a32d749086df25aacbf833e4d9486f89d6db8e89209ef5c9bc6d7aee1dd2460b",
+    "facts": {
+      "observer_health": true,
+      "retained_order_1": true,
+      "actual_backend_ledger": true,
+      "both_current_and_retry_refs_present_before_leave": true,
+      "raw_disposal_draft_focus_4": true,
+      "retained_order_5": true,
+      "retained_not_empty_no_retry_refs_reselection_guidance": true,
+      "accepted_unconfirmed_still_fenced_after_leave": true,
+      "no_navigation_or_fence_POST": true,
+      "retained_order_9": true,
+      "refresh_does_not_reconcile_or_replay": true,
+      "postpublication_fixture_no_suffix_before_explicit_intent": true,
+      "new_reselection_is_reviewed_not_implicit_POST": true,
+      "still_one_POST_until_explicit_submit": true,
+      "retained_order_14": true,
+      "only_explicit_remaining_intent_writes": true,
+      "exact_draft_members_no_persistent_storage_changes": true,
+      "configuration_key_identity_original_profile_bytes_unchanged": true,
+      "served7_post_equal": true
+    },
+    "http": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/profiles/batch",
+        "status": 200,
+        "ledger": {
+          "outcome": "unconfirmed",
+          "reasons": [
+            "import_unconfirmed"
+          ],
+          "results": [
+            {
+              "index": 0,
+              "outcome": "accepted",
+              "reasons": [],
+              "profile": {
+                "endpoint_id": "North:prefix",
+                "region": "North",
+                "status": "static_valid",
+                "connectivity": "unverified"
+              }
+            },
+            {
+              "index": 1,
+              "outcome": "unconfirmed",
+              "reasons": [
+                "profile_import_unconfirmed"
+              ],
+              "profile": null
+            },
+            {
+              "index": 2,
+              "outcome": "not_attempted",
+              "reasons": [
+                "prior_import_unconfirmed"
+              ],
+              "profile": null
+            }
+          ],
+          "live_verification": "not_run",
+          "runtime_applied": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/profiles/batch",
+        "status": 200,
+        "ledger": {
+          "outcome": "completed",
+          "reasons": [],
+          "results": [
+            {
+              "index": 0,
+              "outcome": "accepted",
+              "reasons": [],
+              "profile": {
+                "endpoint_id": "West:suffix",
+                "region": "West",
+                "status": "static_valid",
+                "connectivity": "unverified"
+              }
+            }
+          ],
+          "live_verification": "not_run",
+          "runtime_applied": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      }
+    ],
+    "served_pre": {
+      "app.js": "7376246550068bb2a9f6fc6f0750bb024a1e4084d79034aace375eab7cc416ea",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "served_post": {
+      "app.js": "7376246550068bb2a9f6fc6f0750bb024a1e4084d79034aace375eab7cc416ea",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "captures": [
+      {
+        "name": "320x800-retained-uncertain",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      },
+      {
+        "name": "1440x900-retained-uncertain",
+        "pageOverflow": false,
+        "unnamedControls": 0,
+        "smallTargets": 0
+      }
+    ],
+    "guard_events": [],
+    "page_errors": 0,
+    "blocked_page_requests": 0,
+    "capacity_seed": null
+  }
+}

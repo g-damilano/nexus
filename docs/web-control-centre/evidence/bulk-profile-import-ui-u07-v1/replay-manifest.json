@@ -1,0 +1,201 @@
+{
+  "packaging": [
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation",
+      "--wheel-dir",
+      "G:\\NexusQualification\\bu07-r1\\artifact\\wheels",
+      "G:\\NexusQualification\\bu07-r1\\artifact\\build"
+    ],
+    [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--target",
+      "G:\\NexusQualification\\bu07-r1\\artifact\\installed",
+      "G:\\NexusQualification\\bu07-r1\\artifact\\wheels\\nexus_router-0.1.0-py3-none-any.whl"
+    ]
+  ],
+  "packaging_cwd": "G:\\NexusQualification\\bu07-r1\\artifact",
+  "packaging_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TEMP": "G:\\NexusQualification\\bu07-r1\\temp",
+    "TMP": "G:\\NexusQualification\\bu07-r1\\temp",
+    "LOCALAPPDATA": "G:\\NexusQualification\\bu07-r1\\local",
+    "PIP_CACHE_DIR": "G:\\NexusQualification\\bu07-r1\\cache",
+    "PYTHONPATH": "G:/NexusQualification/ux-runtime/venv/Lib/site-packages"
+  },
+  "primary": {
+    "argv": [
+      "F:/GitHub/nexus/.venv/Scripts/python.exe",
+      "-B",
+      "G:\\NexusQualification\\bu07-r1\\artifact\\review_driver.py",
+      "--installed",
+      "G:\\NexusQualification\\bu07-r1\\artifact\\installed",
+      "--browser",
+      "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    ],
+    "cwd": "G:\\NexusQualification\\bu07-r1\\artifact",
+    "timeout": 300,
+    "explicit_environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LOCALAPPDATA": "G:\\NexusQualification\\bu07-r1\\appdata",
+      "TEMP": "G:\\NexusQualification\\bu07-r1\\temp",
+      "TMP": "G:\\NexusQualification\\bu07-r1\\temp"
+    },
+    "first_installed_candidate_run": true,
+    "original_driver_evaluator_unchanged": true
+  },
+  "affected": {
+    "browser-capacity.log.command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bu07-r1\\\\artifact\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bu07-r1\\\\artifact\\\\retention-driver-f6f3da06.py',run_name='__main__')",
+        "--installed",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "capacity"
+      ],
+      "cwd": "G:\\NexusQualification\\bu07-r1\\artifact",
+      "timeout_s": 300,
+      "explicit_env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu07-r1\\appdata",
+        "TEMP": "G:\\NexusQualification\\bu07-r1\\temp",
+        "TMP": "G:\\NexusQualification\\bu07-r1\\temp"
+      }
+    },
+    "browser-ordinary.log.command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bu07-r1\\\\artifact\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bu07-r1\\\\artifact\\\\retention-driver-f6f3da06.py',run_name='__main__')",
+        "--installed",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "ordinary"
+      ],
+      "cwd": "G:\\NexusQualification\\bu07-r1\\artifact",
+      "timeout_s": 300,
+      "explicit_env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu07-r1\\appdata",
+        "TEMP": "G:\\NexusQualification\\bu07-r1\\temp",
+        "TMP": "G:\\NexusQualification\\bu07-r1\\temp"
+      }
+    },
+    "browser-uncertain.log.command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bu07-r1\\\\artifact\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bu07-r1\\\\artifact\\\\retention-driver-f6f3da06.py',run_name='__main__')",
+        "--installed",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\installed",
+        "--browser",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--case",
+        "uncertain"
+      ],
+      "cwd": "G:\\NexusQualification\\bu07-r1\\artifact",
+      "timeout_s": 300,
+      "explicit_env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu07-r1\\appdata",
+        "TEMP": "G:\\NexusQualification\\bu07-r1\\temp",
+        "TMP": "G:\\NexusQualification\\bu07-r1\\temp"
+      }
+    },
+    "source-collection.log.command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\scripts\\safe_pytest.py",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\tests\\test_management_batch_retention.py",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\tests\\test_management_batch_import_ui.py::test_batch_is_one_existing_import_task_with_explicit_native_multiple_choice",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\tests\\test_management_batch_import_ui.py::test_result_and_review_nodes_have_status_and_safe_text_creation",
+        "-o",
+        "addopts=",
+        "-o",
+        "cache_dir=G:\\NexusQualification\\bu07-r1\\cache",
+        "-p",
+        "scripts.egress_diagnostic_test_cleanup",
+        "--collect-only",
+        "-q"
+      ],
+      "cwd": "G:\\NexusQualification\\bu07-r1\\artifact",
+      "timeout_s": 300,
+      "explicit_env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu07-r1\\appdata",
+        "TEMP": "G:\\NexusQualification\\bu07-r1\\temp",
+        "TMP": "G:\\NexusQualification\\bu07-r1\\temp"
+      }
+    },
+    "source-execution.log.command.json": {
+      "argv": [
+        "F:/GitHub/nexus/.venv/Scripts/python.exe",
+        "-B",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\scripts\\safe_pytest.py",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\tests\\test_management_batch_retention.py",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\tests\\test_management_batch_import_ui.py::test_batch_is_one_existing_import_task_with_explicit_native_multiple_choice",
+        "G:\\NexusQualification\\bu07-r1\\artifact\\raw\\tests\\test_management_batch_import_ui.py::test_result_and_review_nodes_have_status_and_safe_text_creation",
+        "-o",
+        "addopts=",
+        "-o",
+        "cache_dir=G:\\NexusQualification\\bu07-r1\\cache",
+        "-p",
+        "scripts.egress_diagnostic_test_cleanup",
+        "-x",
+        "-v",
+        "-ra",
+        "--tb=short",
+        "--junitxml",
+        "G:\\NexusQualification\\bu07-r1\\source.xml"
+      ],
+      "cwd": "G:\\NexusQualification\\bu07-r1\\artifact",
+      "timeout_s": 300,
+      "explicit_env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bu07-r1\\appdata",
+        "TEMP": "G:\\NexusQualification\\bu07-r1\\temp",
+        "TMP": "G:\\NexusQualification\\bu07-r1\\temp"
+      }
+    }
+  },
+  "new_driver_overlay": {
+    "source_commit": "f6f3da0632ad39be609541b957fa02554a76a07d",
+    "path": "scripts/management_batch_retention_browser.py",
+    "private_copy": "G:\\NexusQualification\\bu07-r1\\artifact\\retention-driver-f6f3da06.py",
+    "sha256": "a32d749086df25aacbf833e4d9486f89d6db8e89209ef5c9bc6d7aee1dd2460b"
+  },
+  "original_driver": {
+    "private_copy": "G:\\NexusQualification\\bu07-r1\\artifact\\review_driver.py",
+    "sha256": "78d9be4d659bc8e5434913b62afd9aa3d1056241877a1c3163bd3a20d5022216",
+    "dependency_evaluator": "G:\\NexusQualification\\bu07-r1\\artifact\\evaluator.py",
+    "evaluator_sha256": "72a513d042e77466098a5afe4a082368a240b4da738d44a5ff72557b1267acfa",
+    "packet": "G:\\NexusQualification\\biui-ir1\\public-packet-v1"
+  },
+  "existing_interpreter": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+  "bytecode_off": true,
+  "source_and_artifacts_local_paths_immutable_no_overwrite": true,
+  "inherited_dependencies_not_content_sealed": true,
+  "replay_requires_fresh_owned_G_prefix_and_capacity_adapter_parent_gate": true
+}

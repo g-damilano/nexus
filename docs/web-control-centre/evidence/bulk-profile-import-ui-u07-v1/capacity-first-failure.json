@@ -1,0 +1,220 @@
+{
+  "status": "FAILED_CONJUNCTION_STOPPED_NO_REPAIR_OR_REPLAY",
+  "artifact": "G:\\NexusQualification\\bu07-r1\\appdata\\Temp\\opencode\\nexus-diagnostics-browser-2bbjta4o",
+  "private_log": "G:\\NexusQualification\\bu07-r1\\browser-capacity.log",
+  "actual_progress": {
+    "case": "capacity",
+    "facts": {
+      "observer_health": true,
+      "511_plus2_refused_before_reads_preserves_history": true,
+      "explicit_guard_refuses_513_even_with_disabled_flag_fixture_override": true,
+      "capacity_refusal_zero_HTTP_mutations": true,
+      "exact512_real_last_row_no_eviction": true,
+      "one_actual_import_at_boundary": true,
+      "full_capacity_refused_before_reads_keeps_old_fences": false
+    },
+    "http": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/components.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/nexus-mark.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/style.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tokens.css",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/profiles/batch",
+        "status": 200,
+        "ledger": {
+          "outcome": "completed",
+          "reasons": [],
+          "results": [
+            {
+              "index": 0,
+              "outcome": "accepted",
+              "reasons": [],
+              "profile": {
+                "endpoint_id": "North:at-limit",
+                "region": "North",
+                "status": "static_valid",
+                "connectivity": "unverified"
+              }
+            }
+          ],
+          "live_verification": "not_run",
+          "runtime_applied": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/configuration",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/service-control",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/icons.svg",
+        "status": 200
+      }
+    ],
+    "guard_at_observation": [],
+    "blocked_at_observation": 0,
+    "served_pre": {
+      "app.js": "7376246550068bb2a9f6fc6f0750bb024a1e4084d79034aace375eab7cc416ea",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    }
+  },
+  "failed_predicate": "window.__reads===1&&batchResultCount()===512&&document.getElementById('batch-submit').disabled&&batchAttempts[0].rows[0].outcome==='unconfirmed'&&!document.getElementById('batch-empty').hidden",
+  "validation_source_observation": "The final atom incorrectly REQUIRES the No batch submitted marker visible; frozen semantic oracle requires hidden while retained results exist",
+  "product_attribution": "NOT_ESTABLISHED: conjunction failed, atom values not separately captured; no further diagnostic/replay authorized",
+  "preserved_predicate_source_commit": "f6f3da0632ad39be609541b957fa02554a76a07d",
+  "predicate_correction": "NOT_DONE_PARENT_GATE_REQUIRED",
+  "served7_after": "NOT_OBTAINED",
+  "guard_final": "NOT_OBTAINED",
+  "page_errors_final": "NOT_OBTAINED",
+  "remaining_NOT_RUN": [
+    "no_extra_boundary_POST gate",
+    "capacity Close/reopen",
+    "capacity final draft/storage proof",
+    "capacity protected bytes final proof",
+    "capacity served7 AFTER/final runner guard"
+  ],
+  "other_original_failures": "Original independent U07; producer EOL/long-prefix failures and historical weak proofs remain unchanged"
+}

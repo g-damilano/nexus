@@ -1,0 +1,18 @@
+{
+  "source_commit": "760114b4b7e75da5bd4abfc78e12428887533d18",
+  "nodes": [
+    "tests/test_management_batch_retention.py::test_ordinary_disposal_drops_every_file_retry_but_retains_nonsecret_attempts",
+    "tests/test_management_batch_retention.py::test_full_existing_form_reset_still_clears_all_metadata_without_new_reset_feature",
+    "tests/test_management_batch_retention.py::test_complete_reviewed_count_capacity_guard_precedes_any_file_read_or_request",
+    "tests/test_management_batch_retention.py::test_retained_metadata_has_no_persistence_and_reselection_is_explained",
+    "tests/test_management_batch_import_ui.py::test_batch_is_one_existing_import_task_with_explicit_native_multiple_choice",
+    "tests/test_management_batch_import_ui.py::test_result_and_review_nodes_have_status_and_safe_text_creation"
+  ],
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "JUnit_seconds": "3.679",
+  "guard_events": [],
+  "private_XML": "G:\\NexusQualification\\bu07-r1\\source.xml",
+  "scope": "Four new source-only controls plus two affected existing structural tests, not full70/auth/session review"
+}

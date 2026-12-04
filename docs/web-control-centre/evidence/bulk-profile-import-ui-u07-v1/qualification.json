@@ -1,0 +1,30 @@
+{
+  "status": "U07_PRIMARY_PASS_SCOPED_CAPACITY_EVALUATOR_FAILURE_HOLD_STOPPED",
+  "base_owner": "0860f08ba57a5401f1d067457dbf6e5e09605c7b",
+  "packaged_source": "760114b4b7e75da5bd4abfc78e12428887533d18",
+  "supplemental_adapter": "f6f3da0632ad39be609541b957fa02554a76a07d",
+  "primary_original_driver_actual_facts": 21,
+  "primary_final_original_evaluator": "REACHED_PASS",
+  "ordinary_actual_facts": 19,
+  "uncertain_actual_facts": 19,
+  "source_tests": 6,
+  "capacity_observed_true": 6,
+  "capacity_failed_conjunction": 1,
+  "capacity_remaining": "NOT_RUN",
+  "no_new_production_edits_after_first_installed_run": true,
+  "no_replay_after_new_failure": true,
+  "original_independent_U07_failure_relabelled": false,
+  "all93_mirrors_wheel_installed_entries5_post_stable": true,
+  "completed_tasks_served7_prepost": 3,
+  "failed_capacity_served7_after": "NOT_OBTAINED",
+  "L03_independent_UI_human_integration": "HOLD",
+  "capacity_qualification": "HOLD_PARENT_VALIDATION_GATE",
+  "scope_exclusions": [
+    "No backend/full/70/37/141/482/131/1194 repeats",
+    "No auth/session/viewer transition/security probe",
+    "No native picker/wire loss/genuine zoom",
+    "No nativeDesktop/Docker/VPN/clipboard/live/release/deploy"
+  ],
+  "publication": "Authorized owner-only; remote readback after final docs commit; parent owns index/integration",
+  "private_root": "G:\\NexusQualification\\bu07-r1"
+}

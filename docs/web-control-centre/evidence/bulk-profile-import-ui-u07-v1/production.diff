@@ -1,0 +1,146 @@
+diff --git a/nexus/management/static/app.js b/nexus/management/static/app.js
+index 5e0dad21..f1c7d78a 100644
+--- a/nexus/management/static/app.js
++++ b/nexus/management/static/app.js
+@@ -224 +224 @@ function clearLibrarySecrets() {
+-  clearBatchImport();
++  disposeBatchInputs();
+@@ -1569,0 +1570,2 @@ const BATCH_MIB = 1024 * 1024;
++const MAX_BATCH_RESULT_ROWS = 512;
++const BATCH_CAPACITY_NOTICE = "Result history limit: 512 rows per authorized app lifetime. This batch cannot fit. Existing results and fences retained; no files read or request sent.";
+@@ -1655,0 +1658,6 @@ function batchLimit(files) {
++function batchResultCount() {
++  return batchAttempts.reduce((total, attempt) => total + attempt.rows.length, 0);
++}
++function batchHasCapacity(count) {
++  return count >= 1 && count <= 32 && batchResultCount() + count <= MAX_BATCH_RESULT_ROWS;
++}
+@@ -1656,0 +1665,2 @@ function updateBatchControls() {
++  const capacityBlocked = batchResultCount() >= MAX_BATCH_RESULT_ROWS
++    || (batchFiles.length > 0 && !batchHasCapacity(batchFiles.length));
+@@ -1659 +1669 @@ function updateBatchControls() {
+-  $("batch-blocker").textContent = fenced
++  $("batch-blocker").textContent = capacityBlocked ? BATCH_CAPACITY_NOTICE : fenced
+@@ -1665 +1675 @@ function updateBatchControls() {
+-  $("batch-submit").disabled = busy || fenced || !batchActive() || Boolean(batchLimit(batchFiles))
++  $("batch-submit").disabled = busy || capacityBlocked || fenced || !batchActive() || Boolean(batchLimit(batchFiles))
+@@ -1671 +1681 @@ function updateBatchControls() {
+-function clearBatchImport() {
++function disposeBatchInputs() {
+@@ -1673 +1683,4 @@ function clearBatchImport() {
+-  batchAttempts = [];
++  for (const attempt of batchAttempts) for (const row of attempt.rows) {
++    row.file = null;
++    row.retry = false;
++  }
+@@ -1677 +1689,0 @@ function clearBatchImport() {
+-  $("batch-results").replaceChildren();
+@@ -1679 +1690,0 @@ function clearBatchImport() {
+-  $("batch-empty").hidden = false;
+@@ -1684 +1695,8 @@ function clearBatchImport() {
+-  updateBatchControls();
++  renderBatchResults();
++}
++function clearBatchImport() {
++  // Full existing form reset is the authorization cleanup boundary. Ordinary
++  // navigation disposes raw inputs only; safe feedback/fences remain in memory.
++  disposeBatchInputs();
++  batchAttempts = [];
++  renderBatchResults();
+@@ -1748,0 +1767,2 @@ function renderBatchResults() {
++      } else if (!["accepted", "unconfirmed"].includes(row.outcome)) {
++        item.append(element("p", "No raw file retained in this result. Reselect the file for a new explicit reviewed intent if needed. Accepted and unconfirmed targets remain fenced.", "nx-muted"));
+@@ -1771,0 +1792 @@ $("import-batch-mode").addEventListener("click", () => {
++  renderBatchResults();
+@@ -1776 +1797 @@ $("import-single-mode").addEventListener("click", () => {
+-  clearBatchImport();
++  disposeBatchInputs();
+@@ -1817,0 +1839,4 @@ $("batch-submit").addEventListener("click", async () => {
++  if (!batchHasCapacity(batchFiles.length)) {
++    $("batch-blocker").textContent = BATCH_CAPACITY_NOTICE;
++    return;
++  }
+@@ -1820,0 +1846 @@ $("batch-submit").addEventListener("click", async () => {
++  let recorded = false;
+@@ -1852,0 +1879 @@ $("batch-submit").addEventListener("click", async () => {
++    recorded = true;
+@@ -1871 +1898 @@ $("batch-submit").addEventListener("click", async () => {
+-    if (sent) {
++    if (sent && !recorded) {
+@@ -1879 +1906,2 @@ $("batch-submit").addEventListener("click", async () => {
+-    } else $("batch-notice").textContent = "Local file could not be read. Nothing sent; choose files again.";
++    } else if (!sent) $("batch-notice").textContent = "Local file could not be read. Nothing sent; choose files again.";
++    else $("batch-notice").textContent = "Recorded results retained; display refresh failed. No import retry.";
+diff --git a/src/nexus/management/static/app.js b/src/nexus/management/static/app.js
+index 5e0dad21..f1c7d78a 100644
+--- a/src/nexus/management/static/app.js
++++ b/src/nexus/management/static/app.js
+@@ -224 +224 @@ function clearLibrarySecrets() {
+-  clearBatchImport();
++  disposeBatchInputs();
+@@ -1569,0 +1570,2 @@ const BATCH_MIB = 1024 * 1024;
++const MAX_BATCH_RESULT_ROWS = 512;
++const BATCH_CAPACITY_NOTICE = "Result history limit: 512 rows per authorized app lifetime. This batch cannot fit. Existing results and fences retained; no files read or request sent.";
+@@ -1655,0 +1658,6 @@ function batchLimit(files) {
++function batchResultCount() {
++  return batchAttempts.reduce((total, attempt) => total + attempt.rows.length, 0);
++}
++function batchHasCapacity(count) {
++  return count >= 1 && count <= 32 && batchResultCount() + count <= MAX_BATCH_RESULT_ROWS;
++}
+@@ -1656,0 +1665,2 @@ function updateBatchControls() {
++  const capacityBlocked = batchResultCount() >= MAX_BATCH_RESULT_ROWS
++    || (batchFiles.length > 0 && !batchHasCapacity(batchFiles.length));
+@@ -1659 +1669 @@ function updateBatchControls() {
+-  $("batch-blocker").textContent = fenced
++  $("batch-blocker").textContent = capacityBlocked ? BATCH_CAPACITY_NOTICE : fenced
+@@ -1665 +1675 @@ function updateBatchControls() {
+-  $("batch-submit").disabled = busy || fenced || !batchActive() || Boolean(batchLimit(batchFiles))
++  $("batch-submit").disabled = busy || capacityBlocked || fenced || !batchActive() || Boolean(batchLimit(batchFiles))
+@@ -1671 +1681 @@ function updateBatchControls() {
+-function clearBatchImport() {
++function disposeBatchInputs() {
+@@ -1673 +1683,4 @@ function clearBatchImport() {
+-  batchAttempts = [];
++  for (const attempt of batchAttempts) for (const row of attempt.rows) {
++    row.file = null;
++    row.retry = false;
++  }
+@@ -1677 +1689,0 @@ function clearBatchImport() {
+-  $("batch-results").replaceChildren();
+@@ -1679 +1690,0 @@ function clearBatchImport() {
+-  $("batch-empty").hidden = false;
+@@ -1684 +1695,8 @@ function clearBatchImport() {
+-  updateBatchControls();
++  renderBatchResults();
++}
++function clearBatchImport() {
++  // Full existing form reset is the authorization cleanup boundary. Ordinary
++  // navigation disposes raw inputs only; safe feedback/fences remain in memory.
++  disposeBatchInputs();
++  batchAttempts = [];
++  renderBatchResults();
+@@ -1748,0 +1767,2 @@ function renderBatchResults() {
++      } else if (!["accepted", "unconfirmed"].includes(row.outcome)) {
++        item.append(element("p", "No raw file retained in this result. Reselect the file for a new explicit reviewed intent if needed. Accepted and unconfirmed targets remain fenced.", "nx-muted"));
+@@ -1771,0 +1792 @@ $("import-batch-mode").addEventListener("click", () => {
++  renderBatchResults();
+@@ -1776 +1797 @@ $("import-single-mode").addEventListener("click", () => {
+-  clearBatchImport();
++  disposeBatchInputs();
+@@ -1817,0 +1839,4 @@ $("batch-submit").addEventListener("click", async () => {
++  if (!batchHasCapacity(batchFiles.length)) {
++    $("batch-blocker").textContent = BATCH_CAPACITY_NOTICE;
++    return;
++  }
+@@ -1820,0 +1846 @@ $("batch-submit").addEventListener("click", async () => {
++  let recorded = false;
+@@ -1852,0 +1879 @@ $("batch-submit").addEventListener("click", async () => {
++    recorded = true;
+@@ -1871 +1898 @@ $("batch-submit").addEventListener("click", async () => {
+-    if (sent) {
++    if (sent && !recorded) {
+@@ -1879 +1906,2 @@ $("batch-submit").addEventListener("click", async () => {
+-    } else $("batch-notice").textContent = "Local file could not be read. Nothing sent; choose files again.";
++    } else if (!sent) $("batch-notice").textContent = "Local file could not be read. Nothing sent; choose files again.";
++    else $("batch-notice").textContent = "Recorded results retained; display refresh failed. No import retry.";
