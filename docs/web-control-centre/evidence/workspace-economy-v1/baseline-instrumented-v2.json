@@ -1,0 +1,803 @@
+{
+  "status": "INSTRUMENTED_NO_CHANGE_63_CRITICAL_PASS_1_FOCUS_FAIL",
+  "driver_source": "4ccb0e78e145b687fdcaecbb6a1574fd4b6adf9f",
+  "cases": {
+    "port72": {
+      "case": "port72",
+      "baseline": true,
+      "critical": {
+        "editor_visible_unrelated_tasks_hidden": true,
+        "immutable_original_base": true,
+        "initial_members_exact": true,
+        "existing_identity_readonly": true,
+        "actual_saved_exact_port_identity_members": true,
+        "save_returns_exact_origin_focus": true,
+        "one_actual_current_CAS_exact_scope_desired_only": true,
+        "unrelated_configuration_preserved": true,
+        "no_runtime_control_or_event_reads": true,
+        "no_secrets_in_visible_text_storage_URL": true,
+        "no_false_live_readiness": true,
+        "actual_unauthorized_configuration_read_denied": true,
+        "focused_target_visible_not_occluded": true,
+        "names_44px_no_page_overflow": true
+      },
+      "economy": {
+        "no_inactive_search_counts": false,
+        "no_zero_problem_counts": false,
+        "one_optional_scope": false,
+        "review_save_access": true
+      },
+      "observations": {
+        "no_inactive_search_counts": false,
+        "no_zero_problem_counts": false,
+        "one_optional_scope": false,
+        "review_save_access": true,
+        "selected_count_visible": true,
+        "visible_count_characters": 428,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "active_target": "port"
+      },
+      "review_navigation": {
+        "present": false,
+        "tested": false
+      },
+      "requests": [
+        {
+          "path": "/api/services",
+          "method": "PUT",
+          "status": 200
+        },
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "private_output": "nexus-diagnostics-browser-2iif248h",
+      "geometry": {
+        "port72-completed-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 144
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "focus": "BUTTON",
+          "focus_rect": {
+            "top": 595.59375,
+            "bottom": 639.59375,
+            "left": 193.5,
+            "right": 310.3125,
+            "width": 116.8125,
+            "height": 44
+          },
+          "save_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "selected_count_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 0,
+            "total": 0
+          },
+          "native_activations": [
+            "button[data-service-id=\"browser-service\"]",
+            "#save"
+          ]
+        },
+        "port72-port-edited-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 752
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "focus": "port",
+          "focus_rect": {
+            "top": 620.296875,
+            "bottom": 664.296875,
+            "left": 393.5,
+            "right": 1031.5,
+            "width": 638,
+            "height": 44
+          },
+          "save_rect": {
+            "top": 811.296875,
+            "bottom": 855.296875,
+            "left": 393.5,
+            "right": 538.65625,
+            "width": 145.15625,
+            "height": 44
+          },
+          "selected_count_rect": {
+            "top": 323.296875,
+            "bottom": 347.296875,
+            "left": 406.5,
+            "right": 1018.5,
+            "width": 612,
+            "height": 24
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 373,
+            "total": 373
+          },
+          "native_activations": [
+            "button[data-service-id=\"browser-service\"]"
+          ]
+        }
+      },
+      "artifact_sha256": {
+        "economy-facts.json": "4a4eb6f91bcf9e243efde7d6d4c1f89440e12ceebafeebd65853f0427da6b0cc",
+        "port72-completed.png": "3df100e5c1a7747888a2a6f011d144060a5d8db4b2dc4f4bb3715768e63b5a8f",
+        "port72-port-edited.png": "969a45dc770fd639d9c95f2d5db2ba7d353aa4cfbf89f1e18798e65b127c0fb5",
+        "served7.json": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa"
+      }
+    },
+    "select72": {
+      "case": "select72",
+      "baseline": true,
+      "critical": {
+        "editor_visible_unrelated_tasks_hidden": true,
+        "immutable_original_base": true,
+        "searched_location_selects_entire_hidden_scope": true,
+        "partial_group_is_native_indeterminate": true,
+        "mixed_exact_subset_no_search_widening": true,
+        "selected_blocked_retained": true,
+        "fresh_blocked_problem_visible_and_save_blocked": true,
+        "restore_never_substitutes_members": true,
+        "actual_saved_exact_subset_identity": true,
+        "one_actual_current_CAS_exact_scope_desired_only": true,
+        "unrelated_configuration_preserved": true,
+        "no_runtime_control_or_event_reads": true,
+        "no_secrets_in_visible_text_storage_URL": true,
+        "no_false_live_readiness": true,
+        "actual_unauthorized_configuration_read_denied": true,
+        "focused_target_visible_not_occluded": true,
+        "names_44px_no_page_overflow": true
+      },
+      "economy": {
+        "no_inactive_search_counts": false,
+        "no_zero_problem_counts": false,
+        "one_optional_scope": false,
+        "review_save_access": false,
+        "selected_count_visible": true
+      },
+      "observations": {
+        "no_inactive_search_counts": false,
+        "no_zero_problem_counts": false,
+        "one_optional_scope": false,
+        "review_save_access": false,
+        "selected_count_visible": true,
+        "visible_count_characters": 429,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "active_target": "endpoint:DE-Frankfurt:server-069"
+      },
+      "review_navigation": {
+        "present": false,
+        "tested": false
+      },
+      "requests": [
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/services",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "private_output": "nexus-diagnostics-browser-iukm_cx2",
+      "geometry": {
+        "select72-completed-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 144
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "focus": "BUTTON",
+          "focus_rect": {
+            "top": 595.59375,
+            "bottom": 639.59375,
+            "left": 737.5,
+            "right": 854.3125,
+            "width": 116.8125,
+            "height": 44
+          },
+          "save_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "selected_count_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 0,
+            "total": 0
+          },
+          "native_activations": [
+            "#add-service",
+            "input[data-selection-key=\"region:DE-Frankfurt\"]",
+            "button[data-selection-key=\"expand:DE-Frankfurt\"]",
+            "input[data-selection-key=\"endpoint:DE-Frankfurt:server-003\"]",
+            "input[data-selection-key=\"endpoint:NL-Amsterdam:server-001\"]",
+            "#refresh",
+            "#refresh",
+            "#save"
+          ]
+        },
+        "select72-selection-complete-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 2217
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "focus": "endpoint:DE-Frankfurt:server-069",
+          "focus_rect": {
+            "top": 439.953125,
+            "bottom": 459.953125,
+            "left": 417.5,
+            "right": 437.5,
+            "width": 20,
+            "height": 20
+          },
+          "save_rect": {
+            "top": 1280.546875,
+            "bottom": 1324.546875,
+            "left": 393.5,
+            "right": 538.65625,
+            "width": 145.15625,
+            "height": 44
+          },
+          "selected_count_rect": {
+            "top": 792.546875,
+            "bottom": 816.546875,
+            "left": 406.5,
+            "right": 1018.5,
+            "width": 612,
+            "height": 24
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 2307,
+            "total": 2307
+          },
+          "native_activations": [
+            "#add-service",
+            "input[data-selection-key=\"region:DE-Frankfurt\"]",
+            "button[data-selection-key=\"expand:DE-Frankfurt\"]",
+            "input[data-selection-key=\"endpoint:DE-Frankfurt:server-003\"]",
+            "input[data-selection-key=\"endpoint:NL-Amsterdam:server-001\"]",
+            "#refresh",
+            "#refresh"
+          ]
+        }
+      },
+      "artifact_sha256": {
+        "economy-facts.json": "50cb855bf5e78ec3f770bb829f2c1e7fcc93d7a0122ec02091b5bf84a6793e98",
+        "select72-completed.png": "e7f6a4dce929f7f284cb36816ea0912caa1e1f2d2ad323559a4b6ec0008914fa",
+        "select72-selection-complete.png": "62e8ae91bb73c1eee117d2d3ed32eabf4edc4393a5adf02e8afd70e5998dc1c1",
+        "served7.json": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa"
+      }
+    },
+    "select216": {
+      "case": "select216",
+      "baseline": true,
+      "critical": {
+        "editor_visible_unrelated_tasks_hidden": true,
+        "immutable_original_base": true,
+        "searched_location_selects_entire_hidden_scope": true,
+        "partial_group_is_native_indeterminate": true,
+        "mixed_exact_subset_no_search_widening": true,
+        "selected_blocked_retained": true,
+        "fresh_blocked_problem_visible_and_save_blocked": true,
+        "restore_never_substitutes_members": true,
+        "actual_saved_exact_subset_identity": true,
+        "one_actual_current_CAS_exact_scope_desired_only": true,
+        "unrelated_configuration_preserved": true,
+        "no_runtime_control_or_event_reads": true,
+        "no_secrets_in_visible_text_storage_URL": true,
+        "no_false_live_readiness": true,
+        "actual_unauthorized_configuration_read_denied": true,
+        "focused_target_visible_not_occluded": true,
+        "names_44px_no_page_overflow": true
+      },
+      "economy": {
+        "no_inactive_search_counts": false,
+        "no_zero_problem_counts": false,
+        "one_optional_scope": false,
+        "review_save_access": false,
+        "selected_count_visible": false
+      },
+      "observations": {
+        "no_inactive_search_counts": false,
+        "no_zero_problem_counts": false,
+        "one_optional_scope": false,
+        "review_save_access": false,
+        "selected_count_visible": false,
+        "visible_count_characters": 429,
+        "viewport": {
+          "width": 320,
+          "height": 800
+        },
+        "active_target": "endpoint:DE-Frankfurt:server-213"
+      },
+      "review_navigation": {
+        "present": false,
+        "tested": false
+      },
+      "requests": [
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/services",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "path": "/api/inventory",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/configuration",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/status",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/service-control",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/accounts",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "private_output": "nexus-diagnostics-browser-_z9xpehp",
+      "geometry": {
+        "select216-completed-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 1459
+          },
+          "viewport": {
+            "width": 320,
+            "height": 800
+          },
+          "focus": "BUTTON",
+          "focus_rect": {
+            "top": 337.265625,
+            "bottom": 381.265625,
+            "left": 33,
+            "right": 149.8125,
+            "width": 116.8125,
+            "height": 44
+          },
+          "save_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "selected_count_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 0,
+            "total": 0
+          },
+          "native_activations": [
+            "#add-service",
+            "input[data-selection-key=\"region:DE-Frankfurt\"]",
+            "button[data-selection-key=\"expand:DE-Frankfurt\"]",
+            "input[data-selection-key=\"endpoint:DE-Frankfurt:server-003\"]",
+            "input[data-selection-key=\"endpoint:NL-Amsterdam:server-001\"]",
+            "#refresh",
+            "#refresh",
+            "#save"
+          ]
+        },
+        "select216-selection-complete-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 8164
+          },
+          "viewport": {
+            "width": 320,
+            "height": 800
+          },
+          "focus": "endpoint:DE-Frankfurt:server-213",
+          "focus_rect": {
+            "top": 389.609375,
+            "bottom": 409.609375,
+            "left": 45,
+            "right": 65,
+            "width": 20,
+            "height": 20
+          },
+          "save_rect": {
+            "top": 1539.796875,
+            "bottom": 1583.796875,
+            "left": 33,
+            "right": 178.15625,
+            "width": 145.15625,
+            "height": 44
+          },
+          "selected_count_rect": {
+            "top": 925.796875,
+            "bottom": 949.796875,
+            "left": 46,
+            "right": 259,
+            "width": 213,
+            "height": 24
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 7980,
+            "total": 7980
+          },
+          "native_activations": [
+            "#add-service",
+            "input[data-selection-key=\"region:DE-Frankfurt\"]",
+            "button[data-selection-key=\"expand:DE-Frankfurt\"]",
+            "input[data-selection-key=\"endpoint:DE-Frankfurt:server-003\"]",
+            "input[data-selection-key=\"endpoint:NL-Amsterdam:server-001\"]",
+            "#refresh",
+            "#refresh"
+          ]
+        }
+      },
+      "artifact_sha256": {
+        "economy-facts.json": "b4e73c2c7f74372ca593a7052fce3cfdc0e521588ba3b591f48e37e014b45d86",
+        "select216-completed.png": "e445d79b4fbd98149b84603c78e8fd53f705907577e7f42235b0f6f3cc2c3358",
+        "select216-selection-complete.png": "12c9e7eba11958e9e35516bef359e0e264016782ab61feb4d967a80979d35a95",
+        "served7.json": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa"
+      }
+    },
+    "accounts72": {
+      "case": "accounts72",
+      "baseline": true,
+      "critical": {
+        "editor_visible_unrelated_tasks_hidden": true,
+        "immutable_original_base": true,
+        "explicit_context_fields_locked_before_review": true,
+        "explicit_use_only_exact_target": true,
+        "Back_is_library_overview_not_Close": true,
+        "Back_clears_new_secrets": true,
+        "Close_returns_exact_editor_focus": true,
+        "same_B_D_objects_values_members_revision": true,
+        "zero_writes_from_context_navigation": true,
+        "unrelated_configuration_preserved": true,
+        "no_runtime_control_or_event_reads": true,
+        "no_secrets_in_visible_text_storage_URL": true,
+        "no_false_live_readiness": true,
+        "actual_unauthorized_configuration_read_denied": true,
+        "focused_target_visible_not_occluded": false,
+        "names_44px_no_page_overflow": true
+      },
+      "economy": {
+        "no_unrelated_import_help": false,
+        "concise_context_selection": false
+      },
+      "observations": {},
+      "review_navigation": {
+        "present": false,
+        "tested": false
+      },
+      "requests": [],
+      "private_output": "nexus-diagnostics-browser-fd0b8xpo",
+      "geometry": {
+        "accounts72-completed-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 0
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "focus": "endpoint-account:UK-London:server-071",
+          "focus_rect": {
+            "top": 867.890625,
+            "bottom": 911.890625,
+            "left": 417.5,
+            "right": 1031.5,
+            "width": 614,
+            "height": 44
+          },
+          "save_rect": {
+            "top": 1441.890625,
+            "bottom": 1485.890625,
+            "left": 393.5,
+            "right": 538.65625,
+            "width": 145.15625,
+            "height": 44
+          },
+          "selected_count_rect": {
+            "top": 953.890625,
+            "bottom": 977.890625,
+            "left": 406.5,
+            "right": 1018.5,
+            "width": 612,
+            "height": 24
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 252,
+            "total": 252
+          },
+          "native_activations": [
+            "button[data-service-id=\"browser-service\"]",
+            "#editor-library",
+            "#library-accounts",
+            "#account-endpoints input[data-endpoint-id=\"DE-Frankfurt:server-000-long-identity\"]",
+            "#library-close",
+            "button[data-selection-key=\"endpoint-account:UK-London:server-071\"]",
+            "#account-use-context",
+            "#library-overview",
+            "#library-close"
+          ]
+        },
+        "accounts72-context-before-review-geometry.json": {
+          "scroll": {
+            "x": 0,
+            "y": 0
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "focus": "account-use-context",
+          "focus_rect": {
+            "top": 832.515625,
+            "bottom": 876.515625,
+            "left": 387.5,
+            "right": 1040.5,
+            "width": 653,
+            "height": 44
+          },
+          "save_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "selected_count_rect": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "height": 0
+          },
+          "inventory_scroll": {
+            "top": 0,
+            "height": 0,
+            "total": 0
+          },
+          "native_activations": [
+            "button[data-service-id=\"browser-service\"]",
+            "#editor-library",
+            "#library-accounts",
+            "#account-endpoints input[data-endpoint-id=\"DE-Frankfurt:server-000-long-identity\"]",
+            "#library-close",
+            "button[data-selection-key=\"endpoint-account:UK-London:server-071\"]"
+          ]
+        }
+      },
+      "artifact_sha256": {
+        "accounts72-completed.png": "82191d8a26e322b8008e4ba3daf216cbc811408e9faedbf18c5730618e505e6b",
+        "accounts72-context-before-review.png": "316d2ecd08502d36f8cee1f052b7a0625d4912a28b9f5e00e43bdbe86ffed9a6",
+        "economy-facts.json": "8d99f775687477a8c3676e148c4056684caf6eb98aab76a21cf10275422ef4b7",
+        "served7.json": "5777a184d485834e9b6bba480b2314afea5e640e68e2705d481466866aed27aa"
+      }
+    }
+  },
+  "baseline_custody_pre_post_identical": true,
+  "inherited_viewer_qualification": "HOLD_UNACCEPTED_PROTOTYPE",
+  "environment": {
+    "python": "3.12.10",
+    "aiohttp": "3.14.5",
+    "pytest": "9.2.0"
+  },
+  "limits": [
+    "Same original task/cohort; instrumentation strengthens stage44/served7 evidence",
+    "No candidate or human acceptance from baseline task completion",
+    "Genuine200 untested after first zoom guard-negative timeout; no retry"
+  ]
+}
