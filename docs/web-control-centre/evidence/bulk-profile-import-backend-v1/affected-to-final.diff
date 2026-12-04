@@ -1,0 +1,28 @@
+--- a/tests/test_management_profile_batch.py
++++ b/tests/test_management_profile_batch.py
+@@ -245,0 +246,25 @@
++@pytest.mark.parametrize("delta,reason,decode_calls", [
++    (-4, "profile_too_large", 1), (0, "profile_too_large", 1),
++    (4, "batch_too_large", 0),
++])
++def test_encoded_aggregate_exact_edge_precedes_decode(tmp_path, monkeypatch, delta, reason, decode_calls):
++    state = prepare_state(tmp_path)
++    browser = Requests(state)
++    writer = Mock(side_effect=AssertionError("no import"))
++    decoder = Mock(wraps=library.base64.b64decode)
++    monkeypatch.setattr(library.ProfileLibrary, "import_profile", writer)
++    monkeypatch.setattr(library.base64, "b64decode", decoder)
++    tail = library._BATCH_ENCODED_TOTAL + delta - 2 * server.MAX_PROFILE_BASE64
++    entries = [upload(content_base64="A" * server.MAX_PROFILE_BASE64)] * 2 + [
++        upload(content_base64="A" * tail)]
++
++    async def scenario():
++        await browser.login(state)
++        rejected(await browser.request("POST", ROUTE, {"files": entries}), 413, reason)
++        writer.assert_not_called()
++        assert decoder.call_count == decode_calls
++        # At/below encoded total passes that gate, then the real decoded item
++        # limit refuses these bytes. Above total rejects before any decode.
++    asyncio.run(scenario())
++
++
