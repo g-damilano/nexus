@@ -221,7 +221,7 @@ function clearLibrarySecrets() {
   $("account-username").value = "";
   $("account-password").value = "";
   $("import-file").value = "";
-  clearBatchImport();
+  disposeBatchInputs();
 }
 function renderLibraryTask() {
   $("library-actions").hidden = libraryTask !== "overview";
@@ -1567,6 +1567,8 @@ $("endpoint-search").addEventListener("input", renderEndpoints);
 // Batch state is confined to the existing Import task. No inventory-based
 // reconciliation, automatic retries, or second service/account writer.
 const BATCH_MIB = 1024 * 1024;
+const MAX_BATCH_RESULT_ROWS = 512;
+const BATCH_CAPACITY_NOTICE = "Result history limit: 512 rows per authorized app lifetime. This batch cannot fit. Existing results and fences retained; no files read or request sent.";
 const BATCH_REASONS = new Set([
   "invalid_region", "invalid_filename", "content_must_be_bytes", "profile_too_large",
   "invalid_expected_sha256", "profile_exists", "replacement_target_missing",
@@ -1653,35 +1655,51 @@ function batchLimit(files) {
   if (files.reduce((total, row) => total + row.file.size, 0) > 2 * BATCH_MIB) return "The selected files exceed 2 MiB total.";
   return "";
 }
+function batchResultCount() {
+  return batchAttempts.reduce((total, attempt) => total + attempt.rows.length, 0);
+}
+function batchHasCapacity(count) {
+  return count >= 1 && count <= 32 && batchResultCount() + count <= MAX_BATCH_RESULT_ROWS;
+}
 function updateBatchControls() {
+  const capacityBlocked = batchResultCount() >= MAX_BATCH_RESULT_ROWS
+    || (batchFiles.length > 0 && !batchHasCapacity(batchFiles.length));
   const fenced = batchFiles.some((file) => batchAttempts.some((attempt) => attempt.rows.some((row) =>
     ["accepted", "unconfirmed"].includes(row.outcome) && row.region === file.region && row.filename === file.filename)));
-  $("batch-blocker").textContent = fenced
+  $("batch-blocker").textContent = capacityBlocked ? BATCH_CAPACITY_NOTICE : fenced
     ? "Previously accepted or unconfirmed targets are fenced. Do not resend them."
     : batchFiles.some((row) => !row.region.trim()) ? "Enter a location for every reviewed file." : "";
   $("import-fields").disabled = busy || batchMode;
   $("batch-fields").disabled = busy;
   for (const id of ["import-single-mode", "import-batch-mode", "batch-refresh"]) $(id).disabled = busy;
-  $("batch-submit").disabled = busy || fenced || !batchActive() || Boolean(batchLimit(batchFiles))
+  $("batch-submit").disabled = busy || capacityBlocked || fenced || !batchActive() || Boolean(batchLimit(batchFiles))
     || batchFiles.some((row) => !row.region.trim());
   $("batch-remaining").disabled = busy || !batchActive()
     || !batchAttempts.some((attempt) => attempt.rows.some((row) => row.retry && row.file));
   $("batch-results").querySelectorAll("button,input").forEach((node) => { node.disabled = busy; });
 }
-function clearBatchImport() {
+function disposeBatchInputs() {
   batchFiles = [];
-  batchAttempts = [];
+  for (const attempt of batchAttempts) for (const row of attempt.rows) {
+    row.file = null;
+    row.retry = false;
+  }
   batchMode = false;
   $("batch-files").value = "";
   $("batch-review").replaceChildren();
-  $("batch-results").replaceChildren();
   $("batch-notice").textContent = "No files chosen.";
-  $("batch-empty").hidden = false;
   $("batch-import").hidden = true;
   $("import-fields").hidden = false;
   $("import-single-mode").setAttribute("aria-pressed", "true");
   $("import-batch-mode").setAttribute("aria-pressed", "false");
-  updateBatchControls();
+  renderBatchResults();
+}
+function clearBatchImport() {
+  // Full existing form reset is the authorization cleanup boundary. Ordinary
+  // navigation disposes raw inputs only; safe feedback/fences remain in memory.
+  disposeBatchInputs();
+  batchAttempts = [];
+  renderBatchResults();
 }
 function renderBatchReview() {
   $("batch-review").replaceChildren();
@@ -1746,6 +1764,8 @@ function renderBatchResults() {
         input.addEventListener("change", () => { row.retry = input.checked; updateBatchControls(); });
         label.append(input, document.createTextNode("Select this definite nonwrite / not-attempted file for a new reviewed intent"));
         item.append(label);
+      } else if (!["accepted", "unconfirmed"].includes(row.outcome)) {
+        item.append(element("p", "No raw file retained in this result. Reselect the file for a new explicit reviewed intent if needed. Accepted and unconfirmed targets remain fenced.", "nx-muted"));
       }
       if (row.outcome === "accepted" && row.profile?.credential_requirement === "managed_account") {
         const action = button(`Set up account for ${row.profile.endpoint_id}`,
@@ -1769,11 +1789,12 @@ $("import-batch-mode").addEventListener("click", () => {
   $("import-single-mode").setAttribute("aria-pressed", "false");
   $("import-batch-mode").setAttribute("aria-pressed", "true");
   renderBatchReview();
+  renderBatchResults();
   $("batch-files").focus();
 });
 $("import-single-mode").addEventListener("click", () => {
   if (busy) return;
-  clearBatchImport();
+  disposeBatchInputs();
   $("import-region").focus();
 });
 $("batch-files").addEventListener("change", () => {
@@ -1815,9 +1836,14 @@ $("batch-refresh").addEventListener("click", async () => {
 });
 $("batch-submit").addEventListener("click", async () => {
   if (busy || !batchActive() || $("batch-submit").disabled) return;
+  if (!batchHasCapacity(batchFiles.length)) {
+    $("batch-blocker").textContent = BATCH_CAPACITY_NOTICE;
+    return;
+  }
   const reviewed = batchFiles.map((row) => ({...row}));
   setBusy(true);
   let sent = false;
+  let recorded = false;
   try {
     const files = [];
     for (const row of reviewed) {
@@ -1850,6 +1876,7 @@ $("batch-submit").addEventListener("click", async () => {
         file: ["accepted", "unconfirmed"].includes(result.outcome) ? null : input.file};
     });
     batchAttempts.push({rows});
+    recorded = true;
     batchFiles = [];
     renderBatchReview();
     renderBatchResults();
@@ -1868,7 +1895,7 @@ $("batch-submit").addEventListener("click", async () => {
     }
   } catch (_) {
     if (!session) return;
-    if (sent) {
+    if (sent && !recorded) {
       batchAttempts.push({rows: reviewed.map((row) => ({...row, file: null, retry: false,
         outcome: "unconfirmed", reasons: ["profile_import_unconfirmed"], profile: null}))});
       batchFiles = [];
@@ -1876,7 +1903,8 @@ $("batch-submit").addEventListener("click", async () => {
       renderBatchResults();
       $("batch-notice").textContent = "Import response lost or unreadable. Files may have been written. All rows fenced; no automatic retry.";
       $("batch-results-title").focus();
-    } else $("batch-notice").textContent = "Local file could not be read. Nothing sent; choose files again.";
+    } else if (!sent) $("batch-notice").textContent = "Local file could not be read. Nothing sent; choose files again.";
+    else $("batch-notice").textContent = "Recorded results retained; display refresh failed. No import retry.";
   } finally { setBusy(false); }
 });
 function showImportResult(text, error = false) {

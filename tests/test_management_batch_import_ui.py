@@ -50,7 +50,9 @@ def test_result_and_review_nodes_have_status_and_safe_text_creation():
     batch = source.split("// Batch state is confined", 1)[1].split("function showImportResult", 1)[0]
     assert "innerHTML" not in batch
     assert '$("import-form").addEventListener("reset", clearBatchImport)' in batch
-    assert "clearBatchImport();" in source.split("function clearLibrarySecrets()", 1)[1].split("function renderLibraryTask", 1)[0]
+    # U07: secret disposal must not erase the safe result/fence ledger.
+    cleanup = source.split("function clearLibrarySecrets()", 1)[1].split("function renderLibraryTask", 1)[0]
+    assert "disposeBatchInputs();" in cleanup and "clearBatchImport();" not in cleanup
 
 
 def test_strict_evaluator_positive():
