@@ -39,7 +39,16 @@
     "outer_loguru_diagnostics": 0, "outer_closed_stream_markers": 0,
     "scope": "Producer installed replay, not independent execution or release"
   },
-  "independent_review": "PENDING",
-  "publication": "PENDING",
+  "independent_review": {
+    "source_candidate": "53fcfea39a4953cbf98b43292bbf8376eb63a45a",
+    "passed": 6, "seconds": 7.17, "guard_events": [],
+    "source_outcome": "PASS_SCOPED",
+    "disposition_candidate": "712bdd1e93a7f837b86e975818c3fa85a752e7cd",
+    "final_recommendation": "ACCEPT_SCOPED",
+    "shipping": "Producer-qualified; independently evidence-reviewed, not independently replayed",
+    "source_packet_sha256": "f79aebc6dd78ebc0134d92986254e1c2e25b9cdeb9d89ece54158db40b0ca04f",
+    "final_packet_sha256": "cbc6ab04c252209284080226bb435b2fd3080d923052eb12e8c98bced23af44c"
+  },
+  "publication": "Closure requires external exact remote readback and README-only index",
   "cost_active_wait_tokens_provider": "UNKNOWN"
 }

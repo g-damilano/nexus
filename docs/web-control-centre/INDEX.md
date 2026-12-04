@@ -1,10 +1,18 @@
 # Recoverable development index
 
-**LOG-R PASS_SCOPED; exact remote publication/readback required:**
+**LOG-A authenticated runtime-log caller PASS_SCOPED:**
+[fixed64 protected snapshot, affected38 source cases, independent source6,
+installed caller1 and retained custody failure](runtime-log-api-receipt-v1.md).
+Independent source passed; installed producer evidence independently reviewed,
+not independently replayed. Closure requires exact remote readback and README
+discovery. Borrowed source only; no default attachment, viewer or handoff work.
+
+**LOG-R published PASS_SCOPED at0353059a:**
 [bounded runtime retry source, installed fixture recovery and retained failures](runtime-log-source-integrated-20261204.md).
 Independent source14 passes; producer isolated shipping is independently
-evidence-reviewed, not independently replayed. No default attachment, API or
-viewer delivery; full D02 remains open.
+evidence-reviewed, not independently replayed. No default attachment or viewer
+delivery; LOG-A separately qualifies an optional authenticated caller. Full D02
+remains open.
 
 **DEP-B source-free current candidate PASS_SCOPED:**
 [integrated artifact, protected-browser evidence and independent raw-LF guard review](compose-artifact-integrated-20261204.md).

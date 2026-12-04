@@ -2,7 +2,7 @@
 
 2026-12-04. Input `0353059a00f8988bafe689def971bca686988673`.
 [Frozen contract](runtime-log-api-contract-v1.md).
-**Producer PASS_SCOPED; independent review/publication pending.**
+**PASS_SCOPED; closure requires exact remote readback and README-only index.**
 
 ## Implementation
 
@@ -153,3 +153,45 @@ failures, populations and hashes without raw synthetic logger output. Independen
 source review is running against53fcfea3; later test/recipe/evidence additions
 must not be misrepresented as independently replayed until reviewed. Production
 bytes have not changed since that source candidate.
+
+## Independent source review
+
+At exact53fcfea3, independent reviewer executed **6 selected cases/7.17s**,
+guard[], Loguru/closed-stream markers0: unconfigured unavailable, ordinary source
+failure, exact class, actual retry-to-API, plus unauthorized and query refusals.
+Verified exact94 mirror set, sole changed server, unchanged protection middleware
+and qualified LOG-R. Source **PASS_SCOPED**; original review's shipping PENDING
+is retained as its historical scope, not silently promoted.
+
+[Independent source review](evidence/loga-independent-source-v1/REVIEW.md);
+packet SHA256
+`f79aebc6dd78ebc0134d92986254e1c2e25b9cdeb9d89ece54158db40b0ca04f`.
+Coordinator verified and retained all10 manifest payloads byte-for-byte.
+Final evidence-only disposition below reviews712bdd1e, which changes no
+production bytes and adds the genuine-cookie case, installed recipe and results.
+
+## Final independent disposition and publication contract
+
+[Final independent addendum](evidence/loga-independent-disposition-v2/ADDENDUM.md)
+recommends **ACCEPT_SCOPED**: independently qualified source plus producer-
+qualified installed shipping, independently evidence-reviewed, NOT independently
+replayed shipping. It verified exact four-file712bdd1e diff, unchanged production
+and original assertions, genuine-cookie negative, fixed test counts and installed
+recipe. No new execution in the addendum. Packet SHA256:
+`cbc6ab04c252209284080226bb435b2fd3080d923052eb12e8c98bced23af44c`.
+Coordinator verified and retained all10 payloads, separate from the earlier
+source-PASS packet; historical failure and shipping-pending scope stay intact.
+
+Coordinator accepts only the frozen LOG-A caller contract. Runtime-log source
+ownership/startup still belongs to an explicit embedder; normal CLI/default
+application has no source and truthfully returns503. No ordinary viewer or full
+D02 delivery is inferred. API reads cannot attach/detach logging, choose sources,
+control runtime or serve arbitrary raw log files. No backend health/liveness or
+universal-secret-recognition claim.
+
+One coherent remote publication includes source/tests/receipt and independent
+packets on feature/integration refs, owner source at712bdd1e, then exact commit/
+tree/parent/blob readback and README-only main discovery. External readback is the
+G16 closure evidence; until it succeeds custody remains pending. This checkpoint
+does not close whole-product G17/native authority or integrated final acceptance.
+No runtime main merge, release, real provisioning or live VPN operation.

@@ -1,0 +1,50 @@
+{
+  "owner": "712bdd1e93a7f837b86e975818c3fa85a752e7cd",
+  "direct_parent": "53fcfea39a4953cbf98b43292bbf8376eb63a45a",
+  "exact_diff": [
+    "A\tdocs/web-control-centre/evidence/runtime-log-api-v1/installed-replay.py",
+    "A\tdocs/web-control-centre/evidence/runtime-log-api-v1/results.json",
+    "M\tdocs/web-control-centre/runtime-log-api-receipt-v1.md",
+    "M\ttests/test_runtime_log_api.py"
+  ],
+  "production_and_inventory_unchanged": true,
+  "unchanged_source_pins": {
+    "src/nexus/management/server.py": "a57acde5d997a4b3bc4fbc7e25d9b68176c54266f6d5cdc1f0e28cb11627abee",
+    "nexus/management/server.py": "a57acde5d997a4b3bc4fbc7e25d9b68176c54266f6d5cdc1f0e28cb11627abee",
+    "src/nexus/observability/runtime_logs.py": "883aa59568f9814450086876d67944e79484a0201054e776d7571db204c96230",
+    "scripts/safe_pytest.py": "7ae07b2f53bb6a2e5c73723cc38ae8eb75a1afca2ca5e1c1c99c0c625caadae0",
+    "scripts/egress_diagnostic_test_cleanup.py": "2f55b112eeb69cedec781302eae2f9302f7448d8ac421c36aa045be5055db3b1",
+    "docs/web-control-centre/evidence/runtime-log-api-v1/inventory-delta.json": "ece0f185c51bc3a5e346d53c04cdef723fd4678f52d4508eff435f1e99d88bb2"
+  },
+  "original_test_functions_ast_unchanged": true,
+  "sole_new_test_function": "test_valid_session_cookie_cannot_replace_explicit_header",
+  "old_test_sha256": "74cf3582a192e7ea751fc18abc5eb7734c8ce770f6e51932b68c184bc4e625a4",
+  "recovered_files": {
+    "docs/web-control-centre/evidence/runtime-log-api-v1/installed-replay.py": {
+      "sha256": "ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc",
+      "bytes": 5000,
+      "git_blob": "036cfa069639680db924405f9d3b0087061c528d"
+    },
+    "docs/web-control-centre/evidence/runtime-log-api-v1/results.json": {
+      "sha256": "1e2c66b154d5affd08a14c0e60bd9e89bb35ee372fefd85fb01f51f7c7fa9016",
+      "bytes": 2320,
+      "git_blob": "c66944cd886c583bcc1475563d8889c59eea4448"
+    },
+    "docs/web-control-centre/runtime-log-api-receipt-v1.md": {
+      "sha256": "4a1a9db7107b7d0aa571c53e0b76f203c07908aa7fb9fbfc74aee0fd1202ff54",
+      "bytes": 8740,
+      "git_blob": "cbb88694ea6c36c1f9c88fa2ae03ee43fdadbf48"
+    },
+    "tests/test_runtime_log_api.py": {
+      "sha256": "0be96e0ee2edea8dc03ee012947e2aa4b3e34f6e605913604bfedf08dae0bb88",
+      "bytes": 11181,
+      "git_blob": "0c7f67d35d76e81b674c9c84120dbc6cab4dbdef"
+    }
+  },
+  "prior_source_pass_zip": {
+    "path": "G:/NexusQualification/loga-independent-v1/loga-independent-v1-source-pass-shipping-pending.zip",
+    "sha256": "f79aebc6dd78ebc0134d92986254e1c2e25b9cdeb9d89ece54158db40b0ca04f",
+    "unchanged": true
+  },
+  "application_test_build_install_execution": "NONE"
+}

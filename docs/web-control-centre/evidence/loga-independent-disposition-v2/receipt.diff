@@ -1,0 +1,86 @@
+diff --git a/docs/web-control-centre/runtime-log-api-receipt-v1.md b/docs/web-control-centre/runtime-log-api-receipt-v1.md
+index 08201434..cbb88694 100644
+--- a/docs/web-control-centre/runtime-log-api-receipt-v1.md
++++ b/docs/web-control-centre/runtime-log-api-receipt-v1.md
+@@ -2,7 +2,7 @@
+ 
+ 2026-12-04. Input `0353059a00f8988bafe689def971bca686988673`.
+ [Frozen contract](runtime-log-api-contract-v1.md).
+-**Local candidate; qualification/publication pending.**
++**Producer PASS_SCOPED; independent review/publication pending.**
+ 
+ ## Implementation
+ 
+@@ -24,6 +24,8 @@ not arbitrary plugins or cryptographic producer identity.
+ 
+ Supported F:Python3.12 interpreter, real Loguru preload, original safe_pytest and
+ egress_diagnostic_test_cleanup; G:-owned LOCALAPPDATA/TEMP/cache, bytecode off.
++Dependency readback: Python3.12.10, aiohttp3.14.5, Loguru0.8.0, pytest9.2.0,
++pytest-asyncio1.5.0, cryptography51.0.0, httptools0.9.0.
+ Baseline at unchanged input: **4 passed/7.24s**, guard[]:
+ three existing management tests (public/protected shell, login/logout,
+ origin/CSRF/query) and existing event-read/no-feedback test.
+@@ -91,3 +93,63 @@ One installed caller seam and independent review remain pending, then coherent
+ publication/readback/README-only index. Full D02/viewer, default source startup,
+ ordinary handoff/installation, publisher/acquisition, lifecycle, broader
+ accessibility/security, final regression/end-to-end/human/live remain separate.
++
++## Custody recovery and completed source population
++
++Frozen source candidate `53fcfea39a4953cbf98b43292bbf8376eb63a45a`.
++Fresh detached worktree `G:/NexusQualification/runtime-log-api-qualification-v1`
++contains the exact committed package/tests without the retained worktree's ignored
++artifact. Only closure and original unrun event-read suffix replayed:
++**2 passed/8.46s, guard[]**. Exact94 inventory/hash/mirror assertion passed
++unchanged. Original bytecode file was not moved/deleted or excluded by the oracle.
++
++One additional negative strengthened cookie-only coverage: use an actual current
++session capability in Cookie with no explicit header, observe401/no source read;
++the same capability in the established session header returns200. This test
++addition changes no original test assertions or production. **1 passed/6.82s,
++guard[]**. Current API test-file canonical LF SHA256:
++`0be96e0ee2edea8dc03ee012947e2aa4b3e34f6e605913604bfedf08dae0bb88`.
++Original35 passing cases were not rerun. Affected unique population is38
++(20 new API +16 existing server +1 exact closure +1 event read), with the failed
++closure topology retained. Baseline4 overlaps and is not added to38.
++
++## Installed caller seam
++
++One wheel built offline from exact immutable Git53fcfea3 package blobs plus
++pyproject/README, with existing read-only G:build backend, no global dependencies.
++Install into fresh owned G:target used `--no-index --no-deps --no-compile
++--no-cache-dir`. Wheel and target file sets/hashes are exact94; only server differs
++from parent0353059a, all other93 members and five console entries unchanged.
++Wheel SHA256:
++`4d926804d11b02931b318b48f1fe3af603bf8b01d32bd911f567558c40d389f4`.
++
++Replay original real retry→source→protected API case against the installed
++target: **1 passed/6.50s**, guard[], outer Loguru/closed-stream markers0.
++This repeats a seam from the38, not another unique obligation. Existing canonical
++safe_pytest module's supported installed SRC binding was used; guard, import-owner
++assertion and tests unchanged. Its literal packaged-source banner still names
++src/nexus, but actual import ownership is asserted against installed SRC.
++No capsys inter-case fixture issue or new logging activation was introduced.
++
++[Runnable installed recipe](evidence/runtime-log-api-v1/installed-replay.py),
++SHA256 `ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc`:
++
++```text
++F:/GitHub/nexus/.venv/Scripts/python.exe -B -P
++  docs/web-control-centre/evidence/runtime-log-api-v1/installed-replay.py
++  --source <fresh checkout containing candidate53fcfea3>
++  --output <new external G directory>
++```
++
++Supply the same G:-owned environment described above; backend
++`G:/NexusQualification/ux-runtime/venv/Lib/site-packages` is reused read-only.
++Do not reuse existing output directories. Recipe materializes exact Git bytes,
++validates the sole changed member, builds one wheel, checks exact installed
++inventory/entries, then invokes only the original installed caller node through
++the canonical guarded launcher. No image or application-server provisioning.
++
++[Allowlisted result atoms](evidence/runtime-log-api-v1/results.json) retain
++failures, populations and hashes without raw synthetic logger output. Independent
++source review is running against53fcfea3; later test/recipe/evidence additions
++must not be misrepresented as independently replayed until reviewed. Production
++bytes have not changed since that source candidate.

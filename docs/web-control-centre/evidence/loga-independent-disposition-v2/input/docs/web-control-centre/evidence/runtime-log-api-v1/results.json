@@ -1,0 +1,45 @@
+{
+  "base": "0353059a00f8988bafe689def971bca686988673",
+  "source_candidate": "53fcfea39a4953cbf98b43292bbf8376eb63a45a",
+  "dependencies": {
+    "python": "3.12.10", "aiohttp": "3.14.5", "loguru": "0.8.0",
+    "pytest": "9.2.0", "pytest-asyncio": "1.5.0",
+    "cryptography": "51.0.0", "httptools": "0.9.0"
+  },
+  "server_canonical_lf_sha256": "a57acde5d997a4b3bc4fbc7e25d9b68176c54266f6d5cdc1f0e28cb11627abee",
+  "baseline": {"passed": 4, "seconds": 7.24, "exit": 0, "guard_events": []},
+  "first_source_run": {
+    "passed": 35, "failed": 1, "seconds": 5.62, "exit": 1, "guard_events": [],
+    "failure": "Exact package file-set closure: preexisting ignored bytecode",
+    "api_cases_passed": 19, "existing_server_cases_passed": 16,
+    "event_read_suffix": "NOT_RUN", "source_assertion_failure": false,
+    "outer_loguru_diagnostics": 0, "outer_closed_stream_markers": 0
+  },
+  "fresh_worktree_followup": {
+    "passed": 2, "seconds": 8.46, "exit": 0, "guard_events": [],
+    "cases": ["exact94_inventory_closure", "existing_event_read_no_feedback"],
+    "same_source_candidate": true, "original_extra_file_untouched": true,
+    "source_or_oracle_change": false
+  },
+  "valid_cookie_followup": {
+    "passed": 1, "seconds": 6.82, "exit": 0, "guard_events": [],
+    "purpose": "Genuine current session works through header, not ambient cookie",
+    "production_change": false,
+    "current_api_test_sha256": "0be96e0ee2edea8dc03ee012947e2aa4b3e34f6e605913604bfedf08dae0bb88"
+  },
+  "affected_unique_cases": 38,
+  "baseline_overlap_not_added": 4,
+  "shipping": {
+    "passed": 1, "seconds": 6.50, "exit": 0, "guard_events": [],
+    "repeats": "Original actual retry -> source -> protected API case; not unique additional coverage",
+    "package_members": 94, "unchanged_parent_members": 93,
+    "changed_member": "nexus/management/server.py", "unchanged_console_entries": 5,
+    "wheel_sha256": "4d926804d11b02931b318b48f1fe3af603bf8b01d32bd911f567558c40d389f4",
+    "recipe_sha256": "ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc",
+    "outer_loguru_diagnostics": 0, "outer_closed_stream_markers": 0,
+    "scope": "Producer installed replay, not independent execution or release"
+  },
+  "independent_review": "PENDING",
+  "publication": "PENDING",
+  "cost_active_wait_tokens_provider": "UNKNOWN"
+}

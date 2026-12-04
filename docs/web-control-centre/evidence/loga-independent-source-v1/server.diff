@@ -1,0 +1,70 @@
+diff --git a/src/nexus/management/server.py b/src/nexus/management/server.py
+index 63a2ff32..05c82a25 100644
+--- a/src/nexus/management/server.py
++++ b/src/nexus/management/server.py
+@@ -46,7 +46,13 @@ ASSETS = {
+ 
+ 
+ class Management:
+-    def __init__(self, state: BootstrapState, port: int, control_factory=None):
++    def __init__(self, state: BootstrapState, port: int, control_factory=None, *, runtime_log_source=None):
++        if runtime_log_source is not None:
++            from nexus.observability.runtime_logs import RuntimeLogSource
++            if type(runtime_log_source) is not RuntimeLogSource:
++                raise TypeError("A qualified RuntimeLogSource instance is required.")
++        # Borrowed source: its explicit owner controls attachment and teardown.
++        self.runtime_log_source = runtime_log_source
+         self.state = state
+         self.origin = f"http://127.0.0.1:{port}"
+         self.host = f"127.0.0.1:{port}"
+@@ -204,16 +210,19 @@ class Management:
+         return projection
+ 
+ 
+-def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None) -> web.Application:
++def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
++               runtime_log_source=None) -> web.Application:
+     """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
+ 
+     Embedders must retain the loopback binding. Forwarded headers are not trusted,
+     and reverse proxies/remote management are deliberately not supported.
+     control_factory is a trusted Python embedding hook, never a request option.
++    runtime_log_source is a borrowed, explicitly attached source owned by the
++    embedder. Management never changes its logging subscription or lifecycle.
+     """
+     if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
+         raise ValueError("Management port must be from 1 to 65535.")
+-    manager = Management(state, port, control_factory)
++    manager = Management(state, port, control_factory, runtime_log_source=runtime_log_source)
+ 
+     @web.middleware
+     async def protect(request: web.Request, handler):
+@@ -467,6 +476,20 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
+     async def service_status(request):
+         return web.json_response(manager.service_status())
+ 
++    async def runtime_logs(request):
++        # Authentication is enforced by protect before this read. No raw logger,
++        # configuration, control, file or management-event access occurs here.
++        if manager.runtime_log_source is not None:
++            try:
++                return web.json_response(manager.runtime_log_source.snapshot(64))
++            except Exception:
++                pass  # No exception text or failed-record logging.
++        return web.json_response({
++            "error": "Runtime log source unavailable.",
++            "state": "unavailable",
++            "coverage": "connection_executor_attempt_failure_only",
++        }, status=503)
++
+     async def events(request):
+         try:
+             filters = {}
+@@ -645,6 +668,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None)
+     app.router.add_get("/api/accounts", accounts)
+     app.router.add_put("/api/accounts", save_accounts)
+     app.router.add_get("/api/status", service_status)
++    app.router.add_get("/api/runtime-logs", runtime_logs)
+     app.router.add_get("/api/events", events)
+     app.router.add_get("/api/events/export", events)
+     app.router.add_post("/api/history/backup", history_backup)

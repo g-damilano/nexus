@@ -1,0 +1,32 @@
+{
+  "command": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "G:\\NexusQualification\\loga-independent-v1\\input\\tests\\test_runtime_log_api.py",
+    "-k",
+    "test_real_retry_to_authenticated_snapshot_no_control_or_secret_flow or test_unconfigured_is_unavailable_not_healthy_empty or test_source_failure_fixed_503_without_raw_exception_or_events or test_exact_type_only_no_duck_or_subclass_callbacks or (test_protection_precedes_source_read and (headers0 or headers12))",
+    "-q",
+    "-x",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\loga-independent-v1\\private\\cache",
+    "-p",
+    "loguru",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup"
+  ],
+  "cwd": "G:\\NexusQualification\\loga-independent-v1\\input",
+  "expected_passed": 6,
+  "expected_deselected": 13,
+  "frozen_inputs_sha256": "1433645bb9ce50dbc6231ecbbed2fb872cd9a0355dde1ba31f458b3b4a1ce554",
+  "stop": "first critical product/tool/safety failure; no retry or repair",
+  "environment_overrides": {
+    "LOCALAPPDATA": "G:\\NexusQualification\\loga-independent-v1\\private\\local",
+    "TEMP": "G:\\NexusQualification\\loga-independent-v1\\private\\temp",
+    "TMP": "G:\\NexusQualification\\loga-independent-v1\\private\\temp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

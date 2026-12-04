@@ -1,0 +1,38 @@
+diff --git a/tests/test_runtime_log_api.py b/tests/test_runtime_log_api.py
+index 08a6debf..0c7f67d3 100644
+--- a/tests/test_runtime_log_api.py
++++ b/tests/test_runtime_log_api.py
+@@ -120,6 +120,33 @@ def test_expiry_and_logout_prevent_source_read(tmp_path, monkeypatch):
+     asyncio.run(scenario())
+ 
+ 
++def test_valid_session_cookie_cannot_replace_explicit_header(tmp_path, monkeypatch):
++    source = RuntimeLogSource()
++    state, browser, _ = setup(tmp_path, source)
++    calls = []
++    snapshot = source.snapshot
++
++    def observe(limit):
++        calls.append(limit)
++        return snapshot(limit)
++
++    monkeypatch.setattr(source, "snapshot", observe)
++
++    async def scenario():
++        await browser.login(state)
++        valid_session = browser.cookie
++        response = await browser.request("GET", PATH, cookie=False,
++            headers={"Cookie": "nexus_management_session=" + valid_session})
++        assert response.status == 401 and calls == []
++        assert valid_session not in response.text
++        assert_protected(response)
++        # The same capability works only through the established explicit header.
++        assert (await browser.request("GET", PATH)).status == 200
++        assert calls == [64]
++
++    asyncio.run(scenario())
++
++
+ def test_exact_type_only_no_duck_or_subclass_callbacks(tmp_path):
+     state = prepare_state(tmp_path)
+     calls = []

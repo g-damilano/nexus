@@ -9,18 +9,27 @@ existing-engine candidate and independent raw-LF guard scope are qualified in
 [DEP-B](compose-artifact-integrated-20261204.md), separately from application code.
 Historical failures and scoped results remain in the linked receipts.
 
+LOG-A adds an authenticated, fixed64 read of an explicitly supplied LOG-R source:
+[caller contract and qualification](runtime-log-api-receipt-v1.md).
+Source candidate53fcfea3 changes only management/server.py and its mirror;
+the other93 members, protection middleware, LOG-R and logging defaults stay
+unchanged. Affected38 cases pass across recorded scopes, independent source6
+passes and installed caller1 passes as producer evidence, independently
+evidence-reviewed. LOG-A PASS_SCOPED; closure requires exact publication/readback.
+No default source attachment or viewer change.
+
 LOG-R adds one explicitly attached runtime retry-log source, now94 paired package
 members with the old93 unchanged. [Integration and retained counterexample](runtime-log-source-integrated-20261204.md):
 independent source14 passes; isolated installed producer nodes pass after measured
-fixture-lifetime recovery, independently evidence-reviewed. LOG-R PASS_SCOPED;
-remote publication/readback is the remaining custody step. No API,
-viewer, default logging activation or full D02 acceptance.
+fixture-lifetime recovery, independently evidence-reviewed. LOG-R published
+PASS_SCOPED at0353059a. No viewer, default logging activation or full D02 acceptance;
+LOG-A separately qualifies the optional authenticated caller.
 
 | Stage | Current status |
 |---|---|
 | 00–05 | Qualified in recorded scopes, including blocker composition. A02 presentation-only improvements are integrated without the held viewer; combined installed editor45/45 and native216/216, accounts30/30 and native46/46 pass as separate fact cohorts. |
 | 06 | Single-file/accounts and batch backend qualified in recorded scopes. Batch UI passes independent original U01–U08 bounded critical mapping; selectively integrated with A02. Source213 affected tests and two independent combined installed seam cohorts pass. No whole-product/install/live acceptance. |
-| 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. Viewer remains owner-branch-only: producer installed results do not replace blocked independent qualification. Full runtime logs remain unfinished. |
+| 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. LOG-R source independently qualified; LOG-A authenticated borrowed-source API PASS_SCOPED, with independent source6 and independently reviewed producer-installed evidence. Viewer remains owner-branch-only: producer installed results do not replace blocked independent qualification. Default runtime-log host wiring and full D02 remain unfinished. |
 | 08 | Earlier lifecycle/first-access IO/emergency scopes retained. New source-free current-image Compose candidate reaches protected browser on the qualified existing Windows Docker/Linux engine; independent guard49 passes. Image acquisition, ordinary token handoff, publisher trust, GUI desktop and update/rollback remain unfinished. New core bytes do not migrate old lifecycle authority. |
 | 09 | Pending coherent final installation, security, accessibility and end-to-end acceptance. No whole-product, human or live-service acceptance. |
 
@@ -56,8 +65,9 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. After LOG-R publication/readback, continue a distinct remaining gap:
-   runtime-log caller integration, protected
+1. After LOG-A exact publication/readback, continue a distinct remaining gap:
+   explicit source-owner startup/lifecycle integration (no default logging change
+   inferred), protected
    operator handoff, acquisition/trust or version-bound lifecycle. DEP-B fresh
    startup stays closed; do not rebuild/replay it without invalidated evidence.
 2. Qualify remaining zoom/accessibility/security/final coherent regression and
