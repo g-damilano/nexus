@@ -1,0 +1,135 @@
+{
+  "status": "PASS_SCOPED",
+  "passed": 29,
+  "allowed_controls": 3,
+  "rejected_controls": 26,
+  "controls": [
+    {
+      "label": "owned_A",
+      "expected_allowed": true
+    },
+    {
+      "label": "owned_B_second_spawn",
+      "expected_allowed": true
+    },
+    {
+      "label": "quoted_known_paths",
+      "expected_allowed": true
+    },
+    {
+      "label": "changed_interpreter",
+      "expected_allowed": false
+    },
+    {
+      "label": "missing_B",
+      "expected_allowed": false
+    },
+    {
+      "label": "missing_P",
+      "expected_allowed": false
+    },
+    {
+      "label": "changed_script",
+      "expected_allowed": false
+    },
+    {
+      "label": "changed_server_switch",
+      "expected_allowed": false
+    },
+    {
+      "label": "changed_output",
+      "expected_allowed": false
+    },
+    {
+      "label": "changed_label",
+      "expected_allowed": false
+    },
+    {
+      "label": "extra_argument",
+      "expected_allowed": false
+    },
+    {
+      "label": "metachar_output",
+      "expected_allowed": false
+    },
+    {
+      "label": "trailing_command",
+      "expected_allowed": false
+    },
+    {
+      "label": "leading_whitespace",
+      "expected_allowed": false
+    },
+    {
+      "label": "trailing_whitespace",
+      "expected_allowed": false
+    },
+    {
+      "label": "cwd_override",
+      "expected_allowed": false
+    },
+    {
+      "label": "executable_override_even_same",
+      "expected_allowed": false
+    },
+    {
+      "label": "copied_environment",
+      "expected_allowed": false
+    },
+    {
+      "label": "missing_environment",
+      "expected_allowed": false
+    },
+    {
+      "label": "no_environment_anchor",
+      "expected_allowed": false
+    },
+    {
+      "label": "not_parent",
+      "expected_allowed": false
+    },
+    {
+      "label": "nonboolean_parent",
+      "expected_allowed": false
+    },
+    {
+      "label": "no_expected_command",
+      "expected_allowed": false
+    },
+    {
+      "label": "third_spawn",
+      "expected_allowed": false
+    },
+    {
+      "label": "list_valued_audit_command",
+      "expected_allowed": false
+    },
+    {
+      "label": "string_subclass",
+      "expected_allowed": false
+    },
+    {
+      "label": "changed_expected_interpreter",
+      "expected_allowed": false
+    },
+    {
+      "label": "missing_audit_field",
+      "expected_allowed": false
+    },
+    {
+      "label": "extra_audit_field",
+      "expected_allowed": false
+    }
+  ],
+  "process_or_network_events": [],
+  "proof": {
+    "v1_sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+    "literal_replacements": 3,
+    "only_changed_ast_regions": [
+      "scope_guard",
+      "launch"
+    ],
+    "all_http_state_lifecycle_assertions_unchanged": true,
+    "adapted_v1_sha256": "35e4fa5e39c16b604bc5e110178d78dc8e7da2096a56469f9bb96996cfc00b97"
+  }
+}

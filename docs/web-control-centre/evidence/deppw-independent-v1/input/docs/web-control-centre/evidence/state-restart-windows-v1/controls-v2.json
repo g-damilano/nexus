@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SCOPED",
+  "wrapper_sha256": "49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6",
+  "passed": 29,
+  "allowed_controls": ["owned_A", "owned_B_second_spawn", "quoted_known_paths"],
+  "rejected_controls": [
+    "changed_interpreter", "missing_B", "missing_P", "changed_script",
+    "changed_server_switch", "changed_output", "changed_label", "extra_argument",
+    "metachar_output", "trailing_command", "leading_whitespace", "trailing_whitespace",
+    "cwd_override", "executable_override_even_same", "copied_environment",
+    "missing_environment", "no_environment_anchor", "not_parent", "nonboolean_parent",
+    "no_expected_command", "third_spawn", "list_valued_audit_command", "string_subclass",
+    "changed_expected_interpreter", "missing_audit_field", "extra_audit_field"
+  ],
+  "all_predicates_matched_expected": true,
+  "process_or_network_events": [],
+  "proof": {
+    "v1_sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+    "literal_replacements": 3,
+    "only_changed_ast_regions": ["scope_guard", "launch"],
+    "all_http_state_lifecycle_assertions_unchanged": true,
+    "adapted_v1_sha256": "35e4fa5e39c16b604bc5e110178d78dc8e7da2096a56469f9bb96996cfc00b97"
+  }
+}

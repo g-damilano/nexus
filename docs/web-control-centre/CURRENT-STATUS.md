@@ -9,13 +9,23 @@ existing-engine candidate and independent raw-LF guard scope are qualified in
 [DEP-B](compose-artifact-integrated-20261204.md), separately from application code.
 Historical failures and scoped results remain in the linked receipts.
 
+DEP-P-W qualifies one same-version full process restart in the installed Windows/
+Python expert management context:
+[nonempty state/key/account/auth preservation](state-restart-windows-receipt-v1.md).
+One fresh A→B transition passed19 HTTP assertions with two clean server exits.
+Identity/key/config/profiles/ciphertext and exact2-of3 selected membership persist;
+old session/token401/401, fresh login200. Producer restart independently
+driver/evidence-reviewed;29 pure guard controls independently passed. Original
+zero-child Windows matcher failure remains preserved. Closure requires exact
+remote readback. This does not close Docker DEP-P/recreation/update/rollback.
+
 LOG-H records one real installed Windows/Python loopback embedding journey:
 [host contract and results](runtime-log-host-receipt-v1.md).
 Producer PASS_SCOPED: canonical login, authenticated dry-run retry-log delivery,
 logout and exact listener/source-handler cleanup. Handler counts3→4→3; eight
 HTTP results200/401/200/200/403/200/200/401. Independently driver/evidence-reviewed,
-not independently host-replayed; LOG-H PASS_SCOPED, closure requires exact remote
-readback. No production/default/guard change or artifact rebuild.
+not independently host-replayed; LOG-H published PASS_SCOPED atcb6066b9.
+No production/default/guard change or artifact rebuild.
 
 LOG-O qualifies explicit application-owned source startup/cleanup:
 [owner contract, source and installed qualification](runtime-log-owner-receipt-v1.md).
@@ -47,7 +57,7 @@ LOG-A separately qualifies the optional authenticated caller.
 | 00–05 | Qualified in recorded scopes, including blocker composition. A02 presentation-only improvements are integrated without the held viewer; combined installed editor45/45 and native216/216, accounts30/30 and native46/46 pass as separate fact cohorts. |
 | 06 | Single-file/accounts and batch backend qualified in recorded scopes. Batch UI passes independent original U01–U08 bounded critical mapping; selectively integrated with A02. Source213 affected tests and two independent combined installed seam cohorts pass. No whole-product/install/live acceptance. |
 | 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. LOG-R source, LOG-A authenticated API and LOG-O explicit opt-in ownership qualified. LOG-H actual installed Windows loopback journey PASS_SCOPED as producer execution independently driver/evidence-reviewed, not independently replayed. Viewer remains owner-branch-only: producer results do not replace blocked independent qualification. No default CLI activation; full D02 remains unfinished. |
-| 08 | Earlier lifecycle/first-access IO/emergency scopes retained. New source-free current-image Compose candidate reaches protected browser on the qualified existing Windows Docker/Linux engine; independent guard49 passes. Image acquisition, ordinary token handoff, publisher trust, GUI desktop and update/rollback remain unfinished. New core bytes do not migrate old lifecycle authority. |
+| 08 | Earlier lifecycle/first-access IO/emergency scopes retained. DEP-B source-free current-image Compose reaches protected browser on the qualified Windows Docker/Linux engine; independent guard49 passes. DEP-P-W same-version Windows/Python expert process restart preserves nonempty config/key/profiles/accounts and rotates authentication, as producer execution independently reviewed. Docker DEP-P/recreation, image acquisition, ordinary token handoff, publisher trust, GUI desktop and update/rollback remain unfinished. New core bytes do not migrate old Docker lifecycle authority. |
 | 09 | Pending coherent final installation, security, accessibility and end-to-end acceptance. No whole-product, human or live-service acceptance. |
 
 ## Batch UI: integrated; component and combined caller scopes qualified
@@ -82,7 +92,7 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. After LOG-H exact publication/readback, continue a distinct authorized
+1. After DEP-P-W exact publication/readback, continue a distinct authorized
    deployment/lifecycle gap or supported operator activation (no default logging
    change inferred), protected
    operator handoff, acquisition/trust or version-bound lifecycle. DEP-B fresh

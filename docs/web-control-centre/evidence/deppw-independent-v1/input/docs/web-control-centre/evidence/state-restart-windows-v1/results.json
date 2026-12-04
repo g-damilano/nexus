@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "phase": "A_launch",
+  "transition_attempts": 1,
+  "http": [],
+  "artifact": {
+    "source_candidate": "8057b732e923cee7fc2ea3dab1f26024e53ceefb",
+    "prior_custody_sha256": "1e4322be4ed1c5faccb58d8547adfc4ad190c34c2bda9f370556b3cc94109e7c",
+    "wheel_sha256": "b71c34849dfd54c955d6b43bc2257519aa244a1af8384597acf3120821a64ae8",
+    "target_manifest_sha256": "509d9a27e0bf78bbdcb924a3af7ab1e399bdd383f55b6cf670a79804bc4e9249",
+    "exact_package_members": 94,
+    "other93_and_entries5": "carried_verified_proof",
+    "server_sha256": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+    "runtime_sha256": "883aa59568f9814450086876d67944e79484a0201054e776d7571db204c96230"
+  },
+  "NOT_RUN_suffix": true,
+  "parent_guard": {
+    "spawns": 0,
+    "binds": 0,
+    "connects": 0,
+    "blocked": ["subprocess.Popen"]
+  },
+  "outer_elapsed_seconds": 3.266
+}

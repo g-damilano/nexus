@@ -1,0 +1,101 @@
+{
+  "base": "cb6066b9836d3af599552207ea867a5dae4a88ef",
+  "original_hold": "ac29bbaf726073bd66d8a2c1395e77e28bdb6432",
+  "final": "2df2b4a800567248a47516622a2d36ce7b4a9dce",
+  "base_to_hold_diff": [
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py",
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/results.json",
+    "A\tdocs/web-control-centre/state-restart-windows-contract-v1.md",
+    "A\tdocs/web-control-centre/state-restart-windows-receipt-v1.md"
+  ],
+  "hold_to_final_diff": [
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/controls-v2.json",
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/restart-replay-v2.py",
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/results-v2.json",
+    "M\tdocs/web-control-centre/state-restart-windows-contract-v1.md",
+    "M\tdocs/web-control-centre/state-restart-windows-receipt-v1.md"
+  ],
+  "base_to_final_diff": [
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/controls-v2.json",
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/restart-replay-v2.py",
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py",
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/results-v2.json",
+    "A\tdocs/web-control-centre/evidence/state-restart-windows-v1/results.json",
+    "A\tdocs/web-control-centre/state-restart-windows-contract-v1.md",
+    "A\tdocs/web-control-centre/state-restart-windows-receipt-v1.md"
+  ],
+  "original_driver_failure_atoms_unchanged": true,
+  "all94_production_unchanged_and_exact_mirrors": true,
+  "production_pins": {
+    "src/nexus/management/server.py": "2b570d97272cb54d2824d27f679884306a13dc1629fb34f2dc5eba58e2f71915",
+    "src/nexus/observability/runtime_logs.py": "883aa59568f9814450086876d67944e79484a0201054e776d7571db204c96230"
+  },
+  "files": {
+    "docs/web-control-centre/evidence/state-restart-windows-v1/controls-v2.json": {
+      "sha256": "3ac8329e172332a0af943e7660a79298c263b78ea0f37ce98d842a551836beab",
+      "bytes": 1239,
+      "git_blob": "5d7e908cee699e8925ddb62a487eaf05f9d09d50"
+    },
+    "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay-v2.py": {
+      "sha256": "49ed3922073f0800885079b880e18d66bd18f8fb078c49b2c4ee73d6e84f33d6",
+      "bytes": 8408,
+      "git_blob": "a1da5d0345ed45d56566a528b6152ece9fc700c3"
+    },
+    "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py": {
+      "sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd",
+      "bytes": 25186,
+      "git_blob": "ee49d41c8c2a4b66b5007260d128df886ef0d9be"
+    },
+    "docs/web-control-centre/evidence/state-restart-windows-v1/results-v2.json": {
+      "sha256": "d9234a049a187bb5253e1348912c80f735d5a7031b9a28ec224855906684d30c",
+      "bytes": 4158,
+      "git_blob": "15760b5210ebee2c8aed06501e589feb1af07ded"
+    },
+    "docs/web-control-centre/evidence/state-restart-windows-v1/results.json": {
+      "sha256": "7ff2cbb3347d594e781a22f11d8725e21964674805ebbed5f44fc4877c9a4d8b",
+      "bytes": 897,
+      "git_blob": "269c9672a6e7b2d7f62ee800422788fc09884b0b"
+    },
+    "docs/web-control-centre/state-restart-windows-contract-v1.md": {
+      "sha256": "ba4de6dc8a2b226768dc7db5ee7febd10fe6308d746afe7aa9f8d6d226f06bdc",
+      "bytes": 7666,
+      "git_blob": "ef40197fe439415809fbfdae3e8610285883db2a"
+    },
+    "docs/web-control-centre/state-restart-windows-receipt-v1.md": {
+      "sha256": "ad451a1654946c24ab587cd6bb90c85cb0a551d459e90010be7e8b64a251252f",
+      "bytes": 13230,
+      "git_blob": "6f7fe4989693b898fce16c2fa470d9acb786b00f"
+    },
+    "AGENTS.md": {
+      "sha256": "2b15f98ec1fea452ccf0636362e120d4dc75ee12f28edf26be1ddd9849178312",
+      "bytes": 5620,
+      "git_blob": "bae65a7e1758f5a43913c1c5fefdd97082a30add"
+    },
+    "docs/web-control-centre/OPENCODE-HANDOFF.md": {
+      "sha256": "6a790bd01f23a47d124586490458eec48bbcd2122cb68fbac68507bcd7f326d9",
+      "bytes": 11265,
+      "git_blob": "37ec00f286d74831e34b12e98ecd543ca8167602"
+    },
+    "docs/web-control-centre/OPENCODE-GOAL.txt": {
+      "sha256": "84e31e3849a08b454c3e43f916a9cd22b5693173b4679743269114dcffeedb3f",
+      "bytes": 6616,
+      "git_blob": "d3a0d56c40da4d925ff7bceb6340f1829d17301d"
+    },
+    "docs/web-control-centre/DEPLOYMENT-SPECIFICATION.md": {
+      "sha256": "3c9521632bc6e13d1791c2283860d80013ad1284e10e8f403ff24f0800d6b0e5",
+      "bytes": 13565,
+      "git_blob": "28bb04ac4864f96ff1743ac5f2ea47a64839cbd5"
+    },
+    "docs/web-control-centre/DEVELOPMENT-UNITS.md": {
+      "sha256": "1962f4e645f6b18ae0644da85db0836041204c733e29c2e7e39d256fc565727f",
+      "bytes": 10852,
+      "git_blob": "ef0813f43e816b5976910e4d640fe9f518ac889a"
+    },
+    "docs/web-control-centre/evidence/runtime-log-host-v1/host-replay.py": {
+      "sha256": "93503302a0bedf20005b33b0a1c0c03ccb267e79c84d324d992fbca2a9c1117a",
+      "bytes": 19324,
+      "git_blob": "815b8324d22be761b1cca4e38758826a3b812161"
+    }
+  },
+  "binary_raw_lf_materialization": true
+}

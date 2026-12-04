@@ -1,0 +1,18 @@
+{
+  "original_custody_sha256": "f1486114f0d1ffa212a8137cf751e33b183927b92fcffd1ab4fc2b2c812068b0",
+  "full94_identical_to_installed_source8057": true,
+  "source_capsules": {
+    "src/nexus/management/accounts.py": {
+      "sha256": "7db91cd4d230ff00c876cab5db9969298ab45b51809d0032a92cc331e2f32738",
+      "bytes": 10031
+    },
+    "src/nexus/management/bootstrap.py": {
+      "sha256": "c35e94b753088ae8dff989980322b14738361c477ac767c13c0d1617bfc26465",
+      "bytes": 11841
+    }
+  },
+  "independent_pure_proof_and_all_labels_match_producer": true,
+  "prior_logh_packet_readback_unchanged": "G:\\NexusQualification\\logh-independent-v1\\logh-independent-v1-driver-evidence-accept-scoped.zip",
+  "optional_stdlib_reads": "virtualenv Lib/subprocess.py absent for two slices; no alternate read/retry",
+  "restart_host_test_build_install_execution": "NONE; only wrapper pure29 executed"
+}

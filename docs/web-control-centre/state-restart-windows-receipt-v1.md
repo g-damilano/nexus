@@ -208,3 +208,41 @@ V2 outer12.203s is elapsed, NOT active/wait/compute/token/provider cost; those a
 UNKNOWN. V1's0-spawn/0-HTTP3.266s HOLD remains a failed prerequisite observation,
 not a retrospective clean pass. No repeated process ledger, efficiency dominance
 or convergence claim. G16 remote pending parent; G00/G17/native/G12 holds unchanged.
+
+## Independent acceptance and parent integration
+
+Independent reviewer recommends **ACCEPT_SCOPED**: producer REAL same-version
+Windows/F: expert process restart, independently driver/evidence-reviewed,
+NOT independently replayed restart. Separately, the unchanged raw-LF v2 wrapper's
+**29 pure controls passed independently**, exit0, no audited process/network
+events. No new host, server, restart, build/install or source suite execution.
+
+[Independent review, exact controls and custody](evidence/deppw-independent-v1/REVIEW.md).
+Readback-verified public-safe packet SHA256:
+`0049dacaafc77e8938379a2339cc6cf74636d6a3eb8134b42bffd5f03304a10c`.
+Coordinator verified and retained all18 manifest payloads byte-for-byte.
+Review verifies unchanged94 production blobs/mirrors, original v1 FAIL preserved,
+exact v2 predicate/context and unchanged REST/state/crypto/auth/cleanup oracles.
+The command-line correction is this qualifier's Windows representation fix,
+not an external tool/OS permission override or a held-check reroute.
+
+Inventory equality is specifically the six-field projection endpoint_id, region,
+status, connectivity, credential_requirement and account_state—not every field
+except checked_at. Exact profile bytes are checked separately. Guard command/env
+context is internally trusted; object identity is not environment immutability
+or an OS sandbox. Exact raw-LF v1 bytes are required for replay; no CRLF rewrite
+or relaxed hash is accepted. Arbitrary hung/terminated cleanup is not guaranteed.
+
+Coordinator accepts the frozen DEP-P-W contract and fast-forward integrated
+`2df2b4a800567248a47516622a2d36ce7b4a9dce` from exactcb6066b9.
+Coordinator checks both original failure and v2 wrapper hashes, exact two-commit
+chain, unchanged original driver/result bytes and zero production/test/script/
+existing-guard delta. No restart rerun or artifact rebuild for integration.
+
+This closes only the named Windows expert same-version management restart
+after exact remote readback. Original Docker DEP-P, recreation, update/rollback,
+ordinary installation/distribution/operator handoff, viewer/full D02 and final
+security/accessibility/human/live/native/whole-product gates remain open.
+Publication requires owner and feature/integration refs, exact GitHub commit/
+tree/parent/blob readback and README-only main discovery. G16 stays pending until
+that external proof succeeds. No runtime main merge, release or live VPN.

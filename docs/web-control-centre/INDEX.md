@@ -1,11 +1,16 @@
 # Recoverable development index
 
-**LOG-H real installed loopback journey PASS_SCOPED:**
+**DEP-P-W same-version Windows expert restart PASS_SCOPED:**
+[two-process nonempty state/key/account/auth preservation](state-restart-windows-receipt-v1.md).
+Producer19 HTTP assertions independently driver/evidence-reviewed; independent
+pure29 controls passed. Original zero-child guard failure retained. Exact remote
+readback required for closure; Docker DEP-P/recreate/update/rollback stay open.
+
+**LOG-H real installed loopback journey published PASS_SCOPED atcb6066b9:**
 [one Windows/Python startup/login/log-delivery/logout/cleanup journey](runtime-log-host-receipt-v1.md).
 Producer host execution independently driver/evidence-reviewed, not independently
 replayed. Existing artifact read-only, new private synthetic state; no rebuild,
 production change, ordinary installation/handoff, viewer or live VPN claim.
-Closure requires exact remote readback.
 
 **LOG-O explicit opt-in source owner published PASS_SCOPED at45d23f9f:**
 [startup/final-control-retry/cleanup, producer12, independent6 and installed1](runtime-log-owner-receipt-v1.md).

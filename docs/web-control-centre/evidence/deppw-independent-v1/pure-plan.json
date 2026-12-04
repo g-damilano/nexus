@@ -1,0 +1,22 @@
+{
+  "invocation": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "G:\\NexusQualification\\deppw-independent-v1\\run-pure.py"
+  ],
+  "underlying_argv": [
+    "G:\\NexusQualification\\deppw-independent-v1\\input\\docs\\web-control-centre\\evidence\\state-restart-windows-v1\\restart-replay-v2.py",
+    "--pure"
+  ],
+  "equivalent_direct_command": [
+    "F:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "G:\\NexusQualification\\deppw-independent-v1\\input\\docs\\web-control-centre\\evidence\\state-restart-windows-v1\\restart-replay-v2.py",
+    "--pure"
+  ],
+  "execution": "runpy of exact raw-LF wrapper under --pure only; no Popen",
+  "custody_sha256": "f1486114f0d1ffa212a8137cf751e33b183927b92fcffd1ab4fc2b2c812068b0",
+  "stop": "any unexpected failure; no retry/repair/host suffix"
+}
