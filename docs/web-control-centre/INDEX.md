@@ -1,5 +1,16 @@
 # Recoverable development index
 
+**Graphical workline stopped at actual environment gate:** [cold initialization rejects desktop context](graphical-creation-initialize-origin-v1.md).
+Real FirstAccess native desktop check rejects at FirstAccess.ps1:28 despite
+PS5.1/STA/UserInteractive; CreationNative is not reached. Diagnostic host0/EOFs
+are not product success. Preserve the gate; no production repair or further
+graphical replay authorized. Earlier WSH cause remains unproved.
+[Diagnostic WSH evidence](graphical-creation-wsh-diagnostic-v3-cohort.md) retains
+zero matching windows, app exited/code unreadable, launcher pending at failure,
+unproved internal EOFs, zero UI actions, known hosts later absent.
+All13 production payloads remain exact. Actual creation/ordinary installation
+remain closed; independent viewer qualification continues.
+
 **WSH latest actual cohort HOLD:** [initial EDIT state not proved](graphical-creation-wsh-outer-v2-cohort.md).
 One fresh canonical launch passed exact-self preparation and launcher/app
 discovery guards, then stopped before any UI action. Observer1/outer EOFs only;
