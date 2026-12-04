@@ -202,8 +202,18 @@ function Assert-NexusStoppedBinding {
     Assert-NexusCandidate (($hostConfig.CapDrop -join '|') -ceq 'ALL' -and @($hostConfig.CapAdd | Where-Object { $null -ne $_ }).Count -eq 0) 'capability_mismatch'
     Assert-NexusCandidate (@($hostConfig.SecurityOpt).Count -eq 1 -and $hostConfig.SecurityOpt[0] -ceq 'no-new-privileges:true') 'privilege_escalation_mismatch'
     Assert-NexusCandidate (@($hostConfig.Devices | Where-Object { $null -ne $_ }).Count -eq 0 -and
-        @($hostConfig.DeviceRequests | Where-Object { $null -ne $_ }).Count -eq 0 -and
-        @($hostConfig.Binds | Where-Object { $null -ne $_ }).Count -eq 0) 'device_or_bind_rejected'
+        @($hostConfig.DeviceRequests | Where-Object { $null -ne $_ }).Count -eq 0) 'device_or_bind_rejected'
+    $binds = @()
+    if ($null -ne $hostConfig.Binds) { $binds = @($hostConfig.Binds) }
+    # Compose may encode a named volume in Binds, not a host-path mount.
+    # Keep the raw representation and require the independent actual Mounts
+    # type/name/destination/RW proof below; never accept a host bind or shadow.
+    Assert-NexusCandidate ($binds.Count -eq 0 -or (
+        $hostConfig.Binds -is [Array] -and $binds.Count -eq 1 -and
+        $Plan.volume -cmatch '\Anexus-[a-z0-9][a-z0-9_.-]{0,70}\z' -and
+        $binds[0] -is [string] -and $binds[0] -ceq "$($Plan.volume):/var/lib/nexus:rw" -and
+        @($hostConfig.Mounts | Where-Object { $null -ne $_ }).Count -eq 0
+    )) 'device_or_bind_rejected'
     $tmpfs = @($hostConfig.Tmpfs.PSObject.Properties)
     Assert-NexusCandidate ($tmpfs.Count -eq 1 -and $tmpfs[0].Name -ceq '/tmp' -and
         $tmpfs[0].Value -ceq 'rw,noexec,nosuid,size=32m') 'tmpfs_mismatch'

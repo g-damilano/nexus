@@ -288,3 +288,130 @@ obligations, no efficiency/convergence claim. Next decision: parent selects a
 bounded representation-compatible repair **without changing host-mount authority,
 copy-up/ownership semantics or canonical security conditions**, then authorizes
 only affected seam validation. G16 publication/index and full G17 remain held.
+
+## Guard-representation repair — frozen bounded contract
+
+Parent now authorizes only the canonical guard's transport predicate: empty
+Binds remains supported; alternatively exactly one literal
+`SELECTED_NAMED_VOLUME:/var/lib/nexus:rw`, with canonical named-volume grammar
+and no simultaneous structured HostConfig.Mounts. Raw evidence stays intact.
+Actual Info.Mounts must still be exactly one Type=volume with selected name,
+canonical target and strict boolean RW=true. Devices/DeviceRequests, every
+other security/state/identity/publication/network check and Docker flags stay
+unchanged. No copy-up/nocopy/chown/auth/application/default change.
+
+Affected callers: fresh launch and exact-owned lifecycle share this guard.
+Manager records/checks the core hash; new bytes intentionally invalidate old
+owned authority (`owned_source_authority_stale`), with no migration or old
+instance operation. Historical source hashes/receipts remain historical.
+Freeze tests against the existing native valid fixture and mutation definitions:
+original actual-equivalent rejection, both representations stopped/running,
+exact new representation negatives and directly affected old guard negatives.
+No broad native70/Python50/native2 replay. One fresh bundle at explicit18842,
+new resource identities, same qualified image/wheel; installed proof carried.
+First critical failure stops actual suffix with no further automatic repair.
+
+## Repaired guard and fresh protected-browser result — PASS_SCOPED
+
+Changed only the canonical guard's Binds predicate as frozen above; Devices/
+DeviceRequests remain rejected and the independent exact actual-volume proof
+remains mandatory. Nonempty Binds requires an actual array with one string,
+literal selected-volume/canonical-target/rw equality, anchored canonical
+named-volume grammar and no additional structured HostConfig.Mounts.
+No raw normalization, Docker flag, permission, application or auth change.
+Core SHA256 actually bundled/tested:
+`dd37c10e55e78dc4e2efe5415478f7da753817d0333b0482e872015e967ff28e`.
+Generator and thin Compose wrapper are unchanged.
+
+New native test `tests/management_compose_binding_offline.ps1` invokes the
+**actual shared function**, reusing only the existing native fixture and direct
+mutation definitions by PowerShell AST, not executing the old70-case workflow
+runner. **49/49 passed once**:
+
+- Original actual-equivalent named-volume Binds rejection:1 retained baseline.
+- Both empty/Compose representations, stopped and expected-running:4 positives.
+- New exact-string/shape/mount/device negatives:18; invalid volume grammar:4.
+- Existing direct identity/security/port/network/argument guard negatives:22.
+
+Host paths/socket, extra/null/scalar Binds, wrong name/target/mode, anonymous
+state, mixed structured mounts, forged actual Type=bind, observed mount/name/
+target/RW/type/extra mount and DeviceRequests all reject. All49 are pure native
+guard cases, not Docker/application coverage. No missing assertion was skipped;
+no Python50/native2/cleanup70/owned114/full/UI/component cohort was repeated.
+The same shared predicate is checked with strict false/true expected liveness;
+actual old owned-lifecycle operations remain NOT_RUN under new source authority.
+Old source-bound authority is intentionally stale, not silently migrated.
+
+Before actual entry, froze exact diff/source/test/driver hashes, carried the
+previous installed proof, refreshed storage/exact image inspection and read
+only the retained failed container's own metadata to confirm literal `:rw`
+encoding and volume type. No old container/bundle was started or retried.
+No image rebuild, new tag or dependency extraction.
+
+**One fresh actual installation workload**, new labels/instance/volume/network,
+explicit loopback18842. Generated bundle copied the repaired canonical script
+and checksum-bound it. Invoked its actual PowerShell5.1 entry from a cwd outside
+checkout with explicit `-ApproveCreation`, new evidence directory and
+`-NoBrowser`; the consumer used neither host Python nor application checkout.
+Native events prove stopped exact security/mount verification **before one
+Start**, then health verification and token-free URL `http://127.0.0.1:18842`.
+The qualifier subsequently opened that exact URL in one owned headless Chrome,
+not a desktop installer/default-browser claim.
+
+| Fresh end-to-end atom | Actual result |
+|---|---|
+| Image/package/metadata/dependencies | Same `ef1bf377…`; carry installed93/entry5/no orphan/no package pyc/17 unchanged versions, exact image refreshed |
+| Stopped sole named RW state, labels/image, hardening/publication/network | PASS through canonical production guard; raw Compose Binds retained |
+| Health / unauthenticated configuration | **200** canonical health / **401** private API |
+| Served static bytes | **7/7 exact** against current UI-X package manifest |
+| UID / capabilities / TUN / OpenVPN |10001:10001 / zero / absent / absent |
+| Browser login page / URL | Actual render; token-free numeric-loopback URL before and after login |
+| Canonical private-file login | PASS via normal form; token only in qualifier memory/CDP request, no URL/argv/stdout/log/clipboard |
+| Authenticated application | Visible workspace, empty services/inventory, `runtime_applied=false` |
+| Browser safety | Existing readiness/CDP/Fetch URL guard, finite8MiB; zero guard events/blocked page requests |
+| Teardown | Owned Browser.close then child exit; exact owned container ID/labels/image/liveness checked before one Stop, same nonrunning ID afterward |
+
+Chrome158.0.8127.89. No runtime control was invoked, no VPN/service/profile/account
+created, no real host provisioned. Native/browser output does not export tokens,
+sessions, CSRF, keys or protected-state fingerprints. The authenticated empty
+render is retained privately; no full accessibility/zoom/human UX claim.
+
+**New resources for this replay:** one stopped retained container, one named
+volume, one bridge; zero anonymous volumes. All earlier two never-started
+containers/volume/bridge, corrected image and base alias remain untouched.
+Final separate read-only exact-ID/session/image/mount/volume/network readback
+passed. Browser profile/evidence retained G:; no deletion/prune/adoption/reset.
+This fresh case does not qualify restart/recreate/persistence/update/uninstall.
+
+Current qualified-in-this-scope bundle:
+`G:/NexusQualification/compose-artifact-private-v1/guard-repair/candidate-bundle`.
+Manifest SHA256
+`8a830fe959c067c66f15eca4ca6c21101dca9e5f5941824a0021c1d922702fbc`.
+Replay uses the same generator/consumer commands above with fresh identities,
+repaired core bytes and explicit unused18842 (or separately authorised port).
+Never reuse saved state/names or run a fresh attempt without authority.
+Native replay command: Windows PowerShell5.1 `-NoProfile -NonInteractive -File
+tests/management_compose_binding_offline.ps1 -Adapter REPAIRED_CORE
+-OriginalAdapter PRESERVED_OLD_CORE -FixtureSource
+tests/management_launch_candidate_offline.ps1 -Root NEW_PRIVATE_G_CHILD`.
+Private actual harness `launch-repaired.py` reuses the earlier single-case driver,
+changing only fresh lab path/port and references to the same image/carried proof.
+Exact sources/diff/results/native commands/events/readiness/render/final custody
+are retained under `.../compose-artifact-private-v1/guard-repair` and
+`guard-repair-native`; hashes append to the same qualification JSON.
+
+**Disposition:** PASS_SCOPED for current source-free candidate on this existing
+qualified Windows64/Docker Desktop Linux/amd64 engine, fresh named state through
+protected browser management. Not complete ordinary installation: Docker/image
+acquisition, simple operator token retrieval, publisher authenticity, GUI desktop,
+other platforms, live service/human/final G13/G15/G17 remain separate gates.
+Self-asserted manifest is local checksum custody, not publisher authentication.
+Independent review and coordinator publication/readback/index remain pending.
+
+Trial update: earliest adapter-representation cause repaired once; one native49
+run and one fresh actual workload, no further failure/retry. Newly qualified
+bounded obligation: source-free current-artifact→fresh-state→protected-browser
+management on the named existing-engine target. Ordinary install-to-service
+remains open. Active/wait/token/provider/compute cost unavailable; no measured
+efficiency or convergence claim. Next: parent reviews exact diff/evidence,
+integrates/publishes once; lifecycle/ordinary handoff remain separate units.

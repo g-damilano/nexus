@@ -150,5 +150,87 @@
     "private_root": "G:/NexusQualification/compose-artifact-private-v1/corrected",
     "newly_closed_installation_obligations": 0,
     "next_authority": "Parent review before any product-source repair or actual workload retry"
+  },
+  "latest_status": "PASS_SCOPED_FRESH_SOURCE_FREE_PROTECTED_BROWSER_PUBLICATION_PENDING",
+  "latest_section": "guard_repair_continuation",
+  "guard_repair_continuation": {
+    "status": "PASS_SCOPED_FRESH_SOURCE_FREE_PROTECTED_BROWSER",
+    "product_delta": "Canonical Binds representation predicate only; exact observed volume and all other guards retained",
+    "source_sha256": {
+      "scripts/Start-NexusManagementCandidate.ps1": "dd37c10e55e78dc4e2efe5415478f7da753817d0333b0482e872015e967ff28e",
+      "tests/management_compose_binding_offline.ps1": "731f7f0ed1a10b60be53aa21f7b12e2aacfd861801499ff5cc791497d50f0959"
+    },
+    "native_actual_shared_guard_cases": {
+      "passed": 49,
+      "original_rejection_baseline": 1,
+      "empty_compose_stopped_running_positives": 4,
+      "new_representation_negatives": 18,
+      "invalid_named_volume_grammar": 4,
+      "existing_direct_guard_negatives": 22,
+      "external_calls": 0,
+      "results_sha256": "c8b4e3c14523ccf258179f305a5f7fb008a2c41d6ac4b0ce08b19cad31abb019"
+    },
+    "carried_installed_proof_sha256": "67fbce9bcb072b6f18f2de95bf1077aa88a278458de3b13c933be080fdabe203",
+    "image_id": "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1",
+    "wheel_sha256": "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952",
+    "additional_builds_tags_dependency_extractions": 0,
+    "actual": {
+      "workloads": 1,
+      "consumer_entry": "Bundled Windows PowerShell5.1 from outside checkout; explicit consent; NoBrowser then owned Chrome qualifier",
+      "host_python_or_checkout_required_by_consumer": false,
+      "stopped_binding_before_start_before_health": true,
+      "raw_binds_not_normalized": true,
+      "sole_named_rw_volume_labels_image": true,
+      "health_status": 200,
+      "unauthenticated_configuration_status": 401,
+      "current_served_asset_count": 7,
+      "current_served_asset_exact_hashes": true,
+      "uid_gid": "10001:10001",
+      "effective_capabilities_zero": true,
+      "tun_openvpn_absent": true,
+      "token_free_url_before_after_login": true,
+      "canonical_private_file_browser_form_login": true,
+      "visible_workspace_empty_services_inventory": true,
+      "runtime_applied": false,
+      "browser": "Chrome158.0.8127.89",
+      "finite_transport_bytes": 8388608,
+      "browser_guard_events": 0,
+      "blocked_page_requests": 0,
+      "browser_close_owned_child_nonrunning": true,
+      "start_calls": 1,
+      "exact_owned_stop_calls": 1,
+      "final_exact_ownership_nonrunning_readback": true,
+      "new_retained_containers": 1,
+      "new_retained_named_volumes": 1,
+      "new_retained_bridges": 1,
+      "anonymous_volumes": 0,
+      "runtime_controls_invoked": 0,
+      "deletions": 0
+    },
+    "private_evidence_sha256": {
+      "prelaunch-freeze.json": "99b7b2ff0547a2c4624138707ef13f10659d695351676408e74e248d4b95364d",
+      "guard-diff.patch": "1761676a42d8fd054e99a3e286963771a86fe03c4829fdcbb3f295b29e8509c4",
+      "actual-report.json": "d18070781e5a9354bec3c5346ffe8139546ac8f8cad1d63d863ed0bc74f57c3f",
+      "actual-command.json": "09142dcdb3df9468c74c8b910b186681713e77c58feb2d589cd1f21c19545017",
+      "native-stdout.json": "1bb3888ef778f424c05f621b418c55119850174ebd29ce32e7b6fb693daab125",
+      "native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "launch-evidence/events-private.jsonl": "b0e0730e694f4a612e300284ae485d8072b39b49d5cdf0ab9fcd658c0662e752",
+      "candidate-bundle/candidate.json": "8a830fe959c067c66f15eca4ca6c21101dca9e5f5941824a0021c1d922702fbc",
+      "candidate-bundle/compose.json": "83efa93fe777b2f725f0c143e0968ad49a23cd36fe85867fa1b9e6526eef6f3e",
+      "browser/owned-readiness.json": "ae5e00118dd9177ecb6eab791427841a9ffa16a2f722db30d3a9cba5a1abb8e1",
+      "browser/authenticated-empty.png": "0120f5b5c0ff17b38e5b254387b0920c2a238190c4a0014aff6d944266188d3f"
+    },
+    "private_root": "G:/NexusQualification/compose-artifact-private-v1/guard-repair",
+    "newly_qualified_scoped_obligations": [
+      "Existing qualified engine: source-free current candidate fresh named state through protected browser management"
+    ],
+    "residual_gates": [
+      "independent review", "coordinator publication/readback/index",
+      "ordinary operator token handoff", "publisher authenticity and release",
+      "Docker/image acquisition and other hosts", "desktop GUI creation",
+      "new-core actual owned lifecycle", "persistence updates rollback uninstall",
+      "human full UX accessibility and live service", "full G13 G15 G17"
+    ],
+    "actual_cost_active_wait_tokens_compute": "NOT_AVAILABLE"
   }
 }
