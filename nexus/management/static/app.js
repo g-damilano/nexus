@@ -30,6 +30,9 @@ let libraryTask = "overview";
 let libraryReturnFocus = null;
 let accountContext = null;
 let importedAccountTarget = null;
+let batchMode = false;
+let batchFiles = [];
+let batchAttempts = [];
 let authorizationNotice = "";
 const $ = (id) => document.getElementById(id);
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -218,6 +221,7 @@ function clearLibrarySecrets() {
   $("account-username").value = "";
   $("account-password").value = "";
   $("import-file").value = "";
+  clearBatchImport();
 }
 function renderLibraryTask() {
   $("library-actions").hidden = libraryTask !== "overview";
@@ -1321,6 +1325,7 @@ function setBusy(value) {
   $("account-form").setAttribute("aria-busy", String(value));
   updateAccountSave();
   $("import-form").setAttribute("aria-busy", String(value));
+  updateBatchControls();
   $("import-submit").textContent = value ? "Working…" : "Inspect and import profile";
   for (const node of $("services").querySelectorAll("button")) node.disabled = value || node.dataset.blocked === "true";
   for (const node of $("status-services").querySelectorAll("button")) node.disabled = value;
@@ -1559,6 +1564,321 @@ $("advanced").addEventListener("change", () => {
 $("add-service").addEventListener("click", () => { if (!busy && snapshot) openEditor(); });
 $("cancel-edit").addEventListener("click", () => closeEditor());
 $("endpoint-search").addEventListener("input", renderEndpoints);
+// Batch state is confined to the existing Import task. No inventory-based
+// reconciliation, automatic retries, or second service/account writer.
+const BATCH_MIB = 1024 * 1024;
+const BATCH_REASONS = new Set([
+  "invalid_region", "invalid_filename", "content_must_be_bytes", "profile_too_large",
+  "invalid_expected_sha256", "profile_exists", "replacement_target_missing",
+  "profile_revision_conflict", "unsafe_destination", "linked_library_path",
+  "unsafe_library_directory", "library_directory_must_be_private", "case_alias_collision",
+  "inputs_changed_during_import", "profile_write_failed", "profile_missing", "profile_unreadable",
+  "path_outside_library", "path_escape", "linked_path", "not_regular_file", "file_too_large",
+  "file_changed_during_read", "unsafe_dependency_path", "dependency_missing",
+  "dependency_unreadable", "dependency_empty", "unsupported_encoding",
+  "unsupported_control_character", "empty_inline_block", "unsupported_inline_syntax",
+  "unsupported_directive_encoding", "unsupported_escape_syntax", "unsupported_quoting",
+  "unsafe_directive", "credential_prerequisite_unverified", "duplicate_credential_directive",
+  "unsupported_dependency_syntax", "unsupported_arguments", "unsupported_device",
+  "unsupported_protocol", "unsupported_remote", "unsupported_directive",
+  "unterminated_inline_block", "required_client_directive_missing", "certificate_key_pair_incomplete"
+]);
+function batchKeys(value, required, optional = []) {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value)
+    && required.every((key) => Object.hasOwn(value, key))
+    && Object.keys(value).every((key) => [...required, ...optional].includes(key)));
+}
+function batchPrewrite(status, value) {
+  const codes = {
+    400: ["invalid_batch_fields", "invalid_batch_count", "invalid_upload_fields",
+      "invalid_base64", "content_encoding_not_supported", "invalid_request_body"],
+    413: ["profile_too_large", "batch_too_large"], 415: ["invalid_request_body"]
+  };
+  return Boolean(batchKeys(value, ["outcome", "reasons", "results", "live_verification", "runtime_applied"])
+    && value.outcome === "rejected" && value.runtime_applied === false
+    && value.live_verification === "not_run" && Array.isArray(value.results) && !value.results.length
+    && Array.isArray(value.reasons) && value.reasons.length === 1
+    && codes[status]?.includes(value.reasons[0]));
+}
+function batchLedger(value, inputs) {
+  if (!batchKeys(value, ["outcome", "reasons", "results", "live_verification", "runtime_applied"])
+      || value.runtime_applied !== false || value.live_verification !== "not_run"
+      || !Array.isArray(value.results) || value.results.length !== inputs.length
+      || !Array.isArray(value.reasons)) return false;
+  let fenced = false;
+  for (let index = 0; index < inputs.length; index += 1) {
+    const row = value.results[index], input = inputs[index];
+    if (!batchKeys(row, ["index", "outcome", "reasons", "profile"])
+        || row.index !== index || !Array.isArray(row.reasons)) return false;
+    if (fenced) {
+      if (row.outcome !== "not_attempted" || row.profile !== null
+          || JSON.stringify(row.reasons) !== '["prior_import_unconfirmed"]') return false;
+      continue;
+    }
+    if (row.outcome === "unconfirmed") {
+      if (row.profile !== null || row.reasons.length !== 1
+          || !["profile_write_failed", "profile_import_unconfirmed"].includes(row.reasons[0])) return false;
+      fenced = true;
+      continue;
+    }
+    if (row.outcome === "accepted") {
+      if (row.reasons.length || !row.profile || row.profile.status !== "static_valid") return false;
+    } else if (row.outcome === "duplicate_existing") {
+      if (row.profile !== null || JSON.stringify(row.reasons) !== '["profile_exists"]') return false;
+    } else if (["blocked", "unsupported"].includes(row.outcome)) {
+      if (row.reasons.length !== 1 || !BATCH_REASONS.has(row.reasons[0])
+          || row.reasons[0] === "profile_write_failed"
+          || (row.outcome === "unsupported" && !row.reasons[0].startsWith("unsupported_"))) return false;
+    } else return false;
+    if (row.profile !== null) {
+      const profile = row.profile;
+      if (!batchKeys(profile, ["endpoint_id", "region", "status", "connectivity"], ["credential_requirement"])
+          || profile.region !== input.region || profile.endpoint_id !== `${input.region}:${input.filename.slice(0, -5)}`
+          || !input.filename.endsWith(".ovpn") || profile.connectivity !== "unverified"
+          || !["static_valid", "blocked", "missing"].includes(profile.status)
+          || (Object.hasOwn(profile, "credential_requirement")
+            && (profile.credential_requirement !== "managed_account" || !input.managed))) return false;
+    }
+  }
+  return value.outcome === (fenced ? "unconfirmed" : "completed")
+    && JSON.stringify(value.reasons) === (fenced ? '["import_unconfirmed"]' : "[]");
+}
+function batchActive() {
+  return Boolean(session && batchMode && mode === "control" && controlView === "library" && libraryTask === "import");
+}
+function batchLimit(files) {
+  if (!files.length) return "No files chosen.";
+  if (files.length > 32) return "Choose at most 32 files.";
+  if (files.some((row) => !row.file || row.file.size > BATCH_MIB)) return "Each file must be at most 1 MiB.";
+  if (files.reduce((total, row) => total + row.file.size, 0) > 2 * BATCH_MIB) return "The selected files exceed 2 MiB total.";
+  return "";
+}
+function updateBatchControls() {
+  const fenced = batchFiles.some((file) => batchAttempts.some((attempt) => attempt.rows.some((row) =>
+    ["accepted", "unconfirmed"].includes(row.outcome) && row.region === file.region && row.filename === file.filename)));
+  $("batch-blocker").textContent = fenced
+    ? "Previously accepted or unconfirmed targets are fenced. Do not resend them."
+    : batchFiles.some((row) => !row.region.trim()) ? "Enter a location for every reviewed file." : "";
+  $("import-fields").disabled = busy || batchMode;
+  $("batch-fields").disabled = busy;
+  for (const id of ["import-single-mode", "import-batch-mode", "batch-refresh"]) $(id).disabled = busy;
+  $("batch-submit").disabled = busy || fenced || !batchActive() || Boolean(batchLimit(batchFiles))
+    || batchFiles.some((row) => !row.region.trim());
+  $("batch-remaining").disabled = busy || !batchActive()
+    || !batchAttempts.some((attempt) => attempt.rows.some((row) => row.retry && row.file));
+  $("batch-results").querySelectorAll("button,input").forEach((node) => { node.disabled = busy; });
+}
+function clearBatchImport() {
+  batchFiles = [];
+  batchAttempts = [];
+  batchMode = false;
+  $("batch-files").value = "";
+  $("batch-review").replaceChildren();
+  $("batch-results").replaceChildren();
+  $("batch-notice").textContent = "No files chosen.";
+  $("batch-empty").hidden = false;
+  $("batch-import").hidden = true;
+  $("import-fields").hidden = false;
+  $("import-single-mode").setAttribute("aria-pressed", "true");
+  $("import-batch-mode").setAttribute("aria-pressed", "false");
+  updateBatchControls();
+}
+function renderBatchReview() {
+  $("batch-review").replaceChildren();
+  batchFiles.forEach((row, index) => {
+    const section = element("div", undefined, "nx-tight nx-batch-row");
+    section.append(element("h4", `${index + 1} · ${row.filename}`),
+      element("p", `${row.file.size} bytes · original filename retained`, "nx-muted"));
+    const field = element("div", undefined, "nx-field");
+    const label = element("label", `Location for file ${index + 1}`);
+    const location = element("input", undefined, "nx-input");
+    location.id = `batch-region-${index}`;
+    location.maxLength = 80;
+    location.autocomplete = "off";
+    location.value = row.region;
+    label.htmlFor = location.id;
+    location.addEventListener("input", () => { row.region = location.value; updateBatchControls(); });
+    field.append(label, location);
+    const opt = element("label", undefined, "nx-check");
+    const managed = element("input");
+    managed.type = "checkbox";
+    managed.id = `batch-managed-${index}`;
+    managed.checked = row.managed;
+    managed.addEventListener("change", () => { row.managed = managed.checked; });
+    opt.append(managed, document.createTextNode(`Import file ${index + 1} for managed account setup (bare auth-user-pass only)`));
+    section.append(field, opt);
+    $("batch-review").append(section);
+  });
+  $("batch-notice").textContent = batchLimit(batchFiles)
+    || `${batchFiles.length} files. Review every location and managed choice before importing once.`;
+  updateBatchControls();
+}
+function renderBatchResults() {
+  const root = $("batch-results");
+  root.replaceChildren();
+  $("batch-empty").hidden = Boolean(batchAttempts.length);
+  batchAttempts.forEach((attempt, attemptIndex) => {
+    const section = element("section", undefined, "nx-stack");
+    section.append(element("h4", `Attempt ${attemptIndex + 1}`));
+    attempt.rows.forEach((row, index) => {
+      const item = element("div", undefined, "nx-tight nx-batch-row");
+      item.dataset.outcome = row.outcome;
+      item.append(element("p", `${index + 1} · ${row.region} / ${row.filename}`),
+        element("strong", row.outcome.replaceAll("_", " ")));
+      const detail = {
+        accepted: "Imported — connection unverified. Retained; never included in remaining files.",
+        duplicate_existing: "An existing target was not overwritten. This does not prove matching contents or which request created it.",
+        blocked: "Not imported. Review the reason and fix the source or location explicitly.",
+        unsupported: "Not imported. Outside the supported profile subset; companion files are not uploaded.",
+        unconfirmed: "May have been written. Fenced: do not reimport. Inventory identity cannot prove content or causality.",
+        not_attempted: "Not attempted after an unconfirmed row. A separate explicit reviewed intent is required.",
+        rejected_prewrite: "Verified empty-ledger preflight rejection: no files imported by this request. Fix inputs before explicitly reviewing again."
+      }[row.outcome];
+      item.append(element("p", detail, "nx-muted"));
+      if (row.reasons.length) item.append(element("p", `Reason: ${row.reasons.join(", ")}`, "nx-muted"));
+      if (row.profile) item.append(element("p", `Canonical endpoint: ${row.profile.endpoint_id}`, "nx-muted"));
+      if (row.file) {
+        const label = element("label", undefined, "nx-check");
+        const input = element("input");
+        input.type = "checkbox";
+        input.checked = Boolean(row.retry);
+        input.dataset.remaining = `${attemptIndex}:${index}`;
+        input.addEventListener("change", () => { row.retry = input.checked; updateBatchControls(); });
+        label.append(input, document.createTextNode("Select this definite nonwrite / not-attempted file for a new reviewed intent"));
+        item.append(label);
+      }
+      if (row.outcome === "accepted" && row.profile?.credential_requirement === "managed_account") {
+        const action = button(`Set up account for ${row.profile.endpoint_id}`,
+          () => openAccountTask(row.profile.endpoint_id));
+        action.dataset.batchAccount = row.profile.endpoint_id;
+        item.append(action);
+      }
+      section.append(item);
+    });
+    root.append(section);
+  });
+  updateBatchControls();
+}
+$("import-form").addEventListener("reset", clearBatchImport);
+$("import-batch-mode").addEventListener("click", () => {
+  if (busy || !session) return;
+  batchMode = true;
+  $("import-file").value = "";
+  $("import-fields").hidden = true;
+  $("batch-import").hidden = false;
+  $("import-single-mode").setAttribute("aria-pressed", "false");
+  $("import-batch-mode").setAttribute("aria-pressed", "true");
+  renderBatchReview();
+  $("batch-files").focus();
+});
+$("import-single-mode").addEventListener("click", () => {
+  if (busy) return;
+  clearBatchImport();
+  $("import-region").focus();
+});
+$("batch-files").addEventListener("change", () => {
+  if (busy || !batchActive()) return;
+  const files = [...$("batch-files").files];
+  const rows = files.map((file) => ({file, filename: file.name, region: "", managed: false}));
+  // Do not retain an unbounded over-limit selection in application state.
+  const problem = batchLimit(rows);
+  batchFiles = problem ? [] : rows;
+  $("batch-files").value = "";
+  renderBatchReview();
+  if (problem) $("batch-notice").textContent = problem;
+  else $("batch-region-0").focus();
+});
+$("batch-remaining").addEventListener("click", () => {
+  if (busy || !batchActive()) return;
+  batchFiles = [];
+  for (const attempt of batchAttempts) for (const row of attempt.rows) {
+    if (!row.retry || !row.file) continue;
+    batchFiles.push({file: row.file, filename: row.filename, region: row.region, managed: row.managed});
+    row.file = null; // Move, never duplicate a retryable source across attempts.
+    row.retry = false;
+  }
+  renderBatchResults();
+  renderBatchReview();
+  if (batchFiles.length) $("batch-region-0").focus();
+});
+$("batch-refresh").addEventListener("click", async () => {
+  if (busy || !batchActive()) return;
+  setBusy(true);
+  try {
+    const result = await refresh();
+    if (session) $("batch-notice").textContent = result.inventoryAvailable
+      ? "Evidence refreshed. Results retained; no file reimported or selected. Identity alone cannot reconcile unconfirmed writes."
+      : "Evidence refresh failed. Results retained; do not repeat accepted or unconfirmed imports.";
+  } catch (_) {
+    if (session) $("batch-notice").textContent = "Evidence refresh failed. Results retained; no automatic retry.";
+  } finally { setBusy(false); }
+});
+$("batch-submit").addEventListener("click", async () => {
+  if (busy || !batchActive() || $("batch-submit").disabled) return;
+  const reviewed = batchFiles.map((row) => ({...row}));
+  setBusy(true);
+  let sent = false;
+  try {
+    const files = [];
+    for (const row of reviewed) {
+      const bytes = new Uint8Array(await row.file.arrayBuffer());
+      let binary = "";
+      for (let offset = 0; offset < bytes.length; offset += 8192)
+        binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+      const item = {region: row.region, filename: row.filename, content_base64: btoa(binary)};
+      if (row.managed) item.credential_mode = "managed";
+      files.push(item);
+    }
+    const body = JSON.stringify({files});
+    if (new TextEncoder().encode(body).length > 3 * BATCH_MIB) {
+      $("batch-notice").textContent = "Request exceeds 3 MiB. Shorten location labels or choose fewer files; nothing sent.";
+      return;
+    }
+    sent = true;
+    const response = await fetch("/api/profiles/batch", {method: "POST",
+      headers: {"Content-Type": "application/json", "X-Nexus-CSRF": csrf, "X-Nexus-Session": session}, body});
+    if (response.status === 401) { signedOut(); return; }
+    const value = JSON.parse(await response.text());
+    const prewrite = batchPrewrite(response.status, value);
+    const valid = response.status === 200 && batchLedger(value, reviewed);
+    const rows = reviewed.map((input, index) => {
+      const result = valid ? value.results[index] : {
+        outcome: prewrite ? "rejected_prewrite" : "unconfirmed",
+        reasons: prewrite ? value.reasons : ["profile_import_unconfirmed"], profile: null
+      };
+      return {...input, ...result, retry: false,
+        file: ["accepted", "unconfirmed"].includes(result.outcome) ? null : input.file};
+    });
+    batchAttempts.push({rows});
+    batchFiles = [];
+    renderBatchReview();
+    renderBatchResults();
+    $("batch-notice").textContent = valid ? "Per-file results retained. No automatic retry or service selection."
+      : prewrite ? "Verified prewrite rejection. Fix inputs and explicitly select remaining files to review a new intent."
+        : "Response is unconfirmed. All possibly written files are fenced; no automatic retry.";
+    $("batch-results-title").focus();
+    if (valid && rows.some((row) => row.outcome === "accepted")) {
+      try {
+        const refreshed = await refresh();
+        if (session && !refreshed.inventoryAvailable)
+          $("batch-notice").textContent = "Results retained, but inventory refresh failed. Accepted files stay imported. Use Refresh evidence; never resubmit them.";
+      } catch (_) {
+        if (session) $("batch-notice").textContent = "Results retained, but evidence refresh failed. No automatic import retry.";
+      }
+    }
+  } catch (_) {
+    if (!session) return;
+    if (sent) {
+      batchAttempts.push({rows: reviewed.map((row) => ({...row, file: null, retry: false,
+        outcome: "unconfirmed", reasons: ["profile_import_unconfirmed"], profile: null}))});
+      batchFiles = [];
+      renderBatchReview();
+      renderBatchResults();
+      $("batch-notice").textContent = "Import response lost or unreadable. Files may have been written. All rows fenced; no automatic retry.";
+      $("batch-results-title").focus();
+    } else $("batch-notice").textContent = "Local file could not be read. Nothing sent; choose files again.";
+  } finally { setBusy(false); }
+});
 function showImportResult(text, error = false) {
   $("import-result").textContent = text;
   $("import-result").hidden = !text;
@@ -1716,7 +2036,7 @@ $("account-form").addEventListener("submit", async (event) => {
 });
 $("import-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (busy || mode !== "control" || controlView !== "library" || libraryTask !== "import") return;
+  if (busy || batchMode || mode !== "control" || controlView !== "library" || libraryTask !== "import") return;
   const file = $("import-file").files[0];
   if (!file) return;
   if (file.size > 1024 * 1024) {

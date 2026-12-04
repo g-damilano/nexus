@@ -97,7 +97,7 @@
           <div><button id="library-close" class="nx-btn nx-btn-quiet" type="button">Close library</button></div>
           <div id="library-actions" class="nx-row"><button id="library-import" class="nx-btn" type="button">Import a VPN profile</button><button id="library-accounts" class="nx-btn" type="button">Manage endpoint accounts</button></div>
           <div><button id="library-overview" class="nx-btn nx-btn-quiet" type="button" hidden>Back to library overview</button></div>
-          <p class="nx-muted">Import one existing .ovpn file at a time. Profiles are inspected without running scripts or VPNs. Saving accounts does not verify authentication, tunnels, DNS or traffic, or make blocked profiles ready.</p>
+          <p class="nx-muted">Check the existing profile inventory in endpoint selection first: discovered profiles need no reimport. Import only additional .ovpn files. Profiles are inspected without running scripts or VPNs. Account setup does not verify connectivity or make blocked profiles ready.</p>
           <form id="account-form" class="nx-form nx-stack" autocomplete="off">
             <section id="account-context" class="nx-note nx-tight" aria-labelledby="account-context-title" hidden>
               <h4 id="account-context-title">Review requested account target</h4><p id="account-context-targets"></p>
@@ -120,6 +120,7 @@
           <details id="profile-import">
             <summary id="import-toggle">Import a VPN profile</summary>
             <form id="import-form" class="nx-form nx-stack">
+              <div class="nx-row"><button id="import-single-mode" class="nx-btn" type="button" aria-pressed="true">One file</button><button id="import-batch-mode" class="nx-btn" type="button" aria-pressed="false">Several files</button></div>
               <fieldset id="import-fields" class="nx-stack">
                 <legend>Add to the profile library</legend>
                 <div class="nx-field"><label for="import-region">Location label</label><input id="import-region" class="nx-input" required maxlength="80" autocomplete="off" aria-describedby="import-help"></div>
@@ -129,6 +130,26 @@
                 <p id="import-managed-help" class="nx-muted">Allows only a bare auth-user-pass directive, without a filename or arguments. No credential files, key passphrases or scripts. After import, choose the endpoint in Configure endpoint accounts above and save its account. Import does not assign an account, select service members, start routing or verify authentication or connectivity.</p>
                 <div><button id="import-submit" class="nx-btn nx-btn-primary" type="submit">Inspect and import profile</button></div>
               </fieldset>
+              <section id="batch-import" class="nx-stack" aria-labelledby="batch-title" hidden>
+                <h4 id="batch-title" tabindex="-1">Review several profiles</h4>
+                <p id="batch-help" class="nx-muted">Choose 1–32 .ovpn files, up to 1 MiB each and 2 MiB total (3 MiB request). Assign every location explicitly and review the original filenames. Managed setup is opt-in per file, not an account assignment. No archives, directories, companion files, overwrite or automatic service selection.</p>
+                <fieldset id="batch-fields" class="nx-stack">
+                  <legend>Files and explicit locations</legend>
+                  <div class="nx-field"><label for="batch-files">VPN profiles (.ovpn)</label><input id="batch-files" class="nx-input" type="file" accept=".ovpn" multiple aria-describedby="batch-help"></div>
+                  <div id="batch-review" class="nx-stack"></div>
+                  <p id="batch-notice" class="nx-note" role="status">No files chosen.</p>
+                  <p id="batch-blocker" class="nx-muted" role="status"></p>
+                  <div><button id="batch-submit" class="nx-btn nx-btn-primary" type="button" disabled>Import reviewed files once</button></div>
+                </fieldset>
+                <p class="nx-muted">One ordered request, not an atomic transaction. Accepted files stay imported. Unconfirmed files may have been written and are fenced against retry; refresh cannot prove which request created a profile. Import does not verify connections, select service members, assign accounts, start or apply routing.</p>
+                <div><button id="batch-refresh" class="nx-btn" type="button">Refresh evidence — never reimport</button></div>
+                <section aria-labelledby="batch-results-title" class="nx-stack">
+                  <h4 id="batch-results-title" tabindex="-1">Per-file results</h4>
+                  <p id="batch-empty" class="nx-muted">No batch submitted.</p>
+                  <div id="batch-results" class="nx-stack" aria-live="polite"></div>
+                  <div><button id="batch-remaining" class="nx-btn" type="button" disabled>Review explicitly selected remaining files</button></div>
+                </section>
+              </section>
               <p id="import-result" class="nx-note" role="status" aria-live="polite" hidden></p>
               <div><button id="import-account-action" class="nx-btn" type="button" hidden>Set up imported endpoint account</button></div>
               <div><button id="return-to-selection" class="nx-btn" type="button" hidden>Return to endpoint selection</button></div>
