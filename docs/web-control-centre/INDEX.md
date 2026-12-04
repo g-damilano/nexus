@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**Current integrated backend/A01 frontier:** [369 affected source cases passed](events-a01-integration-20261204.md).
+Source90274edf preserves all93 mirrored package files and qualified A01.
+Independent viewer review and coherent full/installed replay remain pending.
+Earlier separate-branch/HOLD entries below are retained historical checkpoints.
+
 **A07 independent composite core PASS_SCOPED:** [retained run1 plus narrow teardown/E06 proof](events-core-composite-review-20261204.md).
 Original18/72/nine controls remain their exit1 cohort; fresh own-sink causal
 probe and corrected active-replacement-only run exit0. Two failures retained,

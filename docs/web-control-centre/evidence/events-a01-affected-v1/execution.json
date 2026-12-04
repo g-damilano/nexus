@@ -1,0 +1,40 @@
+{
+  "source_commit": "90274edfd8b476177857409308bf2cef696b8368",
+  "scope": "Combined A01/event-core affected source only; no full/UI/live claim",
+  "raw_Git_files": 3106,
+  "package_pairs": 93,
+  "changed_from_event_candidate2": [
+    "nexus/management/static/app.js"
+  ],
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests/test_management_composition.py",
+    "tests/test_management_ux_projection.py",
+    "tests/test_management_ux_stage02_review.py",
+    "tests/test_management_ux_stage02_capacity_counterexamples.py",
+    "tests/test_management_status_workspace.py",
+    "tests/test_management_service_control_http.py",
+    "tests/test_management_control_browser.py",
+    "tests/test_management_server.py",
+    "tests/test_management_security_review.py",
+    "tests/test_management_events.py",
+    "tests/test_management_events_http.py",
+    "tests/test_management_events_config_failure.py",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\events-a01-affected-d5dbf3ca649a\\pytest-cache",
+    "-v",
+    "-ra",
+    "--tb=short"
+  ],
+  "status": "COMPLETED",
+  "exit": 0,
+  "wall_seconds": 99.97,
+  "log_sha256": "b3765bc54663defb83c44d858b7ad999b6a76d33819772a5a8ac05739d560edf",
+  "raw_source_postflight_equal_preflight": true
+}
