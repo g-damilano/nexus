@@ -101,6 +101,18 @@ def test_all_94_composed_package_members_and_mirrors_are_closed():
     for path, change in owner["replaced"].items():
         assert expected[path] == change["before"]
         expected[path] = change["after"]
+    export_path = ROOT / "docs/web-control-centre/evidence/runtime-log-export-v1/inventory-delta.json"
+    export_raw = export_path.read_bytes().replace(b"\r\n", b"\n")
+    assert sha256(export_raw).hexdigest() == "2097c34de3665e9a1dac4627aaaa05fe74451a21d99e9d93a5c85c7e2fa6c099"
+    export_delta = json.loads(export_raw)
+    assert export_delta["parent"] == "cb6066b9836d3af599552207ea867a5dae4a88ef"
+    assert export_delta["previous_delta"] == owner_path.relative_to(ROOT).as_posix()
+    assert export_delta["previous_delta_sha256"] == sha256(owner_raw).hexdigest()
+    assert export_delta["count"] == len(expected) == 94
+    assert set(export_delta["replaced"]) == {"src/nexus/management/server.py"}
+    for path, change in export_delta["replaced"].items():
+        assert expected[path] == change["before"]
+        expected[path] = change["after"]
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src/nexus").rglob("*") if p.is_file()}
     assert actual == set(expected)
     mirrored = {p.relative_to(ROOT).as_posix() for p in (ROOT / "nexus").rglob("*") if p.is_file()}
