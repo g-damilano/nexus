@@ -415,3 +415,13 @@ management on the named existing-engine target. Ordinary install-to-service
 remains open. Active/wait/token/provider/compute cost unavailable; no measured
 efficiency or convergence claim. Next: parent reviews exact diff/evidence,
 integrates/publishes once; lifecycle/ordinary handoff remain separate units.
+
+Local commit readback exposed a custody distinction, not a runtime retry:
+the tested/bundled Windows core SHA above is `dd37c10e…`, whereas Git's LF
+blob is SHA256
+`1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee`.
+Exact byte comparison failed for that file; explicit CRLF→LF comparison matched
+the complete Git blob. Native test/receipt/qualification files matched Git bytes
+exactly. Preserve both identities: this is execution of the checksum-bound
+Windows bundle, **not byte-identical raw-LF Git-core execution**. No source/test/
+application change or extra workload followed; raw-Git replay/G17 is not inferred.

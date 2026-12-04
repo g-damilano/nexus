@@ -160,6 +160,14 @@
       "scripts/Start-NexusManagementCandidate.ps1": "dd37c10e55e78dc4e2efe5415478f7da753817d0333b0482e872015e967ff28e",
       "tests/management_compose_binding_offline.ps1": "731f7f0ed1a10b60be53aa21f7b12e2aacfd861801499ff5cc791497d50f0959"
     },
+    "git_lf_core_sha256": "1f0032df723aee895b5bf1eb293fc773071bd36ec89c231366096d7d1e037bee",
+    "source_custody": {
+      "actual_windows_core_matches_bundle_checksum": true,
+      "actual_windows_core_matches_git_bytes": false,
+      "actual_windows_core_crlf_to_lf_equals_complete_git_blob": true,
+      "native_test_matches_git_bytes": true,
+      "raw_git_lf_core_execution_claimed": false
+    },
     "native_actual_shared_guard_cases": {
       "passed": 49,
       "original_rejection_baseline": 1,
