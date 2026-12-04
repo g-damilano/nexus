@@ -1,0 +1,92 @@
+[
+  {
+    "classname": "tests.test_management_workspace",
+    "name": "test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard",
+    "outcome": "passed",
+    "seconds": "0.002"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_authority_and_parent_are_explicit",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_only_reviewed_workspace_delta_is_projected[style.css]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[app.js]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[index.html]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_changed_workspace_mirrors_are_byte_equal[style.css]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-function restoreEndpointFocus(key, reveal = false)-function restoreEndpointFocus(key, reveal = true)]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-[\"BUTTON\", \"SUMMARY\"].includes(event.target.tagName)-[\"BUTTON\", \"SUMMARY\", \"INPUT\"].includes(event.target.tagName)]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[app.js-restoreEndpointFocus(libraryReturnFocus.selectionKey, true);-restoreEndpointFocus(libraryReturnFocus.selectionKey);]",
+    "outcome": "passed",
+    "seconds": "0.001"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx :is(#editor,#library)-.nx :is(#editor,#library,#status)]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx-endpoint-list {max-height:min(24rem,40dvh)-.nx-endpoint-list {max-height:min(10rem,40dvh)]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_projection_rejects_undeclared_or_unsafe_deltas[index.html-id=\"editor-review-open\" class=\"nx-btn\" type=\"button\"-id=\"editor-review-open\" class=\"nx-btn\" type=\"submit\"]",
+    "outcome": "passed",
+    "seconds": "0.000"
+  },
+  {
+    "classname": "tests.test_management_a02_projection",
+    "name": "test_held_viewer_and_startup_changes_are_not_imported",
+    "outcome": "passed",
+    "seconds": "0.000"
+  }
+]

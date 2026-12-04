@@ -1,0 +1,18 @@
+F:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- F:\GitHub\nexus\.venv\Scripts\python.exe
+cachedir: G:\NexusQualification\a02-enter-contract-1d0451b52834\pytest-cache
+rootdir: G:\NexusQualification\a02-enter-contract-1d0451b52834\source
+configfile: pyproject.toml
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... ERROR: file or directory not found: tests/test_management_workspace.py::test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard
+
+collected 0 items
+
+- generated xml file: G:\NexusQualification\a02-enter-contract-1d0451b52834\results.xml -
+============================ no tests ran in 0.04s ============================
+Offline guard blocked events: []

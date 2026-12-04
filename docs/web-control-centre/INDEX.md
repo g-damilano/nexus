@@ -2,7 +2,9 @@
 
 **A02 independent presentation scope passes:** [selective integration excluding held viewer](a02-selective-integration-20261204.md).
 Final accounts/editor/native/focus cohorts pass; exact A02-only three-file
-projection preserves all other A01 bytes. Parent affected replay pending;
+projection preserves all other A01 bytes. Parent source282P/one legacy literal
+failure retained; versioned guard+14 projection checks15/15 pass, unchanged93
+production files. Explicit composite, not283-pass run. Installed replay pending;
 installed/genuinezoom/full closure not inferred. Batch UI U07 and viewer HOLD
 remain separate, neither unaccepted prototype is imported.
 

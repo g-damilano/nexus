@@ -1,0 +1,32 @@
+F:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- F:\GitHub\nexus\.venv\Scripts\python.exe
+cachedir: G:\NexusQualification\a02-enter-contract-60478ef0f2c8\pytest-cache
+rootdir: G:\NexusQualification\a02-enter-contract-60478ef0f2c8\source
+configfile: pyproject.toml
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 15 items
+
+..\..\..\..\source\tests\test_management_workspace.py::test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard PASSED [  6%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_projection_authority_and_parent_are_explicit PASSED [ 13%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js] PASSED [ 20%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html] PASSED [ 26%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[style.css] PASSED [ 33%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_changed_workspace_mirrors_are_byte_equal[app.js] PASSED [ 40%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_changed_workspace_mirrors_are_byte_equal[index.html] PASSED [ 46%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_changed_workspace_mirrors_are_byte_equal[style.css] PASSED [ 53%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_projection_rejects_undeclared_or_unsafe_deltas[app.js-function restoreEndpointFocus(key, reveal = false)-function restoreEndpointFocus(key, reveal = true)] PASSED [ 60%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_projection_rejects_undeclared_or_unsafe_deltas[app.js-["BUTTON", "SUMMARY"].includes(event.target.tagName)-["BUTTON", "SUMMARY", "INPUT"].includes(event.target.tagName)] PASSED [ 66%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_projection_rejects_undeclared_or_unsafe_deltas[app.js-restoreEndpointFocus(libraryReturnFocus.selectionKey, true);-restoreEndpointFocus(libraryReturnFocus.selectionKey);] PASSED [ 73%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx :is(#editor,#library)-.nx :is(#editor,#library,#status)] PASSED [ 80%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_projection_rejects_undeclared_or_unsafe_deltas[style.css-.nx-endpoint-list {max-height:min(24rem,40dvh)-.nx-endpoint-list {max-height:min(10rem,40dvh)] PASSED [ 86%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_projection_rejects_undeclared_or_unsafe_deltas[index.html-id="editor-review-open" class="nx-btn" type="button"-id="editor-review-open" class="nx-btn" type="submit"] PASSED [ 93%]
+..\..\..\..\source\tests\test_management_a02_projection.py::test_held_viewer_and_startup_changes_are_not_imported PASSED [100%]
+
+- generated xml file: G:\NexusQualification\a02-enter-contract-60478ef0f2c8\results.xml -
+============================= 15 passed in 3.76s ==============================
+Offline guard blocked events: []

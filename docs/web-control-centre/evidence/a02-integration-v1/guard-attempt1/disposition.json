@@ -1,0 +1,10 @@
+{
+  "outcome": "INVOCATION_FAILURE_NO_TESTS_RAN",
+  "exit": 4,
+  "cases_executed": 0,
+  "guard_events": 0,
+  "source_unchanged": true,
+  "reason": "Relative file::node selector not absolutized by existing launcher before its temporary working directory",
+  "repair": "Absolute source file::node selector only; no launcher/test/production/guard modification",
+  "evidence": "Exact original execution/log/source/package files"
+}

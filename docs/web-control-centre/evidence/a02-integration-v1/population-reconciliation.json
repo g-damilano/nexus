@@ -1,0 +1,17 @@
+{
+  "scope": "Explicit composite source reconciliation, NOT one283-pass run",
+  "first_source": "a64f9226a2b260432a74c8158fe86d31c8fdd4bd",
+  "followup_source": "c471bbc6942c80e5b7cb209b4991cfa3317c0cf5",
+  "original_selected": 283,
+  "original_unchanged_passes_retained": 282,
+  "original_failure": [
+    "tests.test_management_workspace",
+    "test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard"
+  ],
+  "versioned_failed_case_replayed_pass": true,
+  "prior_pass_cases_replayed_unchanged": 14,
+  "followup_passed": 15,
+  "production_all93_equal": true,
+  "original_zero_test_invocation_retained": true,
+  "no_full_or_installed_claim": true
+}

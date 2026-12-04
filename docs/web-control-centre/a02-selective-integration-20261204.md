@@ -1,7 +1,7 @@
 # A02 workspace presentation — independent scope and selective integration
 
-**Independent workspace presentation PASS_SCOPED; parent integration replay
-pending.** Full A02/stage/product closure, genuine200 and human acceptance are
+**Independent workspace presentation PASS_SCOPED; parent affected source scope
+passes as an explicit composite.** Full A02/stage/product closure, genuine200 and human acceptance are
 not claimed. The separate viewer remains HOLD and is **not integrated**.
 
 Owner product `ba01a78bfc882ec6282d08186dbf515dddfc49e7`;
@@ -85,6 +85,24 @@ Enter/Space/pointer and ordinary field no-submit evidence grounds the revision;
 no skip, xfail, comment containing old syntax or weakened browser oracle.
 A narrowly affected replay of that case plus14 projection cases follows; the
 other282 original outcomes are retained, not silently relabelled as a new run.
+
+The first narrow invocation on `c471bbc6942c80e5b7cb209b4991cfa3317c0cf5`
+exits4 with zero tests: a relative `file::node` selector is not absolutized by
+the existing launcher's path conversion before its temporary working directory.
+[Original invocation evidence](evidence/a02-integration-v1/guard-attempt1/execution.json)
+and its unchanged source/package/log remain retained. The sole invocation
+correction is an absolute source-file selector; launcher, tests, guards and
+production stay unchanged. No application pass is inferred from collection0.
+
+The corrected narrow command executes **15/15 passing**, exit0/zero guard events,
+on the same `c471bbc6` source; all3448 raw files and93 package pairs remain exact.
+[Actual execution](evidence/a02-integration-v1/guard-followup/execution.json),
+[population](evidence/a02-integration-v1/guard-followup/population.json),
+[explicit reconciliation](evidence/a02-integration-v1/population-reconciliation.json).
+The15 comprise the versioned failed case plus14 already-passing projection
+checks. All282 original passes are retained, and all93 production file hashes
+match the first run. This is **not** a new283-pass run or a full regression.
+Original282P/1F and exit4/zero-test evidence remain unchanged.
 
 Installed/genuine-zoom qualification will use the coherent combined candidate,
 not substitute owner screenshots or repeat full regression between every

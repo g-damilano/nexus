@@ -1,0 +1,35 @@
+{
+  "source_commit": "c471bbc6942c80e5b7cb209b4991cfa3317c0cf5",
+  "baseline_owner_package_commit": "a14c621edae943ea5305a385434abf9e2618ccf7",
+  "scope": "Versioned Enter source contract plus projection controls only; production unchanged from a64f9226",
+  "raw_Git_files": 3448,
+  "package_pairs": 93,
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe",
+    "-P",
+    "scripts/safe_pytest.py",
+    "tests/test_management_workspace.py::test_single_submit_handler_and_field_enter_rule_preserve_button_keyboard",
+    "tests/test_management_a02_projection.py",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=G:\\NexusQualification\\a02-enter-contract-1d0451b52834\\pytest-cache",
+    "-v",
+    "-ra",
+    "--tb=short",
+    "--junitxml=G:\\NexusQualification\\a02-enter-contract-1d0451b52834\\results.xml"
+  ],
+  "status": "COMPLETED",
+  "changed_package_paths": [
+    "nexus/management/static/app.js",
+    "nexus/management/static/index.html",
+    "nexus/management/static/style.css"
+  ],
+  "projection_sha256": "2371d15438c2c473e28cdc1b8fd9bf108d288a9b743872202935061adffc1573",
+  "exit": 4,
+  "wall_seconds": 1.06,
+  "log_sha256": "c6dd756f00b47523813a65021824d6805332b823479bf2347b63cab6a3eb4392",
+  "raw_source_postflight_equal_preflight": true
+}
