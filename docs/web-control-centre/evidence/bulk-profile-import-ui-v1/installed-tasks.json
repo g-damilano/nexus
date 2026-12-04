@@ -1,0 +1,661 @@
+{
+  "baseline": {
+    "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-73ynjc2s",
+    "results": {
+      "NO_CHANGE_two_explicit_mixed_location_imports_exact_bytes": true,
+      "NO_CHANGE_two_single_POSTs_no_batch_or_other_write": true,
+      "NO_CHANGE_same_draft_and_no_automatic_membership": true,
+      "NO_CHANGE_exact_import_origin_return": true,
+      "seven_served_assets_stable_prepost": true,
+      "configuration_unchanged_zero_runtime_actions": true
+    },
+    "served_pre": {
+      "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "served_post": {
+      "app.js": "9b6f36272ac79b241b5f323f67c86fb45c9f670eaf70f42b4ffe8b400836040c",
+      "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+      "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+      "index.html": "471542c6513b1fea6734b23f03f1f2f187cfafec7a1008ef774cee7e58c9723c",
+      "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+      "style.css": "8f6f245b701bc675c1a81de8afc18820fe2466040bd375d25913646c83d05e01",
+      "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "guard_events": [],
+    "page_errors": 0
+  },
+  "passing_executions": {
+    "core-proof": {
+      "case": "core-proof",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-ewzxfzyc",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "actual_JS_ledger_validator_positive_and_strict_negative_controls": true,
+        "no_inferred_locations_or_managed_defaults_7": true,
+        "explicit_reselection_same_accepted_targets_still_fenced_no_POST": true,
+        "managed_action_exact_single_target_not_all_batch": true,
+        "existing_target_review_no_implicit_assignment": true,
+        "explicit_account_review_selects_only_one_target": true,
+        "new_credentials_present_before_ordinary_context_exit": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true,
+        "identity_key_and_preexisting_profile_exact_bytes_unchanged": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "780bda4ea8e51ac3edb4b8ad3e81bc48ad72ecb0"
+    },
+    "core": {
+      "case": "core",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-pze3581x",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "actual_JS_ledger_validator_positive_and_strict_negative_controls": true,
+        "no_inferred_locations_or_managed_defaults_7": true,
+        "explicit_reselection_same_accepted_targets_still_fenced_no_POST": true,
+        "managed_action_exact_single_target_not_all_batch": true,
+        "existing_target_review_no_implicit_assignment": true,
+        "explicit_account_review_selects_only_one_target": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "720b7b887856b7512b58873cf869a460336894c1"
+    },
+    "fallback": {
+      "case": "fallback",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-tn44wx_9",
+      "results": {
+        "NO_CHANGE_two_explicit_mixed_location_imports_exact_bytes": true,
+        "NO_CHANGE_two_single_POSTs_no_batch_or_other_write": true,
+        "NO_CHANGE_same_draft_and_no_automatic_membership": true,
+        "NO_CHANGE_exact_import_origin_return": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "0709ddfe180e252f040c078b436c1b0ea10a54da"
+    },
+    "layout-proof": {
+      "case": "layout-proof",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-8ask3ycy",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "native_Tab_location_to_managed_with_focus": true,
+        "ordered_actual_ledger_3": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "managed_action_exact_single_target_not_all_batch": true,
+        "existing_target_review_no_implicit_assignment": true,
+        "explicit_account_review_selects_only_one_target": true,
+        "new_credentials_present_before_ordinary_context_exit": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true,
+        "identity_key_and_preexisting_profile_exact_bytes_unchanged": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [
+        {
+          "name": "320x800-batch-review",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "1440x900-batch-review",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "320x800-batch-results",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "1440x900-batch-results",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        }
+      ],
+      "harness_commit": "780bda4ea8e51ac3edb4b8ad3e81bc48ad72ecb0"
+    },
+    "layout-short": {
+      "case": "layout-short",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-f_85wqu2",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "native_Tab_location_to_managed_with_focus": true,
+        "ordered_actual_ledger_3": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "managed_action_exact_single_target_not_all_batch": true,
+        "existing_target_review_no_implicit_assignment": true,
+        "explicit_account_review_selects_only_one_target": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [
+        {
+          "name": "320x800-batch-review",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "1440x900-batch-review",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "320x800-batch-results",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        },
+        {
+          "name": "1440x900-batch-results",
+          "pageOverflow": false,
+          "unnamedControls": 0,
+          "smallTargets": 0
+        }
+      ],
+      "harness_commit": "0709ddfe180e252f040c078b436c1b0ea10a54da"
+    },
+    "limits": {
+      "case": "limits",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-upe6ok44",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "empty_readable_no_submit": true,
+        "limit_count_no_POST": true,
+        "limit_individual_no_POST": true,
+        "limit_aggregate_no_POST": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "720b7b887856b7512b58873cf869a460336894c1"
+    },
+    "malformed": {
+      "case": "malformed",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-vowjcv95",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "malformed_missing_all_new_rows_unconfirmed_no_retry": true,
+        "actual_handler_wrote_but_missing_delivery_fenced": true,
+        "no_inferred_locations_or_managed_defaults_4": true,
+        "malformed_reordered_all_new_rows_unconfirmed_no_retry": true,
+        "actual_handler_wrote_but_reordered_delivery_fenced": true,
+        "no_inferred_locations_or_managed_defaults_7": true,
+        "malformed_identity_all_new_rows_unconfirmed_no_retry": true,
+        "actual_handler_wrote_but_identity_delivery_fenced": true,
+        "no_inferred_locations_or_managed_defaults_10": true,
+        "malformed_unknown_all_new_rows_unconfirmed_no_retry": true,
+        "actual_handler_wrote_but_unknown_delivery_fenced": true,
+        "no_inferred_locations_or_managed_defaults_13": true,
+        "malformed_status_all_new_rows_unconfirmed_no_retry": true,
+        "actual_handler_wrote_but_status_delivery_fenced": true,
+        "no_inferred_locations_or_managed_defaults_16": true,
+        "malformed_loss_all_new_rows_unconfirmed_no_retry": true,
+        "actual_handler_wrote_but_loss_delivery_fenced": true,
+        "malformed_no_automatic_replay_six_distinct_intents": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "720b7b887856b7512b58873cf869a460336894c1"
+    },
+    "outcomes-proof": {
+      "case": "outcomes-proof",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-v1x5yt_i",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "duplicates_and_holds_do_not_overwrite_or_publish": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true,
+        "identity_key_and_preexisting_profile_exact_bytes_unchanged": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "780bda4ea8e51ac3edb4b8ad3e81bc48ad72ecb0"
+    },
+    "outcomes": {
+      "case": "outcomes",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-ncmf2wo0",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "duplicates_and_holds_do_not_overwrite_or_publish": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "720b7b887856b7512b58873cf869a460336894c1"
+    },
+    "prewrite": {
+      "case": "prewrite",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-hq783npj",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "actual_preflight_late_invalid_base64_zero_publication": true,
+        "verified_empty_rejection_only_explicit_retry_checkboxes": true,
+        "ordered_actual_ledger_7": true,
+        "explicit_fixed_prewrite_new_intent_published_only_chosen": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "720b7b887856b7512b58873cf869a460336894c1"
+    },
+    "refresh-failure": {
+      "case": "refresh-failure",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-iam5_9k4",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "confirmed_rows_retained_despite_refresh_failure": true,
+        "ordered_actual_ledger_7": true,
+        "explicit_refresh_does_not_reimport": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "720b7b887856b7512b58873cf869a460336894c1"
+    },
+    "uncertain-proof": {
+      "case": "uncertain-proof",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-o8957nii",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "synthetic_publication_prefix_and_no_suffix": true,
+        "only_not_attempted_available_unchecked": true,
+        "remaining_requires_new_review_no_implicit_POST": true,
+        "ordered_actual_ledger_9": true,
+        "explicit_second_intent_suffix_only_not_prefix_or_unconfirmed": true,
+        "explicit_suffix_published": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true,
+        "identity_key_and_preexisting_profile_exact_bytes_unchanged": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "780bda4ea8e51ac3edb4b8ad3e81bc48ad72ecb0"
+    },
+    "uncertain": {
+      "case": "uncertain",
+      "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-b0ax9vff",
+      "results": {
+        "explicit_multiple_choice_no_directory_or_archive": true,
+        "no_inferred_locations_or_managed_defaults_1": true,
+        "ordered_actual_ledger_2": true,
+        "actual_accepted_bytes": true,
+        "one_ordered_exact_batch_request_no_single_fanout": true,
+        "exact_original_B_D_no_automatic_selection": true,
+        "synthetic_publication_prefix_and_no_suffix": true,
+        "only_not_attempted_available_unchecked": true,
+        "remaining_requires_new_review_no_implicit_POST": true,
+        "ordered_actual_ledger_9": true,
+        "explicit_second_intent_suffix_only_not_prefix_or_unconfirmed": true,
+        "explicit_suffix_published": true,
+        "return_exact_original_Import_focus_and_B_D": true,
+        "leaving_clears_file_selection_contents_results_and_new_credentials": true,
+        "seven_served_assets_stable_prepost": true,
+        "configuration_unchanged_zero_runtime_actions": true
+      },
+      "served_pre": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "served_post": {
+        "app.js": "a28ecb9ff85056dceed33c5fbe5253421074d76303f1096bb2037f529d312aef",
+        "components.css": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "icons.svg": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "index.html": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "nexus-mark.svg": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "style.css": "c2cf8674511033ed130e9cbb4284801f9434c8fd63ca9616df04fe5f2f218171",
+        "tokens.css": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+      },
+      "guard_events": [],
+      "blocked_page_requests": 0,
+      "page_errors": 0,
+      "captures": [],
+      "harness_commit": "720b7b887856b7512b58873cf869a460336894c1"
+    }
+  },
+  "final_task_selection": [
+    "core-proof",
+    "outcomes-proof",
+    "uncertain-proof",
+    "refresh-failure",
+    "prewrite",
+    "malformed",
+    "limits",
+    "layout-proof",
+    "fallback"
+  ],
+  "final_selection_is_composite_not_single_execution": true,
+  "old_cohorts_retained_not_relabelled": true,
+  "synthetic_faults_not_actual_wire_loss_or_OS_picker": true
+}

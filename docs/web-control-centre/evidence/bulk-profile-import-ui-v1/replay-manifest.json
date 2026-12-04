@@ -1,0 +1,538 @@
+{
+  "build_and_install": {
+    "baseline-v2": {
+      "argv": [
+        [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-m",
+          "pip",
+          "wheel",
+          "--no-index",
+          "--no-deps",
+          "--no-build-isolation",
+          "--wheel-dir",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\wheels",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\build"
+        ],
+        [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--no-deps",
+          "--target",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\wheels\\nexus_router-0.1.0-py3-none-any.whl"
+        ]
+      ],
+      "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+        "TMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\cache",
+        "PYTHONPATH": "G:/NexusQualification/ux-runtime/venv/Lib/site-packages"
+      }
+    },
+    "candidate1": {
+      "argv": [
+        [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-m",
+          "pip",
+          "wheel",
+          "--no-index",
+          "--no-deps",
+          "--no-build-isolation",
+          "--wheel-dir",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\wheels",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\build"
+        ],
+        [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--no-deps",
+          "--target",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\wheels\\nexus_router-0.1.0-py3-none-any.whl"
+        ]
+      ],
+      "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TEMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+        "TMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+        "LOCALAPPDATA": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local",
+        "PIP_CACHE_DIR": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\cache",
+        "PYTHONPATH": "G:/NexusQualification/ux-runtime/venv/Lib/site-packages"
+      }
+    }
+  },
+  "baseline": {
+    "commands": [
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw\\scripts\\safe_pytest.py",
+          "--check-guard"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1",
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\guard.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw\\scripts\\safe_pytest.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw\\tests\\test_management_library_workspace.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw\\tests\\test_management_profile_upload.py",
+          "-o",
+          "addopts=",
+          "-o",
+          "cache_dir=G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\cache",
+          "-p",
+          "scripts.egress_diagnostic_test_cleanup",
+          "--collect-only",
+          "-q"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1",
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-collection.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw\\scripts\\safe_pytest.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw\\tests\\test_management_library_workspace.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw\\tests\\test_management_profile_upload.py",
+          "-o",
+          "addopts=",
+          "-o",
+          "cache_dir=G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\cache",
+          "-p",
+          "scripts.egress_diagnostic_test_cleanup",
+          "-v",
+          "-ra",
+          "--tb=short",
+          "--junitxml",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline.xml"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1",
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-source.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\baseline-v2\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\baseline-driver.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--baseline"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1",
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-browser.log",
+        "exit": 0
+      }
+    ],
+    "explicit_env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TEMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+      "TMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local",
+      "PYTHONPATH": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline-v2\\raw"
+    },
+    "versions": {
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0",
+      "aiohttp": "3.14.5",
+      "loguru": "0.8.0",
+      "cryptography": "51.0.0"
+    }
+  },
+  "candidate": {
+    "commands": [
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\scripts\\safe_pytest.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\tests\\test_management_library_workspace.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\tests\\test_management_profile_upload.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\tests\\test_management_batch_import_ui.py",
+          "-o",
+          "addopts=",
+          "-o",
+          "cache_dir=G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\cache",
+          "-p",
+          "scripts.egress_diagnostic_test_cleanup",
+          "--collect-only",
+          "-q"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\source-collection.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\scripts\\safe_pytest.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\tests\\test_management_library_workspace.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\tests\\test_management_profile_upload.py",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw\\tests\\test_management_batch_import_ui.py",
+          "-o",
+          "addopts=",
+          "-o",
+          "cache_dir=G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\cache",
+          "-p",
+          "scripts.egress_diagnostic_test_cleanup",
+          "-v",
+          "-ra",
+          "--tb=short",
+          "--junitxml",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\source.xml"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\source-execution.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "core"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-core.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "outcomes"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-outcomes.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "uncertain"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-uncertain.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "refresh-failure"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-refresh-failure.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "prewrite"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-prewrite.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "malformed"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-malformed.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "limits"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-limits.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_module('scripts.management_batch_import_browser',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "layout"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-layout.log",
+        "exit": 1
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\driver-0709ddfe.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "layout"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-layout-diagnostic.log",
+        "exit": 1
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\driver-0709ddfe.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "layout",
+          "--short-layout-root"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-layout-short.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\driver-0709ddfe.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "core",
+          "--baseline"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-fallback.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\driver-780bda4e.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "core"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-core-proof.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\driver-780bda4e.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "outcomes"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-outcomes-proof.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\driver-780bda4e.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "uncertain"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-uncertain-proof.log",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "F:/GitHub/nexus/.venv/Scripts/python.exe",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\raw');runpy.run_path('G:\\\\NexusQualification\\\\bulk-profile-import-ui-private-v1\\\\candidate1\\\\driver-780bda4e.py',run_name='__main__')",
+          "--installed",
+          "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\installed",
+          "--browser",
+          "C:/Program Files/Google/Chrome/Application/chrome.exe",
+          "--case",
+          "layout",
+          "--short-layout-root"
+        ],
+        "cwd": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1",
+        "timeout_s": 300,
+        "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-layout-proof.log",
+        "exit": 0
+      }
+    ],
+    "explicit_environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TEMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+      "TMP": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\temp",
+      "LOCALAPPDATA": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local",
+      "PYTHONPATH": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\raw"
+    }
+  },
+  "immutable_driver_overlays": [
+    {
+      "commit": "0709ddfe",
+      "path": "scripts/management_batch_import_browser.py",
+      "private_copy": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\driver-0709ddfe.py",
+      "sha256": "fb5247e03d0e344011372a6e4bb8512a1cbbd3e7fe0a0ebeca0b22389ce4025a"
+    },
+    {
+      "commit": "780bda4e",
+      "path": "scripts/management_batch_import_browser.py",
+      "private_copy": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\driver-780bda4e.py",
+      "sha256": "629d777d37e043e2a0b287c7a68830df41e7f31a79140f22e7d567125e391ebc"
+    }
+  ],
+  "raw_archive_command": [
+    "git",
+    "-c",
+    "safe.directory=G:/NexusQualification/bulk-profile-import-ui-v1",
+    "-c",
+    "core.commitGraph=false",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.eol=lf",
+    "-C",
+    "G:\\NexusQualification\\bulk-profile-import-ui-v1",
+    "archive",
+    "--format=zip",
+    "<exact source commit>"
+  ],
+  "archive_stdout": "Capture binary bytes (not PowerShell text redirection); verify every Git blob using private full source manifest",
+  "executed_python": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+  "python_recorded": "3.12.10",
+  "offline_build_backend_versions": {
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "third_party_environment_not_content_sealed": true,
+  "fresh_replay_prefix_substitution_required": true
+}

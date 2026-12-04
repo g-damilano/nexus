@@ -1,0 +1,76 @@
+{
+  "archive_preparation": {
+    "status": "FAIL_RETAINED_BEFORE_BUILD_TEST",
+    "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\baseline",
+    "reason": "Inherited archive EOL conversion: .dockerignore179 vs raw162 bytes",
+    "repair": "Private Git archive adapter explicit autocrlf=false/eol=lf, fresh baseline-v2; raw oracle unchanged"
+  },
+  "layout_first": {
+    "status": "FAIL_RETAINED",
+    "source_commit": "720b7b887856b7512b58873cf869a460336894c1",
+    "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-_tb3f1e4",
+    "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-layout.log",
+    "actual_progress": {
+      "explicit_multiple_choice_no_directory_or_archive": true,
+      "no_inferred_locations_or_managed_defaults_1": true,
+      "native_Tab_location_to_managed_with_focus": true,
+      "ordered_actual_ledger_3": false
+    },
+    "exception": "FileNotFoundError reading expected accepted destination",
+    "first_safe_backend_ledger_not_retained": true
+  },
+  "layout_diagnostic": {
+    "status": "FAIL_RETAINED",
+    "harness_commit": "0709ddfe180e252f040c078b436c1b0ea10a54da",
+    "artifact": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\local\\Temp\\opencode\\nexus-diagnostics-browser-c0z91l71",
+    "log": "G:\\NexusQualification\\bulk-profile-import-ui-private-v1\\candidate1\\browser-layout-diagnostic.log",
+    "actual_progress": {
+      "explicit_multiple_choice_no_directory_or_archive": true,
+      "no_inferred_locations_or_managed_defaults_1": true,
+      "native_Tab_location_to_managed_with_focus": true,
+      "ordered_actual_ledger_3": false
+    },
+    "actual_HTTP_status": 200,
+    "actual_canonical_ledger": {
+      "outcome": "unconfirmed",
+      "reasons": [
+        "import_unconfirmed"
+      ],
+      "results": [
+        {
+          "index": 0,
+          "outcome": "unconfirmed",
+          "reasons": [
+            "profile_write_failed"
+          ],
+          "profile": null
+        },
+        {
+          "index": 1,
+          "outcome": "not_attempted",
+          "reasons": [
+            "prior_import_unconfirmed"
+          ],
+          "profile": null
+        }
+      ],
+      "live_verification": "not_run",
+      "runtime_applied": false
+    }
+  },
+  "origin": {
+    "observation": "Long-prefix fixture returned profile_write_failed/unconfirmed and fenced suffix; same long labels passed with only owned state prefix shortened",
+    "inference": "Win32 combined-path constraint; exact failing syscall/native cause not established",
+    "production_fix": "NONE",
+    "first_failure_oracles_weakened": false
+  },
+  "supplemental_proof_gap": {
+    "credential_exit": "Original empty-input check strengthened by actual credential entry before exit",
+    "duplicate": "Compare exact original bytes, not merely different from attempted replacement",
+    "identity_key": "Actual pre/post byte comparison added; no state/key fingerprints exported"
+  },
+  "metadata_only_setup_errors": [
+    "Unquoted PowerShell commit braces; quoted resolver succeeded",
+    "Private authority console cp1252 encoding error; UTF8 console recovery; hash verified, no private source exported"
+  ]
+}
