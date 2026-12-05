@@ -66,3 +66,13 @@ owner/feature exact remote readback and README-only default-branch discovery.
 Whole-product G00/G17, ordinary installation/handoff, trust/acquisition,
 fault recovery, platform support, security/accessibility/human/live acceptance
 remain separate; no runtime main merge, release or VPN operation.
+
+### Exact remote custody completed
+
+Published feature/integration checkpoint
+`091780cc075f9cc48449c7463ef98e4285e6ce51`, owner checkpoint `aa25d74b...`.
+Readback verified 133 changed-path records and 96 unique exact Git blobs,
+including retained failure history and independent review.
+Default-branch `9e3d729d193864bfdf014122e2bacf773a125b58` changes README only;
+exact README bytes and branch heads rechecked. This closes publication custody
+for the declared increment, not execution/native/full-product G17.

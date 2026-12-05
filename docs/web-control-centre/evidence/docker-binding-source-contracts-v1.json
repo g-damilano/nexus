@@ -1,0 +1,23 @@
+{
+  "candidate": "e8ad8f7fee8850f39ff58d9ce9505d2c9230a64a",
+  "production_source_candidate": "312c4df339df2b083cbbcecf00c2fb8d4674d9f7",
+  "workdir": "G:/NexusQualification/docker-image-binding-v1",
+  "interpreter": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+  "command": "-B -P scripts/safe_pytest.py tests/test_management_launch_candidate_contract.py tests/test_management_owned_candidate_contract.py -q -o addopts= -p loguru -p scripts.egress_diagnostic_test_cleanup -o cache_dir=G:/NexusQualification/docker-image-binding-source-contracts-v1/cache --basetemp G:/NexusQualification/docker-image-binding-source-contracts-v1/pytest",
+  "environment": {
+    "LOCALAPPDATA": "G:/NexusQualification/docker-image-binding-source-contracts-v1/local",
+    "TEMP": "G:/NexusQualification/docker-image-binding-source-contracts-v1/temp",
+    "TMP": "G:/NexusQualification/docker-image-binding-source-contracts-v1/temp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "result": "PASS_SCOPED",
+  "exit": 0,
+  "passed": 10,
+  "pytest_reported_seconds": 0.12,
+  "offline_guard_blocked_events": [],
+  "packaged_imports": "src/nexus",
+  "warning": "Existing pytest_asyncio asyncio_default_fixture_loop_scope unset deprecation warning.",
+  "scope": "Parent source-distribution and ownership static contracts for the changed PowerShell core; not native40 or live19 replays.",
+  "evidence_kind": "Transcription of observed shell tool stdout; no raw private resource or state data.",
+  "active_tokens_provider_compute_cost": "UNKNOWN"
+}

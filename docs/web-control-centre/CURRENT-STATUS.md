@@ -6,14 +6,19 @@ Windows expert artifact-revision forward/reverse compatibility is
 One seed/state, protected critical backup unchanged,28 HTTP assertions, all three
 children/clients/listeners/locks closed. Both artifacts are0.1.0, not an installer,
 semver upgrade, atomic rollback or restore/fault-recovery qualification.
-Exact remote publication pending.
+Exact remote readback passed at `091780cc075f9cc48449c7463ef98e4285e6ce51`
+(133 path records/96 unique blobs); main README-only index `9e3d729d...`.
 
 Docker ordinal exact-image source at `312c4df339df2b083cbbcecf00c2fb8d4674d9f7`
 passed independent source/native review: unchanged NUL counterexample first,
 then40 native cases. Prior defect/native32 remain separately preserved. Frozen
-live recipe `a384946ee1e80544ee38c91cbbd18c72c3b0314a` was parent inspected;
-one fresh isolated attempt released after Windows resource closure. Outcome
-pending; this is not an actual restart pass or retained-instance authority.
+live recipe `a384946ee1e80544ee38c91cbbd18c72c3b0314a` was parent inspected.
+One fresh isolated producer attempt passed at `e8ad8f7f...`:19 HTTP assertions,
+4 private readers,2 Starts/2 Stops, final container confirmed stopped with
+volume/network retained. Independently driver/evidence-reviewed
+ACCEPT_SCOPED_LIVE_EVIDENCE; exact remote publication pending.
+See [integration and limits](docker-image-binding-integrated-20261205.md);
+no recreation/update/rollback, ordinary handoff or retained-instance authority.
 
 Functional source checkpoint `f6bf7577add2909fcff0f7ceeeea76400737029c`:
 batch UI+A02 selective integration,213 affected source passes and independent
@@ -24,7 +29,7 @@ existing-engine candidate and independent raw-LF guard scope are qualified in
 [DEP-B](compose-artifact-integrated-20261204.md), separately from application code.
 Historical failures and scoped results remain in the linked receipts.
 
-Docker DEP-P is **HOLD at source_plan_native**:
+Historical Docker DEP-P prefix was **HOLD at source_plan_native**:
 [current ownership/image binding](docker-restart-receipt-v1.md).
 Exact raw owned core accepts only033746..., not the requested DEP-B ef1bf... image;
 the separately qualified Compose startup wrapper is not owned-lifecycle authority.

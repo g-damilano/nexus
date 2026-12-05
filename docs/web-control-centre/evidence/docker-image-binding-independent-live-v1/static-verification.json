@@ -1,0 +1,23 @@
+{
+  "status": "PASS_STATIC_PUBLIC_EVIDENCE_CONSISTENCY_ONLY",
+  "frozen_recipe_helper_contract_manifest_inspection_unchanged": {
+    "docker_replay.py": "3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1",
+    "live_native_plan.ps1": "94aa053d3f32cbc4f2af198a01c0983ec9164423e89ba5156b9234cd35acd1db",
+    "live-manifest.json": "78a89c73e3d02674451be9201f62606e01cfa9e9814c9ee55e6ddd479b2dffae",
+    "live-contract.md": "c3d050348a7b77a2b12d9f27e8d1f2c3121d6dd5fedfbc5b37be05d8441b011e",
+    "live-source-inspection.json": "f7ffeceb793fba2855bd7e9624d1a6a8d9420973e0d003ae182c1592f339891c"
+  },
+  "source_pins_verified_against_immutable_git": {
+    "scripts/Start-NexusManagementCandidate.ps1": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023",
+    "scripts/Manage-NexusManagementCandidate.ps1": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691"
+  },
+  "reader_ast_hash_and_fixed_seven_path_bounds_verified": true,
+  "fixture_ast_literals_hash_verified_without_fixture_execution": true,
+  "execution_release_manifest_result_hashes_consistent": true,
+  "nineteen_direct_api_rows_and_four_reader_calls_match": true,
+  "container_start_stop_count_four_plus_initial_three_resource_creations": true,
+  "source_native40_and_packaged_production_unchanged": true,
+  "release_timing": "parent/producer record and explicit current authority; not independently timestamped",
+  "actual_independent_recipe_native_docker_http_host_execution": "NONE",
+  "private_state_or_process_log_inspection": "NONE"
+}

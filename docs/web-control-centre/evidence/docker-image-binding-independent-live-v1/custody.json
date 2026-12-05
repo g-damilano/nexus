@@ -1,0 +1,85 @@
+{
+  "accepted_source": "312c4df339df2b083cbbcecf00c2fb8d4674d9f7",
+  "frozen_recipe": "a384946ee1e80544ee38c91cbbd18c72c3b0314a",
+  "final_evidence": "e8ad8f7fee8850f39ff58d9ce9505d2c9230a64a",
+  "source_to_final_diff": [
+    "M\tdocs/web-control-centre/docker-image-binding-contract-v1.md",
+    "M\tdocs/web-control-centre/docker-image-binding-receipt-v1.md",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/docker_replay.py",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-contract.md",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-execution-manifest.json",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-manifest.json",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-parent-release.json",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-results.json",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-source-inspection.json",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live_native_plan.ps1"
+  ],
+  "frozen_to_final_diff": [
+    "M\tdocs/web-control-centre/docker-image-binding-contract-v1.md",
+    "M\tdocs/web-control-centre/docker-image-binding-receipt-v1.md",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-execution-manifest.json",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-parent-release.json",
+    "A\tdocs/web-control-centre/evidence/docker-image-binding-v1/live-results.json"
+  ],
+  "source_guard_manager_native40_test_byte_unchanged": true,
+  "recipe_byte_unchanged_since_freeze": true,
+  "unchanged_source_pins": {
+    "scripts/Start-NexusManagementCandidate.ps1": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023",
+    "scripts/Manage-NexusManagementCandidate.ps1": "86b80e09fbf06a720e969360438d84a4461eba311c5ce78ff7d9f23e99deb691",
+    "tests/management_image_binding_offline.ps1": "1c8bf1f4b84845b1a5acb006800e554f5d99c373e8d437b8851c216bcc8f922e"
+  },
+  "files": {
+    "docs/web-control-centre/evidence/docker-image-binding-v1/docker_replay.py": {
+      "sha256": "3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1",
+      "bytes": 36517,
+      "git_blob": "fbe3b53275abe8b138efc5faefc9ffd9b2e698cb"
+    },
+    "docs/web-control-centre/evidence/docker-image-binding-v1/live-contract.md": {
+      "sha256": "c3d050348a7b77a2b12d9f27e8d1f2c3121d6dd5fedfbc5b37be05d8441b011e",
+      "bytes": 9617,
+      "git_blob": "994f0cc46e605e18c691c27fa31866cd0ca495ab"
+    },
+    "docs/web-control-centre/evidence/docker-image-binding-v1/live-execution-manifest.json": {
+      "sha256": "3d8b185b91ce2e7a936c2c8a8eb6881d866db5f3696b25cc121a8957b3308185",
+      "bytes": 1752,
+      "git_blob": "b157f928287e7b58041652fc7c3671bcb911d68a"
+    },
+    "docs/web-control-centre/evidence/docker-image-binding-v1/live-manifest.json": {
+      "sha256": "78a89c73e3d02674451be9201f62606e01cfa9e9814c9ee55e6ddd479b2dffae",
+      "bytes": 1811,
+      "git_blob": "c49d6032fe080bdb38b395baa3b3b2f589200b7d"
+    },
+    "docs/web-control-centre/evidence/docker-image-binding-v1/live-parent-release.json": {
+      "sha256": "c1bd46d9b7d2f32cb4daa2f2d22a34a292410007b11fb2698c464c32bee8c09e",
+      "bytes": 1585,
+      "git_blob": "c430872005011559afd7e17936cd4a64e39d8208"
+    },
+    "docs/web-control-centre/evidence/docker-image-binding-v1/live-results.json": {
+      "sha256": "b480350a3e659f94561544a4367b0f931ad67d7d00d0ceb510b7df9c3f4eeef7",
+      "bytes": 2937,
+      "git_blob": "d218a726f2ff15ccbb369fd1ef6c007c71a92fec"
+    },
+    "docs/web-control-centre/evidence/docker-image-binding-v1/live-source-inspection.json": {
+      "sha256": "f7ffeceb793fba2855bd7e9624d1a6a8d9420973e0d003ae182c1592f339891c",
+      "bytes": 760,
+      "git_blob": "6f045e67a046d3bee3cdeea3667d43dc10fcd22d"
+    },
+    "docs/web-control-centre/evidence/docker-image-binding-v1/live_native_plan.ps1": {
+      "sha256": "94aa053d3f32cbc4f2af198a01c0983ec9164423e89ba5156b9234cd35acd1db",
+      "bytes": 1146,
+      "git_blob": "cd5408560d47a5576d262925c16180f68a5ee00e"
+    },
+    "docs/web-control-centre/docker-image-binding-contract-v1.md": {
+      "sha256": "9b71c7c9234846a1687b7af7e4f4bc163d4f07b2f0928c699db64e45301e6b83",
+      "bytes": 8302,
+      "git_blob": "1067910fe2517408c9de2b702a842bc50beb9b62"
+    },
+    "docs/web-control-centre/docker-image-binding-receipt-v1.md": {
+      "sha256": "d8f69f6692f00323ef50840c6be766786cbfaa9f6b13b37dfaccca41a31009ce",
+      "bytes": 24323,
+      "git_blob": "c9c134e501dd526fb5bc750058528e2252fa29e0"
+    }
+  },
+  "prior_source_native_packet_unchanged_sha256": "ef0df8d04d3524ce6ed804d781ff62dc8e2c070b22f7819c149e778be26d6fe0",
+  "independent_docker_native_http_host_execution": "NONE; immutable public Git reads only"
+}
