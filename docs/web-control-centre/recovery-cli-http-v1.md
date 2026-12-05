@@ -98,3 +98,19 @@ Owned output root `G:/NexusQualification/recovery-cli-http-private-v1` must be
 absent; script creates it exclusively. Read only `public-results.json` and
 `child/public-facts.json` for publication. Raw logs, synthetic credentials, state
 and tokens stay private and are retained, never copied into Git.
+
+## First actual command: evaluator initialization HOLD
+
+Frozen b568e5ee/recipe1304e5bb exited1 with no public stdout. Retained private
+traceback identifies guard line109 during unittest.mock import, before fixture
+seeding: unconditional `sys._getframe(1)` itself emits an audit event and recurses
+before the event filter. Source/destination/child directories were never created;
+zero child, listener or HTTP reached. Guard/public-result capture unavailable,
+not guard[]. [Retained facts](evidence/recovery-cli-http-v1/attempt-v1-initialization-hold.json).
+No Nexus defect or startup acceptance inferred. Private original root retained.
+
+Correct the guard at its originating layer: filter unrelated events before frame
+inspection, qualify the real installed audit hook (not only the pure predicate),
+preserve every denied operation and all prior startup/state/cleanup oracles.
+No authorization expansion, bypass, force termination or repeated unchanged attempt.
+A fresh root and independent changed-recipe review are required before replay.

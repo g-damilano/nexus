@@ -1,0 +1,20 @@
+{
+  "status": "HOLD_EVALUATOR_INITIALIZATION",
+  "recipe_commit": "b568e5ee",
+  "recipe_sha256": "1304e5bb4f4dc70a1eba2316a815567d04aef26f1cde1818a3155f2620ea988a",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/recovery-cli-http-v1/replay.py --run",
+  "exit": 1,
+  "public_stdout": "EMPTY",
+  "phase": "parent import initialization before fixture setup",
+  "observed_exception_classes": ["ValueError", "RecursionError"],
+  "earliest_cause": "guard called sys._getframe before filtering audited events; sys._getframe itself emits an audit event",
+  "child_processes_reached": 0,
+  "fixture_state_directories_created": 0,
+  "management_listeners_reached": 0,
+  "http_requests_reached": 0,
+  "basis": "Retained private traceback ends in replay.py guard line109 during parent line321 unittest.mock import; output root contains parent environment only, no child/source/destination.",
+  "guard_output": "UNAVAILABLE; cannot claim guard[]",
+  "public_results": "UNAVAILABLE; parent reporting try had not begun",
+  "private_traceback_bytes": 1080,
+  "qualification": "No product startup, auth, preservation or cleanup acceptance. Retained root is not reused."
+}
