@@ -90,3 +90,63 @@ native witnesses and3 Python custody/bundle controls PASS/guard[] in their state
 overlapping/synthetic scopes. Original reviewer setup failure retained. No Docker/
 private-input/desktop observation; actual execution recipe not reviewed by this
 verdict. No first-ever-preflight or ordinary installation/handoff acceptance.
+
+## Versioned actual CLI/shared-launch qualification
+
+`evidence/installation-preflight-v1/replay.py` reuses the exact previous95
+startup template and fixture guards, with counted source/core/adapter/producer/
+root/subnet pins. New contract deliberately does **not** repeat the closed19
+nonempty auth/persistence cases: actual prerequisite mode conflict, successful
+snapshot and occupied-port refusal, followed by one approved shared-path launch,
+health200/protected API401 and exact-ID final Stop. No token read/login request.
+
+Fixture allows exactly one owned exclusive IPv4 listener on127.0.0.1:18898;
+audit authorization binds the actual socket object, exact address and one-bind
+budget. All other binds remain denied; parent connection cap tightens19->2.
+Probe closes before approved creation, which repeats canonical checks rather
+than accepting a prior readiness result as authority. Existing uncertain-state
+cleanup/freshness/ownership/mount/security/resource retention guards are reused.
+No desktop/first-access control, routing API or arbitrary private reader invoked.
+
+Effective template SHA256
+`fd64f653fc648c9a2abadcddccc73eb3eebb113e88539bafb7dd272221f60352`;
+helper `a46509afa35aed88b22133fa950cd7d6aef00f529939da3d9c6b43193e39ec37`;
+wrapper `be9291d6e90f71ff233abf049a2ec3ec8413e164c150d2cbba14ad75e80369ca`.
+Source5a1f6af9e098864c21323ac9d77b080209634656. Binding inspection passed.
+Actual fresh preparation PASS/exit0,9 spawns/0 connects/guard[], real port
+preparation/old no-consent behavior, canonical event-sink positive and two cold
+scope denials, no Docker:
+[facts](evidence/installation-preflight-v1/preparation-public.json),
+[input custody](evidence/installation-preflight-v1/prepared-inputs.json).
+
+[Read-only allocation snapshot](evidence/installation-preflight-v1/allocation-public.json):
+34 Docker networks/32 IPv4 allocations,27 host routes/seven address networks,
+no10.254.253.32/28 overlap (default fallback excluded). This snapshot is not a
+reservation; no pool changes, pruning or old-network adoption. Preparation and
+future actual process log labels are distinct; old sources/resources untouched.
+Independent recipe acceptance and parent commit/release remain required.
+
+## Exact recipe acceptance and one-attempt release
+
+[Independent recipe review](evidence/installation-preflight-v1/independent-recipe/RECIPE-REVIEW.md)
+**ACCEPT_SCOPED_PREFLIGHT_EXECUTION_RECIPE**,25 focused pure controls PASS/
+guard[]. Exact byte/effective bindings, own-socket guard budget/negative controls,
+mode dispatch, original-loopback critical guards and noncolliding log paths
+verified. Reviewer initial evaluator failures/corrections retained. No reviewer
+Docker/socket/private input or desktop action; no product outcome inferred.
+
+[Fresh allocation refresh](evidence/installation-preflight-v1/allocation-refresh-public.json)
+again finds no10.254.253.32/28 overlap among34 networks/32 IPv4 allocations/
+27 routes/seven address networks. Exact95 prepared image/current source/helper/
+bundle pins and absent attempt lock rechecked. Under the user's explicit next
+fresh isolated qualification directive, parent releases **one** attempt by this
+source/receipt commit:
+
+```powershell
+& 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/installation-preflight-v1/replay.py --run-reviewed-preflight-and-health
+```
+
+This authorizes the three defined CLI cases and one fresh shared-path management
+health/protected-boundary/final Stop, not desktop/token/first-access completion,
+VPN, another lab, automatic retry, infrastructure changes or existing-resource
+adoption. Actual canonical checks must still pass; readiness grants no authority.

@@ -165,3 +165,12 @@ cases. G16 requires exact owner/feature readback and README-only main discovery.
 G12 total active/wait/provider/token/compute UNKNOWN, no efficiency claim.
 G00/full G17 and normal installation/protected handoff/publisher trust/server/
 full security-accessibility/human/live-service/full-MVP gates remain open.
+
+## Verified publication and following installer slice
+
+Feature/integration8b8ad40c2e7bbab8dc4a6e1709eb185a14639d0b,
+owner7bc677102cf10755c155a3d83f489439dc8a1657:33 exact GitHub blobs verified.
+Main41a1a07a67ecc0c7b50004f3bc5fc8a2fbfd957d changes README only.
+[DEP-CHECK](installation-preflight-v1.md) adds current source-free prerequisite
+review and tests the changed shared precreation seam. This19-HTTP authentication/
+persistence scope is reused, not repeated or relabeled as ordinary handoff.
