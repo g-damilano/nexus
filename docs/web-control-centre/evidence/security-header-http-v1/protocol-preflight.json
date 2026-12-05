@@ -1,0 +1,13 @@
+{
+  "status": "PASS_PROTOCOL_PREFLIGHT",
+  "exit": 0,
+  "controls": 9,
+  "positives": "HTTP/1.0 and HTTP/1.1 actual400 with bounded single Content-Length",
+  "negatives": "unsupported version,200,duplicate length,chunked,nonnumeric,oversize,missing length",
+  "target94_wheel_and_custody": "PASS",
+  "application_http_or_child_calls": 0,
+  "carried_unchanged": "guard8, prepared-header5 and raw duplicate serialization",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/security-header-http-v1/replay.py --protocol-preflight",
+  "new_frozen_executor_sha256": "38956c98c390bcb1098f3d36f2a471d971142614dc94e4d642d2634d68a714dd",
+  "fresh_v2_root_absent_before_attempt": true
+}

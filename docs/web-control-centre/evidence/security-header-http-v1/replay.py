@@ -11,7 +11,7 @@ import textwrap
 ROOT = Path(__file__).resolve().parents[4]
 BASE = "b801fcfcab667c9bb95381f49cd96d33a4565945"
 INPUTS = Path("G:/NexusQualification/security-header-http-inputs-v1")
-OUTPUT = Path("G:/NexusQualification/security-header-http-private-v1")
+OUTPUT = Path("G:/NexusQualification/security-header-http-private-v2")
 SHIP = Path("G:/NexusQualification/security-header-ambiguity-v1/shipping")
 TARGET = SHIP / "target"
 SERVER_SHA = "cc671c7041be3d8554b6939d74b9de06b618233dc11efec38a631e31d33d782f"
@@ -94,7 +94,8 @@ def guard_facts():
 def raw_head(head):
     assert len(head) <= 65536 and head.endswith(b"\r\n\r\n")
     lines = head[:-4].split(b"\r\n")
-    assert lines[0].split(b" ", 2)[:2] == [b"HTTP/1.1", b"400"]
+    parts = lines[0].split(b" ", 2)
+    assert len(parts) >= 2 and parts[0] in (b"HTTP/1.0", b"HTTP/1.1") and parts[1] == b"400"
     fields = []
     for line in lines[1:]:
         key, value = line.split(b":", 1)
@@ -154,6 +155,28 @@ def transport_preflight():
     raw_request("/api/login", [("Host", "127.0.0.1:12345"), ("hOST", "127.0.0.1:12345")], {"token": "synthetic"})
     print(json.dumps({"status": "PASS_TRANSPORT_PREFLIGHT", "prepared_controls": 5,
                       "raw_response_controls": 7, "raw_duplicate_serialization": True,
+                      "target": target_proof(), "application_http_or_child_calls": 0}))
+
+
+def protocol_preflight():
+    good = b"HTTP/1.1 400 Bad Request\r\nContent-Length: 3\r\n\r\n"
+    assert raw_head(good)[0] == 3
+    assert raw_head(good.replace(b"HTTP/1.1", b"HTTP/1.0"))[0] == 3
+    cases = [
+        good.replace(b"HTTP/1.1", b"HTTP/1.2"), good.replace(b"400", b"200"),
+        good.replace(b"3\r\n", b"3\r\nContent-Length: 3\r\n"),
+        good.replace(b"3\r\n", b"3\r\nTransfer-Encoding: chunked\r\n"),
+        good.replace(b": 3", b": x"), good.replace(b": 3", b": 999999"),
+        good.replace(b"Content-Length: 3\r\n", b""),
+    ]
+    for value in cases:
+        try:
+            raw_head(value)
+        except (AssertionError, ValueError):
+            pass
+        else:
+            raise AssertionError("bad protocol response accepted")
+    print(json.dumps({"status": "PASS_PROTOCOL_PREFLIGHT", "raw_response_controls": 9,
                       "target": target_proof(), "application_http_or_child_calls": 0}))
 
 
@@ -271,6 +294,15 @@ def run():
                             writer.write(raw_request(path, headers, body))
                             await writer.drain()
                             head = await reader.readuntil(b"\r\n\r\n")
+                            # Fixed atom projection BEFORE any protocol assertion;
+                            # never export raw header names/values, reason or payload.
+                            parts = head.split(b"\r\n", 1)[0].split(b" ", 2)
+                            facts.setdefault("raw_response_atoms", []).append({
+                                "phase": facts["phase"],
+                                "version": parts[0].decode("ascii") if parts[0] in (b"HTTP/1.0", b"HTTP/1.1") else "other",
+                                "status": int(parts[1]) if len(parts) > 1 and len(parts[1]) == 3 and parts[1].isdigit() else None,
+                                "header_bytes": len(head),
+                            })
                             length, fields = raw_head(head)
                             data = await reader.readexactly(length)
                             return data.decode("utf-8"), CIMultiDict(fields)
@@ -432,6 +464,8 @@ if __name__ == "__main__":
         pure()
     elif sys.argv[1:] == ["--transport-preflight"]:
         transport_preflight()
+    elif sys.argv[1:] == ["--protocol-preflight"]:
+        protocol_preflight()
     else:
         assert sys.argv[1:] == ["--run"]
         raise SystemExit(run())

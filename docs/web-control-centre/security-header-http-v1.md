@@ -114,3 +114,10 @@ exact duplicate serialization, unchanged auth/state/middleware assertions.
 Add pre-assertion safe protocol/status atoms, new protocol controls and a fresh
 v2 state root. Preserve old result/source/state untouched; no old-state read,
 resource resume, application change, error suppression or weakened status oracle.
+
+V2 protocol preflight **9 controls pass**, with target94/wheel freshness.
+Guard8/header5/raw serialization evidence carried unchanged; old raw response7
+overlap the new9 and are not summed. Frozen amended executor SHA256
+`38956c98c390bcb1098f3d36f2a471d971142614dc94e4d642d2634d68a714dd`.
+V2 root verified absent. Reproduction adds `--protocol-preflight` before `--run`.
+One fresh v2 actual attempt authorized under this originating-layer amendment.
