@@ -2,10 +2,11 @@
 # Fresh candidate bundle only. No Start Menu/Desktop/system installation.
 [CmdletBinding()]
 param([string]$BundleDirectory,[string]$EvidenceDirectory,[string]$InstanceName,
-    [string]$StateVolume,[int]$Port,[switch]$ApproveCreation)
+    [string]$StateVolume,[int]$Port,[switch]$ApproveCreation,
+    [string]$ImageId='sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f')
 $ErrorActionPreference='Stop'
 $request=@{Bundle=$BundleDirectory;Evidence=$EvidenceDirectory;Name=$InstanceName
-    Volume=$StateVolume;Port=$Port;Approved=[bool]$ApproveCreation}
+    Volume=$StateVolume;Port=$Port;Approved=[bool]$ApproveCreation;Image=$ImageId}
 $source=$PSScriptRoot
 $repo=Split-Path (Split-Path $source -Parent) -Parent
 $manager=Join-Path $source 'Manage-NexusManagementCandidate.ps1'
@@ -14,8 +15,24 @@ if (-not (Test-Path -LiteralPath $manager)) {
     $manager=Join-Path (Split-Path $source -Parent) 'Manage-NexusManagementCandidate.ps1'
 }
 . $manager
+
+function Get-NexusFirstAccessPlan {
+    param($ImageId,$InstanceName,$StateVolume,$Port)
+    # Preserve the old default; current95 is an explicit, exact-image choice.
+    if ($ImageId -isnot [string] -or
+        (-not [string]::Equals($ImageId,'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f',[StringComparison]::Ordinal) -and
+         -not [string]::Equals($ImageId,'sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14',[StringComparison]::Ordinal))) {
+        throw 'first_access_image_not_qualified'
+    }
+    $plan=Get-NexusLaunchPlan $ImageId $InstanceName $StateVolume '/var/lib/nexus' $Port
+    Assert-NexusCandidate ($plan.outcome -cne 'BLOCKED') 'first_access_plan_rejected'
+    return $plan
+}
+
 try {
     Assert-NexusCandidate $request.Approved 'fresh_creation_consent_required'
+    # Refuse unsupported image/descriptor inputs before bundle or authority writes.
+    [void](Get-NexusFirstAccessPlan $request.Image $request.Name $request.Volume $request.Port)
     Test-NexusCandidateStorage $request.Bundle
     Assert-NexusCandidate (-not (Test-Path -LiteralPath $request.Bundle)) 'fresh_bundle_required'
     # No existing authority parameter; old instances cannot enter this path.
@@ -48,7 +65,7 @@ try {
     }
     . (Join-Path $request.Bundle 'Manage-NexusManagementCandidate.ps1')
     $result=Invoke-NexusOwnedEntry @{
-        Operation='Launch';OwnershipManifest='';ImageId='sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f'
+        Operation='Launch';OwnershipManifest='';ImageId=$request.Image
         InstanceName=$request.Name;StateVolume=$request.Volume;StateTarget='/var/lib/nexus'
         Port=$request.Port;EvidenceDirectory=$request.Evidence;ApproveCreation=$true
         ApproveManagementChange=$false;NoBrowser=$true;OpenBrowser=$false;BoundKeys=@()

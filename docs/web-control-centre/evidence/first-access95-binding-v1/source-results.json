@@ -1,0 +1,25 @@
+{
+  "base": "1fb379e7e5068088b7871b352fa2b9da31883fbd",
+  "baseline": {
+    "passed": 25,
+    "seconds": 0.17,
+    "exit": 0,
+    "guard": []
+  },
+  "candidate": {
+    "passed": 25,
+    "seconds": 0.13,
+    "exit": 0,
+    "guard": []
+  },
+  "native_synthetic": {
+    "passed": 23,
+    "docker_calls": 0,
+    "desktop_calls": 0,
+    "token_reads": 0
+  },
+  "real_refusal_cli": {
+    "passed": 3,
+    "positive_launch": false
+  }
+}

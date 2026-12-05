@@ -1,0 +1,31 @@
+{
+  "status": "PASS_SCOPED_EARLY_REFUSALS",
+  "cases": [
+    {
+      "case": "no_consent",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    },
+    {
+      "case": "unsupported_image",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    },
+    {
+      "case": "invalid_descriptor",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    }
+  ],
+  "parent_ps_children": 3,
+  "source_bytes_unchanged": true,
+  "source_sha256": {
+    "scripts/first-access-v1/New-FirstAccessCandidate.ps1": "3e75c2625ee3cc5e2a11ebe7beacb2c0ff5b55ada362a568c99f4030f003b0fb",
+    "scripts/Manage-NexusManagementCandidate.ps1": "314ab91148bc5bdaba3428894578f4bf06acb6b6dc9a10d05f8336714fa787cb",
+    "scripts/Start-NexusManagementCandidate.ps1": "a2d8fd9a56ac0f96b8de3ef42d27a9547e4695f004e09f5682efe641bb4744fd"
+  },
+  "scope": "Three real early-refusal entrypoints; no positive creator, Docker, signing, shortcut, desktop or token execution. No child/OS-wide trace is claimed."
+}
