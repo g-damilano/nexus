@@ -1,0 +1,32 @@
+{
+  "verdict": "ACCEPT_SCOPED_INSTALLED_EVIDENCE",
+  "freeze": "238b19f6ca18decaecdc31c693466d91e7a482f5",
+  "source_candidate": "518760cbba42de9afb60b826919973ebc48231a1",
+  "static_driver_chain_bindings_verified": true,
+  "public_package_map_equals_immutable_git95": true,
+  "public_parent94_delta_exact": true,
+  "all95_git_mirrors_equal": true,
+  "source_package_unchanged_at_evidence_freeze": true,
+  "console_entries_equal_parent5": true,
+  "test_and_launcher_ast_equal_candidate": true,
+  "original_witness_hash_and_first_node_verified": true,
+  "old_installed_public_history_unchanged": true,
+  "producer_reported": {
+    "passed": 2,
+    "exit": 0,
+    "pytest_seconds": 5.65,
+    "offline_guard_blocked_events": []
+  },
+  "independent_installed_replay": false,
+  "private_artifact_inspected": false,
+  "new_runtime_test_count": 0,
+  "wire_http_acceptance": false,
+  "post_replay_private_filemap_verification": "producer assertion only",
+  "actual_cost": "UNKNOWN",
+  "public_input_sha256": {
+    "installed-replay-v2.py": "9beaf515e073786b7d09489a2be0b9ded3695474d79eb292799faad29340f108",
+    "installed-v2-custody.json": "4cce984fd69588a2ee958c86caa15d1fea14149ed1c4321d74299a01f73a7ae9",
+    "installed-v2-results.json": "49884c261b97b6db8ba1b0e9d5c87a3bd02c2f9d43c9a7adb07928814f5a3bf5",
+    "effective_driver_static_text": "14419fddd9972fd0b57f34fa4435ab9db7bf9fff4eaf877dc56aff17a1d81746"
+  }
+}

@@ -272,3 +272,11 @@ This is independent driver/public-evidence review, **not** independent live repl
 private-state inspection, a new installation or whole-product acceptance.
 Named SEC-H-HTTP outcome is qualified; exact remote readback and README-only
 discovery are the remaining publication operations.
+
+### Publication custody completed
+
+Feature/integration `4941594c84140067866c8fe916bf0f3b3d96ae16`,
+owner `708848d85f8be06fabf515f8de4a986c8034230a`:48 path records/46 unique
+exact blobs remotely verified. Main `c9c98dd272673fee42cf12a38e0aaad8b971a215`
+changes README only, exact bytes verified. This named94-artifact journey remains
+closed; later95-file recovery capacity is separately qualified.

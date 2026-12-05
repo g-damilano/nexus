@@ -1,5 +1,17 @@
 # Nexus — current development status
 
+DEP-REC native/expert offline critical-state recreation:
+[implementation, containment repair and installed evidence](state-recreation-v1.md).
+Source518760cb adds opt-in `--recreate-from`/explicit absent destination, stopped
+source locks, protected copies/partial-startup marker, verified key-path rebinding,
+preserved identity/key/profile/ciphertext and fresh authentication.
+Critical lexical-containment counterexample retained; exact witness passes first
+after traversal/physical-containment repair. Affected37 source, independent8
+observed source cases and installed2 pass in their declared scopes. Independent
+source/installed-evidence accepted; exact publication pending.
+New95-member Windows/Python expert artifact, other93 and five entries unchanged.
+Not Docker recreation, normal GUI recovery, atomic/crash recovery or live service.
+
 SEC-H-HTTP installed Windows loopback journey:
 [wire results, retained prefixes and recipe reviews](security-header-http-v1.md).
 Producer32 HTTP checks PASS_SCOPED: ten actual duplicate-field requests400,
@@ -7,7 +19,8 @@ normal login/seed/session/logout preserved; exact six-file nonempty state and
 managed decryption unchanged. Host2 rejected by HTTP parser, other8 by shared
 middleware. Client/sites/server/listener/native-lock cleanup and target94 closure
 pass. Independently driver/evidence-reviewed ACCEPT_SCOPED_LIVE_EVIDENCE;
-exact publication pending. Two earlier stopped
+exact publication verified at `4941594c84140067866c8fe916bf0f3b3d96ae16`
+(48 path records/46 exact blobs), README-only main `c9c98dd2...`. Two earlier stopped
 live prefixes and qualifier/recipe holds remain preserved, not retroactive passes.
 No artifact rebuild, production changes or broader delivery/security claim.
 
@@ -154,8 +167,8 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact publication for independently accepted SEC-H-HTTP.
-   SEC-H source/installed, Docker exact
+1. Complete exact publication for independently accepted DEP-REC.
+   SEC-H-HTTP, SEC-H source/installed, Docker exact
    binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.
    Next distinct deployment gaps are ordinary protected handoff, acquisition/trust,

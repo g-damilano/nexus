@@ -1,0 +1,8 @@
+{
+  "initial_verifier_result": "IndexError locating V2 AST replacement assignment",
+  "earliest_cause": "AST locator also matched raw.decode(), which has no second argument",
+  "correction": "Narrow assignment locator to method name replace",
+  "initial_product_or_artifact_execution": false,
+  "public_evidence_assertions_weakened": false,
+  "private_artifact_access": false
+}

@@ -198,3 +198,43 @@ Both artifacts report0.1.0; no released-semver/install transaction claim.
 Source containment repair is independently accepted. Installed result is producer
 execution; independent installed driver/evidence review remains pending, not a
 second rebuild/replay. Original HOLD/candidate/first artifact/witness stay exact.
+
+## Independent installed evidence acceptance and operator ceiling
+
+[Installed driver/evidence review](evidence/state-recreation-installed-independent-v1/REVIEW.md):
+**ACCEPT_SCOPED_INSTALLED_EVIDENCE** at
+`238b19f6ca18decaecdc31c693466d91e7a482f5`.
+Packet SHA256 `4f344cab23662b0304d2fc2820da574f0a6cb9d3b9babf7051c20f6f924fbb4b`;
+four public payload hashes verified. Reviewer reconstructed counted bindings,
+checked exact95 Git map/mirrors, entries5, test/launcher ASTs, witness-first order,
+and source/result correspondence. Private wheel/target execution/post-rehash are
+producer observations, not independently rebuilt or replayed. Reviewer's initial
+static AST-locator IndexError and correction are retained in its packet; no
+production execution or oracle reduction occurred in that static correction.
+
+Qualified scope is **Windows/Python3.12.10 native/expert fresh-directory critical
+state recreation**, not complete backup, corrupt-source repair, Docker recreation,
+normal GUI installer/handoff, atomic failure recovery or actual service operation.
+Keep the preserved source installation stopped while using its recovery copy.
+If recreation completes but management bind/start fails, retain the destination
+and retry ordinary `--state-dir <destination> [--port ...]` startup **without**
+`--recreate-from`. Never erase a partial marker or automatically reuse a failed
+destination. No real server/VPN operation was used in this qualification; installed
+requests are in-process. Earlier HTTP32 belongs to the preceding94-member artifact.
+
+Pinned private v0.3 authority SHA256
+`8e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7`
+and recovered original-method custody carry from verified session recovery.
+Private source is not published. Bounded structured comparison, non-compensatory
+gates and earliest-cause repair are the actual substitute, not native certification.
+Parent product/architect/developer review is single-agent; independent source and
+installed-evidence review are separately attributed. Native/full G00/G17 and G12
+remain held; active/wait/tokens/provider/compute costs UNKNOWN. No measured
+throughput or cost superiority inferred from cohort reuse or test elapsed.
+
+No source engine/server/UI/configuration schema/default change beyond the explicit
+bootstrap option and partial-state guard. One new backend95, other93 unchanged.
+Original source containment failure invalidated promotion and required a new
+artifact; old positive observations remain historical only. Exact feature/owner
+readback and README-only default-branch discovery are the remaining publication
+operations; no runtime main merge, release or live VPN action.
