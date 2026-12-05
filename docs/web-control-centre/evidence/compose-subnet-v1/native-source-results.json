@@ -1,0 +1,183 @@
+{
+    "status":  "PASS_SCOPED",
+    "cases":  [
+                  {
+                      "name":  "valid_10.254.253.0/28",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "valid_172.31.250.240/28",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "valid_192.168.250.16/28",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_3",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_4",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_5",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_6",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_7",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_8",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_9",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_10",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_11",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_12",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_13",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_14",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_15",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_16",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "default_plan_unchanged",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "explicit_plan_discloses_subnet",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "default_command_unchanged",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "explicit_subnet_exact_command",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "volume_not_given_subnet",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "foreign_network_name_rejected",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "duplicate_subnet_rejected",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "exact_actual_subnet_accepted",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "default_no_new_ipam_requirement",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "binding_rejects_subnet",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "binding_rejects_gateway",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "binding_rejects_driver_nul",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "binding_rejects_ipam_driver",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "binding_rejects_ipv6",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "binding_rejects_ipv6_type",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "binding_rejects_extra_config",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "wrapper_network_observation_guarded",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "wrapper_wrong_subnet_rejected",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  }
+              ],
+    "docker_calls":  0,
+    "scope":  "Native pure validation/command construction with explicit external seam fake, not daemon observation.",
+    "source_sha256":  "6a414ab69334f60635b73590f23e3a6366b077f0fa3b17690ea8b1461e9f1136"
+}

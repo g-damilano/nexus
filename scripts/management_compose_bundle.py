@@ -6,6 +6,7 @@ Image acquisition, publisher authentication and protected token handoff are held
 import argparse
 import configparser
 import hashlib
+import ipaddress
 import json
 from pathlib import Path
 import re
@@ -51,10 +52,26 @@ def compose_contract(image, instance, volume, port):
     }
 
 
-def generate(output, wheel, artifact, image, instance, volume, port, source_commit):
+def validate_network_subnet(value):
+    """Explicit reviewed RFC1918 /28 only; never pick/scan/change daemon pools."""
+    if not isinstance(value, str):
+        raise ValueError("A canonical private IPv4 /28 subnet is required.")
+    try:
+        subnet = ipaddress.ip_network(value, strict=True)
+    except ValueError:
+        raise ValueError("A canonical private IPv4 /28 subnet is required.") from None
+    if (subnet.version != 4 or subnet.prefixlen != 28 or str(subnet) != value
+            or not any(subnet.subnet_of(ipaddress.ip_network(parent))
+                       for parent in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))):
+        raise ValueError("A canonical private IPv4 /28 subnet is required.")
+    return value
+
+
+def generate(output, wheel, artifact, image, instance, volume, port, source_commit, *, network_subnet=None):
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("Exact source commit required.")
     contract = compose_contract(image, instance, volume, port)
+    selected_subnet = validate_network_subnet(network_subnet) if network_subnet is not None else None
     wheel_bytes = wheel.read_bytes()
     if digest(wheel_bytes) != WHEEL_SHA256:
         raise ValueError("Current qualified wheel missing or mismatched.")
@@ -86,6 +103,8 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
         "instance": instance, "state_volume": volume, "port": port,
         "files": {name: digest(data) for name, data in files.items()},
     }
+    if selected_subnet is not None:
+        manifest["network_subnet"] = selected_subnet
     output.mkdir(parents=False, exist_ok=False)
     for name, data in files.items():
         (output / name).write_bytes(data)
@@ -93,6 +112,8 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
     (output / "README.txt").write_text(
         "LOCAL CANDIDATE ONLY: Windows64 PowerShell5.1, existing Docker Desktop Linux/amd64 on G:.\n"
         "The exact image must already exist locally. No download/build/pull or source checkout.\n"
+        "If network_subnet is declared, it is an explicitly reviewed private /28 for this new network only.\n"
+        "No automatic subnet allocation, global pool change or existing-network adoption is performed.\n"
         "Review: powershell.exe -NoProfile -File .\\Start-NexusComposeCandidate.ps1\n"
         "Port conflict: run Prepare-NexusComposePortCandidate.ps1 -Port CHOSEN_PORT -OutputDirectory NEW_DIRECTORY.\n"
         "This prepares only a fresh derived bundle; then review and explicitly approve its normal launch.\n"
@@ -114,6 +135,7 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     for name in ("image", "instance", "volume", "source-commit"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--network-subnet", default=None)
     parser.add_argument("--port", type=int, required=True)
     args = vars(parser.parse_args())
     generate(**args)

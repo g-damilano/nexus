@@ -1,0 +1,199 @@
+{
+    "status":  "PASS_SCOPED",
+    "powershell":  "5.1.26100.9818",
+    "cases":  [
+                  {
+                      "case":  "alias_or_boundary_0",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_1",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_2",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_3",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_4",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_5",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_6",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_7",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_8",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_9",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_10",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "alias_or_boundary_11",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_rejected"
+                  },
+                  {
+                      "case":  "rfc1918_boundary_12",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "rfc1918_boundary_13",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "rfc1918_boundary_14",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "rfc1918_boundary_15",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "subnet_nul",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "gateway_nul",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "gateway_alias",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "driver_case",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "ipam_driver_nul",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "missing_config",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "missing_ipv6",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "integer_ipv6",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "wrapper_valid_json_fixture",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "wrapper_gateway_mismatch",
+                      "status":  "PASS",
+                      "observed":  "bundle_subnet_binding_mismatch"
+                  },
+                  {
+                      "case":  "wrapper_wrong_image_precedes_ipam",
+                      "status":  "PASS",
+                      "observed":  "resource_image_binding_mismatch"
+                  },
+                  {
+                      "case":  "volume_arguments_no_subnet",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "default_network_command_exact",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "explicit_network_command_exact",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "unchecked_additional_ipam_fields_characterized",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  },
+                  {
+                      "case":  "source_binding_precedes_container_creation",
+                      "status":  "PASS",
+                      "observed":  "accepted_with_assertions"
+                  }
+              ],
+    "case_count":  32,
+    "external_seam_calls":  3,
+    "real_docker_calls":  0,
+    "custody":  [
+                    {
+                        "sha256":  "6a414ab69334f60635b73590f23e3a6366b077f0fa3b17690ea8b1461e9f1136",
+                        "path":  "scripts/Start-NexusComposeCandidate.ps1"
+                    },
+                    {
+                        "sha256":  "b1017d432a16b04dc3110bea568e8a69aa16ee71f8fe35da54f9b961ae3d95c1",
+                        "path":  "scripts/management_compose_bundle.py"
+                    },
+                    {
+                        "sha256":  "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507",
+                        "path":  "scripts/Start-NexusManagementCandidate.ps1"
+                    },
+                    {
+                        "sha256":  "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+                        "path":  "scripts/Prepare-NexusComposePortCandidate.ps1"
+                    },
+                    {
+                        "sha256":  "97a9cedae65425ff91680935ff8567ac6fc4411a246164b1fbcc7d36999a49af",
+                        "path":  "tests/test_management_compose_bundle.py"
+                    },
+                    {
+                        "sha256":  "804929bddfb06454e2e417ec3dbd3f7ab49216715fe26e5c9ee284ffce086567",
+                        "path":  "tests/compose_subnet_native_v1.ps1"
+                    },
+                    {
+                        "sha256":  "47c41ad8c16e8947f1310765e065f337788a4b9d462b9d6ca6256fe54a3df7e6",
+                        "path":  "docs/web-control-centre/compose-subnet-capacity-v1.md"
+                    }
+                ]
+}

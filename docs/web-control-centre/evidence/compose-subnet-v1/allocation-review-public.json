@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SCOPED_ALLOCATION_REVIEW",
+  "subnet": "10.254.253.0/28",
+  "docker_networks": 32,
+  "docker_ipv4_allocations": 30,
+  "host_ipv4_routes": 27,
+  "host_ipv4_address_networks": 7,
+  "overlap_docker": false,
+  "overlap_specific_host_routes": false,
+  "overlap_host_addresses": false,
+  "default_route_excluded": "0.0.0.0/0 is a fallback route, not an exclusive subnet allocation",
+  "mutation": "NONE",
+  "limitation": "Snapshot checks only, not remote-network or future-route attestation"
+}

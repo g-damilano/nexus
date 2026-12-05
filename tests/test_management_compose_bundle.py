@@ -6,7 +6,7 @@ import zipfile
 
 import pytest
 
-from scripts.management_compose_bundle import compose_contract, generate
+from scripts.management_compose_bundle import compose_contract, generate, validate_network_subnet
 from scripts import management_compose_bundle as module
 
 
@@ -100,6 +100,7 @@ def test_generated_bundle_is_complete_without_checkout(tmp_path, monkeypatch):
                for k, v in manifest["files"].items())
     assert len(manifest["package_sha256"]) == 93
     assert len(manifest["console_scripts"]) == 5
+    assert "network_subnet" not in manifest
     assert "Prepare-NexusComposePortCandidate.ps1" in manifest["files"]
     assert "Port conflict:" in (output / "README.txt").read_text()
     before = (output / "candidate.json").read_bytes()
@@ -112,4 +113,37 @@ def test_all_console_entries_must_match(tmp_path, monkeypatch):
     wheel, proof = wheel_fixture(tmp_path, monkeypatch, wrong_entry=True)
     with pytest.raises(ValueError, match="entry metadata"):
         generate(tmp_path/"bundle", wheel, proof, IMAGE, "nexus-fixture", "nexus-state", 18841, "a"*40)
+    assert not (tmp_path/"bundle").exists()
+
+
+@pytest.mark.parametrize("value", [
+    "10.254.253.0/28", "172.31.250.240/28", "192.168.250.16/28",
+])
+def test_explicit_private_subnet_is_canonical(value):
+    assert validate_network_subnet(value) == value
+
+
+@pytest.mark.parametrize("value", [
+    "", None, True, "10.254.253.1/28", "10.254.253.0/24", "10.254.253.0/28\n",
+    "010.254.253.0/28", "10.254.253.0/28\0", "8.8.8.0/28", "100.64.0.0/28",
+    "169.254.0.0/28", "172.15.0.0/28", "192.0.2.0/28", "::/28",
+])
+def test_invalid_subnet_is_not_an_implicit_allocation(value):
+    with pytest.raises(ValueError):
+        validate_network_subnet(value)
+
+
+def test_explicit_subnet_is_manifest_bound_without_changing_compose_security(tmp_path, monkeypatch):
+    wheel, proof = wheel_fixture(tmp_path, monkeypatch)
+    manifest = generate(tmp_path/"bundle", wheel, proof, IMAGE, "nexus-fixture", "nexus-state",
+                        18898, "a"*40, network_subnet="10.254.253.0/28")
+    assert manifest["network_subnet"] == "10.254.253.0/28"
+    assert json.loads((tmp_path/"bundle/compose.json").read_bytes()) == compose_contract(
+        IMAGE, "nexus-fixture", "nexus-state", 18898)
+
+
+def test_invalid_explicit_subnet_creates_no_bundle_before_wheel_access(tmp_path):
+    with pytest.raises(ValueError, match="canonical private"):
+        generate(tmp_path/"bundle", tmp_path/"absent.whl", tmp_path/"absent.json", IMAGE,
+                 "nexus-fixture", "nexus-state", 18898, "a"*40, network_subnet="8.8.8.0/28")
     assert not (tmp_path/"bundle").exists()
