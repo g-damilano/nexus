@@ -1,0 +1,51 @@
+{
+    "powershell":  "5.1.26100.9818",
+    "clr":  "4.0.30319.42000",
+    "helper_sha256":  "93f7b09d927d4a4ca10a7cf8553feef61ba9667c5d417c35c2f50f3c14c38325",
+    "core_sha256":  "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507",
+    "witness_sha256":  "ed7a6df5d15364b486fdce1450eca2476df9435eda03c31c8d14a7651074d083",
+    "selected_port":  59046,
+    "owned_reservation_stopped":  true,
+    "all_manifest_artifact_checksums_valid":  true,
+    "immutable_image_syntax_valid":  true,
+    "compose_manifest_image_binding":  true,
+    "label_image_binding":  true,
+    "raw_core_plan":  {
+                          "outcome":  "BLOCKED",
+                          "code":  "image_not_qualified",
+                          "exit_code":  1,
+                          "recovery":  "Choose the explicit fresh named state, canonical target and qualified local image; nothing was created."
+                      },
+    "compose_policy_control":  {
+                                   "outcome":  "PLAN_ONLY",
+                                   "code":  "explicit_named_state_declared",
+                                   "exit_code":  0,
+                                   "image":  "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                                   "container":  "nexus-port-recovery-v1-management",
+                                   "volume":  "nexus-port-recovery-v1-state",
+                                   "network":  "nexus-port-recovery-v1-network",
+                                   "state_target":  "/var/lib/nexus",
+                                   "port":  59046,
+                                   "url":  "http://127.0.0.1:59046",
+                                   "launch_authorized":  false,
+                                   "health_verified":  false,
+                                   "persistence_verified":  false
+                               },
+    "preparation":  {
+                        "outcome":  "BLOCKED",
+                        "code":  "port_bundle_plan_rejected",
+                        "exit_code":  1,
+                        "launch_authorized":  false,
+                        "health_verified":  false,
+                        "persistence_verified":  false,
+                        "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+                    },
+    "policy_control_kind":  "same core call/substitution as Compose planner; full launcher NOT executed",
+    "output_exists":  false,
+    "source_changed":  false,
+    "forbidden_commands":  [
+
+                           ],
+    "failure":  null,
+    "isolation":  "process-local guards and fixed source paths, not OS sandbox or OS-wide proof"
+}

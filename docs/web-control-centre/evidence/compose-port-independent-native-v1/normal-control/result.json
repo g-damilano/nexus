@@ -1,0 +1,26 @@
+{
+    "name":  "normal-control",
+    "source":  "G:\\NexusQualification\\compose-port-independent-native-v1\\normal-control\\source",
+    "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1\\normal-control\\output",
+    "alias_suffix":  "",
+    "selected_port":  52566,
+    "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1\\normal-control\\output",
+    "lexical_child":  false,
+    "destination_existed_before":  false,
+    "source_child_existed_before":  false,
+    "result":  {
+                   "outcome":  "PREPARED",
+                   "code":  "explicit_port_bundle_prepared",
+                   "exit_code":  0,
+                   "port":  52566,
+                   "url":  "http://127.0.0.1:52566",
+                   "launch_authorized":  false,
+                   "health_verified":  false,
+                   "persistence_verified":  false,
+                   "recovery":  "Review the derived bundle, then separately approve its normal launch. Port availability is rechecked at launch."
+               },
+    "destination_exists_after":  true,
+    "source_child_exists_after":  false,
+    "source_changed":  false,
+    "image_control":  null
+}

@@ -1,0 +1,116 @@
+{
+    "powershell":  "5.1.26100.9818",
+    "clr":  "4.0.30319.42000",
+    "process_bits":  64,
+    "helper_sha256":  "93f7b09d927d4a4ca10a7cf8553feef61ba9667c5d417c35c2f50f3c14c38325",
+    "core_sha256":  "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507",
+    "witness_sha256":  "52eb48b534855ad7c67f134410dd0e601308279afb79d7c083c1c963cf92743c",
+    "cases":  [
+                  {
+                      "name":  "normal-control",
+                      "source":  "G:\\NexusQualification\\compose-port-independent-native-v1\\normal-control\\source",
+                      "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1\\normal-control\\output",
+                      "alias_suffix":  "",
+                      "selected_port":  52566,
+                      "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1\\normal-control\\output",
+                      "lexical_child":  false,
+                      "destination_existed_before":  false,
+                      "source_child_existed_before":  false,
+                      "result":  {
+                                     "outcome":  "PREPARED",
+                                     "code":  "explicit_port_bundle_prepared",
+                                     "exit_code":  0,
+                                     "port":  52566,
+                                     "url":  "http://127.0.0.1:52566",
+                                     "launch_authorized":  false,
+                                     "health_verified":  false,
+                                     "persistence_verified":  false,
+                                     "recovery":  "Review the derived bundle, then separately approve its normal launch. Port availability is rechecked at launch."
+                                 },
+                      "destination_exists_after":  true,
+                      "source_child_exists_after":  false,
+                      "source_changed":  false,
+                      "image_control":  null
+                  },
+                  {
+                      "name":  "trailing-dot",
+                      "source":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-dot\\source",
+                      "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-dot\\source.\\derived",
+                      "alias_suffix":  ".",
+                      "selected_port":  52567,
+                      "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-dot\\source\\derived",
+                      "lexical_child":  false,
+                      "destination_existed_before":  false,
+                      "source_child_existed_before":  false,
+                      "result":  {
+                                     "outcome":  "BLOCKED",
+                                     "code":  "port_destination_not_disjoint",
+                                     "exit_code":  1,
+                                     "launch_authorized":  false,
+                                     "health_verified":  false,
+                                     "persistence_verified":  false,
+                                     "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+                                 },
+                      "destination_exists_after":  false,
+                      "source_child_exists_after":  false,
+                      "source_changed":  false,
+                      "image_control":  null
+                  },
+                  {
+                      "name":  "trailing-space",
+                      "source":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-space\\source",
+                      "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-space\\source \\derived",
+                      "alias_suffix":  " ",
+                      "selected_port":  52568,
+                      "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-space\\source \\derived",
+                      "lexical_child":  false,
+                      "destination_existed_before":  false,
+                      "source_child_existed_before":  false,
+                      "result":  {
+                                     "outcome":  "BLOCKED",
+                                     "code":  "port_bundle_invalid",
+                                     "exit_code":  1,
+                                     "launch_authorized":  false,
+                                     "health_verified":  false,
+                                     "persistence_verified":  false,
+                                     "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+                                 },
+                      "destination_exists_after":  false,
+                      "source_child_exists_after":  true,
+                      "source_changed":  true,
+                      "image_control":  null
+                  }
+              ],
+    "reservations":  [
+                         {
+                             "address":  "127.0.0.1",
+                             "requested_port":  0,
+                             "selected_port":  52566,
+                             "stopped":  true
+                         },
+                         {
+                             "address":  "127.0.0.1",
+                             "requested_port":  0,
+                             "selected_port":  52567,
+                             "stopped":  true
+                         },
+                         {
+                             "address":  "127.0.0.1",
+                             "requested_port":  0,
+                             "selected_port":  52568,
+                             "stopped":  true
+                         },
+                         {
+                             "address":  "127.0.0.1",
+                             "requested_port":  0,
+                             "selected_port":  52569,
+                             "stopped":  true
+                         }
+                     ],
+    "all_owned_reservations_stopped":  true,
+    "forbidden_commands":  [
+
+                           ],
+    "isolation":  "Process-local guards and fixed source paths, not OS sandbox or OS-wide proof",
+    "failure":  "The term \u0027Get-NexusLaunchPlan\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+}

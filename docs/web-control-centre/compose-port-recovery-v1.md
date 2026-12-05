@@ -82,3 +82,30 @@ Initial preparation SHA256
 Promotion remains HOLD; old passes do not compensate for untested critical aliases.
 Confirm the witness on owned fresh fixtures, repair only originating boundaries,
 retain exact failed/unknown outcomes and requalify affected controls.
+
+## Independent native findings — narrower than static prediction
+
+[Actual native review](evidence/compose-port-independent-native-v1/REVIEW.md),
+17 public payloads imported exactly with manifest hashes. Windows PS5.1.26100.9818,
+CLR4.0.30319.42000, 64-bit. Dot witness was safely normalized/rejected: the static
+prediction is **refuted** for that spelling/environment. Space witness returned
+BLOCKED yet created an empty `source/derived` directory: **source-tree mutation
+confirmed**, no original file change or launchable bundle. Severity narrowed to
+the observed medium containment/nonmutation failure, not a demonstrated launch
+or security-setting bypass. R2 image-policy mismatch independently confirmed.
+
+Original witness SHA256
+`52eb48b534855ad7c67f134410dd0e601308279afb79d7c083c1c963cf92743c`
+is retained byte-for-byte. It captured normal/dot/space rows then exited1 due to
+its own planner-function scope error before completing R2. Its wrapper is not
+relabeled exit0. Separate R2 continuation completed exit0; path cases were not
+repeated. All owned reservations stopped, forbidden-command arrays empty under
+process-local breakpoints (not OS-wide monitoring). No Docker/app/HTTP/token/
+browser operation. Git metadata ownership refusal retained; review identities
+are exact source hashes, commit identity parent-attributed.
+
+Repair eligibility is the demonstrated space-path mutation and planner-policy
+mismatch. Reject noncanonical trailing-dot/space/device path components before
+filesystem mutation and keep ordinary dot/control negatives. Align preparation
+with the existing Compose descriptor policy, leaving the core image gate and
+normal launch admission untouched; PREPARED is not image/run authorization.

@@ -1,0 +1,24 @@
+{
+    "name":  "trailing-dot",
+    "source":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-dot\\source",
+    "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-dot\\source.\\derived",
+    "alias_suffix":  ".",
+    "selected_port":  52567,
+    "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1\\trailing-dot\\source\\derived",
+    "lexical_child":  false,
+    "destination_existed_before":  false,
+    "source_child_existed_before":  false,
+    "result":  {
+                   "outcome":  "BLOCKED",
+                   "code":  "port_destination_not_disjoint",
+                   "exit_code":  1,
+                   "launch_authorized":  false,
+                   "health_verified":  false,
+                   "persistence_verified":  false,
+                   "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+               },
+    "destination_exists_after":  false,
+    "source_child_exists_after":  false,
+    "source_changed":  false,
+    "image_control":  null
+}
