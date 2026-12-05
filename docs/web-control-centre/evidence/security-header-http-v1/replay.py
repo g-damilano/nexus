@@ -56,9 +56,9 @@ def helpers():
     child = next(n for n in host.body if isinstance(n, ast.FunctionDef) and n.name == "child")
     guard = next(n for n in child.body if isinstance(n, ast.FunctionDef) and n.name == "guard")
     source = textwrap.dedent(ast.get_source_segment(texts["host.py"], guard))
-    assert source.count(' < 8:') == 1
-    adapted = source.replace(' < 8:', ' < MAX_HTTP:')
-    assert adapted.replace(' < MAX_HTTP:', ' < 8:') == source
+    assert source.count(' < 8):') == 1
+    adapted = source.replace(' < 8):', ' < MAX_HTTP):')
+    assert adapted.replace(' < MAX_HTTP):', ' < 8):') == source
     return namespace["environment"], literals, adapted
 
 

@@ -60,3 +60,14 @@ stopped before guard construction/controls at a literal locator:
 Zero controls, app/state/listeners/requests; live suffix NOT_RUN. Preserve driver
 before the preauthorized locator-only correction; no source/helper/oracle or
 network scope change.
+
+After locator correction,8 guard controls completed. Header preparation then
+failed at Host: aiohttp3.14.5 ClientRequest.update_headers1284–1289 assigns Host
+instead of adding occurrences. No application/state/listener/request was created.
+[Client prefix](evidence/security-header-http-v1/preflight-client-hold.json).
+Coordinator reviewed both non-product stops before any costly live attempt.
+The duplicate-Host oracle remains unchanged. Minimal transport amendment: only
+the two Host requests use an explicit exact-port AF_INET socket and bounded fixed
+HTTP/1.1 serialization/readback. Other requests retain canonical pinned aiohttp.
+No subclass override, parser bypass, header-loss allowance or production change.
+New raw response parser gets positive/negative preflight before live execution.
