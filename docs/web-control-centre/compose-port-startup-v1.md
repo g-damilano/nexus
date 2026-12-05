@@ -132,3 +132,20 @@ helper `dd76f585b3f5f1be334174759e747a7920ae1f3d70d0172f9ea214f97c4b37a2`.
 Original v1/v2 preparations stay untouched. Only fresh-v3 may become eligible for
 the separately reviewed, explicitly released **one** live attempt. Docker daemon/
 image/storage/actual startup readiness remain NOT_RUN; resource gate CLOSED.
+
+## Reviewed recipe and explicit one-attempt release
+
+[Independent v3 review](evidence/compose-port-startup-v1/independent-recipe-v3-accepted.md)
+**ACCEPT_SCOPED_RECIPE** at f85820b7e116df62bcab6c889874f780c7d6161f.
+Parent checked exact recipe/helper hashes and recorded
+[one-attempt release](evidence/compose-port-startup-v1/parent-resource-release.json).
+This is authorization under the user's fresh-isolated scope, not evidence of a
+running daemon/image/free space or successful deployment. No product source
+changed after v3 preparation. Source/positive/negative preparation does not
+replace canonical live prerequisites.
+
+Frozen one-attempt command:
+
+```powershell
+& 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/compose-port-startup-v1/replay.py --run-reviewed-resource-gate-released
+```

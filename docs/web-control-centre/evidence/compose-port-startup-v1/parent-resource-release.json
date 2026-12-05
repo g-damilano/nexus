@@ -1,0 +1,16 @@
+{
+  "status": "RELEASED_ONE_FRESH_V3_ATTEMPT",
+  "user_authority": "Actual alternate-port management startup on fresh isolated Docker resources, no VPN or retained-instance adoption.",
+  "recipe_freeze": "f85820b7e116df62bcab6c889874f780c7d6161f",
+  "recipe_sha256": "10756860e76065be2507f61c2d551632da3a2fc2365600497eb529792b7d8f9c",
+  "helper_sha256": "dd76f585b3f5f1be334174759e747a7920ae1f3d70d0172f9ea214f97c4b37a2",
+  "independent_recipe_verdict": "ACCEPT_SCOPED_RECIPE",
+  "independent_review_sha256": "fdd8966bd222bf0b5a85800c9ae7fa158b62d8e4636307bb0865b247aabea56a",
+  "prepared_root": "G:/NexusQualification/compose-port-startup-private-v3",
+  "image": "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1",
+  "explicit_loopback_port": 18898,
+  "original_port": 18841,
+  "attempt_limit": 1,
+  "readiness": "NOT_RUN; canonical environment/image/storage/freshness/port checks must pass without fallback.",
+  "constraints": "No build/pull/backend start, other-lab operation, root reader, fabricated product authority, reset/delete, blind retry, policy bypass or VPN."
+}
