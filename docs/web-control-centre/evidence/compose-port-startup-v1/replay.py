@@ -14,8 +14,9 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 BASE = "9426ad56dab5672830cdeffb1781c7e642a54cea"
-OUTPUT = Path("G:/NexusQualification/compose-port-startup-private-v1")
+OUTPUT = Path("G:/NexusQualification/compose-port-startup-private-v2")
 PS = "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+GIT = "C:/Program Files/Git/cmd/git.exe"
 DOCKER = "C:/Program Files/Docker/Docker/resources/bin/docker.exe"
 IMAGE = "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1"
 PORT = 18898
@@ -100,6 +101,7 @@ class Journey(HTTPProof):
         sys.addaudithook(audit)
 
     def process(self, command, label, *, secret=False, accept=None):
+        self.public["process_phase"] = label
         self.sequence += 1
         prefix = OUTPUT / "logs" / f"{self.sequence:03d}-{label}"
         prefix.with_suffix(".command-private.json").write_text(json.dumps(command) + "\n")
@@ -109,7 +111,9 @@ class Journey(HTTPProof):
             process = subprocess.Popen(command, executable=command[0], cwd=str(OUTPUT), env=self.env,
                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             stdout, stderr = process.communicate(timeout=180)
-        except (OSError, subprocess.TimeoutExpired):
+        except (OSError, subprocess.TimeoutExpired) as error:
+            self.public["process_failure"] = {"phase": label, "exception_class": type(error).__name__,
+                                              "winerror": getattr(error, "winerror", None)}
             self.public["uncertain_child"] = {"phase": label, "pid": process.pid if process else None,
                                              "exit": process.returncode if process else None}
             raise Hold("process_unavailable_or_uncertain") from None
@@ -149,7 +153,7 @@ class Journey(HTTPProof):
         OUTPUT.mkdir()
         for name in ("producer", "logs", "temp", "cache", "local"):
             (OUTPUT / name).mkdir()
-        git = ["git", "-c", "safe.directory=" + REPO.as_posix(), "-c", "core.commitGraph=false",
+        git = [GIT, "-c", "safe.directory=" + REPO.as_posix(), "-c", "core.commitGraph=false",
                "-C", str(REPO), "show"]
         for name, pin in PINS.items():
             data = self.process(git + [BASE + ":scripts/" + name], "raw-git")
@@ -395,12 +399,15 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--inspect"]:
         print(json.dumps(inspect(), indent=2))
     elif sys.argv[1:] == ["--prepare"]:
+        journey = Journey()
         try:
-            result = Journey().prepare()
+            result = journey.prepare()
         except Exception as error:
             result = {"status": "HOLD_PREPARATION", "exception_class": type(error).__name__,
                       "hold_code": str(error) if isinstance(error, Hold) else "unclassified_exception",
-                      "resource_gate": "CLOSED"}
+                      "process_failure": journey.public.get("process_failure"),
+                      "process_phase": journey.public.get("process_phase"),
+                      "guard": journey.guard, "resource_gate": "CLOSED"}
         if OUTPUT.exists():
             (OUTPUT / "preparation-public-results.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result, indent=2))

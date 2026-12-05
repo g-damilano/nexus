@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 $requestedOperation = $Operation
 try {
     if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1 -or
-        [IntPtr]::Size -ne 8 -or $Root -cne 'G:\NexusQualification\compose-port-startup-private-v1' -or
+        [IntPtr]::Size -ne 8 -or $Root -cne 'G:\NexusQualification\compose-port-startup-private-v2' -or
         $requestedOperation -cnotin @('Observe','Start','Stop')) { throw 'fixture_scope_rejected' }
     $core = Join-Path $Root 'derived/Start-NexusManagementCandidate.ps1'
     if ((Get-FileHash -LiteralPath $core -Algorithm SHA256).Hash.ToLowerInvariant() -cne

@@ -1,0 +1,11 @@
+# SHA-256 of reviewed public source, relative to G:/NexusQualification/integrate-ux-docker-v1.
+# First three files are exact raw bytes (already LF).
+ee849f5032fa909b0428a5db8d3527f410e3162aec3563880b6e4cde9c203b06  docs/web-control-centre/compose-port-startup-v1.md
+343322218e8fff5def8f24a085e72f83c2d7482dff8e6d72b56ee40cc972b334  docs/web-control-centre/evidence/compose-port-startup-v1/replay.py
+66e87eef6bdf27a8c39e74d2792dbb46615a1faa41ef6f527f3e3cbbaaa4b689  docs/web-control-centre/evidence/compose-port-startup-v1/fixture_lifecycle.ps1
+# Following hashes normalize CRLF to LF, matching recipe source pins.
+3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1  docs/web-control-centre/evidence/docker-image-binding-v1/docker_replay.py
+8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023  scripts/Start-NexusManagementCandidate.ps1
+bb7dd4853f83e0aba10701294bd810f5721efea86d4a18a14224ade835a2ef48  scripts/Start-NexusComposeCandidate.ps1
+2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab  scripts/Prepare-NexusComposePortCandidate.ps1
+f74ec120366228c88b19b8f2bba546e382f6c6402799d8293173fa21400404ac  scripts/management_compose_bundle.py

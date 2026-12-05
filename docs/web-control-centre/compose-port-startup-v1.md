@@ -82,3 +82,34 @@ Bind that exact executable explicitly and preserve low-level exception class/
 winerror on future process failure. No source/environment safety rule, permission
 or Docker prerequisite is bypassed; no policy/backend change or unchanged retry.
 Use a fresh-v2 output root and retain the original failed preparation untouched.
+
+V2 preparation passed/exit0: exact four raw-Git sources, real source-free Prepare
+at18898, derived no-consent Start exit2, original tree unchanged, two cold fixture
+denials. Parent spawns8/connects0/guard[]; resource gate stayed CLOSED.
+[Exact preparation facts](evidence/compose-port-startup-v1/preparation-v2-results.json).
+Raw Git uses LF identities (core8bcd/Startbb7d/generatorf74), not checkout CRLF
+byte pins; Prepare2d remains identical. No retained source was normalized/edited.
+
+## Independent recipe HOLD before resource release
+
+[Independent review](evidence/compose-port-startup-v1/independent-recipe-v2-hold.md)
+found missing helper-local canonical event-buffer initialization. Dot-source does
+not perform the normal launch initializer; first Docker observation would later
+fail while recording its event. Parent separately identified the same gap.
+This is static executable-path failure, **not an actual live launch failure**.
+V2's two cold denials do not establish the positive composition path. Preserve
+that PASS as preparation-only, not adequate live readiness.
+
+Repair only helper composition: initialize its own in-memory event sink and add a
+no-Docker positive preflight through unchanged Write-NexusCandidateEvent. Do not
+invoke launch, rewrite original creation events, fabricate product authority or
+weaken uncertain-state guards. Re-freeze and prepare fresh-v3; v1/v2 roots retained.
+No backend, permission, source or resource safety gate is bypassed.
+
+Wording correction: the parent introduces no PowerShell-child force-kill or retry.
+Inherited canonical Docker-client45s timeout/kill handling remains unchanged;
+client termination does not prove daemon-side completion or a stopped container.
+On uncertainty retain, do not infer cleanup. Resource gate remains CLOSED.
+Coordinator/process reassessment after locator/composition holds selects the
+missing positive event-sink preflight, not a build, live retry or broad test replay.
+Cost/efficiency unknown; no new infrastructure.
