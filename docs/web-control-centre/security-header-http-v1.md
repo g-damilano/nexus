@@ -71,3 +71,24 @@ the two Host requests use an explicit exact-port AF_INET socket and bounded fixe
 HTTP/1.1 serialization/readback. Other requests retain canonical pinned aiohttp.
 No subclass override, parser bypass, header-loss allowance or production change.
 New raw response parser gets positive/negative preflight before live execution.
+
+Transport preflight PASS: five client preparation observations, seven strict
+bounded raw response parser controls and exact two-field raw Host serialization.
+Exact94/wheel/custody freshness passes. Existing8 guard controls remain unchanged
+and are carried from the second prefix, not repeated. Final `--pure` entry now
+contains only those guard controls; the impossible aiohttp duplicate-Host
+expectation is preserved at c7db7fb1, replaced by explicit transport preflight
+plus mandatory raw two-field live checks, not silently weakened.
+
+Commands in order on fresh host: `replay.py --materialize`, `replay.py --pure`,
+`replay.py --transport-preflight`, then **one** `replay.py --run`, all with
+`F:/GitHub/nexus/.venv/Scripts/python.exe -B -P`. Current execution carries the
+completed8 guard prefix instead of rerunning it; no live command has yet run.
+Result/root paths are fixed/fresh-only. Helper/environment/guard/fixture reuse is
+source-pinned; source/native/installed SEC-H populations remain closed.
+
+Final live executor frozen SHA256
+`c03e415629a63c49c141860555e59a65a7b448f174f3cd054c3b27de348cde34`;
+compile check passes and fresh live root absent before release. Parent recipe
+inspection is single-agent; user explicitly authorizes this isolated loopback
+journey. No product source modification is currently needed.

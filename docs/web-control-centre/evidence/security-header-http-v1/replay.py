@@ -91,6 +91,72 @@ def guard_facts():
     return {"blocked": [], "owned_binds": 0, "exact_port_connect_events": 0}
 
 
+def raw_head(head):
+    assert len(head) <= 65536 and head.endswith(b"\r\n\r\n")
+    lines = head[:-4].split(b"\r\n")
+    assert lines[0].split(b" ", 2)[:2] == [b"HTTP/1.1", b"400"]
+    fields = []
+    for line in lines[1:]:
+        key, value = line.split(b":", 1)
+        assert key and not key.startswith((b" ", b"\t"))
+        fields.append((key.decode("ascii"), value.strip().decode("ascii")))
+    lengths = [v for k, v in fields if k.lower() == "content-length"]
+    assert len(lengths) == 1 and lengths[0].isascii() and lengths[0].isdigit()
+    assert not any(k.lower() == "transfer-encoding" for k, v in fields)
+    length = int(lengths[0])
+    assert 0 <= length <= 16384
+    return length, fields
+
+
+def raw_request(path, headers, body):
+    assert path in ("/api/login", "/api/logout")
+    assert sum(k.lower() == "host" for k, v in headers) == 2
+    allowed = {"host", "origin", "sec-fetch-site", "x-nexus-session", "x-nexus-csrf"}
+    assert all(k.lower() in allowed and "\r" not in k + v and "\n" not in k + v
+               for k, v in headers)
+    payload = json.dumps(body).encode("ascii")
+    lines = [f"POST {path} HTTP/1.1", *(f"{k}: {v}" for k, v in headers),
+             "Content-Type: application/json", f"Content-Length: {len(payload)}", "Connection: close", "", ""]
+    wire = "\r\n".join(lines).encode("ascii") + payload
+    assert sum(line.split(b":", 1)[0].lower() == b"host"
+               for line in wire.split(b"\r\n\r\n", 1)[0].split(b"\r\n")[1:]) == 2
+    return wire
+
+
+def transport_preflight():
+    import asyncio
+    from aiohttp import ClientRequest
+    from multidict import CIMultiDict
+    from yarl import URL
+
+    async def preparation():
+        for name in ("Host", "Origin", "Sec-Fetch-Site", "X-Nexus-Session", "X-Nexus-CSRF"):
+            req = ClientRequest("POST", URL("http://127.0.0.1:12345/api/login"),
+                                headers=CIMultiDict([(name, "synthetic"), (name.swapcase(), "other")]))
+            assert req.headers.getall(name) == (["other"] if name == "Host" else ["synthetic", "other"])
+    asyncio.run(preparation())
+    good = b"HTTP/1.1 400 Bad Request\r\nContent-Length: 3\r\n\r\n"
+    assert raw_head(good)[0] == 3
+    bad = [
+        good.replace(b"400", b"200"),
+        good.replace(b"3\r\n", b"3\r\nContent-Length: 3\r\n"),
+        good.replace(b"3\r\n", b"3\r\nTransfer-Encoding: chunked\r\n"),
+        good.replace(b": 3", b": x"), good.replace(b": 3", b": 999999"),
+        good.replace(b"Content-Length: 3\r\n", b""),
+    ]
+    for value in bad:
+        try:
+            raw_head(value)
+        except (AssertionError, ValueError):
+            pass
+        else:
+            raise AssertionError("bad raw response accepted")
+    raw_request("/api/login", [("Host", "127.0.0.1:12345"), ("hOST", "127.0.0.1:12345")], {"token": "synthetic"})
+    print(json.dumps({"status": "PASS_TRANSPORT_PREFLIGHT", "prepared_controls": 5,
+                      "raw_response_controls": 7, "raw_duplicate_serialization": True,
+                      "target": target_proof(), "application_http_or_child_calls": 0}))
+
+
 def pure():
     from types import SimpleNamespace
     import socket
@@ -120,20 +186,7 @@ def pure():
         pass
     else:
         raise AssertionError("exhausted connect cap accepted")
-    import asyncio
-    from aiohttp import ClientRequest
-    from multidict import CIMultiDict
-    from yarl import URL
-
-    async def serialization():
-        for name in ("Host", "Origin", "Sec-Fetch-Site", "X-Nexus-Session", "X-Nexus-CSRF"):
-            headers = CIMultiDict([(name, "synthetic"), (name.swapcase(), "other")])
-            request = ClientRequest("POST", URL("http://127.0.0.1:12345/api/login"), headers=headers)
-            assert request.headers.getall(name) == ["synthetic", "other"]
-
-    asyncio.run(serialization())
     print(json.dumps({"status": "PASS_PREFLIGHT", "guard_controls": 8,
-                      "prepared_header_controls": 5,
                       "target": target_proof(), "application_http_or_child_calls": 0}))
 
 
@@ -206,29 +259,58 @@ def run():
                     cookie_jar=aiohttp.DummyCookieJar(), trace_configs=[trace])
                 client._retry_connection = False  # Same pinned qualifier setting as LOG-H.
 
+                async def raw_host(path, headers, body):
+                    # Host-only finite fixed HTTP transport; no client/server override.
+                    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                    sock.setblocking(False)
+                    writer = None
+                    try:
+                        async with asyncio.timeout(5):
+                            await asyncio.get_running_loop().sock_connect(sock, ("127.0.0.1", port))
+                            reader, writer = await asyncio.open_connection(sock=sock, limit=65536)
+                            writer.write(raw_request(path, headers, body))
+                            await writer.drain()
+                            head = await reader.readuntil(b"\r\n\r\n")
+                            length, fields = raw_head(head)
+                            data = await reader.readexactly(length)
+                            return data.decode("utf-8"), CIMultiDict(fields)
+                    finally:
+                        if writer is not None:
+                            writer.close()
+                            await asyncio.wait_for(writer.wait_closed(), 5)
+                        sock.close()
+
                 async def request(label, method, path, expected, headers=(), body=None, duplicate=None):
                     facts["phase"] = label
                     assert len(facts["http"]) < MAX_HTTP
                     ctx = {"duplicate": duplicate, "observed": False}
-                    async with client.request(method, origin + path, headers=CIMultiDict(headers),
-                                              json=body, allow_redirects=False,
-                                              trace_request_ctx=ctx) as response:
-                        text = await response.text()
-                        row = {"name": label, "status": response.status}
-                        facts["http"].append(row)
-                        assert response.status == expected
-                        if duplicate:
-                            assert ctx["observed"]
-                            row["two_prepared_header_fields"] = True
-                            assert all(value not in text for value in secrets)
-                            if text == "Repeated security headers are not accepted.":
-                                assert response.headers["Cache-Control"] == "no-store"
-                                assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
-                                row["rejection_layer"] = "middleware"
-                            else:
-                                assert duplicate == "Host" and "Host" in text
-                                row["rejection_layer"] = "http_parser"
-                        return json.loads(text) if expected in (200, 201) else None
+                    if duplicate == "Host":
+                        assert method == "POST" and expected == 400
+                        text, response_headers = await raw_host(path, headers, body)
+                        status = 400  # raw_head requires the actual wire400 status.
+                        ctx["observed"] = True  # raw_request verifies two serialized Host fields.
+                    else:
+                        async with client.request(method, origin + path, headers=CIMultiDict(headers),
+                                                  json=body, allow_redirects=False,
+                                                  trace_request_ctx=ctx) as response:
+                            text = await response.text()
+                            status, response_headers = response.status, response.headers
+                    row = {"name": label, "status": status}
+                    facts["http"].append(row)
+                    assert status == expected
+                    if duplicate:
+                        assert ctx["observed"]
+                        row["two_header_fields_verified"] = True
+                        row["sender"] = "raw_http" if duplicate == "Host" else "aiohttp"
+                        assert all(value not in text for value in secrets)
+                        if text == "Repeated security headers are not accepted.":
+                            assert response_headers["Cache-Control"] == "no-store"
+                            assert "frame-ancestors 'none'" in response_headers["Content-Security-Policy"]
+                            row["rejection_layer"] = "middleware"
+                        else:
+                            assert duplicate == "Host" and "Duplicate 'Host' header found." in text
+                            row["rejection_layer"] = "http_parser"
+                    return json.loads(text) if expected in (200, 201) else None
 
                 await request("health", "GET", "/health", 200)
                 await request("unauthenticated", "GET", "/api/configuration", 401)
@@ -348,6 +430,8 @@ if __name__ == "__main__":
         materialize()
     elif sys.argv[1:] == ["--pure"]:
         pure()
+    elif sys.argv[1:] == ["--transport-preflight"]:
+        transport_preflight()
     else:
         assert sys.argv[1:] == ["--run"]
         raise SystemExit(run())
