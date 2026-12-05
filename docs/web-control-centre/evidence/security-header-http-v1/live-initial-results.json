@@ -1,0 +1,36 @@
+{
+  "status": "NOT_COMPLETED",
+  "phase": "duplicate_login_Host",
+  "http": [
+    {
+      "name": "health",
+      "status": 200
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401
+    }
+  ],
+  "guard": {
+    "blocked": [],
+    "owned_binds": 1,
+    "exact_port_connect_events": 0
+  },
+  "cleanup": {
+    "client_closed": true,
+    "sites_empty": true,
+    "server_none": true,
+    "listener_closed_by_runner": true,
+    "listener_closed_finally": true
+  },
+  "target": {
+    "source": "874a65cf4d95d517832e08b14ebee98293654dec",
+    "wheel_sha256": "fc61d1c351d0aa973c048e4f4b382d211d2592a31b64b04fbfc54a605b9c1517",
+    "server_sha256": "cc671c7041be3d8554b6939d74b9de06b618233dc11efec38a631e31d33d782f",
+    "exact94": true,
+    "other93_entries5": "carried"
+  },
+  "lock_acquired": true,
+  "state_prepared_under_lock": true,
+  "exception_class": "AssertionError"
+}

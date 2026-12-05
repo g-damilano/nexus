@@ -92,3 +92,25 @@ Final live executor frozen SHA256
 compile check passes and fresh live root absent before release. Parent recipe
 inspection is single-agent; user explicitly authorizes this isolated loopback
 journey. No product source modification is currently needed.
+
+## Initial live prefix — retained UNKNOWN, not a Host pass
+
+One `--run` exited1 at `duplicate_login_Host`, AssertionError. Only health200
+and unauthenticated401 are confirmed; Host status and subsequent phases UNKNOWN/
+NOT_RUN. Exactly one owned bind, guard[] (ConnectEx events0), all five cleanup
+facts true; Python process exited, no owned listener remains.
+[Original generated result](evidence/security-header-http-v1/live-initial-results.json).
+
+The qualifier failed to capture response-head atoms before asserting; do not
+backfill a400. Source diagnosis finds a defective evaluator assumption:
+aiohttp3.14.5 web_protocol.ERROR65–75 uses HttpVersion10 for parser-error requests.
+A valid HTTP/1.0 error response is rejected by the HTTP/1.1-only raw_head oracle.
+This is a demonstrated oracle inadequacy, not proof of the first run's exact
+uncaptured response or a demonstrated application defect.
+
+Authorize only smallest qualifier-origin amendment: accept HTTP/1.0 or1.1
+while still requiring actual400, bounded unambiguous Content-Length/no chunking,
+exact duplicate serialization, unchanged auth/state/middleware assertions.
+Add pre-assertion safe protocol/status atoms, new protocol controls and a fresh
+v2 state root. Preserve old result/source/state untouched; no old-state read,
+resource resume, application change, error suppression or weakened status oracle.
