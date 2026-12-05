@@ -1,0 +1,26 @@
+{
+  "base": "93980c2ee37b0d61de0a90d98d6ad2336edb4335",
+  "result": "FAIL_EXPECTED_PRODUCT_COUNTEREXAMPLE",
+  "exit": 1,
+  "failed": 15,
+  "passed": 8,
+  "pytest_reported_seconds": 12.97,
+  "cases": "Five security names x identical/mixed-case/conflicting duplicate, valid value first",
+  "each_failed_predicate": "assert response.status == 400",
+  "each_actual": 200,
+  "consequence": "Ambiguous authenticated logout reaches handler rather than rejection; subsequent preservation assertions were not reached.",
+  "offline_guard_blocked_events": [],
+  "source_checkout_sha256": "db7f44f8423f862b5822ce6fe0cc36b38e989af3919a03df49adafdda3200fb8",
+  "test_checkout_sha256": "0d0efdc09da22262978963f5440262e8b032621d67350c01b15aa65a97a488a2",
+  "raw_stdout_locator": "G:/NexusQualification/security-header-ambiguity-v1/baseline.txt",
+  "raw_stdout_sha256": "4fe167a5ad8a4dc5429529121c92b765c2b2d3bf98fd422ac77e292728e8ed35",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py tests/test_management_security_review.py -q --tb=short -o addopts= -p loguru -p scripts.egress_diagnostic_test_cleanup -o cache_dir=G:/NexusQualification/security-header-ambiguity-v1/cache-baseline --basetemp G:/NexusQualification/security-header-ambiguity-v1/pytest-baseline",
+  "environment_root": "G:/NexusQualification/security-header-ambiguity-v1",
+  "environment": "LOCALAPPDATA=<root>/local; TEMP=TMP=<root>/temp; PYTHONDONTWRITEBYTECODE=1",
+  "warnings": [
+    "Existing pytest_asyncio unset fixture-loop-scope deprecation warning",
+    "Existing aiohttp management_event NotAppKeyWarning"
+  ],
+  "classification": "In-process real middleware/handler replay; no wire-parser/installer/VPN/security-certification claim.",
+  "evidence_kind": "Observed command output transcription; all fifteen cases fail on the same predicate before later assertions."
+}

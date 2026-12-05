@@ -21,7 +21,7 @@ class LocalRequests:
         self.cookie = ""
         self.csrf = ""
 
-    async def request(self, method, path, raw=b"", **headers):
+    async def request(self, method, path, raw=b"", extra_headers=(), **headers):
         values = {
             "Host": "127.0.0.1:8765",
             "Origin": "http://127.0.0.1:8765",
@@ -31,7 +31,9 @@ class LocalRequests:
         if self.cookie:
             values[SESSION_HEADER] = self.cookie
         values.update(headers)
-        request = make_mocked_request(method, path, headers=values, app=self.app)
+        request = make_mocked_request(
+            method, path, headers=[*values.items(), *extra_headers], app=self.app,
+        )
         # Keep aiohttp Request.json/text and the application's JSON loader real.
         with patch.object(type(request), "read", AsyncMock(return_value=raw)):
             return await self.app._handle(request)
@@ -168,5 +170,40 @@ def test_session_capability_is_not_exposed_to_another_loopback_port(tmp_path):
             other_process.cookie = sent_elsewhere[COOKIE].value
             replay_status = (await other_process.request("GET", "/api/session")).status
         assert (COOKIE in sent_elsewhere, replay_status) == (False, 401)
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("name", [
+    "Host", "Origin", "Sec-Fetch-Site", SESSION_HEADER, "X-Nexus-CSRF",
+])
+@pytest.mark.parametrize("variant", ["identical", "mixed_case", "conflicting"])
+def test_duplicate_security_header_rejected_before_logout(tmp_path, name, variant):
+    state = prepare_state(tmp_path / "state")
+    browser = LocalRequests(state)
+
+    async def scenario():
+        await browser.login(state)
+        before = state.config_path.read_bytes(), state.key_path.read_bytes()
+        valid = {
+            "Host": "127.0.0.1:8765",
+            "Origin": "http://127.0.0.1:8765",
+            "Sec-Fetch-Site": "same-origin",
+            SESSION_HEADER: browser.cookie,
+            "X-Nexus-CSRF": browser.csrf,
+        }
+        response = await browser.request(
+            "POST", "/api/logout", b"{}",
+            extra_headers=[(
+                name.swapcase() if variant == "mixed_case" else name,
+                "invalid" if variant == "conflicting" else valid[name],
+            )],
+            **{"Sec-Fetch-Site": "same-origin"},
+        )
+        assert response.status == 400
+        assert response.headers["Cache-Control"] == "no-store"
+        assert response.headers["X-Content-Type-Options"] == "nosniff"
+        assert (await browser.request("GET", "/api/session")).status == 200
+        assert (state.config_path.read_bytes(), state.key_path.read_bytes()) == before
 
     asyncio.run(scenario())
