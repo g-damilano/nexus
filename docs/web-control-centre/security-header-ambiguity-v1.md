@@ -61,3 +61,49 @@ security and16 server tests. Existing warnings retained. This is in-process sour
 evidence, not wire-parser or installed browser proof. Source/static review by
 parent is single-agent; separate independent review and installed qualification
 are pending before closure/publication.
+
+## Installed seam freeze
+
+Reuse the accepted offline LOG-A shipping recipe at `cb6066b9`, raw
+SHA256 `ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc`.
+[Closed binding wrapper](evidence/security-header-ambiguity-v1/installed-replay.py)
+changes exactly five count-one bindings: candidate874a65cf, parent93980c2e,
+expected raw server hashcc671c70, existing test filename and selected login5 node.
+No guard/build/import-owner/94-member/wheel/entry5 oracle change. Fresh shipping
+source materializes exact Git bytes, avoiding the canonical checkout's retained
+ignored bytecode; no removal of that file or relaxed package closure.
+
+One offline wheel, target-only no-index/no-deps/no-compile/no-cache install,
+existing read-only build backend; no new environment/image/global installation.
+Run selected five real in-process login/token-preservation cases against installed
+source via the existing SRC binding. This necessary overlap is installed
+qualification, not five new unique product cases. No real listening socket,
+desktop/browser/normal handoff or VPN.
+
+## Installed seam actual result
+
+Frozen wrapper SHA256
+`c51a78c7eb79ede88c7967a5eaabf8b5047d6a58ff4d7b95d5e6814c8b55aa6f`.
+Command, same fresh G: environment as source replay:
+
+```text
+F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/security-header-ambiguity-v1/installed-replay.py --source G:/NexusQualification/integrate-ux-docker-v1 --output G:/NexusQualification/security-header-ambiguity-v1/shipping
+```
+
+**5 passed**, exit0, guard blocked-events[]; existing pytest-asyncio warning.
+[Custody](evidence/security-header-ambiguity-v1/installed-custody.json) and
+[result](evidence/security-header-ambiguity-v1/installed-results.json).
+Wheel SHA256 `fc61d1c351d0aa973c048e4f4b382d211d2592a31b64b04fbfc54a605b9c1517`.
+Actual94-member wheel/target bytes, other93 unchanged and all5 entries verified.
+After replay, exact94 target population and every file hash rechecked: no cache
+artifacts. Canonical launcher's SRC target binding and collection-time import
+ownership enforced; literal src/nexus banner is stale, not actual source import.
+No source/fixture/oracle correction or failed installed attempt. Independent
+source review pending; installed result will be evidence-reviewed, not a second
+artifact build or repeated installed experiment.
+
+Coordinator also compared actual checkout test and launcher ASTs to their
+candidate Git blobs: exact semantic equality; raw Git pins recorded in installed
+results. Server mirrors exact and only paired server.py changes across packaged
+source. This checks actual replay inputs without accepting CRLF-normalized helper
+authority or copying unchanged app sources into another evidence bundle.

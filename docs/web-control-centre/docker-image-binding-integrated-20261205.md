@@ -101,3 +101,12 @@ exclude initial resource creations and read-only Docker calls. Final stopped
 metadata is not a post-stop secret-file read, port-release or fault-recovery proof.
 Exact remote publication/readback and README-only index are the remaining
 coordinator custody operations for this increment.
+
+### Remote custody completed
+
+Feature/integration checkpoint `93980c2ee37b0d61de0a90d98d6ad2336edb4335`,
+owner `e8ad8f7fee8850f39ff58d9ce9505d2c9230a64a`:86 path records and50 unique
+exact Git blobs verified remotely. Main
+`a6ffc005ef3dfe628d0a62d1b7cdc41af38c551f` changes README only, exact bytes
+verified. Parent serial integration checked all28 owner blobs exactly, with
+packaged source/mirror/manager unchanged. No extra source/native/live replay.

@@ -1,5 +1,12 @@
 # Nexus — current development status
 
+SEC-H shared management authority-header guard at `874a65cf...`:
+[contract, retained baseline and installed result](security-header-ambiguity-v1.md).
+Rejects duplicate Host/Origin/Sec-Fetch-Site/session/CSRF headers before handler
+or token consumption. Baseline15 failed/8 passed; affected46 passed; offline
+installed five-case seam passed with exact94-member closure. Independent
+source/installed-evidence review and exact remote publication pending.
+
 Windows expert artifact-revision forward/reverse compatibility is
 **PASS_SCOPED**, independently driver/evidence-reviewed:
 [shared A→B→A integration](windows-artifact-compatibility-integrated-20261205.md).
@@ -16,7 +23,9 @@ live recipe `a384946ee1e80544ee38c91cbbd18c72c3b0314a` was parent inspected.
 One fresh isolated producer attempt passed at `e8ad8f7f...`:19 HTTP assertions,
 4 private readers,2 Starts/2 Stops, final container confirmed stopped with
 volume/network retained. Independently driver/evidence-reviewed
-ACCEPT_SCOPED_LIVE_EVIDENCE; exact remote publication pending.
+ACCEPT_SCOPED_LIVE_EVIDENCE; exact remote publication verified at
+`93980c2ee37b0d61de0a90d98d6ad2336edb4335` (86 path records/50 exact blobs),
+main README-only index `a6ffc005ef3dfe628d0a62d1b7cdc41af38c551f`.
 See [integration and limits](docker-image-binding-integrated-20261205.md);
 no recreation/update/rollback, ordinary handoff or retained-instance authority.
 
@@ -31,13 +40,13 @@ Historical failures and scoped results remain in the linked receipts.
 
 Historical Docker DEP-P prefix was **HOLD at source_plan_native**:
 [current ownership/image binding](docker-restart-receipt-v1.md).
-Exact raw owned core accepts only033746..., not the requested DEP-B ef1bf... image;
+That historical raw owned core accepts only033746..., not DEP-B ef1bf...;
 the separately qualified Compose startup wrapper is not owned-lifecycle authority.
 Native BLOCKED/image_not_qualified, zero Docker CLI/state/HTTP calls or labs.
 Daemon/image/storage/port and all restart/preservation/auth checks remain NOT_RUN.
-Exact-image binding implementation/testing is now explicitly approved; the
-parallel source/native workpackage is in progress. Original current-guard refusal
-remains HOLD/NOT_RUN; no workaround or repeated approval request.
+The separately approved exact-image source/native repair and fresh restart are
+now published above. Original old-source refusal remains historical HOLD/NOT_RUN;
+it is not the current executable frontier and must not trigger a repeated lab.
 
 LOG-E is the parallel bounded export workpackage:
 [authenticated fixed64 attachment](runtime-log-export-receipt-v1.md).
@@ -55,7 +64,7 @@ Identity/key/config/profiles/ciphertext and exact2-of3 selected membership persi
 old session/token401/401, fresh login200. Producer restart independently
 driver/evidence-reviewed;29 pure guard controls independently passed. Original
 zero-child Windows matcher failure remains preserved. Published at4c7d4ff7.
-This does not close Docker DEP-P/recreation/update/rollback.
+Docker DEP-P is now separately qualified above; recreation/update/rollback are not.
 
 LOG-H records one real installed Windows/Python loopback embedding journey:
 [host contract and results](runtime-log-host-receipt-v1.md).
@@ -95,7 +104,7 @@ LOG-A separately qualifies the optional authenticated caller.
 | 00–05 | Qualified in recorded scopes, including blocker composition. A02 presentation-only improvements are integrated without the held viewer; combined installed editor45/45 and native216/216, accounts30/30 and native46/46 pass as separate fact cohorts. |
 | 06 | Single-file/accounts and batch backend qualified in recorded scopes. Batch UI passes independent original U01–U08 bounded critical mapping; selectively integrated with A02. Source213 affected tests and two independent combined installed seam cohorts pass. No whole-product/install/live acceptance. |
 | 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. LOG-R source, LOG-A authenticated API, LOG-O opt-in ownership and LOG-E bounded authenticated JSON attachment qualified. LOG-H actual installed Windows loopback journey is producer execution independently driver/evidence-reviewed, not independently replayed. Viewer remains owner-branch-only: producer results do not replace blocked independent qualification. No default CLI activation; full D02 remains unfinished. |
-| 08 | Earlier lifecycle/first-access IO/emergency scopes retained. DEP-B current-image Compose and DEP-P-W Windows/Python expert restart retain their named passes. Current-image Docker DEP-P is HOLD: raw owned core rejects the requested image before any Docker call; source/image-binding decision required. Daemon/storage/actual restart suffix NOT_RUN. Recreation, image acquisition, ordinary token handoff, publisher trust, GUI desktop and update/rollback remain unfinished. No old Docker authority adoption/migration. |
+| 08 | DEP-B Compose, DEP-P-W expert restart, Windows artifact-revision forward/reverse compatibility and exact-image Docker same-container restart are published in their named scopes. Recreation, actual restore/fault recovery, image acquisition/trust, ordinary token handoff and GUI desktop remain unfinished. Windows compatibility is not an installer transaction or atomic update/rollback. No old Docker authority adoption/migration. |
 | 09 | Pending coherent final installation, security, accessibility and end-to-end acceptance. No whole-product, human or live-service acceptance. |
 
 ## Batch UI: integrated; component and combined caller scopes qualified
@@ -130,13 +139,12 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Execute the approved exact-image source/ownership binding with native controls,
-   then one fresh guarded Docker restart when shared-host prerequisites permit.
-   Independently qualify the pinned Windows artifact update/rollback pair using
-   one shared fixture. Preserve the original block; no arbitrary image allowance
-   or old-image substitution. Other distinct authorized gaps include protected
-   operator handoff, acquisition/trust or version-bound lifecycle. DEP-B fresh
-   startup stays closed; do not rebuild/replay it without invalidated evidence.
+1. Complete independent source/installed-evidence review and exact publication
+   for SEC-H. Docker exact binding/restart and Windows artifact compatibility stay
+   closed; no repeated labs without a changed dependency or concrete defect.
+   Next distinct deployment gaps are ordinary protected handoff, acquisition/trust,
+   recreation and actual restore/fault recovery, subject to their prerequisites.
+   Do not bypass held viewer/desktop paths or adopt retained instances.
 2. Qualify remaining zoom/accessibility/security/final coherent regression and
    end-to-end obligations at their actual prerequisites and meaningful checkpoints.
 3. Keep held viewer/desktop/native/live/human scopes separate; no safety bypass,
