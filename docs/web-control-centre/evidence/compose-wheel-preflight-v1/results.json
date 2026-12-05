@@ -1,0 +1,21 @@
+{
+  "baseline": "710ffc59071a389827118699179aa5c241865c10",
+  "producer_worktree_sha256": "b232853a0717c034a49a91265515e604ef883d4bc955d14c789e663745a22b53",
+  "source_baseline": {"passed": 32, "seconds": 0.19, "exit": 0, "guard_blocked": []},
+  "source_candidate": {"passed": 44, "seconds": 0.32, "exit": 0, "guard_blocked": []},
+  "actual_retained_wheel_preflight": {
+    "status": "PASS_ACTUAL_RETAINED_WHEEL_PREFLIGHT",
+    "cli_main_in_process_cases": 2,
+    "old_package_count": 93,
+    "old_wheel_sha256": "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952",
+    "native_package_count": 95,
+    "native_wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+    "canonical_console_entries_each": 5,
+    "artifact_input_bytes_unchanged": true,
+    "native95_old_image_rejected": true,
+    "bundle_created": false,
+    "guard_blocked": [],
+    "image_or_installation_qualification_granted": false
+  },
+  "scope": "Normalized producer facts, not a raw transcript or independent live observation. No image build/Docker/listener/VPN/GUI/protected handoff."
+}

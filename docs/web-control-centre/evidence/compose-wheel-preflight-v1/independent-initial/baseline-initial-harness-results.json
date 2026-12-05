@@ -1,0 +1,17 @@
+{
+  "kind": "baseline",
+  "exit_code": 3,
+  "elapsed_seconds": 0.10968429999775253,
+  "collected": 0,
+  "nodes": [],
+  "reports": [],
+  "blocked_events": [
+    "write-outside-owned-review"
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "synthetic_pins": true,
+  "source_sha256": {
+    "baseline\\scripts\\management_compose_bundle.py": "02105c7d93d84b39dfe4ecbda83647f9e9b6f2cd949c8f8992761464b15eb3f5",
+    "baseline\\tests\\test_management_compose_bundle.py": "745e461dd50c884fee26abb25a85bbdeb241f69c25e7255c3dd4d8069f50b927"
+  }
+}

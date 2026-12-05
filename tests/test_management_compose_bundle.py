@@ -65,10 +65,10 @@ def test_entry_reuses_canonical_guards_without_token_handoff():
     assert not any(word in entry for word in ("bootstrap-token", "Set-Clipboard", "docker.sock"))
 
 
-def wheel_fixture(tmp_path, monkeypatch, wrong_entry=False):
-    """Synthetic93 population tests artifact enforcement, not installed behavior."""
+def wheel_fixture(tmp_path, monkeypatch, wrong_entry=False, *, count=93):
+    """Synthetic population tests artifact enforcement, not installed behavior."""
     wheel = tmp_path / "fixture.whl"
-    package = {"nexus/fixture%02d.py" % n: b"# synthetic\n" for n in range(93)}
+    package = {"nexus/fixture%02d.py" % n: b"# synthetic\n" for n in range(count)}
     entries = {"nexus-management": "nexus.management.bootstrap:main",
                **{"fixture%d" % n: "fixture:main" for n in range(4)}}
     expected_entries = dict(entries)
@@ -79,7 +79,8 @@ def wheel_fixture(tmp_path, monkeypatch, wrong_entry=False):
             archive.writestr(name, data)
         archive.writestr("fixture.dist-info/entry_points.txt", "[console_scripts]\n" +
                          "\n".join(f"{k} = {v}" for k, v in entries.items()))
-    monkeypatch.setattr(module, "WHEEL_SHA256", hashlib.sha256(wheel.read_bytes()).hexdigest())
+    pin = "NATIVE95_WHEEL_SHA256" if count == 95 else "WHEEL_SHA256"
+    monkeypatch.setattr(module, pin, hashlib.sha256(wheel.read_bytes()).hexdigest())
     proof = tmp_path / "proof.json"
     proof.write_text(json.dumps({
         "package_sha256": {k: hashlib.sha256(v).hexdigest() for k, v in package.items()},
@@ -147,3 +148,73 @@ def test_invalid_explicit_subnet_creates_no_bundle_before_wheel_access(tmp_path)
         generate(tmp_path/"bundle", tmp_path/"absent.whl", tmp_path/"absent.json", IMAGE,
                  "nexus-fixture", "nexus-state", 18898, "a"*40, network_subnet="8.8.8.0/28")
     assert not (tmp_path/"bundle").exists()
+
+
+@pytest.mark.parametrize("count", [93, 95])
+def test_read_only_artifact_inspection(count, tmp_path, monkeypatch, capsys):
+    wheel, proof = wheel_fixture(tmp_path, monkeypatch, count=count)
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    inspected = module.inspect_qualified_wheel(wheel, proof)
+    assert inspected["package_count"] == count
+    assert inspected["package_sha256"] == json.loads(proof.read_bytes())["package_sha256"]
+    module.main(["--inspect-only", "--wheel", str(wheel), "--artifact", str(proof)])
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == "PASS_WHEEL_CUSTODY_ONLY"
+    assert result["wheel_sha256"] == hashlib.sha256(wheel.read_bytes()).hexdigest()
+    assert result["package_count"] == count
+    assert len(result["console_scripts"]) == 5
+    assert result["image_qualified"] is result["installation_qualified"] is False
+    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+def test_native95_cannot_relabel_an_old_docker_image(tmp_path, monkeypatch):
+    wheel, proof = wheel_fixture(tmp_path, monkeypatch, count=95)
+    output = tmp_path / "unqualified"
+    with pytest.raises(ValueError, match="Docker image qualification pending"):
+        generate(output, wheel, proof, IMAGE, "nexus-fixture", "nexus-state", 18898, "a"*40)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("mutation", ["missing", "changed", "extra"])
+def test_package_manifest_mismatch_creates_nothing(mutation, tmp_path, monkeypatch):
+    wheel, proof = wheel_fixture(tmp_path, monkeypatch, count=95)
+    data = json.loads(proof.read_bytes())
+    if mutation == "missing":
+        data["package_sha256"].pop("nexus/fixture00.py")
+    elif mutation == "changed":
+        data["package_sha256"]["nexus/fixture00.py"] = "0"*64
+    else:
+        data["package_sha256"]["nexus/extra.py"] = "0"*64
+    proof.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="qualified95 manifest"):
+        module.inspect_qualified_wheel(wheel, proof)
+    assert {p.name for p in tmp_path.iterdir()} == {"fixture.whl", "proof.json"}
+
+
+def test_duplicate_archive_names_rejected(tmp_path, monkeypatch):
+    wheel, proof = wheel_fixture(tmp_path, monkeypatch)
+    with pytest.warns(UserWarning, match="Duplicate name"):
+        with zipfile.ZipFile(wheel, "a") as archive:
+            archive.writestr("nexus/fixture00.py", b"# duplicate\n")
+    monkeypatch.setattr(module, "WHEEL_SHA256", hashlib.sha256(wheel.read_bytes()).hexdigest())
+    with pytest.raises(ValueError, match="Duplicate wheel member"):
+        module.inspect_qualified_wheel(wheel, proof)
+
+
+@pytest.mark.parametrize("option,value", [
+    ("--output", "uncreated"), ("--image", IMAGE), ("--port", "18898"),
+    ("--network-subnet", "10.254.253.0/28"),
+])
+def test_inspection_refuses_creation_options_before_input_access(option, value, tmp_path):
+    with pytest.raises(SystemExit) as error:
+        module.main(["--inspect-only", "--wheel", str(tmp_path/"absent.whl"),
+                     "--artifact", str(tmp_path/"absent.json"), option, value])
+    assert error.value.code == 2
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_creation_cli_still_requires_complete_explicit_plan(tmp_path):
+    with pytest.raises(SystemExit) as error:
+        module.main(["--wheel", str(tmp_path/"absent.whl"), "--artifact", str(tmp_path/"absent.json")])
+    assert error.value.code == 2
+    assert list(tmp_path.iterdir()) == []

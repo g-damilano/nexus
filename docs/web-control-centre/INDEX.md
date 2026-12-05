@@ -1,10 +1,18 @@
 # Recoverable development index
 
+**DEP-ART read-only qualified93/95 wheel preflight:**
+[shared custody API/CLI and actual retained artifacts](compose-wheel-preflight-v1.md).
+44 source tests and actual retained93/95 CLI main cases pass;95/EF93 pairing
+is refused before bundle creation. No new image/install/first-access claim.
+Independent repair review accepted (55 own tests); exact publication pending.
+Original snapshot-binding HOLD/failure retained, not erased.
+
 **DEP-NET reviewed isolated subnet and actual derived startup PASS_SCOPED:**
 [source/native review, allocation snapshots and actual19-HTTP journey](compose-subnet-capacity-v1.md).
 No daemon/pool restart/change or retained-network deletion. Exact state/decryption/
 auth preserved over restart, final stopped; independent final evidence accepted,
-exact publication pending. Ordinary install/protected first access/full gates open.
+published710ffc59 (32 exact blobs), README-only maind3c7275c.
+Ordinary install/protected first access/full gates open.
 
 **Historical DEP-PORT-H default-pool startup HOLD:**
 [actual refusal and retained preparation/review evidence](compose-port-startup-v1.md).

@@ -1,0 +1,14 @@
+{
+  "result": "PASS_SCOPED",
+  "producer_worktree_sha256": "cfda0704ef2436e103c307c412669c001e3d52729efe8cef5c557a29beaaeb81",
+  "producer_raw_git_lf_sha256": "0fc91513f9785d0a7f863f658fe927efb6c265962bb7f5b2dee2ef9e163dee67",
+  "passed": 55,
+  "seconds": 0.37,
+  "exit": 0,
+  "guard_blocked": [],
+  "order": [
+    "tests/test_compose_wheel_counterexamples_v1.py",
+    "tests/test_management_compose_bundle.py"
+  ],
+  "scope": "Original independent11 witness source imported unchanged, then existing44. Offline synthetic fixtures; no daemon/image/installation."
+}

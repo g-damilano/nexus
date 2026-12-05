@@ -1,0 +1,347 @@
+{
+  "kind": "candidate",
+  "exit_code": 0,
+  "elapsed_seconds": 0.5262048000004143,
+  "collected": 55,
+  "nodes": [
+    "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--instance]",
+    "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--volume]",
+    "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--source-commit]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--output]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--image]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--instance]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--volume]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--source-commit]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--port]",
+    "test_adversarial.py::test_95_block_precedes_existing_output_and_template_reads",
+    "test_adversarial.py::test_custody_hash_is_bound_to_inspected_bytes",
+    "candidate/tests/test_management_compose_bundle.py::test_source_free_compose_contract",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[image-nexus:latest]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[image-sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[instance-../nexus]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[volume-]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[volume-/host/state]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[port-80]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[port-65536]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[port-True]",
+    "candidate/tests/test_management_compose_bundle.py::test_mismatched_wheel_creates_nothing",
+    "candidate/tests/test_management_compose_bundle.py::test_entry_reuses_canonical_guards_without_token_handoff",
+    "candidate/tests/test_management_compose_bundle.py::test_generated_bundle_is_complete_without_checkout",
+    "candidate/tests/test_management_compose_bundle.py::test_all_console_entries_must_match",
+    "candidate/tests/test_management_compose_bundle.py::test_explicit_private_subnet_is_canonical[10.254.253.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_explicit_private_subnet_is_canonical[172.31.250.240/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_explicit_private_subnet_is_canonical[192.168.250.16/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[None]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[True]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.1/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.0/24]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.0/28\\n]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[010.254.253.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.0/28\\x00]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[8.8.8.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[100.64.0.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[169.254.0.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[172.15.0.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[192.0.2.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[::/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_explicit_subnet_is_manifest_bound_without_changing_compose_security",
+    "candidate/tests/test_management_compose_bundle.py::test_invalid_explicit_subnet_creates_no_bundle_before_wheel_access",
+    "candidate/tests/test_management_compose_bundle.py::test_read_only_artifact_inspection[93]",
+    "candidate/tests/test_management_compose_bundle.py::test_read_only_artifact_inspection[95]",
+    "candidate/tests/test_management_compose_bundle.py::test_native95_cannot_relabel_an_old_docker_image",
+    "candidate/tests/test_management_compose_bundle.py::test_package_manifest_mismatch_creates_nothing[missing]",
+    "candidate/tests/test_management_compose_bundle.py::test_package_manifest_mismatch_creates_nothing[changed]",
+    "candidate/tests/test_management_compose_bundle.py::test_package_manifest_mismatch_creates_nothing[extra]",
+    "candidate/tests/test_management_compose_bundle.py::test_duplicate_archive_names_rejected",
+    "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--output-uncreated]",
+    "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--image-sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+    "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--port-18898]",
+    "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--network-subnet-10.254.253.0/28]",
+    "candidate/tests/test_management_compose_bundle.py::test_creation_cli_still_requires_complete_explicit_plan"
+  ],
+  "reports": [
+    {
+      "nodeid": "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--instance]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--volume]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--source-commit]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--output]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--image]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--instance]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--volume]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--source-commit]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--port]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_95_block_precedes_existing_output_and_template_reads",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_custody_hash_is_bound_to_inspected_bytes",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_source_free_compose_contract",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[image-nexus:latest]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[image-sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[instance-../nexus]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[volume-]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[volume-/host/state]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[port-80]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[port-65536]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_contract_refuses[port-True]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_mismatched_wheel_creates_nothing",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_entry_reuses_canonical_guards_without_token_handoff",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_generated_bundle_is_complete_without_checkout",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_all_console_entries_must_match",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_explicit_private_subnet_is_canonical[10.254.253.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_explicit_private_subnet_is_canonical[172.31.250.240/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_explicit_private_subnet_is_canonical[192.168.250.16/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[None]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[True]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.1/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.0/24]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.0/28\\n]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[010.254.253.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[10.254.253.0/28\\x00]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[8.8.8.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[100.64.0.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[169.254.0.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[172.15.0.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[192.0.2.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_subnet_is_not_an_implicit_allocation[::/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_explicit_subnet_is_manifest_bound_without_changing_compose_security",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_invalid_explicit_subnet_creates_no_bundle_before_wheel_access",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_read_only_artifact_inspection[93]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_read_only_artifact_inspection[95]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_native95_cannot_relabel_an_old_docker_image",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_package_manifest_mismatch_creates_nothing[missing]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_package_manifest_mismatch_creates_nothing[changed]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_package_manifest_mismatch_creates_nothing[extra]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_duplicate_archive_names_rejected",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--output-uncreated]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--image-sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--port-18898]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_inspection_refuses_creation_options_before_input_access[--network-subnet-10.254.253.0/28]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "candidate/tests/test_management_compose_bundle.py::test_creation_cli_still_requires_complete_explicit_plan",
+      "phase": "call",
+      "outcome": "passed"
+    }
+  ],
+  "blocked_events": [],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "synthetic_pins": true,
+  "source_sha256": {
+    "candidate\\scripts\\management_compose_bundle.py": "cfda0704ef2436e103c307c412669c001e3d52729efe8cef5c557a29beaaeb81",
+    "candidate\\tests\\test_management_compose_bundle.py": "a88435aa2914ce5e8aebfacac50ff4e06aeb6080fafc63b23fc2ac2e3b5e88b4"
+  }
+}

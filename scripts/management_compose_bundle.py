@@ -7,6 +7,7 @@ import argparse
 import configparser
 import hashlib
 import ipaddress
+import io
 import json
 from pathlib import Path
 import re
@@ -14,10 +15,44 @@ import zipfile
 
 
 WHEEL_SHA256 = "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952"
+NATIVE95_WHEEL_SHA256 = "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33"
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def inspect_qualified_wheel(wheel, artifact):
+    """Read-only custody preflight, not image or installation qualification."""
+    wheel_bytes = wheel.read_bytes()
+    wheel_sha = digest(wheel_bytes)
+    populations = {WHEEL_SHA256: 93, NATIVE95_WHEEL_SHA256: 95}
+    if wheel_sha not in populations:
+        raise ValueError("Current qualified wheel missing or mismatched.")
+    count = populations[wheel_sha]
+    proof = json.loads(artifact.read_bytes())
+    expected = proof["package_sha256"]
+    with zipfile.ZipFile(io.BytesIO(wheel_bytes)) as archive:
+        names = archive.namelist()
+        if len(set(names)) != len(names):
+            raise ValueError("Duplicate wheel member names rejected.")
+        actual = {name: digest(archive.read(name)) for name in names
+                  if name.startswith("nexus/") and not name.endswith("/")}
+        if len(actual) != count or actual != expected:
+            raise ValueError(f"Wheel package does not match the qualified{count} manifest.")
+        entry_names = [name for name in names if name.endswith(".dist-info/entry_points.txt")]
+        if len(entry_names) != 1:
+            raise ValueError("Canonical installed entry metadata required.")
+        entries = configparser.ConfigParser()
+        entries.read_string(archive.read(entry_names[0]).decode())
+        entry_map = dict(entries["console_scripts"])
+        if (len(entry_map) != 5 or entry_map != proof["entries"]
+                or entry_map.get("nexus-management") != "nexus.management.bootstrap:main"):
+            raise ValueError("Canonical installed entry metadata required.")
+    return {
+        "wheel_sha256": wheel_sha, "package_sha256": actual,
+        "console_scripts": entry_map, "package_count": count,
+    }
 
 
 def compose_contract(image, instance, volume, port):
@@ -72,23 +107,11 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
         raise ValueError("Exact source commit required.")
     contract = compose_contract(image, instance, volume, port)
     selected_subnet = validate_network_subnet(network_subnet) if network_subnet is not None else None
-    wheel_bytes = wheel.read_bytes()
-    if digest(wheel_bytes) != WHEEL_SHA256:
-        raise ValueError("Current qualified wheel missing or mismatched.")
-    proof = json.loads(artifact.read_bytes())
-    expected = proof["package_sha256"]
-    with zipfile.ZipFile(wheel) as archive:
-        actual = {name: digest(archive.read(name)) for name in archive.namelist()
-                  if name.startswith("nexus/") and not name.endswith("/")}
-        if len(actual) != 93 or actual != expected:
-            raise ValueError("Wheel package does not match the qualified93 manifest.")
-        entry_name, = [name for name in archive.namelist() if name.endswith(".dist-info/entry_points.txt")]
-        entries = configparser.ConfigParser()
-        entries.read_string(archive.read(entry_name).decode())
-        entry_map = dict(entries["console_scripts"])
-        if (len(entry_map) != 5 or entry_map != proof["entries"]
-                or entry_map["nexus-management"] != "nexus.management.bootstrap:main"):
-            raise ValueError("Canonical installed entry metadata required.")
+    inspected = inspect_qualified_wheel(wheel, artifact)
+    if inspected["package_count"] != 93:
+        raise ValueError("95-member wheel custody verified; Docker image qualification pending.")
+    expected = inspected["package_sha256"]
+    entry_map = inspected["console_scripts"]
     root = Path(__file__).resolve().parent
     files = {
         "compose.json": (json.dumps(contract, indent=2) + "\n").encode(),
@@ -129,13 +152,36 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
     return manifest
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("output", "wheel", "artifact"):
+    parser.add_argument("--inspect-only", action="store_true",
+                        help="Read-only qualified wheel/manifest check; no Docker or bundle writes.")
+    for name in ("wheel", "artifact"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--output", type=Path)
     for name in ("image", "instance", "volume", "source-commit"):
-        parser.add_argument("--" + name, required=True)
+        parser.add_argument("--" + name)
     parser.add_argument("--network-subnet", default=None)
-    parser.add_argument("--port", type=int, required=True)
-    args = vars(parser.parse_args())
+    parser.add_argument("--port", type=int)
+    args = vars(parser.parse_args(argv))
+    if args.pop("inspect_only"):
+        if any(args[name] is not None for name in (
+                "output", "image", "instance", "volume", "source_commit", "network_subnet", "port")):
+            parser.error("--inspect-only does not accept bundle creation options.")
+        inspected = inspect_qualified_wheel(args["wheel"], args["artifact"])
+        print(json.dumps({
+            "status": "PASS_WHEEL_CUSTODY_ONLY",
+            "wheel_sha256": inspected["wheel_sha256"],
+            "package_count": inspected["package_count"],
+            "console_scripts": inspected["console_scripts"],
+            "image_qualified": False, "installation_qualified": False,
+        }, indent=2))
+        return
+    for name in ("output", "image", "instance", "volume", "source_commit", "port"):
+        if args[name] is None:
+            parser.error("--" + name.replace("_", "-") + " is required for bundle creation.")
     generate(**args)
+
+
+if __name__ == "__main__":
+    main()

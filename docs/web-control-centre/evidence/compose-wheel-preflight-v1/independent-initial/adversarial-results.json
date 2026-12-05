@@ -1,0 +1,83 @@
+{
+  "kind": "adversarial",
+  "exit_code": 1,
+  "elapsed_seconds": 0.29622160000144504,
+  "collected": 11,
+  "nodes": [
+    "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--instance]",
+    "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--volume]",
+    "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--source-commit]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--output]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--image]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--instance]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--volume]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--source-commit]",
+    "test_adversarial.py::test_each_creation_cli_required_before_input_access[--port]",
+    "test_adversarial.py::test_95_block_precedes_existing_output_and_template_reads",
+    "test_adversarial.py::test_custody_hash_is_bound_to_inspected_bytes"
+  ],
+  "reports": [
+    {
+      "nodeid": "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--instance]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--volume]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_remaining_inspect_creation_options_refuse_before_reads[--source-commit]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--output]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--image]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--instance]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--volume]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--source-commit]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_each_creation_cli_required_before_input_access[--port]",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_95_block_precedes_existing_output_and_template_reads",
+      "phase": "call",
+      "outcome": "passed"
+    },
+    {
+      "nodeid": "test_adversarial.py::test_custody_hash_is_bound_to_inspected_bytes",
+      "phase": "call",
+      "outcome": "failed"
+    }
+  ],
+  "blocked_events": [],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "synthetic_pins": true,
+  "source_sha256": {
+    "candidate\\scripts\\management_compose_bundle.py": "b232853a0717c034a49a91265515e604ef883d4bc955d14c789e663745a22b53",
+    "candidate\\tests\\test_management_compose_bundle.py": "a88435aa2914ce5e8aebfacac50ff4e06aeb6080fafc63b23fc2ac2e3b5e88b4"
+  }
+}

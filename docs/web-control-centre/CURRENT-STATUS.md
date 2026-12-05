@@ -1,5 +1,17 @@
 # Nexus — current development status
 
+DEP-ART reusable retained-wheel custody preflight:
+[contract and exact test populations](compose-wheel-preflight-v1.md).
+Producer now offers read-only inspection of exact93/95 wheels. Baseline32 and
+candidate44 source tests pass; actual retained-wheel CLI-main cases2 plus
+95/old-image refusal pass, no artifact mutation/build/Docker/launch.
+Independent snapshot-binding witness originally failed; minimal same-buffer
+hash/ZIP repair passes the unchanged11 witnesses plus44 source tests (55 total).
+Repaired actual retained-wheel preflight passes.95 Docker generation remains
+blocked pending image qualification; no launcher eligibility relaxation.
+Independent repaired-source/driver ACCEPT_SCOPED_WHEEL_PREFLIGHT,55 own tests
+passed; exact publication pending. No ordinary-install/protected-handoff closure.
+
 DEP-NET explicit isolated-subnet recovery and actual derived startup:
 [source, allocation review and actual results](compose-subnet-capacity-v1.md).
 User authorized reviewed capacity resolution. Opt-in per-network private/28
@@ -10,7 +22,8 @@ native32 source cases accepted. Actual fresh derived18898 startup PASS_SCOPED:
 ciphertext/API/mixed membership across restart, old auth rejected/fresh consumed.
 Two Starts/two Stops, final container confirmed stopped; container/volume/network
 retained on reviewed10.254.253.0/28. No VPN or app/image build. Independent final
-driver/evidence ACCEPT_SCOPED_SUBNET_LIVE_EVIDENCE; exact publication pending.
+driver/evidence ACCEPT_SCOPED_SUBNET_LIVE_EVIDENCE; published710ffc59
+(32 exact blobs), README-only maind3c7275c455d036155bc3386c6404ddd70d1cdd2.
 No operator capacity decision remains pending
 for this attempt; ordinary installation/protected handoff and full gates stay open.
 
@@ -225,8 +238,9 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact publication for independently accepted DEP-NET, then
-   latest-artifact/deployment integration, normal protected first access and
+1. Complete DEP-ART review/publication, then a reviewed offline latest95
+   derivative image using the retained wheel/dependency base, before changing
+   image eligibility. Continue deployment integration, protected first access and
    coherent installed accessibility/security at their qualified prerequisites.
    User-authorized subnet recovery resolved the tested capacity blocker without
    deleting retained resources or changing daemon pools. No repeated completed lab.

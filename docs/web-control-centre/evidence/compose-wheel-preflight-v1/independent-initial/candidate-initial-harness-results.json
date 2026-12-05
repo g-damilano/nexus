@@ -1,0 +1,17 @@
+{
+  "kind": "candidate",
+  "exit_code": 3,
+  "elapsed_seconds": 0.11187739999149926,
+  "collected": 0,
+  "nodes": [],
+  "reports": [],
+  "blocked_events": [
+    "write-outside-owned-review"
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "synthetic_pins": true,
+  "source_sha256": {
+    "candidate\\scripts\\management_compose_bundle.py": "b232853a0717c034a49a91265515e604ef883d4bc955d14c789e663745a22b53",
+    "candidate\\tests\\test_management_compose_bundle.py": "a88435aa2914ce5e8aebfacac50ff4e06aeb6080fafc63b23fc2ac2e3b5e88b4"
+  }
+}

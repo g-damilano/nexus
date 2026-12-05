@@ -1,0 +1,39 @@
+{
+  "status": "PASS_ACTUAL_RETAINED_WHEEL_PREFLIGHT",
+  "producer_executed_sha256": "cfda0704ef2436e103c307c412669c001e3d52729efe8cef5c557a29beaaeb81",
+  "cli_cases": [
+    {
+      "status": "PASS_WHEEL_CUSTODY_ONLY",
+      "wheel_sha256": "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952",
+      "package_count": 93,
+      "console_scripts": {
+        "nexus-config": "nexus.utilities.config_tools:main",
+        "nexus-diagnostics": "nexus.testing_cli:main",
+        "nexus-management": "nexus.management.bootstrap:main",
+        "nexus-runtime": "nexus.runtime_service:main",
+        "nexus-secrets": "nexus.utilities.secret_tools:main"
+      },
+      "image_qualified": false,
+      "installation_qualified": false
+    },
+    {
+      "status": "PASS_WHEEL_CUSTODY_ONLY",
+      "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+      "package_count": 95,
+      "console_scripts": {
+        "nexus-config": "nexus.utilities.config_tools:main",
+        "nexus-diagnostics": "nexus.testing_cli:main",
+        "nexus-management": "nexus.management.bootstrap:main",
+        "nexus-runtime": "nexus.runtime_service:main",
+        "nexus-secrets": "nexus.utilities.secret_tools:main"
+      },
+      "image_qualified": false,
+      "installation_qualified": false
+    }
+  ],
+  "native95_old_image_rejected": true,
+  "bundle_created": false,
+  "guard_blocked": [],
+  "artifact_input_bytes_unchanged": true,
+  "scope": "Actual CLI main in process; no child process, Docker, image build, listener, installation or protected handoff."
+}

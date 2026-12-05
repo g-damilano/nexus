@@ -1,0 +1,20 @@
+{
+  "status": "PASS_PUBLIC_SOURCE_CUSTODY",
+  "only_producer_changes": [
+    "import io",
+    "ZipFile(io.BytesIO(wheel_bytes))"
+  ],
+  "unchanged_witness_exact_bytes": true,
+  "unchanged_44_test_source_exact_bytes": true,
+  "producer_raw_sha256": "cfda0704ef2436e103c307c412669c001e3d52729efe8cef5c557a29beaaeb81",
+  "producer_lf_sha256": "0fc91513f9785d0a7f863f658fe927efb6c265962bb7f5b2dee2ef9e163dee67",
+  "source_sha256": {
+    "candidate/scripts/management_compose_bundle.py": "cfda0704ef2436e103c307c412669c001e3d52729efe8cef5c557a29beaaeb81",
+    "candidate/tests/test_management_compose_bundle.py": "a88435aa2914ce5e8aebfacac50ff4e06aeb6080fafc63b23fc2ac2e3b5e88b4",
+    "test_adversarial.py": "ffa5718a6366a9f4e1831463cc41be087651f8a7d9e2023c229fa442f906c5ba",
+    "candidate/tests/test_compose_wheel_counterexamples_v1.py": "ffa5718a6366a9f4e1831463cc41be087651f8a7d9e2023c229fa442f906c5ba",
+    "replay.py": "4cdf91b1c84c8d429116e4489e6009757da3df54ce9d4403924e589947038e31",
+    "replay-v2.py": "ae888f6237a796b779f965ecde2a872df0bc1ff54067826ad9f66ce5cc50fb49",
+    "run_review.py": "8b38916f8de1df79b73317cc3e82a1db2ce49d20bc601daade09256adc9bbdec"
+  }
+}
