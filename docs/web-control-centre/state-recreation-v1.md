@@ -163,3 +163,38 @@ Added parent-component variants require refusal before native source lock.
 Existing bootstrap10/POSIX skip carry from unchanged bootstrap source; broad
 engine/UI/wire populations remain closed. [Results](evidence/state-recreation-v1/containment-repair-results.json).
 Independent source re-review and a new installed artifact remain mandatory.
+
+## Repaired installed freeze
+
+[V2 installed wrapper](evidence/state-recreation-v1/installed-replay-v2.py)
+reads exact immutable v1 wrapper26deb31a... from `788c4d68`, changes only
+candidate518760cb and modulee9a7fc9b pins, and adds the retained independent
+regression **before** the canonical positive node. Same strict95-member/new-one/
+changed-bootstrap/other93/entry5, build/install/import guard and crypto/state
+oracles. No original artifact/target change; fresh v2 output required.
+This second build is necessary because the production containment repair
+invalidates the first artifact, not a new unit's redundant setup.
+
+## Repaired source acceptance and installed result
+
+[Independent source re-review](evidence/state-recreation-independent-v2/REVIEW.md)
+accepts518760cb: unchanged original witness first, seven additional controls,
+**8 unique observed passes**, no failure/skip, guard[]. Raw source/mirror pins
+verified. Initial first PowerShell wrapper status1 disagreed with retained pytest
+1-PASS output due to Git stderr/NativeCommandError handling; this discrepancy
+is retained, not rewritten as a zero process exit. Remaining run succeeded.
+Filesystem-specific untested aliases remain UNKNOWN; no universal race/alias claim.
+Packet SHA256 `efa3daea5539ac25b9ffd98405ae0a1448966b6863eb5da486834f99cd8d4ba4`.
+
+V2 installed wrapper9beaf515... ran once on a new artifact/root:
+**2 passed/exit0/guard[]**, exact regression first then full recreation/auth/
+account case. [V2 result](evidence/state-recreation-v1/installed-v2-results.json)
+and [full custody](evidence/state-recreation-v1/installed-v2-custody.json).
+Wheel SHA256 `302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33`.
+Exact95 target rehashed after tests, no extra caches; other93 and all5 entries
+unchanged. Actual checkout test/launcher ASTs match source candidate.
+Both artifacts report0.1.0; no released-semver/install transaction claim.
+
+Source containment repair is independently accepted. Installed result is producer
+execution; independent installed driver/evidence review remains pending, not a
+second rebuild/replay. Original HOLD/candidate/first artifact/witness stay exact.

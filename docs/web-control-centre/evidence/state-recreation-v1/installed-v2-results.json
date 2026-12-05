@@ -1,0 +1,20 @@
+{
+  "candidate": "518760cbba42de9afb60b826919973ebc48231a1",
+  "result": "PASS_SCOPED",
+  "exit": 0,
+  "passed": 2,
+  "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+  "wrapper_sha256": "9beaf515e073786b7d09489a2be0b9ded3695474d79eb292799faad29340f108",
+  "exact_post_replay_package_files": 95,
+  "unchanged_old_files": 93,
+  "unchanged_console_entries": 5,
+  "test_launcher_ast_equal_candidate": true,
+  "pytest_seconds": 5.65,
+  "order": ["exact retained independent containment regression", "canonical nonempty recreation/auth/account positive"],
+  "offline_guard_blocked_events": [],
+  "artifact_root": "G:/NexusQualification/state-recreation-installed-v2",
+  "environment_root": "G:/NexusQualification/state-recreation-installed-env-v2",
+  "scope": "Actual installed backend with fresh native private source/destination/locks and in-process app requests; no HTTP listener, Docker, live VPN or ordinary installer claim.",
+  "old_artifact": "Retained v1; not patched or reused as repaired code.",
+  "independent_source_re_review": "ACCEPT_SCOPED_SOURCE; installed evidence review pending"
+}

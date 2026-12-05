@@ -1,0 +1,29 @@
+{
+  "verdict": "ACCEPT_SCOPED_SOURCE",
+  "head": "518760cbba42de9afb60b826919973ebc48231a1",
+  "first_unchanged_original": {
+    "passed": 1,
+    "deselected": 7,
+    "pytest_seconds": 0.14,
+    "shell_wrapper_status": 1,
+    "offline_guard_blocked_events": []
+  },
+  "remaining": {
+    "passed": 7,
+    "deselected": 1,
+    "pytest_seconds": 3.85,
+    "shell_wrapper_status": 0,
+    "offline_guard_blocked_events": []
+  },
+  "unique": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "original_hold_remains_retained": true,
+  "package_delta_guards_only": true,
+  "unexecuted_native_aliases": "UNKNOWN",
+  "installed_candidate_evidence_reviewed": false,
+  "full_product_acceptance": false,
+  "actual_cost": "UNKNOWN"
+}
