@@ -1,0 +1,60 @@
+{
+  "schema": "nexus-independent-public-evidence-review-v1",
+  "verdict": "ACCEPT_SCOPED_INSTALLED_STARTUP_EVIDENCE",
+  "attribution": "independent public driver/evidence review of producer execution; not independent live replay",
+  "repository": "g-damilano/nexus",
+  "evidence_commit": "8aac2a915e8e7a327b4997a68c06a0a191b0f816",
+  "execution_freeze_commit": "f85b5b0bf08651dca95688d3bb46021000971899",
+  "increment_base": "145778115ac5e207b8ec99d7f634066a5c2cb0b3",
+  "recipe_unchanged_since_execution_freeze": true,
+  "increment_git_changes": {
+    "documentation_evidence_additions": 12,
+    "tracked_production_changes": 0
+  },
+  "public_files": [
+    {
+      "path": "docs/web-control-centre/evidence/recovery-cli-http-v1/replay.py",
+      "git_blob_sha1": "c7e68a2d86493620b6a9030c764e1e575328b5bd",
+      "sha256": "19f90dd2de5d5635585d96624d9b14f81c9e493bf242bdfbebf7a13396d99a86"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/recovery-cli-http-v1/attempt-v2-public-results.json",
+      "git_blob_sha1": "8c04f56ba300f354a6db836ca7144466764aa781",
+      "sha256": "5e3c9497a1ee864065a16d5d7619cad8dc8ec0409c47d0310250a126d3190c56"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/recovery-cli-http-v1/attempt-v2-child-facts.json",
+      "git_blob_sha1": "696de70e1812f644756cb201e665722dc4d1d8fa",
+      "sha256": "b8d989cff8b31fa74aabab06d98d1c783d4f706163ea2a103d6a1f1eba204a42"
+    },
+    {
+      "path": "docs/web-control-centre/evidence/recovery-cli-http-v1/attempt-v1-initialization-hold.json",
+      "git_blob_sha1": "835ad49127c7c367ce5cd172f280d1c906fdfde4",
+      "sha256": "9e5d9239c9a21775b43500a74549444cc4fbcaae5f290a777dc4a4366a340a2b"
+    },
+    {
+      "path": "docs/web-control-centre/recovery-cli-http-v1.md",
+      "git_blob_sha1": "abc5073fe3493561d9eb23c82884a49f5ec24d5e",
+      "sha256": "0884db60df281ff18cb3b3ca6ddfd19b0d41298bc3e6afb7fcbe31af5ee875af"
+    }
+  ],
+  "custody_method": {
+    "sha256": "independently computed on public working-file bytes",
+    "committed_byte_identity": "each raw git hash-object --no-filters equals ls-tree blob at evidence_commit",
+    "standalone_child_equals_parent_embedding": true,
+    "private_to_public_copy": "producer assertion only; private originals not inspected",
+    "private_artifact_and_state": "producer driver assertion evidence only",
+    "remote_publication_readback": "NOT_REVIEWED"
+  },
+  "producer_target": {
+    "source": "518760cbba42de9afb60b826919973ebc48231a1",
+    "package_count": 95,
+    "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33"
+  },
+  "http_statuses": [200, 401, 401, 401, 200, 200, 200, 200, 200, 401],
+  "guard_caveat": "Windows Proactor connect audit incompleteness; connects0 is not no-network or OS-wide egress proof",
+  "retained_failure": "first actual attempt initialization HOLD unchanged, no child/listener/HTTP reached; guard output unavailable",
+  "independent_live_replays": 0,
+  "cost": "UNKNOWN",
+  "native_full_human_security_service_normal_install_handoff_gates": "SEPARATE_NOT_CLOSED"
+}

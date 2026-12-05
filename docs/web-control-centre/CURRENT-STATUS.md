@@ -1,5 +1,18 @@
 # Nexus — current development status
 
+DEP-REC-H actual installed expert recovery startup:
+[real CLI/loopback result and retained evaluator failures](recovery-cli-http-v1.md).
+Fresh-v2 producer PASS_SCOPED: ten wire assertions, actual --recreate-from/
+bootstrap/aiohttp startup, preserved critical bytes/ciphertext and canonical
+decryption, explicitly rebound API revisions, fresh auth/old session rejection.
+One graceful child exit0, closed client/listener/loop, no pending tasks, source
+bytes and reused95-file artifact exact after. No rebuild/production change.
+Independent final driver/evidence review ACCEPT_SCOPED_INSTALLED_STARTUP_EVIDENCE;
+exact publication pending. Original zero-child
+audit-hook recursion failure retained; actual-hook preflight repairs the evaluator,
+not Nexus. Ordinary installation/protected handoff, Docker recovery, full integrated
+accessibility/security, native authority and live end-to-end service remain open.
+
 DEP-REC native/expert offline critical-state recreation:
 [implementation, containment repair and installed evidence](state-recreation-v1.md).
 Source518760cb adds opt-in `--recreate-from`/explicit absent destination, stopped
@@ -8,7 +21,9 @@ preserved identity/key/profile/ciphertext and fresh authentication.
 Critical lexical-containment counterexample retained; exact witness passes first
 after traversal/physical-containment repair. Affected37 source, independent8
 observed source cases and installed2 pass in their declared scopes. Independent
-source/installed-evidence accepted; exact publication pending.
+source/installed-evidence accepted; exact publication verified at
+`145778115ac5e207b8ec99d7f634066a5c2cb0b3` (47 path records/41 exact blobs),
+README-only main `05b5b9446722f70b63eb241dfbba84a17c04707a`.
 New95-member Windows/Python expert artifact, other93 and five entries unchanged.
 Not Docker recreation, normal GUI recovery, atomic/crash recovery or live service.
 
@@ -132,7 +147,7 @@ LOG-A separately qualifies the optional authenticated caller.
 | 00–05 | Qualified in recorded scopes, including blocker composition. A02 presentation-only improvements are integrated without the held viewer; combined installed editor45/45 and native216/216, accounts30/30 and native46/46 pass as separate fact cohorts. |
 | 06 | Single-file/accounts and batch backend qualified in recorded scopes. Batch UI passes independent original U01–U08 bounded critical mapping; selectively integrated with A02. Source213 affected tests and two independent combined installed seam cohorts pass. No whole-product/install/live acceptance. |
 | 07 | Status/history/recovery core qualified in recorded scopes. Event backend integrated; affected369-test replay passed. LOG-R source, LOG-A authenticated API, LOG-O opt-in ownership and LOG-E bounded authenticated JSON attachment qualified. LOG-H actual installed Windows loopback journey is producer execution independently driver/evidence-reviewed, not independently replayed. Viewer remains owner-branch-only: producer results do not replace blocked independent qualification. No default CLI activation; full D02 remains unfinished. |
-| 08 | DEP-B Compose, DEP-P-W expert restart, Windows artifact-revision forward/reverse compatibility and exact-image Docker same-container restart are published in their named scopes. Recreation, actual restore/fault recovery, image acquisition/trust, ordinary token handoff and GUI desktop remain unfinished. Windows compatibility is not an installer transaction or atomic update/rollback. No old Docker authority adoption/migration. |
+| 08 | DEP-B Compose, DEP-P-W expert restart, Windows artifact-revision forward/reverse compatibility, exact-image Docker same-container restart and DEP-REC expert offline critical-state recreation are published in their named scopes. DEP-REC-H actual CLI startup/ten-request producer result is separately recorded above. Ordinary/Docker recovery, atomic/fault recovery, image acquisition/trust, ordinary token handoff and GUI desktop remain unfinished. Windows compatibility is not an installer transaction or atomic update/rollback. No old Docker authority adoption/migration. |
 | 09 | Pending coherent final installation, security, accessibility and end-to-end acceptance. No whole-product, human or live-service acceptance. |
 
 ## Batch UI: integrated; component and combined caller scopes qualified
@@ -167,7 +182,8 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact publication for independently accepted DEP-REC.
+1. Complete exact publication for independently accepted DEP-REC-H, then ordinary
+   installation/protected handoff and coherent installed accessibility/security.
    SEC-H-HTTP, SEC-H source/installed, Docker exact
    binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.

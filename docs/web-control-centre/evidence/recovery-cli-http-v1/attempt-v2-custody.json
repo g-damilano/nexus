@@ -1,0 +1,27 @@
+{
+  "base": "145778115ac5e207b8ec99d7f634066a5c2cb0b3",
+  "recipe_commit": "f85b5b0bf08651dca95688d3bb46021000971899",
+  "results_commit": "8aac2a915e8e7a327b4997a68c06a0a191b0f816",
+  "recipe_sha256": "19f90dd2de5d5635585d96624d9b14f81c9e493bf242bdfbebf7a13396d99a86",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/recovery-cli-http-v1/replay.py --run",
+  "exit": 0,
+  "python": "3.12.10",
+  "dependencies": {
+    "aiohttp": "3.14.5",
+    "loguru": "0.8.0",
+    "cryptography": "51.0.0"
+  },
+  "production_changes_since_base": [],
+  "public_outputs": {
+    "attempt-v2-public-results.json": {
+      "sha256": "5e3c9497a1ee864065a16d5d7619cad8dc8ec0409c47d0310250a126d3190c56",
+      "bytes": 2758
+    },
+    "attempt-v2-child-facts.json": {
+      "sha256": "b8d989cff8b31fa74aabab06d98d1c783d4f706163ea2a103d6a1f1eba204a42",
+      "bytes": 508
+    }
+  },
+  "source_qualification": "Producer actual execution; independent review is evidence-only, not replay",
+  "private_custody": "Retained original and fresh-v2 synthetic roots outside repository; raw logs/state/capabilities not published"
+}

@@ -238,3 +238,12 @@ Original source containment failure invalidated promotion and required a new
 artifact; old positive observations remain historical only. Exact feature/owner
 readback and README-only default-branch discovery are the remaining publication
 operations; no runtime main merge, release or live VPN action.
+
+### Publication completed and startup seam
+
+Source/evidence feature145778115ac5e207b8ec99d7f634066a5c2cb0b3 and
+owner238b19f6ca18decaecdc31c693466d91e7a482f5 read back exactly:47 path
+records/41 distinct blobs. Main05b5b9446722f70b63eb241dfbba84a17c04707a
+changes README only; exact bytes verified. This is custody, not full acceptance.
+Subsequent [actual installed CLI startup qualification](recovery-cli-http-v1.md)
+reuses the same artifact without reopening the source/installed component cohorts.

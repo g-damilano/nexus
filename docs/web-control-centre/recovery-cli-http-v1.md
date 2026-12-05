@@ -179,3 +179,45 @@ Both roots retained. Installed evidence review is pending, not independent repla
 Native/full G00/G17, G12 actual cost, ordinary installation/protected handoff,
 Docker recovery, atomic/fault recovery, integrated accessibility/security,
 human and end-to-end service acceptance remain open. No complete-delivery claim.
+
+## Independent final acceptance and increment disposition
+
+[Final review](evidence/recovery-cli-http-v1/final-review.md):
+**ACCEPT_SCOPED_INSTALLED_STARTUP_EVIDENCE** at
+`8aac2a915e8e7a327b4997a68c06a0a191b0f816`.
+[Manifest](evidence/recovery-cli-http-v1/final-review-manifest.json) binds five
+immutable public files; their SHA256s were checked at import. Review raw SHA256
+`d3bb8dedee326bc3cc83eebe1fcc44eb735b67a12898ffa1c279771dd44d49af`,
+manifest `3f1d1e3b54594f4d0f0cf10140b259953398c89e6f465594b9b3090980f93ece`.
+Independent reviewer checked source/driver/fact correspondence and retained
+failures, not private logs/state/wheel, actual wire replay or public-copy provenance.
+[Producer custody](evidence/recovery-cli-http-v1/attempt-v2-custody.json) records
+Python3.12.10/aiohttp3.14.5/loguru0.8.0/cryptography51.0.0 and exact command pins.
+
+Newly closed obligation DEP-REC-H: actual installed recovery CLI-to-loopback
+integration with preserved state/decryption, fresh auth and graceful cleanup,
+plus independent driver/evidence review. Two `--run` commands: first initialization
+failure with zero child/app/HTTP, second one successful child/ten wire assertions.
+No second successful journey, artifact build or independent live replay. Pure
+preflight controls overlap; they are not added to the product population.
+Unchanged source37/independent8/installed2 and prior HTTP32 remain their original
+named populations, not rerun or silently expanded.
+
+Knowledge delta: component recreation proof did not establish real argument
+parsing/listener startup. The installed app now demonstrates that seam. Predicate
+preflight did not establish audit-hook composition; actual-hook regression closes
+the observed recursion cause. Retain that control for changes to this harness.
+No speculative new framework or measured efficiency claim. Actual active/wait,
+tokens/provider/compute cost UNKNOWN; G12 held.
+
+G06/G08/G09/G10 receive bounded installed integration/evidence only; no broader
+regression, user acceptance, security/accessibility or G13–G15 closure. G00 native
+and full G17 remain held independently of source custody. G16 requires exact
+feature/owner readback and README-only main discovery after this receipt. No
+runtime merge, release or live VPN action.
+
+Next frontier: ordinary installation/protected operator handoff and required
+coherent installed accessibility/security qualification; do not route around held
+viewer/desktop paths. Docker recreation, fault/atomic recovery and end-to-end
+authorized live-service acceptance remain separate required increments. Existing
+expert recovery is not a substitute for the normal operator journey.

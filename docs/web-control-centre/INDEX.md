@@ -1,10 +1,20 @@
 # Recoverable development index
 
-**Docker DEP-P HOLD at current owned image gate:**
+**DEP-REC-H actual installed recovery startup:**
+[ten loopback assertions, graceful cleanup and retained qualifier failures](recovery-cli-http-v1.md).
+Producer PASS_SCOPED on the reused repaired95 artifact; independent final evidence
+accepted, exact publication pending. Not ordinary installation/handoff or live VPN.
+Underlying [offline critical-state recreation](state-recreation-v1.md) published
+at14577811 with README-only main05b5b944 and41 exact remote blobs.
+See [current frontier](CURRENT-STATUS.md) for subsequent Docker/security checkpoints.
+
+**Historical Docker DEP-P HOLD at original owned image gate:**
 [native BLOCKED/image_not_qualified and zero-operation evidence](docker-restart-receipt-v1.md).
 Requested DEP-B image is not eligible in the raw owned core; separate Compose
 startup qualification does not authorize lifecycle. Zero Docker calls/resources/
-HTTP; restart suffix NOT_RUN. Separate source/image-binding authorization needed.
+HTTP; original restart suffix NOT_RUN. This hold is retained historical evidence;
+later qualified image-binding/restart is indexed in CURRENT-STATUS, not a retry
+of the refused raw core.
 
 **LOG-E parallel bounded runtime-log export published PASS_SCOPED at0787338c:**
 [producer11 source cases and installed export1](runtime-log-export-receipt-v1.md).
