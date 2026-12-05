@@ -77,3 +77,30 @@ not hidden or called full IPAM equivalence. Our creation argv requests none;
 actual network metadata must be inspected under the separately reviewed live
 recipe. Allocation snapshot is not a reservation; refresh before release.
 Actual Docker startup/auth/persistence/cleanup and publication remain pending.
+
+## Versioned actual startup recipe and preflight
+
+`evidence/compose-subnet-v1/replay.py` binds the exact frozen prior Python10756860
+and helperdd76f585 sources through counted substitutions. It does not edit them
+or override product functions. New source f287d88a2848b1ea112a8753182fa0d12a3bc1e0,
+fresh output root, two updated raw-Git file pins, explicit producer subnet and
+strict network-create argv/plan/actual-IPAM checks are the declared changes.
+All19 HTTP/four private-read/persistence/auth/security/uncertain-stop oracles remain.
+Helper loads only two known-hash pure subnet functions by AST, not the Compose
+entry, and rechecks exact subnet plus original creation-plan selection before
+fixture lifecycle. Core8bcd and manager/application untouched.
+
+Binding inspection passed, effective Python SHA256
+`61c3fb00b963b95f10fdbf2aea33234b07e537333cffccae8db1eb543fe038c3`,
+effective helper `244142925e00e532a9f30546fd3ccebb684f9f8eb4ceb3226c1cb8a5444239d4`.
+Wrapper SHA256 `9f7c0924c05878c422eaf4df594081de8299782c677cfa83d9a288cf373fc355`.
+
+Actual fresh preparation **PASS/exit0**, raw sources4, real18841->18898 Prepare,
+derived no-consent exit2 with subnet disclosure, canonical event-sink positive
+preflight and two negative scope controls; parent spawns9/connect0/guard[],
+no Docker resource operation. [Facts](evidence/compose-subnet-v1/preparation-results.json)
+and [prepared source/input custody](evidence/compose-subnet-v1/prepared-input-custody.json).
+Raw Git LF pins differ from reviewed working-tree CRLF hashes only as recorded
+source materialization; no retained artifact normalization. Original blocked
+attempt/root/volume remains unchanged. Independent recipe review and refreshed
+allocation snapshot precede one resource release; gate CLOSED.

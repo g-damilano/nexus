@@ -1,0 +1,16 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "raw_git_sources": 4,
+  "derived_port": 18898,
+  "no_consent_exit": 2,
+  "original_tree_unchanged": true,
+  "docker_calls": 0,
+  "positive_event_sink_preflight": true,
+  "cold_fixture_denials": 2,
+  "resource_gate": "CLOSED",
+  "guard": {
+    "spawns": 9,
+    "connects": 0,
+    "blocked": []
+  }
+}

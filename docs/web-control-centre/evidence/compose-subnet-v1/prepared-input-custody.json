@@ -1,0 +1,33 @@
+{
+  "base": "f287d88a2848b1ea112a8753182fa0d12a3bc1e0",
+  "instance": "nexus-portlive-3c140b82de60",
+  "original": {
+    "candidate.json": "76dc70659a3f86bd05583a054aa5b526a0613ae2a0753e87b046c888b4c33c4e",
+    "compose.json": "165889d7e828b28e406694c2b378eb3d84c6f03923a6a121bceb4b2eacde552d",
+    "Prepare-NexusComposePortCandidate.ps1": "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "README.txt": "5f3823dd69eddda37e42c1993a92eeec03975c02f666fe116772b55861f90105",
+    "Start-NexusComposeCandidate.ps1": "f5e48b19c8e473cf2a019028dd56fa86565b594893d1eec4ae0fd5879331e8c6",
+    "Start-NexusManagementCandidate.ps1": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023"
+  },
+  "derived": {
+    "candidate.json": "b1abd7b6c484b369c57397a4f552b6e2beb078c270e2eb0f779f6e2ab4518a61",
+    "compose.json": "c0917c6d6618d78d0bc84e870380e83a272e3c7bcf577666feac9b033089db39",
+    "Prepare-NexusComposePortCandidate.ps1": "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "README.txt": "5f3823dd69eddda37e42c1993a92eeec03975c02f666fe116772b55861f90105",
+    "Start-NexusComposeCandidate.ps1": "f5e48b19c8e473cf2a019028dd56fa86565b594893d1eec4ae0fd5879331e8c6",
+    "Start-NexusManagementCandidate.ps1": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023"
+  },
+  "recipe_sha256": "9f7c0924c05878c422eaf4df594081de8299782c677cfa83d9a288cf373fc355",
+  "helper_sha256": "244142925e00e532a9f30546fd3ccebb684f9f8eb4ceb3226c1cb8a5444239d4",
+  "source_pins": {
+    "Start-NexusManagementCandidate.ps1": "8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023",
+    "Start-NexusComposeCandidate.ps1": "f5e48b19c8e473cf2a019028dd56fa86565b594893d1eec4ae0fd5879331e8c6",
+    "Prepare-NexusComposePortCandidate.ps1": "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "management_compose_bundle.py": "02105c7d93d84b39dfe4ecbda83647f9e9b6f2cd949c8f8992761464b15eb3f5"
+  },
+  "reused_sha256": "3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1",
+  "image": "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1",
+  "wheel_sha256": "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952",
+  "port": 18898,
+  "no_consent_exit": 2
+}
