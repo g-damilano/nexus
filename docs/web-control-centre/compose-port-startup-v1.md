@@ -1,0 +1,84 @@
+# DEP-PORT-H — derived bundle actual alternate-port startup
+
+Base9426ad56dab5672830cdeffb1781c7e642a54cea. One fresh isolated lab,
+unchanged local EF image/93-member canonical application, no image/wheel build,
+pull, other lab operation or VPN. Application is not the newer95-member native
+artifact; no latest-artifact, ordinary-installation or full-security claim.
+
+## Frozen scope and exact controls
+
+Materialize raw Git source from the base, generate a fresh six-file source-free
+bundle using the existing pinned93 wheel/manifest, original port18841. Real bundled
+Prepare chooses explicit alternate18898 into an absent disjoint directory; no
+fallback/scan. Actual no-consent derived Start must report the new port before
+any Docker call. Source-only/preparation gate is distinct from resource release.
+
+After independent recipe review and explicit parent release, derived
+Start-NexusComposeCandidate.ps1 -ApproveCreation -NoBrowser performs canonical
+host/G-storage/free-space/context/exact-image/fresh-name/port/security preflight,
+creates only the new labelled state/network/container and starts actual management.
+No plan interception or startup mock. Verify actual Compose creation event and
+exact-ID Start, bound nonce/image/labels, loopback publication18898->8766 and
+application --port18898. Native health flags do not establish auth/persistence.
+
+The Compose entry does not issue the product manager's ownership authority.
+Never manufacture one or adopt this container into that manager. A separate
+qualification-only fixed-vocabulary helper rechecks actual successful fresh launch
+result/original creation events and canonical full container guards plus volume/
+network/image/nonce binding before Observe/Stop/Start of that exact ID. It can act
+only in this new lab, not a retained instance; this is fixture lifecycle evidence,
+not ordinary operator lifecycle/handoff acceptance. Same lab Stop->Start proves
+application persistence; final exact-ID Stop retains stopped container/volume/
+bridge. No deletes, resets, renames, re-signing or authority migration.
+
+Reuse the pinned prior HTTP fixture, static nonroot seven-path reader and
+state/decryption/membership validators. Nineteen HTTP assertions across seed and
+restart, four running-only private reads; no root, shell, argv/env token, stopped
+exec, proxy/VPN/action/probe APIs. Raw state/key/token/ciphertext stays memory-only;
+stdout/stderr/event logs private. Persistent six-file bytes/ciphertext, two-of-three
+mixed desired membership/revision, safe API projections and exact stable
+container/mount/volume/network fields must match across restart. Old session/token
+401, distinct fresh login200/consumption, canonical managed decryption required.
+
+On timeout/uncertain state or failed identity proof retain unknown, no blind
+cleanup/retry. On a safe HTTP-stage failure, one guarded final Stop is permitted
+only after re-observing this exact fresh running fixture. No force-kill, old-lab
+read, image fallback, backend start or bypass of a failed prerequisite.
+
+## Prerequisite/economy and gate ceiling
+
+No replay of closed native28/independent6/generator13 or prior generic restart
+lab. Reuse exact accepted raw-LF core8bcd and fixed reader/oracles; new work is
+derived-artifact-to-runtime port binding and its integrated state/auth boundary.
+Preflight new helper/recipe, raw-Git source/serialization and no-consent entry
+before live resource operations. Compare against repeating unchanged builds or
+inventing manager authority: neither resolves this seam correctly.
+
+AGENTS/handoff/goal/deployment/current status and source receipts recovered;
+intervening work preserved. Pinned private v0.3/original CALR_ROUTE/RVR_CALR custody
+and native/latest-method holds carry from method-authority-recovery.md. No private
+source published. Actual substitute: bounded structured comparison, source/
+native prerequisite checks, actual installed integration and independent review.
+Parent roles single-agent; independent agent results separately attributed.
+G12 actual cost UNKNOWN. H01/full H02, normal protected first access, publisher
+trust, full accessibility/security/human/native G00/full G17/live-service and
+whole-product gates remain open. No runtime main merge or release.
+
+## Source preflight and first preparation HOLD
+
+Source preflight passed: seven pinned HTTP/state methods, fixed reader syntax,
+two projection controls, zero subprocess/socket/Docker calls. Native helper parsed
+without execution. First `--prepare` exited1 at first raw-Git process:
+[exact normalized result](evidence/compose-port-startup-v1/preparation-v1-hold.json).
+No materialized source, native bundle entry or Docker/resource/application phase
+was reached. Only first Git command metadata exists, no stdout/stderr result.
+No child handle returned; underlying OSError/timeout detail was not captured,
+so its exact OS cause and child-creation status are UNKNOWN, not a claimed Git
+exit or safety denial. Resource gate remains CLOSED.
+
+The first locator was nonabsolute `git`; read-only Get-Command resolves the
+operator's registered executable to `C:/Program Files/Git/cmd/git.exe`.
+Bind that exact executable explicitly and preserve low-level exception class/
+winerror on future process failure. No source/environment safety rule, permission
+or Docker prerequisite is bypassed; no policy/backend change or unchanged retry.
+Use a fresh-v2 output root and retain the original failed preparation untouched.
