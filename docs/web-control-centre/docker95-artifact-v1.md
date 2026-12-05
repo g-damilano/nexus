@@ -58,3 +58,18 @@ source checkpoint remain retained. New versioned preparation root and exact
 Git-cwd binding required before independent recipe review and one build release.
 No actual build/startup credit; ordinary handoff/native/full/security gates open.
 G12 actual active/wait/tokens/provider/compute cost UNKNOWN; no savings claim.
+
+Second preparation v2 stops **before resource creation/build**, five read-only
+child calls/guard[]: [facts](evidence/docker95-artifact-v1/preparation-v2-public.json).
+Git archive materialized all95 source members with CRLF due to the host's Git
+configuration. Diagnostic LF comparison matches the public95 custody95/95;
+the wheel/custody/source content is not a discovered application mismatch.
+Do not normalize wheel bytes or relax the hash oracle. Request archive with an
+explicit command-local `core.autocrlf=false` and verify the raw archive bytes.
+
+Two consecutive non-product preparation holds trigger the required process
+review: earliest causes are cwd and Git export materialization, not Docker,
+application or allocation capacity. Coordinator freezes both outcomes, requests
+independent recipe/readiness review and a cheap raw-Git archive positive control
+before a third versioned preparation. No expensive build or app replay was
+attempted; no third resource attempt is authorized by these holds.

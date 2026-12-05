@@ -10,7 +10,7 @@ from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-LAB = Path("G:/NexusQualification/docker95-artifact-private-v1")
+LAB = Path("G:/NexusQualification/docker95-artifact-private-v2")
 BASE = "881761c8bc56afafcd3985c31f4ab30cabf88f10"
 IMAGE = "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1"
 WHEEL = Path("G:/NexusQualification/state-recreation-installed-v2/artifacts/nexus_router-0.1.0-py3-none-any.whl")
@@ -85,7 +85,7 @@ class Journey:
         return json.loads(self.docker(args + ["--format", "{{json .}}"], label))
 
     def absent(self, kind, name):
-        code, out, err = self.call(PREFIX + [kind, "inspect", name],
+        code, out, err = self.call(PREFIX + [kind, "inspect", name, "--format", "{{json .}}"],
                                    "fresh-" + kind, accept=(0, 1))
         require(code == 1 and not out.strip() and err.decode().strip() ==
                 "Error response from daemon: No such " + kind + ": " + name, "freshness_unknown")
@@ -112,7 +112,7 @@ class Journey:
         require(not (LAB / "prepared.json").exists(), "preparation_consumed")
         self.host()
         command = [GIT, "-c", "safe.directory=" + REPO.as_posix(),
-                   "-c", "core.commitGraph=false", "show"]
+                   "-c", "core.commitGraph=false", "-C", str(REPO), "show"]
         producer = self.call(command + [BASE + ":scripts/management_compose_bundle.py"], "producer-source")[1]
         require(digest(producer) == "0fc91513f9785d0a7f863f658fe927efb6c265962bb7f5b2dee2ef9e163dee67",
                 "producer_pin")
