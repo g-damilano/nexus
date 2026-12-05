@@ -227,3 +227,48 @@ Independent actual driver/evidence review and exact remote publication pending;
 no second actual journey requested. Prior source46/installed5/independent8 SEC-H
 results remain closed, not repeated. Full browser/security/installation/human/
 native-method/live-service gates remain separate.
+
+## Final replay and authority boundary
+
+From a fresh authorized Windows qualification host with the pinned artifact
+available at the declared read-only location, use supported Python3.12.10 `-B -P`:
+
+```text
+.../replay.py --materialize
+.../replay.py --pure
+.../replay.py --protocol-preflight
+.../replay.py --raw-matrix-preflight
+.../cleanup-preflight.py
+.../replay.py --run
+```
+
+Paths above abbreviate `docs/web-control-centre/evidence/security-header-http-v1/`.
+Run the last command only after recipe/resource approval and all prerequisites.
+Fixed existing input/output paths are retained evidence: **do not blindly rerun**
+against them. A new root binding requires a separately frozen scoped amendment,
+not deletion, resume or adoption. No network/image acquisition/environment build
+is hidden in these commands.
+
+Parent recovered AGENTS/handoff/goal and resolved published featureb801; original
+handoff82b429 is historical and intervening work preserved. Pinned private v0.3
+authority SHA2568e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7
+and recovered original-method custody carry from this session's verified recovery.
+No private sources published. Actual substitute is bounded structured comparison,
+earliest-origin repair and non-compensatory evidence review; latest/native method
+certification is not claimed. Parent product/developer/process review is
+single-agent; separate reviewer performed actual recipe/fake controls. Final
+actual evidence review is separate from independently repeating the HTTP journey.
+
+## Final independent evidence acceptance
+
+[Final review](evidence/security-header-http-independent-final-v1/REVIEW.md):
+**ACCEPT_SCOPED_LIVE_EVIDENCE** at producer
+`708848d85f8be06fabf515f8de4a986c8034230a`.
+Packet SHA256 `cb31be150247d67f79017dde8711b71f47ee27281b77c5624f6a81297e40f746`;
+four public payloads hash-verified. Reviewer verified unchanged accepted recipe,
+all ordered32 result rows, ten wire/protocol/layer records, preservation/cleanup
+assertions, target pins, no production changes and original unknown prefixes.
+This is independent driver/public-evidence review, **not** independent live replay,
+private-state inspection, a new installation or whole-product acceptance.
+Named SEC-H-HTTP outcome is qualified; exact remote readback and README-only
+discovery are the remaining publication operations.

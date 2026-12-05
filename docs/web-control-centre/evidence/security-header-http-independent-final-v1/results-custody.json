@@ -1,0 +1,84 @@
+{
+  "verdict": "ACCEPT_SCOPED_LIVE_EVIDENCE",
+  "producer_commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+  "accepted_recipe_unchanged": true,
+  "recipe_sha256": "0a5a69c3b1d1a593303b22da69808547a49b7692e7f0073e16273b1c757becfd",
+  "public_generated_result_sha256": "e90f1abe8ba180db52841c215dcf82e1c29293916d291b655dff2f476e721c2d",
+  "actual_evidence_population": {
+    "completed_journeys": 1,
+    "requests": 32,
+    "normal_requests": 22,
+    "raw_duplicate_requests": 10,
+    "host_parser_rejections": 2,
+    "middleware_rejections": 8
+  },
+  "exact_order_status_atoms_and_closed_public_schema": "PASS",
+  "cleanup5_guard_lock_target_and_preservation_conjunctions": "PASS",
+  "prior_failed_prefixes_preserved_not_added_to32": true,
+  "all_changed_paths_since_b801_are_documentation": true,
+  "retained_accepted_packet_payload_manifest": "PASS",
+  "exit0": "Parent-recorded receipt; consistent with unchanged driver's return rule, not independently observed shell execution",
+  "reviewer_live_replay_or_private_artifact_access": false,
+  "evidence_pins": [
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/replay.py",
+      "sha256": "0a5a69c3b1d1a593303b22da69808547a49b7692e7f0073e16273b1c757becfd"
+    },
+    {
+      "commit": "1a2a7715ff372e7d4be9479014c4fe3fb9d2df48",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/replay.py",
+      "sha256": "0a5a69c3b1d1a593303b22da69808547a49b7692e7f0073e16273b1c757becfd"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/live-results.json",
+      "sha256": "e90f1abe8ba180db52841c215dcf82e1c29293916d291b655dff2f476e721c2d"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/live-initial-results.json",
+      "sha256": "cc99a4cf338d20548346beef170c95989074002abe69b17295e926856a5075c0"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/live-v2-results.json",
+      "sha256": "8ad47435c5bc366d08a0e653f783e795951021aaa9c46cd95608b278a733274f"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-recipe-accepted-v2/manifest.json",
+      "sha256": "d9e87c558b3300551f33fc422841b89db85afa1e2c75220923deb769a7d7f500"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-recipe-accepted-v2/REVIEW.md",
+      "sha256": "d9ab19688bf7258d26730d001849ce8347a7b31fd36365a90080ca213b780dc7"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-recipe-accepted-v2/static-results.json",
+      "sha256": "fcf9865fd6f79ba3f8831ac42135d0224ff012829feb629972e5a78601d58ca1"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-recipe-accepted-v2/cleanup-results.json",
+      "sha256": "a8d8138688f07f5b9f00ac8149500a1376a63d985b9c51b77cf1a1f0921ee8e5"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-recipe-accepted-v2/verify_static.py",
+      "sha256": "506c4fd445fdddfbed826bbb8a8fb58e03f03cba4b0733b5111bf8c46ed908e7"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/evidence/security-header-http-recipe-accepted-v2/package_packet.py",
+      "sha256": "0d2e1a753d42f295cefff6da53de88cb9da77bd11b133be0730a6e5314e0bfb7"
+    },
+    {
+      "commit": "708848d85f8be06fabf515f8de4a986c8034230a",
+      "path": "docs/web-control-centre/security-header-http-v1.md",
+      "sha256": "9ac784ee67768139a5d1191481346a95c3fc17efc1b5894b24f4e789abd28f76"
+    }
+  ]
+}

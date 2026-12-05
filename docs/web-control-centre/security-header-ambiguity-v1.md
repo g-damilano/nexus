@@ -147,3 +147,12 @@ labs or bypassing viewer/desktop holds.
 
 Exact owner/feature remote readback and main README-only index are the final
 publication operations; no runtime main merge, release or VPN operation.
+
+### Publication custody completed
+
+Exact feature/integration readback at
+`b801fcfcab667c9bb95381f49cd96d33a4565945`:35 path records/31 unique exact
+blobs; owner `a0c85ebf0212fa39fa03c55bae6935655a969c2b`.
+Main `0ffb4544271611794ec0b6f81b5e216db62a63cc` changes README only, exact
+bytes verified. Fresh actual wire qualification is a separate
+[SEC-H-HTTP increment](security-header-http-v1.md), not a repeated source suite.

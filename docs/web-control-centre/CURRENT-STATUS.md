@@ -1,5 +1,16 @@
 # Nexus — current development status
 
+SEC-H-HTTP installed Windows loopback journey:
+[wire results, retained prefixes and recipe reviews](security-header-http-v1.md).
+Producer32 HTTP checks PASS_SCOPED: ten actual duplicate-field requests400,
+normal login/seed/session/logout preserved; exact six-file nonempty state and
+managed decryption unchanged. Host2 rejected by HTTP parser, other8 by shared
+middleware. Client/sites/server/listener/native-lock cleanup and target94 closure
+pass. Independently driver/evidence-reviewed ACCEPT_SCOPED_LIVE_EVIDENCE;
+exact publication pending. Two earlier stopped
+live prefixes and qualifier/recipe holds remain preserved, not retroactive passes.
+No artifact rebuild, production changes or broader delivery/security claim.
+
 SEC-H shared management authority-header guard at `874a65cf...`:
 [contract, retained baseline and installed result](security-header-ambiguity-v1.md).
 Rejects duplicate Host/Origin/Sec-Fetch-Site/session/CSRF headers before handler
@@ -7,7 +18,9 @@ or token consumption. Baseline15 failed/8 passed; affected46 passed; offline
 installed five-case seam passed with exact94-member closure. Independent8
 held-out source cases passed; source and installed evidence accepted. Original
 review-fixture Content-Type failure retained separately. Exact remote publication
-pending; no real-wire/browser/full security acceptance inferred.
+passed at `b801fcfcab667c9bb95381f49cd96d33a4565945` (35 paths/31 exact blobs),
+README-only main `0ffb4544271611794ec0b6f81b5e216db62a63cc`. Wire evidence is
+now separately recorded above; no browser/full security acceptance inferred.
 
 Windows expert artifact-revision forward/reverse compatibility is
 **PASS_SCOPED**, independently driver/evidence-reviewed:
@@ -141,7 +154,8 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact publication for independently accepted SEC-H. Docker exact
+1. Complete exact publication for independently accepted SEC-H-HTTP.
+   SEC-H source/installed, Docker exact
    binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.
    Next distinct deployment gaps are ordinary protected handoff, acquisition/trust,
