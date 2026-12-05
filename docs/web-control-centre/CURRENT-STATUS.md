@@ -4,8 +4,10 @@ SEC-H shared management authority-header guard at `874a65cf...`:
 [contract, retained baseline and installed result](security-header-ambiguity-v1.md).
 Rejects duplicate Host/Origin/Sec-Fetch-Site/session/CSRF headers before handler
 or token consumption. Baseline15 failed/8 passed; affected46 passed; offline
-installed five-case seam passed with exact94-member closure. Independent
-source/installed-evidence review and exact remote publication pending.
+installed five-case seam passed with exact94-member closure. Independent8
+held-out source cases passed; source and installed evidence accepted. Original
+review-fixture Content-Type failure retained separately. Exact remote publication
+pending; no real-wire/browser/full security acceptance inferred.
 
 Windows expert artifact-revision forward/reverse compatibility is
 **PASS_SCOPED**, independently driver/evidence-reviewed:
@@ -139,8 +141,8 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete independent source/installed-evidence review and exact publication
-   for SEC-H. Docker exact binding/restart and Windows artifact compatibility stay
+1. Complete exact publication for independently accepted SEC-H. Docker exact
+   binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.
    Next distinct deployment gaps are ordinary protected handoff, acquisition/trust,
    recreation and actual restore/fault recovery, subject to their prerequisites.

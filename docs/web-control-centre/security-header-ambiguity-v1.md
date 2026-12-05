@@ -107,3 +107,43 @@ candidate Git blobs: exact semantic equality; raw Git pins recorded in installed
 results. Server mirrors exact and only paired server.py changes across packaged
 source. This checks actual replay inputs without accepting CRLF-normalized helper
 authority or copying unchanged app sources into another evidence bundle.
+
+## Independent acceptance and final bounds
+
+[Independent review](evidence/security-header-ambiguity-independent-v1/REVIEW.md):
+**ACCEPT_SCOPED_SOURCE + INSTALLED_EVIDENCE_REVIEW**.
+Packet SHA256 `0435a71399c599cd3401317ca651c03d15d03c4ba952ca580bd7cf39d2592e66`;
+15 payload hashes verified before extraction.
+
+Independent8 held-out tests pass, guard[]: reverse ordering, mixed-case triples,
+comma-valued single fields under the original comparisons, non-entry spies,
+token/session preservation and normal/unrelated-header compatibility. No repeated46
+or independent artifact rebuild. Installed recipe/custody/result were independently
+read from immutable `a0c85ebf...`, full94 map checked against exact Git source.
+Producer installed5 is evidence-reviewed, not independently installed-replayed.
+
+Reviewer's initial7FAIL/1PASS is retained with original test and output: missing
+JSON Content-Type in the review fixture yielded415 on ordinary login. A constructor
+header correction preserved all semantic assertions; final8 passed. This is fixture
+rework, not a new product defect or a compensated gate failure.
+
+Protected requirements preserved: one application/control plane, legacy engine,
+exact membership, credential persistence/key handling, lifecycle and UI assets.
+Only paired server middleware production changes. No retained labs, bytecode,
+operator state, credentials or Docker authority modified. Publication includes
+original baseline/source/installed and independent failed-prefix history.
+
+Newly qualified obligation is SEC-H early unambiguous management authority-header
+handling in source and installed in-process application. No application listener,
+real wire-parser, browser/human/ordinary handoff or whole-product security claim.
+Method authority remains the recovered pinned v0.3 and original-source locators
+in the handoff/method receipt; unresolved latest native methods are not certified.
+G00/full G17, G12 comparative cost and final installation/security/accessibility/
+human/live gates remain HOLD. Active/wait/tokens/provider/compute cost UNKNOWN;
+test elapsed is not savings. Next concrete frontier remains ordinary protected
+handoff/acquisition/recreation/recovery or distinct integrated acceptance when
+their prerequisites are available, without repeating closed restart/compatibility
+labs or bypassing viewer/desktop holds.
+
+Exact owner/feature remote readback and main README-only index are the final
+publication operations; no runtime main merge, release or VPN operation.

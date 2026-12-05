@@ -1,0 +1,34 @@
+{
+  "verdict": "INSTALLED_EVIDENCE_REVIEW",
+  "public_evidence_commit": "a0c85ebf0212fa39fa03c55bae6935655a969c2b",
+  "kind": "Independent static review of parent's public artifact/test evidence; no independent installed execution",
+  "recipe_commit": "cb6066b9836d3af599552207ea867a5dae4a88ef",
+  "recipe_path": "docs/web-control-centre/evidence/runtime-log-api-v1/installed-replay.py",
+  "recipe_sha256": "ebfcf106883b2de4b58cab7c0d6a30e188d59d96da26787618b87d35c9bf65fc",
+  "exact_five_bindings_only": {
+    "53fcfea39a4953cbf98b43292bbf8376eb63a45a": "874a65cf4d95d517832e08b14ebee98293654dec",
+    "0353059a00f8988bafe689def971bca686988673": "93980c2ee37b0d61de0a90d98d6ad2336edb4335",
+    "a57acde5d997a4b3bc4fbc7e25d9b68176c54266f6d5cdc1f0e28cb11627abee": "cc671c7041be3d8554b6939d74b9de06b618233dc11efec38a631e31d33d782f",
+    "tests/test_runtime_log_api.py": "tests/test_management_security_review.py",
+    "::test_real_retry_to_authenticated_snapshot_no_control_or_secret_flow": "::test_duplicate_security_header_does_not_consume_login_token"
+  },
+  "public_package94_map_matches_independent_git_custody": true,
+  "parent_reported_installed_tests": 5,
+  "new_unique_installed_cases": 0,
+  "parent_reported_post_replay_closure": true,
+  "private_shipping_target_or_logs_inspected": false,
+  "public_inputs": [
+    {
+      "owner_path": "docs/web-control-centre/evidence/security-header-ambiguity-v1/installed-replay.py",
+      "sha256": "c51a78c7eb79ede88c7967a5eaabf8b5047d6a58ff4d7b95d5e6814c8b55aa6f"
+    },
+    {
+      "owner_path": "docs/web-control-centre/evidence/security-header-ambiguity-v1/installed-custody.json",
+      "sha256": "08b3fee080f4224ec62d646c8aceb625460f2acf4b7cd5c48e74d8ad42510f92"
+    },
+    {
+      "owner_path": "docs/web-control-centre/evidence/security-header-ambiguity-v1/installed-results.json",
+      "sha256": "497f450a3d570af42fe3b04599bfd6ee664e3b1ce870afe9133db3506fc99c26"
+    }
+  ]
+}
