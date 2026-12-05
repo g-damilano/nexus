@@ -318,3 +318,32 @@ def test_broken_link_marker_cannot_be_ignored(tmp_path):
         recovery.recreate_state(source.directory, tmp_path / "destination")
     assert source.token_path.read_bytes() == token
     assert not (tmp_path / "destination").exists()
+
+
+def test_original_independent_dotdot_regression(tmp_path):
+    """Run the exact retained independent oracle; only relocate its fixture root."""
+    from hashlib import sha256
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / (
+        "docs/web-control-centre/evidence/state-recreation-independent-hold-v1/test_independent.py")
+    assert sha256(path.read_bytes()).hexdigest() == "4f25848d607b3a7a2e01c5ea40e77710ea0163a05c8ba0d0ae061e60c29d09ab"
+    spec = importlib.util.spec_from_file_location("retained_recovery_witness", path)
+    witness = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(witness)
+    witness.ROOT = tmp_path
+    witness.test_dotdot_alias_into_source_must_refuse_before_mutation()
+
+
+@pytest.mark.parametrize("kind", ["outside_destination", "source"])
+def test_parent_traversal_paths_refused_before_native_lock(tmp_path, kind):
+    source = prepare_state(tmp_path / "source")
+    (tmp_path / "detour").mkdir()
+    origin = source.directory if kind == "outside_destination" else tmp_path / "detour" / ".." / "source"
+    destination = tmp_path / "detour" / ".." / "destination" if kind == "outside_destination" else tmp_path / "destination"
+    before = bytes_of(source)
+    with pytest.raises(BootstrapError, match="parent traversal"):
+        recovery.recreate_state(origin, destination)
+    assert bytes_of(source) == before
+    assert not (source.directory / ".management.lock").exists()
+    assert not destination.exists()

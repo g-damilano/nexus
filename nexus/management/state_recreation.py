@@ -84,6 +84,8 @@ def recreate_state(source: Path | str, destination: Path | str) -> BootstrapStat
     Canonical locking cannot exclude a privileged external filesystem writer.
     """
     source, destination = Path(source).absolute(), Path(destination).absolute()
+    if ".." in source.parts or ".." in destination.parts:
+        raise BootstrapError("Recovery paths must be disjoint and contain no parent traversal.")
     _unlinked(source)
     _unlinked(destination)
     if (source == destination or source.is_relative_to(destination)
@@ -96,6 +98,14 @@ def recreate_state(source: Path | str, destination: Path | str) -> BootstrapStat
     if not destination.parent.is_dir():
         raise BootstrapError("Recovery destination parent must exist.")
     try:
+        physical_source = source.resolve(strict=True)
+        physical_destination = destination.resolve(strict=False)
+        if (physical_source == physical_destination
+                or physical_source.is_relative_to(physical_destination)
+                or physical_destination.is_relative_to(physical_source)
+                or any(os.path.samefile(source, parent)
+                       for parent in (destination.parent, *destination.parent.parents))):
+            raise BootstrapError("Recovery paths must be physically disjoint.")
         # Do not let a mistyped non-Nexus directory acquire a lock/ACL change.
         probe = BootstrapState(source)
         for path, maximum in ((probe.identity_path, 128), (probe.key_path, 128),

@@ -1,0 +1,22 @@
+{
+  "repaired_module_sha256": "e9a7fc9b2a71e4a2055a32d09d5b1a902f01d78abac7e19a4f56a08c78110301",
+  "first_replay": {
+    "node": "test_original_independent_dotdot_regression",
+    "result": "PASS",
+    "passed": 1,
+    "deselected": 36,
+    "pytest_seconds": 4.37,
+    "oracle": "Exact retained independent test module raw SHA4f25848d..., only fixture ROOT rebound to fresh pytest path."
+  },
+  "affected_recreation_family": {
+    "passed": 37,
+    "skipped": 0,
+    "pytest_seconds": 8.34,
+    "overlap": "Includes the first replay; not38 unique cases."
+  },
+  "offline_guard_blocked_events": [],
+  "carried_unchanged": "Existing bootstrap10 passes/1 POSIX platform skip; bootstrap source unchanged since a773.",
+  "scope": "Critical entry-containment repair reopens complete recreation family; no unrelated engine/UI/HTTP32/native Docker replay.",
+  "independent_re_review_and_new_installed_artifact": "PENDING",
+  "private_roots": "Fresh own G: pytest resources; old independent witness and first artifact untouched."
+}

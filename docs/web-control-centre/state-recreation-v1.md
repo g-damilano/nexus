@@ -146,3 +146,20 @@ operational path/key binding semantics, all private-write/marker/state/auth
 requirements and normal CLI defaults. Run the unchanged witness first, then
 affected path and managed/partial-state controls. Re-review source and rebuild
 only because this code dependency invalidates the initial installed artifact.
+
+## Containment repair and first regression
+
+New module SHA256 `e9a7fc9b2a71e4a2055a32d09d5b1a902f01d78abac7e19a4f56a08c78110301`.
+Parent traversal is explicitly unsupported in either path. After raw link checks,
+resolved containment and ancestor samefile checks reject filesystem aliases before
+source lock or destination creation. Operational paths remain unchanged for
+canonical credential metadata; no normalization hides a raw linked component.
+Bootstrap/defaults/private copy/state/auth logic unchanged from a773.
+
+The **exact retained independent test** runs first (only ROOT relocated to fresh
+pytest resources):1 PASS. Then the complete affected recreation family37 PASS,
+guard[], no skip. It includes that same first test, not38 distinct tests.
+Added parent-component variants require refusal before native source lock.
+Existing bootstrap10/POSIX skip carry from unchanged bootstrap source; broad
+engine/UI/wire populations remain closed. [Results](evidence/state-recreation-v1/containment-repair-results.json).
+Independent source re-review and a new installed artifact remain mandatory.
