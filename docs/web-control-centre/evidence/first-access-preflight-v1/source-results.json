@@ -1,0 +1,27 @@
+{
+  "base": "68d9c16949205663f6d598f04d6a724771d2e9fa",
+  "baseline": {
+    "passed": 25,
+    "seconds": 0.07,
+    "exit": 0,
+    "guard": []
+  },
+  "candidate": {
+    "passed": 25,
+    "seconds": 0.07,
+    "exit": 0,
+    "guard": []
+  },
+  "native": {
+    "initial_cases": 22,
+    "final_cases": 23,
+    "external_calls": 0
+  },
+  "legacy_native": {
+    "cases": 23,
+    "docker_calls": 0,
+    "desktop_calls": 0,
+    "token_reads": 0
+  },
+  "population_note": "Native initial22 and final23 overlap; do not sum. Legacy23 includes synthetic real-MAC code, not installed authority."
+}

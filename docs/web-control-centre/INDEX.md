@@ -1,9 +1,15 @@
 # Recoverable development index
 
+**FA-CHECK non-creating first-access prerequisite diagnosis:**
+[shared source/destination validation and canonical readiness](first-access-preflight-v1.md).
+Source/native controls and six real source-free entry cases pass;
+independent source/recipe/final evidence accepted, exact publication pending.
+No desktop/private-reader or positive creator execution.
+
 **OWN-NET95 actual authenticated management ownership:** [canonical subnet
 integration, offline regressions and fresh95 issuance/401/Stop](owned-subnet-v1.md).
-No token, desktop or first-access creator; final evidence independently accepted,
-exact publication pending.
+No token, desktop or first-access creator; published68d9c169/26 exact blobs/
+README-only main851d1ac5.
 
 **FA-IMG95 explicit current-image creator/attestation compatibility:**
 [25 source/23 synthetic MAC-schema cases and3 real early refusals](first-access95-binding-v1.md).

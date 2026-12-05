@@ -1,0 +1,100 @@
+{
+    "status":  "PASS_SCOPED",
+    "passed":  23,
+    "cases":  [
+                  {
+                      "name":  "request_check_captured_before_dot_manager",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "both_modes_share_source_and_destination_checks_before_writes",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "exact_image_forward_2",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "exact_image_forward_3",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "approve_conflict_no_storage_or_core_calls",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "canonical_phase_refusal_is_not_relabelled_success",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "plan_refusal_image",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "plan_refusal_descriptor",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "plan_refusal_subnet",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "existing_bundle_refuses_before_core",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "storage_failure_refuses_without_raw_error",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "source_checkout_exact_eight_map",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "flat_distribution_exact_eight_map",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_FirstAccess.ps1",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_NativeFirstAccess.cs",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_New-FirstAccessCandidate.ps1",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_LaunchFirstAccess.vbs",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_Manage-NexusManagementCandidate.ps1",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_Start-NexusManagementCandidate.ps1",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_tokens.css",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_source_refuses_nexus-mark.svg",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "directory_is_not_source_file",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "preflight_source_failure_does_not_reach_core",
+                      "status":  "PASS"
+                  }
+              ],
+    "external_calls":  0,
+    "scope":  "Real source/path/creator-plan helpers; canonical storage/readiness seams mocked. No full creator, Docker, COM, desktop or token execution."
+}

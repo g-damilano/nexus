@@ -1,12 +1,22 @@
 # Nexus — current development status
 
+FA-CHECK [non-creating first-access bundle prerequisite diagnosis](first-access-preflight-v1.md):
+25 source contracts,23 new helper controls and23 existing image/attestation
+controls pass. Shared eight-file source/fresh-destination checks now precede
+approved bundle writes; optional preflight delegates daemon checks to canonical
+core readiness. All six actual source-free entries pass (ready, conflict, occupied
+port, existing bundle, missing source and approved missing-source refusal), with
+new bundle/evidence absent and eight distribution bytes unchanged.
+Independent source/recipe/final evidence accepted; exact publication pending.
+No desktop, token, ownership/capsule or positive creator execution.
+
 OWN-NET95 [canonical explicit subnet and actual authenticated95 ownership](owned-subnet-v1.md):
 71 source plus5 ownership contracts, owned41/Compose35/core70/legacy-owner44
 offline controls pass; independent implementation/recipe accepted.
 Actual one fresh95 launch: signed ownership issuance/readback, exact subnet,
 health, protected401 and authenticated Stop/final stopped PASS.
 Token/desktop/login0; no first-access creator or capsule issuance.
-Final evidence independently accepted; exact publication pending. Direct-launch allocation prerequisite
+Published68d9c169/26 exact blobs/README-only main851d1ac5. Direct-launch allocation prerequisite
 closed for the tested candidate; real permitted desktop/handoff context stays held.
 
 FA-IMG95 explicit current image in existing authenticated first-access creator:
@@ -295,7 +305,9 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact OWN-NET95 publication. Direct-launch network allocation
+1. Complete exact FA-CHECK publication; source-free prerequisite
+   entry qualification passed without creating an instance.
+   Direct-launch network allocation
    and real95 management ownership issuance now pass. Positive installed95
    capsule/first-access qualification still requires real permitted desktop context;
    no gate bypass or old-resource adoption. Management ownership is not protected

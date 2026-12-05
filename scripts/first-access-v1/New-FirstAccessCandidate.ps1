@@ -4,10 +4,11 @@
 param([string]$BundleDirectory,[string]$EvidenceDirectory,[string]$InstanceName,
     [string]$StateVolume,[int]$Port,[switch]$ApproveCreation,
     [string]$ImageId='sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f',
-    [string]$NetworkSubnet='')
+    [string]$NetworkSubnet='',[switch]$CheckPrerequisites)
 $ErrorActionPreference='Stop'
 $request=@{Bundle=$BundleDirectory;Evidence=$EvidenceDirectory;Name=$InstanceName
-    Volume=$StateVolume;Port=$Port;Approved=[bool]$ApproveCreation;Image=$ImageId;Subnet=$NetworkSubnet}
+    Volume=$StateVolume;Port=$Port;Approved=[bool]$ApproveCreation;Image=$ImageId;Subnet=$NetworkSubnet
+    Check=[bool]$CheckPrerequisites}
 $source=$PSScriptRoot
 $repo=Split-Path (Split-Path $source -Parent) -Parent
 $manager=Join-Path $source 'Manage-NexusManagementCandidate.ps1'
@@ -30,23 +31,76 @@ function Get-NexusFirstAccessPlan {
     return $plan
 }
 
+function Get-NexusFirstAccessSources {
+    param([string]$Source,[string]$Manager,[string]$Repository)
+    $files=[ordered]@{}
+    foreach($name in @('FirstAccess.ps1','NativeFirstAccess.cs','New-FirstAccessCandidate.ps1','LaunchFirstAccess.vbs',
+        'Manage-NexusManagementCandidate.ps1','Start-NexusManagementCandidate.ps1','tokens.css','nexus-mark.svg')) {
+        $from=Join-Path $Source $name
+        if ($name -in @('Manage-NexusManagementCandidate.ps1','Start-NexusManagementCandidate.ps1')) {
+            $from=Join-Path (Split-Path $Manager -Parent) $name
+        } elseif (-not (Test-Path -LiteralPath $from) -and $name -in @('tokens.css','nexus-mark.svg')) {
+            $from=Join-Path $Repository ('docs/web-control-centre/design-system/'+$name)
+        }
+        Assert-NexusOwnedPath $from
+        Assert-NexusCandidate ([IO.File]::Exists($from)) 'first_access_source_file_required'
+        $files[$name]=$from
+    }
+    return $files
+}
+
+function Test-NexusFirstAccessBundleDestination {
+    param([string]$Bundle)
+    Test-NexusCandidateStorage $Bundle
+    Assert-NexusCandidate (-not (Test-Path -LiteralPath $Bundle)) 'fresh_bundle_required'
+}
+
+function Invoke-NexusFirstAccessPreflight {
+    param($Request,[string]$Source,[string]$Manager,[string]$Repository)
+    if ($Request.Approved) {
+        return [pscustomobject]@{outcome='BLOCKED';code='preflight_creation_conflict';exit_code=1
+            creation_authorized=$false;resources_created=$false;health_verified=$false
+            protected_first_access_verified=$false
+            recovery='Check prerequisites and approve fresh creation as separate actions; neither was performed.'}
+    }
+    $phase='plan'
+    try {
+        [void](Get-NexusFirstAccessPlan $Request.Image $Request.Name $Request.Volume $Request.Port $Request.Subnet)
+        $phase='bundle'
+        Test-NexusFirstAccessBundleDestination $Request.Bundle
+        $phase='sources'
+        [void](Get-NexusFirstAccessSources $Source $Manager $Repository)
+        return (Invoke-NexusManagementCandidate $Request.Image $Request.Name $Request.Volume '/var/lib/nexus' `
+            $Request.Port $Request.Evidence $false $true $true $Request.Subnet)
+    } catch {
+        $guidance=@{
+            plan='Choose an exact qualified image, valid fresh instance/volume names, management port and optional private /28 subnet.'
+            bundle='Choose a new bundle folder under the qualified G: NTFS storage with an existing parent; do not reuse a bundle.'
+            sources='Use a complete inspected first-access distribution with all eight source/assets; do not mix versions or bypass source checks.'
+        }
+        return [pscustomobject]@{outcome='BLOCKED';code=('first_access_prerequisite_'+$phase+'_failed')
+            exit_code=1;phase=$phase;recovery=$guidance[$phase]
+            creation_authorized=$false;resources_created=$false;health_verified=$false
+            protected_first_access_verified=$false}
+    }
+}
+
 try {
+    if ($request.Check) {
+        $preflight=Invoke-NexusFirstAccessPreflight $request $source $manager $repo
+        $preflight | ConvertTo-Json -Depth 12
+        exit $preflight.exit_code
+    }
     Assert-NexusCandidate $request.Approved 'fresh_creation_consent_required'
     # Refuse unsupported image/descriptor inputs before bundle or authority writes.
     [void](Get-NexusFirstAccessPlan $request.Image $request.Name $request.Volume $request.Port $request.Subnet)
-    Test-NexusCandidateStorage $request.Bundle
-    Assert-NexusCandidate (-not (Test-Path -LiteralPath $request.Bundle)) 'fresh_bundle_required'
+    Test-NexusFirstAccessBundleDestination $request.Bundle
+    $sources=Get-NexusFirstAccessSources $source $manager $repo
+    $names=@($sources.Keys)
     # No existing authority parameter; old instances cannot enter this path.
     [void](New-Item -ItemType Directory -Path $request.Bundle -ErrorAction Stop)
-    $names=@('FirstAccess.ps1','NativeFirstAccess.cs','New-FirstAccessCandidate.ps1','LaunchFirstAccess.vbs',
-        'Manage-NexusManagementCandidate.ps1','Start-NexusManagementCandidate.ps1','tokens.css','nexus-mark.svg')
     foreach($name in $names) {
-        $from=Join-Path $source $name
-        if ($name -in @('Manage-NexusManagementCandidate.ps1','Start-NexusManagementCandidate.ps1')) {
-            $from=Join-Path (Split-Path $manager -Parent) $name
-        } elseif (-not (Test-Path -LiteralPath $from) -and $name -in @('tokens.css','nexus-mark.svg')) {
-            $from=Join-Path $repo ('docs/web-control-centre/design-system/'+$name)
-        }
+        $from=$sources[$name]
         Assert-NexusOwnedPath $from
         [IO.File]::Copy($from,(Join-Path $request.Bundle $name),$false)
     }

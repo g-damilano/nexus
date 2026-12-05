@@ -134,3 +134,11 @@ remain open. G12 active/wait/token/compute totals UNKNOWN; no efficiency claim.
 The live recipe pins tested worktree bytes, not arbitrary checkout line-ending
 variants; source mismatches fail closed. The consumed qualification root is not
 a reusable installation or permission to adopt retained resources.
+
+## Verified publication
+
+Feature/integration and owner `work/owned-subnet-v1`:
+`68d9c16949205663f6d598f04d6a724771d2e9fa`,26 exact GitHub blobs verified.
+Main `851d1ac5f0d3cae2df8b5f07ede3058b9bd1e9dd` changes README only.
+[FA-CHECK](first-access-preflight-v1.md) next develops non-creating bundle/source/
+canonical readiness diagnosis without granting desktop/private-reader authority.

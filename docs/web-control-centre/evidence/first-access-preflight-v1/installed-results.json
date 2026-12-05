@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SCOPED_SOURCE_FREE_FIRST_ACCESS_PREFLIGHT",
+  "cases": [
+    {
+      "case": "conflict",
+      "code": "preflight_creation_conflict",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    },
+    {
+      "case": "ready",
+      "code": "snapshot_only_review_then_approve",
+      "exit": 0,
+      "bundle_absent": true,
+      "evidence_absent": true
+    },
+    {
+      "case": "occupied",
+      "code": "prerequisite_port_failed",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    },
+    {
+      "case": "existing_bundle",
+      "code": "first_access_prerequisite_bundle_failed",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    },
+    {
+      "case": "missing_source",
+      "code": "first_access_prerequisite_sources_failed",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    },
+    {
+      "case": "approved_missing_source",
+      "code": "first_access_bundle_unverified",
+      "exit": 1,
+      "bundle_absent": true,
+      "evidence_absent": true
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "flat_distribution_files": {
+    "FirstAccess.ps1": "c25a9a2df11a073fc941b14f4065988aa6aead9fc9f0422d8751c877d5ff65b4",
+    "LaunchFirstAccess.vbs": "8b96cec9e5e5b7b6ba6644a9730cc63bbf67bc0423fd9098249d97f567fe1ac4",
+    "Manage-NexusManagementCandidate.ps1": "711b6937a63a37ac46e719006e94dffb2054d68384842b01ec26a67b300ed72f",
+    "NativeFirstAccess.cs": "996c59a9412a03ef46609d5ecd8d5b57486cbbd31a108134fe34a1db3aa69c52",
+    "New-FirstAccessCandidate.ps1": "86bfb892bde488511a67df3f6eccc5b88880f542abae927c981a09326322ee9b",
+    "nexus-mark.svg": "00cb3151f86a3f71d47968a765dedb39287f76cfd71649b34f3733394e5df88c",
+    "Start-NexusManagementCandidate.ps1": "44a3c688ed8e65b49fa6fb3a66a3cccdc8f4a6bcbacf11ed22e3f044392c404d",
+    "tokens.css": "773e50bd40a699ef2bf3d0145505e3f3a6585a835d421b096b0a631865840386"
+  },
+  "parent_ps_children": 6,
+  "occupied_fixture_binds": 1,
+  "token_reads": 0,
+  "desktop_calls": 0,
+  "ownership_issued": false,
+  "scope": "Six real source-free creator entries, five preflights and one approved early source refusal. No positive creation, key/capsule/shortcut/token/browser path. Parent audit is not an OS-wide child trace."
+}
