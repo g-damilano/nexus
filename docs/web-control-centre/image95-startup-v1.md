@@ -57,3 +57,56 @@ NOT_REVIEWED under this verdict; recipe/input pins/allocation review are separat
 finds no10.254.253.16/28 overlap among33 Docker networks/31 IPv4 allocations,
 27 host routes/seven address networks (default fallback excluded). Refresh before
 one release; never treat historical snapshot as reservation or reuse old bridge.
+
+## Fresh95 preparation and versioned startup binding
+
+`evidence/image95-startup-v1/replay.py` binds frozen DEP-NET wrapper9f7c0924
+and its exact effective Python61c3fb/helper244142. Counted substitutions only:
+new sourceffc4882a1bb62390f2a4e0f5731e97ac0f62517d and three changed raw-Git
+pins, exact new image, retained95 wheel/normalized existing proof, correct95
+prepared wheel metadata, fresh root and private subnet10.254.253.16/28.
+Helper loads the same pure source-pinned subnet guards and canonical core;
+no product-function/lifecycle-authority override. Original frozen oracles unchanged.
+
+Binding inspection PASS: effective Python
+`01f0826e41e2b594e746902320e0f3cfd19f38b4b1aa767fc26e30135d330360`,
+helper `e3ae81f2532292b05d39d9c43a1c1fd3a04b6faf1513c89434a5e9778eb7d4ae`.
+Wrapper SHA256 `5e95b714d11ad307f4d6ae57725eb54bfc31d7482e36b89320dc5afe65dd6de7`.
+Proof normalization reuses public installed95 package/entries and unchanged
+application sourced0273e3e; no wheel/image build or old-state mutation.
+
+Actual fresh preparation **PASS/exit0**,9 spawns/0 connects/guard[]:
+real explicit port preparation18841->18898, actual95 no-consent exit2 with
+subnet disclosure, positive canonical event sink and two cold scope denials,
+no Docker operation. [Exact facts](evidence/image95-startup-v1/preparation-public.json),
+[prepared input custody](evidence/image95-startup-v1/prepared-inputs.json).
+Native18/script compatibility and this real consumer preparation resolve changed
+binding/port-helper composition; they do not earn HTTP/startup success.
+Independent static recipe review remains pending; resource gate CLOSED.
+
+[Fresh read-only allocation refresh](evidence/image95-startup-v1/allocation-refresh-public.json)
+again finds no10.254.253.16/28 overlap in33 networks/31 allocations/27 routes/
+seven address networks; no daemon-wide allocation or retained bridge adoption.
+Prepared metadata records the actual95 wheel hash, not the producer's legacy93
+constant. Exact wrapper/image/helper/input pins and absent attempt lock checked;
+no image rebuild or management launch yet.
+
+## Reviewed one-attempt release
+
+[Independent recipe review](evidence/image95-startup-v1/independent-recipe-review.md)
+**ACCEPT_SCOPED_IMAGE95_STARTUP_RECIPE**, exact wrapper/effective hashes verified,
+critical oracles preserved and no prepare/actual log filename collision.
+Parent verified current wrapper pin and source commit, actual95 prepared image/
+wheel identity, absence of the attempt lock and fresh allocation refresh.
+Under the user's explicit one-fresh-startup instruction, release **one** attempt
+by this receipt/source commit. Native canonical freshness/port/storage/security
+checks remain required; no automatic fallback or retry on failure/uncertainty.
+
+```powershell
+& 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/image95-startup-v1/replay.py --run-reviewed-resource-gate-released
+```
+
+Scope is one fresh management container, named state and explicit bridge. Existing
+resources remain untouched; desired fixture service is never activated. Two
+Starts/two Stops for authentication/persistence replay are within this one
+fresh-resource journey, not authority for another lab or live VPN operation.

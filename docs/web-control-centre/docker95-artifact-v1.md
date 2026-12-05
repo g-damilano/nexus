@@ -235,3 +235,12 @@ registry publication, native-method certification or complete MVP claim.
 Next bounded step: bind this published exact95 image/manifest to the canonical
 producer/adapter, qualify affected refusal/default paths, then separately review
 and release one fresh management startup at an explicitly reviewed allocation.
+
+## Verified publication and bound consumer
+
+Feature/integration d0273e3e8160f2a34a987db03c6575ff2d66b85d,
+owner ea3b66609ad73c9e8ce2d873647e976fecb55120:42 path records/41 exact GitHub
+blobs verified. Main5fc802417bdb7c09c495cf3a0239a73799eed840 changes README only.
+[DEP-START95](image95-startup-v1.md) consumes this exact locally retained image;
+it qualifies producer/launcher binding and fresh startup separately, without
+rebuilding or broadening this installed-artifact acceptance.
