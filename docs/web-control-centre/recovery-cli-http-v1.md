@@ -73,3 +73,28 @@ accepted artifact. Alternative ordinary installer work remains required but need
 its distinct wider host/handoff prerequisites; no claim of measured superiority.
 No production delta, no repeated source37/independent8/installed2 cohorts.
 Actual active/wait/provider/token/compute costs UNKNOWN; G12 remains held.
+
+## Repaired recipe freeze
+
+[Independent re-review](evidence/recovery-cli-http-v1/recipe-review-accepted.md)
+**ACCEPT_SCOPED_RECIPE**, raw recipe SHA256
+`1304e5bb4f4dc70a1eba2316a815567d04aef26f1cde1818a3155f2620ea988a`.
+Final source/destination bytes now bind both API revision types to canonical
+digests and explicitly require change. Cleanup records initial failure separately,
+stop write/drain/closed stdin, bounded wait/exit/liveness, cleanup errors and child
+public-facts availability on failure. No force termination or hidden replay.
+Repaired preflight13 guard/5 observer/5 revision controls passed, no app/network;
+18 repeated harness controls overlap the original population, not new product
+cases. Five revision controls include four stale/unchanged rejection controls.
+Single real startup/ten-request attempt remains NOT_RUN at this freeze.
+
+Replay command (supported existing interpreter, no install/build):
+
+```powershell
+& 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/recovery-cli-http-v1/replay.py --run
+```
+
+Owned output root `G:/NexusQualification/recovery-cli-http-private-v1` must be
+absent; script creates it exclusively. Read only `public-results.json` and
+`child/public-facts.json` for publication. Raw logs, synthetic credentials, state
+and tokens stay private and are retained, never copied into Git.

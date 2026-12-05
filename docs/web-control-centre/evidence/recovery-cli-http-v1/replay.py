@@ -139,6 +139,18 @@ def guard_public(cap):
     return {k: cap[k] for k in ("spawns", "binds", "connects", "blocked")}
 
 
+def verify_revisions(configuration, accounts, source_bytes, destination_bytes):
+    def account_revision(raw):
+        section = json.loads(raw)["credentials"]
+        return sha256(json.dumps(section, sort_keys=True, separators=(",", ":"),
+                                 allow_nan=False).encode()).hexdigest()
+    source_revision = sha256(source_bytes).hexdigest()
+    destination_revision = sha256(destination_bytes).hexdigest()
+    assert configuration["revision"] == accounts["configuration_revision"] == destination_revision
+    assert destination_revision != source_revision
+    assert accounts["account_revision"] == account_revision(destination_bytes) != account_revision(source_bytes)
+
+
 class StartupStream:
     """Read-only stdout observer; forwards text unchanged before observing lines."""
     def __init__(self, private, expected, get_loop, ready):
@@ -205,8 +217,28 @@ def preflight():
     stream = StartupStream(sink, "ready", lambda: None, seen.append)
     stream.write("unrelated\n")
     assert not seen
+    source_bytes = b'{"credentials":{"fernet_key_file":"source","entries":[]}}'
+    destination_bytes = source_bytes.replace(b"source", b"destination")
+    configuration = {"revision": sha256(destination_bytes).hexdigest()}
+    accounts = {"configuration_revision": configuration["revision"],
+                "account_revision": sha256(json.dumps(json.loads(destination_bytes)["credentials"],
+                    sort_keys=True, separators=(",", ":")).encode()).hexdigest()}
+    verify_revisions(configuration, accounts, source_bytes, destination_bytes)
+    for bad_config, bad_accounts, origin in (
+        ({"revision": "stale"}, accounts, source_bytes),
+        (configuration, {**accounts, "configuration_revision": "stale"}, source_bytes),
+        (configuration, {**accounts, "account_revision": "stale"}, source_bytes),
+        (configuration, accounts, destination_bytes),
+    ):
+        try:
+            verify_revisions(bad_config, bad_accounts, origin, destination_bytes)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("Invalid/stale revision accepted")
     print(json.dumps({"status": "PASS_PREFLIGHT", "guard_controls": len(checks),
-                      "observer_controls": 5, "target": target_proof(), "app_or_network_calls": 0}))
+                      "observer_controls": 5, "revision_controls": 5,
+                      "target": target_proof(), "app_or_network_calls": 0}))
 
 
 def imports():
@@ -302,10 +334,12 @@ def parent():
     app_for = function("fixture.py", "app_for", fixture)
     bytes_of = function("fixture.py", "bytes_of", fixture)
     facts = {"status": "NOT_COMPLETED", "phase": "seed", "fixture_api": [], "http": [], "target": proof}
+    facts.update(fixed_stop_written=False, fixed_stop_drained=False, stdin_closed=False,
+                 child_exit=None, child_liveness="not_started", child_facts="UNAVAILABLE",
+                 client_closed=None, cleanup_errors=[], original_failure=None)
 
     async def journey():
         process = client = reservation = None
-        stopped = False
         stderr = None
         try:
             with instance_lock(SOURCE):
@@ -399,7 +433,10 @@ def parent():
                          "profiles/South/beta.ovpn", "profiles/North/spare.ovpn"):
                 assert (DEST / name).read_bytes() == before[name]
             old_doc = json.loads(before["configuration.json"])
-            new_doc = json.loads((DEST / "configuration.json").read_bytes())
+            destination_bytes = (DEST / "configuration.json").read_bytes()
+            new_doc = json.loads(destination_bytes)
+            verify_revisions(configuration, accounts, before["configuration.json"], destination_bytes)
+            facts["revision_digests_rebound"] = True
             assert new_doc["credentials"]["fernet_key_file"] == str(DEST / "credential.key")
             assert new_doc["credentials"]["entries"] == old_doc["credentials"]["entries"]
             new_doc["credentials"]["fernet_key_file"] = old_doc["credentials"]["fernet_key_file"]
@@ -412,29 +449,53 @@ def parent():
             await request("old_new_session", "GET", "/api/session", 401, session)
             assert len(facts["http"]) == 10
             facts["phase"] = "stop"
+        except Exception as error:
+            facts["original_failure"] = {"phase": facts["phase"], "exception_class": type(error).__name__}
+            raise
         finally:
-            try:
-                if client is not None:
-                    await client.close()
-                    facts["client_closed"] = client.closed
-            finally:
+            if client is not None:
                 try:
-                    if process is not None:
-                        process.stdin.write(b"stop\n")
-                        await process.stdin.drain()
-                        stopped = True
-                        code = await asyncio.wait_for(process.wait(), 20)
-                        facts["child_exit"] = code
-                        assert code == 0
+                    await client.close()
+                except Exception as error:
+                    facts["cleanup_errors"].append({"operation": "client_close", "exception_class": type(error).__name__})
                 finally:
-                    if reservation is not None:
-                        reservation.close()
-                    if stderr is not None:
-                        stderr.close()
-            facts["fixed_stop_sent"] = stopped
-        child_facts = json.loads((OUTPUT / "child/public-facts.json").read_bytes())
-        assert child_facts["status"] == "PASS_SCOPED"
-        facts["child"] = child_facts
+                    facts["client_closed"] = client.closed
+            if process is not None:
+                try:
+                    process.stdin.write(b"stop\n")
+                    facts["fixed_stop_written"] = True
+                    await process.stdin.drain()
+                    facts["fixed_stop_drained"] = True
+                except Exception as error:
+                    facts["cleanup_errors"].append({"operation": "fixed_stop", "exception_class": type(error).__name__})
+                finally:
+                    try:
+                        process.stdin.close()
+                        facts["stdin_closed"] = process.stdin.is_closing()
+                    except Exception as error:
+                        facts["cleanup_errors"].append({"operation": "stdin_close", "exception_class": type(error).__name__})
+                try:
+                    await asyncio.wait_for(process.wait(), 20)
+                except Exception as error:
+                    facts["cleanup_errors"].append({"operation": "graceful_wait", "exception_class": type(error).__name__})
+                finally:
+                    facts["child_exit"] = process.returncode
+                    facts["child_liveness"] = ("live_at_last_observation" if process.returncode is None else "exited")
+            if reservation is not None:
+                reservation.close()
+                facts["reservation_closed"] = reservation.fileno() == -1
+            if stderr is not None:
+                stderr.close()
+            try:
+                facts["child"] = json.loads((OUTPUT / "child/public-facts.json").read_bytes())
+                facts["child_facts"] = "AVAILABLE"
+            except Exception as error:
+                facts["child_facts_unavailable_class"] = type(error).__name__
+        assert facts["child"]["status"] == "PASS_SCOPED"
+        assert facts["child_exit"] == 0 and facts["child_liveness"] == "exited"
+        assert facts["fixed_stop_written"] and facts["fixed_stop_drained"] and facts["stdin_closed"]
+        assert facts["client_closed"] and facts["reservation_closed"] and facts["cleanup_errors"] == []
+        assert bytes_of(source) == before
         assert cap["spawns"] == cap["binds"] == 1 and cap["blocked"] == []
         assert target_proof() == proof
         facts.update(status="PASS_SCOPED", phase="complete", target_closure_after=True)
