@@ -121,3 +121,25 @@ overlap the new9 and are not summed. Frozen amended executor SHA256
 `38956c98c390bcb1098f3d36f2a471d971142614dc94e4d642d2634d68a714dd`.
 V2 root verified absent. Reproduction adds `--protocol-preflight` before `--run`.
 One fresh v2 actual attempt authorized under this originating-layer amendment.
+
+## V2 actual prefix and coordinator hold
+
+V2 exits1 at duplicate_login_Origin. Host is now actually observed HTTP/1.0/400,
+two serialized fields, parser rejection; prior Host UNKNOWN stays UNKNOWN.
+Origin outcome is unconfirmed; sender callback fails before a status row.
+All five cleanup facts true, one bind, guard[], Python process exited.
+[Original V2 result](evidence/security-header-http-v1/live-v2-results.json).
+
+Source diagnosis: aiohttp ClientSession._prepare_headers1458–1464 tracks original
+case-sensitive names but assigns into case-insensitive storage. Differently cased
+repeats collapse there, before ClientRequest. Earlier preparation preflight
+covered only ClientRequest, not the complete sender. This is a missing preflight/
+observation boundary, not a demonstrated product failure. Do not report Origin400.
+
+After two live-family holds, parent stops live attempts for independent recipe
+review. Minimal amendment uses the existing bounded raw transport for all ten
+negative requests, verifying two serialized selected fields and one Host elsewhere.
+Twenty-two normal requests remain pinned aiohttp. No client monkeypatch,
+application override, relaxed400/secret/state requirement or source change.
+New five-name full-wire serialization preflight and independent recipe acceptance
+are required BEFORE any v3 fresh-root attempt.
