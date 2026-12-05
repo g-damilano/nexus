@@ -1,0 +1,139 @@
+{
+  "status": "PASS_SCOPED",
+  "phase": "complete",
+  "http": [
+    {
+      "stage": "A",
+      "name": "health",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "unauthenticated",
+      "status": 401
+    },
+    {
+      "stage": "A",
+      "name": "login",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "profile_upload",
+      "status": 201
+    },
+    {
+      "stage": "A",
+      "name": "profile_upload",
+      "status": 201
+    },
+    {
+      "stage": "A",
+      "name": "profile_upload",
+      "status": 201
+    },
+    {
+      "stage": "A",
+      "name": "inventory_before_accounts",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "accounts_revision",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "accounts_save",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "service_create",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "configuration",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "accounts",
+      "status": 200
+    },
+    {
+      "stage": "A",
+      "name": "inventory",
+      "status": 200
+    },
+    {
+      "stage": "B",
+      "name": "old_session",
+      "status": 401
+    },
+    {
+      "stage": "B",
+      "name": "old_token",
+      "status": 401
+    },
+    {
+      "stage": "B",
+      "name": "fresh_login",
+      "status": 200
+    },
+    {
+      "stage": "B",
+      "name": "configuration",
+      "status": 200
+    },
+    {
+      "stage": "B",
+      "name": "accounts",
+      "status": 200
+    },
+    {
+      "stage": "B",
+      "name": "inventory",
+      "status": 200
+    }
+  ],
+  "private_reader_calls": 4,
+  "fixture_state_calls": 3,
+  "fixture_operations": [
+    "Observe",
+    "Observe",
+    "Observe",
+    "Stop",
+    "Start",
+    "Observe",
+    "Observe",
+    "Stop"
+  ],
+  "product_ownership_authority": false,
+  "process_phase": "metadata-network",
+  "derived_compose_create_verified": true,
+  "alternate_port_publication_verified": true,
+  "adapter_persistence_verified": false,
+  "adapter_auth_verified": false,
+  "http_assertions": 19,
+  "explicit_subnet_verified": "10.254.253.0/28",
+  "persistent_bytes_equal": true,
+  "managed_accounts_decrypted_after_restart": true,
+  "exact_mixed_two_of_three": true,
+  "safe_api_state_equal": true,
+  "auth_rotated_and_consumed": true,
+  "response_secret_exclusion": true,
+  "starts": 2,
+  "stops": 2,
+  "final_stopped": true,
+  "retained_container_volume_network": true,
+  "stable_resource_binding_unchanged": true,
+  "original_and_derived_bundles_unchanged": true,
+  "no_app_image_build": true,
+  "guard": {
+    "spawns": 35,
+    "connects": 19,
+    "blocked": []
+  }
+}

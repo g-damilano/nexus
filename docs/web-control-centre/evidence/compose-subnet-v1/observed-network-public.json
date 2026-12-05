@@ -1,0 +1,15 @@
+{
+  "ip_range_absent": true,
+  "auxiliary_reservations_absent": true,
+  "ipam_options_absent": true,
+  "bridge_options_absent": false,
+  "bridge_boolean_options": {
+    "com.docker.network.enable_ipv4": "true",
+    "com.docker.network.enable_ipv6": "false"
+  },
+  "final_attached_containers": 0,
+  "subnet": "10.254.253.0/28",
+  "gateway": "10.254.253.1",
+  "ipv6": false,
+  "scope": "Producer read of existing final metadata log; no extra Docker call or full IPAM attestation"
+}

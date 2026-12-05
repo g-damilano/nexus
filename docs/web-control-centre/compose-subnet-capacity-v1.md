@@ -120,3 +120,43 @@ No further human approval is needed for this reviewed scoped allocation.
 Actual host/image/security/storage/freshness checks still apply; source/preparation
 acceptance is not runtime success. One new root and namespace, not a retry/resume
 of the previous consumed address-pool attempt.
+
+## Actual explicit-subnet derived startup PASS_SCOPED
+
+One released command completed **exit0/PASS_SCOPED**:
+[exact producer output](evidence/compose-subnet-v1/live-public-results.json),
+SHA256 `962c36cfbd691b1fab444e4fc5fd84967db9bb59eb85553b73580257c81eb35e`.
+Actual source-free derived Compose creation and new application port18898
+publication verified. Explicit private subnet10.254.253.0/28/gateway10.254.253.1
+is observed and rechecked by the source-bound native helper; IPv6 false.
+
+**19 actual HTTP assertions**, four running-only private reads, two Starts/two
+Stops (initial Compose Start plus fixture restart, restart/final Stops).
+Canonical health200, protected unauthenticated401, fresh login200, three managed
+static profile uploads, exact mixed2-of3 membership and account/service save,
+managed-account decryption, old session/token401 after restart, distinct fresh
+login/consumption and safe API/credential exclusion all pass. Six-file critical
+bytes/key/profile/config/ciphertext and stable container/config/host/mount/
+volume/network state remain exact across restart. Desired service only, not
+applied/observed VPN routing; no probe/action/runtime API was invoked.
+
+Final native exact-ID Stop confirmed nonrunning, final metadata stable.
+Container/volume/bridge retained; final network attached-container count0.
+Parent guard spawns35/connects19/blocked[]; native child Docker/health calls are
+not those parent counters. Fixture lifecycle is not product ownership authority.
+Canonical adapter auth/persistence flags remain false; qualifier establishes
+separate assertions rather than rewriting product flags.
+
+[Observed final metadata](evidence/compose-subnet-v1/observed-network-public.json)
+was derived from already captured private network metadata, no additional Docker
+call. IPRange/auxiliary/IPAM options absent; bridge options are **not empty**:
+the observed booleans enable IPv4/disable IPv6. These observations are not full
+IPAM attestation; source guard's documented narrow contract remains unchanged.
+Full stable IPAM/options comparison across lifecycle is separate from that guard.
+
+No daemon/pool/backend restart or configuration change, retained-resource deletion/
+adoption, image/app build or VPN operation. Old consumed blocked attempt and its
+owned volume are untouched; this is a fresh authorized explicit allocation, not
+the old attempt relabeled PASS. Existing EF image is the93-member application,
+not a new95-member native artifact or publisher/ordinary-handoff acceptance.
+Independent final driver/evidence review and exact publication remain pending.
