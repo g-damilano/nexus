@@ -104,3 +104,19 @@ Raw Git LF pins differ from reviewed working-tree CRLF hashes only as recorded
 source materialization; no retained artifact normalization. Original blocked
 attempt/root/volume remains unchanged. Independent recipe review and refreshed
 allocation snapshot precede one resource release; gate CLOSED.
+
+[Independent recipe review](evidence/compose-subnet-v1/independent-recipe-review.md)
+**ACCEPT_SCOPED_SUBNET_RECIPE** at9147b84731178f2b2b435e43b94c8e3c562f8fbf.
+[Fresh read-only recheck](evidence/compose-subnet-v1/allocation-recheck-public.json)
+again finds no overlap among the same32 networks/30 allocations/27 routes/seven
+address networks. Under the user's express capacity authorization, parent verified
+the exact wrapper pin and recorded [one fresh attempt release](evidence/compose-subnet-v1/parent-resource-release.json).
+No further human approval is needed for this reviewed scoped allocation.
+
+```powershell
+& 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/compose-subnet-v1/replay.py --run-reviewed-resource-gate-released
+```
+
+Actual host/image/security/storage/freshness checks still apply; source/preparation
+acceptance is not runtime success. One new root and namespace, not a retry/resume
+of the previous consumed address-pool attempt.

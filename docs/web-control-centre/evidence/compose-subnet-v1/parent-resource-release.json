@@ -1,0 +1,15 @@
+{
+  "status": "RELEASED_ONE_EXPLICIT_SUBNET_ATTEMPT",
+  "user_authority": "User expressly authorized reviewed subnet/address-pool resolution; no renewed consent request.",
+  "source": "f287d88a2848b1ea112a8753182fa0d12a3bc1e0",
+  "recipe_freeze": "9147b84731178f2b2b435e43b94c8e3c562f8fbf",
+  "wrapper_sha256": "9f7c0924c05878c422eaf4df594081de8299782c677cfa83d9a288cf373fc355",
+  "effective_recipe_sha256": "61c3fb00b963b95f10fdbf2aea33234b07e537333cffccae8db1eb543fe038c3",
+  "effective_helper_sha256": "244142925e00e532a9f30546fd3ccebb684f9f8eb4ceb3226c1cb8a5444239d4",
+  "independent_verdict": "ACCEPT_SCOPED_SUBNET_RECIPE",
+  "subnet": "10.254.253.0/28",
+  "port": 18898,
+  "inventory_rechecked": "32 Docker networks/30 IPv4 allocations, 27 host IPv4 routes/seven address networks; no overlap except excluded default fallback route.",
+  "attempt_limit": 1,
+  "scope": "One fresh isolated lab only; no daemon/pool/backend restart/configuration change, retained-resource deletion/adoption, VPN operation or application rebuild."
+}

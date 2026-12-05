@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SCOPED_ALLOCATION_RECHECK",
+  "subnet": "10.254.253.0/28",
+  "docker_networks": 32,
+  "docker_ipv4_allocations": 30,
+  "host_ipv4_routes": 27,
+  "host_address_networks": 7,
+  "docker_overlap": false,
+  "specific_route_overlap": false,
+  "address_overlap": false,
+  "mutations": 0,
+  "scope": "Snapshot-only; excludes default fallback0.0.0.0/0; no remote/future route attestation"
+}
