@@ -153,3 +153,47 @@ This is not authorization for management startup, first-access token retrieval,
 any existing container/network/volume change, release publication or VPN.
 Independent installed-image evidence acceptance and exact GitHub publication
 remain necessary before a separate startup slice.
+
+## Actual one-build installed-image PASS
+
+Released command completed **exit0/PASS_SCOPED_INSTALLED_IMAGE**, exactly one
+offline derivative build:
+[exact public result](evidence/docker95-artifact-v1/installed-image-public-results.json),
+SHA256 `afc2cdef2a0779552bfe8924693dc5019c0ec8371d7ac57dd463be7742a3f59b`.
+
+Candidate local image:
+`sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14`.
+**95/95 installed package hashes**, five canonical console declarations,
+all17 installed distribution versions (including Nexus0.1.0), five generated
+wrapper bytes and Python3.12.10 verified against the actual base93 reader.
+No extra package files, package bytecode/cache or symbolic links observed.
+Full image Config equality and old RootFS layer prefix equality pass.
+This does not audit every file in inherited OS/dependency layers or attest
+absence of hardlinks; the reader's `links` flag checks symbolic links only.
+
+Independent-reviewable installed-code metadata (no application state or secrets):
+[base installed snapshot](evidence/docker95-artifact-v1/baseline-installed.json),
+[candidate installed reader output](evidence/docker95-artifact-v1/candidate-installed.json).
+Expected95 package still matches public native custody and exact current Git;
+complete context seal and immutable wheel identity match before/after build.
+Build-time installed verifier and separate postbuild installed reader both pass.
+
+Two actual fixed-code reader containers, network none, unprivileged, no persistent
+mounts/ports/tunnel privileges, exited0 and confirmed stopped. Both retained with
+fresh local alias/new image; no volume/network was created and no unrelated
+container/resource touched. The two Python starts are **not management starts**.
+Management/app imports, HTTP, token access, persistent state and VPN operations0;
+`startup_authorized=false`. Parent18 child processes/guard[] applies to the
+producer process, not an OS sandbox or independent daemon/network attestation.
+
+[Whole command wall time](evidence/docker95-artifact-v1/execution-walltime.json):
+12.1895seconds, including baseline reader/build/postbuild reader. This is not
+active model time or cost; total preparation/review/wait/provider/token/compute
+cost remains UNKNOWN. Retained preparation rework is not measured savings.
+
+Independent final installed-evidence review and GitHub publication pending.
+Image is retained locally, not pushed to a registry or released; source/manifests/
+recipe will be published, not a claim of remotely downloadable image acquisition.
+Core/producer eligibility guards/application95/mirrors remain unchanged. In
+particular the producer still blocks95 bundle creation pending a separate exact
+image binding increment; this successful image does not silently bypass it.
