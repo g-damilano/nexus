@@ -1,0 +1,26 @@
+{
+  "status": "PASS_RAW_GIT_ARCHIVE_CONTROL",
+  "source": "881761c8bc56afafcd3985c31f4ab30cabf88f10",
+  "controls": [
+    {
+      "config": [
+        "-c",
+        "core.autocrlf=false"
+      ],
+      "members": 95,
+      "exact_matches": 0
+    },
+    {
+      "config": [
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf"
+      ],
+      "members": 95,
+      "exact_matches": 95
+    }
+  ],
+  "normalized_artifact_bytes": false,
+  "docker_calls": 0
+}

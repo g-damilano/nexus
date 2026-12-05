@@ -10,7 +10,7 @@ from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-LAB = Path("G:/NexusQualification/docker95-artifact-private-v2")
+LAB = Path("G:/NexusQualification/docker95-artifact-private-v4")
 BASE = "881761c8bc56afafcd3985c31f4ab30cabf88f10"
 IMAGE = "sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1"
 WHEEL = Path("G:/NexusQualification/state-recreation-installed-v2/artifacts/nexus_router-0.1.0-py3-none-any.whl")
@@ -39,6 +39,8 @@ class Journey:
         self.env.update(TEMP=str(LAB), TMP=str(LAB), PYTHONDONTWRITEBYTECODE="1")
         self.active = None
         self.count = 0
+        self.logs = LAB / ("preparation-logs" if sys.argv[1:] == ["--prepare"] else "actual-logs")
+        self.logs.mkdir(exist_ok=False)
         self.blocked = []
         self.report = {"status": "HOLD", "phase": "inputs", "build_attempts": 0,
                        "reader_containers": [], "management_starts": 0}
@@ -57,7 +59,7 @@ class Journey:
     def call(self, command, label, accept=(0,), timeout=45):
         self.report["phase"] = label
         self.count += 1
-        prefix = LAB / f"{self.count:03d}-{label}"
+        prefix = self.logs / f"{self.count:03d}-{label}"
         prefix.with_suffix(".command-private.json").write_text(json.dumps(command))
         self.active = command
         child = None
@@ -122,7 +124,9 @@ class Journey:
         old = json.loads(OLD.read_bytes())
         expected = {"package_sha256": custody["package"], "entries": old["entries"]}
         # Verify the current application tree in one Git archive, without checkout/import.
-        archive = self.call(command[:-1] + ["archive", BASE, "src/nexus"], "application-source")[1]
+        archive = self.call(command[:-1] + ["-c", "core.autocrlf=false", "-c", "core.eol=lf",
+                                          "archive", BASE, "src/nexus"],
+                            "application-source")[1]
         import io
         import tarfile
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -171,7 +175,8 @@ class Journey:
         self.absent("container", name)
         command = ["-B", "-P", "-c", source]
         created = self.docker([
-            "container", "create", "--name", name, "--label", "nexus.qualification.session=" + nonce,
+            "container", "create", "--pull", "never", "--name", name,
+            "--label", "nexus.qualification.session=" + nonce,
             "--network", "none", "--read-only", "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges:true", "--pids-limit", "64", "--memory", "128m",
             "--cpus", "1", "--tmpfs", "/var/lib/nexus:rw,noexec,nosuid,size=1m",

@@ -155,3 +155,12 @@ results and source remain retained, not relabeled PASS. This increment is ready
 for exact source/owner readback and README-only main discovery; no new image
 or resource release is implied. Required next: latest95 derivative-image
 qualification, then real source-free startup/protected handoff under its own gates.
+
+## Verified publication and next consumer
+
+Feature/integration/owner881761c8bc56afafcd3985c31f4ab30cabf88f10:
+32 path records/31 exact GitHub blobs verified. Main
+f5954dce0bf13c476f6ebf1a5f25a6ca31dad7ab changes README only, exact bytes checked.
+[DEP-IMG95](docker95-artifact-v1.md) consumes this accepted preflight and retained
+wheel for one separately gated offline image qualification. It does not reopen
+the55 producer cases or authorize management startup.

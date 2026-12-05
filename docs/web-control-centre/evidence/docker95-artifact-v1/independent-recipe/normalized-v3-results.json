@@ -1,0 +1,40 @@
+﻿{
+    "status":  "ACCEPT_SCOPED_OFFLINE_IMAGE95_RECIPE",
+    "python":  "3.12.10",
+    "production_changes":  0,
+    "docker_calls":  0,
+    "private_artifact_reads":  0,
+    "management_startup_authorized":  false,
+    "tests":  [
+                  {
+                      "passed":  14,
+                      "failed":  0,
+                      "population":  "tests/test_docker95_artifact_reader.py",
+                      "exit":  0,
+                      "blocked_events":  [
+
+                                         ],
+                      "seconds":  0.18
+                  },
+                  {
+                      "passed":  10,
+                      "failed":  0,
+                      "population":  "independent/test_recipe_family.py",
+                      "exit":  0,
+                      "blocked_events":  [
+
+                                         ],
+                      "seconds":  0.05
+                  }
+              ],
+    "hashes":  {
+                   "docs/web-control-centre/evidence/docker95-artifact-v1/replay.py":  "3e5b177ded5cfeefd74cb07c8d2d4b1b48b98eb3999ddb274286d4ed986bb33b",
+                   "docs/web-control-centre/evidence/docker95-artifact-v1/installed_reader.py":  "53d68d0bc20d089316a8e5186c6e5ed16f7fe2e5eeec76b0a932b0eb75db945b",
+                   "docs/web-control-centre/evidence/docker95-artifact-v1/verify_installed.py":  "daedf37a3e714f8aab8a0ee82df349dca8bc27df4aa694690e2dfbfeb09dbea3",
+                   "docs/web-control-centre/evidence/docker95-artifact-v1/prepared-inputs.json":  "53c23c3bee1b7b5a9ff457ffb7a86ee91164590bb1295f70d2647d9aa86bc9a1",
+                   "docs/web-control-centre/evidence/docker95-artifact-v1/preparation-v3-public.json":  "fcab8b710c0c23780e719f23a0925f9fa322bf8875afc15c3f7679bbb61d09e0",
+                   "docs/web-control-centre/evidence/docker95-artifact-v1/archive-control-public.json":  "f747dbe7d1aff5bf4a2bef657c16cd11117390a7971d78db00d76103597f804a",
+                   "tests/test_docker95_artifact_reader.py":  "6720f022dc5dc60f483bd21a9b09d168f1ba06987e09e319cf3ae373191460e2",
+                   "independent/test_recipe_family.py":  "ea08b6f75edc790f532a3c99ee5c7f3d48e19d2a06fcda77aa3717fa4277bab0"
+               }
+}

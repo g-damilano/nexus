@@ -73,3 +73,83 @@ application or allocation capacity. Coordinator freezes both outcomes, requests
 independent recipe/readiness review and a cheap raw-Git archive positive control
 before a third versioned preparation. No expensive build or app replay was
 attempted; no third resource attempt is authorized by these holds.
+
+## Corrected materialization controls and frozen preparation
+
+[Cheap raw archive controls](evidence/docker95-artifact-v1/archive-control-public.json)
+discriminate command-local settings: autocrlf=false alone still matches0/95
+(native Windows EOL); adding **core.eol=lf** matches95/95 raw bytes. No artifact/
+source normalization or application change. Updated source uses both settings
+only on `git archive`; `git show` already returns exact raw source.
+
+Fresh-v3 preparation **PASS_PREPARATION_ONLY/exit0**, five child calls/guard[],
+zero Docker mutations/readers/builds. [Exact facts](evidence/docker95-artifact-v1/preparation-v3-public.json)
+and [prepared input hashes](evidence/docker95-artifact-v1/prepared-inputs.json).
+Driver SHA256 `3e5b177ded5cfeefd74cb07c8d2d4b1b48b98eb3999ddb274286d4ed986bb33b`.
+Fixed reader/verifier bytes and explicit local-base alias are pinned in preparation.
+The sixth context file is the actual base-reader result, added/sealed before build;
+all five prepared file hashes must still match before any actual operation.
+Readonly freshness controls also qualified the exact Docker image/container
+absence responses with `--format`; no failed inspect is treated as absence by
+exit code alone. Alias includes a tag; no default-tag resolution ambiguity.
+
+```powershell
+& 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/docker95-artifact-v1/replay.py --prepare
+```
+
+Executed once for each retained versioned preparation root; v1/v2 are not resumed.
+Current private rootv3 remains resource-virgin. Parent makes no child kill or blind
+retry on timeout; preserve exact phase/pid/unknown state and stop. Existing
+Docker client behavior is not proof of daemon cancellation. Independent static
+recipe review remains required before consuming the one-build allowance.
+
+## Pre-resource log-custody hold and final v4 preparation
+
+Parent found the initial driver reused sequence001 for prepare and actual host
+calls, which would overwrite the three preparation log triplets. Independent
+review confirmed **HOLD_LOG_CUSTODY_COLLISION** and withdrew v3 execution approval
+before any mutation: [retained review](evidence/docker95-artifact-v1/independent-v3-log-hold.md).
+Original v3 root, input freeze and exact driver are retained. No log was actually
+overwritten and no build/reader allowance was consumed.
+
+Minimal driver correction uses fixed mode-specific `preparation-logs` and
+`actual-logs` directories, each create-only/fail-if-existing, with unchanged
+command cwd and process guard. Added explicit `--pull never` to reader creation.
+Preserve whole v3; use fresh v4 for this changed driver rather than silently
+rebind a frozen prepared root.
+
+Final-v4 preparation **PASS_PREPARATION_ONLY/exit0**, five read-only calls,
+zero resource mutations/readers/builds and guard[]:
+[facts](evidence/docker95-artifact-v1/preparation-v4-public.json),
+[exact prepared inputs](evidence/docker95-artifact-v1/prepared-v4-inputs.json).
+Driver SHA256 `b627b31ab70eeee2f168d9829ae4321eec9a346456f5c33f35715dab4d3e8fa4`.
+Same unchanged95 wheel/application/reader/verifier, raw95 manifest exact.
+Independent final byte review and log/second-allowance negative controls precede
+release. Repeated cheap preparation costs are retained, not called application
+tests or measured efficiency gains. Actual source14 and independent14 overlap;
+independent additional10 controls remain a separate synthetic family.
+
+## Exact V4 recipe acceptance and one-build release
+
+[Final independent delta review](evidence/docker95-artifact-v1/independent-recipe/FINAL-RECIPE-REVIEW.md):
+**ACCEPT_SCOPED_OFFLINE_IMAGE95_RECIPE** for exact b627b31a…d3e8fa4 driver.
+Five additional changed-family controls pass/0.07s/exit0/guard[]: distinct
+create-only sinks, all call-prefix routing, explicit no-pull, consumed allowance
+refusal and full public preparation/context binding. Earlier reviewer selector
+failure and corrected outputs are retained; populations overlap, not additive.
+Unchanged14 controls not repeated by the final delta review.
+
+Parent verifies accepted driver/input pins and releases **one** offline build,
+plus the two specified installed-code reader executions. User authority is the
+explicit next-step instruction, not a new permission inferred from review.
+No new human consent is needed for this scoped isolated qualification.
+Release occurs by this source/receipt commit before the following one execution:
+
+```powershell
+& 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/docker95-artifact-v1/replay.py --run-reviewed-build
+```
+
+This is not authorization for management startup, first-access token retrieval,
+any existing container/network/volume change, release publication or VPN.
+Independent installed-image evidence acceptance and exact GitHub publication
+remain necessary before a separate startup slice.

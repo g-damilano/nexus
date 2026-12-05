@@ -1,0 +1,28 @@
+﻿{
+    "status":  "ACCEPT_SCOPED_OFFLINE_IMAGE95_RECIPE",
+    "scope":  "Exact frozen V4; one offline build and two installed readers only",
+    "supersedes":  "current-verdict.json",
+    "tests":  {
+                  "passed":  5,
+                  "failed":  0,
+                  "population":  "test_v4_delta.py",
+                  "exit":  0,
+                  "blocked_events":  [
+
+                                     ],
+                  "seconds":  0.07
+              },
+    "retained_initial_reviewer_test_error":  "AST selector chose inspect list instead of create list; fixed reviewer-only selector; original 2pass1fail output retained",
+    "docker_calls":  0,
+    "private_artifact_reads":  0,
+    "management_startup_authorized":  false,
+    "hashes":  {
+                   "replay.py":  "b627b31ab70eeee2f168d9829ae4321eec9a346456f5c33f35715dab4d3e8fa4",
+                   "installed_reader.py":  "53d68d0bc20d089316a8e5186c6e5ed16f7fe2e5eeec76b0a932b0eb75db945b",
+                   "verify_installed.py":  "daedf37a3e714f8aab8a0ee82df349dca8bc27df4aa694690e2dfbfeb09dbea3",
+                   "replay-preparation-v3.py":  "3e5b177ded5cfeefd74cb07c8d2d4b1b48b98eb3999ddb274286d4ed986bb33b",
+                   "prepared-v4-inputs.json":  "9834c33916e1ed32b454f5470feea3286513dfba8c0c028a2c81f8584f629cec",
+                   "preparation-v4-public.json":  "fcab8b710c0c23780e719f23a0925f9fa322bf8875afc15c3f7679bbb61d09e0",
+                   "independent/test_v4_delta.py":  "94f05e46851cccb85f1dff809140d6feb641f6aa6ce0b349188d037f6f9fa897"
+               }
+}
