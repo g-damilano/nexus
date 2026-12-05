@@ -6,8 +6,9 @@ New preparation command derives a fresh bundle at one explicit port without
 Python/JSON editing, Docker launch, token access or source mutation. Initial
 generator13/native18 retained; independent native review confirmed a narrower
 space-alias empty-directory mutation and refuted the dot prediction. Repaired
-path cases3/native28/generator13 and actual consumer CLI3 pass; repaired independent
-source/native and final evidence acceptance pending. No normal
+path cases3/native28/generator13 and actual consumer CLI3 pass. Independent six
+targeted native cases and final driver/evidence review ACCEPT_SCOPED_PORT_RECOVERY;
+exact publication pending. No normal
 installation/protected-handoff or new application-startup acceptance.
 
 DEP-REC-H actual installed expert recovery startup:
@@ -194,7 +195,7 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete independent acceptance/publication for DEP-PORT source-free recovery,
+1. Complete exact publication for independently accepted DEP-PORT source-free recovery,
    then ordinary installation/protected handoff and coherent installed
    accessibility/security. DEP-REC-H publication is complete.
    SEC-H-HTTP, SEC-H source/installed, Docker exact

@@ -1,0 +1,110 @@
+{
+    "powershell":  "5.1.26100.9818",
+    "clr":  "4.0.30319.42000",
+    "process_bits":  64,
+    "helper_sha256":  "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "core_sha256":  "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507",
+    "witness_sha256":  "0a82187277a96b79ca9bfe2a74f2e3b7d6388dd49bc41d30aa3b244478d31a40",
+    "cases":  [
+                  {
+                      "name":  "normal-control",
+                      "source":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\normal-control\\source",
+                      "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\normal-control\\output",
+                      "alias_suffix":  "",
+                      "selected_port":  64939,
+                      "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\normal-control\\output",
+                      "lexical_child":  false,
+                      "destination_existed_before":  false,
+                      "source_child_existed_before":  false,
+                      "result":  {
+                                     "outcome":  "PREPARED",
+                                     "code":  "explicit_port_bundle_prepared",
+                                     "exit_code":  0,
+                                     "port":  64939,
+                                     "url":  "http://127.0.0.1:64939",
+                                     "launch_authorized":  false,
+                                     "health_verified":  false,
+                                     "persistence_verified":  false,
+                                     "recovery":  "Review the derived bundle, then separately approve its normal launch. Port availability is rechecked at launch."
+                                 },
+                      "destination_exists_after":  true,
+                      "source_child_exists_after":  false,
+                      "source_changed":  false,
+                      "image_control":  null
+                  },
+                  {
+                      "name":  "trailing-dot",
+                      "source":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-dot\\source",
+                      "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-dot\\source.\\derived",
+                      "alias_suffix":  ".",
+                      "selected_port":  64940,
+                      "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-dot\\source\\derived",
+                      "lexical_child":  false,
+                      "destination_existed_before":  false,
+                      "source_child_existed_before":  false,
+                      "result":  {
+                                     "outcome":  "BLOCKED",
+                                     "code":  "port_path_rejected",
+                                     "exit_code":  1,
+                                     "launch_authorized":  false,
+                                     "health_verified":  false,
+                                     "persistence_verified":  false,
+                                     "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+                                 },
+                      "destination_exists_after":  false,
+                      "source_child_exists_after":  false,
+                      "source_changed":  false,
+                      "image_control":  null
+                  },
+                  {
+                      "name":  "trailing-space",
+                      "source":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-space\\source",
+                      "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-space\\source \\derived",
+                      "alias_suffix":  " ",
+                      "selected_port":  64941,
+                      "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-space\\source \\derived",
+                      "lexical_child":  false,
+                      "destination_existed_before":  false,
+                      "source_child_existed_before":  false,
+                      "result":  {
+                                     "outcome":  "BLOCKED",
+                                     "code":  "port_path_rejected",
+                                     "exit_code":  1,
+                                     "launch_authorized":  false,
+                                     "health_verified":  false,
+                                     "persistence_verified":  false,
+                                     "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+                                 },
+                      "destination_exists_after":  false,
+                      "source_child_exists_after":  false,
+                      "source_changed":  false,
+                      "image_control":  null
+                  }
+              ],
+    "reservations":  [
+                         {
+                             "address":  "127.0.0.1",
+                             "requested_port":  0,
+                             "selected_port":  64939,
+                             "stopped":  true
+                         },
+                         {
+                             "address":  "127.0.0.1",
+                             "requested_port":  0,
+                             "selected_port":  64940,
+                             "stopped":  true
+                         },
+                         {
+                             "address":  "127.0.0.1",
+                             "requested_port":  0,
+                             "selected_port":  64941,
+                             "stopped":  true
+                         }
+                     ],
+    "all_owned_reservations_stopped":  true,
+    "forbidden_commands":  [
+
+                           ],
+    "isolation":  "Process-local guards and fixed source paths, not OS sandbox or OS-wide proof",
+    "failure":  null
+}

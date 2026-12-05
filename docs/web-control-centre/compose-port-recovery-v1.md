@@ -179,3 +179,69 @@ defect. Full-tree rather than file-only nonmutation is required for this family.
 Costs/active/wait/tokens/provider/compute UNKNOWN, no measured efficiency claim.
 This closes neither normal installation/protected first access overall nor
 publisher trust, full UX/security/accessibility, native methodology or live service.
+
+Acceptance mapping: contributes only the occupied-port preparation/recovery seam
+of Stage08/H02. **H01 and full H02 stay NOT_RUN** in the acceptance register;
+neither actual install-to-first-access nor the complete recovery/update matrix
+was exercised. INV08/INV10 receive bounded no-token/no-overwrite/state-preservation
+evidence, not complete platform/security assurance. No graphical UI or visual
+grammar changed; no render, accessibility or human usability acceptance inferred.
+Current local-candidate path support is deliberately bounded to local-drive ASCII
+names, no UNC/extended/ADS/linked/parent-traversal or noncanonical device/alias paths.
+Broader ordinary-host path support remains unqualified. Hash checks are not a
+hostile-local-writer or publisher trust boundary; core dot-sourcing is reopened
+after its checked read, so no universal filesystem-race claim is made.
+
+Consumer operation from the preserved original local bundle:
+
+```powershell
+powershell.exe -NoProfile -File .\Prepare-NexusComposePortCandidate.ps1 -Port 18842 -OutputDirectory G:\NexusCandidates\chosen-port
+```
+
+The parent directory must exist and the destination must not. Review the new
+bundle before separately invoking its normal launch/consent flow. Derived bundles
+cannot themselves be re-derived; return to the preserved original for another
+explicit choice. Preparation does not inspect whether an earlier launch created
+resources: if that outcome is uncertain, retain its evidence/resources for exact
+owned review. Same resource names are preserved, and normal launch still refuses
+adoption. This command is not permission to retry an uncertain installation.
+
+## Independent acceptance and disposition
+
+[Repaired source/native and evidence review](evidence/compose-port-independent-repaired-v1/REVIEW.md):
+**ACCEPT_SCOPED_PORT_RECOVERY**, exact helper2d3f172e....
+Review raw SHA256 `2c5febdd278cc1f8b6f3703aa4b410cbf321d45a4b629931a1b5742373cae489`;
+independent results/custody SHA256
+`d0f82a24ba7f6fa5fcde26405409f204d4f43d16655e814ee105ce18dab05a6b`.
+Twenty-two public packet payloads imported exactly with hash manifest; parent
+cross-checked eight source and four producer-evidence pins before integration.
+
+Independent native **six observed cases**: original normal/dot/space cases first,
+R2 with new explicit PREPARED/image-preserved/full-field/source-nonmutation oracle,
+then source trailing-space and reserved-device-extension heldouts. All pass;
+raw core still rejects the outside image, so its gate is not widened. Owned
+reservations stopped; no forbidden command reached under declared process-local
+breakpoints. Original script bindings/known R2 scope omission remain explicit,
+not an unchanged full-script pass. Parent's native28/generator13/actual CLI3 were
+independently driver/evidence-reviewed, **not independently replayed**. Wheel,
+private stdout/stderr and package-source nonchange remain producer-attributed.
+
+New capacity: the existing source-free consumer can now choose a different
+management port and produce a coherent fresh bundle without Python/JSON editing,
+with source nonmutation, explicit consent and partial-output refusal qualified.
+No new application artifact or generic install/security framework. Source/test/
+recipe inputs are pinned at parent freeze5e9b54da; independent acceptance binds
+exact byte hashes rather than an independently inspected Git commit.
+
+G06/G08/G09/G10: bounded consumer preparation/entry and affected regression only.
+G07/G13–G15, normal install/protected first access H01/full H02, full integrated
+accessibility/security, publisher identity/acquisition/trust, native G00/full G17,
+human and live-service gates remain open. G12 cost UNKNOWN. G16 is pending exact
+owner/feature readback and README-only default-branch discovery. No runtime merge,
+release, Docker launch or live VPN operation.
+
+Next frontier is actual ordinary installation/protected first access and coherent
+installed accessibility/security at their independent prerequisites. A future
+alternate-port Docker startup must use fresh separately qualified resources;
+these preparation checks are not that runtime journey and do not authorize
+retained-instance adoption or bypass held desktop/viewer paths.

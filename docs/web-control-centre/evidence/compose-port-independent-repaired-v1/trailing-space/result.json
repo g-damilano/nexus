@@ -1,0 +1,24 @@
+{
+    "name":  "trailing-space",
+    "source":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-space\\source",
+    "destination":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-space\\source \\derived",
+    "alias_suffix":  " ",
+    "selected_port":  64941,
+    "fullpath":  "G:\\NexusQualification\\compose-port-independent-native-v1-repaired-independent\\trailing-space\\source \\derived",
+    "lexical_child":  false,
+    "destination_existed_before":  false,
+    "source_child_existed_before":  false,
+    "result":  {
+                   "outcome":  "BLOCKED",
+                   "code":  "port_path_rejected",
+                   "exit_code":  1,
+                   "launch_authorized":  false,
+                   "health_verified":  false,
+                   "persistence_verified":  false,
+                   "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+               },
+    "destination_exists_after":  false,
+    "source_child_exists_after":  false,
+    "source_changed":  false,
+    "image_control":  null
+}

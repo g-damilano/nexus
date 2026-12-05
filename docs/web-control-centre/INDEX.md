@@ -3,7 +3,8 @@
 **DEP-PORT source-free explicit port-conflict recovery:**
 [consumer adapter, retained native defect and repaired qualification](compose-port-recovery-v1.md).
 Producer repaired native28/generator13 and actual consumer CLI3 pass; independent
-repair/evidence review pending. One ordinary-installation recovery obligation,
+native six cases and final driver/evidence accepted, exact publication pending.
+One ordinary-installation recovery obligation,
 not protected first access or complete installation.
 
 **DEP-REC-H actual installed recovery startup:**

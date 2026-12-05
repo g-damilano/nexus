@@ -1,0 +1,67 @@
+{
+    "status":  "PASS_SCOPED",
+    "helper_sha256":  "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "original_r2_sha256":  "ed7a6df5d15364b486fdce1450eca2476df9435eda03c31c8d14a7651074d083",
+    "bindings":  "exactly one input-bundle replacement and one candidate helper-pin replacement; Root parameter relocation",
+    "original_scope_bug_harness_rerun":  false,
+    "new_oracle":  "PREPARED, actual image preserved, original tree unchanged, raw core still rejects outside image",
+    "r2_prepared":  true,
+    "actual_image_preserved":  true,
+    "source_unchanged":  true,
+    "raw_core_image_gate_preserved":  true,
+    "protected_compose_and_manifest_fields_exact":  true,
+    "copied_script_and_readme_bytes_exact":  true,
+    "heldout_source_trailing_space":  {
+                                          "outcome":  "BLOCKED",
+                                          "code":  "port_path_rejected",
+                                          "exit_code":  1,
+                                          "launch_authorized":  false,
+                                          "health_verified":  false,
+                                          "persistence_verified":  false,
+                                          "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+                                      },
+    "heldout_reserved_device_extension":  {
+                                              "outcome":  "BLOCKED",
+                                              "code":  "port_path_rejected",
+                                              "exit_code":  1,
+                                              "launch_authorized":  false,
+                                              "health_verified":  false,
+                                              "persistence_verified":  false,
+                                              "recovery":  "Preserve the original and any partial output. Choose one explicit available port and a fresh disjoint destination; no resource was launched or adopted."
+                                          },
+    "heldout_source_tree_unchanged":  true,
+    "owned_reservation_stopped":  true,
+    "forbidden_commands":  [
+
+                           ],
+    "source_hashes":  {
+                          "scripts/Prepare-NexusComposePortCandidate.ps1":  "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+                          "scripts/Start-NexusComposeCandidate.ps1":  "5a2aeb002431374c200265570283633349607b2b0796997e14d4a96bc3a06f30",
+                          "scripts/Start-NexusManagementCandidate.ps1":  "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507",
+                          "scripts/management_compose_bundle.py":  "80d2bcb1c693609f2a2352f7625f67bdf173f357c40e1b8d717800d57381f560",
+                          "tests/test_management_compose_bundle.py":  "33a25d8d8c01f08ca7a89b6a808347d96864ec8158c62c169eb1c01074714c97",
+                          "tests/compose_port_recovery_native_v1.ps1":  "61c7725cfc8bae07881506409b93b8dd244b30a9cc2b0c5e8c4f408850387c86",
+                          "tests/compose_port_witness_replay_v1.ps1":  "e9445ea240adef1838b3188cff85ae3d6ae2685e27bd5501c435bc6742bf1191",
+                          "tests/compose_port_cli_replay_v1.py":  "92d2270e5b765c65e846e4b121eebc158d633f8ba083a2b3f606fd49ea9cd0cd"
+                      },
+    "input_bundle_hashes":  {
+                                "candidate.json":  "1c56938c5c28e96119d14cfcbc4720b36cbef225d8015cb947287af36cb8f17e",
+                                "compose.json":  "9993f817a12e2de6d0e16b0d4b1b24f65e0b95b0775200b838fa2217d2800bae",
+                                "Prepare-NexusComposePortCandidate.ps1":  "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+                                "README.txt":  "e51104f37d794344775a439888c3ec247d88f9233ea37f5a6b5f01d981a7d902",
+                                "Start-NexusComposeCandidate.ps1":  "5a2aeb002431374c200265570283633349607b2b0796997e14d4a96bc3a06f30",
+                                "Start-NexusManagementCandidate.ps1":  "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507"
+                            },
+    "evidence_hashes":  {
+                            "repaired-path-regression.json":  "881bf68a037844bc5bbbda84bcedc99c96ff5cfa41e0da5b1fe0461c3ac60be8",
+                            "native-repaired-before-tree-control.json":  "63bffbc7cc2b0be6ccacc498ec0ece2c57bc57d3294ebebc0904653ddc3253a7",
+                            "native-final-results.json":  "27910311942d90307c2f2d6bd06271cfedcf2eecbe6a6a06b9750f4ed03b4847",
+                            "cli-public-results.json":  "9071054cd79fed6d43683602d520f48ebe0e81c2aa75db7d22d00779cafa1ebe"
+                        },
+    "parent_custody_sha256":  "885d235fd8b58dc1b0d94a61b8291393e2b4bee28fdb609232c47e4e75424092",
+    "driver_sha256":  "b09759ee82cb0e9840e196e67fad0a20150c02ce715da9660ccda95b056aedc9",
+    "adapted_r2_sha256":  "f89579e2dea7b79a98ec3d0909391288e0e6ab4d19152ceb3450bbbeb5ca2db3",
+    "powershell":  "5.1.26100.9818",
+    "clr":  "4.0.30319.42000",
+    "scope":  "Independent targeted preparation only; parent full native/generator/CLI results producer-attributed, not rerun; no OS-wide proof"
+}
