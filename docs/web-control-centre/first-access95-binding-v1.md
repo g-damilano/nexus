@@ -108,3 +108,16 @@ G12 actual active/wait/tokens/provider/compute UNKNOWN; no measured-efficiency
 claim. Normal installation, actual95 authenticated capsule issuance/private IO,
 desktop/viewer, native/full G00/G17, security/accessibility/human/live-service and
 whole-product acceptance stay open.
+
+## Final independent evidence acceptance
+
+[Final review](evidence/first-access95-binding-v1/independent-source/FINAL-REVIEW.md)
+**ACCEPT_SCOPED_FIRST_ACCESS95_EVIDENCE** at
+aaa9fbefc90cbbaea580ac76501b3fa6b5dfbdb6. Exact public hashes, source/metadata
+copies, scope disclosures and negative-only CLI driver reconcile.
+Review SHA256 `0cdb3e17902e5768ff7487e8d5d179553034f7681abdbb7fd5be9b1622df6305`.
+No independent actual-CLI replay, private read or positive installed attestation/
+desktop execution is inferred. Source compatibility/refusal evidence is accepted;
+G16 still requires exact source/owner readback and README-only main discovery.
+All positive-execution and broader gates above remain; no new authority follows
+from publishing the image option.

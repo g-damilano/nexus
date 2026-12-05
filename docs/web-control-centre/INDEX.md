@@ -1,10 +1,17 @@
 # Recoverable development index
 
+**FA-IMG95 explicit current-image creator/attestation compatibility:**
+[25 source/23 synthetic MAC-schema cases and3 real early refusals](first-access95-binding-v1.md).
+Old default preserved; no positive creator/Docker/desktop/token operation.
+Independent final evidence accepted; exact publication pending; current95
+installed handoff remains held.
+
 **DEP-CHECK source-free prerequisite review and shared-launch qualification:**
 [fixed phase guidance, real CLI cases and fresh health-only journey](installation-preflight-v1.md).
 No authority/reservation from readiness; no token/desktop/browser/VPN. Three CLI
 outcomes and two HTTP assertions pass, final stopped. Independent final evidence
-accepted (78 public consistency checks); exact publication pending.
+accepted (78 public consistency checks); published1fb379e7/44 exact blobs/
+README-only main6872ee17.
 Ordinary installation/protected handoff still open.
 
 **DEP-START95 exact current image binding and fresh management PASS_SCOPED:**

@@ -205,3 +205,12 @@ security/accessibility/live-service acceptance or measured cost savings. Exact
 feature/owner readback and README-only main discovery remain to finish G16.
 Subsequent installation work must preserve the held desktop/viewer gates rather
 than use this headless check as alternate protected-token or GUI authority.
+
+## Verified publication and next protected-access integration
+
+Feature/integration1fb379e7e5068088b7871b352fa2b9da31883fbd,
+owner0507918f2002ef6eae25580eaa77e036f6b50ca5:44 exact GitHub blobs verified.
+Main6872ee1784fb1c0fc7010e74f12acaee27af9d97 changes README only.
+[FA-IMG95](first-access95-binding-v1.md) extends the existing creator's explicit
+image selection and authentic attestation-schema compatibility; it grants no
+desktop/private-reader or positive installed first-access release.
