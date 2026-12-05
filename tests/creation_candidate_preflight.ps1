@@ -6,6 +6,9 @@ if($Root -notmatch '^G:\\' -or (Test-Path -LiteralPath $Root)){throw 'fresh_g_te
 [void](New-Item -ItemType Directory -Path $Root)
 Add-Type -Path (Join-Path $Bundle 'CreationNative.cs') -ReferencedAssemblies System.Web.Extensions
 $original=[IO.File]::ReadAllText((Join-Path $Bundle 'CreationChecks.ps1'))
+if(-not $original.Contains(".DriveFormat -ceq 'NTFS'")){throw 'ntfs_gate_missing'}
+$bufferAt=$original.IndexOf('$script:NexusEventBuffer=')
+if($bufferAt -lt 0 -or $bufferAt -gt $original.IndexOf("if("+'$creationRequest.Stage'+" -ceq 'PREFLIGHT')")){throw 'cold_verifier_buffer_missing'}
 $marker=". (Join-Path `$PSScriptRoot 'Manage-NexusManagementCandidate.ps1')"
 if(($original.Split(@($marker),[StringSplitOptions]::None)).Count -ne 2){throw 'preflight_seam_not_unique'}
 $mocks=@'
@@ -35,7 +38,10 @@ function Invoke-NexusCheckedDocker {
    return '"npipe:////./pipe/synthetic-only"'
   }
   'version' {return '{"Os":"linux","Arch":"amd64"}'}
-  'image' {return '{"Id":"sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f","Os":"linux","Architecture":"amd64","Config":{"User":"10001:10001","Entrypoint":["nexus-management"],"WorkingDir":"/var/lib/nexus"}}'}
+   'image' {
+    $script:Facts.image_seen=$Arguments[2]
+    return (@{Id=$Arguments[2];Os='linux';Architecture='amd64';Config=@{User='10001:10001';Entrypoint=@('nexus-management');WorkingDir='/var/lib/nexus'}}|ConvertTo-Json -Compress)
+   }
   default {$script:Facts.denied_calls++;throw 'unexpected_mock_query'}
  }
 }
@@ -56,7 +62,7 @@ function Test-NexusLoopbackPort {
 }
 '@
 $records=New-Object Collections.Generic.List[object]
-foreach($mode in @('nominal','dependency','storage','context','existing','occupied')){
+foreach($mode in @('nominal','dependency','storage','context','existing','occupied','current95','invalid_subnet')){
     $fixture=Join-Path $Root $mode;[void](New-Item -ItemType Directory -Path $fixture)
     $factsPath=Join-Path $fixture 'facts.json'
     $body=$original.Replace($marker,($marker+"`n"+$mocks))
@@ -64,12 +70,12 @@ foreach($mode in @('nominal','dependency','storage','context','existing','occupi
     # original Git bytes, never this generated test wrapper.
     $body=$body.Replace('$PSScriptRoot',("'"+$Bundle.Replace("'","''")+"'"))
     $wrapper=@'
-param($Stage,$InstanceRoot,$InstanceName,$Port)
+param($Stage,$InstanceRoot,$InstanceName,$Port,$ImageId,$NetworkSubnet='')
 $ErrorActionPreference='Stop'
 $script:MockMode='MODE'
 $script:Facts=[ordered]@{storage_checks=0;mock_checked_queries=0;mock_name_inspections=0;mock_port_checks=0;denied_calls=0;actual_state_calls=0;actual_socket_calls=0}
 $body=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'body.ps1'))
-try {& ([scriptblock]::Create($body)) -Stage $Stage -InstanceRoot $InstanceRoot -InstanceName $InstanceName -Port $Port}
+try {& ([scriptblock]::Create($body)) -Stage $Stage -InstanceRoot $InstanceRoot -InstanceName $InstanceName -Port $Port -ImageId $ImageId -NetworkSubnet $NetworkSubnet}
 finally {$script:Facts|ConvertTo-Json -Compress|Set-Content -LiteralPath (Join-Path $PSScriptRoot 'facts.json')}
 '@
     [IO.File]::WriteAllText((Join-Path $fixture 'body.ps1'),$body,[Text.UTF8Encoding]::new($false))
@@ -81,14 +87,20 @@ Get-ChildItem -LiteralPath $Root -Filter '*.ps1' -File -Recurse|ForEach-Object {
     $hashes[$_.FullName.Substring($Root.Length+1)]=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()
 }
 $hashes|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $Root 'generated-before.json')
-foreach($mode in @('nominal','dependency','storage','context','existing','occupied')){
+foreach($mode in @('nominal','dependency','storage','context','existing','occupied','current95','invalid_subnet')){
     $fixture=Join-Path $Root $mode
-    $job=[NexusCreationV1.Child]::Preflight($fixture,(Join-Path $Root ('fresh-'+$mode)),('nexus-'+('a'*32)),25433)
+    if($mode -in @('current95','invalid_subnet')){
+        $subnet=if($mode -eq 'current95'){'10.254.253.80/28'}else{'8.8.8.0/28'}
+        $job=[NexusCreationV1.Child]::Preflight($fixture,(Join-Path $Root ('fresh-'+$mode)),('nexus-'+('a'*32)),25433,
+            'sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14',$subnet)
+    }else{
+        $job=[NexusCreationV1.Child]::Preflight($fixture,(Join-Path $Root ('fresh-'+$mode)),('nexus-'+('a'*32)),25433)
+    }
     $watch=[Diagnostics.Stopwatch]::StartNew()
     while(-not $job.Terminal -and $watch.ElapsedMilliseconds -lt 15000){Start-Sleep -Milliseconds 10}
     if(-not $job.Terminal){throw 'preflight_fixture_not_terminal'}
     $job.Evaluate()
-    $expected=if($mode -eq 'nominal'){'PREFLIGHT_READY'}else{'UNKNOWN'}
+    $expected=if($mode -in @('nominal','current95')){'PREFLIGHT_READY'}else{'UNKNOWN'}
     if($job.Outcome -cne $expected -or -not $job.Release()){throw 'preflight_mock_oracle_failed'}
     $facts=Get-Content -LiteralPath (Join-Path $fixture 'facts.json') -Raw|ConvertFrom-Json
     if($facts.denied_calls -ne 0 -or $facts.actual_state_calls -ne 0 -or $facts.actual_socket_calls -ne 0){throw 'unexpected_preflight_call'}
@@ -96,6 +108,8 @@ foreach($mode in @('nominal','dependency','storage','context','existing','occupi
         throw 'nominal_query_population_wrong'
     }
     if($mode -eq 'dependency' -and $facts.storage_checks -ne 0){throw 'dependency_not_blocking'}
+    if($mode -eq 'current95' -and $facts.image_seen -cne 'sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14'){throw 'selected_image_lost'}
+    if($mode -eq 'invalid_subnet' -and ($facts.storage_checks -ne 0 -or $facts.mock_checked_queries -ne 0)){throw 'invalid_subnet_reached_prerequisites'}
     $records.Add(@{case=$mode;pass=$true;fixed_outcome=$expected;facts=$facts})
 }
 foreach($entry in $hashes.GetEnumerator()){

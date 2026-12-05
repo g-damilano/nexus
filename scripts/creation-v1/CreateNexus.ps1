@@ -5,6 +5,7 @@ $ErrorActionPreference='Stop'
 
 function Show-CreationCandidate {
     Initialize-Creation
+    $currentImageId=$script:CreationCurrentImage
     $form=$null;$timer=$null
     $state=[pscustomobject]@{Job=$null;InputData=$null;Stage='EDIT';Committed=$false;Attempts=0
         CloseRequested=$false;Uncertain=$false}
@@ -24,7 +25,7 @@ function Show-CreationCandidate {
         $layout.Controls.Add($mark)
         foreach($text in @('Create a new local Nexus candidate',
             'Windows x64 / existing Docker Desktop Linux-amd64 / G: NTFS only. Local Git-byte custody, not signed publisher authentication. No infrastructure installation or start.',
-            'PIN033 (old stage02 UI). Management is loopback-only. Persistent app state stays in a new Docker named volume on the existing G:-backed Docker store. The folder below holds bundle and private evidence, not a selectable Docker storage backend.')){
+            'Management is loopback-only. Persistent app state stays in a new Docker named volume on the existing G:-backed Docker store. The folder below holds bundle and private evidence, not a selectable Docker storage backend. Legacy033 remains the default; Advanced offers the qualified current95 candidate and explicit network allocation.')){
             $label=New-Object Windows.Forms.Label
             $label.Text=$text;$label.AutoSize=$true;$label.MaximumSize=New-Object Drawing.Size(650,0)
             $layout.Controls.Add($label)
@@ -39,6 +40,27 @@ function Show-CreationCandidate {
             $layout.Controls.Add($field);$fields[$pair[0]]=$field
         }
         $fields.Label.Text='My Nexus'
+        $advanced=New-Object Windows.Forms.CheckBox
+        $advanced.Name='Advanced';$advanced.Text='Advanced candidate image and network'
+        $advanced.AccessibleName=$advanced.Text;$advanced.AutoSize=$true
+        $advanced.MinimumSize=New-Object Drawing.Size(0,44);$layout.Controls.Add($advanced)
+        $options=New-Object Windows.Forms.FlowLayoutPanel
+        $options.FlowDirection='TopDown';$options.WrapContents=$false;$options.AutoSize=$true
+        $options.Visible=$false;$options.Width=650;$layout.Controls.Add($options)
+        $current=New-Object Windows.Forms.CheckBox
+        $current.Name='CurrentImage';$current.Text='Use qualified current95 instead of legacy033'
+        $current.AccessibleName=$current.Text;$current.AutoSize=$true
+        $current.MinimumSize=New-Object Drawing.Size(0,44);$options.Controls.Add($current)
+        $networkLabel=New-Object Windows.Forms.Label
+        $networkLabel.AutoSize=$true;$networkLabel.MaximumSize=New-Object Drawing.Size(600,0)
+        $networkLabel.Text='Optional private IPv4 /28 network (blank keeps Docker default allocation). Choose an unused aligned subnet; Check validates the format, not a reservation.'
+        $options.Controls.Add($networkLabel)
+        $fields.NetworkSubnet=New-Object Windows.Forms.TextBox
+        $fields.NetworkSubnet.Name='NetworkSubnet';$fields.NetworkSubnet.Width=600
+        $fields.NetworkSubnet.MaxLength=18;$fields.NetworkSubnet.MinimumSize=New-Object Drawing.Size(0,44)
+        $fields.NetworkSubnet.AccessibleName='Optional private IPv4 /28 network'
+        $options.Controls.Add($fields.NetworkSubnet)
+        $advanced.Add_CheckedChanged({$options.Visible=$advanced.Checked}.GetNewClosure())
         $review=New-Object Windows.Forms.Label
         $review.AutoSize=$true;$review.MaximumSize=New-Object Drawing.Size(650,0)
         $review.Name='Review';$review.Text='Enter a fresh folder and unused port. No instance creation requested.'
@@ -66,6 +88,7 @@ function Show-CreationCandidate {
         $form.Add_Resize({
             $width=[Math]::Max(380,$form.ClientSize.Width-64)
             foreach($c in $layout.Controls){if($c -ne $mark){$c.Width=$width;$c.MaximumSize=New-Object Drawing.Size($width,0)}}
+            foreach($c in $options.Controls){$c.Width=$width-8;$c.MaximumSize=New-Object Drawing.Size(($width-8),0)}
         }.GetNewClosure())
         $unknown={
             $state.Uncertain=$true;$buttons.Check.Enabled=$false;$buttons.Create.Enabled=$false;$buttons.Handoff.Enabled=$false
@@ -74,8 +97,9 @@ function Show-CreationCandidate {
         $buttons.Check.Add_Click({
             if($state.Job -or $state.Committed){return}
             try{
-                $state.InputData=Get-CreationInput $fields.Label.Text $fields.Root.Text $fields.Port.Text
+                $state.InputData=Get-CreationInput $fields.Label.Text $fields.Root.Text $fields.Port.Text $current.Checked $fields.NetworkSubnet.Text
                 foreach($f in $fields.Values){$f.ReadOnly=$true}
+                $current.Enabled=$false;$advanced.Enabled=$false
                 $buttons.Check.Enabled=$false;$state.Stage='PREFLIGHT'
                 $status.Text='Checking fixed local prerequisites. No instance creation requested.'
                 $state.Job=Start-CreationChild $state.InputData 'PREFLIGHT'
@@ -135,7 +159,9 @@ function Show-CreationCandidate {
                         if(-not $verified){& $unknown;return}
                         $state.Stage='READY';$consent.Enabled=$true
                         $d=$state.InputData
-                        $review.Text="Review: $($d.Label); folder $($d.Root); URL http://127.0.0.1:$($d.Port). New resources: $($d.Name)-management / -state / -network. Owned by this new local attempt. No auto-start policy, deletion, adoption or infrastructure start."
+                        $imageName=if($d.ImageId -ceq $currentImageId){'current95'}else{'legacy033'}
+                        $networkName=if($d.NetworkSubnet){$d.NetworkSubnet}else{'Docker default allocation'}
+                        $review.Text="Review: $($d.Label); folder $($d.Root); URL http://127.0.0.1:$($d.Port); image $imageName; network $networkName. New resources: $($d.Name)-management / -state / -network. Owned by this new local attempt. No auto-start policy, deletion, adoption or infrastructure start."
                         $status.Text='Prerequisites observed. Core rechecks at creation; readiness does not reserve the port or names. Explicit approval required.'
                         [void]$consent.Focus()
                     }

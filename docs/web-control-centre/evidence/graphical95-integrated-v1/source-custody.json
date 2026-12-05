@@ -1,0 +1,156 @@
+{
+  "artifacts": [
+    {
+      "base": "d17a85dbbb3830c96f2b1d17d8ab43769eb6f95a",
+      "directory": "G:\\NexusQualification\\graphical95-integrated-v1\\baseline-package\\Create Nexus",
+      "archive": "G:\\NexusQualification\\graphical95-integrated-v1\\baseline-package\\Create Nexus source.zip",
+      "zip_sha256": "63686880a0c5342284a022879c1aa8296658cb11d45561674dadee338528344b",
+      "manifest_sha256": "affa9fc697d9cd0e8508728e04bcaba5675e0a61c271d1a44cb157effaffa939",
+      "artifact": "baseline-package",
+      "changed_since_previous": {}
+    },
+    {
+      "base": "d17a85dbbb3830c96f2b1d17d8ab43769eb6f95a",
+      "directory": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package\\Create Nexus",
+      "archive": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package\\Create Nexus source.zip",
+      "zip_sha256": "dae0182ac14f5d9a9f5469e81e2cd7b18e38836d7176cc9dadbf8b99ca36a7f2",
+      "manifest_sha256": "40c8e32bd4a1b8be2084b470b9b54f06082b73abf4673760e1fd5c30ee6bf0df",
+      "artifact": "candidate-package",
+      "changed_since_previous": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "7bab329c629b8679d598c04ba4aaf857be7f94e2",
+          "sha256": "3a976c2a6b8951f6ba751a3d3ed47894d5bf4765d31b0ad3e35fba4d6adb24c3"
+        },
+        "CreationLibrary.ps1": {
+          "path": "scripts/creation-v1/CreationLibrary.ps1",
+          "blob": "56c2651518e85520eecd0bd0febd53d423819b03",
+          "sha256": "c771208cf31e1f157a64055121c263c9b38de166c9f6ccd5c3fcc255316bc8b1"
+        },
+        "CreationNative.cs": {
+          "path": "scripts/creation-v1/CreationNative.cs",
+          "blob": "e612ca09a9df799b3fed54e779838caf4e8be580",
+          "sha256": "1acddfd4172ab8596dd1e968afb53a11262bc90828f79d10a00deab6961725fd"
+        },
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "a535ffda2cb32e6057725685199eb42a5edd379d",
+          "sha256": "527d97d7d039ab85866a715d45a52c26700ac5f2b3d56e62b7bd2583d403fa94"
+        }
+      }
+    },
+    {
+      "base": "d17a85dbbb3830c96f2b1d17d8ab43769eb6f95a",
+      "directory": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package-v2\\Create Nexus",
+      "archive": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package-v2\\Create Nexus source.zip",
+      "zip_sha256": "22b6f9ceea6085588ad847644a30bfc819a838a3a82f9af4af2495789e5522a7",
+      "manifest_sha256": "7d6a0ba8c02faea9f2241e3a9fffde26c06bda0c7eb85c9f63d24b202445429a",
+      "artifact": "candidate-package-v2",
+      "changed_since_previous": {
+        "CreateNexus.ps1": {
+          "path": "scripts/creation-v1/CreateNexus.ps1",
+          "blob": "dfe854965e47015337252da2630da1e8f2e5818b",
+          "sha256": "08a1b27135f8ae9995d372910f3168511c1b87258294a4b4aa77edebf11056d1"
+        }
+      }
+    },
+    {
+      "base": "d17a85dbbb3830c96f2b1d17d8ab43769eb6f95a",
+      "directory": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package-v3\\Create Nexus",
+      "archive": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package-v3\\Create Nexus source.zip",
+      "zip_sha256": "71a39cca6428e1fc660d395f29d035a2e9e429088938723606328d6d24266d3c",
+      "manifest_sha256": "f72e046913d88bf12a37efd1092b986fa538e54ce38d8ccd4715522c292eb2aa",
+      "artifact": "candidate-package-v3",
+      "changed_since_previous": {
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "d5f394876ccd11dc5d2033fc7d62f5cf7eb67de1",
+          "sha256": "562a3c1b1b344b0e811dd2704fd62a8e0e87f203656c52caf0717be4b7adc931"
+        }
+      }
+    },
+    {
+      "base": "d17a85dbbb3830c96f2b1d17d8ab43769eb6f95a",
+      "directory": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package-v4\\Create Nexus",
+      "archive": "G:\\NexusQualification\\graphical95-integrated-v1\\candidate-package-v4\\Create Nexus source.zip",
+      "zip_sha256": "02e80f45e02a4725fd1d19800903ccb08f7f16f8a44bd2720e1702e70dbf75b0",
+      "manifest_sha256": "1f6c8efba0c6bfa63c66730c6be099f1965e2b36ac024df1332fe862d8b1b949",
+      "artifact": "candidate-package-v4",
+      "changed_since_previous": {
+        "CreationChecks.ps1": {
+          "path": "scripts/creation-v1/CreationChecks.ps1",
+          "blob": "0f682c411a96d5ce481fa65b24d30bd3001f916f",
+          "sha256": "2854ca3818e9ab926ef9bf534bf6a5b3dee434ae36928520fc6a748f521f2b5d"
+        }
+      }
+    }
+  ],
+  "final_source13": {
+    "CreateNexus.ps1": {
+      "path": "scripts/creation-v1/CreateNexus.ps1",
+      "blob": "dfe854965e47015337252da2630da1e8f2e5818b",
+      "sha256": "08a1b27135f8ae9995d372910f3168511c1b87258294a4b4aa77edebf11056d1"
+    },
+    "CreationLibrary.ps1": {
+      "path": "scripts/creation-v1/CreationLibrary.ps1",
+      "blob": "56c2651518e85520eecd0bd0febd53d423819b03",
+      "sha256": "c771208cf31e1f157a64055121c263c9b38de166c9f6ccd5c3fcc255316bc8b1"
+    },
+    "CreationNative.cs": {
+      "path": "scripts/creation-v1/CreationNative.cs",
+      "blob": "e612ca09a9df799b3fed54e779838caf4e8be580",
+      "sha256": "1acddfd4172ab8596dd1e968afb53a11262bc90828f79d10a00deab6961725fd"
+    },
+    "CreationChecks.ps1": {
+      "path": "scripts/creation-v1/CreationChecks.ps1",
+      "blob": "0f682c411a96d5ce481fa65b24d30bd3001f916f",
+      "sha256": "2854ca3818e9ab926ef9bf534bf6a5b3dee434ae36928520fc6a748f521f2b5d"
+    },
+    "LaunchCreate.vbs": {
+      "path": "scripts/creation-v1/LaunchCreate.vbs",
+      "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+      "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+    },
+    "FirstAccess.ps1": {
+      "path": "scripts/first-access-v1/FirstAccess.ps1",
+      "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+      "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+    },
+    "NativeFirstAccess.cs": {
+      "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+      "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+      "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+    },
+    "New-FirstAccessCandidate.ps1": {
+      "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+      "blob": "e4a29bbb0fa78ac9864620a0095a1ebe64da0155",
+      "sha256": "f56b80969e529bc1db84076f8fd657bf6f3c3b85a40f5549e804dbb706b50a9b"
+    },
+    "LaunchFirstAccess.vbs": {
+      "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+      "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+      "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+    },
+    "Manage-NexusManagementCandidate.ps1": {
+      "path": "scripts/Manage-NexusManagementCandidate.ps1",
+      "blob": "e0dbf56f6ed7d68e547c280fd2b2e62396a7b697",
+      "sha256": "41b66428c8964fc3f20e3b9d745e163cf836bc1e9dccf5d2eb37c5aa851cc095"
+    },
+    "Start-NexusManagementCandidate.ps1": {
+      "path": "scripts/Start-NexusManagementCandidate.ps1",
+      "blob": "db347f15aff6ab0b4a354213acb422333ff84f56",
+      "sha256": "254c8f29e28058300a6336abc0ffa3abfa0b8f829d78a382c0fd99e14fe27e03"
+    },
+    "tokens.css": {
+      "path": "docs/web-control-centre/design-system/tokens.css",
+      "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "nexus-mark.svg": {
+      "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+      "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+    }
+  },
+  "scope": "Base source recoverable from exact Git base; staged deltas identified per artifact. Full original manifests and ZIPs retained in the named frozen G: packages; unchanged histories not copied."
+}

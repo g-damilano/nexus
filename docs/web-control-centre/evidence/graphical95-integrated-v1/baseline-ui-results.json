@@ -1,0 +1,34 @@
+{
+  "broad_gui_custody_fault_matrix": "HELD_FOR_INDEPENDENT_REVIEW",
+  "actual_docker_calls": 0,
+  "outcome": "PASS_SCOPED_EARLY_ONLY",
+  "production_preflight_creation_handoff": "NOT_RUN",
+  "token_browser_clipboard_calls": 0,
+  "results": [
+    {
+      "negative_controls": 5,
+      "case": "input",
+      "pass": true
+    },
+    {
+      "pass": true,
+      "case": "manifest_mismatch"
+    },
+    {
+      "case": "native_valid_and_dual_pipe_overflow_negative",
+      "pass": true,
+      "actual_owned_fixture_children": 2
+    },
+    {
+      "automatic_handoff_or_read": 0,
+      "fixture_attempt_writes": 1,
+      "fixture_creator_invocations": 1,
+      "case": "actual_form_synthetic_late_creation",
+      "pass": true,
+      "actual_docker_event_counts": "NOT_RUN",
+      "pending_close_deferred": true,
+      "pending_close_ms": 15,
+      "ui_timer_deliveries": 12
+    }
+  ]
+}

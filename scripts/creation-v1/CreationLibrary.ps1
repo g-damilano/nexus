@@ -4,6 +4,7 @@ $script:CreationFiles=@('CreateNexus.ps1','CreationLibrary.ps1','CreationNative.
     'FirstAccess.ps1','NativeFirstAccess.cs','New-FirstAccessCandidate.ps1','LaunchFirstAccess.vbs',
     'Manage-NexusManagementCandidate.ps1','Start-NexusManagementCandidate.ps1','tokens.css','nexus-mark.svg')
 $script:CreationImage='sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f'
+$script:CreationCurrentImage='sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14'
 
 function Assert-Creation {
     param([bool]$Condition)
@@ -29,7 +30,8 @@ function Test-CreationPath {
     return $full
 }
 function Get-CreationInput {
-    param([string]$Label,[string]$Path,[string]$PortText)
+    param([string]$Label,[string]$Path,[string]$PortText,
+        [bool]$UseCurrentImage=$false,[string]$NetworkSubnet='')
     Assert-Creation ($Label -cmatch '\A[A-Za-z0-9][A-Za-z0-9 -]{0,39}\z')
     Assert-Creation ($PortText -cmatch '\A[1-9][0-9]{3,4}\z')
     $port=[int]$PortText
@@ -38,7 +40,10 @@ function Get-CreationInput {
     Assert-Creation (-not ($port -ge 18765 -and $port -le 18773) -and $port -notin @(18780,18790,18791,18792))
     $full=Test-CreationPath $Path $true
     Assert-Creation (-not $full.StartsWith($script:CreationRoot+'\',[StringComparison]::OrdinalIgnoreCase))
-    return [pscustomobject]@{Label=$Label;Root=$full;Port=$port;Name=('nexus-'+[Guid]::NewGuid().ToString('N'))}
+    Assert-Creation (-not $NetworkSubnet -or $NetworkSubnet -cmatch '\A[0-9.]{7,15}/28\z')
+    return [pscustomobject]@{Label=$Label;Root=$full;Port=$port;Name=('nexus-'+[Guid]::NewGuid().ToString('N'))
+        ImageId=$(if($UseCurrentImage){$script:CreationCurrentImage}else{$script:CreationImage})
+        NetworkSubnet=$NetworkSubnet}
 }
 function Test-CreationBundle {
     param([string]$Directory)
@@ -78,10 +83,10 @@ function Start-CreationChild {
     param($InputData,[string]$Stage)
     [void](Test-CreationBundle $script:CreationRoot)
     switch -CaseSensitive ($Stage){
-        'PREFLIGHT' {return [NexusCreationV1.Child]::Preflight($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port)}
-        'CREATE' {return [NexusCreationV1.Child]::Create($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port)}
-        'HANDOFF' {return [NexusCreationV1.Child]::Handoff($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port)}
-        'VERIFY' {return [NexusCreationV1.Child]::Verify($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port)}
+        'PREFLIGHT' {return [NexusCreationV1.Child]::Preflight($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port,$InputData.ImageId,$InputData.NetworkSubnet)}
+        'CREATE' {return [NexusCreationV1.Child]::Create($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port,$InputData.ImageId,$InputData.NetworkSubnet)}
+        'HANDOFF' {return [NexusCreationV1.Child]::Handoff($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port,$InputData.ImageId,$InputData.NetworkSubnet)}
+        'VERIFY' {return [NexusCreationV1.Child]::Verify($script:CreationRoot,$InputData.Root,$InputData.Name,$InputData.Port,$InputData.ImageId,$InputData.NetworkSubnet)}
         default {throw 'local_creation_candidate_blocked'}
     }
 }
@@ -100,6 +105,7 @@ function New-CreationAttempt {
     [void](Test-CreationPath $InputData.Root)
     $record=[ordered]@{purpose='creation-attempt-evidence-not-resume-authority';approved=$true
         name=$InputData.Name;label=$InputData.Label;port=$InputData.Port;root=$InputData.Root
+        image_id=$InputData.ImageId;network_subnet=$InputData.NetworkSubnet
         source_manifest_sha256=(Get-FileHash (Join-Path $script:CreationRoot 'source-manifest.json')).Hash.ToLowerInvariant()
         creation_result='UNKNOWN_UNTIL_VERIFIED';core_may_stop_exact_new_owned_container_on_failure=$true}
     $path=Join-Path $InputData.Root 'creation-attempt.json'

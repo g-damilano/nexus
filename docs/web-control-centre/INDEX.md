@@ -1,9 +1,14 @@
 # Recoverable development index
 
+**GUI95 usable graphical current-image path:**
+[advanced selection, canonical checks, actual fresh95 creation/verification and
+protected-dialog cancel](graphical95-integrated-v1.md). No Read/browser/login;
+final evidence independently accepted, exact publication pending. Viewer hold remains separate.
+
 **DEP-REC-INCOMPLETE installed recovery fail-closed:**
 [three installed CLI-function refusals, retained guard/import holds and source
 custody](recovery-incomplete-v1.md). No production change, server or desktop.
-Final evidence independently accepted; exact publication pending.
+Publishedd08d33fe/21 exact blobs/README-only mainde9969d1.
 
 **FA-BOOT incomplete bootstrap containment:**
 [fixed JSON instead of raw manager/core loader errors](first-access-bootstrap-v1.md).

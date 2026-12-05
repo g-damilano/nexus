@@ -12,6 +12,9 @@ function Check-Early {param($Condition,$Code) if(-not $Condition){throw $Code}}
 # Pure input test: file-system reads only; never bind/probe any port.
 $data=Get-CreationInput 'Synthetic Nexus' (Join-Path $Root 'new instance') '25431'
 Check-Early ($data.Name -cmatch '^nexus-[0-9a-f]{32}$') 'generated_name_failed'
+Check-Early ($data.ImageId -ceq $script:CreationImage -and $data.NetworkSubnet -ceq '') 'legacy_defaults_changed'
+$selected=Get-CreationInput 'Synthetic Nexus' (Join-Path $Root 'selected instance') '25431' $true '10.254.253.80/28'
+Check-Early ($selected.ImageId -ceq $script:CreationCurrentImage -and $selected.NetworkSubnet -ceq '10.254.253.80/28') 'advanced_selection_not_captured'
 $blocked=0
 foreach($row in @(@('Unsafe;label',(Join-Path $Root 'fresh'),'25431'),
     @('Valid','C:\not-g','25431'),@('Valid',$Root,'25431'),
@@ -51,10 +54,11 @@ $results.Add(@{case='native_valid_and_dual_pipe_overflow_negative';pass=$true;ac
 # Actual original Form, test-only fixed projections instead of any native
 # prerequisite/creation/verification. Fixture counts are NOT Docker counts.
 $script:Early=[pscustomobject]@{Stages=(New-Object Collections.Generic.List[string]);AttemptWrites=0
-    Step=0;Ticks=0;CloseDeferred=$false;Failure=$null;Form=$null;CloseTiming=$null}
+    Step=0;Ticks=0;CloseDeferred=$false;Failure=$null;Form=$null;CloseTiming=$null;Selected=$null}
 $script:FakeChild=$null
 function Start-CreationChild {
     param($InputData,$Stage)
+    $script:Early.Selected=$InputData
     $script:Early.Stages.Add($Stage)
     $outcome=switch($Stage){'PREFLIGHT'{'PREFLIGHT_READY'} 'CREATE'{'CREATOR_REPORTED_HEALTHY'} 'VERIFY'{'FRESH_VERIFIED'} default{throw 'unexpected_handoff'}}
     $child=[pscustomobject]@{Terminal=($Stage -ne 'CREATE');StartupUncertain=$false;Seconds=0;Verified=$true;Outcome=$outcome;Released=$false}
@@ -80,11 +84,21 @@ $driver.Add_Tick({
             0 {
                 Check-Early ($form.ActiveControl.Name -ceq 'Label') 'initial_focus_failed'
                 $c.Root.Text=Join-Path $Root 'gui instance';$c.Port.Text='25431'
+                $advanced=$form.Controls.Find('Advanced',$true)[0]
+                $current=$form.Controls.Find('CurrentImage',$true)[0]
+                $subnet=$form.Controls.Find('NetworkSubnet',$true)[0]
+                Check-Early (-not $advanced.Checked -and -not $current.Checked -and -not $current.Visible) 'advanced_defaults_changed'
+                $advanced.Checked=$true;$current.Checked=$true;$subnet.Text='10.254.253.80/28'
                 Check-Early ($c.Create.Height -ge 44 -and $c.Close.Height -ge 44) 'target_height_failed'
                 $c.Check.PerformClick();$script:Early.Step=1
             }
             1 {
                 if(-not $c.Consent.Enabled){return}
+                Check-Early ($script:Early.Selected.ImageId -ceq $script:CreationCurrentImage -and
+                    $script:Early.Selected.NetworkSubnet -ceq '10.254.253.80/28') 'gui_selection_not_forwarded'
+                Check-Early ($c.Review.Text.Contains('current95') -and $c.Review.Text.Contains('10.254.253.80/28')) 'advanced_review_missing'
+                Check-Early (-not $form.Controls.Find('CurrentImage',$true)[0].Enabled -and
+                    $form.Controls.Find('NetworkSubnet',$true)[0].ReadOnly) 'advanced_selection_not_frozen'
                 $c.Consent.Checked=$true;$c.Create.PerformClick();$c.Create.PerformClick()
                 $watch=[Diagnostics.Stopwatch]::StartNew();$form.Close();$watch.Stop()
                 $script:Early.CloseTiming=$watch.ElapsedMilliseconds
@@ -106,13 +120,17 @@ $driver.Add_Tick({
         }
         if($script:Early.Ticks -gt 200){throw 'gui_watchdog'}
     }catch{
-        $script:Early.Failure='early_gui_oracle_failed'
+        $script:Early.Failure=if($_.Exception.Message -cmatch '\A[a-z_]+\z'){$_.Exception.Message}else{'early_gui_oracle_failed'}
         if($script:FakeChild){$script:FakeChild.Terminal=$true}
         if($form){$form.Close()}
     }
 })
 $driver.Start()
 try{Show-CreationCandidate}finally{$driver.Stop();$driver.Dispose()}
+if($script:Early.Failure){
+    @{failure=$script:Early.Failure;step=$script:Early.Step;fixture_stages=$script:Early.Stages.ToArray()} |
+        ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Root 'failure.json')
+}
 Check-Early (-not $script:Early.Failure -and $script:Early.Step -eq 4 -and $script:Early.AttemptWrites -eq 1) 'early_gui_failed'
 Check-Early ($script:Early.Form.IsDisposed -and [NexusCreationV1.Child]::CustodyCount -eq 0) 'custody_not_released'
 $results.Add(@{case='actual_form_synthetic_late_creation';pass=$true

@@ -1,8 +1,11 @@
 #requires -Version 5.1
 param([ValidateSet('PREFLIGHT','VERIFY','HANDOFF')][string]$Stage,
-    [string]$InstanceRoot,[string]$InstanceName,[int]$Port)
+    [string]$InstanceRoot,[string]$InstanceName,[int]$Port,
+    [string]$ImageId='sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f',
+    [string]$NetworkSubnet='')
 $ErrorActionPreference='Stop'
-$creationRequest=@{Stage=$Stage;Root=$InstanceRoot;Name=$InstanceName;Port=$Port}
+$creationRequest=@{Stage=$Stage;Root=$InstanceRoot;Name=$InstanceName;Port=$Port
+    Image=$ImageId;Subnet=$NetworkSubnet}
 try{
     . (Join-Path $PSScriptRoot 'CreationLibrary.ps1')
     $sourceManifest=Test-CreationBundle $PSScriptRoot
@@ -12,25 +15,20 @@ try{
         -not ($creationRequest.Port -ge 18765 -and $creationRequest.Port -le 18773) -and $creationRequest.Port -notin @(18780,18790,18791,18792))
     [void](Test-CreationPath $creationRequest.Root ($creationRequest.Stage -ceq 'PREFLIGHT'))
     . (Join-Path $PSScriptRoot 'Manage-NexusManagementCandidate.ps1')
+    $script:NexusEvidence=$null
+    $script:NexusEventBuffer=New-Object Collections.Generic.List[object]
+    Assert-Creation ([string]::Equals($creationRequest.Image,$script:CreationImage,[StringComparison]::Ordinal) -or
+        [string]::Equals($creationRequest.Image,$script:CreationCurrentImage,[StringComparison]::Ordinal))
+    $requestedPlan=Get-NexusLaunchPlan $creationRequest.Image $creationRequest.Name `
+        ($creationRequest.Name+'-state') '/var/lib/nexus' $creationRequest.Port $creationRequest.Subnet
+    Assert-Creation ($requestedPlan.outcome -ceq 'PLAN_ONLY')
     if($creationRequest.Stage -ceq 'PREFLIGHT'){
         Assert-Creation (Test-Path -LiteralPath 'C:\Program Files\Docker\Docker\resources\bin\docker.exe' -PathType Leaf)
-        Test-NexusCandidateStorage $creationRequest.Root
         Assert-Creation ((New-Object IO.DriveInfo('G:\')).DriveFormat -ceq 'NTFS')
-        Assert-Creation (-not $env:DOCKER_HOST)
-        $script:NexusEvidence=$null
-        $script:NexusEventBuffer=New-Object Collections.Generic.List[object]
-        $context=(Invoke-NexusCheckedDocker @('context','inspect','desktop-linux','--format','{{json .Endpoints.docker.Host}}'))|ConvertFrom-Json
-        Assert-Creation ($context -is [string] -and $context.StartsWith('npipe:////./pipe/'))
-        $server=(Invoke-NexusCheckedDocker @('version','--format','{{json .Server}}'))|ConvertFrom-Json
-        Assert-Creation ($server.Os -ceq 'linux' -and $server.Arch -ceq 'amd64')
-        $image=(Invoke-NexusCheckedDocker @('image','inspect',$script:CreationImage,'--format','{{json .}}'))|ConvertFrom-Json
-        Assert-Creation ($image.Id -ceq $script:CreationImage -and $image.Os -ceq 'linux' -and
-            $image.Architecture -ceq 'amd64' -and $image.Config.User -ceq '10001:10001' -and
-            ($image.Config.Entrypoint -join '|') -ceq 'nexus-management' -and $image.Config.WorkingDir -ceq '/var/lib/nexus')
-        foreach($pair in @(@('container',"$($creationRequest.Name)-management"),@('volume',"$($creationRequest.Name)-state"),@('network',"$($creationRequest.Name)-network"))){
-            Assert-Creation ($null -eq (Get-NexusDockerObject $pair[0] $pair[1]))
-        }
-        Test-NexusLoopbackPort $creationRequest.Port
+        # Root does not exist before approval; use that fresh slot for the
+        # canonical storage check. Creation rechecks its actual evidence slot.
+        Test-NexusCandidatePrerequisites $requestedPlan $creationRequest.Image `
+            $creationRequest.Port $creationRequest.Root
         [pscustomobject]@{outcome='PREFLIGHT_READY'}|ConvertTo-Json -Compress
     }else{
         # New fresh bundle only, no old-manifest picker. No token read.
@@ -46,8 +44,11 @@ try{
         $manifest=Join-Path $creationRequest.Root 'evidence\ownership.json'
         $authority=Get-NexusFirstAccessAuthority $manifest
         Assert-Creation ($authority.data.container -ceq "$($creationRequest.Name)-management" -and
-            $authority.data.volume -ceq "$($creationRequest.Name)-state" -and $authority.data.image -ceq $script:CreationImage -and
+            $authority.data.volume -ceq "$($creationRequest.Name)-state" -and $authority.data.image -ceq $creationRequest.Image -and
             $authority.data.url -ceq "http://127.0.0.1:$($creationRequest.Port)")
+        $hasSubnet=$authority.data.PSObject.Properties.Name -ccontains 'network_subnet'
+        Assert-Creation ($hasSubnet -eq [bool]$creationRequest.Subnet)
+        if($hasSubnet){Assert-Creation ($authority.data.network_subnet -ceq $requestedPlan.network_subnet)}
         $boot=Get-NexusFirstAccessBoot $authority
         Assert-Creation ($boot -ceq (Get-NexusFirstAccessBoot (Get-NexusFirstAccessAuthority $manifest)))
         if($creationRequest.Stage -ceq 'HANDOFF'){

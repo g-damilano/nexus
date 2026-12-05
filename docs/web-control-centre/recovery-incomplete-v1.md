@@ -151,3 +151,12 @@ unchanged. Active/wait/provider/token/compute totals UNKNOWN; no efficiency clai
 Protected installation/handoff, viewer, native/human, actual fault recovery,
 publisher trust, Linux-server and integrated security/accessibility/end-to-end
 acceptance remain open.
+
+## Verified publication
+
+Feature/integration and owner `work/recovery-incomplete-v1`:
+`d08d33feddad3a2d5e14655d05567f8320f99480`,21 exact GitHub blobs verified.
+Main `de9969d122b8192d2ab1a89b442bb129d4c5c9ec` changes README only.
+Standalone key-custody variants were subsequently deferred under the updated goal;
+do not reopen this closed refusal cohort for them. [GUI95](graphical95-integrated-v1.md)
+instead delivers a usable graphical path on the existing qualified backend.

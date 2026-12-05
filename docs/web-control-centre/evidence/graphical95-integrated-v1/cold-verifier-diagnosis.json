@@ -1,0 +1,14 @@
+{
+  "cause": "CreationChecks initialized NexusEventBuffer only for PREFLIGHT, but a cold VERIFY GetNexusFirstAccessBoot calls the logging Docker wrapper.",
+  "actual_error": "null-method invocation",
+  "source_lines": [
+    "Manage-NexusManagementCandidate.ps1:265",
+    "FirstAccess.ps1:67",
+    "CreationChecks.ps1:52"
+  ],
+  "creator_completed": true,
+  "fresh_authorities_and_shortcut_present": true,
+  "fixed_by": "Initialize evidence=null and event buffer for every worker stage before checks; no gate weakened.",
+  "old_attempt_retained_and_authenticated_stop_confirmed": true,
+  "read_only_diagnostic_worker_calls": 1
+}

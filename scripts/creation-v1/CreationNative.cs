@@ -61,6 +61,10 @@ namespace NexusCreationV1 {
             }
         }
         private static Child Start(string stage,string source,string root,string name,int port) {
+            return Start(stage,source,root,name,port,
+                "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f","");
+        }
+        private static Child Start(string stage,string source,string root,string name,int port,string image,string subnet) {
             Child owned=new Child(stage,root,name,port);
             lock(custody)custody.Add(owned);
             try {
@@ -77,6 +81,8 @@ namespace NexusCreationV1 {
                 }else{
                     args.AddRange(new[]{"-Stage",stage,"-InstanceRoot",root,"-InstanceName",name,"-Port",port.ToString()});
                 }
+                args.AddRange(new[]{"-ImageId",image});
+                if(!String.IsNullOrEmpty(subnet))args.AddRange(new[]{"-NetworkSubnet",subnet});
                 StringBuilder command=new StringBuilder();
                 foreach(string arg in args){if(command.Length>0)command.Append(' ');command.Append(Quote(arg));}
                 owned.process.StartInfo=new ProcessStartInfo(
@@ -99,6 +105,10 @@ namespace NexusCreationV1 {
         public static Child Create(string source,string root,string name,int port){return Start("CREATE",source,root,name,port);}
         public static Child Handoff(string source,string root,string name,int port){return Start("HANDOFF",source,root,name,port);}
         public static Child Verify(string source,string root,string name,int port){return Start("VERIFY",source,root,name,port);}
+        public static Child Preflight(string source,string root,string name,int port,string image,string subnet){return Start("PREFLIGHT",source,root,name,port,image,subnet);}
+        public static Child Create(string source,string root,string name,int port,string image,string subnet){return Start("CREATE",source,root,name,port,image,subnet);}
+        public static Child Handoff(string source,string root,string name,int port,string image,string subnet){return Start("HANDOFF",source,root,name,port,image,subnet);}
+        public static Child Verify(string source,string root,string name,int port,string image,string subnet){return Start("VERIFY",source,root,name,port,image,subnet);}
         public bool Terminal {
             get{
                 if(noChild)return true;

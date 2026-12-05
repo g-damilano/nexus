@@ -1,5 +1,16 @@
 # Nexus — current development status
 
+GUI95 [graphical current95 creation through protected-access dialog](graphical95-integrated-v1.md):
+Advanced exposes existing qualified95/explicit subnet; legacy defaults retained.
+Actual source-free GUI Check → consent/Create → cold authenticated Verify →
+protected dialog/cancel passed, plus exact image/subnet binding, protected401,
+released child custody and owned Stop/final stopped. Fixed a real cold-worker
+event-buffer initialization defect; preserved the failed attempt and restored
+the explicit NTFS gate found in source review. Desktop gate passed in the newly
+approved session, unchanged; no driver Read/Browser/login action.
+Final evidence independently accepted; exact publication pending. Viewer, secret presentation/
+browser sign-in, signed normal installation and final product acceptance stay open.
+
 DEP-REC-INCOMPLETE [installed incomplete-recreation refusal](recovery-incomplete-v1.md):
 reuse exact retained95 application/wheel, no production change or rebuild.
 Two affected source tests/22 exact-guard controls and three actual installed
@@ -7,7 +18,7 @@ CLI-function refusals pass: complete/partial marked startup and marked-source
 recreation, exact diagnostics/state/token metadata preserved/marker retained/
 native lock release. No listener/HTTP/Docker/desktop or token read.
 Initial review/cold-import holds retained and independently reassessed.
-Final evidence independently accepted; exact publication pending.
+Publishedd08d33fe/21 exact blobs/README-only mainde9969d1.
 Not actual power-loss/restore success.
 
 FA-BOOT [incomplete distribution bootstrap error containment](first-access-bootstrap-v1.md):
@@ -331,19 +342,18 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact DEP-REC-INCOMPLETE publication; installed refusal
-   qualification passed without starting a listener or changing critical state.
-   Actual full creator/
-   authenticated capsule issuance and saved entry metadata now pass; entry launch,
-   desktop/token presentation and protected browser handoff remain unqualified.
+1. Complete exact GUI95 publication as one delivery batch.
+   Actual graphical current95 creation, cold verification and protected dialog/
+   cancel now pass in the authorized interactive session. Secret Read/presentation,
+   browser sign-in and ordinary protected installation remain unqualified.
    Direct-launch network allocation
    and real95 management ownership/capsule issuance now pass. Positive installed95
-   entry/token/browser qualification still requires real permitted desktop context;
+   token/browser qualification still requires its own authorized actual journey;
    no gate bypass or old-resource adoption. Management ownership is not protected
    browser handoff or installed/human acceptance.
    No further replay of closed current95 startup or this prerequisite seam absent
    changed dependencies. Continue ordinary deployment/protected first access at
-   their unblocked prerequisites; actual desktop gate remains held, not bypassed.
+   their unblocked prerequisites; current desktop gate passed, not bypassed.
    Qualify coherent installed accessibility/security at meaningful integration points.
    User-authorized subnet recovery resolved the tested capacity blocker without
    deleting retained resources or changing daemon pools. No repeated completed lab.

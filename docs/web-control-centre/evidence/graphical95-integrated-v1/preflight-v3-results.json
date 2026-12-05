@@ -1,0 +1,141 @@
+{
+  "outcome": "PASS_SCOPED_MOCKED_PREFLIGHT",
+  "generated_source_sha256": {
+    "storage\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331",
+    "invalid_subnet\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331",
+    "context\\CreationChecks.ps1": "093bec161c23cd3080b98d58f9ab4e4f0cb74b055fb5d0498b08cfe27ddc374a",
+    "nominal\\CreationChecks.ps1": "a6a4de10fd2f43e5fa17951ac9c18684b9231f5e006015723e8b5880122f3f02",
+    "invalid_subnet\\CreationChecks.ps1": "5ffb5f5fbc988790e32d1e826f8bd3b50b18e7991fee5f65ff8320fefe00ab8d",
+    "dependency\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331",
+    "existing\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331",
+    "storage\\CreationChecks.ps1": "e03bd47f2565507b2ecee55329901e3c22c2347166cf025722ec6ac28985f462",
+    "occupied\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331",
+    "dependency\\CreationChecks.ps1": "a42fbc135d10a978dec32575bb0e1938f00a216d3e1e04c587c11bc58b8520a3",
+    "existing\\CreationChecks.ps1": "ed8b2721a692790667071fe9d18534c94808afe6ceef4b10da3d4fd76477e561",
+    "current95\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331",
+    "occupied\\CreationChecks.ps1": "9aed1cbd03c113150dc3f349f6fe9033cb0deaa79de453cda2e36424e73db28a",
+    "nominal\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331",
+    "current95\\CreationChecks.ps1": "051b5fcdb5a3edb6e290476803d813c4560bc2b186cfad5e126a329e71e598d3",
+    "context\\body.ps1": "5f042e44f1d5c5d547852b174ce5624cbf7979ccee031df36eb568b1ce096331"
+  },
+  "scope": "Original CreationChecks preflight control flow plus test-local root and dependency/storage/query/name/port seams; no real prerequisite qualification",
+  "actual_Docker_HTTP_port_binding_token_browser_clipboard": 0,
+  "results": [
+    {
+      "facts": {
+        "storage_checks": 1,
+        "mock_checked_queries": 3,
+        "mock_name_inspections": 3,
+        "mock_port_checks": 1,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0,
+        "image_seen": "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f"
+      },
+      "case": "nominal",
+      "fixed_outcome": "PREFLIGHT_READY",
+      "pass": true
+    },
+    {
+      "facts": {
+        "storage_checks": 0,
+        "mock_checked_queries": 0,
+        "mock_name_inspections": 0,
+        "mock_port_checks": 0,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0
+      },
+      "case": "dependency",
+      "fixed_outcome": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "facts": {
+        "storage_checks": 1,
+        "mock_checked_queries": 0,
+        "mock_name_inspections": 0,
+        "mock_port_checks": 0,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0
+      },
+      "case": "storage",
+      "fixed_outcome": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "facts": {
+        "storage_checks": 1,
+        "mock_checked_queries": 1,
+        "mock_name_inspections": 0,
+        "mock_port_checks": 0,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0
+      },
+      "case": "context",
+      "fixed_outcome": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "facts": {
+        "storage_checks": 1,
+        "mock_checked_queries": 3,
+        "mock_name_inspections": 1,
+        "mock_port_checks": 0,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0,
+        "image_seen": "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f"
+      },
+      "case": "existing",
+      "fixed_outcome": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "facts": {
+        "storage_checks": 1,
+        "mock_checked_queries": 3,
+        "mock_name_inspections": 3,
+        "mock_port_checks": 1,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0,
+        "image_seen": "sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f"
+      },
+      "case": "occupied",
+      "fixed_outcome": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "facts": {
+        "storage_checks": 1,
+        "mock_checked_queries": 3,
+        "mock_name_inspections": 3,
+        "mock_port_checks": 1,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0,
+        "image_seen": "sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14"
+      },
+      "case": "current95",
+      "fixed_outcome": "PREFLIGHT_READY",
+      "pass": true
+    },
+    {
+      "facts": {
+        "storage_checks": 0,
+        "mock_checked_queries": 0,
+        "mock_name_inspections": 0,
+        "mock_port_checks": 0,
+        "denied_calls": 0,
+        "actual_state_calls": 0,
+        "actual_socket_calls": 0
+      },
+      "case": "invalid_subnet",
+      "fixed_outcome": "UNKNOWN",
+      "pass": true
+    }
+  ]
+}
