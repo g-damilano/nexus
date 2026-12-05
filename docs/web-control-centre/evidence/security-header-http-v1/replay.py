@@ -1,0 +1,353 @@
+"""One fresh installed management wire journey; no production modifications."""
+import ast
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import textwrap
+
+ROOT = Path(__file__).resolve().parents[4]
+BASE = "b801fcfcab667c9bb95381f49cd96d33a4565945"
+INPUTS = Path("G:/NexusQualification/security-header-http-inputs-v1")
+OUTPUT = Path("G:/NexusQualification/security-header-http-private-v1")
+SHIP = Path("G:/NexusQualification/security-header-ambiguity-v1/shipping")
+TARGET = SHIP / "target"
+SERVER_SHA = "cc671c7041be3d8554b6939d74b9de06b618233dc11efec38a631e31d33d782f"
+WHEEL_SHA = "fc61d1c351d0aa973c048e4f4b382d211d2592a31b64b04fbfc54a605b9c1517"
+MAX_HTTP = 32
+FILES = {
+    "restart.py": ("docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py",
+                   "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd"),
+    "host.py": ("docs/web-control-centre/evidence/runtime-log-host-v1/host-replay.py",
+                "93503302a0bedf20005b33b0a1c0c03ccb267e79c84d324d992fbca2a9c1117a"),
+}
+
+
+def materialize():
+    INPUTS.mkdir(exist_ok=False)
+    for name, (path, pin) in FILES.items():
+        raw = subprocess.check_output([
+            "git", "-c", "safe.directory=" + ROOT.as_posix(),
+            "-c", "core.commitGraph=false", "-C", str(ROOT),
+            "show", BASE + ":" + path,
+        ])
+        assert sha256(raw).hexdigest() == pin and b"\r" not in raw
+        (INPUTS / name).write_bytes(raw)
+        assert sha256((INPUTS / name).read_bytes()).hexdigest() == pin
+    print("EXACT_INPUT_CUSTODY_PASS: two explicit Git reads, zero app/HTTP")
+
+
+def helpers():
+    texts = {}
+    for name, (_, pin) in FILES.items():
+        raw = (INPUTS / name).read_bytes()
+        assert sha256(raw).hexdigest() == pin
+        texts[name] = raw.decode()
+    tree = ast.parse(texts["restart.py"])
+    env = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "environment")
+    literals = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+                if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
+                and n.targets[0].id in {"PROFILE", "MEMBERS"}}
+    namespace = {"os": os, "sys": sys, "TARGET": TARGET}
+    exec(compile(ast.Module(body=[env], type_ignores=[]), "<accepted-environment>", "exec"), namespace)
+    host = ast.parse(texts["host.py"])
+    child = next(n for n in host.body if isinstance(n, ast.FunctionDef) and n.name == "child")
+    guard = next(n for n in child.body if isinstance(n, ast.FunctionDef) and n.name == "guard")
+    source = textwrap.dedent(ast.get_source_segment(texts["host.py"], guard))
+    assert source.count(' < 8:') == 1
+    adapted = source.replace(' < 8:', ' < MAX_HTTP:')
+    assert adapted.replace(' < MAX_HTTP:', ' < 8:') == source
+    return namespace["environment"], literals, adapted
+
+
+def target_proof():
+    custody = json.loads((SHIP / "custody.json").read_bytes())
+    public = json.loads((ROOT / "docs/web-control-centre/evidence/security-header-ambiguity-v1/installed-custody.json").read_bytes())
+    assert custody == public and custody["candidate"] == "874a65cf4d95d517832e08b14ebee98293654dec"
+    actual = {p.relative_to(TARGET).as_posix(): sha256(p.read_bytes()).hexdigest()
+              for p in (TARGET / "nexus").rglob("*") if p.is_file()}
+    assert actual == custody["package"] and len(actual) == 94
+    assert actual["nexus/management/server.py"] == SERVER_SHA
+    assert sha256((SHIP / "artifacts/nexus_router-0.1.0-py3-none-any.whl").read_bytes()).hexdigest() == WHEEL_SHA
+    return {"source": custody["candidate"], "wheel_sha256": WHEEL_SHA,
+            "server_sha256": SERVER_SHA, "exact94": True, "other93_entries5": "carried"}
+
+
+def make_guard(facts, listener=None, port=None):
+    import socket
+    from asyncio import selector_events, proactor_events
+    _, _, code = helpers()
+    namespace = dict(sys=sys, socket=socket, facts=facts, listener=listener, port=port,
+                     MAX_HTTP=MAX_HTTP, os=os, pair_code=getattr(socket.socketpair, "__code__", None),
+                     pair_codes={selector_events.BaseSelectorEventLoop._make_self_pipe.__code__,
+                                 proactor_events.BaseProactorEventLoop._make_self_pipe.__code__})
+    exec(compile(code, "<accepted-host-guard-with-count-binding>", "exec"), namespace)
+    return namespace["guard"], namespace
+
+
+def guard_facts():
+    return {"blocked": [], "owned_binds": 0, "exact_port_connect_events": 0}
+
+
+def pure():
+    from types import SimpleNamespace
+    import socket
+    sentinel = object()
+    facts = {"guard": guard_facts()}
+    guard, ns = make_guard(facts, sentinel, 12345)
+    guard("socket.bind", (sentinel, ("127.0.0.1", 0)))
+    guard("socket.connect", (SimpleNamespace(family=socket.AF_INET), ("127.0.0.1", 12345)))
+    negatives = [
+        ("socket.bind", (sentinel, ("127.0.0.1", 0))),
+        ("socket.connect", (SimpleNamespace(family=socket.AF_INET), ("127.0.0.1", 12346))),
+        ("socket.connect", (SimpleNamespace(family=socket.AF_INET6), ("127.0.0.1", 12345))),
+        ("socket.getaddrinfo", ()), ("subprocess.Popen", ()),
+    ]
+    for event, args in negatives:
+        try:
+            guard(event, args)
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("guard negative accepted")
+    assert len(facts["guard"]["blocked"]) == 5
+    facts["guard"]["exact_port_connect_events"] = MAX_HTTP
+    try:
+        guard("socket.connect", (SimpleNamespace(family=socket.AF_INET), ("127.0.0.1", 12345)))
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("exhausted connect cap accepted")
+    import asyncio
+    from aiohttp import ClientRequest
+    from multidict import CIMultiDict
+    from yarl import URL
+
+    async def serialization():
+        for name in ("Host", "Origin", "Sec-Fetch-Site", "X-Nexus-Session", "X-Nexus-CSRF"):
+            headers = CIMultiDict([(name, "synthetic"), (name.swapcase(), "other")])
+            request = ClientRequest("POST", URL("http://127.0.0.1:12345/api/login"), headers=headers)
+            assert request.headers.getall(name) == ["synthetic", "other"]
+
+    asyncio.run(serialization())
+    print(json.dumps({"status": "PASS_PREFLIGHT", "guard_controls": 8,
+                      "prepared_header_controls": 5,
+                      "target": target_proof(), "application_http_or_child_calls": 0}))
+
+
+def run():
+    assert os.name == "nt" and sys.version.split()[0] == "3.12.10"
+    assert sys.dont_write_bytecode and sys.flags.safe_path
+    proof = target_proof()
+    environment, fixture, _ = helpers()
+    OUTPUT.mkdir(exist_ok=False)
+    environment(OUTPUT)
+    protocol, errors = sys.stdout, sys.stderr
+    log = (OUTPUT / "stdout-private.txt").open("w", encoding="utf-8")
+    sys.stdout = sys.stderr = log  # Before ALL Nexus/Loguru imports.
+    facts = {"status": "NOT_COMPLETED", "phase": "imports", "http": [],
+             "guard": guard_facts(), "cleanup": {}, "target": proof}
+    guard, cap = make_guard(facts)
+    sys.addaudithook(guard)
+    backend = None
+    try:
+        import asyncio
+        import base64
+        import socket
+        from importlib.metadata import version
+        from uuid import uuid4
+        import aiohttp
+        from aiohttp import web
+        from multidict import CIMultiDict
+        import nexus
+        from nexus.management import server
+        from nexus.management.bootstrap import instance_lock, prepare_state
+        from nexus.utilities.logger import _logger
+        backend = _logger
+        assert aiohttp.__version__ == "3.14.5" and version("loguru") == "0.8.0"
+        assert Path(nexus.__file__).resolve() == (TARGET / "nexus/__init__.py").resolve()
+        assert Path(server.__file__).resolve() == (TARGET / "nexus/management/server.py").resolve()
+
+        def ownership():
+            assert all(Path(m.__file__).resolve().is_relative_to(TARGET.resolve())
+                       for n, m in tuple(sys.modules.items())
+                       if (n == "nexus" or n.startswith("nexus.")) and getattr(m, "__file__", None))
+
+        async def journey(state):
+            listener = runner = client = None
+            secrets = [state.token_path.read_text().strip(), state.key_path.read_text().strip()]
+            token = secrets[0]
+            try:
+                listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                cap["listener"] = listener
+                listener.bind(("127.0.0.1", 0))
+                address, port = listener.getsockname()
+                assert address == "127.0.0.1"
+                cap["port"] = port
+                origin = "http://127.0.0.1:" + str(port)
+                app = server.create_app(state, port=port)
+                runner = web.AppRunner(app, access_log=None, handle_signals=False)
+                await runner.setup()
+                await web.SockSite(runner, listener).start()
+                trace = aiohttp.TraceConfig()
+
+                async def sent(session, context, params):
+                    name = context.trace_request_ctx["duplicate"]
+                    if name:
+                        assert len(params.headers.getall(name)) == 2
+                        context.trace_request_ctx["observed"] = True
+
+                trace.on_request_headers_sent.append(sent)
+                client = aiohttp.ClientSession(
+                    connector=aiohttp.TCPConnector(limit=1, family=socket.AF_INET, ssl=False),
+                    timeout=aiohttp.ClientTimeout(total=5), trust_env=False,
+                    cookie_jar=aiohttp.DummyCookieJar(), trace_configs=[trace])
+                client._retry_connection = False  # Same pinned qualifier setting as LOG-H.
+
+                async def request(label, method, path, expected, headers=(), body=None, duplicate=None):
+                    facts["phase"] = label
+                    assert len(facts["http"]) < MAX_HTTP
+                    ctx = {"duplicate": duplicate, "observed": False}
+                    async with client.request(method, origin + path, headers=CIMultiDict(headers),
+                                              json=body, allow_redirects=False,
+                                              trace_request_ctx=ctx) as response:
+                        text = await response.text()
+                        row = {"name": label, "status": response.status}
+                        facts["http"].append(row)
+                        assert response.status == expected
+                        if duplicate:
+                            assert ctx["observed"]
+                            row["two_prepared_header_fields"] = True
+                            assert all(value not in text for value in secrets)
+                            if text == "Repeated security headers are not accepted.":
+                                assert response.headers["Cache-Control"] == "no-store"
+                                assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
+                                row["rejection_layer"] = "middleware"
+                            else:
+                                assert duplicate == "Host" and "Host" in text
+                                row["rejection_layer"] = "http_parser"
+                        return json.loads(text) if expected in (200, 201) else None
+
+                await request("health", "GET", "/health", 200)
+                await request("unauthenticated", "GET", "/api/configuration", 401)
+                names = ["Host", "Origin", "Sec-Fetch-Site", server.SESSION_HEADER, "X-Nexus-CSRF"]
+                values = {"Host": f"127.0.0.1:{port}", "Origin": origin,
+                          "Sec-Fetch-Site": "same-origin", server.SESSION_HEADER: "unused",
+                          "X-Nexus-CSRF": "unused"}
+                before_auth = state.token_path.read_bytes(), state.auth_path.read_bytes()
+                for name in names:
+                    headers = [(key, value) for key, value in values.items()]
+                    headers.append((name.swapcase(), values[name]))
+                    await request("duplicate_login_" + name, "POST", "/api/login", 400,
+                                  headers, {"token": token}, name)
+                    assert (state.token_path.read_bytes(), state.auth_path.read_bytes()) == before_auth
+                facts["prelogin_capability_preserved"] = True
+                login = await request("login", "POST", "/api/login", 200, [("Origin", origin)], {"token": token})
+                session, csrf = login["session"], login["csrf"]
+                secrets.extend([session, csrf])
+                assert not state.token_path.exists() and not state.auth_path.exists()
+                auth = [(server.SESSION_HEADER, session)]
+                mutation = [*auth, ("Origin", origin), ("X-Nexus-CSRF", csrf)]
+                for region, filename in (("North", "alpha.ovpn"), ("South", "beta.ovpn"), ("North", "spare.ovpn")):
+                    await request("profile_upload", "POST", "/api/profiles", 201, mutation,
+                                  {"region": region, "filename": filename, "credential_mode": "managed",
+                                   "content_base64": base64.b64encode(fixture["PROFILE"]).decode()})
+                accounts = await request("accounts_revision", "GET", "/api/accounts", 200, auth)
+                username, password = "wire-user-" + uuid4().hex, "wire-password-" + uuid4().hex
+                secrets.extend([username, password])
+                saved = await request("accounts_save", "PUT", "/api/accounts", 200, mutation,
+                                      {"expected_revision": accounts["configuration_revision"],
+                                       "endpoint_ids": fixture["MEMBERS"], "username": username, "password": password})
+                await request("service_create", "POST", "/api/services", 200, mutation,
+                              {"expected_revision": saved["configuration_revision"], "service_id": "restart-scope",
+                               "port": 19080, "region": "*", "endpoint_ids": fixture["MEMBERS"]})
+
+                def critical():
+                    return {name: (state.directory / name).read_bytes() for name in
+                            ("instance-id", "credential.key", "configuration.json",
+                             "profiles/North/alpha.ovpn", "profiles/South/beta.ovpn", "profiles/North/spare.ovpn")}
+
+                async def snapshot(label):
+                    configuration = await request(label + "_configuration", "GET", "/api/configuration", 200, auth)
+                    assert configuration["runtime_applied"] is False and len(configuration["services"]) == 1
+                    row, = configuration["services"]
+                    assert set(row["endpoint_ids"]) == set(fixture["MEMBERS"]) and row["desired_revision"] == 1
+                    assert row["recorded_applied_revision"] is None
+                    accounts = await request(label + "_accounts", "GET", "/api/accounts", 200, auth)
+                    assert accounts["state"] == "managed"
+                    assert accounts["accounts"] == [{"endpoint_id": m, "configured": True} for m in sorted(fixture["MEMBERS"])]
+                    inventory = await request(label + "_inventory", "GET", "/api/inventory", 200, auth)
+                    assert len(inventory["endpoints"]) == 3 and inventory["live_verification"] == "not_run"
+                    stable = sorted(({k: r[k] for k in ("endpoint_id", "region", "status", "connectivity",
+                                                       "credential_requirement", "account_state")}
+                                     for r in inventory["endpoints"]), key=lambda r: r["endpoint_id"])
+                    safe = configuration, accounts, stable
+                    assert all(s not in json.dumps(safe) for s in secrets)
+                    return safe
+
+                before = critical()
+                assert username.encode() not in before["configuration.json"] and password.encode() not in before["configuration.json"]
+                safe_before = await snapshot("before")
+                values.update({server.SESSION_HEADER: session, "X-Nexus-CSRF": csrf})
+                for name in names:
+                    headers = list(values.items()) + [(name.swapcase(), "invalid")]
+                    await request("duplicate_logout_" + name, "POST", "/api/logout", 400, headers, {}, name)
+                    assert critical() == before
+                    await request("session_after_" + name, "GET", "/api/session", 200, auth)
+                assert await snapshot("after") == safe_before and critical() == before
+                facts.update(critical_six_files_equal=True, managed_decryption_preserved=True,
+                             safe_snapshot_equal=True, exact_mixed_membership_preserved=True,
+                             session_survived_all_rejections=True)
+                await request("logout", "POST", "/api/logout", 200, mutation, {})
+                await request("old_session", "GET", "/api/session", 401, auth)
+                assert critical() == before and len(facts["http"]) == MAX_HTTP
+                facts["normal_logout_revokes_session"] = True
+            finally:
+                if client is not None:
+                    await client.close()
+                    facts["cleanup"]["client_closed"] = client.closed
+                if runner is not None:
+                    await runner.cleanup()
+                    facts["cleanup"]["sites_empty"] = not runner.sites
+                    facts["cleanup"]["server_none"] = runner.server is None
+                if listener is not None:
+                    facts["cleanup"]["listener_closed_by_runner"] = listener.fileno() == -1
+                    listener.close()
+                    facts["cleanup"]["listener_closed_finally"] = listener.fileno() == -1
+
+        facts["phase"] = "native_lock"
+        with instance_lock(OUTPUT / "state"):
+            facts["lock_acquired"] = True
+            state = prepare_state(OUTPUT / "state")
+            facts["state_prepared_under_lock"] = True
+            ownership()
+            asyncio.run(journey(state))
+            assert len(facts["cleanup"]) == 5 and all(facts["cleanup"].values())
+            facts["cleanup_under_lock"] = True
+        facts["lock_context_exited"] = True
+        ownership()
+        assert target_proof() == proof and facts["guard"]["blocked"] == []
+        assert facts["guard"]["owned_binds"] == 1
+        facts.update(status="PASS_SCOPED", phase="complete", package_closure_after=True)
+    except Exception as error:
+        facts["exception_class"] = type(error).__name__  # No private values/trace export.
+    finally:
+        if backend is not None:
+            backend.complete()
+        log.flush()
+        sys.stdout, sys.stderr = protocol, errors
+        (OUTPUT / "public-results.json").write_text(json.dumps(facts, indent=2) + "\n")
+        print(json.dumps(facts, indent=2))
+    return 0 if facts["status"] == "PASS_SCOPED" else 1
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--materialize"]:
+        materialize()
+    elif sys.argv[1:] == ["--pure"]:
+        pure()
+    else:
+        assert sys.argv[1:] == ["--run"]
+        raise SystemExit(run())

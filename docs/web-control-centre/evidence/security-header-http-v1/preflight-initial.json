@@ -1,0 +1,16 @@
+{
+  "status": "HOLD_PREFLIGHT_FIXTURE_LOCATOR",
+  "exit": 1,
+  "phase": "helpers_before_guard_construction",
+  "exception_class": "AssertionError",
+  "predicate": "source.count(' < 8:') == 1",
+  "actual_count": 0,
+  "source_condition": "exact_port_connect_events < 8):",
+  "cause": "Literal omitted the closing parenthesis from the pinned guard condition.",
+  "materialization": "PASS: two explicit raw-Git reads, exact pinned LF helper bytes.",
+  "guard_controls_executed": 0,
+  "prepared_header_controls_executed": 0,
+  "live_journey": "NOT_RUN",
+  "app_instances_or_state_or_requests": 0,
+  "correction_authority": "Frozen contract permits proven pre-resource locator-only correction with retained failure and unchanged semantics."
+}

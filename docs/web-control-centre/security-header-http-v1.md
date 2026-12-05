@@ -1,0 +1,62 @@
+# SEC-H-HTTP — fresh installed application wire journey
+
+Base `b801fcfcab667c9bb95381f49cd96d33a4565945`. User explicitly requests one
+fresh installed-app loopback HTTP qualification, not another source replay.
+Reuse SEC-H wheel `fc61d1c351d0aa973c048e4f4b382d211d2592a31b64b04fbfc54a605b9c1517`
+and exact94-member target; no rebuild/install/artifact or production changes.
+
+## Frozen contract
+
+One new G: fixture, one canonical native instance lock, one management-only
+AppRunner/SockSite on an exact owned numeric127.0.0.1 ephemeral port. One
+version-pinned aiohttp client, no proxy/redirect/cookie/automatic retry. No
+children, DNS, Docker, VPN, engine control, viewer or ordinary handoff.
+
+Exactly32 application requests: health/unauthenticated2; five duplicate-login
+requests; normal login1; canonical three-profile/two-account/one-service writes6;
+safe snapshots3; five duplicate-logouts each followed by valid-session GET10;
+safe snapshots3; normal logout/old-session2. Every duplicate's five-name
+prepared-header count is observed without recording values. Five protected
+names tested before login and after nonempty seed, case variants/conflicts.
+Both duplicate phases require400 and no token/session/state effect.
+
+Distinguish transport Host rejection from middleware rejection: pinned aiohttp
+rejects duplicate singleton Host before application dispatch. Host400 may be
+parser rejection; other four names must return the exact shared middleware
+message and no-store/CSP protections. Never attribute parser evidence to middleware
+execution. All rejected responses must exclude actual credentials/key/tokens.
+Successful login intentionally returns session/CSRF through its canonical API.
+
+Canonical API seed reuses accepted synthetic PROFILE and mixed two-of-three
+membership; no manual config/profile/key writer. Compare critical six-file bytes
+and safe DTO/member/account projections before/after rejection; GET accounts
+requires canonical decryption. After normal logout, old session401. All clients,
+sites/server, exact listener and lock must cleanly close before PASS.
+
+## Reuse and stop conditions
+
+Materialize exact raw Git helper bytes before execution: restart-v1 f3964892
+environment/fixture, LOG-H93503302 scope guard. Extract only their source-defined
+functions; the only guard adaptation replaces fixed8 connect-event cap with32.
+Native Windows ConnectEx audit visibility is limited: this is not an OS sandbox
+or a zero-native-socket assertion. Pure positive/negative guard and client-header
+serialization checks precede the live family. No Git or subprocess inside live
+guard; no authority relaxation, unbounded loopback or alternative resource.
+
+One attempt after frozen preflight. Record actual atoms, failure phase and cleanup;
+no hidden retry or oracle repair. Routine pre-resource locator fixes require
+retained evidence and unchanged semantics. Product/permission/transport critical
+failure stops the family. Independent driver/evidence review follows actual run,
+not a second server journey. Publish source/tests/receipt, exact remote readback,
+README-only main index; G00/native/full G17, G12 unknown actual cost, human/browser/
+ordinary install/security/full-product gates remain separate.
+
+## Initial prerequisite prefix
+
+Raw helper materialization passed (two Git reads, no app/HTTP). First `--pure`
+stopped before guard construction/controls at a literal locator:
+`' < 8:'` omits the actual guard condition's closing parenthesis (`' < 8):'`).
+[Exact failed prefix](evidence/security-header-http-v1/preflight-initial.json).
+Zero controls, app/state/listeners/requests; live suffix NOT_RUN. Preserve driver
+before the preauthorized locator-only correction; no source/helper/oracle or
+network scope change.
