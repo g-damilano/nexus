@@ -149,3 +149,11 @@ This qualifies capsule issuance and saved entry metadata, not entry execution,
 input desktop, token presentation, protected browser handoff, normal installation,
 publisher trust or WSH availability. Viewer, native/human, Linux-server, broader
 security/accessibility and end-to-end product gates remain open.
+
+## Verified publication and independent installation failure family
+
+Feature/integration and owner `work/first-access95-issuance-v1`:
+`6c16bd1d9507d070dbb1bb22a24c5c55e57fb476`,19 exact GitHub blobs verified.
+Main `c704ff62c85502d9fc4a68ecc807617471fff3b6` changes README only.
+[FA-BOOT](first-access-bootstrap-v1.md) next addresses the previously omitted raw
+bootstrap error family without invoking the held desktop/entry path.

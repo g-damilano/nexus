@@ -1,0 +1,108 @@
+{
+  "status": "PASS_SCOPED_BOOTSTRAP_FAILURE_CONTAINMENT",
+  "baseline": "6c16bd1d9507d070dbb1bb22a24c5c55e57fb476",
+  "baseline_creator_sha256": "9e748d1934b79556b789c01daffeecae22f89834dde3c5ddc4507a4f26895c3e",
+  "baseline_cases": 2,
+  "candidate_cases": 8,
+  "cases": [
+    {
+      "version": "baseline",
+      "case": "throwing_manager",
+      "mode": "check",
+      "exit": 1,
+      "raw_error_disclosure_reproduced": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "baseline",
+      "case": "throwing_manager",
+      "mode": "approve",
+      "exit": 1,
+      "raw_error_disclosure_reproduced": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "missing_manager",
+      "mode": "check",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "missing_manager",
+      "mode": "approve",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "missing_core",
+      "mode": "check",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "missing_core",
+      "mode": "approve",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "throwing_manager",
+      "mode": "check",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "throwing_manager",
+      "mode": "approve",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "malformed_core",
+      "mode": "check",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    },
+    {
+      "version": "candidate",
+      "case": "malformed_core",
+      "mode": "approve",
+      "exit": 1,
+      "code": "first_access_bootstrap_unavailable",
+      "stderr_empty": true,
+      "canary_absent": true,
+      "new_paths_absent": true
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "parent_ps_children": 10,
+  "scope": "Actual full CLI early failures with missing, controlled-throwing or unparsable bootstrap dependencies. No usable manager/core pair, Docker, authority, COM, desktop or token path. Parent audit is not an OS-wide sandbox."
+}

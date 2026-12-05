@@ -1,10 +1,16 @@
 # Recoverable development index
 
+**FA-BOOT incomplete bootstrap containment:**
+[fixed JSON instead of raw manager/core loader errors](first-access-bootstrap-v1.md).
+Source/native controls and eight actual negative CLI cases pass; two old raw
+canary disclosures reproduced. Final evidence independently accepted;
+exact publication pending.
+
 **FA-ISSUE95 actual source-free creator and authenticated capsule:**
 [consumer readback before entry publication, actual saved shortcut metadata/
 private runtime ACLs/protected401/owned Stop](first-access95-issuance-v1.md).
-No entry launch/desktop/token or browser handoff; final evidence independently
-accepted, exact publication pending.
+No entry launch/desktop/token or browser handoff; published6c16bd1d/19 exact blobs/
+README-only mainc704ff62.
 
 **FA-CHECK non-creating first-access prerequisite diagnosis:**
 [shared source/destination validation and canonical readiness](first-access-preflight-v1.md).

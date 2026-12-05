@@ -1,0 +1,14 @@
+{
+  "exit": 1,
+  "case": "baseline_missing_manager_check",
+  "recipe_sha256": "fdc82b97a0f84c574f460b88c6587e666a22d5f7f9d0a81539413828fb86af43",
+  "stdout_bytes": 0,
+  "stderr_bytes": 730,
+  "raw_error_category_observed": true,
+  "private_root_path_observed": true,
+  "full_canary_observed": false,
+  "formatter_truncation_observed": true,
+  "cause": "Baseline missing-path PowerShell formatting truncates the canary; candidate cases not reached. Retain failed oracle and use a controlled throwing-manager baseline for exact exception-canary disclosure rather than a format-dependent path suffix.",
+  "candidate_cases_executed": 0,
+  "root_consumed": true
+}

@@ -16,7 +16,6 @@ $manager=Join-Path $source 'Manage-NexusManagementCandidate.ps1'
 if (-not (Test-Path -LiteralPath $manager)) {
     $manager=Join-Path (Split-Path $source -Parent) 'Manage-NexusManagementCandidate.ps1'
 }
-. $manager
 
 function Get-NexusFirstAccessPlan {
     param($ImageId,$InstanceName,$StateVolume,$Port,$NetworkSubnet='')
@@ -86,6 +85,18 @@ function Invoke-NexusFirstAccessPreflight {
 }
 
 try {
+    try {
+        . $manager
+    } catch {
+        # Helpers may not exist yet. Never serialize the raw bootstrap error
+        # or continue with partially loaded dependency definitions.
+        [pscustomobject]@{outcome='BLOCKED';code='first_access_bootstrap_unavailable'
+            phase='bootstrap';exit_code=1;creation_authorized=$false;resources_created=$false
+            health_verified=$false;protected_first_access_verified=$false
+            recovery='Use a complete inspected distribution with its matching management manager and core; no creation was performed. Do not mix versions or bypass source checks.'} |
+            ConvertTo-Json -Depth 4
+        exit 1
+    }
     if ($request.Check) {
         $preflight=Invoke-NexusFirstAccessPreflight $request $source $manager $repo
         $preflight | ConvertTo-Json -Depth 12

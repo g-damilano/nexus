@@ -1,12 +1,20 @@
 # Nexus — current development status
 
+FA-BOOT [incomplete distribution bootstrap error containment](first-access-bootstrap-v1.md):
+move manager/core loading inside a fixed failure boundary before any execution
+of creator checks/creation. Source25/native23 pass; two actual baseline canary
+disclosures reproduced and eight candidate full-CLI missing/throwing/unparsable
+bootstrap refusals pass with fixed JSON, empty stderr and new paths absent.
+Independent source/repaired recipe/final evidence accepted; exact publication pending.
+No held desktop or Docker path.
+
 FA-ISSUE95 [consumer-verified fresh capsule before shortcut publication](first-access95-issuance-v1.md):
 25 source contracts/native29 (including23 legacy) and independent29 replay pass.
 Actual full source-free95 creator issued fresh ownership/capsule, consumer
 verification and live binding before saved bundle-local shortcut. Runtime ACLs,
 eight source hashes, saved shortcut metadata, health/protected401 and owned Stop/
 final stopped pass. No entry launch, desktop init, token read/login or browser.
-Independent source/recipe/final evidence accepted; exact publication pending.
+Published6c16bd1d/19 exact blobs/README-only mainc704ff62.
 
 FA-CHECK [non-creating first-access bundle prerequisite diagnosis](first-access-preflight-v1.md):
 25 source contracts,23 new helper controls and23 existing image/attestation
@@ -313,7 +321,8 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact FA-ISSUE95 publication. Actual full creator/
+1. Complete exact FA-BOOT publication; actual failure qualification passed.
+   Actual full creator/
    authenticated capsule issuance and saved entry metadata now pass; entry launch,
    desktop/token presentation and protected browser handoff remain unqualified.
    Direct-launch network allocation
