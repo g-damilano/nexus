@@ -1,10 +1,18 @@
 # Recoverable development index
 
+**DEP-IMG95 offline derivative and actual installed artifact PASS_SCOPED:**
+[one build/two fixed stopped readers and exact95 evidence](docker95-artifact-v1.md).
+No management startup/HTTP/VPN; independent final evidence accepted (22 public
+consistency checks), exact publication pending.
+Source-free95 launch eligibility remains unchanged until a separate reviewed
+binding. Docker Desktop evidence is not Linux-server qualification.
+
 **DEP-ART read-only qualified93/95 wheel preflight:**
 [shared custody API/CLI and actual retained artifacts](compose-wheel-preflight-v1.md).
 44 source tests and actual retained93/95 CLI main cases pass;95/EF93 pairing
 is refused before bundle creation. No new image/install/first-access claim.
-Independent repair review accepted (55 own tests); exact publication pending.
+Independent repair review accepted (55 own tests); published881761c8/31 exact
+blobs/README-only mainf5954dce.
 Original snapshot-binding HOLD/failure retained, not erased.
 
 **DEP-NET reviewed isolated subnet and actual derived startup PASS_SCOPED:**

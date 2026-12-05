@@ -1,5 +1,16 @@
 # Nexus — current development status
 
+DEP-IMG95 latest retained-wheel Docker installed-artifact qualification:
+[actual build, installed snapshots and retained preparation holds](docker95-artifact-v1.md).
+One offline derivative PASS_SCOPED_INSTALLED_IMAGE at local image9c24a361…ff5cfc14,
+exact95 package/five entries,17 distribution versions/wrapper bytes/Python/image
+Config/base layers preserved. Two fixed network-none installed-code readers
+exited0/confirmed stopped; retained. Management starts0, no app imports/HTTP/token/
+persistent state/VPN. Independent final installed-evidence accepted (22 public
+consistency checks), exact publication pending.
+No95 startup authorization or eligibility change. This is Docker Desktop Linux/
+amd64 installed-artifact proof, not Linux-server deployment acceptance.
+
 DEP-ART reusable retained-wheel custody preflight:
 [contract and exact test populations](compose-wheel-preflight-v1.md).
 Producer now offers read-only inspection of exact93/95 wheels. Baseline32 and
@@ -10,7 +21,8 @@ hash/ZIP repair passes the unchanged11 witnesses plus44 source tests (55 total).
 Repaired actual retained-wheel preflight passes.95 Docker generation remains
 blocked pending image qualification; no launcher eligibility relaxation.
 Independent repaired-source/driver ACCEPT_SCOPED_WHEEL_PREFLIGHT,55 own tests
-passed; exact publication pending. No ordinary-install/protected-handoff closure.
+passed; published881761c8/31 exact blobs/README-only mainf5954dce.
+No ordinary-install/protected-handoff closure.
 
 DEP-NET explicit isolated-subnet recovery and actual derived startup:
 [source, allocation review and actual results](compose-subnet-capacity-v1.md).
@@ -238,9 +250,9 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete DEP-ART review/publication, then a reviewed offline latest95
-   derivative image using the retained wheel/dependency base, before changing
-   image eligibility. Continue deployment integration, protected first access and
+1. Complete exact DEP-IMG95 publication, then bind its
+   exact image/95 artifact to the canonical producer/adapter before one separately
+   reviewed fresh management startup. Continue deployment/protected first access and
    coherent installed accessibility/security at their qualified prerequisites.
    User-authorized subnet recovery resolved the tested capacity blocker without
    deleting retained resources or changing daemon pools. No repeated completed lab.

@@ -197,3 +197,41 @@ recipe will be published, not a claim of remotely downloadable image acquisition
 Core/producer eligibility guards/application95/mirrors remain unchanged. In
 particular the producer still blocks95 bundle creation pending a separate exact
 image binding increment; this successful image does not silently bypass it.
+
+Deployment interpretation clarified with the user: the current operational-MVP
+qualification path is Docker/Compose, not an alternative routing engine.
+This run uses the existing Windows/Docker Desktop Linux/amd64 engine on G:.
+It does not qualify clean Linux-server installation, remote exposure or a full
+VPN service. Eventual tunnel/DNS/traffic/membership/service-access proof needs
+separate explicit authorization and isolated test configuration; the user's
+deployment question is not that authorization. Ordinary protected handoff and
+integrated security/accessibility remain required, with no invented date/percent.
+
+Approach reassessment across DEP-NET/DEP-ART/DEP-IMG95: retain changed-family
+preflights and fixed source pins, not another framework. They exposed an actual
+wheel snapshot defect and a pre-execution log collision; materialization holds
+also demonstrate setup rework, not automatic efficiency. Reuse explicit raw-Git
+export settings and distinct create-only sinks next time. Actual comparative
+throughput/cost is unavailable, so no measured gain or causal claim. Keep full
+critical and independent gates; no repeated completed build or reader execution.
+
+## Independent installed-evidence acceptance and disposition
+
+[Final review](evidence/docker95-artifact-v1/independent-installed/FINAL-INSTALLED-REVIEW.md):
+**ACCEPT_SCOPED_INSTALLED_IMAGE95_EVIDENCE**,22 independently recomputed public
+consistency checks/exit0, no repeated build or Docker/private reads. Source/
+release75e0b6da49aeef53999abc5528f6d42a24c1cd5f and success
+ea3b66609ad73c9e8ce2d873647e976fecb55120 bindings verified.
+Review raw SHA256 `5cd3ca13a39937ab86f767f6d04c53adde4e3ca52b7125646091529a27e6ff08`.
+Public package/entries/distribution/wrapper/Python facts corroborated field-for-field;
+whole Config/layer/raw isolation/stopped-state assertions remain producer execution
+under the reviewed driver, not independently observed raw daemon metadata.
+
+Scoped installed95 derivative prerequisite is accepted; exact GitHub readback
+and README-only main index remain to finish G16. Full G17/G00/native/human/
+accessibility/security/ordinary installation/protected handoff/live service stay
+open. There is no management startup release, runtime eligibility change,
+registry publication, native-method certification or complete MVP claim.
+Next bounded step: bind this published exact95 image/manifest to the canonical
+producer/adapter, qualify affected refusal/default paths, then separately review
+and release one fresh management startup at an explicitly reviewed allocation.
