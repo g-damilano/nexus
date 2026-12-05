@@ -110,3 +110,37 @@ Scope is one fresh management container, named state and explicit bridge. Existi
 resources remain untouched; desired fixture service is never activated. Two
 Starts/two Stops for authentication/persistence replay are within this one
 fresh-resource journey, not authority for another lab or live VPN operation.
+
+## Actual current-image startup PASS_SCOPED
+
+One released execution **PASS_SCOPED/exit0**,19 HTTP assertions/four memory-only
+fixed nonroot private reads:
+[exact result](evidence/image95-startup-v1/live-public-results.json),
+SHA256 `79a6de65738fe4b59f217bc379c87dfddba8532f7b09c6465b2ffeafcbf02e7c`.
+Actual source-free derived18898 Compose creation and current image9c24a361…
+ff5cfc14 verified, bridge10.254.253.16/28/gateway10.254.253.17/IPv6false.
+[Normalized final metadata](evidence/image95-startup-v1/observed-runtime-public.json)
+is producer-derived from captured logs, not another daemon call/live observer.
+
+Health200, unauthenticated protected API401, initial login200, three profile
+uploads201/static-only, exact mixed2-of3 desired membership/account/service saves
+and safe projections pass. After same-container restart: exact six critical
+file/key/profile/config/ciphertext bytes, canonical managed-account decryption,
+stable safe API state, old session/token401 and fresh distinct consumed login200.
+Secret exclusion passes. Service remains desired only; no action/probe/routing API.
+This is normal authentication through an expert qualifier, not ordinary protected
+token handoff or browser/human acceptance.
+
+Two Starts/two Stops; exact-ID final Stop confirms nonrunning. Container/volume/
+network retained with stable image/config/host/mount/resource identities and
+unchanged original/derived bundles. No daemon/pool/prune/adoption/image build or
+old-lab mutation. Parent35 spawns/19 connects/guard[] are not an OS/native-child
+network sandbox claim. Canonical adapter auth/persistence flags remain false;
+qualifier assertions are separate, not rewritten product flags or ownership.
+
+Prior93 runtime evidence remains scoped to93; this closes the new95 startup seam,
+not a repeated completed old lab. Entire packaged app95/root mirror/manager/API/
+auth/schema/defaults unchanged. Native/full G00/G17, ordinary installation/
+protected first access, publisher trust, Linux-server qualification, viewer/
+desktop, full accessibility/security/human/end-to-end VPN remain open.
+Independent final evidence review/publication pending.

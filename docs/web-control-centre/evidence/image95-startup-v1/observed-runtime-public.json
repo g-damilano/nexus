@@ -1,0 +1,19 @@
+{
+  "image_id": "sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14",
+  "container_id": "f5a5952a4e99afb4446c1225d471ad7f0b2da887f3b5f0348762a95742eab16d",
+  "running": false,
+  "user": "10001:10001",
+  "read_only": true,
+  "subnet": "10.254.253.16/28",
+  "gateway": "10.254.253.17",
+  "ipv6": false,
+  "network_driver": "bridge",
+  "persistent_mounts": [
+    {
+      "type": "volume",
+      "destination": "/var/lib/nexus",
+      "rw": true
+    }
+  ],
+  "scope": "Normalized producer read of already captured final metadata; no extra daemon call or independent live observation"
+}
