@@ -207,3 +207,51 @@ def test_duplicate_security_header_rejected_before_logout(tmp_path, name, varian
         assert (state.config_path.read_bytes(), state.key_path.read_bytes()) == before
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("name", [
+    "Host", "Origin", "Sec-Fetch-Site", SESSION_HEADER, "X-Nexus-CSRF",
+])
+def test_duplicate_security_header_does_not_consume_login_token(tmp_path, name):
+    state = prepare_state(tmp_path / "state")
+    browser = LocalRequests(state)
+
+    async def scenario():
+        before = state.token_path.read_bytes(), state.auth_path.read_bytes()
+        token = state.token_path.read_text().strip()
+        values = {
+            "Host": "127.0.0.1:8765",
+            "Origin": "http://127.0.0.1:8765",
+            "Sec-Fetch-Site": "same-origin",
+            SESSION_HEADER: "unused",
+            "X-Nexus-CSRF": "",
+        }
+        response = await browser.request(
+            "POST", "/api/login", json.dumps({"token": token}).encode(),
+            extra_headers=[(name.swapcase(), values[name])],
+            **{"Sec-Fetch-Site": "same-origin", SESSION_HEADER: "unused"},
+        )
+        assert response.status == 400
+        assert response.headers["Cache-Control"] == "no-store"
+        assert (state.token_path.read_bytes(), state.auth_path.read_bytes()) == before
+        await browser.login(state)
+        assert not state.token_path.exists() and not state.auth_path.exists()
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("repeat_unrelated", [False, True])
+def test_optional_security_headers_absent_and_unrelated_repeats_compatible(tmp_path, repeat_unrelated):
+    state = prepare_state(tmp_path / "state")
+    browser = LocalRequests(state)
+
+    async def scenario():
+        headers = [("Host", "127.0.0.1:8765")]
+        if repeat_unrelated:
+            headers += [("X-Example", "one"), ("x-example", "two")]
+        request = make_mocked_request("GET", "/health", headers=headers, app=browser.app)
+        response = await browser.app._handle(request)
+        assert response.status == 200
+        assert response.headers["Cache-Control"] == "no-store"
+
+    asyncio.run(scenario())

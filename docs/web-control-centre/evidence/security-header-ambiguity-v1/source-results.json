@@ -1,0 +1,25 @@
+{
+  "result": "PASS_SCOPED",
+  "exit": 0,
+  "passed": 46,
+  "pytest_reported_seconds": 8.06,
+  "population": {
+    "security_review_existing": 8,
+    "logout_duplicate_regressions": 15,
+    "login_token_preservation": 5,
+    "optional_and_unrelated_header_compatibility": 2,
+    "management_server_existing": 16
+  },
+  "offline_guard_blocked_events": [],
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py tests/test_management_security_review.py tests/test_management_server.py -q --tb=short -o addopts= -p loguru -p scripts.egress_diagnostic_test_cleanup -o cache_dir=G:/NexusQualification/security-header-ambiguity-v1/cache-after --basetemp G:/NexusQualification/security-header-ambiguity-v1/pytest-after",
+  "environment_root": "G:/NexusQualification/security-header-ambiguity-v1",
+  "environment": "LOCALAPPDATA=<root>/local; TEMP=TMP=<root>/temp; PYTHONDONTWRITEBYTECODE=1",
+  "stdout": "G:/NexusQualification/security-header-ambiguity-v1/after.txt",
+  "warnings": [
+    "Existing pytest_asyncio unset fixture-loop-scope deprecation warning",
+    "Existing aiohttp management_event NotAppKeyWarning"
+  ],
+  "scope": "In-process source middleware/real handler dispatch, no sockets, native daemon, viewer or VPN.",
+  "installed_and_independent_review": "PENDING",
+  "active_tokens_provider_compute_cost": "UNKNOWN"
+}

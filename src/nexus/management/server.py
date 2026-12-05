@@ -241,6 +241,12 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 raise web.HTTPForbidden(text="Remote management is not supported.")
             if any(name in request.headers for name in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto")):
                 raise web.HTTPForbidden(text="Reverse-proxy management is not supported.")
+            # Authority/capability headers must have one interpretation. get()
+            # alone selects the first occurrence, including mixed-case repeats.
+            if any(len(request.headers.getall(name, ())) > 1 for name in (
+                "Host", "Origin", "Sec-Fetch-Site", SESSION_HEADER, "X-Nexus-CSRF",
+            )):
+                raise web.HTTPBadRequest(text="Repeated security headers are not accepted.")
             # No URL carries credentials; access logging is also disabled at CLI.
             if request.query_string:
                 raise web.HTTPBadRequest(text="Query parameters are not accepted.")

@@ -45,3 +45,19 @@ All fifteen ambiguous requests returned200 instead of400. Later preservation
 assertions were NOT_RUN in those failing cases. No permission/environment failure
 or evaluator defect: actual shared middleware selected first values and allowed
 logout. Preserve this frozen test/source baseline in Git before repair.
+
+## Minimal production repair and affected replay
+
+Baseline preserved at `e1c9211f` before production repair. Shared middleware
+uses case-insensitive multidict.getall cardinality, not value comparison or
+first/last selection, for exactly five protected names. Rejects before session
+lookup, operation-event creation and handler; all errors retain security headers.
+Paired server sources remain identical; no other package source changes.
+
+[Affected replay](evidence/security-header-ambiguity-v1/source-results.json):
+**46 passed**, exit0, guard blocked-events[]. Includes original15 regressions,
+five no-login-token-consumption cases, two compatibility controls, existing8
+security and16 server tests. Existing warnings retained. This is in-process source
+evidence, not wire-parser or installed browser proof. Source/static review by
+parent is single-agent; separate independent review and installed qualification
+are pending before closure/publication.
