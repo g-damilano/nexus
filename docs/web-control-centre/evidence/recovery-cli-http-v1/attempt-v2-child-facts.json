@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPED",
+  "target": {
+    "source": "518760cbba42de9afb60b826919973ebc48231a1",
+    "exact95": true,
+    "wheel": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33"
+  },
+  "bootstrap_exit": 0,
+  "ready_observed": true,
+  "fixed_stop_received": true,
+  "control_thread_exited": true,
+  "loop_closed": true,
+  "listener_closed": true,
+  "no_pending_tasks": true,
+  "guard": {
+    "spawns": 0,
+    "binds": 1,
+    "connects": 0,
+    "blocked": []
+  }
+}

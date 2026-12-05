@@ -1,0 +1,129 @@
+{
+  "status": "PASS_SCOPED",
+  "phase": "complete",
+  "fixture_api": [
+    {
+      "name": "source_login",
+      "status": 200
+    },
+    {
+      "name": "profile",
+      "status": 201
+    },
+    {
+      "name": "profile",
+      "status": 201
+    },
+    {
+      "name": "profile",
+      "status": 201
+    },
+    {
+      "name": "accounts_revision",
+      "status": 200
+    },
+    {
+      "name": "accounts_save",
+      "status": 200
+    },
+    {
+      "name": "service",
+      "status": 200
+    }
+  ],
+  "http": [
+    {
+      "name": "health",
+      "status": 200
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401
+    },
+    {
+      "name": "old_source_session",
+      "status": 401
+    },
+    {
+      "name": "consumed_source_token",
+      "status": 401
+    },
+    {
+      "name": "fresh_login",
+      "status": 200
+    },
+    {
+      "name": "configuration",
+      "status": 200
+    },
+    {
+      "name": "accounts",
+      "status": 200
+    },
+    {
+      "name": "inventory",
+      "status": 200
+    },
+    {
+      "name": "logout",
+      "status": 200
+    },
+    {
+      "name": "old_new_session",
+      "status": 401
+    }
+  ],
+  "target": {
+    "source": "518760cbba42de9afb60b826919973ebc48231a1",
+    "exact95": true,
+    "wheel": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33"
+  },
+  "fixed_stop_written": true,
+  "fixed_stop_drained": true,
+  "stdin_closed": true,
+  "child_exit": 0,
+  "child_liveness": "exited",
+  "child_facts": "AVAILABLE",
+  "client_closed": true,
+  "cleanup_errors": [],
+  "original_failure": null,
+  "source_lock_released_before_cli": true,
+  "reservation_closed_before_spawn": true,
+  "fresh_capability_distinct": true,
+  "revision_digests_rebound": true,
+  "source_bytes_preserved": true,
+  "critical_data_preserved": true,
+  "ciphertext_preserved": true,
+  "only_key_path_rebound": true,
+  "canonical_account_decryption": true,
+  "mixed_membership_preserved": true,
+  "reservation_closed": true,
+  "child": {
+    "status": "PASS_SCOPED",
+    "target": {
+      "source": "518760cbba42de9afb60b826919973ebc48231a1",
+      "exact95": true,
+      "wheel": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33"
+    },
+    "bootstrap_exit": 0,
+    "ready_observed": true,
+    "fixed_stop_received": true,
+    "control_thread_exited": true,
+    "loop_closed": true,
+    "listener_closed": true,
+    "no_pending_tasks": true,
+    "guard": {
+      "spawns": 0,
+      "binds": 1,
+      "connects": 0,
+      "blocked": []
+    }
+  },
+  "target_closure_after": true,
+  "guard": {
+    "spawns": 1,
+    "binds": 1,
+    "connects": 0,
+    "blocked": []
+  }
+}

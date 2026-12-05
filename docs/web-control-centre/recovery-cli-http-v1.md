@@ -136,3 +136,46 @@ freezes recipe SHA256
 `19f90dd2de5d5635585d96624d9b14f81c9e493bf242bdfbebf7a13396d99a86`.
 Earlier acceptance missed hook recursion; its limitation remains explicit.
 One new command on fresh-v2 resources is authorized under the unchanged contract.
+
+## Actual fresh-v2 installed startup result
+
+Frozen f85b5b0b/recipe19f90dd2 command above completed **exit0/PASS_SCOPED**.
+[Exact public producer facts](evidence/recovery-cli-http-v1/attempt-v2-public-results.json)
+SHA256 `5e3c9497a1ee864065a16d5d7619cad8dc8ec0409c47d0310250a126d3190c56`;
+[child facts](evidence/recovery-cli-http-v1/attempt-v2-child-facts.json)
+SHA256 `b8d989cff8b31fa74aabab06d98d1c783d4f706163ea2a103d6a1f1eba204a42`.
+They are public-field outputs of the frozen driver, copied byte-for-byte; raw
+logs/tokens/canonical state remain private in the new-v2 root.
+
+**10 actual HTTP assertions**, not ten new unit tests:
+health200; unauthenticated401; old source session401; consumed old token401;
+fresh login200; configuration200; accounts200; inventory200; logout200;
+logged-out new session401. Seven source fixture API calls and one source-session
+check are in-process setup, not additional wire checks. Source fixture lock
+released before actual child bootstrap; argument parsing, recreation, native
+destination lock and aiohttp startup are unmodified installed code.
+
+Identity/key/three profiles and ciphertext preserved, canonical configuration
+equal except verified absolute key path. API configuration/account digests match
+destination bytes/canonical section and differ from final source digests. Actual
+nonempty AccountStore.snapshot decryption succeeds behind the accounts response;
+not an HTTP plaintext-export assertion. Exact mixed2-of3 desired membership and
+revision1 preserved, no recorded applied revision/live verification. Source bytes
+remain exact, including after shutdown. Fresh capability differs and is consumed.
+Original consumed source token is not evidence about an unused source token.
+
+One child exit0; stop write/drain/closed stdin, closed client/reservation, child
+control thread exit, closed event loop/listener, no pending tasks, no cleanup
+errors; both app-phase guard blocked lists empty. Parent audit counters are
+spawns1/binds1/connects0; child binds1. **Windows Proactor connections are not
+fully represented by socket.connect audit counters**: connects0 does not mean no
+connections, nor prove OS-wide egress isolation. The ten returned responses and
+literal-loopback driver bind the actual wire scope. Guards are process-local
+checks, not an OS sandbox. No DNS/engine/VPN operation requested or qualified.
+
+Existing wheel302b52d1... and exact95 target match before/after; no artifact build,
+dependency install, production/UI/engine/default change or older-lab mutation.
+Both roots retained. Installed evidence review is pending, not independent replay.
+Native/full G00/G17, G12 actual cost, ordinary installation/protected handoff,
+Docker recovery, atomic/fault recovery, integrated accessibility/security,
+human and end-to-end service acceptance remain open. No complete-delivery claim.
