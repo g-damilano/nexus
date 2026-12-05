@@ -1,0 +1,24 @@
+{
+  "outcome": "BLOCKED",
+  "code": "docker_operation_uncertain",
+  "exit_code": 1,
+  "cleanup": "no_container_attempt",
+  "partial_custody": {
+    "network": "confirmed_absent",
+    "volume": "owned_retained"
+  },
+  "resources_retained": true,
+  "health_verified": false,
+  "recovery": "Do not blindly retry or create new storage. Review the exact labelled resources retained in private evidence.",
+  "classification": "DOCKER_ADDRESS_POOLS_EXHAUSTED",
+  "volume_create_exit": 0,
+  "network_create_exit": 1,
+  "network_create_timed_out": false,
+  "container_attempts": 0,
+  "http_assertions": 0,
+  "private_reader_calls": 0,
+  "fixture_lifecycle_state_calls": 0,
+  "old_lab_operations": 0,
+  "no_retry_or_cleanup_override": true,
+  "requires_operator_decision": "Free explicitly approved unused network capacity or approve a reviewed subnet/address-pool change; no retained network deletion or adoption authorized."
+}

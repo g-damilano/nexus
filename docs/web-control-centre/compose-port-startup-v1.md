@@ -149,3 +149,38 @@ Frozen one-attempt command:
 ```powershell
 & 'F:/GitHub/nexus/.venv/Scripts/python.exe' -B -P docs/web-control-centre/evidence/compose-port-startup-v1/replay.py --run-reviewed-resource-gate-released
 ```
+
+## Actual one-attempt result — external Docker network-capacity HOLD
+
+Released command completed **exit1/HOLD**, before container creation:
+[producer result](evidence/compose-port-startup-v1/live-hold-results.json),
+[allowlisted native outcome and classification](evidence/compose-port-startup-v1/live-hold-normalized.json).
+Actual local context check passed. Canonical derived entry reached fresh creation:
+volume create exit0; network create exit1/timed_out=false. Its retained private
+daemon message matches “all predefined address pools have been fully subnetted”.
+This is **DOCKER_ADDRESS_POOLS_EXHAUSTED**, not a proven application defect,
+permission refusal, native timeout or a parser/observer failure.
+
+Canonical outcome `BLOCKED/docker_operation_uncertain`, cleanup
+`no_container_attempt`, network `confirmed_absent`, volume `owned_retained`.
+One new lab-labelled volume retained. No container attempted/started, HTTP
+assertion, private reader, fixture Observe/Stop/Start or product authority.
+Parent guard[]/spawns2/connects0; native Docker subcommands are distinct from these
+parent counters. No image build/pull, old-lab operation, prune/delete, alternate
+subnet/network, backend change or repeat was attempted. Both parent processes
+returned; no parent timeout or force-kill. Raw native logs stay private; no raw
+daemon/host inventory or private state is published.
+
+Health/authentication/persistence/restart/final-container-stop suffix is **NOT_RUN**,
+not failed application acceptance and not a partial PASS. No container exists to
+stop in this attempt; owned volume retention is deliberate custody, not removal.
+The one-attempt lock is consumed and remains in place. Original preparation roots
+and unrelated retained labs are untouched. Independent blocked-evidence review
+and exact publication remain pending.
+
+**Operator decision required before another resource attempt:** free an explicitly
+approved unused Docker network, or approve a reviewed nonconflicting subnet/
+address-pool allocation. The agent is not authorized to prune retained networks,
+adopt an existing lab bridge, choose an unreviewed subnet, change daemon pools or
+retry blindly. Source/recipe gates remain intact; a stopped bounded outcome and
+recoverable publication are the current deliverable, not successful installation.

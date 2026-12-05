@@ -1,0 +1,18 @@
+{
+  "status": "HOLD",
+  "phase": "actual_derived_launch",
+  "http": [],
+  "private_reader_calls": 0,
+  "fixture_state_calls": 0,
+  "fixture_operations": [],
+  "product_ownership_authority": false,
+  "process_phase": "actual-derived-launch",
+  "exception_class": "Hold",
+  "hold_code": "child_nonzero",
+  "failure_disposition": "retain_no_additional_state_call",
+  "guard": {
+    "spawns": 2,
+    "connects": 0,
+    "blocked": []
+  }
+}
