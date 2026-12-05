@@ -1,0 +1,84 @@
+# DEP-PORT — source-free explicit management-port recovery
+
+Base `5bb18f4eac4dd5b8f3e1b49bc37b65d1e18c133e`.
+Ordinary-installation requirement: recover an occupied management port without
+source checkout, Python regeneration or manual JSON editing. Existing Compose
+candidate detects the conflict but has no consumer-side reselection command.
+
+## Frozen bounded contract
+
+Add bundled `Prepare-NexusComposePortCandidate.ps1`: explicit unprivileged port,
+absent disjoint output directory, exact local bundle/hash/port bindings checked,
+one probe of that numeric loopback port, then a fresh derived bundle. Preserve
+image, instance/resource names, state volume/target, container hardening and
+127.0.0.1 exposure. Change only command port/published port, manifest port/file
+digest and declared derivation custody. No scanning, fallback, launch, token read,
+browser, Docker, resource adoption or original-bundle mutation. Existing launch
+remains a separate consented operation and rechecks the port; probe is not a lease.
+Partial preparation stays marked and cannot be launched or reused automatically.
+Checksums are local custody, not publisher authentication.
+
+Qualify real native PowerShell preparation on fresh isolated G: files/loopback
+reservations, plus pure generator tests and independent source/counterexample
+review. This advances one ordinary-installation failure-recovery obligation,
+not complete installation, protected first access, actual alternate-port Docker
+startup, image acquisition/trust or a supported release. Old GUI/desktop holds
+remain untouched. No live VPN or runtime main merge.
+
+## Choice, authority and baseline
+
+Recovered AGENTS/handoff/goal, deployment specification, design baseline, latest
+status and scoped source. Original handoff82b429cf is historical; preserve all
+intervening work. Independent read-only exploration identified this exact gap.
+Selected over a new native trust/signature layer: direct existing consumer value
+and no new crypto/distribution framework. Full native installation needs absent
+venv/dependency/host/service prerequisites; qualified Compose/recovery journeys
+stay closed rather than repeated. No UI design change or new authentication.
+
+An exploratory native-packaging baseline ran before this choice:
+`safe_pytest.py tests/test_service_packaging.py tests/test_service_packaging_review.py`
+with supported F: Python3.12.10 -B -P, explicit loguru/cleanup plugins,
+fresh G:/NexusQualification/native-installer-trust-tests-v1 baseline/cache and
+isolated LOCALAPPDATA/TEMP/TMP. **37 passed in18.38s/exit0/guard[]**.
+That population is not affected by this selected slice and earns no new DEP-PORT
+credit; its actual cost is retained, not disguised as necessary port coverage.
+
+Pinned private v0.3/original CALR_ROUTE/RVR_CALR custody retains the hashes in
+method-authority-recovery.md; no private source published. Native/latest authority
+and full G00/G17 held. Actual substitute: bounded structured comparison, native
+offline tests and independent challenge, not native method certification.
+Parent product/architecture/developer/process review is single-agent; independent
+source review is separately attributed. Actual active/wait/tokens/provider/compute
+cost UNKNOWN; G12 remains held, no measured-efficiency claim.
+
+## Initial source/native result — promotion HOLD
+
+Affected generator baseline13 passed in0.64s/exit0/guard[] before edits; modified
+generator13 passed in0.66s/exit0/guard[]. Existing exact bundle-member oracle
+adds the new shipped preparation script; it is not weakened to a subset.
+
+Fresh source-free input was generated using the unchanged qualified93 wheel
+`19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952`,
+its retained exact package/entry manifest, and immutable imageef1bf377... metadata.
+No build, image/container operation, service start or old-lab mutation.
+New scripts4 hashed; input manifest SHA256
+`1783823a8218c077dbc5877da0f4807b778c56b855db03fd54752e780586f175`.
+This old93 payload is fixture metadata for adapter preparation, not new current95
+application/startup acceptance. Parent/child application source remains unchanged.
+
+Actual Windows PowerShell5.1 native harness completed **18 cases/exit0**:
+[original producer results](evidence/compose-port-v1/native-initial-results.json).
+Fresh owned loopback reservations/files/junction, original bundle bytes unchanged.
+One final-manifest-write failure is injected explicitly by replacing only the
+test's writer helper, then restoring it; this is not an unmodified success case.
+No Docker, management, token or browser operation is called on these code paths;
+the zero fields are harness/source-scoped declarations, not OS-wide monitoring.
+
+[Independent static review](evidence/compose-port-v1/independent-initial-review.md)
+requests changes despite those passes: R1 possible trailing-dot/space alias
+containment gap (native confirmation pending), R2 accepted-Compose-image mismatch.
+Initial preparation SHA256
+`93f7b09d927d4a4ca10a7cf8553feef61ba9667c5d417c35c2f50f3c14c38325`.
+Promotion remains HOLD; old passes do not compensate for untested critical aliases.
+Confirm the witness on owned fresh fixtures, repair only originating boundaries,
+retain exact failed/unknown outcomes and requalify affected controls.

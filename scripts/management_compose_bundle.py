@@ -77,6 +77,7 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
         "compose.json": (json.dumps(contract, indent=2) + "\n").encode(),
         "Start-NexusManagementCandidate.ps1": (root / "Start-NexusManagementCandidate.ps1").read_bytes(),
         "Start-NexusComposeCandidate.ps1": (root / "Start-NexusComposeCandidate.ps1").read_bytes(),
+        "Prepare-NexusComposePortCandidate.ps1": (root / "Prepare-NexusComposePortCandidate.ps1").read_bytes(),
     }
     manifest = {
         "schema": 1, "scope": "local-only candidate; publisher authentication HOLD",
@@ -93,6 +94,8 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
         "LOCAL CANDIDATE ONLY: Windows64 PowerShell5.1, existing Docker Desktop Linux/amd64 on G:.\n"
         "The exact image must already exist locally. No download/build/pull or source checkout.\n"
         "Review: powershell.exe -NoProfile -File .\\Start-NexusComposeCandidate.ps1\n"
+        "Port conflict: run Prepare-NexusComposePortCandidate.ps1 -Port CHOSEN_PORT -OutputDirectory NEW_DIRECTORY.\n"
+        "This prepares only a fresh derived bundle; then review and explicitly approve its normal launch.\n"
         "Consent: same command with -ApproveCreation and -EvidenceDirectory NEW_PRIVATE_G_DIRECTORY.\n"
         "Creates only this candidate's fresh named state/container/network and loopback management.\n"
         "Existing names/evidence refuse retry; preserve resources and request exact-owned review.\n"

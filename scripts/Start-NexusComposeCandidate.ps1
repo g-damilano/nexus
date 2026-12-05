@@ -13,6 +13,7 @@ $requestedEvidence = $EvidenceDirectory
 $requestedNoBrowser = [bool]$NoBrowser
 try {
     $bundle = $PSScriptRoot
+    if (Test-Path -LiteralPath (Join-Path $bundle '.port-preparation-incomplete')) { throw 'bundle_preparation_incomplete' }
     $manifest = Get-Content -LiteralPath (Join-Path $bundle 'candidate.json') -Raw | ConvertFrom-Json
     if ($manifest.schema -ne 1 -or $manifest.image_id -cnotmatch '^sha256:[0-9a-f]{64}$') { throw 'bundle_manifest_rejected' }
     foreach ($name in @('compose.json', 'Start-NexusManagementCandidate.ps1', 'Start-NexusComposeCandidate.ps1')) {

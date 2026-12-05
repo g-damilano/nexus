@@ -93,7 +93,8 @@ def test_generated_bundle_is_complete_without_checkout(tmp_path, monkeypatch):
     manifest = generate(output, wheel, proof, IMAGE, "nexus-fixture", "nexus-fixture-state", 18841, "a"*40)
     assert {p.name for p in output.iterdir()} == {
         "compose.json", "candidate.json", "README.txt",
-        "Start-NexusManagementCandidate.ps1", "Start-NexusComposeCandidate.ps1"}
+        "Start-NexusManagementCandidate.ps1", "Start-NexusComposeCandidate.ps1",
+        "Prepare-NexusComposePortCandidate.ps1"}
     assert all(hashlib.sha256((output / k).read_bytes()).hexdigest() == v
                for k, v in manifest["files"].items())
     assert len(manifest["package_sha256"]) == 93
