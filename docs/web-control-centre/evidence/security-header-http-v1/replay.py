@@ -11,7 +11,7 @@ import textwrap
 ROOT = Path(__file__).resolve().parents[4]
 BASE = "b801fcfcab667c9bb95381f49cd96d33a4565945"
 INPUTS = Path("G:/NexusQualification/security-header-http-inputs-v1")
-OUTPUT = Path("G:/NexusQualification/security-header-http-private-v2")
+OUTPUT = Path("G:/NexusQualification/security-header-http-private-v3")
 SHIP = Path("G:/NexusQualification/security-header-ambiguity-v1/shipping")
 TARGET = SHIP / "target"
 SERVER_SHA = "cc671c7041be3d8554b6939d74b9de06b618233dc11efec38a631e31d33d782f"
@@ -109,17 +109,21 @@ def raw_head(head):
     return length, fields
 
 
-def raw_request(path, headers, body):
+def raw_request(path, headers, body, duplicate="Host"):
     assert path in ("/api/login", "/api/logout")
-    assert sum(k.lower() == "host" for k, v in headers) == 2
     allowed = {"host", "origin", "sec-fetch-site", "x-nexus-session", "x-nexus-csrf"}
+    assert duplicate.lower() in allowed
+    counts = {name: sum(k.lower() == name for k, v in headers) for name in allowed}
+    assert counts[duplicate.lower()] == 2
+    assert counts["host"] == (2 if duplicate == "Host" else 1)
+    assert all(count <= 1 for name, count in counts.items() if name != duplicate.lower())
     assert all(k.lower() in allowed and "\r" not in k + v and "\n" not in k + v
                for k, v in headers)
     payload = json.dumps(body).encode("ascii")
     lines = [f"POST {path} HTTP/1.1", *(f"{k}: {v}" for k, v in headers),
              "Content-Type: application/json", f"Content-Length: {len(payload)}", "Connection: close", "", ""]
     wire = "\r\n".join(lines).encode("ascii") + payload
-    assert sum(line.split(b":", 1)[0].lower() == b"host"
+    assert sum(line.split(b":", 1)[0].lower() == duplicate.lower().encode("ascii")
                for line in wire.split(b"\r\n\r\n", 1)[0].split(b"\r\n")[1:]) == 2
     return wire
 
@@ -178,6 +182,32 @@ def protocol_preflight():
             raise AssertionError("bad protocol response accepted")
     print(json.dumps({"status": "PASS_PROTOCOL_PREFLIGHT", "raw_response_controls": 9,
                       "target": target_proof(), "application_http_or_child_calls": 0}))
+
+
+def raw_matrix_preflight():
+    import asyncio
+    import aiohttp
+    from multidict import CIMultiDict
+    names = ["Host", "Origin", "Sec-Fetch-Site", "X-Nexus-Session", "X-Nexus-CSRF"]
+    values = {n: "synthetic" for n in names}
+    values["Host"] = "127.0.0.1:12345"
+    for name in names:
+        headers = list(values.items()) + [(name.swapcase(), "other")]
+        wire = raw_request("/api/login", headers, {"token": "synthetic"}, name)
+        head, body = wire.split(b"\r\n\r\n", 1)
+        selected = [line for line in head.split(b"\r\n")[1:]
+                    if line.split(b":", 1)[0].lower() == name.lower().encode()]
+        assert len(selected) == 2 and json.loads(body) == {"token": "synthetic"}
+
+    async def diagnose_sender():
+        async with aiohttp.ClientSession() as client:
+            for name in names:
+                prepared = client._prepare_headers(CIMultiDict(list(values.items()) + [(name.swapcase(), "other")]))
+                assert len(prepared.getall(name)) == 1
+    asyncio.run(diagnose_sender())
+    print(json.dumps({"status": "PASS_RAW_MATRIX_PREFLIGHT", "raw_serialization_controls": 5,
+                      "full_client_normalization_observations": 5, "target": target_proof(),
+                      "application_http_or_child_calls": 0}))
 
 
 def pure():
@@ -282,8 +312,8 @@ def run():
                     cookie_jar=aiohttp.DummyCookieJar(), trace_configs=[trace])
                 client._retry_connection = False  # Same pinned qualifier setting as LOG-H.
 
-                async def raw_host(path, headers, body):
-                    # Host-only finite fixed HTTP transport; no client/server override.
+                async def raw_rejected(path, headers, body, duplicate):
+                    # Fixed negative-request transport; no client/server override.
                     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
                     sock.setblocking(False)
                     writer = None
@@ -291,7 +321,7 @@ def run():
                         async with asyncio.timeout(5):
                             await asyncio.get_running_loop().sock_connect(sock, ("127.0.0.1", port))
                             reader, writer = await asyncio.open_connection(sock=sock, limit=65536)
-                            writer.write(raw_request(path, headers, body))
+                            writer.write(raw_request(path, headers, body, duplicate))
                             await writer.drain()
                             head = await reader.readuntil(b"\r\n\r\n")
                             # Fixed atom projection BEFORE any protocol assertion;
@@ -316,11 +346,11 @@ def run():
                     facts["phase"] = label
                     assert len(facts["http"]) < MAX_HTTP
                     ctx = {"duplicate": duplicate, "observed": False}
-                    if duplicate == "Host":
+                    if duplicate:
                         assert method == "POST" and expected == 400
-                        text, response_headers = await raw_host(path, headers, body)
+                        text, response_headers = await raw_rejected(path, headers, body, duplicate)
                         status = 400  # raw_head requires the actual wire400 status.
-                        ctx["observed"] = True  # raw_request verifies two serialized Host fields.
+                        ctx["observed"] = True  # raw_request verifies two serialized selected fields.
                     else:
                         async with client.request(method, origin + path, headers=CIMultiDict(headers),
                                                   json=body, allow_redirects=False,
@@ -333,7 +363,7 @@ def run():
                     if duplicate:
                         assert ctx["observed"]
                         row["two_header_fields_verified"] = True
-                        row["sender"] = "raw_http" if duplicate == "Host" else "aiohttp"
+                        row["sender"] = "raw_http"
                         assert all(value not in text for value in secrets)
                         if text == "Repeated security headers are not accepted.":
                             assert response_headers["Cache-Control"] == "no-store"
@@ -466,6 +496,8 @@ if __name__ == "__main__":
         transport_preflight()
     elif sys.argv[1:] == ["--protocol-preflight"]:
         protocol_preflight()
+    elif sys.argv[1:] == ["--raw-matrix-preflight"]:
+        raw_matrix_preflight()
     else:
         assert sys.argv[1:] == ["--run"]
         raise SystemExit(run())

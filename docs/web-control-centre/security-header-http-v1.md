@@ -143,3 +143,10 @@ Twenty-two normal requests remain pinned aiohttp. No client monkeypatch,
 application override, relaxed400/secret/state requirement or source change.
 New five-name full-wire serialization preflight and independent recipe acceptance
 are required BEFORE any v3 fresh-root attempt.
+
+V3 raw matrix preflight passes: five actual serialized-field controls and five
+full-session normalization observations. Guard8/protocol9 unchanged, not rerun.
+Source compile passes; v3 root absent. Executor SHA256
+`0448dc3e7b272a7b6265d95a89cf18db25a31f2158624a67b164317f95de0084`.
+Live gate stays CLOSED pending independent recipe review. No production files
+changed throughout these qualifier corrections.

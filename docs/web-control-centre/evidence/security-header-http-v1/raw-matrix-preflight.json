@@ -1,0 +1,14 @@
+{
+  "status": "PASS_RAW_MATRIX_PREFLIGHT",
+  "exit": 0,
+  "raw_serialization_controls": 5,
+  "full_client_normalization_observations": 5,
+  "meaning": "Every selected protected name has exactly two serialized raw fields; full aiohttp session preparation collapses each differently cased duplicate.",
+  "target94_wheel_and_custody": "PASS",
+  "application_http_or_child_calls": 0,
+  "frozen_v3_executor_sha256": "0448dc3e7b272a7b6265d95a89cf18db25a31f2158624a67b164317f95de0084",
+  "fresh_v3_root_absent": true,
+  "live_execution_gate": "CLOSED_PENDING_INDEPENDENT_RECIPE_REVIEW",
+  "carried_unchanged": "scope guard8 and response protocol9 controls",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/security-header-http-v1/replay.py --raw-matrix-preflight"
+}
