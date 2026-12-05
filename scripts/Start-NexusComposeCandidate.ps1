@@ -16,34 +16,12 @@ $requestedCheckPrerequisites = [bool]$CheckPrerequisites
 
 function Get-NexusComposeSubnet {
     param($Value)
-    if ($Value -isnot [string] -or $Value -cnotmatch '^([0-9.]+)/28$') { throw 'bundle_subnet_rejected' }
-    $address = $null
-    if (-not [Net.IPAddress]::TryParse($Matches[1], [ref]$address) -or
-        $address.AddressFamily -ne [Net.Sockets.AddressFamily]::InterNetwork -or
-        -not [string]::Equals($Value, ($address.ToString() + '/28'), [StringComparison]::Ordinal)) {
-        throw 'bundle_subnet_rejected'
-    }
-    $bytes = $address.GetAddressBytes()
-    $private = $bytes[0] -eq 10 -or ($bytes[0] -eq 172 -and $bytes[1] -ge 16 -and $bytes[1] -le 31) -or
-        ($bytes[0] -eq 192 -and $bytes[1] -eq 168)
-    if (-not $private -or $bytes[3] % 16 -ne 0) { throw 'bundle_subnet_rejected' }
-    return $Value
+    return (Get-NexusCandidateSubnet $Value)
 }
 
 function Assert-NexusComposeSubnetBinding {
     param($Info, [string]$Subnet)
-    if (-not $Subnet) { return } # Preserve the unchanged default-pool path.
-    $Subnet = Get-NexusComposeSubnet $Subnet
-    $configs = @($Info.IPAM.Config)
-    $parts = ($Subnet.Split('/')[0]).Split('.')
-    $gateway = '{0}.{1}.{2}.{3}' -f $parts[0], $parts[1], $parts[2], ([int]$parts[3] + 1)
-    if (-not [string]::Equals($Info.Driver, 'bridge', [StringComparison]::Ordinal) -or
-        $Info.EnableIPv6 -isnot [bool] -or $Info.EnableIPv6 -ne $false -or
-        -not [string]::Equals($Info.IPAM.Driver, 'default', [StringComparison]::Ordinal) -or $configs.Count -ne 1 -or
-        -not [string]::Equals($configs[0].Subnet, $Subnet, [StringComparison]::Ordinal) -or
-        -not [string]::Equals($configs[0].Gateway, $gateway, [StringComparison]::Ordinal)) {
-        throw 'bundle_subnet_binding_mismatch'
-    }
+    Assert-NexusCandidateSubnetBinding $Info $Subnet
 }
 
 function Assert-NexusComposeImageBinding {
@@ -67,7 +45,7 @@ try {
     Assert-NexusComposeImageBinding $manifest
     $requestedSubnet = ''
     if ($manifest.PSObject.Properties.Name -ccontains 'network_subnet') {
-        $requestedSubnet = Get-NexusComposeSubnet $manifest.network_subnet
+        $requestedSubnet = $manifest.network_subnet
     }
     foreach ($name in @('compose.json', 'Start-NexusManagementCandidate.ps1', 'Start-NexusComposeCandidate.ps1')) {
         $hash = (Get-FileHash -LiteralPath (Join-Path $bundle $name) -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -80,6 +58,9 @@ try {
         $compose.services.management.command[2] -cne [string]$manifest.port -or
         $compose.name -cne $manifest.instance) { throw 'bundle_contract_mismatch' }
     . (Join-Path $bundle 'Start-NexusManagementCandidate.ps1')
+    if ($manifest.PSObject.Properties.Name -ccontains 'network_subnet') {
+        $requestedSubnet = Get-NexusComposeSubnet $requestedSubnet
+    }
     $script:BundleManifest = $manifest
     $script:BundlePath = $bundle
     $script:BundleNetworkSubnet = $requestedSubnet
@@ -98,14 +79,12 @@ try {
     }
 
     function Get-NexusLaunchPlan {
-        param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port)
+        param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port, $NetworkSubnet = '')
         Assert-NexusCandidate ($ImageId -ceq $script:BundleManifest.image_id) 'bundle_image_mismatch'
+        Assert-NexusCandidate (-not $NetworkSubnet -or $NetworkSubnet -ceq $script:BundleNetworkSubnet) 'bundle_subnet_input_mismatch'
         $plan = & $script:OriginalPlan $ImageId `
-            $InstanceName $StateVolume $StateTarget $Port
+            $InstanceName $StateVolume $StateTarget $Port $script:BundleNetworkSubnet
         if ($plan.outcome -ne 'BLOCKED') { $plan.image = $ImageId }
-        if ($plan.outcome -ne 'BLOCKED' -and $script:BundleNetworkSubnet) {
-            $plan | Add-Member NoteProperty network_subnet $script:BundleNetworkSubnet
-        }
         return $plan
     }
 
@@ -130,9 +109,11 @@ try {
                     "nexus.bundle.image=$($script:BundleManifest.image_id)") + $Arguments[2..($Arguments.Count - 1)]
                 if ($Arguments[0] -ceq 'network' -and $script:BundleNetworkSubnet) {
                     Assert-NexusCandidate ($Arguments[-1] -ceq ($script:BundleManifest.instance + '-network')) 'bundle_network_name_mismatch'
-                    Assert-NexusCandidate (-not ($Arguments -contains '--subnet')) 'bundle_duplicate_subnet'
-                    $Arguments = $Arguments[0..($Arguments.Count - 2)] +
-                        @('--subnet', $script:BundleNetworkSubnet, $Arguments[-1])
+                    $indices = @(0..($Arguments.Count - 1) | Where-Object { $Arguments[$_] -ceq '--subnet' })
+                    Assert-NexusCandidate ($indices.Count -eq 1 -and $indices[0] -eq $Arguments.Count - 3 -and
+                        $Arguments[$indices[0] + 1] -ceq $script:BundleNetworkSubnet) 'bundle_subnet_arguments_mismatch'
+                } elseif ($Arguments[0] -ceq 'network') {
+                    Assert-NexusCandidate (-not ($Arguments -contains '--subnet')) 'bundle_subnet_arguments_mismatch'
                 }
             }
         } elseif ($Arguments.Count -ge 1 -and $Arguments[0] -ceq 'version') {

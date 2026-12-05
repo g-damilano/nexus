@@ -1,10 +1,15 @@
 # Recoverable development index
 
+**OWN-NET95 actual authenticated management ownership:** [canonical subnet
+integration, offline regressions and fresh95 issuance/401/Stop](owned-subnet-v1.md).
+No token, desktop or first-access creator; final evidence independently accepted,
+exact publication pending.
+
 **FA-IMG95 explicit current-image creator/attestation compatibility:**
 [25 source/23 synthetic MAC-schema cases and3 real early refusals](first-access95-binding-v1.md).
 Old default preserved; no positive creator/Docker/desktop/token operation.
-Independent final evidence accepted; exact publication pending; current95
-installed handoff remains held.
+Published01e1e2e3/16 exact blobs/README-only mainf6d3f033; current95
+installed handoff remains held. OWN-NET95 separately qualifies management issuance.
 
 **DEP-CHECK source-free prerequisite review and shared-launch qualification:**
 [fixed phase guidance, real CLI cases and fresh health-only journey](installation-preflight-v1.md).

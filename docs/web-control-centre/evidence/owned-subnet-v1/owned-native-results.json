@@ -1,0 +1,175 @@
+{
+    "status":  "PASS",
+    "passed":  41,
+    "legacy_cases":  23,
+    "cases":  [
+                  {
+                      "name":  "legacy_default_unchanged",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "image_captured_before_manager_dot_source",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "canonical_plan_2",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "canonical_plan_3",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_4",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_5",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_6",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_7",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_8",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_9",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_10",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_descriptor_refuses",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "privileged_port_refuses",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "creator_to_real_owned_dispatch_13",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "creator_to_real_owned_dispatch_14",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "real_layered_verifiers_15",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "real_layered_verifiers_16",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "image_no_mac",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "image_owned_only_resign",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "unknown_image_resigned",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "bad_capsule_mac",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "foreign_capsule_id",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "creator_digest",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "default_plan_shape_preserved",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "explicit_plan_and_exact_network_args",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_plan_25",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_plan_26",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_plan_27",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_plan_28",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_plan_29",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "first_access_plan_forwards_explicit_subnet",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "extended_owned_and_first_access_chain",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "attested_refusal_empty",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "attested_refusal_public",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "attested_refusal_changed_without_mac",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "attested_refusal_dropped_field",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "attested_refusal_consent_mismatch",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "attested_refusal_missing_consent_field",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "attested_refusal_extra_field",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "status_cannot_override_subnet",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "owner_observation_has_shared_subnet_gate",
+                      "status":  "PASS"
+                  }
+              ],
+    "docker_calls":  0,
+    "desktop_calls":  0,
+    "token_reads":  0,
+    "scope":  "Real schema/MAC validation with explicitly synthetic metadata/host/artifact/launch seams; no live ownership."
+}

@@ -1,0 +1,9 @@
+{
+  "result": "FAIL",
+  "case": "default_plan_unchanged",
+  "exit": 1,
+  "core_worktree_sha256": "724b85faca0cf90efc7f5fe93ea9d9c63891a0245e504f578d63c80e45be793e",
+  "cause": "Draft edit placed plan return/subnet assignment in recovery function, not Get-NexusLaunchPlan",
+  "docker_calls": 0,
+  "runtime_attempts": 0
+}

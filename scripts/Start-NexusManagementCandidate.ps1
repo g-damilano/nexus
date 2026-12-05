@@ -21,11 +21,44 @@ param(
     [string]$EvidenceDirectory = '',
     [switch]$ApproveCreation,
     [switch]$NoBrowser,
-    [switch]$CheckPrerequisites
+    [switch]$CheckPrerequisites,
+    [string]$NetworkSubnet = ''
 )
 
+function Get-NexusCandidateSubnet {
+    param($Value)
+    if ($Value -isnot [string] -or $Value -cnotmatch '^([0-9.]+)/28$') { throw 'candidate_subnet_rejected' }
+    $address = $null
+    if (-not [Net.IPAddress]::TryParse($Matches[1], [ref]$address) -or
+        $address.AddressFamily -ne [Net.Sockets.AddressFamily]::InterNetwork -or
+        -not [string]::Equals($Value, ($address.ToString() + '/28'), [StringComparison]::Ordinal)) {
+        throw 'candidate_subnet_rejected'
+    }
+    $bytes = $address.GetAddressBytes()
+    $private = $bytes[0] -eq 10 -or ($bytes[0] -eq 172 -and $bytes[1] -ge 16 -and $bytes[1] -le 31) -or
+        ($bytes[0] -eq 192 -and $bytes[1] -eq 168)
+    if (-not $private -or $bytes[3] % 16 -ne 0) { throw 'candidate_subnet_rejected' }
+    return $Value
+}
+
+function Assert-NexusCandidateSubnetBinding {
+    param($Info, [string]$Subnet)
+    if (-not $Subnet) { return }
+    $Subnet = Get-NexusCandidateSubnet $Subnet
+    $configs = @($Info.IPAM.Config)
+    $parts = ($Subnet.Split('/')[0]).Split('.')
+    $gateway = '{0}.{1}.{2}.{3}' -f $parts[0], $parts[1], $parts[2], ([int]$parts[3] + 1)
+    if (-not [string]::Equals($Info.Driver, 'bridge', [StringComparison]::Ordinal) -or
+        $Info.EnableIPv6 -isnot [bool] -or $Info.EnableIPv6 -ne $false -or
+        -not [string]::Equals($Info.IPAM.Driver, 'default', [StringComparison]::Ordinal) -or $configs.Count -ne 1 -or
+        -not [string]::Equals($configs[0].Subnet, $Subnet, [StringComparison]::Ordinal) -or
+        -not [string]::Equals($configs[0].Gateway, $gateway, [StringComparison]::Ordinal)) {
+        throw 'candidate_subnet_binding_mismatch'
+    }
+}
+
 function Get-NexusLaunchPlan {
-    param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port)
+    param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port, $NetworkSubnet = '')
     $code = ''
     if ([string]::IsNullOrEmpty($StateVolume)) { $code = 'explicit_state_volume_missing' }
     elseif ($StateTarget -cne '/var/lib/nexus') { $code = 'state_destination_mismatch' }
@@ -38,15 +71,21 @@ function Get-NexusLaunchPlan {
          -not [string]::Equals($ImageId, 'sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14', [StringComparison]::Ordinal))) {
         $code = 'image_not_qualified'
     }
+    if (-not $code -and $NetworkSubnet) {
+        try { $NetworkSubnet = Get-NexusCandidateSubnet $NetworkSubnet }
+        catch { $code = 'network_subnet_rejected' }
+    }
     if ($code) { return [pscustomobject]@{ outcome = 'BLOCKED'; code = $code; exit_code = 1
         recovery = 'Choose the explicit fresh named state, canonical target and qualified local image; nothing was created.' } }
-    return [pscustomobject]@{
+    $plan = [pscustomobject]@{
         outcome = 'PLAN_ONLY'; code = 'explicit_named_state_declared'; exit_code = 0
         image = $ImageId; container = "$InstanceName-management"; volume = $StateVolume
         network = "$InstanceName-network"; state_target = '/var/lib/nexus'
         port = $Port; url = "http://127.0.0.1:$Port"
         launch_authorized = $false; health_verified = $false; persistence_verified = $false
     }
+    if ($NetworkSubnet) { $plan | Add-Member NoteProperty network_subnet $NetworkSubnet }
+    return $plan
 }
 
 function Assert-NexusCandidate {
@@ -304,9 +343,18 @@ function Get-NexusPrerequisiteRecovery {
     }
 }
 
+function Get-NexusNetworkCreateArguments {
+    param($Plan, [string]$Nonce)
+    $arguments = @('network', 'create', '--label', "nexus.qualification.session=$Nonce")
+    if ($Plan.PSObject.Properties.Name -ccontains 'network_subnet') {
+        $arguments += @('--subnet', (Get-NexusCandidateSubnet $Plan.network_subnet))
+    }
+    return ,($arguments + @($Plan.network))
+}
 function Invoke-NexusManagementCandidate {
     param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port, $EvidenceDirectory,
-          [bool]$ApproveCreation, [bool]$NoBrowser, [bool]$CheckPrerequisites = $false)
+          [bool]$ApproveCreation, [bool]$NoBrowser, [bool]$CheckPrerequisites = $false,
+          $NetworkSubnet = '')
     $ErrorActionPreference = 'Stop'
     $script:NexusEvidence = $null
     $script:NexusEventBuffer = New-Object Collections.Generic.List[object]
@@ -315,7 +363,7 @@ function Invoke-NexusManagementCandidate {
             recovery='Check prerequisites and approve creation as separate actions; neither was performed.'
             creation_authorized=$false;resources_created=$false;health_verified=$false}
     }
-    $plan = Get-NexusLaunchPlan $ImageId $InstanceName $StateVolume $StateTarget $Port
+    $plan = Get-NexusLaunchPlan $ImageId $InstanceName $StateVolume $StateTarget $Port $NetworkSubnet
     if ($plan.outcome -eq 'BLOCKED') { return $plan }
     if ($CheckPrerequisites) {
         $script:NexusPrerequisitePhase = 'unknown'
@@ -354,9 +402,10 @@ function Invoke-NexusManagementCandidate {
         $volume = Get-NexusDockerObject 'volume' $plan.volume
         Assert-NexusCandidate ($volume.Name -ceq $plan.volume -and $volume.Labels.'nexus.qualification.session' -ceq $nonce) 'volume_ownership_mismatch'
         $networkAttempted = $true
-        [void](Invoke-NexusCheckedDocker @('network', 'create', '--label', "nexus.qualification.session=$nonce", $plan.network))
+        [void](Invoke-NexusCheckedDocker (Get-NexusNetworkCreateArguments $plan $nonce))
         $network = Get-NexusDockerObject 'network' $plan.network
         Assert-NexusCandidate ($network.Name -ceq $plan.network -and $network.Labels.'nexus.qualification.session' -ceq $nonce) 'network_ownership_mismatch'
+        Assert-NexusCandidateSubnetBinding $network $plan.network_subnet
         $containerAttempted = $true
         [void](Invoke-NexusCheckedDocker @('container', 'create', '--pull=never', '--name', $plan.container,
             '--label', "nexus.qualification.session=$nonce", '--network', $plan.network,
@@ -456,7 +505,7 @@ function Invoke-NexusManagementCandidate {
 
 if ($MyInvocation.InvocationName -ne '.') {
     $result = Invoke-NexusManagementCandidate $ImageId $InstanceName $StateVolume $StateTarget $Port `
-        $EvidenceDirectory ([bool]$ApproveCreation) ([bool]$NoBrowser) ([bool]$CheckPrerequisites)
+        $EvidenceDirectory ([bool]$ApproveCreation) ([bool]$NoBrowser) ([bool]$CheckPrerequisites) $NetworkSubnet
     $result | ConvertTo-Json -Depth 12
     exit $result.exit_code
 }

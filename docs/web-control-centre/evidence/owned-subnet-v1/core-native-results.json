@@ -1,0 +1,708 @@
+{
+  "outcome": "PASS",
+  "cases": 70,
+  "results": [
+    {
+      "case": "consent_required_zero_docker_calls",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "absent_declaration_zero_docker_calls",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "wrong_target_zero_docker_calls",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_storage_fail",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_remote_context",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_wrong_server",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_wrong_arch",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_wrong_image",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_port_busy",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_network_inspect_unknown",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_inexact_absence",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "prerequisite_refusal_absence_uncertain",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "fresh_success_binding_before_start_health_after_start",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 1,
+      "browser_requests": 0
+    },
+    {
+      "case": "refuse_before_start_wrong_binding",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "refuse_before_start_wrong_target",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "refuse_before_start_root",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "refuse_before_start_readonly_state",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "refuse_before_start_state_env",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "refuse_before_start_foreign",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "refuse_before_start_inspect_unknown",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "uncertain_create_no_retry_volume_uncertain",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "uncertain_create_no_retry_network_uncertain",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "uncertain_create_no_retry_container_uncertain",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "uncertain_start_inspect_and_stop_exact_owned_id_once",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "unhealthy_never_opens_browser_and_stops_owned",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "browser_request_only_after_health_with_token_free_url",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 1,
+      "browser_requests": 1
+    },
+    {
+      "case": "browser_failure_preserves_truthful_verified_url",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 1,
+      "browser_requests": 1
+    },
+    {
+      "case": "repeat_refuses_existing_without_adoption_or_new_state",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 1,
+      "browser_requests": 0
+    },
+    {
+      "case": "existing_evidence_is_not_resume_authority",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "preexisting_foreign_container_never_adopted_or_stopped",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "preexisting_foreign_volume_never_adopted_or_stopped",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "preexisting_foreign_network_never_adopted_or_stopped",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_id",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_image",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_running",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_running_type",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_cap_add",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_cap_drop",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_privileged",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_privileged_type",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_readonly_root",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_rw_type",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_shadow_mount",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_host_exposure",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_wrong_port",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_extra_port",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_tun",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_socket",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_custom_arg",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_custom_entrypoint",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_duplicate_state_env",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_tmpfs_shadow",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_unbounded_pids",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "validator_rejects_extra_network",
+      "outcome": "PASS",
+      "volume_creates": 0,
+      "container_creates": 0,
+      "starts": 0,
+      "stops": 0,
+      "health_checks": 0,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_current_liveness_requires_boolean_missing",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_current_liveness_requires_boolean_null",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_current_liveness_requires_boolean_string_false",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_current_liveness_requires_boolean_string_true",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_current_liveness_requires_boolean_numeric_zero",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_current_liveness_requires_boolean_numeric_one",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_current_liveness_requires_boolean_object",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_after_stop_requires_strict_false_missing",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_after_stop_requires_strict_false_null",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_after_stop_requires_strict_false_string_false",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_after_stop_requires_strict_false_string_true",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_after_stop_requires_strict_false_numeric_zero",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_after_stop_requires_strict_false_numeric_one",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_after_stop_requires_strict_false_object",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_boolean_false_current_is_positive_nonrunning_control",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 0,
+      "health_checks": 40,
+      "browser_requests": 0
+    },
+    {
+      "case": "cleanup_boolean_false_after_exact_single_stop_is_positive_control",
+      "outcome": "PASS",
+      "volume_creates": 1,
+      "container_creates": 1,
+      "starts": 1,
+      "stops": 1,
+      "health_checks": 40,
+      "browser_requests": 0
+    }
+  ],
+  "docker_or_network_or_browser_executions": 0,
+  "scope": "Pure PowerShell mocks; not an OS sandbox"
+}

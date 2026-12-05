@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SCOPED_PRIVATE_EVENT_CHECK",
+  "creation_event_counts": {
+    "volume_create": 1,
+    "network_create": 1,
+    "container_create": 1,
+    "container_start": 1,
+    "container_stop": 0
+  },
+  "consent_subnet_exact": true,
+  "network_arguments_exact": true,
+  "no_exec_cp_run_prune_rm_in_creation_events": true,
+  "scope": "Creation evidence only; owned Stop uses canonical verified owner path and is reported by live-results, not attributed to this creation log."
+}

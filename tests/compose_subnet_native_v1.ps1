@@ -13,6 +13,10 @@ function Load-Function {
     return [scriptblock]::Create($nodes[0].Extent.Text)
 }
 . (Load-Function $Core 'Assert-NexusCandidate')
+foreach($name in @('Get-NexusCandidateSubnet','Assert-NexusCandidateSubnetBinding','Get-NexusLaunchPlan')){
+    . (Load-Function $Core $name)
+}
+$script:OriginalPlan=${function:Get-NexusLaunchPlan}
 foreach($name in @('Get-NexusComposeSubnet','Assert-NexusComposeSubnetBinding','Invoke-NexusDocker','Get-NexusDockerObject','Get-NexusLaunchPlan')){
     . (Load-Function $Adapter $name)
 }
@@ -33,9 +37,7 @@ foreach($value in @('', $null, $true, '10.254.253.1/28','10.254.253.0/24',
     '169.254.0.0/28','172.15.0.0/28','192.0.2.0/28','::/28')){
     Case ('invalid_'+$script:Results.Count) {Get-NexusComposeSubnet $value} $false
 }
-$script:BundleManifest=[pscustomobject]@{instance='nexus-subnet-native';image_id=('sha256:'+('a'*64))}
-$script:OriginalPlan={param($ImageId,$InstanceName,$StateVolume,$StateTarget,$Port)
-    return [pscustomobject]@{outcome='PLAN_ONLY';image=$ImageId;port=$Port}}
+$script:BundleManifest=[pscustomobject]@{instance='nexus-subnet-native';image_id='sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1'}
 $script:BundleNetworkSubnet=''
 Case 'default_plan_unchanged' {
     $plan=Get-NexusLaunchPlan $script:BundleManifest.image_id 'nexus-subnet-native' 'nexus-state' '/var/lib/nexus' 18898
@@ -55,7 +57,7 @@ Case 'default_command_unchanged' {
 } $true
 $script:BundleNetworkSubnet='10.254.253.0/28'
 Case 'explicit_subnet_exact_command' {
-    Invoke-NexusDocker @('network','create','--label','nexus.qualification.session=nonce','nexus-subnet-native-network')
+    Invoke-NexusDocker @('network','create','--label','nexus.qualification.session=nonce','--subnet','10.254.253.0/28','nexus-subnet-native-network')
     Check (($script:Captured -join '|') -ceq ('network|create|--label|nexus.bundle.image='+$script:BundleManifest.image_id+'|--label|nexus.qualification.session=nonce|--subnet|10.254.253.0/28|nexus-subnet-native-network'))
 } $true
 Case 'volume_not_given_subnet' {
@@ -63,7 +65,7 @@ Case 'volume_not_given_subnet' {
     Check (-not ($script:Captured -contains '--subnet'))
 } $true
 Case 'foreign_network_name_rejected' {Invoke-NexusDocker @('network','create','--label','x=y','nexus-foreign-network')} $false
-Case 'duplicate_subnet_rejected' {Invoke-NexusDocker @('network','create','--subnet','10.1.1.0/28','nexus-subnet-native-network')} $false
+Case 'duplicate_subnet_rejected' {Invoke-NexusDocker @('network','create','--subnet','10.1.1.0/28','--subnet','10.254.253.0/28','nexus-subnet-native-network')} $false
 function Network {
     return [pscustomobject]@{Driver='bridge';EnableIPv6=$false
         Labels=[pscustomobject]@{'nexus.bundle.image'=$script:BundleManifest.image_id}

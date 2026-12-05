@@ -24,7 +24,8 @@ param(
     [switch]$ApproveCreation,
     [switch]$ApproveManagementChange,
     [switch]$NoBrowser,
-    [switch]$OpenBrowser
+    [switch]$OpenBrowser,
+    [string]$NetworkSubnet = ''
 )
 
 $script:NexusOwnedSource = $PSCommandPath
@@ -35,7 +36,7 @@ $script:NexusOwnedRequest = @{
     InstanceName=$InstanceName;StateVolume=$StateVolume;StateTarget=$StateTarget
     Port=$Port;EvidenceDirectory=$EvidenceDirectory;ApproveCreation=[bool]$ApproveCreation
     ApproveManagementChange=[bool]$ApproveManagementChange;NoBrowser=[bool]$NoBrowser
-    OpenBrowser=[bool]$OpenBrowser;BoundKeys=@($PSBoundParameters.Keys)
+    OpenBrowser=[bool]$OpenBrowser;NetworkSubnet=$NetworkSubnet;BoundKeys=@($PSBoundParameters.Keys)
 }
 . $script:NexusOwnedCore
 
@@ -186,11 +187,16 @@ function Assert-NexusOwnedData {
     $names=@('schema','purpose','user_sid','machine_guid','core_sha256','manager_sha256','evidence_directory',
         'launch_log_sha256','image','container','container_id','nonce','volume','volume_created_at',
         'volume_mountpoint','network','network_id','port','url')
+    $subnet = ''
+    if ($Data.PSObject.Properties.Name -ccontains 'network_subnet') {
+        $names += 'network_subnet'
+        $subnet = Get-NexusCandidateSubnet $Data.network_subnet
+    }
     Assert-NexusCandidate (($Data.PSObject.Properties.Name | Sort-Object) -join '|' -ceq
         (($names | Sort-Object) -join '|')) 'owned_manifest_schema_rejected'
     Assert-NexusCandidate ($Data.schema -eq 1 -and $Data.purpose -ceq 'nexus-owned-management-v1') 'owned_manifest_version_rejected'
     $instance=$Data.container -creplace '-management$',''
-    $plan=Get-NexusLaunchPlan $Data.image $instance $Data.volume '/var/lib/nexus' $Data.port
+    $plan=Get-NexusLaunchPlan $Data.image $instance $Data.volume '/var/lib/nexus' $Data.port $subnet
     Assert-NexusCandidate ($plan.outcome -ceq 'PLAN_ONLY' -and $Data.network -ceq $plan.network -and
         $Data.container -ceq $plan.container -and $Data.url -ceq $plan.url) 'owned_manifest_contract_mismatch'
     Assert-NexusCandidate ($Data.container_id -cmatch '^[0-9a-f]{64}$' -and
@@ -239,6 +245,11 @@ function Read-NexusOwnedManifest {
     Assert-NexusCandidate ($results.Count -eq 1 -and $consent.Count -eq 1 -and
         $consent[0].approved_creation -is [bool] -and $consent[0].approved_creation -eq $true -and
         $consent[0].nonce -ceq $data.nonce) 'owned_launch_provenance_rejected'
+    $declared = $data.PSObject.Properties.Name -ccontains 'network_subnet'
+    Assert-NexusCandidate (($consent[0].plan.PSObject.Properties.Name -ccontains 'network_subnet') -eq $declared) 'owned_subnet_provenance_rejected'
+    if ($declared) {
+        Assert-NexusCandidate ([string]::Equals($consent[0].plan.network_subnet,$data.network_subnet,[StringComparison]::Ordinal)) 'owned_subnet_provenance_rejected'
+    }
     $result=$results[0].result
     Assert-NexusCandidate ($result.outcome -ceq 'MANAGEMENT_HEALTH_VERIFIED' -and
         $result.container_id -ceq $data.container_id -and $result.container -ceq $data.container -and
@@ -268,6 +279,7 @@ function Get-NexusOwnedObservation {
         $network.Labels.'nexus.qualification.session' -ceq $data.nonce -and
         $network.Driver -ceq 'bridge' -and $network.Scope -ceq 'local' -and
         $network.Internal -is [bool] -and $network.Internal -eq $false) 'owned_network_replaced_or_mismatched'
+    Assert-NexusCandidateSubnetBinding $network $Authority.plan.network_subnet
     $info=Get-NexusDockerObject 'container' $data.container
     Assert-NexusCandidate ($info.State.Running -is [bool]) 'owned_running_state_unknown'
     Assert-NexusStoppedBinding $info $Authority.plan $data.nonce $data.container_id $info.State.Running
@@ -300,6 +312,9 @@ function New-NexusOwnedManifest {
         container_id=$Result.container_id;nonce=$Result.nonce;volume=$Result.volume
         volume_created_at=$volume.CreatedAt;volume_mountpoint=$volume.Mountpoint
         network=$Plan.network;network_id=$network.Id;port=$Plan.port;url=$Plan.url
+    }
+    if ($Plan.PSObject.Properties.Name -ccontains 'network_subnet') {
+        $data | Add-Member NoteProperty network_subnet (Get-NexusCandidateSubnet $Plan.network_subnet)
     }
     $path=Join-Path $Directory 'ownership.json'
     $authority=[pscustomobject]@{data=$data;plan=$Plan}
@@ -393,10 +408,10 @@ function Invoke-NexusOwnedEntry {
             return [pscustomobject]@{outcome='BLOCKED';code='launch_cannot_adopt_manifest';exit_code=1}
         }
         $result=Invoke-NexusManagementCandidate $Request.ImageId $Request.InstanceName $Request.StateVolume `
-            $Request.StateTarget $Request.Port $Request.EvidenceDirectory $Request.ApproveCreation $Request.NoBrowser
+            $Request.StateTarget $Request.Port $Request.EvidenceDirectory $Request.ApproveCreation $Request.NoBrowser $false $Request.NetworkSubnet
         if ($result.outcome -ceq 'MANAGEMENT_HEALTH_VERIFIED') {
             try {
-                $plan=Get-NexusLaunchPlan $Request.ImageId $Request.InstanceName $Request.StateVolume $Request.StateTarget $Request.Port
+                $plan=Get-NexusLaunchPlan $Request.ImageId $Request.InstanceName $Request.StateVolume $Request.StateTarget $Request.Port $Request.NetworkSubnet
                 $path=New-NexusOwnedManifest $result $plan $Request.EvidenceDirectory
                 $result | Add-Member NoteProperty ownership_manifest $path
             } catch {
@@ -406,7 +421,7 @@ function Invoke-NexusOwnedEntry {
         }
         return $result
     }
-    $forbidden=@('ImageId','InstanceName','StateVolume','StateTarget','Port','EvidenceDirectory','ApproveCreation')
+    $forbidden=@('ImageId','InstanceName','StateVolume','StateTarget','Port','EvidenceDirectory','ApproveCreation','NetworkSubnet')
     if (@($Request.BoundKeys | Where-Object { $_ -cin $forbidden }).Count -gt 0 -or
         ($Request.NoBrowser -and $Request.OpenBrowser)) {
         return [pscustomobject]@{outcome='BLOCKED';code='owned_manifest_override_rejected';exit_code=1}

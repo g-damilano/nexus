@@ -1,5 +1,14 @@
 # Nexus — current development status
 
+OWN-NET95 [canonical explicit subnet and actual authenticated95 ownership](owned-subnet-v1.md):
+71 source plus5 ownership contracts, owned41/Compose35/core70/legacy-owner44
+offline controls pass; independent implementation/recipe accepted.
+Actual one fresh95 launch: signed ownership issuance/readback, exact subnet,
+health, protected401 and authenticated Stop/final stopped PASS.
+Token/desktop/login0; no first-access creator or capsule issuance.
+Final evidence independently accepted; exact publication pending. Direct-launch allocation prerequisite
+closed for the tested candidate; real permitted desktop/handoff context stays held.
+
 FA-IMG95 explicit current image in existing authenticated first-access creator:
 [source/image compatibility, layered MAC/schema controls and early CLI refusals](first-access95-binding-v1.md).
 Old033 default preserved;95 explicit only, exact ordinal image/descriptor gate
@@ -7,8 +16,9 @@ before bundle writes and selected image forwarded to real owned dispatcher.
 Source25/native23 and independent23 pass; three real negative-only creator
 entrypoints leave bundle/evidence absent. No positive creator, authenticated95
 issuance/live IO, shortcut, desktop/token, Docker or VPN execution.
-Final evidence independently accepted; exact publication pending. Direct owned-launch bridge allocation
-and actual desktop context remain held; no adoption or alternate handoff.
+Published01e1e2e3/16 exact blobs/README-only mainf6d3f033.
+At that checkpoint direct allocation and desktop remained held; OWN-NET95 above
+subsequently qualifies fresh management ownership, not protected handoff.
 
 DEP-CHECK canonical current-Compose prerequisite review:
 [source, real CLI outcomes and fresh shared-path health qualification](installation-preflight-v1.md).
@@ -285,10 +295,11 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact FA-IMG95 publication. Positive installed95
-   ownership/capsule/first-access qualification requires its direct-launch network
-   allocation prerequisite and real permitted desktop context; no gate bypass or
-   old-resource adoption. Source compatibility is not installed/human acceptance.
+1. Complete exact OWN-NET95 publication. Direct-launch network allocation
+   and real95 management ownership issuance now pass. Positive installed95
+   capsule/first-access qualification still requires real permitted desktop context;
+   no gate bypass or old-resource adoption. Management ownership is not protected
+   browser handoff or installed/human acceptance.
    No further replay of closed current95 startup or this prerequisite seam absent
    changed dependencies. Continue ordinary deployment/protected first access at
    their unblocked prerequisites; actual desktop gate remains held, not bypassed.

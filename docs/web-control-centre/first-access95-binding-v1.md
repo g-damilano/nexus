@@ -121,3 +121,12 @@ desktop execution is inferred. Source compatibility/refusal evidence is accepted
 G16 still requires exact source/owner readback and README-only main discovery.
 All positive-execution and broader gates above remain; no new authority follows
 from publishing the image option.
+
+## Verified publication and next prerequisite
+
+Feature/integration `01e1e2e3161b9f1bb5c17edfb4eb0b32b1c5f1b9`, source owner
+`aaa9fbefc90cbbaea580ac76501b3fa6b5dfbdb6`:16 exact GitHub blobs verified;
+main `f6d3f0334ba84a8836a3c40ccf74db3235c34809` changes README only.
+[OWN-NET95](owned-subnet-v1.md) subsequently adds optional shared explicit network
+allocation and qualifies real95 management ownership issuance. It does not grant
+desktop/private-reader authority or qualify first-access capsule/browser handoff.

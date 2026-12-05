@@ -1,0 +1,28 @@
+{
+    "status":  "PASS_SCOPED_FRESH95_OWNERSHIP",
+    "phase":  "complete",
+    "token_reads":  0,
+    "desktop_calls":  0,
+    "login_requests":  0,
+    "subnet":  "10.254.253.48/28",
+    "image":  "sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14",
+    "final_stopped":  true,
+    "allocation":  {
+                       "networks":  35,
+                       "allocations":  33,
+                       "routes":  26,
+                       "addresses":  7,
+                       "docker_overlap":  false,
+                       "host_overlap":  false,
+                       "reservation":  false
+                   },
+    "ownership_issued":  true,
+    "manifest_mac_schema_provenance_verified":  true,
+    "exact_network_binding_verified":  true,
+    "health_verified":  true,
+    "protected_status":  401,
+    "starts":  1,
+    "stops":  1,
+    "resources_retained":  true,
+    "scope":  "Real management-owned issuance/readback/network binding/protected401/Stop; not first-access capsule issuance, GUI, token, login, VPN or ordinary installation."
+}

@@ -1,0 +1,34 @@
+{
+  "base": "01e1e2e3161b9f1bb5c17edfb4eb0b32b1c5f1b9",
+  "python": {
+    "baseline": {
+      "passed": 71,
+      "seconds": 0.87
+    },
+    "initial_candidate": {
+      "passed": 71,
+      "seconds": 1.0
+    },
+    "corrected_candidate": {
+      "passed": 71,
+      "seconds": 0.79
+    },
+    "guard": [],
+    "exit": 0,
+    "owner_contract_baseline_plus_candidate": {
+      "baseline": 5,
+      "candidate": 5,
+      "seconds": 0.15,
+      "guard": []
+    }
+  },
+  "legacy_owned_native": {
+    "passed": 44,
+    "external_calls": 0
+  },
+  "core_native": {
+    "passed": 70,
+    "external_calls": 0
+  },
+  "native_population_overlap": "41 owned includes23 legacy; independent41/35 are replays, not additional unique cases"
+}
