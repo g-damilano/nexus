@@ -1,0 +1,68 @@
+﻿{
+    "status":  "PASS",
+    "count":  12,
+    "cases":  [
+                  {
+                      "name":  "uppercase_wheel",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "trailing_space_wheel",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "null_wheel",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "absent_wheel",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "uppercase_image",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "null_image",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "absent_image",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "array_image",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "array_wheel",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "array_package",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "string_package",
+                      "accepted":  false,
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "unchanged_legacy_guard_scope",
+                      "accepted":  true,
+                      "status":  "PASS"
+                  }
+              ],
+    "docker_calls":  0,
+    "scope":  "AST pure guard only; entrypoint never executed"
+}

@@ -1,0 +1,7 @@
+{
+  "base": "d0273e3e8160f2a34a987db03c6575ff2d66b85d",
+  "baseline": {"passed": 55, "seconds": 1.01, "exit": 0, "guard_blocked": []},
+  "candidate": {"passed": 57, "seconds": 0.85, "exit": 0, "guard_blocked": []},
+  "native_pure": {"passed": 18, "exit": 0, "docker_calls": 0},
+  "scope": "Producer and native AST planning/binding; no new image startup yet."
+}

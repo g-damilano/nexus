@@ -218,3 +218,20 @@ def test_creation_cli_still_requires_complete_explicit_plan(tmp_path):
         module.main(["--wheel", str(tmp_path/"absent.whl"), "--artifact", str(tmp_path/"absent.json")])
     assert error.value.code == 2
     assert list(tmp_path.iterdir()) == []
+
+
+def test_qualified95_image_and_wheel_bundle(tmp_path, monkeypatch):
+    wheel, proof = wheel_fixture(tmp_path, monkeypatch, count=95)
+    manifest = generate(tmp_path/"bundle", wheel, proof, module.NATIVE95_IMAGE_ID,
+                        "nexus-latest", "nexus-latest-state", 18898, "a"*40)
+    assert manifest["wheel_sha256"] == hashlib.sha256(wheel.read_bytes()).hexdigest()
+    assert len(manifest["package_sha256"]) == 95
+    assert manifest["image_id"] == module.NATIVE95_IMAGE_ID
+
+
+def test_old_wheel_cannot_describe_new_image(tmp_path, monkeypatch):
+    wheel, proof = wheel_fixture(tmp_path, monkeypatch)
+    with pytest.raises(ValueError, match="requires the exact qualified95"):
+        generate(tmp_path/"bundle", wheel, proof, module.NATIVE95_IMAGE_ID,
+                 "nexus-latest", "nexus-state", 18898, "a"*40)
+    assert not (tmp_path/"bundle").exists()

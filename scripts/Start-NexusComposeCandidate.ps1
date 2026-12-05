@@ -44,11 +44,25 @@ function Assert-NexusComposeSubnetBinding {
     }
 }
 
+function Assert-NexusComposeImageBinding {
+    param($Manifest)
+    $image95 = 'sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14'
+    $wheel95 = '302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33'
+    if ($Manifest.image_id -ceq $image95 -or $Manifest.wheel_sha256 -ceq $wheel95) {
+        if (-not [string]::Equals($Manifest.image_id, $image95, [StringComparison]::Ordinal) -or
+            -not [string]::Equals($Manifest.wheel_sha256, $wheel95, [StringComparison]::Ordinal) -or
+            @($Manifest.package_sha256.PSObject.Properties).Count -ne 95) {
+            throw 'bundle_image_artifact_binding_mismatch'
+        }
+    }
+}
+
 try {
     $bundle = $PSScriptRoot
     if (Test-Path -LiteralPath (Join-Path $bundle '.port-preparation-incomplete')) { throw 'bundle_preparation_incomplete' }
     $manifest = Get-Content -LiteralPath (Join-Path $bundle 'candidate.json') -Raw | ConvertFrom-Json
     if ($manifest.schema -ne 1 -or $manifest.image_id -cnotmatch '^sha256:[0-9a-f]{64}$') { throw 'bundle_manifest_rejected' }
+    Assert-NexusComposeImageBinding $manifest
     $requestedSubnet = ''
     if ($manifest.PSObject.Properties.Name -ccontains 'network_subnet') {
         $requestedSubnet = Get-NexusComposeSubnet $manifest.network_subnet
@@ -84,7 +98,7 @@ try {
     function Get-NexusLaunchPlan {
         param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port)
         Assert-NexusCandidate ($ImageId -ceq $script:BundleManifest.image_id) 'bundle_image_mismatch'
-        $plan = & $script:OriginalPlan 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f' `
+        $plan = & $script:OriginalPlan $ImageId `
             $InstanceName $StateVolume $StateTarget $Port
         if ($plan.outcome -ne 'BLOCKED') { $plan.image = $ImageId }
         if ($plan.outcome -ne 'BLOCKED' -and $script:BundleNetworkSubnet) {

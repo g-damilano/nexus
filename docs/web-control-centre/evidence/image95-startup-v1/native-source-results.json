@@ -1,0 +1,79 @@
+{
+    "status":  "PASS",
+    "passed":  18,
+    "cases":  [
+                  {
+                      "name":  "plan_0",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "plan_1",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "plan_2",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "rejected_plan_3",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "rejected_plan_4",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "rejected_plan_5",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "rejected_plan_6",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "rejected_plan_7",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "exact_pair",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "old_image",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "old_wheel",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_package",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "short_package",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "long_package",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "nul_image",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "nul_wheel",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "compose_passes_actual_image",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "compose_cannot_translate_unknown_to_qualified",
+                      "status":  "PASS"
+                  }
+              ],
+    "docker_calls":  0
+}

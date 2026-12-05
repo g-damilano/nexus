@@ -16,6 +16,7 @@ import zipfile
 
 WHEEL_SHA256 = "19d8ad49f6133366844806b8ddc9f8299e27203a7244a781ad714c770deff952"
 NATIVE95_WHEEL_SHA256 = "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33"
+NATIVE95_IMAGE_ID = "sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14"
 
 
 def digest(data):
@@ -108,8 +109,10 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
     contract = compose_contract(image, instance, volume, port)
     selected_subnet = validate_network_subnet(network_subnet) if network_subnet is not None else None
     inspected = inspect_qualified_wheel(wheel, artifact)
-    if inspected["package_count"] != 93:
+    if inspected["package_count"] == 95 and image != NATIVE95_IMAGE_ID:
         raise ValueError("95-member wheel custody verified; Docker image qualification pending.")
+    if image == NATIVE95_IMAGE_ID and inspected["package_count"] != 95:
+        raise ValueError("Qualified95 image requires the exact qualified95 wheel.")
     expected = inspected["package_sha256"]
     entry_map = inspected["console_scripts"]
     root = Path(__file__).resolve().parent
@@ -121,7 +124,7 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
     }
     manifest = {
         "schema": 1, "scope": "local-only candidate; publisher authentication HOLD",
-        "source_commit": source_commit, "image_id": image, "wheel_sha256": WHEEL_SHA256,
+        "source_commit": source_commit, "image_id": image, "wheel_sha256": inspected["wheel_sha256"],
         "package_sha256": expected, "console_scripts": entry_map,
         "instance": instance, "state_volume": volume, "port": port,
         "files": {name: digest(data) for name, data in files.items()},

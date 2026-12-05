@@ -3,7 +3,7 @@
 .SYNOPSIS
 Fresh-instance Windows/Docker Desktop candidate; not a released installer.
 .DESCRIPTION
-Qualified only for the two explicit local images below, Linux/amd64 and G: storage.
+Qualified only for the explicit local images below, Linux/amd64 and G: storage.
 No Python, checkout import, pull, adoption, update, reset or data deletion.
 Run without -ApproveCreation to review the plan. Consent applies to this fresh
 volume/container/network and loopback publication only. EvidenceDirectory must
@@ -33,7 +33,8 @@ function Get-NexusLaunchPlan {
     elseif ($Port -lt 1024 -or $Port -gt 65535) { $code = 'port_rejected' }
     elseif ($ImageId -isnot [string] -or
         (-not [string]::Equals($ImageId, 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f', [StringComparison]::Ordinal) -and
-         -not [string]::Equals($ImageId, 'sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1', [StringComparison]::Ordinal))) {
+         -not [string]::Equals($ImageId, 'sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1', [StringComparison]::Ordinal) -and
+         -not [string]::Equals($ImageId, 'sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14', [StringComparison]::Ordinal))) {
         $code = 'image_not_qualified'
     }
     if ($code) { return [pscustomobject]@{ outcome = 'BLOCKED'; code = $code; exit_code = 1
