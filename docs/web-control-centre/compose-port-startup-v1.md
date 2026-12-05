@@ -208,3 +208,12 @@ G00/native/full G17, G12 actual cost, H01/full H02, ordinary install/protected f
 access, integrated accessibility/security/human/live/end-to-end product gates
 remain open. Parent stops resource work here pending the operator capacity
 decision; no new attempt is implied by publication or this independent verdict.
+
+### Publication and subsequent authorization
+
+Feature/integrationa6266a62e31a77cdd13e67e3b3275351733d4aee,
+ownerf0a646ebf7a75f0b792302ea69e98057cb8c9c78:29 exact remote blobs verified.
+Mainedf9320320467d6858cd0f3d2e482f42bd2dd0bb changes README only, exact bytes checked.
+The user then explicitly authorized reviewed subnet/pool resolution.
+[DEP-NET](compose-subnet-capacity-v1.md) implements/qualifies a fresh per-network
+subnet route; it neither resumes nor relabels this consumed blocked attempt.

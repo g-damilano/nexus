@@ -1,10 +1,17 @@
 # Recoverable development index
 
-**DEP-PORT-H actual derived startup HOLD — operator network capacity needed:**
+**DEP-NET reviewed isolated subnet and actual derived startup PASS_SCOPED:**
+[source/native review, allocation snapshots and actual19-HTTP journey](compose-subnet-capacity-v1.md).
+No daemon/pool restart/change or retained-network deletion. Exact state/decryption/
+auth preserved over restart, final stopped; independent final evidence accepted,
+exact publication pending. Ordinary install/protected first access/full gates open.
+
+**Historical DEP-PORT-H default-pool startup HOLD:**
 [actual refusal and retained preparation/review evidence](compose-port-startup-v1.md).
 Fresh volume retained, network confirmed absent, no container/HTTP attempted.
-No prune/adoption/pool change or retry; independent blocked-evidence accepted,
-exact publication pending. Startup/auth/persistence suffix NOT_RUN.
+No prune/adoption/pool change or retry; blocked evidence accepted and published
+a6266a62/README-only mainedf93203. That suffix stays NOT_RUN; separately authorized
+fresh DEP-NET above qualified the explicit-subnet route without reusing old resources.
 
 **DEP-PORT source-free explicit port-conflict recovery:**
 [consumer adapter, retained native defect and repaired qualification](compose-port-recovery-v1.md).

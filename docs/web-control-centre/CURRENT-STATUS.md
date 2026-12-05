@@ -1,6 +1,20 @@
 # Nexus — current development status
 
-DEP-PORT-H actual derived-bundle alternate-port attempt is **HOLD**:
+DEP-NET explicit isolated-subnet recovery and actual derived startup:
+[source, allocation review and actual results](compose-subnet-capacity-v1.md).
+User authorized reviewed capacity resolution. Opt-in per-network private/28
+selection preserves the default path and avoids daemon/pool restart/configuration
+changes or retained-network deletion. Producer Python32/native35 and independent
+native32 source cases accepted. Actual fresh derived18898 startup PASS_SCOPED:
+19 HTTP assertions, four fixed nonroot private reads, preserved key/config/profile/
+ciphertext/API/mixed membership across restart, old auth rejected/fresh consumed.
+Two Starts/two Stops, final container confirmed stopped; container/volume/network
+retained on reviewed10.254.253.0/28. No VPN or app/image build. Independent final
+driver/evidence ACCEPT_SCOPED_SUBNET_LIVE_EVIDENCE; exact publication pending.
+No operator capacity decision remains pending
+for this attempt; ordinary installation/protected handoff and full gates stay open.
+
+Historical DEP-PORT-H default-pool alternate-port attempt was **HOLD**:
 [source/preparation history and actual Docker capacity refusal](compose-port-startup-v1.md).
 Reviewed v3 recipe prepared alternate18898 and passed positive/negative helper
 preflights. Actual canonical launch created one fresh labelled volume, then
@@ -8,10 +22,11 @@ Docker network creation failed: **all predefined address pools fully subnetted**
 Network confirmed absent, volume owned/retained, no container attempted/started.
 Health/auth/persistence/restart suffix NOT_RUN; no product defect/pass inferred.
 No retry, prune, retained-network adoption, subnet/pool/backend change or VPN.
-Operator must free explicitly approved unused network capacity or authorize a
-reviewed nonconflicting allocation before another resource attempt. Independent
-blocked-evidence review ACCEPT_SCOPED_BLOCKED_EVIDENCE, exact publication pending;
-other labs untouched. The verdict accepts the stopped evidence, not startup.
+The user subsequently authorized reviewed allocation; DEP-NET above uses a fresh
+namespace without touching this retained attempt. Independent blocked-evidence
+review accepted; publisheda6266a62e31a77cdd13e67e3b3275351733d4aee
+(29 exact blobs), README-only mainedf9320320467d6858cd0f3d2e482f42bd2dd0bb.
+The historical verdict accepts stopped evidence, not startup.
 
 DEP-PORT source-free explicit management-port recovery:
 [consumer adapter contract, native cases and independent holds](compose-port-recovery-v1.md).
@@ -210,12 +225,11 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Publish the independently reviewed DEP-PORT-H capacity HOLD, then wait for operator network-
-   capacity decision. No automatic resource retry or retained-network deletion.
-   DEP-PORT and DEP-REC-H publications are complete. After the prerequisite is
-   resolved, qualify the actual derived startup seam on newly reviewed scope;
-   normal installation/protected handoff and integrated accessibility/security
-   remain required.
+1. Complete exact publication for independently accepted DEP-NET, then
+   latest-artifact/deployment integration, normal protected first access and
+   coherent installed accessibility/security at their qualified prerequisites.
+   User-authorized subnet recovery resolved the tested capacity blocker without
+   deleting retained resources or changing daemon pools. No repeated completed lab.
    SEC-H-HTTP, SEC-H source/installed, Docker exact
    binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.

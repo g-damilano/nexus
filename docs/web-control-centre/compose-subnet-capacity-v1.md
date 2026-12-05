@@ -160,3 +160,33 @@ owned volume are untouched; this is a fresh authorized explicit allocation, not
 the old attempt relabeled PASS. Existing EF image is the93-member application,
 not a new95-member native artifact or publisher/ordinary-handoff acceptance.
 Independent final driver/evidence review and exact publication remain pending.
+
+## Independent actual-evidence acceptance and increment disposition
+
+[Final review](evidence/compose-subnet-v1/independent-live-evidence-review.md)
+**ACCEPT_SCOPED_SUBNET_LIVE_EVIDENCE** at74082374aa954fc3bce8a210d8af6c2c87f1eab9,
+raw review SHA256 `cc60c84edf34efa61511be7eb51f38fc8e35c1fbacb5cd8987ea26c8ea3b16cf`.
+Exact public hashes/release/preparation/driver populations and all prior-review
+bindings verified independently. This is **review of producer execution**, not a
+second live replay, private-state/daemon inspection or independent network inventory.
+Private metadata/payload/exit provenance remains producer-attributed as stated.
+
+Closed bounded obligations: explicit reviewed per-network capacity option and
+actual derived-port startup/auth/restart-preservation/final-stop seam. Source
+Python32/native35/independent32 and live19/four-reader populations have different
+scopes/overlap and are not summed as unique product cases. Old blocked attempts,
+preflight defects and consumed authority remain exact historical records.
+
+Default Docker pools are **not repaired or expanded globally**. This new scoped
+allocation resolved the tested blocker without daemon restart, global changes,
+resource deletion or old-network adoption. Future fresh allocations need their
+own overlap/freshness review; do not reuse this historical snapshot as a lease.
+Core/manager/packaged95 mirrors unchanged; EF image93 reused, no new app build.
+
+G06/G08/G09/G10 gain named source/consumer/integration evidence only; G16 awaits
+exact source/evidence owner+feature readback and README-only main discovery.
+G12 actual active/wait/tokens/provider/compute cost UNKNOWN; no measured savings.
+H01/full H02, normal installation/protected first access, publisher trust,
+latest-artifact Docker integration, full accessibility/security/human/native
+G00/full G17 and end-to-end authorized VPN service remain open. No complete
+delivery, release, runtime main merge or live VPN acceptance claim.
