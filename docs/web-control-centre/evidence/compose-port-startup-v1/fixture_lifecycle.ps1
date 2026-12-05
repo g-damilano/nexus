@@ -6,18 +6,28 @@ $ErrorActionPreference = 'Stop'
 $requestedOperation = $Operation
 try {
     if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1 -or
-        [IntPtr]::Size -ne 8 -or $Root -cne 'G:\NexusQualification\compose-port-startup-private-v2' -or
-        $requestedOperation -cnotin @('Observe','Start','Stop')) { throw 'fixture_scope_rejected' }
+        [IntPtr]::Size -ne 8 -or $Root -cne 'G:\NexusQualification\compose-port-startup-private-v3' -or
+        $requestedOperation -cnotin @('Observe','Start','Stop','Preflight')) { throw 'fixture_scope_rejected' }
     $core = Join-Path $Root 'derived/Start-NexusManagementCandidate.ps1'
     if ((Get-FileHash -LiteralPath $core -Algorithm SHA256).Hash.ToLowerInvariant() -cne
         '8bcd0865fd7d11d8f4d6eb17d3fe98d14ca9e28865dc3095dc219654382c5023') { throw 'fixture_source_rejected' }
+    . $core
+    $script:NexusEvidence = $null
+    $script:NexusEventBuffer = New-Object Collections.Generic.List[object]
+    if ($requestedOperation -ceq 'Preflight') {
+        Write-NexusCandidateEvent @{kind='fixture_preflight';approved_creation=$false}
+        Assert-NexusCandidate ($script:NexusEventBuffer.Count -eq 1 -and
+            $script:NexusEventBuffer[0].kind -ceq 'fixture_preflight' -and
+            $script:NexusEventBuffer[0].approved_creation -eq $false) 'fixture_event_sink_failed'
+        '{"outcome":"FIXTURE_PREFLIGHT","exit_code":0,"buffer_event_count":1,"docker_calls":0}'
+        exit 0
+    }
     $resultPath = Join-Path $Root 'launch-result-private.json'
     if ((Get-Item -LiteralPath $resultPath).Length -gt 16384) { throw 'fixture_launch_result_rejected' }
     $launch = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     $eventsPath = Join-Path $Root 'creation-evidence/events-private.jsonl'
     if ((Get-Item -LiteralPath $eventsPath).Length -gt 4194304) { throw 'fixture_events_rejected' }
     $events = @(Get-Content -LiteralPath $eventsPath | ForEach-Object { $_ | ConvertFrom-Json })
-    . $core
     $image = 'sha256:ef1bf3777a6f9dbd8532eca081881c494ec74ac02a0d94263d53dda34e450cf1'
     Assert-NexusCandidate ([string]::IsNullOrEmpty($env:DOCKER_HOST)) 'fixture_context_override'
     Assert-NexusCandidate ($launch.outcome -ceq 'MANAGEMENT_HEALTH_VERIFIED' -and

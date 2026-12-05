@@ -14,7 +14,7 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 BASE = "9426ad56dab5672830cdeffb1781c7e642a54cea"
-OUTPUT = Path("G:/NexusQualification/compose-port-startup-private-v2")
+OUTPUT = Path("G:/NexusQualification/compose-port-startup-private-v3")
 PS = "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 GIT = "C:/Program Files/Git/cmd/git.exe"
 DOCKER = "C:/Program Files/Docker/Docker/resources/bin/docker.exe"
@@ -177,6 +177,10 @@ class Journey(HTTPProof):
         require(files(OUTPUT / "original") == original, "original_mutated")
         helper = (HERE / "fixture_lifecycle.ps1").read_bytes()
         (OUTPUT / "fixture_lifecycle.ps1").write_bytes(helper)
+        sink = self.ps(OUTPUT / "fixture_lifecycle.ps1", ["-Root", str(OUTPUT), "-Operation", "Preflight"],
+                       "fixture-event-sink-preflight")
+        require(sink == {"outcome": "FIXTURE_PREFLIGHT", "exit_code": 0, "buffer_event_count": 1, "docker_calls": 0},
+                "fixture_event_sink_preflight")
         for operation, root in (("Remove", OUTPUT), ("Observe", OUTPUT / "not-the-lab")):
             denied = self.ps(OUTPUT / "fixture_lifecycle.ps1",
                              ["-Root", str(root), "-Operation", operation], "fixture-cold-denial", {1})
@@ -190,7 +194,8 @@ class Journey(HTTPProof):
         (OUTPUT / "prepared-inputs.json").write_text(json.dumps(inputs, indent=2) + "\n")
         return {"status": "PASS_PREPARATION_ONLY", "raw_git_sources": 4, "derived_port": PORT,
                 "no_consent_exit": 2, "original_tree_unchanged": True, "docker_calls": 0,
-                "cold_fixture_denials": 2, "resource_gate": "CLOSED", "guard": self.guard}
+                "positive_event_sink_preflight": True, "cold_fixture_denials": 2,
+                "resource_gate": "CLOSED", "guard": self.guard}
 
     def load(self):
         self.environment()

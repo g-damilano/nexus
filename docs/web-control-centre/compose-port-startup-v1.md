@@ -42,8 +42,10 @@ container/mount/volume/network fields must match across restart. Old session/tok
 
 On timeout/uncertain state or failed identity proof retain unknown, no blind
 cleanup/retry. On a safe HTTP-stage failure, one guarded final Stop is permitted
-only after re-observing this exact fresh running fixture. No force-kill, old-lab
-read, image fallback, backend start or bypass of a failed prerequisite.
+only after re-observing this exact fresh running fixture. No new parent process
+kill, old-lab read, image fallback, backend start or prerequisite bypass.
+Inherited canonical Docker-client timeout handling remains unchanged and cannot
+establish daemon-side completion.
 
 ## Prerequisite/economy and gate ceiling
 
@@ -113,3 +115,20 @@ On uncertainty retain, do not infer cleanup. Resource gate remains CLOSED.
 Coordinator/process reassessment after locator/composition holds selects the
 missing positive event-sink preflight, not a build, live retry or broad test replay.
 Cost/efficiency unknown; no new infrastructure.
+
+## Repaired helper positive preparation
+
+Fresh-v3 preparation **PASS/exit0**:
+[exact facts](evidence/compose-port-startup-v1/preparation-v3-results.json).
+Nine fixed parent processes, guard[], zero Docker/resource/app operations:
+four raw-Git reads, real Prepare, no-consent derived Start, actual canonical
+event-sink positive control and two cold scope denials. Helper initializes only
+its own in-memory sink; preflight records one event through unchanged canonical
+Write-NexusCandidateEvent and exits before reading launch provenance or Docker.
+No original creation evidence rewrite or fabricated product authority.
+
+Recipe SHA256 `10756860e76065be2507f61c2d551632da3a2fc2365600497eb529792b7d8f9c`;
+helper `dd76f585b3f5f1be334174759e747a7920ae1f3d70d0172f9ea214f97c4b37a2`.
+Original v1/v2 preparations stay untouched. Only fresh-v3 may become eligible for
+the separately reviewed, explicitly released **one** live attempt. Docker daemon/
+image/storage/actual startup readiness remain NOT_RUN; resource gate CLOSED.
