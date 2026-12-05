@@ -1,0 +1,18 @@
+{
+  "status": "PASS_SOURCE_INSPECTION_ONLY",
+  "recipe_hashes_match": true,
+  "fixture_ast_literals_identical": true,
+  "process_socket_docker_calls": 0,
+  "local_production_source_pins_match": true,
+  "live_prerequisites": "NOT_RUN",
+  "native32_repeated": false,
+  "native40_repeated": false,
+  "recipe_sha256": "3e98f771670f619f12e8b3aa459ae5007b7d689a48582230d345be70e7e9faf1",
+  "source_commit": "312c4df339df2b083cbbcecf00c2fb8d4674d9f7",
+  "command": [
+    "F:/GitHub/nexus/.venv/Scripts/python.exe", "-B", "-P",
+    "docs/web-control-centre/evidence/docker-image-binding-v1/docker_replay.py",
+    "--inspect"
+  ],
+  "scope": "Recipe/public source hash and AST/syntax checks under deny-process/network audit guard; not native or Docker qualification"
+}
