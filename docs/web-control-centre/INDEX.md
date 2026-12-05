@@ -1,10 +1,15 @@
 # Recoverable development index
 
+**DEP-REC-INCOMPLETE installed recovery fail-closed:**
+[three installed CLI-function refusals, retained guard/import holds and source
+custody](recovery-incomplete-v1.md). No production change, server or desktop.
+Final evidence independently accepted; exact publication pending.
+
 **FA-BOOT incomplete bootstrap containment:**
 [fixed JSON instead of raw manager/core loader errors](first-access-bootstrap-v1.md).
 Source/native controls and eight actual negative CLI cases pass; two old raw
-canary disclosures reproduced. Final evidence independently accepted;
-exact publication pending.
+canary disclosures reproduced. Published70f0fbb6/17 exact blobs/README-only
+mained42a933.
 
 **FA-ISSUE95 actual source-free creator and authenticated capsule:**
 [consumer readback before entry publication, actual saved shortcut metadata/

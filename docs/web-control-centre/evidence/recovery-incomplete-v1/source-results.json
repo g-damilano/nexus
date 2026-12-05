@@ -1,0 +1,23 @@
+{
+  "base": "70f0fbb6ce38c68009cd8fdceec3cb75efdb7ae8",
+  "source_baseline": {
+    "passed": 2,
+    "deselected": 35,
+    "seconds": 3.07,
+    "exit": 0,
+    "guard": [],
+    "selection": "test_interrupted_copy_is_retained_and_cannot_boot_or_resume or test_busy_source_and_incomplete_source_are_held"
+  },
+  "initial_selection": {
+    "exit": 4,
+    "tests_run": 0,
+    "cause": "Relative file::node selectors not resolved after guarded runner changes cwd"
+  },
+  "guard_controls": {
+    "initial_passed": 19,
+    "final_passed": 22,
+    "installed_application_calls": 0,
+    "population_note": "Final22 include initial19 controls; not41 unique cases."
+  },
+  "production_changes": false
+}

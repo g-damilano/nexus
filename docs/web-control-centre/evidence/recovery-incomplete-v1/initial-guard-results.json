@@ -1,0 +1,83 @@
+{
+  "status": "PASS_EXACT_RECIPE_GUARD_CONTROLS",
+  "passed": 19,
+  "cases": [
+    {
+      "case": "subprocess.Popen",
+      "rejected": true
+    },
+    {
+      "case": "os.system",
+      "rejected": true
+    },
+    {
+      "case": "os.posix_spawn",
+      "rejected": true
+    },
+    {
+      "case": "os.spawn",
+      "rejected": true
+    },
+    {
+      "case": "os.startfile",
+      "rejected": true
+    },
+    {
+      "case": "os.startfile/2",
+      "rejected": true
+    },
+    {
+      "case": "os.exec",
+      "rejected": true
+    },
+    {
+      "case": "os.fork",
+      "rejected": true
+    },
+    {
+      "case": "os.forkpty",
+      "rejected": true
+    },
+    {
+      "case": "pty.spawn",
+      "rejected": true
+    },
+    {
+      "case": "socket.bind",
+      "rejected": true
+    },
+    {
+      "case": "socket.connect",
+      "rejected": true
+    },
+    {
+      "case": "exact_current_lock_allowed",
+      "accepted": true
+    },
+    {
+      "case": "outside_root_same_basename",
+      "rejected": true
+    },
+    {
+      "case": "inside_root_wrong_lock",
+      "rejected": true
+    },
+    {
+      "case": "other_file",
+      "rejected": true
+    },
+    {
+      "case": "unknown_fd",
+      "rejected": true
+    },
+    {
+      "case": "token_read_0",
+      "rejected": true
+    },
+    {
+      "case": "token_read_2",
+      "rejected": true
+    }
+  ],
+  "scope": "Synthetic audit calls only; no process/network/file open or installed application invocation."
+}

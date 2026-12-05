@@ -1,0 +1,41 @@
+{
+  "status": "PASS_SCOPED_INSTALLED_INCOMPLETE_RECOVERY_REFUSAL",
+  "cases": [
+    {
+      "case": "complete_marked_start",
+      "exit": 1,
+      "exact_recovery_diagnostic": true,
+      "stdout_empty": true,
+      "state_unchanged": true,
+      "marker_retained": true,
+      "only_exact_current_lock_write_opens": true,
+      "lock_reacquired": true
+    },
+    {
+      "case": "partial_marked_start",
+      "exit": 1,
+      "exact_recovery_diagnostic": true,
+      "stdout_empty": true,
+      "state_unchanged": true,
+      "marker_retained": true,
+      "only_exact_current_lock_write_opens": true,
+      "lock_reacquired": true
+    },
+    {
+      "case": "marked_source_recreate",
+      "exit": 1,
+      "exact_recovery_diagnostic": true,
+      "stdout_empty": true,
+      "state_unchanged": true,
+      "marker_retained": true,
+      "only_exact_current_lock_write_opens": true,
+      "lock_reacquired": true
+    }
+  ],
+  "exact_installed_package_files": 95,
+  "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+  "blocked_events": [],
+  "token_reads": 0,
+  "local_hostname_queries": 1,
+  "scope": "Actual retained95 installed main/argparse/native locks; two marked startup refusals and marked-source recreate refusal. No web.run_app/create_app mock, listener, HTTP, desktop, Docker, VPN or automatic recovery. Fresh fixture key hashed only as fixture owner; no token contents read. Python audit is not an OS sandbox."
+}

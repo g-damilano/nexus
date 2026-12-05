@@ -127,3 +127,12 @@ No held desktop probe, old-resource adoption, release/runtime-main merge or VPN.
 Protected handoff, viewer, publisher trust, ordinary installation, Linux-server,
 native/human and final integrated security/accessibility/end-to-end gates remain.
 G12 active/wait/provider/token/compute UNKNOWN; no measured-efficiency claim.
+
+## Verified publication and independent installed recovery scope
+
+Feature/integration and owner `work/first-access-bootstrap-v1`:
+`70f0fbb6ce38c68009cd8fdceec3cb75efdb7ae8`,17 exact GitHub blobs verified.
+Main `ed42a9337396f30666db23b444710826cb5c6518` changes README only.
+[DEP-REC-INCOMPLETE](recovery-incomplete-v1.md) next qualifies the existing
+installed incomplete-state refusal without changing the application or invoking
+the held desktop path.

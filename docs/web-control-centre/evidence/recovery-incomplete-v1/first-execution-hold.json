@@ -1,0 +1,11 @@
+{
+  "status": "HOLD_DEPENDENCY_IMPORT_BEFORE_RECOVERY_REFUSAL",
+  "exit": 1,
+  "recipe_sha256": "7ab3387fed582aab57d3e0db297fd208c60c803f85201f12c56b07d37a889d26",
+  "event": "socket.gethostname",
+  "origin": "Python312 platform._node during aiohttp.helpers cold import",
+  "actual_refusal_cases_completed": 0,
+  "root_consumed": true,
+  "cause": "Guard classified local no-argument hostname metadata lookup as network transport. No connect/bind/process or recovery refusal reached.",
+  "next": "Independent process/recipe reassessment before another attempt; retain strict transport/process/write/token predicates."
+}

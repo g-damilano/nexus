@@ -1,11 +1,21 @@
 # Nexus — current development status
 
+DEP-REC-INCOMPLETE [installed incomplete-recreation refusal](recovery-incomplete-v1.md):
+reuse exact retained95 application/wheel, no production change or rebuild.
+Two affected source tests/22 exact-guard controls and three actual installed
+CLI-function refusals pass: complete/partial marked startup and marked-source
+recreation, exact diagnostics/state/token metadata preserved/marker retained/
+native lock release. No listener/HTTP/Docker/desktop or token read.
+Initial review/cold-import holds retained and independently reassessed.
+Final evidence independently accepted; exact publication pending.
+Not actual power-loss/restore success.
+
 FA-BOOT [incomplete distribution bootstrap error containment](first-access-bootstrap-v1.md):
 move manager/core loading inside a fixed failure boundary before any execution
 of creator checks/creation. Source25/native23 pass; two actual baseline canary
 disclosures reproduced and eight candidate full-CLI missing/throwing/unparsable
 bootstrap refusals pass with fixed JSON, empty stderr and new paths absent.
-Independent source/repaired recipe/final evidence accepted; exact publication pending.
+Published70f0fbb6/17 exact blobs/README-only mained42a933.
 No held desktop or Docker path.
 
 FA-ISSUE95 [consumer-verified fresh capsule before shortcut publication](first-access95-issuance-v1.md):
@@ -321,7 +331,8 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact FA-BOOT publication; actual failure qualification passed.
+1. Complete exact DEP-REC-INCOMPLETE publication; installed refusal
+   qualification passed without starting a listener or changing critical state.
    Actual full creator/
    authenticated capsule issuance and saved entry metadata now pass; entry launch,
    desktop/token presentation and protected browser handoff remain unqualified.

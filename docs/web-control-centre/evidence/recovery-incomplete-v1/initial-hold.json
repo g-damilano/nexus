@@ -1,0 +1,9 @@
+{
+  "status": "HOLD_BEFORE_APPLICATION_EXECUTION",
+  "recipe_sha256": "f1aaef0a2f9256b648b051db73d28d04e1bd76911f406f40bebcb53f48f2e64a",
+  "findings": [
+    "Missing Windows process audit events",
+    "Write-open paths outside ROOT uncounted; only lock basename checked"
+  ],
+  "application_replay": "NOT_RUN"
+}
