@@ -1,9 +1,16 @@
 # Recoverable development index
 
+**DEP-START95 exact current image binding and fresh management PASS_SCOPED:**
+[57 source/18 native controls and actual19-HTTP journey](image95-startup-v1.md).
+Current95 image, auth/decryption/nonempty persistence/mixed membership over
+restart, final stopped; no image rebuild/VPN or old-resource adoption.
+Independent final evidence accepted; exact publication pending; ordinary protected handoff/full
+delivery acceptance remains open.
+
 **DEP-IMG95 offline derivative and actual installed artifact PASS_SCOPED:**
 [one build/two fixed stopped readers and exact95 evidence](docker95-artifact-v1.md).
 No management startup/HTTP/VPN; independent final evidence accepted (22 public
-consistency checks), exact publication pending.
+consistency checks), publishedd0273e3e/41 exact blobs/README-only main5fc80241.
 Source-free95 launch eligibility remains unchanged until a separate reviewed
 binding. Docker Desktop evidence is not Linux-server qualification.
 

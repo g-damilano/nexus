@@ -1,5 +1,16 @@
 # Nexus — current development status
 
+DEP-START95 current-image producer/launcher binding and actual fresh management:
+[source/refusals and actual19-HTTP journey](image95-startup-v1.md).
+Producer57/source-native18 and independent targeted source controls accepted;
+exact95 image/wheel pair, actual-image planning (no placeholder translation).
+Actual fresh source-free derived18898 startup PASS_SCOPED, four fixed private
+reads, nonempty byte/decryption/mixed membership preservation across restart,
+old auth rejected/fresh consumed, two Starts/two Stops/final stopped. New explicit
+reviewed10.254.253.16/28 bridge; resources retained, no image build/old-lab change/
+VPN. Independent final startup-evidence accepted; exact publication pending. Ordinary protected
+handoff/installation, server deployment/full product gates remain open.
+
 DEP-IMG95 latest retained-wheel Docker installed-artifact qualification:
 [actual build, installed snapshots and retained preparation holds](docker95-artifact-v1.md).
 One offline derivative PASS_SCOPED_INSTALLED_IMAGE at local image9c24a361…ff5cfc14,
@@ -7,7 +18,7 @@ exact95 package/five entries,17 distribution versions/wrapper bytes/Python/image
 Config/base layers preserved. Two fixed network-none installed-code readers
 exited0/confirmed stopped; retained. Management starts0, no app imports/HTTP/token/
 persistent state/VPN. Independent final installed-evidence accepted (22 public
-consistency checks), exact publication pending.
+consistency checks), publishedd0273e3e/41 exact blobs/README-only main5fc80241.
 No95 startup authorization or eligibility change. This is Docker Desktop Linux/
 amd64 installed-artifact proof, not Linux-server deployment acceptance.
 
@@ -250,9 +261,10 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact DEP-IMG95 publication, then bind its
-   exact image/95 artifact to the canonical producer/adapter before one separately
-   reviewed fresh management startup. Continue deployment/protected first access and
+1. Complete exact publication of independently accepted DEP-START95.
+   Current95 artifact binding and management startup then remain closed for this
+   exact scope; no repeated build or runtime lab without changed dependencies.
+   Continue ordinary deployment/protected first access and
    coherent installed accessibility/security at their qualified prerequisites.
    User-authorized subnet recovery resolved the tested capacity blocker without
    deleting retained resources or changing daemon pools. No repeated completed lab.

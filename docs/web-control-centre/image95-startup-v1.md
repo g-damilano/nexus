@@ -144,3 +144,24 @@ auth/schema/defaults unchanged. Native/full G00/G17, ordinary installation/
 protected first access, publisher trust, Linux-server qualification, viewer/
 desktop, full accessibility/security/human/end-to-end VPN remain open.
 Independent final evidence review/publication pending.
+
+## Final independent evidence acceptance
+
+[Final review](evidence/image95-startup-v1/independent-live-evidence-review.md)
+**ACCEPT_SCOPED_IMAGE95_STARTUP_EVIDENCE**. Freeze/release ancestry, exact
+public hashes,19 HTTP/lifecycle populations and original critical oracles
+reconcile. Review SHA256
+`a97667996459ff70256f3faabf47d56154db95f53be88ea7f60c197ac371e02d`.
+This is independent public driver/evidence review, not a second live execution,
+private-state read or raw daemon inspection. Runtime metadata/exit/ciphertext/
+secret-exclusion observations remain producer-attributed under reviewed checks.
+
+Closed bounded obligations: exact qualified95 producer/launcher binding,
+compatibility/refusal gates and one actual fresh95 management auth/persistence/
+restart/final-Stop seam. No image build, skipped critical case or new hidden
+production behavior; old qualified paths and original57-test population retained.
+Source/native/independent populations overlap and are not summed as delivery
+cases. G16 requires exact owner/feature readback and README-only main discovery.
+G12 total active/wait/provider/token/compute UNKNOWN, no efficiency claim.
+G00/full G17 and normal installation/protected handoff/publisher trust/server/
+full security-accessibility/human/live-service/full-MVP gates remain open.
