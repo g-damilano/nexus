@@ -1,5 +1,13 @@
 # Nexus — current development status
 
+FA-ISSUE95 [consumer-verified fresh capsule before shortcut publication](first-access95-issuance-v1.md):
+25 source contracts/native29 (including23 legacy) and independent29 replay pass.
+Actual full source-free95 creator issued fresh ownership/capsule, consumer
+verification and live binding before saved bundle-local shortcut. Runtime ACLs,
+eight source hashes, saved shortcut metadata, health/protected401 and owned Stop/
+final stopped pass. No entry launch, desktop init, token read/login or browser.
+Independent source/recipe/final evidence accepted; exact publication pending.
+
 FA-CHECK [non-creating first-access bundle prerequisite diagnosis](first-access-preflight-v1.md):
 25 source contracts,23 new helper controls and23 existing image/attestation
 controls pass. Shared eight-file source/fresh-destination checks now precede
@@ -7,7 +15,7 @@ approved bundle writes; optional preflight delegates daemon checks to canonical
 core readiness. All six actual source-free entries pass (ready, conflict, occupied
 port, existing bundle, missing source and approved missing-source refusal), with
 new bundle/evidence absent and eight distribution bytes unchanged.
-Independent source/recipe/final evidence accepted; exact publication pending.
+Published4717d563/17 exact blobs/README-only main34aff3e2.
 No desktop, token, ownership/capsule or positive creator execution.
 
 OWN-NET95 [canonical explicit subnet and actual authenticated95 ownership](owned-subnet-v1.md):
@@ -305,11 +313,12 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact FA-CHECK publication; source-free prerequisite
-   entry qualification passed without creating an instance.
+1. Complete exact FA-ISSUE95 publication. Actual full creator/
+   authenticated capsule issuance and saved entry metadata now pass; entry launch,
+   desktop/token presentation and protected browser handoff remain unqualified.
    Direct-launch network allocation
-   and real95 management ownership issuance now pass. Positive installed95
-   capsule/first-access qualification still requires real permitted desktop context;
+   and real95 management ownership/capsule issuance now pass. Positive installed95
+   entry/token/browser qualification still requires real permitted desktop context;
    no gate bypass or old-resource adoption. Management ownership is not protected
    browser handoff or installed/human acceptance.
    No further replay of closed current95 startup or this prerequisite seam absent

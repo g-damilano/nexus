@@ -153,3 +153,11 @@ review; do not expand testing infrastructure or infer cost savings. Active time/
 compute comparisons remain unavailable, so measured-efficiency/G12 stays held.
 Next product integration must target remaining installation/handoff value rather
 than requalify closed Docker startup or accumulate additional prerequisite wrappers.
+
+## Verified publication and next actual creator seam
+
+Feature/integration and owner `work/first-access-preflight-v1`:
+`4717d56378a5d6df78d65d10f3015bdc39e3151c`,17 exact GitHub blobs verified.
+Main `34aff3e2646291bbc42eb3365744e40ef7913713` changes README only.
+[FA-ISSUE95](first-access95-issuance-v1.md) next qualifies the actual fresh creator/
+capsule and saved shortcut, without entry launch or desktop/token/browser authority.

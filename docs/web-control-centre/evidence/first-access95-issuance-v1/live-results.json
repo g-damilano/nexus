@@ -1,0 +1,28 @@
+{
+    "status":  "PASS_SCOPED_FRESH95_CAPSULE_ISSUANCE",
+    "phase":  "complete",
+    "token_reads":  0,
+    "desktop_calls":  0,
+    "entry_launches":  0,
+    "login_requests":  0,
+    "final_stopped":  true,
+    "subnet":  "10.254.253.64/28",
+    "image":  "sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14",
+    "allocation":  {
+                       "addresses":  7,
+                       "reservation":  false,
+                       "overlap":  false,
+                       "allocations":  34,
+                       "routes":  26,
+                       "networks":  36
+                   },
+    "runtime_acl_verified":  true,
+    "shortcut_metadata_verified":  true,
+    "capsule_source_and_manifest_verified":  true,
+    "health_verified":  true,
+    "protected_status":  401,
+    "starts":  1,
+    "stops":  1,
+    "resources_retained":  true,
+    "scope":  "Real source-free creator, fresh95 ownership/capsule/readback/runtime ACL/shortcut metadata/protected401/owned Stop. Shortcut not launched; no desktop/private reader/token/browser/VPN acceptance."
+}

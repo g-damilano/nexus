@@ -1,0 +1,7 @@
+{
+  "case": "consumer_verifier_and_live_binding_before_com_and_success",
+  "exit": 1,
+  "test_sha256": "d617ea2a29fe25e78b5cee1da9313725116e3e7ba6718819fce3d7de5a98801d",
+  "diagnosis": "Test variable body shadowed by reused Case function Body parameter; rename test AST variable. Production gate not reached by this failed structural oracle.",
+  "runtime_attempts": 0
+}

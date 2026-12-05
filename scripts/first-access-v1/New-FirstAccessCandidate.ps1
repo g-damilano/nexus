@@ -141,6 +141,13 @@ try {
     finally { [Array]::Clear($key.Bytes,0,$key.Bytes.Length) }
     Write-NexusOwnedArtifact (Join-Path $directory 'first-access.mac') $mac
     Write-NexusOwnedArtifact (Join-Path $directory 'first-access.json') $bytes
+    # Verify the emitted capsule with the consumer's real verifier before
+    # publishing its entry. Dot-source loads definitions only, not the desktop,
+    # private reader, token presentation or browser path.
+    . (Join-Path $request.Bundle 'FirstAccess.ps1')
+    $verified=Get-NexusFirstAccessAuthority $result.ownership_manifest
+    $binding=Get-NexusOwnedObservation $verified
+    Assert-NexusCandidate ($binding.State.Running -eq $true) 'first_access_candidate_not_running'
     # User-launched GUI only inside this newly created candidate bundle.
     # Shell link arguments contain source/authority paths, never a credential.
     $shell=New-Object -ComObject WScript.Shell
@@ -151,6 +158,7 @@ try {
     $link.WorkingDirectory=$request.Bundle
     $link.Description='Nexus protected first access - manual entry, no clipboard or automatic login'
     $link.Save()
+    $result | Add-Member NoteProperty first_access_capsule_verified $true
     $result | Add-Member NoteProperty first_access_entry (Join-Path $request.Bundle 'Nexus first access.lnk')
     $result | ConvertTo-Json -Depth 12
 } catch {

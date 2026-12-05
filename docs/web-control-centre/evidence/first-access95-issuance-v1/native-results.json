@@ -1,0 +1,128 @@
+{
+    "status":  "PASS_SCOPED",
+    "passed":  29,
+    "legacy_cases":  23,
+    "cases":  [
+                  {
+                      "name":  "legacy_default_unchanged",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "image_captured_before_manager_dot_source",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "canonical_plan_2",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "canonical_plan_3",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_4",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_5",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_6",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_7",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_8",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_9",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "reject_image_10",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_descriptor_refuses",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "privileged_port_refuses",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "creator_to_real_owned_dispatch_13",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "creator_to_real_owned_dispatch_14",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "real_layered_verifiers_15",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "real_layered_verifiers_16",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "image_no_mac",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "image_owned_only_resign",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "unknown_image_resigned",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "bad_capsule_mac",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "foreign_capsule_id",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "creator_digest",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "consumer_verifier_and_live_binding_before_com_and_success",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "valid95_capsule_reaches_entry_after_observation",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "gate_refuses_before_entry_bad_mac",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "gate_refuses_before_entry_stale_source",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "gate_refuses_before_entry_not_running",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "gate_refuses_before_entry_observation_unavailable",
+                      "status":  "PASS"
+                  }
+              ],
+    "docker_calls":  0,
+    "desktop_calls":  0,
+    "token_reads":  0,
+    "com_calls":  0,
+    "scope":  "Real creator gate statements and consumer MAC/schema verifier over synthetic metadata/host/artifact and fake live observation. No full creator or shortcut."
+}

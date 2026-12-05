@@ -1,9 +1,15 @@
 # Recoverable development index
 
+**FA-ISSUE95 actual source-free creator and authenticated capsule:**
+[consumer readback before entry publication, actual saved shortcut metadata/
+private runtime ACLs/protected401/owned Stop](first-access95-issuance-v1.md).
+No entry launch/desktop/token or browser handoff; final evidence independently
+accepted, exact publication pending.
+
 **FA-CHECK non-creating first-access prerequisite diagnosis:**
 [shared source/destination validation and canonical readiness](first-access-preflight-v1.md).
 Source/native controls and six real source-free entry cases pass;
-independent source/recipe/final evidence accepted, exact publication pending.
+published4717d563/17 exact blobs/README-only main34aff3e2.
 No desktop/private-reader or positive creator execution.
 
 **OWN-NET95 actual authenticated management ownership:** [canonical subnet

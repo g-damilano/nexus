@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SCOPED_CREATOR_EVENT_CHECK",
+  "counts": {
+    "volume_create": 1,
+    "network_create": 1,
+    "container_create": 1,
+    "container_start": 1,
+    "container_stop": 0
+  },
+  "network_arguments_exact": true,
+  "creator_returned_capsule_verified": true,
+  "no_exec_cp_run_prune_rm_in_creation_events": true,
+  "scope": "Creation log and private creator result normalized; owned Stop is not logged here and is confirmed by live owner observation. Not an OS-wide trace."
+}

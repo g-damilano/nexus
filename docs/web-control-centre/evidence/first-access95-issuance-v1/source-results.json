@@ -1,0 +1,24 @@
+{
+  "base": "4717d56378a5d6df78d65d10f3015bdc39e3151c",
+  "python": {
+    "baseline": {
+      "passed": 25,
+      "seconds": 0.07,
+      "exit": 0,
+      "guard": []
+    },
+    "candidate": {
+      "passed": 25,
+      "seconds": 0.07,
+      "exit": 0,
+      "guard": []
+    }
+  },
+  "native": {
+    "passed": 29,
+    "included_legacy_cases": 23,
+    "external_calls": 0,
+    "initial_fixture_failure_retained": true
+  },
+  "scope": "Synthetic native verifier/gate population; no actual creator or COM in native tests."
+}
