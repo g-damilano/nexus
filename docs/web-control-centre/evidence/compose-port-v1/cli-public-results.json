@@ -1,0 +1,38 @@
+{
+  "status": "PASS_SCOPED",
+  "cases": [
+    {
+      "name": "prepare",
+      "exit": 0,
+      "outcome": "PREPARED",
+      "code": "explicit_port_bundle_prepared"
+    },
+    {
+      "name": "unapproved_launch",
+      "exit": 2,
+      "outcome": "CONSENT_REQUIRED",
+      "code": "review_then_approve_fresh_creation"
+    },
+    {
+      "name": "marked_launch",
+      "exit": 1,
+      "outcome": "BLOCKED",
+      "code": "bundle_invalid_or_unavailable"
+    }
+  ],
+  "helper_sha256": "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+  "execution_policy_override": false,
+  "source_free_consumer": true,
+  "reservation_closed": true,
+  "scope": "Preparation/consent/partial-refusal only; no Docker/app/HTTP/first-access acceptance or OS-wide audit.",
+  "original_tree_unchanged": true,
+  "only_explicit_ports_changed": true,
+  "protected_fields_preserved": true,
+  "partial_refused": true,
+  "separate_consent_preserved": true,
+  "all_three_children_exited": true,
+  "guard": {
+    "spawns": 3,
+    "blocked": []
+  }
+}

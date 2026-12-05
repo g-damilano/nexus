@@ -1,9 +1,16 @@
 # Recoverable development index
 
+**DEP-PORT source-free explicit port-conflict recovery:**
+[consumer adapter, retained native defect and repaired qualification](compose-port-recovery-v1.md).
+Producer repaired native28/generator13 and actual consumer CLI3 pass; independent
+repair/evidence review pending. One ordinary-installation recovery obligation,
+not protected first access or complete installation.
+
 **DEP-REC-H actual installed recovery startup:**
 [ten loopback assertions, graceful cleanup and retained qualifier failures](recovery-cli-http-v1.md).
 Producer PASS_SCOPED on the reused repaired95 artifact; independent final evidence
-accepted, exact publication pending. Not ordinary installation/handoff or live VPN.
+accepted and published5bb18f4e (29 exact blobs), main README-only9ae9f36a.
+Not ordinary installation/handoff or live VPN.
 Underlying [offline critical-state recreation](state-recreation-v1.md) published
 at14577811 with README-only main05b5b944 and41 exact remote blobs.
 See [current frontier](CURRENT-STATUS.md) for subsequent Docker/security checkpoints.

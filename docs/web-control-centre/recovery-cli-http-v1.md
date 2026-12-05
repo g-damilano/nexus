@@ -221,3 +221,11 @@ coherent installed accessibility/security qualification; do not route around hel
 viewer/desktop paths. Docker recreation, fault/atomic recovery and end-to-end
 authorized live-service acceptance remain separate required increments. Existing
 expert recovery is not a substitute for the normal operator journey.
+
+### Exact publication completed
+
+Feature/integration `5bb18f4eac4dd5b8f3e1b49bc37b65d1e18c133e`,
+owner `8aac2a915e8e7a327b4997a68c06a0a191b0f816`:29 path records/29 exact
+remote blobs verified. Main `9ae9f36a049b30a3132f1f17901d020dd1ba5760`
+changes README only; exact bytes and branch heads verified. This closes scoped
+publication custody, not broad G00/G17 or normal installation/user acceptance.

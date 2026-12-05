@@ -17,9 +17,12 @@ function Record {
 }
 function Tree {
     param([string]$Directory)
-    return ((Get-ChildItem -LiteralPath $Directory -Recurse -File | Sort-Object FullName |
-        ForEach-Object { $_.FullName.Substring($Directory.Length) + '|' +
-            (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }) -join "`n")
+    return ((Get-ChildItem -LiteralPath $Directory -Recurse -Force | Sort-Object FullName |
+        ForEach-Object {
+            $relative = $_.FullName.Substring($Directory.Length)
+            if ($_.PSIsContainer) { 'directory|' + $relative }
+            else { 'file|' + $relative + '|' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
+        }) -join "`n")
 }
 function Clone {
     param([string]$Name)
@@ -59,6 +62,13 @@ $public = [ordered]@{status='NOT_COMPLETED'; cases=@(); original_unchanged=$fals
     docker_calls=0; management_starts=0; token_reads=0; browser_calls=0
     scope='Native adapter tests; no Docker/app/first-access acceptance or OS sandbox claim.'}
 try {
+    $script:CurrentCase = 'tree_empty_directory_control'
+    $oracleRoot = Join-Path $EvidenceRoot 'tree-oracle'
+    [void](New-Item -Path $oracleRoot -ItemType Directory)
+    $emptyTree = Tree $oracleRoot
+    [void](New-Item -Path (Join-Path $oracleRoot 'new-empty-directory') -ItemType Directory)
+    Check ((Tree $oracleRoot) -cne $emptyTree) 'tree_detects_empty_directory_mutation'
+    Record 'tree_empty_directory_control'
     $occupied = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, 0)
     try {
         $occupied.Start()
@@ -74,6 +84,12 @@ try {
     $port = FreePort
     Check ($port -ne $manifest.port) 'explicit_port_fixture_collision'
     Blocked 'nested_output' 'port_destination_not_disjoint' $BundleDirectory $port (Join-Path $BundleDirectory 'nested-out')
+    Blocked 'case_alias_child' 'port_destination_not_disjoint' $BundleDirectory $port ($BundleDirectory.ToUpperInvariant() + '\case-out')
+    Blocked 'trailing_separator_child' 'port_destination_not_disjoint' ($BundleDirectory + '\') $port (Join-Path $BundleDirectory 'slash-out')
+    Blocked 'trailing_dot_output_alias' 'port_path_rejected' $BundleDirectory $port ($BundleDirectory + '.\dot-out')
+    Blocked 'trailing_space_output_alias' 'port_path_rejected' $BundleDirectory $port ($BundleDirectory + ' \space-out')
+    Blocked 'trailing_dot_source_alias' 'port_path_rejected' ($BundleDirectory + '.') $port (Join-Path $EvidenceRoot 'source-dot-out')
+    Blocked 'device_name_output' 'port_path_rejected' $BundleDirectory $port (Join-Path $EvidenceRoot 'CON')
     Blocked 'traversal_output' 'port_path_rejected' $BundleDirectory $port (Join-Path $EvidenceRoot 'detour/../traversal-out')
     Blocked 'missing_parent' 'port_output_parent_missing' $BundleDirectory $port (Join-Path $EvidenceRoot 'absent/out')
 
@@ -101,6 +117,33 @@ try {
     $partial = Clone 'partial-input'
     [IO.File]::WriteAllText((Join-Path $partial '.port-preparation-incomplete'), 'incomplete')
     Blocked 'partial_input' 'port_preparation_incomplete' $partial $port (Join-Path $EvidenceRoot 'partial-input-out')
+    $extraPort = Clone 'extra-publication'
+    $doc = Get-Content -LiteralPath (Join-Path $extraPort 'compose.json') -Raw | ConvertFrom-Json
+    $doc.services.management.ports = @($doc.services.management.ports) + @($doc.services.management.ports)
+    SaveCompose $extraPort $doc
+    Blocked 'extra_publication' 'port_bundle_contract_mismatch' $extraPort $port (Join-Path $EvidenceRoot 'extra-publication-out')
+    $otherImage = Clone 'other-compose-image'
+    $doc = Get-Content -LiteralPath (Join-Path $otherImage 'compose.json') -Raw | ConvertFrom-Json
+    $doc.services.management.image = 'sha256:' + ('a' * 64)
+    $doc.services.management.labels.'nexus.bundle.image' = $doc.services.management.image
+    SaveCompose $otherImage $doc
+    $otherManifest = Get-Content -LiteralPath (Join-Path $otherImage 'candidate.json') -Raw | ConvertFrom-Json
+    $otherManifest.image_id = $doc.services.management.image
+    [IO.File]::WriteAllText((Join-Path $otherImage 'candidate.json'),
+        ($otherManifest | ConvertTo-Json -Depth 30), (New-Object Text.UTF8Encoding($false)))
+    $script:CurrentCase = 'compose_descriptor_image_policy'
+    $otherOutput = Join-Path $EvidenceRoot 'other-image-out'
+    $otherResult = New-NexusComposePortCandidate $otherImage (FreePort) $otherOutput
+    Check ($otherResult.outcome -ceq 'PREPARED' -and $otherResult.launch_authorized -eq $false) 'compose_descriptor_image_policy'
+    $preparedOther = Get-Content -LiteralPath (Join-Path $otherOutput 'candidate.json') -Raw | ConvertFrom-Json
+    Check ($preparedOther.image_id -ceq $otherManifest.image_id) 'compose_descriptor_image_preserved'
+    Record 'compose_descriptor_image_policy'
+    $invalidImage = Clone 'invalid-image'
+    $invalidManifest = Get-Content -LiteralPath (Join-Path $invalidImage 'candidate.json') -Raw | ConvertFrom-Json
+    $invalidManifest.image_id = 'nexus:latest'
+    [IO.File]::WriteAllText((Join-Path $invalidImage 'candidate.json'),
+        ($invalidManifest | ConvertTo-Json -Depth 30), (New-Object Text.UTF8Encoding($false)))
+    Blocked 'mutable_image_refused' 'port_bundle_invalid' $invalidImage $port (Join-Path $EvidenceRoot 'mutable-image-out')
     $linked = Join-Path $EvidenceRoot 'linked-input'
     [void](New-Item -Path $linked -ItemType Junction -Target $BundleDirectory)
     Blocked 'linked_input' 'port_linked_path_rejected' $linked $port (Join-Path $EvidenceRoot 'linked-out')

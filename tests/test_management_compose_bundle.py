@@ -61,6 +61,7 @@ def test_entry_reuses_canonical_guards_without_token_handoff():
     assert "'compose', 'version', '--short'" in entry
     assert "Get-FileHash" in entry
     assert "finally { $env:NEXUS_BUNDLE_SESSION = $old }" in entry
+    assert entry.index(".port-preparation-incomplete") < entry.index("Get-Content")
     assert not any(word in entry for word in ("bootstrap-token", "Set-Clipboard", "docker.sock"))
 
 
@@ -99,6 +100,8 @@ def test_generated_bundle_is_complete_without_checkout(tmp_path, monkeypatch):
                for k, v in manifest["files"].items())
     assert len(manifest["package_sha256"]) == 93
     assert len(manifest["console_scripts"]) == 5
+    assert "Prepare-NexusComposePortCandidate.ps1" in manifest["files"]
+    assert "Port conflict:" in (output / "README.txt").read_text()
     before = (output / "candidate.json").read_bytes()
     with pytest.raises(FileExistsError):
         generate(output, wheel, proof, IMAGE, "nexus-fixture", "nexus-fixture-state", 18841, "a"*40)

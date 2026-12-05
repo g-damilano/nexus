@@ -1,0 +1,119 @@
+{
+    "status":  "PASS_SCOPED",
+    "cases":  [
+                  {
+                      "name":  "occupied_port",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_port_0",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_port_80",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_port_65536",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "unchanged_port",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "nested_output",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "case_alias_child",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "trailing_separator_child",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "trailing_dot_output_alias",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "trailing_space_output_alias",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "trailing_dot_source_alias",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "device_name_output",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "traversal_output",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "missing_parent",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "existing_output",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "tampered_script",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "nonloopback_contract",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "port_binding_mismatch",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "partial_input",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "extra_publication",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "compose_descriptor_image_policy",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "mutable_image_refused",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "linked_input",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "valid_derivation",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "derived_input_refused",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "injected_partial_copy",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "injected_partial_refused",
+                      "status":  "PASS"
+                  }
+              ],
+    "original_unchanged":  true,
+    "docker_calls":  0,
+    "management_starts":  0,
+    "token_reads":  0,
+    "browser_calls":  0,
+    "scope":  "Native adapter tests; no Docker/app/first-access acceptance or OS sandbox claim."
+}

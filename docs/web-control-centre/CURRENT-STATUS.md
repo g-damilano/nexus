@@ -1,5 +1,15 @@
 # Nexus — current development status
 
+DEP-PORT source-free explicit management-port recovery:
+[consumer adapter contract, native cases and independent holds](compose-port-recovery-v1.md).
+New preparation command derives a fresh bundle at one explicit port without
+Python/JSON editing, Docker launch, token access or source mutation. Initial
+generator13/native18 retained; independent native review confirmed a narrower
+space-alias empty-directory mutation and refuted the dot prediction. Repaired
+path cases3/native28/generator13 and actual consumer CLI3 pass; repaired independent
+source/native and final evidence acceptance pending. No normal
+installation/protected-handoff or new application-startup acceptance.
+
 DEP-REC-H actual installed expert recovery startup:
 [real CLI/loopback result and retained evaluator failures](recovery-cli-http-v1.md).
 Fresh-v2 producer PASS_SCOPED: ten wire assertions, actual --recreate-from/
@@ -8,7 +18,9 @@ decryption, explicitly rebound API revisions, fresh auth/old session rejection.
 One graceful child exit0, closed client/listener/loop, no pending tasks, source
 bytes and reused95-file artifact exact after. No rebuild/production change.
 Independent final driver/evidence review ACCEPT_SCOPED_INSTALLED_STARTUP_EVIDENCE;
-exact publication pending. Original zero-child
+exact publication verified at `5bb18f4eac4dd5b8f3e1b49bc37b65d1e18c133e`
+(29 path records/29 exact blobs), README-only main
+`9ae9f36a049b30a3132f1f17901d020dd1ba5760`. Original zero-child
 audit-hook recursion failure retained; actual-hook preflight repairs the evaluator,
 not Nexus. Ordinary installation/protected handoff, Docker recovery, full integrated
 accessibility/security, native authority and live end-to-end service remain open.
@@ -182,8 +194,9 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact publication for independently accepted DEP-REC-H, then ordinary
-   installation/protected handoff and coherent installed accessibility/security.
+1. Complete independent acceptance/publication for DEP-PORT source-free recovery,
+   then ordinary installation/protected handoff and coherent installed
+   accessibility/security. DEP-REC-H publication is complete.
    SEC-H-HTTP, SEC-H source/installed, Docker exact
    binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.

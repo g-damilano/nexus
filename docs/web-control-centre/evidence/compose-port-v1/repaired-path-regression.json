@@ -1,0 +1,15 @@
+{
+    "status":  "PASS_SCOPED",
+    "original_witness_sha256":  "52eb48b534855ad7c67f134410dd0e601308279afb79d7c083c1c963cf92743c",
+    "helper_sha256":  "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "original_path_cases":  3,
+    "source_trees_unchanged":  true,
+    "aliases_blocked":  true,
+    "reservations_stopped":  true,
+    "forbidden_commands":  [
+
+                           ],
+    "bindings":  "input bundle and candidate helper pin; known scope-broken R2 row omitted explicitly, separately tested in native family",
+    "adapted_script_sha256":  "0a82187277a96b79ca9bfe2a74f2e3b7d6388dd49bc41d30aa3b244478d31a40",
+    "original_full_script_pass_claimed":  false
+}

@@ -12,6 +12,15 @@ function Assert-NexusPortPath {
     if ([string]::IsNullOrWhiteSpace($Path) -or $Path -match '(^|[\\/])\.\.([\\/]|$)') {
         throw 'port_path_rejected'
     }
+    # Check the requested spelling BEFORE GetFullPath/provider normalization.
+    # Win32 aliases can otherwise create a child through a nonmatching prefix.
+    foreach ($component in ($Path -split '[\\/]')) {
+        if ($component -ceq '.' -or $component -ceq '') { continue }
+        if ($component -match '[ .]$' -or
+            $component -match '^(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)') {
+            throw 'port_path_rejected'
+        }
+    }
     $full = [IO.Path]::GetFullPath($Path)
     if ($full -cnotmatch '^[A-Za-z]:\\[A-Za-z0-9_. \\-]+$') { throw 'port_path_rejected' }
     $current = $full
@@ -116,7 +125,10 @@ function New-NexusComposePortCandidate {
         # Load definitions only, after exact artifact checks. Canonical core's
         # dot-source guard does not invoke Docker or launch the product.
         . (Join-Path $bundle 'Start-NexusManagementCandidate.ps1')
-        $plan = Get-NexusLaunchPlan $manifest.image_id $manifest.instance $manifest.state_volume '/var/lib/nexus' $selectedPort
+        # Use the existing Compose wrapper's descriptor-planning policy. The
+        # core's actual-image gate is unchanged; this does not authorize launch.
+        $plan = Get-NexusLaunchPlan 'sha256:0337463db09b2ebe8088a108b5e6a25b5b79e3d89d211f7ff455f4e53ddb699f' `
+            $manifest.instance $manifest.state_volume '/var/lib/nexus' $selectedPort
         if ($plan.outcome -eq 'BLOCKED') { throw 'port_bundle_plan_rejected' }
         Test-NexusLoopbackPort $selectedPort
 

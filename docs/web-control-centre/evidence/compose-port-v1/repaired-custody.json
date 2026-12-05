@@ -1,0 +1,66 @@
+{
+  "status": "PRODUCER_SCOPED_CUSTODY",
+  "helper_sha256": "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+  "source_files": {
+    "scripts/Prepare-NexusComposePortCandidate.ps1": "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "scripts/Start-NexusComposeCandidate.ps1": "5a2aeb002431374c200265570283633349607b2b0796997e14d4a96bc3a06f30",
+    "scripts/Start-NexusManagementCandidate.ps1": "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507",
+    "scripts/management_compose_bundle.py": "80d2bcb1c693609f2a2352f7625f67bdf173f357c40e1b8d717800d57381f560",
+    "tests/test_management_compose_bundle.py": "33a25d8d8c01f08ca7a89b6a808347d96864ec8158c62c169eb1c01074714c97",
+    "tests/compose_port_recovery_native_v1.ps1": "61c7725cfc8bae07881506409b93b8dd244b30a9cc2b0c5e8c4f408850387c86",
+    "tests/compose_port_witness_replay_v1.ps1": "e9445ea240adef1838b3188cff85ae3d6ae2685e27bd5501c435bc6742bf1191",
+    "tests/compose_port_cli_replay_v1.py": "92d2270e5b765c65e846e4b121eebc158d633f8ba083a2b3f606fd49ea9cd0cd"
+  },
+  "actual_input_bundle": {
+    "candidate.json": "1c56938c5c28e96119d14cfcbc4720b36cbef225d8015cb947287af36cb8f17e",
+    "compose.json": "9993f817a12e2de6d0e16b0d4b1b24f65e0b95b0775200b838fa2217d2800bae",
+    "Prepare-NexusComposePortCandidate.ps1": "2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab",
+    "README.txt": "e51104f37d794344775a439888c3ec247d88f9233ea37f5a6b5f01d981a7d902",
+    "Start-NexusComposeCandidate.ps1": "5a2aeb002431374c200265570283633349607b2b0796997e14d4a96bc3a06f30",
+    "Start-NexusManagementCandidate.ps1": "c7037772dbcebab5c134ced5a5caa9550c788aec8191d83ecb16689c2ef8e507"
+  },
+  "outputs": {
+    "repaired-path-regression.json": {
+      "sha256": "881bf68a037844bc5bbbda84bcedc99c96ff5cfa41e0da5b1fe0461c3ac60be8",
+      "bytes": 716
+    },
+    "native-repaired-before-tree-control.json": {
+      "sha256": "63bffbc7cc2b0be6ccacc498ec0ece2c57bc57d3294ebebc0904653ddc3253a7",
+      "bytes": 4045
+    },
+    "native-final-results.json": {
+      "sha256": "27910311942d90307c2f2d6bd06271cfedcf2eecbe6a6a06b9750f4ed03b4847",
+      "bytes": 4193
+    },
+    "cli-public-results.json": {
+      "sha256": "9071054cd79fed6d43683602d520f48ebe0e81c2aa75db7d22d00779cafa1ebe",
+      "bytes": 1074
+    }
+  },
+  "python": "3.12.10",
+  "native": "Windows PowerShell5.1; explicit System32 WindowsPowerShell/v1.0 executable",
+  "packaged_application_changes": [],
+  "application_wheel_builds": 0,
+  "source_free_cli_children": 3,
+  "cli_execution_policy_override": false,
+  "baseline_generator": {
+    "passed": 13,
+    "elapsed_seconds": 0.64,
+    "exit": 0,
+    "guard": []
+  },
+  "after_initial_generator": {
+    "passed": 13,
+    "elapsed_seconds": 0.66,
+    "exit": 0,
+    "guard": []
+  },
+  "final_generator": {
+    "passed": 13,
+    "elapsed_seconds": 0.6,
+    "exit": 0,
+    "guard": []
+  },
+  "overlap": "Final native28 includes prior native18 and repaired27; path replay3 overlaps alias/control behavior, CLI3 is a separate consumer entry seam. Do not sum these as unique product tests.",
+  "independent_review": "PENDING repaired source/native and final evidence acceptance"
+}

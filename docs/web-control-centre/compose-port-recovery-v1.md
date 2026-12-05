@@ -109,3 +109,73 @@ mismatch. Reject noncanonical trailing-dot/space/device path components before
 filesystem mutation and keep ordinary dot/control negatives. Align preparation
 with the existing Compose descriptor policy, leaving the core image gate and
 normal launch admission untouched; PREPARED is not image/run authorization.
+
+## Repaired source and qualification freeze
+
+Helper SHA256
+`2d3f172ea1c2f32b7a1cde24cde2c98e8647b4c6ec15f1295158e5dd1cd3c4ab`.
+Requested path components are checked before normalization; trailing dot/space
+and reserved device names refuse before any mutation. Core planner/source/image
+gate unchanged. Preparation uses the existing Compose wrapper's descriptor-plan
+policy while preserving the manifest's immutable image; actual image/run admission
+remains separate. No unrequested image substitution, service or state change.
+
+First replay after repair reused the original independent normal/dot/space case
+bodies and full-tree observations. [Regression result](evidence/compose-port-v1/repaired-path-regression.json):
+three observed path cases pass; both aliases blocked with source trees unchanged.
+`tests/compose_port_witness_replay_v1.ps1` checks original witness52eb48... and
+declares exactly two fixture/pin bindings plus omission of the known scope-broken
+R2 row. This is **not an unchanged original full-script pass**. No predicate is
+weakened; new wrapper asserts original nonmutation and normal/alias outcomes.
+R2 is separately exercised in the affected native family.
+
+Fresh-v2 native27 passed, then its file-only tree snapshot was strengthened:
+empty-directory mutations must also change the oracle. A new negative oracle
+control and full-tree snapshots passed in the complete affected
+**28-case native family/exit0**. Preserve the earlier27 and initial18 results
+without summing overlap or promoting file-only observations into full-tree proof.
+[Final native result](evidence/compose-port-v1/native-final-results.json);
+[earlier repaired observation](evidence/compose-port-v1/native-repaired-before-tree-control.json).
+Initial18 used a process-local ExecutionPolicy Bypass test invocation; final28
+and all new consumer CLI cases use normal `-NoProfile -NonInteractive -File`,
+with no execution-policy override. Download-origin/ZoneIdentifier/signing policy
+and ordinary release installation are not qualified by these local files.
+
+Final generator **13 passed in0.60s/exit0/guard[]**, with marker-order and shipped
+recovery-command assertions added. Only the affected generator/native closure
+was replayed, not prior application/HTTP/engine cohorts.
+
+## Actual source-free consumer entry seam
+
+`tests/compose_port_cli_replay_v1.py` invokes only copied bundle scripts outside
+the checkout in three fresh Windows PowerShell processes:
+
+1. Preparation: **PREPARED/exit0**, selected port bound in command/publication/
+   manifest, every other Compose field and protected manifest field exact.
+2. Derived normal launch **without consent**: **CONSENT_REQUIRED/exit2**, plan
+   reports the selected URL/port; no Docker/resource/app operation.
+3. Full valid bundle plus incomplete marker: **BLOCKED/exit1**, no loading of
+   core/startup. The full input prevents a missing-manifest false-positive oracle.
+
+[CLI producer facts](evidence/compose-port-v1/cli-public-results.json);
+[source/input/result custody](evidence/compose-port-v1/repaired-custody.json).
+Fixed three-command parent spawn guard[]; children all exited, owned reservation
+closed, complete original tree unchanged, no policy override or Python/Git
+consumer dependency. Parent Python is qualification tooling, not part of the
+consumer operation. Raw stdout/stderr retained only in fresh private G: root.
+Process-local checks are not an OS sandbox. No live VPN, management listener,
+HTTP journey, Docker command or token/browser operation is performed/qualified.
+
+Fresh original/failed/repaired resources retained separately; no in-place patch
+of a qualified bundle. Existing93 wheel supplied unchanged producer metadata;
+no new application wheel/image/dependencies built or installed. Packaged95
+application/mirror/bootstrap/server/engine source remains byte-unchanged.
+Independent repaired-source/native and final evidence acceptance pending.
+
+Knowledge/cost delta: targeted discovery found the smaller existing-adapter gap
+after an unnecessary exploratory native-packaging37 baseline; preserve that cost.
+Independent review refuted one static prediction and confirmed a narrower real
+defect. Full-tree rather than file-only nonmutation is required for this family.
+Costs/active/wait/tokens/provider/compute UNKNOWN, no measured efficiency claim.
+This closes neither normal installation/protected first access overall nor
+publisher trust, full UX/security/accessibility, native methodology or live service.
