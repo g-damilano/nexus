@@ -114,3 +114,25 @@ inspection, qualify the real installed audit hook (not only the pure predicate),
 preserve every denied operation and all prior startup/state/cleanup oracles.
 No authorization expansion, bypass, force termination or repeated unchanged attempt.
 A fresh root and independent changed-recipe review are required before replay.
+
+The actual-hook regression now passes: unrelated audit/frame/import traffic,
+owned reservation bind/close, deliberate DNS/extra-bind rejection, actual Windows
+event-loop creation/closure. [Hook atoms](evidence/recovery-cli-http-v1/hook-preflight-v3-results.json):
+spawns0/binds1/connects0; the two expected blocked controls are retained explicitly,
+not rewritten guard[]. No management app/child/HTTP. Filter runs before frame
+inspection; restricted-event predicates and all ten-request oracles are unchanged.
+
+Coordinator/process-engineer reassessment after the static pre-run hold and
+initialization stop: pure predicates plus static review missed audit-hook
+composition. Earliest cause is evaluator plumbing, not artifact/app behavior.
+Select one actual-hook preflight rather than another build or broad source suite;
+it directly reproduces and resolves the prerequisite without reopening closed
+product tests. New owner output uses `recovery-cli-http-private-v2`, never adopts
+or changes the first root. Independent changed-recipe review precedes execution.
+No quantified savings, full process superiority or native-method claim.
+
+[V3 independent static acceptance](evidence/recovery-cli-http-v1/recipe-review-v3-accepted.md)
+freezes recipe SHA256
+`19f90dd2de5d5635585d96624d9b14f81c9e493bf242bdfbebf7a13396d99a86`.
+Earlier acceptance missed hook recursion; its limitation remains explicit.
+One new command on fresh-v2 resources is authorized under the unchanged contract.

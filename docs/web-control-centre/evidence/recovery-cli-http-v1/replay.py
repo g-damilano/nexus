@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[4]
 SCRIPT = Path(__file__).resolve()
 BASE = "145778115ac5e207b8ec99d7f634066a5c2cb0b3"
 INPUTS = Path("G:/NexusQualification/recovery-cli-http-inputs-v1")
-OUTPUT = Path("G:/NexusQualification/recovery-cli-http-private-v1")
+OUTPUT = Path("G:/NexusQualification/recovery-cli-http-private-v2")
 SOURCE, DEST = OUTPUT / "source", OUTPUT / "recreated"
 SHIP = Path("G:/NexusQualification/state-recreation-installed-v2")
 TARGET = SHIP / "target"
@@ -104,9 +104,15 @@ def install_guard(role, port=None):
     pair = getattr(socket.socketpair, "__code__", None)
     owners = {selector_events.BaseSelectorEventLoop._make_self_pipe.__code__,
               proactor_events.BaseProactorEventLoop._make_self_pipe.__code__}
+    restricted = {"socket.bind", "socket.connect", "socket.getaddrinfo", "socket.gethostbyname",
+                  "socket.gethostbyaddr", "socket.sendto", "subprocess.Popen", "os.system", "os.posix_spawn"}
 
     def guard(event, args):
-        frame = sys._getframe(1)
+        # Frame inspection itself emits an audit event. Never inspect unrelated
+        # events, including sys._getframe, or the hook recursively audits itself.
+        if event not in restricted:
+            return
+        frame = sys._getframe(1) if event in ("socket.bind", "socket.connect") else None
         if event in ("socket.bind", "socket.connect") and frame.f_code is pair and frame.f_back.f_code in owners:
             sock, address = args
             local = frame.f_locals
@@ -114,11 +120,7 @@ def install_guard(role, port=None):
                      else sock is local.get("csock") and address == (local.get("addr"), local.get("port")))
             if valid and address[0] in ("127.0.0.1", "::1"):
                 return
-        restricted = {"socket.bind", "socket.connect", "socket.getaddrinfo", "socket.gethostbyname",
-                      "socket.gethostbyaddr", "socket.sendto", "subprocess.Popen", "os.system", "os.posix_spawn"}
-        if event not in restricted:
-            return
-        if allow(role, cap, event, args, frame.f_code):
+        if allow(role, cap, event, args, frame.f_code if frame is not None else None):
             if event == "socket.bind":
                 cap["binds"] += 1
                 if role == "child":
@@ -133,6 +135,39 @@ def install_guard(role, port=None):
 
     sys.addaudithook(guard)
     return cap
+
+
+def hook_preflight():
+    """Exercise the real hook, not an application/server or a child process."""
+    import asyncio
+    import socket
+    cap = install_guard("parent")
+    sys.audit("nexus.qualification.noop")
+    assert sys._getframe().f_code is hook_preflight.__code__
+    from fractions import Fraction
+    assert Fraction(1, 2) + Fraction(1, 2) == 1
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as reserve:
+        cap["reserve"] = reserve
+        reserve.bind(("127.0.0.1", 0))
+        assert reserve.getsockname()[0] == "127.0.0.1"
+    assert reserve.fileno() == -1
+    for operation in (lambda: socket.getaddrinfo("synthetic.invalid", 443),
+                      lambda: reserve.bind(("127.0.0.1", 0))):
+        try:
+            operation()
+        except RuntimeError as error:
+            assert str(error) == "Recovery CLI qualification scope blocked"
+        else:
+            raise AssertionError("Scope operation escaped installed hook")
+    loop = asyncio.new_event_loop()
+    loop.close()
+    assert loop.is_closed()
+    assert cap["binds"] == 1 and cap["connects"] == cap["spawns"] == 0
+    assert cap["blocked"] == ["socket.getaddrinfo", "socket.bind"]
+    print(json.dumps({"status": "PASS_HOOK_PREFLIGHT", "unrelated_audit_import_frame": True,
+                      "owned_reservation_bind_and_close": True, "dns_and_extra_bind_blocked": True,
+                      "real_event_loop_closed": True, "guard": guard_public(cap),
+                      "management_app_calls": 0, "child_processes": 0, "http_requests": 0}))
 
 
 def guard_public(cap):
@@ -519,6 +554,8 @@ if __name__ == "__main__":
         materialize()
     elif sys.argv[1:] == ["--preflight"]:
         preflight()
+    elif sys.argv[1:] == ["--guard-preflight"]:
+        hook_preflight()
     elif sys.argv[1:] == ["--run"]:
         raise SystemExit(parent())
     else:

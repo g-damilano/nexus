@@ -1,0 +1,19 @@
+{
+  "status": "PASS_HOOK_PREFLIGHT",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/recovery-cli-http-v1/replay.py --guard-preflight",
+  "exit": 0,
+  "unrelated_audit_import_frame": true,
+  "owned_reservation_bind_and_close": true,
+  "dns_and_extra_bind_blocked": true,
+  "real_event_loop_closed": true,
+  "guard": {
+    "spawns": 0,
+    "binds": 1,
+    "connects": 0,
+    "blocked": ["socket.getaddrinfo", "socket.bind"]
+  },
+  "management_app_calls": 0,
+  "child_processes": 0,
+  "http_requests": 0,
+  "qualification": "Actual audit hook with deliberate denied operations. Expected nonempty blocked controls are not production guard failures. One owned reservation bind and asyncio internal self-pipe only; no management listener."
+}
