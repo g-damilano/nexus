@@ -1,0 +1,257 @@
+{
+  "status": "PASS_SCOPED",
+  "phase": "complete",
+  "http": [
+    {
+      "name": "health",
+      "status": 200
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401
+    },
+    {
+      "name": "duplicate_login_Host",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "http_parser"
+    },
+    {
+      "name": "duplicate_login_Origin",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "duplicate_login_Sec-Fetch-Site",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "duplicate_login_X-Nexus-Session",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "duplicate_login_X-Nexus-CSRF",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "login",
+      "status": 200
+    },
+    {
+      "name": "profile_upload",
+      "status": 201
+    },
+    {
+      "name": "profile_upload",
+      "status": 201
+    },
+    {
+      "name": "profile_upload",
+      "status": 201
+    },
+    {
+      "name": "accounts_revision",
+      "status": 200
+    },
+    {
+      "name": "accounts_save",
+      "status": 200
+    },
+    {
+      "name": "service_create",
+      "status": 200
+    },
+    {
+      "name": "before_configuration",
+      "status": 200
+    },
+    {
+      "name": "before_accounts",
+      "status": 200
+    },
+    {
+      "name": "before_inventory",
+      "status": 200
+    },
+    {
+      "name": "duplicate_logout_Host",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "http_parser"
+    },
+    {
+      "name": "session_after_Host",
+      "status": 200
+    },
+    {
+      "name": "duplicate_logout_Origin",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "session_after_Origin",
+      "status": 200
+    },
+    {
+      "name": "duplicate_logout_Sec-Fetch-Site",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "session_after_Sec-Fetch-Site",
+      "status": 200
+    },
+    {
+      "name": "duplicate_logout_X-Nexus-Session",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "session_after_X-Nexus-Session",
+      "status": 200
+    },
+    {
+      "name": "duplicate_logout_X-Nexus-CSRF",
+      "status": 400,
+      "two_header_fields_verified": true,
+      "sender": "raw_http",
+      "rejection_layer": "middleware"
+    },
+    {
+      "name": "session_after_X-Nexus-CSRF",
+      "status": 200
+    },
+    {
+      "name": "after_configuration",
+      "status": 200
+    },
+    {
+      "name": "after_accounts",
+      "status": 200
+    },
+    {
+      "name": "after_inventory",
+      "status": 200
+    },
+    {
+      "name": "logout",
+      "status": 200
+    },
+    {
+      "name": "old_session",
+      "status": 401
+    }
+  ],
+  "guard": {
+    "blocked": [],
+    "owned_binds": 1,
+    "exact_port_connect_events": 0
+  },
+  "cleanup": {
+    "client_closed": true,
+    "sites_empty": true,
+    "server_none": true,
+    "listener_closed_by_runner": true,
+    "listener_closed_finally": true
+  },
+  "target": {
+    "source": "874a65cf4d95d517832e08b14ebee98293654dec",
+    "wheel_sha256": "fc61d1c351d0aa973c048e4f4b382d211d2592a31b64b04fbfc54a605b9c1517",
+    "server_sha256": "cc671c7041be3d8554b6939d74b9de06b618233dc11efec38a631e31d33d782f",
+    "exact94": true,
+    "other93_entries5": "carried"
+  },
+  "lock_acquired": true,
+  "state_prepared_under_lock": true,
+  "raw_response_atoms": [
+    {
+      "phase": "duplicate_login_Host",
+      "version": "HTTP/1.0",
+      "status": 400,
+      "header_bytes": 162
+    },
+    {
+      "phase": "duplicate_login_Origin",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    },
+    {
+      "phase": "duplicate_login_Sec-Fetch-Site",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    },
+    {
+      "phase": "duplicate_login_X-Nexus-Session",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    },
+    {
+      "phase": "duplicate_login_X-Nexus-CSRF",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    },
+    {
+      "phase": "duplicate_logout_Host",
+      "version": "HTTP/1.0",
+      "status": 400,
+      "header_bytes": 162
+    },
+    {
+      "phase": "duplicate_logout_Origin",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    },
+    {
+      "phase": "duplicate_logout_Sec-Fetch-Site",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    },
+    {
+      "phase": "duplicate_logout_X-Nexus-Session",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    },
+    {
+      "phase": "duplicate_logout_X-Nexus-CSRF",
+      "version": "HTTP/1.1",
+      "status": 400,
+      "header_bytes": 471
+    }
+  ],
+  "prelogin_capability_preserved": true,
+  "critical_six_files_equal": true,
+  "managed_decryption_preserved": true,
+  "safe_snapshot_equal": true,
+  "exact_mixed_membership_preserved": true,
+  "session_survived_all_rejections": true,
+  "normal_logout_revokes_session": true,
+  "cleanup_under_lock": true,
+  "lock_context_exited": true,
+  "package_closure_after": true
+}

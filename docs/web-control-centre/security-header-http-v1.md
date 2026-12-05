@@ -182,3 +182,48 @@ cleanup errors; subsequent closure attempted, exceptions and false facts retaine
 No actual app/network resource or Nexus import. V3 root still absent.
 New executor SHA256 `0a5a69c3b1d1a593303b22da69808547a49b7692e7f0073e16273b1c757becfd`.
 Live gate remains CLOSED until independent re-review.
+
+## Independent recipe acceptance, release and v3 actual result
+
+[Re-review](evidence/security-header-http-recipe-accepted-v2/REVIEW.md):
+**ACCEPT_SCOPED_RECIPE** at `1a2a7715ff372e7d4be9479014c4fe3fb9d2df48`.
+Independent six fake cleanup cases passed, remaining driver AST unchanged.
+Packet SHA256 `3d3a4ea3dc1f570ab58ad3f388cd7ea74cf6c7298164cfbe472c520692e3ff00`.
+Parent then checked actual executor0a5a69... and v3 root absent and released exactly
+one v3 attempt; no production change. This records the actual command ordering,
+not an independently timestamped release signature.
+
+**PASS_SCOPED, exit0, phase complete**:
+[exact generated public result](evidence/security-header-http-v1/live-results.json).
+Exactly32 requests,22 normal aiohttp +10 explicit duplicate raw requests:
+five duplicate-login400, then canonical login200/seed/snapshot, five duplicate-
+logout400 with five session200 checks, unchanged snapshot, logout200/old-session401.
+Three profile uploads201, two managed encrypted accounts and one desired service
+with exact mixed two-of-three selection. No service/engine activation.
+
+Ten two-field wire serializations verified. Host2 are actual HTTP/1.0 parser400;
+other8 are HTTP/1.1 middleware400 with exact fixed text/no-store/CSP. Response
+protocol/status/head-length atoms captured before validation without header values
+or payload export. Prelogin token/auth bytes preserved; subsequent normal login
+consumes them. Six critical identity/key/config/profile bytes, decryption, safe
+DTOs/member projection and active session preserved; normal logout revokes session.
+
+Five cleanup booleans true: client closed, sites empty, server None, listener
+already closed by runner before defensive close, listener closed finally.
+Cleanup completed under native lock; lock context exited. One exact owned bind,
+guard[]; native ConnectEx audit events0 is not absence of real HTTP or an OS
+sandbox. Full target94 import ownership and post-run package closure pass.
+Python process exit0; no owned server/client/listener remains.
+
+This is one complete v3 journey after **two stopped actual prefixes**, not one
+total attempt. Earlier2/3 confirmed-request prefixes and unknown Host/Origin
+outcomes remain exact, not retroactively passed or summed into32. Preflight
+locator/client/protocol/cleanup failures and independent HOLD remain preserved.
+No production defect demonstrated; only qualification capacity was corrected.
+No artifact rebuild/install, Docker/retained-instance operation, browser/desktop/
+viewer workaround, ordinary handoff or live VPN.
+
+Independent actual driver/evidence review and exact remote publication pending;
+no second actual journey requested. Prior source46/installed5/independent8 SEC-H
+results remain closed, not repeated. Full browser/security/installation/human/
+native-method/live-service gates remain separate.

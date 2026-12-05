@@ -1,0 +1,13 @@
+{
+  "verdict": "ACCEPT_SCOPED_RECIPE",
+  "commit": "1a2a7715ff372e7d4be9479014c4fe3fb9d2df48",
+  "invalidated_hold_recipe_sha256": "0448dc3e7b272a7b6265d95a89cf18db25a31f2158624a67b164317f95de0084",
+  "accepted_recipe_sha256": "0a5a69c3b1d1a593303b22da69808547a49b7692e7f0073e16273b1c757becfd",
+  "cleanup_preflight_sha256": "a6d023d8b2b202f4c2924778b91430b7b85653acdade5bcd2e37326cd958481b",
+  "compile_only": "PASS",
+  "entire_driver_ast_equal_except_two_cleanup_blocks_and_setblocking_placement": true,
+  "server_source_sha256": "cc671c7041be3d8554b6939d74b9de06b618233dc11efec38a631e31d33d782f",
+  "live_driver_imported_or_executed": false,
+  "independent_live_or_os_cleanup_proof": false,
+  "authorization_scope": "One parent fresh v3 attempt only; no retry/rebuild/production changes"
+}
