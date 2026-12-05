@@ -1,0 +1,47 @@
+{
+  "preflight-conflict": {
+    "outcome": "BLOCKED",
+    "code": "preflight_creation_conflict",
+    "exit_code": 1,
+    "recovery": "Check prerequisites and approve creation as separate actions; neither was performed.",
+    "creation_authorized": false,
+    "resources_created": false,
+    "health_verified": false
+  },
+  "preflight-ready": {
+    "outcome": "PREREQUISITES_VERIFIED",
+    "code": "snapshot_only_review_then_approve",
+    "exit_code": 0,
+    "plan": {
+      "outcome": "PLAN_ONLY",
+      "code": "explicit_named_state_declared",
+      "exit_code": 0,
+      "image": "sha256:9c24a361aa53601788b0ddf3439ca8e1ab72e0411c893652f5a0f8ceff5cfc14",
+      "container": "nexus-portlive-bdae024fa922-management",
+      "volume": "nexus-portlive-bdae024fa922-state",
+      "network": "nexus-portlive-bdae024fa922-network",
+      "state_target": "/var/lib/nexus",
+      "port": 18898,
+      "url": "http://127.0.0.1:18898",
+      "launch_authorized": false,
+      "health_verified": false,
+      "persistence_verified": false,
+      "network_subnet": "10.254.253.32/28"
+    },
+    "creation_authorized": false,
+    "resources_created": false,
+    "health_verified": false,
+    "protected_first_access_verified": false,
+    "recovery": "This snapshot reserves nothing and grants no launch authority. Review and explicitly approve fresh creation; all checks run again."
+  },
+  "preflight-occupied": {
+    "outcome": "BLOCKED",
+    "code": "prerequisite_port_failed",
+    "exit_code": 1,
+    "phase": "port",
+    "recovery": "The requested loopback port is unavailable or unverified. Preserve the listener and use explicit port preparation; no automatic port selection is performed.",
+    "creation_authorized": false,
+    "resources_created": false,
+    "health_verified": false
+  }
+}

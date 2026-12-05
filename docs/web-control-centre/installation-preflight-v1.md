@@ -150,3 +150,40 @@ This authorizes the three defined CLI cases and one fresh shared-path management
 health/protected-boundary/final Stop, not desktop/token/first-access completion,
 VPN, another lab, automatic retry, infrastructure changes or existing-resource
 adoption. Actual canonical checks must still pass; readiness grants no authority.
+
+## Actual source-free check/creation qualification PASS
+
+One released execution **PASS_SCOPED_PREFLIGHT_AND_STARTUP/exit0**:
+[exact result](evidence/installation-preflight-v1/live-public-results.json),
+SHA256 `c7eac535a3dcf32b39b82ee80b4740dfea0d3ea5be49209298a12de91adacbe7`.
+[Actual CLI JSON outputs](evidence/installation-preflight-v1/cli-public-results.json)
+retain fixed recovery text and strict false authority/resource/health flags.
+
+| Real case | Observed outcome |
+|---|---|
+| Check+Approve together | BLOCKED/preflight_creation_conflict/exit1, no prerequisite/resource action |
+| Current source-free prerequisite review | PREREQUISITES_VERIFIED/exit0, snapshot only, no launch/first-access authority |
+| Owned exclusive occupied18898 fixture | BLOCKED/prerequisite_port_failed/exit1 with actionable port recovery |
+| Explicitly approved fresh creation after fixture closes | Canonical95 Compose creation/management health verified, shared prerequisites reexecuted |
+| Wire health/protected configuration boundary | GET health200, unauthenticated configuration401 |
+| Exact-ID final Stop | Confirmed nonrunning, bindings stable, container/volume/network retained |
+
+One Start/one Stop, two HTTP assertions, zero private readers/token reads/login
+requests/profile/account/service/routing operations; original/derived bytes exact.
+[Final normalized metadata](evidence/installation-preflight-v1/observed-runtime-public.json)
+reports exact current95 image,10001:10001/read-only root and fresh bridge
+10.254.253.32/28/gateway.33/IPv6false. Metadata is a producer derivative of captured
+logs, not an additional daemon call or independent observation.
+
+Parent13 spawns/two connects/one exact fixture bind/guard[], not an OS or
+native-child sandbox. Canonical readiness nonmutation is supported by reviewed
+source, absent creation evidence and subsequent fresh creation checks—not an
+independent Docker-wide mutation trace. No state/token read, desktop/browser/
+viewer attempt, image rebuild/pull, pool change/prune/adoption or old-lab mutation.
+No repeated19-HTTP auth/persistence scope or ordinary protected-handoff claim.
+
+Independent final evidence review/publication pending. This closes a current
+Compose installer prerequisite/diagnosis seam, not the complete ordinary install-
+to-browser-to-service journey. Existing protected-access desktop hold, publisher/
+acquisition trust, native/full G00/G17, accessibility/security/human/live-service
+and Linux-server qualification remain separate/open.

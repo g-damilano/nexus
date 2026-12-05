@@ -1,0 +1,66 @@
+{
+  "status": "PASS_SCOPED_PREFLIGHT_AND_STARTUP",
+  "phase": "complete",
+  "http": [
+    {
+      "stage": "P",
+      "name": "health",
+      "status": 200
+    },
+    {
+      "stage": "P",
+      "name": "protected_boundary",
+      "status": 401
+    }
+  ],
+  "private_reader_calls": 0,
+  "fixture_state_calls": 1,
+  "fixture_operations": [
+    "Observe",
+    "Stop"
+  ],
+  "product_ownership_authority": false,
+  "preflight_cases": [
+    {
+      "name": "preflight-conflict",
+      "outcome": "BLOCKED",
+      "code": "preflight_creation_conflict",
+      "exit": 1,
+      "creation_authorized": false
+    },
+    {
+      "name": "preflight-ready",
+      "outcome": "PREREQUISITES_VERIFIED",
+      "code": "snapshot_only_review_then_approve",
+      "exit": 0,
+      "creation_authorized": false
+    },
+    {
+      "name": "preflight-occupied",
+      "outcome": "BLOCKED",
+      "code": "prerequisite_port_failed",
+      "exit": 1,
+      "creation_authorized": false
+    }
+  ],
+  "process_phase": "metadata-network",
+  "derived_compose_create_verified": true,
+  "alternate_port_publication_verified": true,
+  "adapter_persistence_verified": false,
+  "adapter_auth_verified": false,
+  "http_assertions": 2,
+  "starts": 1,
+  "stops": 1,
+  "final_stopped": true,
+  "token_reads": 0,
+  "login_requests": 0,
+  "retained_container_volume_network": true,
+  "no_app_image_build": true,
+  "scope": "Three real source-free prereq cases plus shared-path fresh management health/protected boundary/Stop. Not another auth/persistence lab or ordinary protected handoff.",
+  "guard": {
+    "spawns": 13,
+    "connects": 2,
+    "blocked": [],
+    "fixture_port_binds": 1
+  }
+}
