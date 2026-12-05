@@ -97,3 +97,52 @@ one exact installed candidate qualification are required before publication.
 Only new module + bootstrap integration change package source; engine/server/UI
 unchanged. Historical mirror equality must be exact at Git blob level; checkout
 CRLF diagnostic is retained, not a content mismatch or hash relaxation.
+
+## Installed candidate freeze
+
+Source candidate `a7737eb5e8dd289056d6427362cbc068f112e94d`.
+Bootstrap raw Git SHA256 `0b123a27221feb8d8243084df69716ecfbe438aefe9cde817665df7cdc191d5c`;
+new module `3e28b1be628426e47f4579da2463889d7ed41d4ca81dcd252097424ba96ed351`.
+Both paired raw Git blobs equal. Other93 app members unchanged; servercc671
+still carries qualified SEC-H.
+
+[Installed binding](evidence/state-recreation-v1/installed-replay.py) reuses raw
+LOG-A recipeebfcf106... with counted binding changes and explicit population
+proof:95 candidate paths versus94 base; exactly one new module, only bootstrap
+changed among old paths; no removals. Strict full95 wheel/target equality and
+all5 unchanged console entries retained, not a relaxed closure. Both changed/new
+source digests and unchanged server digest asserted before build.
+
+One offline wheel/target install using existing read-only build backend,
+no-index/no-deps/no-compile/no-cache, fresh G: output. Select only the full new
+recreation/auth/account test against installed target through canonical SRC
+binding/import ownership. No new environment/global install, image or socket.
+Fresh source/destination/files/locks are real; request dispatch is in-process,
+not a listening HTTP server or ordinary installer/handoff proof. Prior source
+cohorts are not repeated except this necessary one-case installed seam.
+
+## Initial installed positive and independent containment HOLD
+
+Initial offline artifact95 wheel SHA256
+`495a5aca55c886acc201d1dbd11e714eb5634ae6c6ce46ef5a2f1e9a3daffe26`.
+Selected installed case1 PASS/exit0/guard[]; exact95 closure verified after replay,
+other93 and entries5 unchanged. Actual checkout test/launcher ASTs equal candidate.
+[Original positive facts](evidence/state-recreation-v1/installed-initial-results.json)
+and [custody](evidence/state-recreation-v1/installed-custody.json).
+This **does not** qualify the candidate because independent source review found
+a critical counterexample. Artifact remains untouched, not silently patched.
+
+[Independent HOLD](evidence/state-recreation-independent-hold-v1/REVIEW.md):
+five cases PASS, parent-traversal case FAIL, then STOP, guard[].
+Packet SHA256 `c5797080a746aef6b560df0b4e126f2b180867f945cb6ff856544d93295006b5`.
+`detour/../source/nested-recovery` passes lexical absolute/is_relative_to checks
+and creates a completed copy inside source. No links or external writer required.
+Original a773 source and independent witness retained. Critical containment
+failure cannot be compensated by source/installed positive populations.
+
+Authorized smallest repair: refuse parent-traversal components and compare
+resolved physical containment after checking raw paths for links. Preserve
+operational path/key binding semantics, all private-write/marker/state/auth
+requirements and normal CLI defaults. Run the unchanged witness first, then
+affected path and managed/partial-state controls. Re-review source and rebuild
+only because this code dependency invalidates the initial installed artifact.

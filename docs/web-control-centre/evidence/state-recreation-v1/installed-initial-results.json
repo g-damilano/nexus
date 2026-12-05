@@ -1,0 +1,17 @@
+{
+  "candidate": "a7737eb5e8dd289056d6427362cbc068f112e94d",
+  "observed_installed_positive": "1 passed, exit0, guard[], 4.63s",
+  "overall_candidate": "HOLD_CRITICAL_CONTAINMENT",
+  "reason": "Independent parent-traversal containment counterexample invalidates promotion despite positive installed case.",
+  "wheel_sha256": "495a5aca55c886acc201d1dbd11e714eb5634ae6c6ce46ef5a2f1e9a3daffe26",
+  "installed_wrapper_sha256": "26deb31a276d28232e8d98be18bab9f3e99ecc391c49f3a57514394265907bc3",
+  "exact_package_before_after": 95,
+  "unchanged_old_members": 93,
+  "unchanged_entries": 5,
+  "input_test_launcher_ast_equal_candidate": true,
+  "artifact_path": "G:/NexusQualification/state-recreation-installed-v1",
+  "rebuild_repair_policy": "Retain this artifact untouched; code repair requires a separately pinned new artifact.",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P docs/web-control-centre/evidence/state-recreation-v1/installed-replay.py --source G:/NexusQualification/integrate-ux-docker-v1 --output G:/NexusQualification/state-recreation-installed-v1",
+  "environment_root": "G:/NexusQualification/state-recreation-installed-env-v1",
+  "scope": "Real native private files/locks and installed in-process app dispatch; no listening server/VPN."
+}

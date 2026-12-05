@@ -1,0 +1,21 @@
+{
+  "verdict": "HOLD",
+  "passed": 5,
+  "failed": 1,
+  "skipped": 0,
+  "pytest_seconds": 0.57,
+  "offline_guard_blocked_events": [],
+  "stop_on_first_semantic_failure": true,
+  "witness": {
+    "completed_destination_inside_source": true,
+    "copied_identity_equal": true,
+    "copied_key_equal": true,
+    "copied_configuration_equal": true,
+    "incomplete_marker_absent": true,
+    "destination_auth_not_issued": true
+  },
+  "production_changes": false,
+  "native_method_execution_claimed": false,
+  "full_product_acceptance_claimed": false,
+  "actual_total_cost": "UNKNOWN"
+}

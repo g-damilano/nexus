@@ -1,0 +1,6 @@
+Canonical safe_pytest: packaged src imports; offline guard active
+.....F
+test_dotdot_alias_into_source_must_refuse_before_mutation
+Failed: DID NOT RAISE BootstrapError
+Stopped after first failure: 1 failed, 5 passed, 1 warning in 0.57s
+Offline guard blocked events: []
