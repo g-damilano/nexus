@@ -1,0 +1,96 @@
+{
+    "status":  "PASS",
+    "passed":  22,
+    "cases":  [
+                  {
+                      "name":  "shared_validation_body_matches_baseline",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "ready_is_snapshot_without_authority_or_creation",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "old_no_consent_path_stays_plan_only",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "conflicting_modes_refuse_before_checks",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_storage",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_context",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_remote",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_version",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_platform",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_image",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_image_id",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_image_user",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_image_entry",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_image_work",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_container",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_volume",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_network",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_inspection",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "refuse_port",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "host_override_blocks_before_daemon",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "existing_evidence_refuses_without_overwrite",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "approved_launch_rechecks_not_reuses_ready",
+                      "status":  "PASS"
+                  }
+              ],
+    "docker_calls":  0,
+    "external_seams":  "FAKE"
+}

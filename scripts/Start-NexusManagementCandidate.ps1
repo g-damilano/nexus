@@ -20,7 +20,8 @@ param(
     [int]$Port = 8765,
     [string]$EvidenceDirectory = '',
     [switch]$ApproveCreation,
-    [switch]$NoBrowser
+    [switch]$NoBrowser,
+    [switch]$CheckPrerequisites
 )
 
 function Get-NexusLaunchPlan {
@@ -262,14 +263,76 @@ function Test-NexusManagementHealth {
 
 function Open-NexusCandidateBrowser { param([string]$Url) Start-Process -FilePath $Url | Out-Null }
 
+function Test-NexusCandidatePrerequisites {
+    param($Plan, $ImageId, $Port, $EvidenceDirectory)
+    # Shared with actual creation. No resource mutation or persistent authority.
+    $script:NexusPrerequisitePhase = 'storage'
+    Test-NexusCandidateStorage $EvidenceDirectory
+    Assert-NexusCandidate (-not (Test-Path -LiteralPath $EvidenceDirectory)) 'evidence_exists_refuse_resume'
+    $script:NexusPrerequisitePhase = 'context'
+    Assert-NexusCandidate (-not $env:DOCKER_HOST) 'docker_host_override_rejected'
+    $context = (Invoke-NexusCheckedDocker @('context', 'inspect', 'desktop-linux', '--format', '{{json .Endpoints.docker.Host}}')) | ConvertFrom-Json
+    Assert-NexusCandidate ($context.StartsWith('npipe:////./pipe/')) 'local_context_required'
+    $script:NexusPrerequisitePhase = 'engine'
+    $server = (Invoke-NexusCheckedDocker @('version', '--format', '{{json .Server}}')) | ConvertFrom-Json
+    Assert-NexusCandidate ($server.Os -ceq 'linux' -and $server.Arch -ceq 'amd64') 'server_not_qualified'
+    $script:NexusPrerequisitePhase = 'image'
+    $image = (Invoke-NexusCheckedDocker @('image', 'inspect', $ImageId, '--format', '{{json .}}')) | ConvertFrom-Json
+    Assert-NexusCandidate ($image.Id -ceq $ImageId -and $image.Os -ceq 'linux' -and $image.Architecture -ceq 'amd64') 'image_identity_mismatch'
+    Assert-NexusCandidate ($image.Config.User -ceq '10001:10001' -and
+        ($image.Config.Entrypoint -join '|') -ceq 'nexus-management' -and
+        $image.Config.WorkingDir -ceq '/var/lib/nexus') 'image_contract_mismatch'
+    $script:NexusPrerequisitePhase = 'resource_names'
+    foreach ($pair in @(@('container', $plan.container), @('volume', $plan.volume), @('network', $plan.network))) {
+        Assert-NexusCandidate ($null -eq (Get-NexusDockerObject $pair[0] $pair[1])) 'existing_resource_refuse_adoption'
+    }
+    $script:NexusPrerequisitePhase = 'port'
+    Test-NexusLoopbackPort $Port
+    $script:NexusPrerequisitePhase = 'complete'
+}
+
+function Get-NexusPrerequisiteRecovery {
+    param([string]$Phase)
+    switch -CaseSensitive ($Phase) {
+        'storage' { return 'Use a new G: evidence directory with an existing non-linked parent and at least 10 GiB free. This candidate requires existing Docker data on G:; it will not move data or change permissions.' }
+        'context' { return 'Use the existing local Docker Desktop context without a DOCKER_HOST override. This check will not switch or start infrastructure.' }
+        'engine' { return 'The existing Linux/amd64 Docker engine and Compose must be available. This check will not install, start or reconfigure them.' }
+        'image' { return 'The exact qualified image must already exist locally with the expected unprivileged entry point. Do not substitute a tag or pull an unverified image.' }
+        'resource_names' { return 'A requested name exists or absence is unverified. Preserve existing resources and choose a fresh instance and state name; no adoption or reset is performed.' }
+        'port' { return 'The requested loopback port is unavailable or unverified. Preserve the listener and use explicit port preparation; no automatic port selection is performed.' }
+        default { return 'Prerequisites could not be verified. Nothing was created; review this candidate before any explicit creation approval.' }
+    }
+}
+
 function Invoke-NexusManagementCandidate {
     param($ImageId, $InstanceName, $StateVolume, $StateTarget, $Port, $EvidenceDirectory,
-          [bool]$ApproveCreation, [bool]$NoBrowser)
+          [bool]$ApproveCreation, [bool]$NoBrowser, [bool]$CheckPrerequisites = $false)
     $ErrorActionPreference = 'Stop'
     $script:NexusEvidence = $null
     $script:NexusEventBuffer = New-Object Collections.Generic.List[object]
+    if ($CheckPrerequisites -and $ApproveCreation) {
+        return [pscustomobject]@{outcome='BLOCKED';code='preflight_creation_conflict';exit_code=1
+            recovery='Check prerequisites and approve creation as separate actions; neither was performed.'
+            creation_authorized=$false;resources_created=$false;health_verified=$false}
+    }
     $plan = Get-NexusLaunchPlan $ImageId $InstanceName $StateVolume $StateTarget $Port
     if ($plan.outcome -eq 'BLOCKED') { return $plan }
+    if ($CheckPrerequisites) {
+        $script:NexusPrerequisitePhase = 'unknown'
+        try {
+            Test-NexusCandidatePrerequisites $plan $ImageId $Port $EvidenceDirectory
+            return [pscustomobject]@{outcome='PREREQUISITES_VERIFIED';code='snapshot_only_review_then_approve'
+                exit_code=0;plan=$plan;creation_authorized=$false;resources_created=$false
+                health_verified=$false;protected_first_access_verified=$false
+                recovery='This snapshot reserves nothing and grants no launch authority. Review and explicitly approve fresh creation; all checks run again.'}
+        } catch {
+            $phase = $script:NexusPrerequisitePhase
+            if ($phase -cnotin @('storage','context','engine','image','resource_names','port')) { $phase = 'unknown' }
+            return [pscustomobject]@{outcome='BLOCKED';code=('prerequisite_'+$phase+'_failed')
+                exit_code=1;phase=$phase;recovery=(Get-NexusPrerequisiteRecovery $phase)
+                creation_authorized=$false;resources_created=$false;health_verified=$false}
+        } finally { $script:NexusEventBuffer.Clear() }
+    }
     if (-not $ApproveCreation) {
         return [pscustomobject]@{ outcome = 'CONSENT_REQUIRED'; code = 'review_then_approve_fresh_creation'
             plan = $plan; exit_code = 2 }
@@ -280,22 +343,7 @@ function Invoke-NexusManagementCandidate {
     $networkAttempted = $false
     $containerAttempted = $false
     try {
-        Test-NexusCandidateStorage $EvidenceDirectory
-        Assert-NexusCandidate (-not (Test-Path -LiteralPath $EvidenceDirectory)) 'evidence_exists_refuse_resume'
-        Assert-NexusCandidate (-not $env:DOCKER_HOST) 'docker_host_override_rejected'
-        $context = (Invoke-NexusCheckedDocker @('context', 'inspect', 'desktop-linux', '--format', '{{json .Endpoints.docker.Host}}')) | ConvertFrom-Json
-        Assert-NexusCandidate ($context.StartsWith('npipe:////./pipe/')) 'local_context_required'
-        $server = (Invoke-NexusCheckedDocker @('version', '--format', '{{json .Server}}')) | ConvertFrom-Json
-        Assert-NexusCandidate ($server.Os -ceq 'linux' -and $server.Arch -ceq 'amd64') 'server_not_qualified'
-        $image = (Invoke-NexusCheckedDocker @('image', 'inspect', $ImageId, '--format', '{{json .}}')) | ConvertFrom-Json
-        Assert-NexusCandidate ($image.Id -ceq $ImageId -and $image.Os -ceq 'linux' -and $image.Architecture -ceq 'amd64') 'image_identity_mismatch'
-        Assert-NexusCandidate ($image.Config.User -ceq '10001:10001' -and
-            ($image.Config.Entrypoint -join '|') -ceq 'nexus-management' -and
-            $image.Config.WorkingDir -ceq '/var/lib/nexus') 'image_contract_mismatch'
-        foreach ($pair in @(@('container', $plan.container), @('volume', $plan.volume), @('network', $plan.network))) {
-            Assert-NexusCandidate ($null -eq (Get-NexusDockerObject $pair[0] $pair[1])) 'existing_resource_refuse_adoption'
-        }
-        Test-NexusLoopbackPort $Port
+        Test-NexusCandidatePrerequisites $plan $ImageId $Port $EvidenceDirectory
         New-Item -ItemType Directory -Path $EvidenceDirectory -ErrorAction Stop | Out-Null
         $script:NexusEvidence = $EvidenceDirectory
         foreach ($buffered in $script:NexusEventBuffer.ToArray()) { Write-NexusCandidateEvent $buffered }
@@ -408,7 +456,7 @@ function Invoke-NexusManagementCandidate {
 
 if ($MyInvocation.InvocationName -ne '.') {
     $result = Invoke-NexusManagementCandidate $ImageId $InstanceName $StateVolume $StateTarget $Port `
-        $EvidenceDirectory ([bool]$ApproveCreation) ([bool]$NoBrowser)
+        $EvidenceDirectory ([bool]$ApproveCreation) ([bool]$NoBrowser) ([bool]$CheckPrerequisites)
     $result | ConvertTo-Json -Depth 12
     exit $result.exit_code
 }

@@ -141,6 +141,8 @@ def generate(output, wheel, artifact, image, instance, volume, port, source_comm
         "If network_subnet is declared, it is an explicitly reviewed private /28 for this new network only.\n"
         "No automatic subnet allocation, global pool change or existing-network adoption is performed.\n"
         "Review: powershell.exe -NoProfile -File .\\Start-NexusComposeCandidate.ps1\n"
+        "Check prerequisites before consent: add -CheckPrerequisites -EvidenceDirectory NEW_PRIVATE_G_DIRECTORY.\n"
+        "This snapshot creates no Docker resources or authority; creation checks run again after explicit consent.\n"
         "Port conflict: run Prepare-NexusComposePortCandidate.ps1 -Port CHOSEN_PORT -OutputDirectory NEW_DIRECTORY.\n"
         "This prepares only a fresh derived bundle; then review and explicitly approve its normal launch.\n"
         "Consent: same command with -ApproveCreation and -EvidenceDirectory NEW_PRIVATE_G_DIRECTORY.\n"

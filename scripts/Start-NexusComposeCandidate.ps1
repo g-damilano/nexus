@@ -5,12 +5,14 @@ Only Compose stopped creation replaces the existing qualified adapter seam.
 No new authentication/token policy, lifecycle writer or host Python dependency.
 #>
 [CmdletBinding()]
-param([switch]$ApproveCreation, [string]$EvidenceDirectory = '', [switch]$NoBrowser)
+param([switch]$ApproveCreation, [string]$EvidenceDirectory = '', [switch]$NoBrowser,
+      [switch]$CheckPrerequisites)
 
 $ErrorActionPreference = 'Stop'
 $requestedConsent = [bool]$ApproveCreation
 $requestedEvidence = $EvidenceDirectory
 $requestedNoBrowser = [bool]$NoBrowser
+$requestedCheckPrerequisites = [bool]$CheckPrerequisites
 
 function Get-NexusComposeSubnet {
     param($Value)
@@ -142,7 +144,7 @@ try {
     }
 
     $result = Invoke-NexusManagementCandidate $manifest.image_id $manifest.instance $manifest.state_volume `
-        '/var/lib/nexus' ([int]$manifest.port) $requestedEvidence $requestedConsent $requestedNoBrowser
+        '/var/lib/nexus' ([int]$manifest.port) $requestedEvidence $requestedConsent $requestedNoBrowser $requestedCheckPrerequisites
     $result | ConvertTo-Json -Depth 12
     exit $result.exit_code
 } catch {

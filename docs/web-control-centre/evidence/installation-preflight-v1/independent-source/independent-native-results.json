@@ -1,0 +1,85 @@
+﻿{
+    "passed":  19,
+    "cases":  [
+                  {
+                      "name":  "creation_tail_newline_normalized_identity_after_extraction",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "snapshot_discards_actual_event_buffer_and_previous_sink",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_context_json",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_context_null",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_throw_context",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_engine_arch",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_engine_null",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_throw_version",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_image_json",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_image_os",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_image_arch",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_throw_image",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sanitized_network_json",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "omitted_ninth_argument_is_legacy_plan_only",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "invalid_plan_precedes_any_host_checks",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "conflict_precedes_even_plan_validation",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "approved_after_snapshot_reexecutes_and_refuses_changed_storage",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "compose_captures_new_switch_before_dot_source_and_forwards_snapshot",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "real_port_probe_still_exclusive_loopback_finally_release_source_only",
+                      "status":  "PASS"
+                  }
+              ],
+    "real_external_checks":  0,
+    "scope":  "SOURCE_OFFLINE",
+    "status":  "PASS",
+    "external_seams":  "FAKE"
+}

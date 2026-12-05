@@ -1,0 +1,21 @@
+{
+  "base": "8b8ad40c2e7bbab8dc4a6e1709eb185a14639d0b",
+  "baseline": {
+    "passed": 57,
+    "seconds": 0.99,
+    "exit": 0,
+    "guard": [],
+    "source": "pristine raw-Git baseline materialization; replay after candidate draft"
+  },
+  "candidate": {
+    "passed": 57,
+    "seconds": 1.01,
+    "exit": 0,
+    "guard": []
+  },
+  "native_pure": {
+    "passed": 22,
+    "docker_calls": 0,
+    "external_seams": "FAKE"
+  }
+}
