@@ -1,0 +1,30 @@
+{
+  "base": "4941594c84140067866c8fe916bf0f3b3d96ae16",
+  "baseline": {
+    "installed_artifact_source": "874a65cf4d95d517832e08b14ebee98293654dec",
+    "bootstrap_raw_git_equal_published_base": true,
+    "package94_map_verified_before_import": true,
+    "passed": 10,
+    "skipped": 1,
+    "skip": "Existing POSIX mode-bit test on Windows; Windows DACL test passed.",
+    "pytest_seconds": 3.91,
+    "binding": "Canonical safe_pytest.SRC set to existing exact94 target; stable private Loguru stream initialized before pytest; import ownership enforced.",
+    "test": "tests/test_management_bootstrap.py",
+    "timing_deviation": "Initial candidate draft existed in checkout before replay; baseline explicitly imported pristine existing installed artifact, not candidate source."
+  },
+  "source_cohorts": [
+    {"tests": "test_state_recreation.py + test_management_bootstrap.py", "passed": 36, "skipped": 1, "pytest_seconds": 6.93},
+    {"selector": "real_profile_population_bounds or source_change_during_copy or permission_failure or foreign_key_path", "passed": 6, "deselected": 26, "pytest_seconds": 5.74},
+    {"selector": "recreated_state_authentication or mistyped or missing_key or oversize_config", "passed": 4, "deselected": 29, "pytest_seconds": 4.71, "overlap": "3 prior cases; one new unrelated-source preflight case"},
+    {"selector": "broken_link_marker or interrupted_copy", "passed": 2, "deselected": 32, "pytest_seconds": 4.23, "overlap": "1 prior interrupted-copy case; one new linked-marker case"}
+  ],
+  "unique_source_population": {"new_recreation": 34, "existing_bootstrap": 11, "passed": 44, "platform_skipped": 1},
+  "offline_guard_blocked_events_all_cohorts": [],
+  "interpreter": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+  "command_template": "-B -P scripts/safe_pytest.py <tests> [-k <selector>] -q --tb=short -o addopts= -p loguru -p scripts.egress_diagnostic_test_cleanup -o cache_dir=<fresh-owned-G-cache>",
+  "environment_root": "G:/NexusQualification/state-recreation-source-v1",
+  "environment": "LOCALAPPDATA=<root>/local; TEMP=TMP=<root>/temp; PYTHONDONTWRITEBYTECODE=1",
+  "warnings": ["Existing pytest_asyncio fixture-loop deprecation", "Existing aiohttp management_event NotAppKeyWarning", "Baseline preloaded loguru assert-rewrite warning"],
+  "mirror_diagnostic": "Checkout raw-byte equality assertion failed on bootstrap CRLF representation (261 vs263 CRLF); normalized text equal. New module raw bytes equal. Require exact staged Git blob equality before publication; no blind helper normalization.",
+  "cost": "Actual active/wait/tokens/provider/compute UNKNOWN; pytest elapsed only, no throughput superiority claim."
+}

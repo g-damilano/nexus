@@ -191,6 +191,8 @@ def prepare_state(directory: Path | str, *, token_lifetime: int = 900) -> Bootst
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     _private_permissions(directory, directory=True)
     state = BootstrapState(directory)
+    if os.path.lexists(directory / ".recreation-incomplete"):
+        raise BootstrapError("Incomplete state recreation. Keep this directory for recovery review; do not start it.")
     for path in directory.iterdir():
         _unlinked(path)
         if path.is_file():
@@ -228,16 +230,25 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Start protected local Nexus management (no VPN).")
     parser.add_argument(
         "--state-dir", "--data-dir", dest="state_dir", type=Path,
-        default=Path(os.environ.get("NEXUS_STATE_DIR", str(Path.home() / ".nexus-management"))),
+        default=None,
         help="Private persistent state directory (or NEXUS_STATE_DIR)",
     )
     parser.add_argument("--port", type=int, default=8765, help="Local management port (default: 8765)")
     parser.add_argument("--container-gateway", action="store_true",
-                        help="Explicit Docker-only transport; requires host-loopback-only port publication")
+                         help="Explicit Docker-only transport; requires host-loopback-only port publication")
+    parser.add_argument("--recreate-from", type=Path,
+                        help="Expert offline recovery: copy stopped canonical critical state to an absent explicit --state-dir")
     args = parser.parse_args(argv)
     if not 1 <= args.port <= 65535:
         parser.error("--port must be from 1 to 65535")
+    if args.recreate_from is not None and (args.state_dir is None or args.container_gateway):
+        parser.error("--recreate-from requires explicit --state-dir and local management transport")
+    if args.state_dir is None:
+        args.state_dir = Path(os.environ.get("NEXUS_STATE_DIR", str(Path.home() / ".nexus-management")))
     try:
+        if args.recreate_from is not None:
+            from .state_recreation import recreate_state
+            recreate_state(args.recreate_from, args.state_dir)
         if args.container_gateway:
             from .container_transport import serve
             return serve(args.state_dir, args.port)
