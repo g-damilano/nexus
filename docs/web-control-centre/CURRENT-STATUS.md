@@ -1,5 +1,17 @@
 # Nexus — current development status
 
+DEP-CHECK canonical current-Compose prerequisite review:
+[source, real CLI outcomes and fresh shared-path health qualification](installation-preflight-v1.md).
+Optional CheckPrerequisites reports fixed actionable phase blockers without
+creation/authority/token access. Same canonical checks run again after explicit
+creation approval. Source57/native22 and independent source/recipe controls pass.
+Actual three CLI cases (conflict/ready/occupied-port) and one fresh95 health200/
+protected401/final Stop PASS; no login/private state reader or repeated19-case
+auth/persistence lab. Resources retained on reviewed10.254.253.32/28, no rebuild/
+VPN/held desktop or viewer action. Independent final evidence accepted (78 public
+consistency checks); exact publication pending. This is prerequisite diagnosis,
+not ordinary installation/handoff closure.
+
 DEP-START95 current-image producer/launcher binding and actual fresh management:
 [source/refusals and actual19-HTTP journey](image95-startup-v1.md).
 Producer57/source-native18 and independent targeted source controls accepted;
@@ -8,7 +20,8 @@ Actual fresh source-free derived18898 startup PASS_SCOPED, four fixed private
 reads, nonempty byte/decryption/mixed membership preservation across restart,
 old auth rejected/fresh consumed, two Starts/two Stops/final stopped. New explicit
 reviewed10.254.253.16/28 bridge; resources retained, no image build/old-lab change/
-VPN. Independent final startup-evidence accepted; exact publication pending. Ordinary protected
+VPN. Independent final startup-evidence accepted; published8b8ad40c/33 exact
+blobs/README-only main41a1a07a. Ordinary protected
 handoff/installation, server deployment/full product gates remain open.
 
 DEP-IMG95 latest retained-wheel Docker installed-artifact qualification:
@@ -261,11 +274,11 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact publication of independently accepted DEP-START95.
-   Current95 artifact binding and management startup then remain closed for this
-   exact scope; no repeated build or runtime lab without changed dependencies.
-   Continue ordinary deployment/protected first access and
-   coherent installed accessibility/security at their qualified prerequisites.
+1. Complete exact publication of independently accepted DEP-CHECK.
+   No further replay of closed current95 startup or this prerequisite seam absent
+   changed dependencies. Continue ordinary deployment/protected first access at
+   their unblocked prerequisites; actual desktop gate remains held, not bypassed.
+   Qualify coherent installed accessibility/security at meaningful integration points.
    User-authorized subnet recovery resolved the tested capacity blocker without
    deleting retained resources or changing daemon pools. No repeated completed lab.
    SEC-H-HTTP, SEC-H source/installed, Docker exact

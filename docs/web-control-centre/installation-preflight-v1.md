@@ -187,3 +187,21 @@ Compose installer prerequisite/diagnosis seam, not the complete ordinary install
 to-browser-to-service journey. Existing protected-access desktop hold, publisher/
 acquisition trust, native/full G00/G17, accessibility/security/human/live-service
 and Linux-server qualification remain separate/open.
+
+## Final independent evidence acceptance
+
+[Final review](evidence/installation-preflight-v1/independent-live/FINAL-REVIEW.md):
+**ACCEPT_SCOPED_INSTALLATION_PREFLIGHT_EVIDENCE**,78 public Git/JSON/source
+consistency checks pass against success0507918f2002ef6eae25580eaa77e036f6b50ca5.
+Raw review SHA256
+`84844114ed08f375236512f2fc8612e16e5a518a7b6775a7f411d8885e6decca`.
+No actual replay, private read, Docker/network or owner edit; producer live
+observations remain attributed, not presented as independent live evidence.
+
+Closed: current source-free phase-specific prerequisite review, strict no-authority
+snapshot/refusal behavior and changed shared-approved-path health/Stop composition.
+No claim of complete ordinary installation, protected first access, native/human/
+security/accessibility/live-service acceptance or measured cost savings. Exact
+feature/owner readback and README-only main discovery remain to finish G16.
+Subsequent installation work must preserve the held desktop/viewer gates rather
+than use this headless check as alternate protected-token or GUI authority.

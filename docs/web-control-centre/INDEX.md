@@ -1,10 +1,18 @@
 # Recoverable development index
 
+**DEP-CHECK source-free prerequisite review and shared-launch qualification:**
+[fixed phase guidance, real CLI cases and fresh health-only journey](installation-preflight-v1.md).
+No authority/reservation from readiness; no token/desktop/browser/VPN. Three CLI
+outcomes and two HTTP assertions pass, final stopped. Independent final evidence
+accepted (78 public consistency checks); exact publication pending.
+Ordinary installation/protected handoff still open.
+
 **DEP-START95 exact current image binding and fresh management PASS_SCOPED:**
 [57 source/18 native controls and actual19-HTTP journey](image95-startup-v1.md).
 Current95 image, auth/decryption/nonempty persistence/mixed membership over
 restart, final stopped; no image rebuild/VPN or old-resource adoption.
-Independent final evidence accepted; exact publication pending; ordinary protected handoff/full
+Independent final evidence accepted; published8b8ad40c/33 exact blobs/README-only
+main41a1a07a; ordinary protected handoff/full
 delivery acceptance remains open.
 
 **DEP-IMG95 offline derivative and actual installed artifact PASS_SCOPED:**
