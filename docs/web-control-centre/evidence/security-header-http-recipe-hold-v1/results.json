@@ -1,0 +1,81 @@
+{
+  "verdict": "HOLD_RECIPE",
+  "review_kind": "Independent static Git/AST source review only",
+  "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+  "recipe_sha256": "0448dc3e7b272a7b6265d95a89cf18db25a31f2158624a67b164317f95de0084",
+  "compile_only": "PASS",
+  "driver_imported_or_executed": false,
+  "application_or_network_calls": 0,
+  "private_targets_states_logs_accessed": false,
+  "source_server_unchanged_from_874a": true,
+  "critical_findings": [
+    {
+      "id": "CLEANUP-RAW",
+      "lines": "339-343",
+      "witness": "writer.wait_closed raising or timing out exits finally before sock.close"
+    },
+    {
+      "id": "CLEANUP-JOURNEY",
+      "lines": "451-462",
+      "witness": "client.close raising skips runner.cleanup and listener.close; runner.cleanup raising skips listener.close"
+    }
+  ],
+  "live_v3_gate": "CLOSED_PENDING_EXCEPTION_SAFE_CLEANUP_REVIEW",
+  "inputs": [
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/replay.py",
+      "sha256": "0448dc3e7b272a7b6265d95a89cf18db25a31f2158624a67b164317f95de0084"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/security-header-http-v1.md",
+      "sha256": "a98a35867239c57f6abc34b34009b353c63ef037fd17846464f9dcacae9c153a"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/preflight-initial.json",
+      "sha256": "bd5d1d587bd44535fcaabd2af2eb4ef94afe56907559cc845b1fce993461d369"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/preflight-client-hold.json",
+      "sha256": "56ed0bff4c44459609e2c886cc81b569a63be22ad168c885590581850418f1ce"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/transport-preflight.json",
+      "sha256": "fd4135caa394e32aa825ea393a8302544985f3d0392de72ccb50f0c2ed6a5034"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/live-initial-results.json",
+      "sha256": "cc99a4cf338d20548346beef170c95989074002abe69b17295e926856a5075c0"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/protocol-preflight.json",
+      "sha256": "25efaad0d1a8ddc0a27ae2b87c4101e612c9d76dd11066a33321bcfeda806b95"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/live-v2-results.json",
+      "sha256": "8ad47435c5bc366d08a0e653f783e795951021aaa9c46cd95608b278a733274f"
+    },
+    {
+      "commit": "a1fc3bc62abb962b9e7133aad6079158e1e5d84d",
+      "path": "docs/web-control-centre/evidence/security-header-http-v1/raw-matrix-preflight.json",
+      "sha256": "a452a531ee2135af08f59823956454a130dab9e4fa5e3c566c2e0dfe57562304"
+    },
+    {
+      "commit": "b801fcfcab667c9bb95381f49cd96d33a4565945",
+      "path": "docs/web-control-centre/evidence/state-restart-windows-v1/restart-replay.py",
+      "sha256": "f39648926296d6db77cd9c7b40bd8406ddf32fd60da0feb97b9b1cb048aa13dd"
+    },
+    {
+      "commit": "b801fcfcab667c9bb95381f49cd96d33a4565945",
+      "path": "docs/web-control-centre/evidence/runtime-log-host-v1/host-replay.py",
+      "sha256": "93503302a0bedf20005b33b0a1c0c03ccb267e79c84d324d992fbca2a9c1117a"
+    }
+  ]
+}

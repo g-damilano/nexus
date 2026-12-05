@@ -1,0 +1,11 @@
+{
+  "status": "PASS_CLEANUP_PREFLIGHT",
+  "cases": 6,
+  "raw_cleanup": "normal, writer-close error, writer-wait error: explicit socket always closed; failures preserved",
+  "journey_cleanup": "normal, client-close error, runner-cleanup error: subsequent cleanup attempted and listener closed; exceptions and failed facts preserved",
+  "code_under_test": "Exact finalbody AST slices from current raw_rejected and journey functions, not reimplemented cleanup logic.",
+  "actual_application_network_resources": 0,
+  "Nexus_imports": 0,
+  "recipe_sha256": "0a5a69c3b1d1a593303b22da69808547a49b7692e7f0073e16273b1c757becfd",
+  "live_gate": "CLOSED_PENDING_RE_REVIEW"
+}

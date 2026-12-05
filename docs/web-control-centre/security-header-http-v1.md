@@ -150,3 +150,35 @@ Source compile passes; v3 root absent. Executor SHA256
 `0448dc3e7b272a7b6265d95a89cf18db25a31f2158624a67b164317f95de0084`.
 Live gate stays CLOSED pending independent recipe review. No production files
 changed throughout these qualifier corrections.
+
+## Approach validation / cost observations
+
+Selected reuse of the exact installed artifact and qualified environment/guard
+over a new build, Docker lab or repeated source46/independent8/installed5 tests.
+That reuse remains valid, but qualifier-specific preflight was incomplete:
+ClientRequest was not the whole sender, and HTTP-version assumptions were not
+checked against the server's error path. Retained failures show actual rework,
+not successful prevention or measured efficiency. Full five-name raw serialization
+and independent recipe review now address the affected sender boundary.
+Original2/3-request live prefixes overlap and are not summed as new product
+coverage. Guard8, transport preparation5 and protocol controls are prerequisite
+evidence, not security acceptance. Active/wait/provider/tokens/compute costs
+UNKNOWN; G12 comparative-cost HOLD remains. No new framework or broad regression
+is justified by this bounded qualifier repair.
+
+## Independent recipe HOLD and bounded cleanup correction
+
+[Independent review](evidence/security-header-http-recipe-hold-v1/REVIEW.md)
+at a1fc3bc6 is HOLD_RECIPE: writer close failure could skip explicit socket close;
+client/runner cleanup failure could skip later resource cleanup. No product defect
+or live execution. Packet SHA256
+`bc709bb0cfb5fca7e8980e352889b9e2a511d2cb30ea1ff955c8a037741f7e9e`.
+
+Qualifier-only correction adds nested finally protection at those two boundaries
+and moves setblocking under socket protection. No status/body/count/secret/state/
+guard oracle changes. [Exact cleanup-AST preflight](evidence/security-header-http-v1/cleanup-preflight.py):
+six fake-resource controls PASS, including writer close/wait and client/runner
+cleanup errors; subsequent closure attempted, exceptions and false facts retained.
+No actual app/network resource or Nexus import. V3 root still absent.
+New executor SHA256 `0a5a69c3b1d1a593303b22da69808547a49b7692e7f0073e16273b1c757becfd`.
+Live gate remains CLOSED until independent re-review.

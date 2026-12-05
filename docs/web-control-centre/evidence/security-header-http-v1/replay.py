@@ -315,9 +315,9 @@ def run():
                 async def raw_rejected(path, headers, body, duplicate):
                     # Fixed negative-request transport; no client/server override.
                     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                    sock.setblocking(False)
                     writer = None
                     try:
+                        sock.setblocking(False)
                         async with asyncio.timeout(5):
                             await asyncio.get_running_loop().sock_connect(sock, ("127.0.0.1", port))
                             reader, writer = await asyncio.open_connection(sock=sock, limit=65536)
@@ -337,10 +337,12 @@ def run():
                             data = await reader.readexactly(length)
                             return data.decode("utf-8"), CIMultiDict(fields)
                     finally:
-                        if writer is not None:
-                            writer.close()
-                            await asyncio.wait_for(writer.wait_closed(), 5)
-                        sock.close()
+                        try:
+                            if writer is not None:
+                                writer.close()
+                                await asyncio.wait_for(writer.wait_closed(), 5)
+                        finally:
+                            sock.close()
 
                 async def request(label, method, path, expected, headers=(), body=None, duplicate=None):
                     facts["phase"] = label
@@ -449,17 +451,27 @@ def run():
                 assert critical() == before and len(facts["http"]) == MAX_HTTP
                 facts["normal_logout_revokes_session"] = True
             finally:
-                if client is not None:
-                    await client.close()
-                    facts["cleanup"]["client_closed"] = client.closed
-                if runner is not None:
-                    await runner.cleanup()
-                    facts["cleanup"]["sites_empty"] = not runner.sites
-                    facts["cleanup"]["server_none"] = runner.server is None
-                if listener is not None:
-                    facts["cleanup"]["listener_closed_by_runner"] = listener.fileno() == -1
-                    listener.close()
-                    facts["cleanup"]["listener_closed_finally"] = listener.fileno() == -1
+                try:
+                    if client is not None:
+                        try:
+                            await client.close()
+                        finally:
+                            facts["cleanup"]["client_closed"] = client.closed
+                finally:
+                    try:
+                        if runner is not None:
+                            try:
+                                await runner.cleanup()
+                            finally:
+                                facts["cleanup"]["sites_empty"] = not runner.sites
+                                facts["cleanup"]["server_none"] = runner.server is None
+                    finally:
+                        if listener is not None:
+                            facts["cleanup"]["listener_closed_by_runner"] = listener.fileno() == -1
+                            try:
+                                listener.close()
+                            finally:
+                                facts["cleanup"]["listener_closed_finally"] = listener.fileno() == -1
 
         facts["phase"] = "native_lock"
         with instance_lock(OUTPUT / "state"):
