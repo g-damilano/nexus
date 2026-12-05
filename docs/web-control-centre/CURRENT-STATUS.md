@@ -1,5 +1,18 @@
 # Nexus — current development status
 
+DEP-PORT-H actual derived-bundle alternate-port attempt is **HOLD**:
+[source/preparation history and actual Docker capacity refusal](compose-port-startup-v1.md).
+Reviewed v3 recipe prepared alternate18898 and passed positive/negative helper
+preflights. Actual canonical launch created one fresh labelled volume, then
+Docker network creation failed: **all predefined address pools fully subnetted**.
+Network confirmed absent, volume owned/retained, no container attempted/started.
+Health/auth/persistence/restart suffix NOT_RUN; no product defect/pass inferred.
+No retry, prune, retained-network adoption, subnet/pool/backend change or VPN.
+Operator must free explicitly approved unused network capacity or authorize a
+reviewed nonconflicting allocation before another resource attempt. Independent
+blocked-evidence review ACCEPT_SCOPED_BLOCKED_EVIDENCE, exact publication pending;
+other labs untouched. The verdict accepts the stopped evidence, not startup.
+
 DEP-PORT source-free explicit management-port recovery:
 [consumer adapter contract, native cases and independent holds](compose-port-recovery-v1.md).
 New preparation command derives a fresh bundle at one explicit port without
@@ -8,7 +21,9 @@ generator13/native18 retained; independent native review confirmed a narrower
 space-alias empty-directory mutation and refuted the dot prediction. Repaired
 path cases3/native28/generator13 and actual consumer CLI3 pass. Independent six
 targeted native cases and final driver/evidence review ACCEPT_SCOPED_PORT_RECOVERY;
-exact publication pending. No normal
+exact publication verified at `9426ad56dab5672830cdeffb1781c7e642a54cea`
+(74 path records/60 exact blobs), README-only main
+`cd7cb6d80e1cc43deb8c00d4e4c25332f17fa06c`. No normal
 installation/protected-handoff or new application-startup acceptance.
 
 DEP-REC-H actual installed expert recovery startup:
@@ -195,9 +210,12 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact publication for independently accepted DEP-PORT source-free recovery,
-   then ordinary installation/protected handoff and coherent installed
-   accessibility/security. DEP-REC-H publication is complete.
+1. Publish the independently reviewed DEP-PORT-H capacity HOLD, then wait for operator network-
+   capacity decision. No automatic resource retry or retained-network deletion.
+   DEP-PORT and DEP-REC-H publications are complete. After the prerequisite is
+   resolved, qualify the actual derived startup seam on newly reviewed scope;
+   normal installation/protected handoff and integrated accessibility/security
+   remain required.
    SEC-H-HTTP, SEC-H source/installed, Docker exact
    binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.

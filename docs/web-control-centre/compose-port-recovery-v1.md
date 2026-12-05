@@ -245,3 +245,12 @@ installed accessibility/security at their independent prerequisites. A future
 alternate-port Docker startup must use fresh separately qualified resources;
 these preparation checks are not that runtime journey and do not authorize
 retained-instance adoption or bypass held desktop/viewer paths.
+
+### Publication and separately held runtime seam
+
+Feature/integration9426ad56dab5672830cdeffb1781c7e642a54cea,
+owner5e9b54da3cf0473fb1c4f983ea26650c102e765e:74 path records/60 exact
+remote blobs verified. Maincd7cb6d80e1cc43deb8c00d4e4c25332f17fa06c
+changes README only; exact bytes verified. The subsequent
+[actual derived startup](compose-port-startup-v1.md) is blocked by external Docker
+address-pool exhaustion, not a retroactive failure of the qualified preparation.

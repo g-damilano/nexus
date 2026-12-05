@@ -184,3 +184,27 @@ address-pool allocation. The agent is not authorized to prune retained networks,
 adopt an existing lab bridge, choose an unreviewed subnet, change daemon pools or
 retry blindly. Source/recipe gates remain intact; a stopped bounded outcome and
 recoverable publication are the current deliverable, not successful installation.
+
+## Independent blocked-evidence acceptance and stop
+
+[Final independent review](evidence/compose-port-startup-v1/independent-blocked-evidence-review.md):
+**ACCEPT_SCOPED_BLOCKED_EVIDENCE** at
+f0a646ebf7a75f0b792302ea69e98057cb8c9c78. Review SHA256
+`b0aa13f7b8fa01c9156111a1c715c5fb0ca133200688286b000730581087f04f`.
+Review checks source/control-flow/public evidence consistency only; private daemon
+message, native output, actual resource/label custody, child exit provenance and
+absence of other-lab actions remain producer-attributed, not independent live
+inspection. It does not accept the missing startup/auth/persistence suffix.
+
+No source changes followed the reviewed release; recipe/helper byte pins remain
+exact. No additional Docker or resource operation followed the pool refusal.
+Three local preparation roots and one resource attempt are retained separately;
+this is not three live retries. One new owned volume, no new confirmed network or
+container; no automatic removal. No full application/native/UX acceptance earned.
+
+G10 receives bounded evidence-integrity/stop review only. G16 exact owner/feature
+and README-only main publication remains the final documentation operation.
+G00/native/full G17, G12 actual cost, H01/full H02, ordinary install/protected first
+access, integrated accessibility/security/human/live/end-to-end product gates
+remain open. Parent stops resource work here pending the operator capacity
+decision; no new attempt is implied by publication or this independent verdict.

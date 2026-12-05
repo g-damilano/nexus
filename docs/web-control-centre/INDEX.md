@@ -1,9 +1,16 @@
 # Recoverable development index
 
+**DEP-PORT-H actual derived startup HOLD — operator network capacity needed:**
+[actual refusal and retained preparation/review evidence](compose-port-startup-v1.md).
+Fresh volume retained, network confirmed absent, no container/HTTP attempted.
+No prune/adoption/pool change or retry; independent blocked-evidence accepted,
+exact publication pending. Startup/auth/persistence suffix NOT_RUN.
+
 **DEP-PORT source-free explicit port-conflict recovery:**
 [consumer adapter, retained native defect and repaired qualification](compose-port-recovery-v1.md).
 Producer repaired native28/generator13 and actual consumer CLI3 pass; independent
-native six cases and final driver/evidence accepted, exact publication pending.
+native six cases and final driver/evidence accepted, published9426ad56
+(60 exact blobs), README-only maincd7cb6d8.
 One ordinary-installation recovery obligation,
 not protected first access or complete installation.
 
