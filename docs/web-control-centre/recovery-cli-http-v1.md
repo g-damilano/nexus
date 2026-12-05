@@ -1,0 +1,75 @@
+# DEP-REC-H — actual installed recovery CLI startup
+
+Base `145778115ac5e207b8ec99d7f634066a5c2cb0b3`. Reuse repaired95-member
+artifact302b52d1...; no rebuild, production change, old-lab operation or VPN.
+Qualify installed bootstrap.main argument parsing/recreation/native locks and
+unmodified aiohttp web.run_app real loopback startup. Not console-exe discovery,
+ordinary installation, browser/GUI handoff or whole-product recovery acceptance.
+
+## Frozen contract
+
+One fresh G: source/destination and one child. Source is initialized/seeded by
+canonical bootstrap and existing in-process API fixture helpers, then its native
+lock is released before child startup. Source token was consumed by fixture login;
+old-token replay is not a new proof about unconsumed source capabilities (covered
+by the earlier installed component test). Source session was valid in its fixture.
+
+Parent reserves one ephemeral127.0.0.1 port, closes that reservation, then supplies
+that exact port to the child CLI. No fallback/retry on a bind race. Child calls
+installed bootstrap.main with actual --recreate-from/--state-dir/--port arguments,
+no web.run_app mock or application/endpoint override. Actual bind must originate
+in pinned Python3.12 BaseEventLoop.create_server, exact numeric port, once.
+
+Readiness observer forwards unchanged stdout into a private log and recognizes
+only the exact normal CLI URL line. It observes the actual running loop and starts
+one private stdin control thread. Parent's one fixed `stop` command schedules
+aiohttp.GracefulExit on that loop; real web.run_app handles shutdown. No force kill,
+OS-wide signal, test endpoint or modified production shutdown policy.
+
+Exactly10 destination wire requests: health200, unauthenticated401, old source
+session401, consumed old-token401, fresh login200, configuration/accounts/
+inventory200, normal logout200, old new-session401. Numeric Host/Origin, no proxy,
+redirect, cookies or automatic retry. Verify new capability differs/consumes,
+matching identity/key/profile/ciphertext bytes, configuration JSON equal except
+the intentional key path, changed revision digests, desired mixed two-of-three
+membership, canonical account decryption, source bytes unchanged and target95
+closure. Read fresh synthetic private token/state only as fixture owner; not
+ordinary operator handoff.
+
+Cleanup requires closed client/reservation, child exit0/fixed graceful stop,
+actual loop closed/owned listener fileno−1/no pending tasks/control thread exited.
+No successful claim from readiness text alone. On failure record atoms/unknowns,
+attempt only fixed owned graceful shutdown, never force kill or repeat.
+
+Raw-Git source helpers must be materialized before guard activation: accepted
+environmentf3964892, Windows spawn matcher49ed3922 and current fixture1972f6ba.
+Live phase has no Git/extra process. Scope guards allow only one reservation, one
+known child command/environment, one production bind and ten own-port client
+requests; Windows audit limitations remain, not an OS sandbox.
+
+Preflight pure guard/observer controls and independent recipe review precede one
+live attempt. Existing source37/independent8/installed2 remain closed. Independent
+final evidence review, exact remote publication and README-only main index follow.
+Keep native/full G00/G17, G12 unknown cost, ordinary/human/live-service gates open.
+
+## Initial pre-run HOLD (no application execution)
+
+Independent [recipe review](evidence/recovery-cli-http-v1/recipe-review-hold.md)
+held recipe8b8b2975...: missing revision-digest assertions and incomplete
+failure-path shutdown/liveness fact capture. Pure preflight13/5 passed but did not
+close those obligations. Repair the evaluator only, retain all ten requests,
+critical predicates and graceful-only stop. No live attempt occurred.
+
+Recovered AGENTS/handoff/goal and compared current14577811 with old handoff82b429cf;
+intervening source is preserved. Exact private directive30760 bytes and recovered
+CALR_ROUTE/RVR_CALR originals were rehashed against the pinned recovery receipt;
+no private source is published. Native/latest standalone-method authority remains
+held. Actual substitute: bounded structured comparison, independent static
+challenge, preflight and earliest-cause evaluator repair—not native certification.
+Roles product/architecture/developer/process are parent single-agent; independent
+review is separately attributed. Chosen frontier is actual CLI integration over
+another build/component replay: it closes a missing installed seam with the
+accepted artifact. Alternative ordinary installer work remains required but needs
+its distinct wider host/handoff prerequisites; no claim of measured superiority.
+No production delta, no repeated source37/independent8/installed2 cohorts.
+Actual active/wait/provider/token/compute costs UNKNOWN; G12 remains held.

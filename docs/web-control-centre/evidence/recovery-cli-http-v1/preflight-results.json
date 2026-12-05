@@ -1,0 +1,16 @@
+{
+  "status": "PASS_PREFLIGHT",
+  "base": "145778115ac5e207b8ec99d7f634066a5c2cb0b3",
+  "python": "F:/GitHub/nexus/.venv/Scripts/python.exe",
+  "materialize_command": "-B -P docs/web-control-centre/evidence/recovery-cli-http-v1/replay.py --materialize",
+  "materialize_exit": 0,
+  "raw_git_inputs": 3,
+  "preflight_command": "-B -P docs/web-control-centre/evidence/recovery-cli-http-v1/replay.py --preflight",
+  "preflight_exit": 0,
+  "guard_controls": 13,
+  "observer_controls": 5,
+  "exact_installed_package_files": 95,
+  "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+  "app_or_network_calls": 0,
+  "qualification": "Harness preflight, not recovery startup or product acceptance."
+}
