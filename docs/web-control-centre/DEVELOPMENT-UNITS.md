@@ -1,5 +1,7 @@
 # Contract-bound development units
 
+New author-directed deployment units: [ND-01–09, outcome contract and dependency order](DEPLOYMENT-SPECIFICATION.md#08-additional-development-units-and-gates). Apply the unit contract below to the new local Docker/direct native server, interoperability, access and status work; preserve previous native direct-server evidence and current installed admin-only testing milestone. No new unit is implemented or qualified by this requirements delta.
+
 Current bounded delivery: **DIRECT-SERVER** — one target-system install command,
 existing application/systemd/state authority and protected interface handoff;
 no deployment wizard, live provisioning or release publication by inference.

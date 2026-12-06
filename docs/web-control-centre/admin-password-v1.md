@@ -232,8 +232,9 @@ connector. Do not assume a vendor or website-login/service-credential equivalenc
   full keyboard/200%-zoom/accessibility review or the held headful handoff.
 - Independent agent decision:
   **ACCEPT_SCOPED_WEB_INIT_AND_SETTINGS_SOURCE** after the two guard corrections;
-  static review only, not independent execution. Final combined evidence review
-  is recorded separately when available.
+  static review only, not independent execution. Final combined decision:
+  **ACCEPT_SCOPED_WEB_INITIALISATION_SETTINGS_CHECKPOINT**; see the
+  [sanitized independent review](evidence/admin-password-v1/web-initialisation-review.md).
 
 See [follow-up source results](evidence/admin-password-v1/web-initialisation-source.json),
 [negative browser baseline](evidence/admin-password-v1/web-initialisation-before.json),
@@ -283,6 +284,18 @@ default-branch discovery. Next: obtain provider identity, implement its smallest
 safe automatic retrieval/account seam; separately review and authorise any
 preserving management upgrade. Full first-access handoff, installed lifecycle,
 accessibility/human and live-routing gates remain distinct.
+
+Publication freshness recovered two intervening, documentation-only author
+commits on `feature/web-control-centre-v01`: `ec8345ed3f92d8c60f13279306e9db6f87376298`
+and `3b30d6b542653d2b5d0322bc4cae949f700651fd`. Preserve both through a
+non-destructive feature-branch merge. Their local-Docker/direct-native-server
+distinction, ND-01–09 and future scoped local no-login/server roles/status
+requirements remain intact. They expressly retain the current installed
+single-admin milestone; this increment does not implement or disable login for
+those future profiles. No source changed in that reconciliation, so the frozen
+source/browser evidence remains version-bound. The local worktree branch name
+is historical; publish to the continuing `feature/web-control-centre-v01`, not
+over the older unrelated remote work-branch checkpoint.
 
 Scoped fresh baseline before follow-up:
 `test_admin_password_auth.py`, `test_management_server.py`,

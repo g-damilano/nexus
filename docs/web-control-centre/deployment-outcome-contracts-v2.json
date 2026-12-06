@@ -1,0 +1,476 @@
+{
+  "schema": "nexus.hore.input-bundle/1",
+  "status": "candidate_not_compiled",
+  "authority": {
+    "repository": "g-damilano/documentation",
+    "commit": "b104f28ed28eb650b0d585c07ff7576655db3101",
+    "path": "methodologies/human-outcome-reverse-engineering",
+    "core_blob": "860f68ba7c69c08e3cbde15e6c9508a7d133170f"
+  },
+  "replay": "Extract each packets value as an individual JSON file; from exact R08 checkout run python -m hore <packet.json>. Review gaps; no numerical targets or human acceptance inferred.",
+  "packets": {
+    "local": {
+      "context": {
+        "actor": "local device operator",
+        "workflow": "install, reboot and use local Docker routing",
+        "environment": "declared supported clean desktop OS/Docker backend"
+      },
+      "task": "Verified local connection routing with local web control",
+      "evidence": [
+        {
+          "id": "author",
+          "kind": "user_directive",
+          "source": "2026-12-06 author deployment requirements and direct-server clarification; authorized derivative in DEPLOYMENT-SPECIFICATION.md section 0",
+          "scope": {
+            "actor": "local device operator",
+            "workflow": "install, reboot and use local Docker routing",
+            "environment": "declared supported clean desktop OS/Docker backend"
+          }
+        },
+        {
+          "id": "hypothesis",
+          "kind": "inferred_hypothesis",
+          "source": "Nexus section 0 candidate design and outcome links",
+          "scope": {
+            "actor": "local device operator",
+            "workflow": "install, reboot and use local Docker routing",
+            "environment": "declared supported clean desktop OS/Docker backend"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": "L1",
+          "statement": "One-script local Docker installation, automatic startup and local webpage",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        },
+        {
+          "id": "L2",
+          "statement": "Route local connections through Nexus",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        },
+        {
+          "id": "L3",
+          "statement": "Simple and Expert without routine Admin/User login",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        },
+        {
+          "id": "L4",
+          "statement": "Reduce residual installation and recovery effort",
+          "authority": "inferred",
+          "evidence": [
+            "hypothesis"
+          ]
+        }
+      ],
+      "protected_constraints": [
+        {
+          "id": "C1",
+          "statement": "Local Docker is the principal local deployment route; ordinary local login is not required",
+          "evidence": "author"
+        },
+        {
+          "id": "C2",
+          "statement": "Preserve existing DNS, firewall and routing including Pi-hole where present",
+          "evidence": "author"
+        }
+      ],
+      "uptake": [
+        {
+          "id": "U1",
+          "objective": "L1",
+          "mechanism": "task_success",
+          "stage": "install/reboot",
+          "reason": "Complete install-to-verified webpage and routing workflow",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "U2",
+          "objective": "L2",
+          "mechanism": "correctness",
+          "stage": "routing",
+          "reason": "Actual declared traffic scope and observed DNS/egress",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "U3",
+          "objective": "L3",
+          "mechanism": "choice_preservation",
+          "stage": "ordinary use",
+          "reason": "Required actions remain available with progressive disclosure",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "U4",
+          "objective": "L4",
+          "mechanism": "residual_work",
+          "stage": "setup/repair",
+          "reason": "Human minutes to verified outcome",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "U5",
+          "objective": "L4",
+          "mechanism": "maintenance",
+          "stage": "ongoing use",
+          "reason": "Recurring human interventions",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "objective": "L2",
+          "interpretation": "Proxy-only versus broader supported host routing",
+          "discriminating_check": "Matched protocol/traffic-scope probes, failure behavior and exceptions"
+        }
+      ],
+      "thresholds": [],
+      "benchmarks": []
+    },
+    "server": {
+      "context": {
+        "actor": "server administrator",
+        "workflow": "native target install by direct shell or SSH and configure shared service",
+        "environment": "supported Linux/systemd server with existing network services"
+      },
+      "task": "Verified native server installation and actual connected-client routing",
+      "evidence": [
+        {
+          "id": "author",
+          "kind": "user_directive",
+          "source": "2026-12-06 author deployment requirements and direct-server clarification; authorized derivative in DEPLOYMENT-SPECIFICATION.md section 0",
+          "scope": {
+            "actor": "server administrator",
+            "workflow": "native target install by direct shell or SSH and configure shared service",
+            "environment": "supported Linux/systemd server with existing network services"
+          }
+        },
+        {
+          "id": "hypothesis",
+          "kind": "inferred_hypothesis",
+          "source": "Nexus section 0 candidate design and outcome links",
+          "scope": {
+            "actor": "server administrator",
+            "workflow": "native target install by direct shell or SSH and configure shared service",
+            "environment": "supported Linux/systemd server with existing network services"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": "S1",
+          "statement": "Simple direct-server deployment without mandatory Docker",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        },
+        {
+          "id": "S2",
+          "statement": "Learn and integrate existing network environment",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        },
+        {
+          "id": "S3",
+          "statement": "Reduce manual effort and recurring administration",
+          "authority": "inferred",
+          "evidence": [
+            "hypothesis"
+          ]
+        }
+      ],
+      "protected_constraints": [
+        {
+          "id": "C1",
+          "statement": "Native direct-server is primary; Docker not required",
+          "evidence": "author"
+        },
+        {
+          "id": "C2",
+          "statement": "Preserve existing firewall, routes, DNS and network services",
+          "evidence": "author"
+        }
+      ],
+      "uptake": [
+        {
+          "id": "A1",
+          "objective": "S1",
+          "mechanism": "task_success",
+          "stage": "install/reboot",
+          "reason": "Actual native service, protected browser access and configured routing",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "A2",
+          "objective": "S2",
+          "mechanism": "interoperability",
+          "stage": "coexistence",
+          "reason": "Required existing-service configurations complete the workflow",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "A3",
+          "objective": "S2",
+          "mechanism": "correctness",
+          "stage": "network verification",
+          "reason": "Observed route and before/after DNS, SSH, firewall and workload checks",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "A4",
+          "objective": "S3",
+          "mechanism": "residual_work",
+          "stage": "install/repair",
+          "reason": "Human minutes to verified outcome",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "objective": "S2",
+          "interpretation": "Existing resolver/route reuse versus scoped adapter with explicit integration",
+          "discriminating_check": "Matched NO_CHANGE and candidate observations including DNS filtering, SSH continuity and actual client egress"
+        }
+      ],
+      "thresholds": [],
+      "benchmarks": []
+    },
+    "users": {
+      "context": {
+        "actor": "shared server administrator and users",
+        "workflow": "manage shared policy and personalize own navigation",
+        "environment": "native shared server with authenticated client ingress"
+      },
+      "task": "Isolated personal navigation with Admin/User authority",
+      "evidence": [
+        {
+          "id": "author",
+          "kind": "user_directive",
+          "source": "2026-12-06 author deployment requirements and direct-server clarification; authorized derivative in DEPLOYMENT-SPECIFICATION.md section 0",
+          "scope": {
+            "actor": "shared server administrator and users",
+            "workflow": "manage shared policy and personalize own navigation",
+            "environment": "native shared server with authenticated client ingress"
+          }
+        },
+        {
+          "id": "hypothesis",
+          "kind": "inferred_hypothesis",
+          "source": "Nexus section 0 candidate design and outcome links",
+          "scope": {
+            "actor": "shared server administrator and users",
+            "workflow": "manage shared policy and personalize own navigation",
+            "environment": "native shared server with authenticated client ingress"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": "U1",
+          "statement": "Admin and User access distinction",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        },
+        {
+          "id": "U2",
+          "statement": "Per-user navigation preferences",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        }
+      ],
+      "protected_constraints": [
+        {
+          "id": "C1",
+          "statement": "Users personalize own settings; Admin owns system configuration",
+          "evidence": "author"
+        }
+      ],
+      "uptake": [
+        {
+          "id": "A1",
+          "objective": "U1",
+          "mechanism": "correctness",
+          "stage": "authorization",
+          "reason": "Allow/deny relevant API and traffic operations",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "A2",
+          "objective": "U2",
+          "mechanism": "choice_preservation",
+          "stage": "preferences",
+          "reason": "Coverage of permitted navigation choices",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "A3",
+          "objective": "U2",
+          "mechanism": "task_success",
+          "stage": "concurrent routing",
+          "reason": "Actual per-user observed egress and persistence",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "objective": "U2",
+          "interpretation": "Web-only settings versus identity-bound ingress policy",
+          "discriminating_check": "Two concurrent users select different permitted preferences; verify actual egress and revocation"
+        }
+      ],
+      "thresholds": [],
+      "benchmarks": []
+    },
+    "status": {
+      "context": {
+        "actor": "server status visitor",
+        "workflow": "rapid broad issue screening without login",
+        "environment": "intended status audience; read-only redacted service health"
+      },
+      "task": "Identify correct operational state and impaired component",
+      "evidence": [
+        {
+          "id": "author",
+          "kind": "user_directive",
+          "source": "2026-12-06 author deployment requirements and direct-server clarification; authorized derivative in DEPLOYMENT-SPECIFICATION.md section 0",
+          "scope": {
+            "actor": "server status visitor",
+            "workflow": "rapid broad issue screening without login",
+            "environment": "intended status audience; read-only redacted service health"
+          }
+        },
+        {
+          "id": "hypothesis",
+          "kind": "inferred_hypothesis",
+          "source": "Nexus section 0 candidate design and outcome links",
+          "scope": {
+            "actor": "server status visitor",
+            "workflow": "rapid broad issue screening without login",
+            "environment": "intended status audience; read-only redacted service health"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": "T1",
+          "statement": "Ungated server status page",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        },
+        {
+          "id": "T2",
+          "statement": "Rapid broad screening of operational problems",
+          "authority": "explicit",
+          "evidence": [
+            "author"
+          ]
+        }
+      ],
+      "protected_constraints": [
+        {
+          "id": "C1",
+          "statement": "Status must be available without application login",
+          "evidence": "author"
+        }
+      ],
+      "uptake": [
+        {
+          "id": "A1",
+          "objective": "T1",
+          "mechanism": "correctness",
+          "stage": "anonymous status",
+          "reason": "Status read permitted, private reads and mutation denied",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "A2",
+          "objective": "T2",
+          "mechanism": "decision_action",
+          "stage": "fault triage",
+          "reason": "Correctly identify actual affected capability and next action",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "A3",
+          "objective": "T2",
+          "mechanism": "residual_work",
+          "stage": "fault triage",
+          "reason": "Human minutes to correct diagnosis",
+          "evidence": [
+            "author",
+            "hypothesis"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "objective": "T2",
+          "interpretation": "Liveness-only versus dependency and data-plane health",
+          "discriminating_check": "Seed component failures, stale/no data, auth failure and recovery; verify decision and freshness"
+        }
+      ],
+      "thresholds": [],
+      "benchmarks": []
+    }
+  }
+}
