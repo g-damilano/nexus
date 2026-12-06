@@ -1,5 +1,17 @@
 # Recoverable development index
 
+**LAN-HTTP explicit activation:**
+[source, preserved failures, native activation and direct LAN guards](lan-access-v1.md).
+One exact interface/address/client-CIDR/TCP-port UFW rule, eleven actual HTTP cases,
+protected401, unchanged state/dpkg/unrelated workloads;81 source passes/1 skip.
+Plaintext risk explicitly accepted for this LAN exception; HTTPS remains deferred
+and authenticated browser handoff remains HOLD.
+
+**LAN-HTTPS scope, implementation/deployment deferred:**
+[optional authenticated LAN HTTPS requirements and acceptance gates](DEPLOYMENT-SPECIFICATION.md#optional-lan-https--scoped-deployment-deferred-2026-12-06).
+Loopback/SSH stays default; certificate/trust and TLS architecture decisions open.
+No host exposure, certificate issuance or HTTPS acceptance claimed.
+
 **NATIVE-SERVER authorized actual host replacement:**
 [Debian13 reversible retirement, repaired directory-complete package, real
 APT/systemd readiness and workload preservation](native-server-install-v1.md).

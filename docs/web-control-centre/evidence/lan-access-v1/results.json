@@ -1,0 +1,146 @@
+{
+  "activation_attempt_1": {
+    "outcome": "HOLD",
+    "phase": "preflight",
+    "vpn_actions": 0,
+    "unrelated_stop_requests": 0,
+    "firewall_changes": 0
+  },
+  "activation_attempt_2": {
+    "outcome": "HOLD",
+    "phase": "verify",
+    "vpn_actions": 0,
+    "unrelated_stop_requests": 0,
+    "firewall_changes": 0,
+    "runtime_preflight_cases": 4,
+    "rollback_hold": true
+  },
+  "activation_attempt_3": {
+    "outcome": "PASS_LAN_HTTP_ACTIVATED",
+    "phase": "complete",
+    "vpn_actions": 0,
+    "unrelated_stop_requests": 0,
+    "firewall_changes": 0,
+    "candidate_sha256": "2b934e27082348c24826c118bd9cc4925fd8ca28135eb148b751f42b7b52ce96",
+    "package_files": 95,
+    "changed_modules": 2,
+    "runtime_preflight_cases": 4,
+    "listeners_owned_exact": true,
+    "critical_state_preserved": true,
+    "protected_status": 401,
+    "service_nonroot": true,
+    "unrelated_service_pid_changes": 0,
+    "unrelated_stable_container_changes": 0,
+    "observed_existing_services": 38,
+    "observed_existing_containers": 61,
+    "preexisting_unstable_records": 11,
+    "rollback_performed": false
+  },
+  "v2_original_mode_reconciliation": {
+    "service_active": true,
+    "service_nonroot": true,
+    "no_active_dropins": true,
+    "original_module_command": true,
+    "no_lan_flags": true,
+    "dropin_directory_empty": true,
+    "failed_dropin_preserved": true,
+    "critical_state_equal_backup": true,
+    "loopback_health_status": 200,
+    "unrelated_service_pid_changes": 0,
+    "unrelated_stable_container_changes": 0,
+    "preexisting_unstable_records": 11
+  },
+  "firewall_allow": {
+    "outcome": "PASS_SCOPED_LAN_UFW_ALLOW_ADDED",
+    "other_port_changes": 0,
+    "default_policy_changes": 0,
+    "service_restarts": 0,
+    "vpn_actions": 0,
+    "added_ipv4_tcp_rules": 1,
+    "existing_rules_preserved": true,
+    "previous_rule_count": 42,
+    "allowed_client_prefix": 24,
+    "exact_interface_address_and_port": true
+  },
+  "direct_client": {
+    "outcome": "PASS_ACTUAL_DIRECT_LAN_HTTP_GUARDS",
+    "cases": [
+      {
+        "case": "health",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "case": "public_login",
+        "status": 200,
+        "expected": 200,
+        "real_login_controls": true
+      },
+      {
+        "case": "application_script",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "case": "protected_configuration",
+        "status": 401,
+        "expected": 401
+      },
+      {
+        "case": "wrong_host",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "claimed_loopback_host",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "foreign_origin",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "claimed_loopback_origin",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "forged_forwarding",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "cross_site",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "duplicate_host",
+        "status": 400,
+        "expected": 400
+      }
+    ],
+    "login_requests": 0,
+    "credential_reads": 0,
+    "runtime_actions": 0,
+    "authenticated_browser_acceptance": false
+  },
+  "direct_client_before_firewall": {
+    "outcome": "HOLD",
+    "cases": [],
+    "failure_kind": "TimeoutError"
+  },
+  "source_custody": {
+    "bootstrap.py": "dc77e406a24d58680910925a240e27845984fabe3b2030364b8d016c48424401",
+    "server.py": "32d5e2e58adc9aec70655781b463d115deed5e62d6c70bc9e28039f01e46e607"
+  },
+  "scoped_source_tests": {
+    "passed": 81,
+    "skipped": 1,
+    "seconds": 1.74,
+    "offline_guard_blocked_events": []
+  },
+  "scope": "Explicit trusted-LAN plaintext HTTP; not HTTPS, authenticated browser, live VPN or general updater qualification."
+}

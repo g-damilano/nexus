@@ -53,6 +53,77 @@ evidence that a downloadable installer is already available.
 
 Local desktop opens the actual management URL after a successful health check. Headless server provides an authenticated access route, using a secure initial local/SSH-tunnel path or explicitly authorized protected remote access. Never publish an unauthenticated management or proxy endpoint. Do not expose management on all host interfaces by default. Require authentication, secure transport for remote access and expiring one-time bootstrap credentials or an equivalent qualified local-admin flow. Distinguish the management port from user-configured service ports. Display chosen URL and recovery path if default management port conflicts. No fixed password/key, no unrestricted command runner, no privileged host/container control socket in the web app.
 
+### Optional LAN HTTPS — scoped, deployment deferred (2026-12-06)
+
+Author decision: include authenticated LAN HTTPS as an optional deployment mode,
+but defer its implementation/deployment qualification. Keep loopback plus SSH
+access as the secure default. This decision does **not** authorize exposing the
+current installation over HTTP, changing its bind/firewall, procuring a domain,
+issuing certificates, distributing trust roots or deploying a proxy.
+
+Required product behavior:
+
+- Explicitly select a stable management hostname/address, LAN interface and port;
+  preflight address resolution, address availability and port conflicts. Do not
+  assume the router provides local DNS, require a particular hostname, or silently
+  bind all interfaces. Certificate identity must match the selected URL; an
+  IP-address URL requires the matching IP subject alternative name.
+- Offer two certificate/trust paths: a private LAN certificate authority with
+  explicit trust installation on each client device, or a domain controlled by
+  the operator with publicly trusted certificates, using DNS verification where
+  appropriate without inbound internet exposure. Domain ownership, DNS automation
+  permissions and client trust remain consequential operator choices, not assumed
+  prerequisites already satisfied. Do not teach users to bypass browser warnings.
+- Manage protected certificate/private-key storage and automated renewal,
+  expiry/failure diagnostics and safe certificate replacement. Protect any DNS
+  automation credentials with least privilege; never log or export secrets.
+- Retain the same canonical application/state and authentication model. Explicitly
+  support the advertised HTTPS Host/Origin and LAN clients, preserving duplicate-
+  header, cross-origin, session and CSRF protections. Opening a listener alone or
+  rewriting requests to bypass current loopback checks is not a supported mode.
+  Select direct TLS versus a narrowly trusted TLS terminator only after bounded
+  design/security review; do not trust arbitrary forwarded headers.
+- Preserve nonroot application execution, existing unrelated applications and
+  private configuration/keys. Make access changes and their impact explicit,
+  reversible and recoverable through local administration/SSH. No internet-facing
+  management, router port forwarding or UPnP is required or authorized by this mode.
+- Keep setup within the existing target-system command and shared configuration
+  model, with consequential optional flags and clear verified access instructions;
+  no separate elaborate deployment wizard or routine manual JSON editing.
+
+Acceptance before declaring LAN HTTPS usable:
+
+1. Real trusted-client LAN navigation to the selected URL, valid hostname/IP
+   certificate chain and authenticated workspace; unauthorized requests remain
+   denied. Verify permitted origin and reject wrong Host, foreign Origin,
+   ambiguous/forged forwarding headers and invalid CSRF/session capabilities.
+2. Missing client trust, wrong certificate identity, expired certificate, failed
+   DNS validation/renewal, unavailable network and occupied port produce safe,
+   actionable outcomes. No fallback to plaintext management or authentication
+   bypass. Verify how client trust is provisioned for the selected platform.
+3. Real renewal and replacement/reload, service restart, retained identity/state,
+   failed-change recovery and return to loopback/SSH access. Distinguish
+   certificate renewal from application authentication-token issuance.
+4. Verify exact listener/interface exposure, absence of unintended internet
+   exposure, private file/credential handling, and before/after preservation of
+   unrelated applications. Qualify native and container adapters separately.
+
+Open decisions: certificate/trust path, actual hostname/domain and DNS provider,
+supported client trust distribution, TLS termination and renewal mechanism.
+No certificate, HTTPS implementation, LAN/browser acceptance or live host change
+is claimed by this requirements increment. The previously recorded native-server
+browser handoff HOLD remains separate and unresolved.
+
+Subsequent author clarification (2026-12-06): explicitly activate HTTP on the
+specified trusted LAN after plaintext-risk disclosure. This is a narrow opt-in
+exception, not a secure transport or a new default. Require an exact private
+interface address and allowed client network, retain authentication and exact
+Host/Origin/CSRF protections, preserve unrelated applications and local recovery,
+and disclose interception risk. Do not expose all interfaces, internet access,
+forwarded-header trust or unauthenticated management. See
+[LAN access implementation/qualification](lan-access-v1.md). HTTPS remains scoped
+and deferred; its earlier deferral is not cancelled by this HTTP request.
+
 Container deployment: image runs without preexisting config or profiles; named or explicitly selected persistent storage for state, profiles, credentials and logs; preserve state on recreate/restart. Use least privilege; management can boot without enabling live VPN or unnecessary tunnel privileges. Qualify required OpenVPN/TUN/network capability for live routing only, with explicit host support/permission checks. No blanket privileged container. Docker host port mapping is a deployment boundary: adding a service in the GUI cannot imply host publication automatically. Define a supported port-range/gateway strategy or bounded deployment reconfiguration mechanism; disclose exposure, check collisions, authenticate/limit access, and never mount the Docker socket merely to make UI configuration convenient. Verify host access and actual service route separately. Test empty/incorrect/missing mounts, existing volumes, permission errors and different host/container networking arrangements.
 
 State and updates: create or recover protected installation identity and encryption key locally; do not bake secrets in images/installers, print them, or copy them into Git. Preserve keys across restart/upgrade; allow authorized backup and restore. Version data schema and deployment artifacts; verify artifact integrity and origin; release manifest should identify version, platform/arch, source SHA and dependency lock/digest. Test rollback of software and compatible state; take an explicit safe backup before migrations. Never delete user data on uninstall by default. Distinguish update available, downloaded, applied and verified; make runtime impact explicit. Provide repair/recovery if startup or upgrade fails. Reuse normal management/diagnostics capability after bootstrap, not a separate analytics dashboard.

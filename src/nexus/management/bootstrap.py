@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -226,6 +227,25 @@ def prepare_state(directory: Path | str, *, token_lifetime: int = 900) -> Bootst
     return state
 
 
+def insecure_lan_scope(address=None, network=None):
+    """Explicit RFC1918 IPv4 HTTP exception, never a wildcard/default exposure."""
+    if address is None and network is None:
+        return None, None
+    try:
+        if not isinstance(address, str) or not isinstance(network, str):
+            raise ValueError()
+        host = ipaddress.IPv4Address(address)
+        subnet = ipaddress.IPv4Network(network, strict=True)
+        private = tuple(ipaddress.IPv4Network(value) for value in (
+            "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
+        if (not any(subnet.subnet_of(block) for block in private)
+                or host not in subnet or host in (subnet.network_address, subnet.broadcast_address)):
+            raise ValueError()
+    except (TypeError, ValueError):
+        raise ValueError("Explicit private IPv4 LAN address and matching network are required.") from None
+    return str(host), subnet
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Start protected local Nexus management (no VPN).")
     parser.add_argument(
@@ -234,11 +254,22 @@ def main(argv: list[str] | None = None) -> int:
         help="Private persistent state directory (or NEXUS_STATE_DIR)",
     )
     parser.add_argument("--port", type=int, default=8765, help="Local management port (default: 8765)")
+    parser.add_argument("--insecure-lan-address",
+                        help="Opt in to plaintext HTTP on this exact private IPv4 address")
+    parser.add_argument("--insecure-lan-network",
+                        help="Required explicit allowed client IPv4 CIDR for insecure LAN HTTP")
     parser.add_argument("--container-gateway", action="store_true",
                          help="Explicit Docker-only transport; requires host-loopback-only port publication")
     parser.add_argument("--recreate-from", type=Path,
                         help="Expert offline recovery: copy stopped canonical critical state to an absent explicit --state-dir")
     args = parser.parse_args(argv)
+    try:
+        lan_address, lan_network = insecure_lan_scope(
+            args.insecure_lan_address, args.insecure_lan_network)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if lan_address and (args.container_gateway or args.recreate_from is not None):
+        parser.error("Insecure LAN HTTP cannot be combined with container transport or state recreation.")
     if not 1 <= args.port <= 65535:
         parser.error("--port must be from 1 to 65535")
     if args.recreate_from is not None and (args.state_dir is None or args.container_gateway):
@@ -257,14 +288,20 @@ def main(argv: list[str] | None = None) -> int:
 
         with instance_lock(args.state_dir):
             state = prepare_state(args.state_dir)
-            app = create_app(state, port=args.port)
+            app = (create_app(state, port=args.port,
+                              insecure_lan_address=lan_address, insecure_lan_network=str(lan_network))
+                   if lan_address else create_app(state, port=args.port))
             def ready(_banner: str) -> None:
                 # aiohttp calls this only after its listening sites have started.
                 # A failed bind must not print a seemingly usable entry point.
                 print(f"Local management: http://127.0.0.1:{args.port}/")
+                if lan_address:
+                    print(f"WARNING: plaintext LAN management: http://{lan_address}:{args.port}/")
+                    print(f"Allowed LAN clients: {lan_network}. Login/session/credentials are not encrypted in transit.")
                 print(f"Copy the one-time login token from: {state.token_path}")
                 print("Token expires in 15 minutes. Restart management to issue a new token. No VPN is started.")
-            web.run_app(app, host="127.0.0.1", port=args.port, access_log=None, print=ready)
+            web.run_app(app, host=(["127.0.0.1", lan_address] if lan_address else "127.0.0.1"),
+                        port=args.port, access_log=None, print=ready)
     except BootstrapError as exc:
         print(str(exc), file=sys.stderr)
         return 1

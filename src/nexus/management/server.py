@@ -16,7 +16,7 @@ from aiohttp import web
 
 from nexus.utilities.profile_inventory import ProfileInventory
 from nexus.utilities.vpn_registry import VPNRegistry
-from .bootstrap import BootstrapState
+from .bootstrap import BootstrapState, insecure_lan_scope
 from .accounts import AccountStore
 from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict, IdentityConflict, IDENTITY_PROTOCOL
 from .profile_library import (
@@ -211,11 +211,13 @@ class Management:
 
 
 def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
-               runtime_log_source=None, runtime_log_backend=None) -> web.Application:
+               runtime_log_source=None, runtime_log_backend=None,
+               insecure_lan_address=None, insecure_lan_network=None) -> web.Application:
     """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
 
-    Embedders must retain the loopback binding. Forwarded headers are not trusted,
-    and reverse proxies/remote management are deliberately not supported.
+    Loopback remains default. An explicit insecure LAN scope permits plaintext
+    HTTP on one private address and client network; forwarded headers remain
+    untrusted. This exception is not HTTPS or internet-management support.
     control_factory is a trusted Python embedding hook, never a request option.
     runtime_log_source is a borrowed, explicitly attached source owned by the
     embedder. Management never changes its logging subscription or lifecycle.
@@ -226,6 +228,10 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         raise ValueError("Choose a borrowed source or an owned backend, not both.")
     if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
         raise ValueError("Management port must be from 1 to 65535.")
+    lan_address, lan_network = insecure_lan_scope(insecure_lan_address, insecure_lan_network)
+    allowed_hosts = {f"127.0.0.1:{port}"}
+    if lan_address:
+        allowed_hosts.add(f"{lan_address}:{port}")
     owned_source = None
     if runtime_log_backend is not None:
         from nexus.observability.runtime_logs import RuntimeLogSource
@@ -237,8 +243,10 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     async def protect(request: web.Request, handler):
         event = None
         try:
-            if request.remote is not None and not ipaddress.ip_address(request.remote).is_loopback:
-                raise web.HTTPForbidden(text="Remote management is not supported.")
+            if request.remote is not None:
+                peer = ipaddress.ip_address(request.remote)
+                if not peer.is_loopback and (lan_network is None or peer not in lan_network):
+                    raise web.HTTPForbidden(text="Remote management is not supported for this client.")
             if any(name in request.headers for name in ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto")):
                 raise web.HTTPForbidden(text="Reverse-proxy management is not supported.")
             # Authority/capability headers must have one interpretation. get()
@@ -250,10 +258,16 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             # No URL carries credentials; access logging is also disabled at CLI.
             if request.query_string:
                 raise web.HTTPBadRequest(text="Query parameters are not accepted.")
-            if request.headers.get("Host") != manager.host:
-                raise web.HTTPForbidden(text="Use the local management address.")
+            host = request.headers.get("Host")
+            if host not in allowed_hosts:
+                raise web.HTTPForbidden(text="Use the configured management address.")
+            expected_origin = f"http://{host}"
+            # Loopback origin is local authority, not an alternative LAN hostname.
+            if (host == manager.host and request.remote is not None
+                    and not ipaddress.ip_address(request.remote).is_loopback):
+                raise web.HTTPForbidden(text="Use the configured LAN management address.")
             origin = request.headers.get("Origin")
-            if origin is not None and origin != manager.origin:
+            if origin is not None and origin != expected_origin:
                 raise web.HTTPForbidden(text="Cross-origin access is not permitted.")
             if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
                 raise web.HTTPForbidden(text="Cross-site access is not permitted.")
@@ -265,7 +279,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             if not public and session is None:
                 raise web.HTTPUnauthorized(text="Local login required.")
             if request.method not in {"GET", "HEAD"}:
-                if origin != manager.origin:
+                if origin != expected_origin:
                     raise web.HTTPForbidden(text="A same-origin browser request is required.")
                 if request.path != "/api/login":
                     csrf = request.headers.get("X-Nexus-CSRF", "")

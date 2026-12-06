@@ -1,0 +1,19 @@
+{
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_server.py tests/test_management_bootstrap.py tests/test_management_lan_http.py tests/test_linux_server_package.py tests/test_creation_firstaccess_trial.py",
+  "packaged_imports": "src/nexus",
+  "passed": 81,
+  "skipped": 1,
+  "seconds": 1.74,
+  "offline_guard_blocked_events": [],
+  "additional_security_entry_replay": {
+    "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_security_review.py tests/test_management_entry_boundary.py",
+    "passed": 42,
+    "seconds": 1.48,
+    "offline_guard_blocked_events": []
+  },
+  "retained_warnings": [
+    "pytest-asyncio default fixture loop scope unset",
+    "aiohttp NotAppKeyWarning"
+  ],
+  "scope": "In-process source regression and adapter contracts, not browser, TLS or live VPN acceptance."
+}

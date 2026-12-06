@@ -1,5 +1,23 @@
 # Nexus — current development status
 
+LAN-HTTP [explicit trusted-LAN activation and retained holds](lan-access-v1.md):
+author subsequently requested HTTP after plaintext-risk disclosure. Supported
+exact-address/private-client-CIDR mode preserves default loopback and auth/origin/
+CSRF checks. Actual nonroot native activation, one narrowly scoped UFW rule and
+eleven direct LAN HTTP cases pass; protected configuration401. Final95 application
+files/launcher/state/dpkg custody and unrelated38 services/61 containers preserved.
+Two adapter holds and separate recovery reconciliation retained.81 source tests
+pass/1 skip. No authenticated browser handoff, HTTPS or VPN acceptance.
+
+LAN-HTTPS [optional deployment scope](DEPLOYMENT-SPECIFICATION.md#optional-lan-https--scoped-deployment-deferred-2026-12-06):
+author approved scoping authenticated LAN HTTPS, not deploying it now.
+Loopback/SSH remains default; private-CA client trust versus owned-domain/DNS
+validation and TLS termination remain open choices. Requirements cover renewal,
+key custody, canonical Host/Origin/authentication protections, recovery and actual
+LAN acceptance. This HTTPS requirements change makes no certificate/proxy change;
+the subsequent explicit HTTP exception above is separate. Native browser handoff
+HOLD remains unresolved.
+
 NATIVE-SERVER [authorized replacement and protected-access HOLD](native-server-install-v1.md):
 verified reversible legacy retirement; actual Debian13 APT/systemd installation
 passes after explicit-directory packaging repair. Nonroot enabled service,
