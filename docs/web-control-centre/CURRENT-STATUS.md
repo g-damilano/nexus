@@ -1,5 +1,16 @@
 # Nexus — current development status
 
+**Provider Settings is the latest author priority:** [versioned connection
+libraries and complete setup contract](provider-libraries-v1.md).
+PIA first; curated GitHub provider collections, generic OpenVPN import, independent
+data-library versions/downloads/updates. Each provider has separate credentials
+and status; multiple providers coexist. Test one sample login before full setup.
+PIA collection is retained privately; redistribution basis is unresolved, and35
+legacy CRLs fail the stricter data check. Owned generic safety fixes are in
+progress with a deliberately empty packaged catalogue, not available PIA setup.
+Current sample/UI/download/update/release and permission/package holds remain
+explicit. ND-02 has only an unchanged49-test baseline; no new ND-02 implementation.
+
 **ND-01 profile/authority contract:** [reconciled local Docker/native server
 ownership, access and routing matrix](deployment-profiles-v1.md) plus pure
 profile resolver in the existing deployment-preflight seam. Three explicit

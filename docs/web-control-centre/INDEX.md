@@ -1,5 +1,11 @@
 # Recoverable development index
 
+**Provider libraries / Settings:** [current author contract, PIA source recovery,
+versioned standard-format library and retained holds](provider-libraries-v1.md).
+Multiple provider-specific accounts; sample-login gate before full setup; versioned
+downloads/updates independent of application releases. This is the active priority,
+not a claim that a new folder completes operational onboarding.
+
 **ND-01:** [deployment profiles, ownership/trust and routing scope](deployment-profiles-v1.md).
 Executable pure contract reuses the existing preflight seam; local Docker and
 native direct/SSH server remain distinct, same canonical engine/state. Current

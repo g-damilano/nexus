@@ -53,6 +53,7 @@ include = ["nexus", "nexus.*"]
 
 [tool.setuptools.package-data]
 nexus = ["nexus_config.sample.json"]
+"nexus.providers" = ["README.md", "index.json", "*/manifest.json", "*/openvpn/*/*.ovpn"]
 "nexus.management" = [
     "service_assets/nexus-management.service",
     "service_assets/nexus-probe.service",

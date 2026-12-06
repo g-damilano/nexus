@@ -47,6 +47,25 @@ Support platform-dependent network/firewall operations through an auditable, nar
 
 ### 0.4 Local experience: Simple and Expert
 
+Provider setup clarification (author, 2026-12-06): Settings manages multiple
+provider-specific accounts and libraries. Start with PIA and the existing
+PIA-server profile source. Maintain curated, versioned provider connection
+collections in Nexus GitHub as software data libraries, using the standard
+OpenVPN format and one shared importer rather than bespoke provider engines.
+Selecting a provider and entering its service login once triggers acquisition
+of the minimal sample profile, a real login test on one sample connection, and
+only after success the full provider setup/library acquisition. Keep credentials
+encrypted/private to the installation, never in the repository or release.
+Track and keep configured provider libraries current; provider changes may
+require a new independent data-library version. Preserve the last good version,
+other providers, existing credentials and exact service endpoint selections on
+failed updates; no silent widening, deletion or disruptive reconnect. Distinguish
+credential rejection from network, tunnel, unsupported-profile and uncertain
+outcomes. The sample test does not qualify all endpoints. Preserve explicit
+operational permission, isolation and protected live-routing boundaries.
+See [implementation and remaining gates](provider-libraries-v1.md); these
+requirements do not imply completed setup/update behavior or a published release.
+
 After local installation open the default web interface without routine Nexus account selection, password entry or bootstrap-token retrieval in the qualified single-owner loopback mode. Preserve protected first access for all other scopes and legacy deployments. Use host ownership and loopback/origin/CSRF protection as the access boundary; test unauthorized LAN/remote and cross-origin requests, including malicious websites accessing localhost. No login-free remote admin. If host sharing or remote access is needed, enter an explicitly secured server/access mode rather than simply publishing the local port.
 
 Simple: connection/service status, select permitted routing preferences and endpoint/location, connect/disconnect where safe, clear active/bypass/blocked state, basic recovery and diagnostic guidance. Expert: reveal topology, DNS integration, firewall/routing policy, detailed health/logs, profile/endpoint configuration and lifecycle controls. Avoid duplicate applications or divergent state. For disruptive changes show affected services, expected impact, required OS privileges, validation and recovery plan; require explicit approval and preserve a safe control path. An Expert toggle alone grants neither system privileges nor permission for destructive operations. The boundary between non-disruptive simple actions and expert actions must be derived from actual effects, not arbitrary hiding of useful information. Reuse existing UX specification, design tokens and guided flows; actual renders and user tasks required.

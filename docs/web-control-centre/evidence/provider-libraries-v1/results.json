@@ -1,0 +1,80 @@
+{
+  "base_checkpoint": "06234cc02b7175b4a85a9b06b5b66527e090af59",
+  "library_version": "2026.12.06.1",
+  "publication_boundary": "OWNED_CODE_AND_SYNTHETIC_FIXTURES_ONLY; copied PIA files retained privately; packaged catalogue empty.",
+  "final_owned_library_tests": {
+    "passed": 50,
+    "seconds": 4.11,
+    "native_python_exit": 0,
+    "offline_guard_blocked_events": [],
+    "existing_inventory_population": "86 carried unchanged from earlier132-test run",
+    "developer_cli_help_import_and_parser": "PASS; no profile/state read or download"
+  },
+  "owned_safety_tests": {
+    "passed": 132,
+    "seconds": 8.03,
+    "native_python_exit": 0,
+    "offline_guard_blocked_events": [],
+    "additional_fixed_crl_reason_case": {
+      "passed": 1,
+      "deselected": 46,
+      "seconds": 3.87,
+      "native_python_exit": 0,
+      "offline_guard_blocked_events": []
+    }
+  },
+  "private_data_safety_audit": {
+    "outcome": "HOLD_PRIVATE_DATA_ADMISSION",
+    "profiles_reopened_by_hash": 2803,
+    "admitted_public_data": 2768,
+    "invalid_legacy_crls": 35,
+    "publication_authorized": false,
+    "compatibility_qualified": false
+  },
+  "source": {
+    "repository": "Lars-/PIA-servers",
+    "commit": "324467198952a6e9662d5118f789610bfb28e675",
+    "archive_sha256": "7ae33f6a34ecaf3e57e78d8ad45ece6995f2ffec85f616b952cba930499af96a",
+    "profile_files": 2803,
+    "locations": 209,
+    "redistribution_terms": "UNRESOLVED; no upstream license file; no Nexus relicensing asserted"
+  },
+  "retained_failures": [
+    {"scope": "Public data curation", "outcome": "STOP_BEFORE_OUTPUT", "reason": "35 profiles contain public inline crl-verify blocks; public-data gate initially admitted only CA blocks."},
+    {"scope": "Library plus unchanged inventory tests", "passed": 107, "failed": 1, "seconds": 29.90, "native_python_exit": 1, "offline_guard_blocked_events": []},
+    {"scope": "After bounded Windows ZIP fixture correction", "passed": 107, "failed": 1, "seconds": 11.49, "native_python_exit": 1, "offline_guard_blocked_events": [], "earliest_cause": "Read-time ZipInfo.filename normalizes Windows backslashes; production gate corrected to validate orig_filename and raw components."},
+    {"scope": "Offline application-wheel build", "outcome": "HOLD_BEFORE_METADATA", "native_python_exit": 2, "reason": "setuptools.build_meta unavailable", "dependency_changes": 0}
+  ],
+  "corrected_library_tests": {
+    "command": "J:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py",
+    "passed": 22,
+    "seconds": 7.65,
+    "native_python_exit": 0,
+    "offline_guard_blocked_events": [],
+    "scope": "All2803 profile hashes, raw mirrors and public-data gate; generic reader, version/tamper/private/path controls."
+  },
+  "new_data_archive_tests": {
+    "command": "J:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py -k 'data_release or release_archive'",
+    "passed": 2,
+    "deselected": 22,
+    "seconds": 0.09,
+    "native_python_exit": 0,
+    "offline_guard_blocked_events": []
+  },
+  "actual_data_archive_consumer": {
+    "evidence_version": "Historical pre-safety-fix private candidate; not current safety or distribution acceptance.",
+    "outcome": "PASS_DATA_LIBRARY_ARCHIVE_AND_FRESH_READER",
+    "sha256": "586663b40c227b9cbbd57454b675f57d33dcccc255a85f4519b73e9a2ce5c544",
+    "files": 2806,
+    "profiles": 2803,
+    "locations": 209,
+    "release_published": false,
+    "profiles_imported_to_instance": 0,
+    "application_wheel_qualified": false,
+    "vpn_actions": 0
+  },
+  "existing_inventory_tests": "86 passed in the earlier combined runs; unchanged and carried, not freshly replayed after curation-only correction.",
+  "provider_onboarding_sample_login_and_auto_update": "NOT_IMPLEMENTED",
+  "installed_authentication_or_state_changes": 0,
+  "cost_active_wait_tokens_provider": "UNKNOWN"
+}
