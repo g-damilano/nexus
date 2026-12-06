@@ -4,6 +4,11 @@ let session = sessionStorage.getItem("nexus.management.session") || localStorage
 let adminPasswordMode = false;
 let initialisationMode = false;
 let settingsReturnMode = "control";
+let providerProjection = null;
+let providerViewEpoch = 0;
+let providerFetchEpoch = 0;
+const providerPending = new Set();
+const providerUncertain = new Set();
 let snapshot = null;
 let endpoints = [];
 let accountProjection = null;
@@ -170,6 +175,17 @@ function signedOut(reason = "expired") {
   $("account-fields").disabled = true;
   $("login").hidden = false;
   if ($("settings-dialog").open) $("settings-dialog").close("signed-out");
+  providerViewEpoch++;
+  providerProjection = null;
+  providerPending.clear();
+  providerUncertain.clear();
+  $("provider-credentials-form").reset();
+  $("provider-setup-panel").hidden = true;
+  $("provider-select").replaceChildren();
+  $("provider-phase").textContent = "";
+  $("provider-library-version").textContent = "";
+  $("provider-result").textContent = "";
+  $("provider-result").hidden = true;
   renderLoginMode();
   for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open"]) $(id).hidden = true;
   message(authorizationNotice, true);
@@ -331,6 +347,117 @@ function openSettings() {
   settingsReturnMode = mode;
   $("settings-dialog").returnValue = "";
   $("settings-dialog").showModal();
+  providerViewEpoch++;
+  loadProviderSetup();
+}
+function currentProvider() {
+  return providerProjection?.providers.find((row) => row.id === $("provider-select").value);
+}
+function renderProviderSetup() {
+  const row = currentProvider();
+  $("provider-setup-panel").hidden = !row;
+  if (!row) return;
+  const pending = providerPending.has(row.id), uncertain = providerUncertain.has(row.id);
+  const dirty = !!($("provider-username").value || $("provider-password").value);
+  $("provider-setup-title").textContent = row.name;
+  $("provider-library-version").textContent = `Library ${row.version} · ${row.profile_count} profiles; connectivity is not established by this count.`;
+  const labels = {
+    credentials_required: "Enter this provider's service login.",
+    sample_required: "Credentials staged. Test one sample before continuing.",
+    sample_testing: "Testing one sample; full setup has not started.",
+    sample_verified: "Sample verification succeeded in simulation only.",
+    credentials_rejected: "The sample verifier rejected the service credentials.",
+    network_error: "Sample network failure; login is not verified.",
+    tunnel_error: "Sample tunnel failure; login is not verified.",
+    unsupported_profile: "Unsupported sample profile; login is not verified.",
+    cleanup_unconfirmed: "Sample cleanup is unconfirmed. New tests are blocked.",
+    setup_unconfirmed: "Setup outcome is unconfirmed. Reconciliation is required.",
+    setup_simulated: "Setup handoff simulated. No durable provider account or VPN connection was created.",
+    cancelling: "Cancellation requested; waiting for sample cleanup.",
+    cancelled: "Provider setup cancelled; staged credentials cleared.",
+    library_changed: "The library changed. Stage credentials and test again.",
+    account_state_changed: "Canonical account state changed. Stage credentials and test again.",
+    account_or_library_changed: "Account or library inputs changed. Stage credentials and test again.",
+    expired: "Provider setup expired.",
+    unavailable: "No qualified sample verifier is available."
+  };
+  $("provider-phase").textContent = uncertain ? "Request outcome unconfirmed. Refresh status before another action."
+    : row.setup_hold ? labels.setup_unconfirmed
+    : providerProjection.cleanup_hold ? labels.cleanup_unconfirmed
+    : dirty ? "New credentials are not staged; they have not been tested."
+    : pending ? "Provider setup request in progress; no automatic retry." : labels[row.phase] || "Provider state is unknown.";
+  $("provider-credential-fields").disabled = busy || pending || uncertain || row.can_stage !== true;
+  $("provider-test").disabled = busy || pending || uncertain || dirty || row.can_test !== true;
+  $("provider-complete").disabled = busy || pending || uncertain || dirty || row.can_complete !== true;
+  $("provider-cancel").disabled = busy || row.can_cancel !== true;
+  const primary = dirty || !row.credentials_staged ? "provider-stage" : row.can_complete ? "provider-complete" : "provider-test";
+  for (const id of ["provider-stage", "provider-test", "provider-complete"]) $(id).classList.toggle("nx-btn-primary", id === primary);
+  $("provider-test").textContent = providerProjection.verification_scope === "synthetic" ? "2 · Test sample (simulation)" : "2 · Test one sample connection";
+  $("provider-complete").textContent = providerProjection.verification_scope === "synthetic" ? "3 · Continue setup (simulation)" : "3 · Continue setup";
+}
+async function loadProviderSetup() {
+  const view = providerViewEpoch, request = ++providerFetchEpoch, capability = session;
+  try {
+    const value = await api("/api/provider-setup");
+    if (view !== providerViewEpoch || request !== providerFetchEpoch || capability !== session) return;
+    if (!Array.isArray(value.providers) || value.runtime_applied !== false
+        || !["synthetic", "unavailable"].includes(value.verification_scope)) throw new Error("Provider setup evidence is unavailable.");
+    const selected = $("provider-select").value;
+    providerProjection = value;
+    providerUncertain.clear();
+    $("provider-select").replaceChildren();
+    for (const row of value.providers) {
+      const option = document.createElement("option");
+      option.value = row.id; option.textContent = row.name; $("provider-select").append(option);
+    }
+    if (!value.providers.length) {
+      const option = document.createElement("option");
+      option.value = ""; option.textContent = "No provider libraries available"; $("provider-select").append(option);
+    }
+    if (value.providers.some((row) => row.id === selected)) $("provider-select").value = selected;
+    $("provider-select").disabled = !value.providers.length;
+    $("provider-scope").textContent = value.verification_scope === "synthetic"
+      ? "Simulation only: no real VPN login or persistent provider setup is verified."
+      : value.providers.length ? "No qualified sample verifier is connected; provider setup is unavailable."
+      : "No distributable provider libraries are available. A compatible library and qualified sample verifier are required.";
+    renderProviderSetup();
+  } catch (_) {
+    if (view !== providerViewEpoch || capability !== session) return;
+    providerProjection = null;
+    $("provider-select").disabled = true;
+    $("provider-setup-panel").hidden = true;
+    $("provider-scope").textContent = "Provider setup evidence unavailable. Refresh to reconcile; no setup action was retried.";
+  }
+}
+async function providerOperation(operation, credentials) {
+  const row = currentProvider(), view = providerViewEpoch, capability = session;
+  if (!row || busy || providerPending.has(row.id) && operation !== "cancel") return;
+  if (operation !== "cancel" && providerUncertain.has(row.id)) return;
+  if (operation === "sample" && $("provider-test").disabled || operation === "complete" && $("provider-complete").disabled) return;
+  const body = {operation, provider_id: row.id, expected_revision: row.revision,
+    ...(operation === "sample" ? {consent: true} : {}), ...(credentials || {})};
+  providerPending.add(row.id); renderProviderSetup();
+  $("provider-result").hidden = true;
+  try {
+    const result = await api("/api/provider-setup", "POST", body);
+    if (view !== providerViewEpoch && capability === session && !$("settings-dialog").open) {
+      const closed = result?.providers?.find((value) => value.id === row.id);
+      if (closed?.can_cancel) await api("/api/provider-setup", "POST", {
+        operation: "cancel", provider_id: row.id, expected_revision: closed.revision
+      });
+    }
+    if (view === providerViewEpoch && capability === session) await loadProviderSetup();
+  } catch (error) {
+    if (view !== providerViewEpoch || capability !== session) return;
+    providerUncertain.add(row.id);
+    $("provider-result").textContent = error.status
+      ? "Provider action was refused or incomplete. Refresh its status before continuing."
+      : "Provider request outcome unconfirmed. Refresh before retrying; no automatic retry was sent.";
+    $("provider-result").hidden = false;
+  } finally {
+    providerPending.delete(row.id);
+    if (capability === session && $("settings-dialog").open) renderProviderSetup();
+  }
 }
 function settingsLibrary(task) {
   const origin = controlView === "editor" && draft ? "editor" : "settings";
@@ -1374,6 +1501,7 @@ function setBusy(value) {
   $("remember-device").disabled = value;
   $("initialise-cancel").disabled = value;
   for (const id of ["settings-open", "settings-import", "settings-accounts", "settings-sessions"]) $(id).disabled = value;
+  renderProviderSetup();
   for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "history-repair-open", "history-archives-open", "history-task-back", "history-close", "history-capacity-action", "history-return-repair", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
   for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
@@ -2017,8 +2145,33 @@ $("settings-sessions").addEventListener("click", () => {
   $("revoke-sessions").click();
 });
 $("settings-dialog").addEventListener("close", () => {
+  const row = currentProvider(), capability = session;
+  providerViewEpoch++;
+  providerProjection = null;
+  $("provider-credentials-form").reset();
+  $("provider-setup-panel").hidden = true;
+  if (capability && row?.can_cancel) api("/api/provider-setup", "POST", {
+    operation: "cancel", provider_id: row.id, expected_revision: row.revision
+  }).catch(() => {
+    if (session === capability) message("Provider cancellation is unconfirmed. Reopen Settings to reconcile; no full setup was retried.", true);
+  });
   if (session && $("settings-dialog").returnValue !== "navigate") $("settings-open").focus();
 });
+$("provider-select").addEventListener("change", () => {
+  $("provider-credentials-form").reset(); $("provider-result").hidden = true; renderProviderSetup();
+});
+$("provider-refresh").addEventListener("click", loadProviderSetup);
+$("provider-credentials-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if ($("provider-credential-fields").disabled) return;
+  const credentials = {username: $("provider-username").value, password: $("provider-password").value};
+  $("provider-credentials-form").reset();
+  providerOperation("credentials", credentials);
+});
+for (const id of ["provider-username", "provider-password"]) $(id).addEventListener("input", renderProviderSetup);
+$("provider-test").addEventListener("click", () => providerOperation("sample"));
+$("provider-complete").addEventListener("click", () => providerOperation("complete"));
+$("provider-cancel").addEventListener("click", () => providerOperation("cancel"));
 $("library-close").addEventListener("click", closeLibrary);
 $("library-import").addEventListener("click", () => openLibrary(libraryOrigin, true));
 $("library-accounts").addEventListener("click", () => openLibrary(libraryOrigin, false, "accounts"));

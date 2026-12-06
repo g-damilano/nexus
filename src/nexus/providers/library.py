@@ -139,6 +139,24 @@ class ProviderLibrary:
     def manifest(self, provider):
         return copy.deepcopy(self._manifest(provider))
 
+    def catalogue(self):
+        """Safe provider summaries; no profile bytes or implicit availability."""
+        try:
+            index = _json(self._read("index.json", 64 * 1024))
+            if (not isinstance(index, dict) or set(index) != {"schema", "library_version", "providers"}
+                    or type(index["schema"]) is not int or index["schema"] != 1
+                    or not _match(_VERSION, index["library_version"])
+                    or not isinstance(index["providers"], list) or len(index["providers"]) > 256):
+                raise ValueError
+            result = []
+            for row in index["providers"]:
+                manifest = self._manifest(row["id"])
+                result.append({"id": manifest["provider_id"], "name": manifest["name"],
+                               "version": manifest["version"], "profile_count": manifest["profile_count"]})
+            return result
+        except (OSError, ValueError, KeyError, TypeError, ProviderLibraryError):
+            raise ProviderLibraryError("collection_unavailable_or_changed") from None
+
     def profile(self, provider, relative_path, *, expected_version):
         manifest = self._manifest(provider)
         if manifest["version"] != expected_version:

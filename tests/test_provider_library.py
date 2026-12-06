@@ -75,6 +75,37 @@ def test_generic_collection_exact_bytes_version_and_provenance(tmp_path):
         library.profile("sample", "openvpn/Location/endpoint.ovpn", expected_version="other")
 
 
+def test_catalogue_returns_detached_metadata_only_and_detects_changed_manifest(tmp_path):
+    collection(tmp_path)
+    library = ProviderLibrary(tmp_path)
+    expected = [{"id": "sample", "name": "Synthetic provider",
+                 "version": "2026.12.06.1", "profile_count": 1}]
+    assert library.catalogue() == expected
+    projection = library.catalogue()
+    projection[0]["name"] = "client edit"
+    assert library.catalogue() == expected
+    with (tmp_path / "sample/manifest.json").open("ab") as stream:
+        stream.write(b"\n")
+    with pytest.raises(ProviderLibraryError, match="collection_unavailable_or_changed"):
+        library.catalogue()
+
+
+def test_shipped_catalogue_is_explicitly_empty():
+    assert ProviderLibrary().catalogue() == []
+
+
+@pytest.mark.parametrize("providers", [[None], [{"id": "../sample"}],
+                                     [{"id": "sample", "manifest_sha256": "wrong"}]])
+def test_catalogue_rejects_malformed_or_untrusted_rows(tmp_path, providers):
+    collection(tmp_path)
+    path = tmp_path / "index.json"
+    value = json.loads(path.read_text())
+    value["providers"] = providers
+    path.write_text(json.dumps(value))
+    with pytest.raises(ProviderLibraryError, match="collection_unavailable_or_changed"):
+        ProviderLibrary(tmp_path).catalogue()
+
+
 @pytest.mark.parametrize("addition", [
     b"auth-user-pass /private/passwords\n", b"<key>\nPRIVATE KEY\n</key>\n",
     b"up /private/command\n", b"plugin /private/library\n",

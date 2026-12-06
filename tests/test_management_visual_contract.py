@@ -190,6 +190,22 @@ def test_settings_is_a_real_named_dialog_without_replacing_primary_modes():
     assert 'Automatic provider-specific retrieval is not available yet' in (STATIC / "index.html").read_text()
 
 
+def test_provider_setup_is_named_gated_and_explicit_about_synthetic_scope():
+    doc = document()
+    assert doc.ids["provider-select"][0] == "select"
+    assert "disabled" in doc.ids["provider-credential-fields"][1]
+    assert doc.ids["provider-password"][1]["type"] == "password"
+    assert doc.ids["provider-password"][1]["autocomplete"] == "off"
+    for identity in ("provider-test", "provider-complete"):
+        assert "disabled" in doc.ids[identity][1]
+    script = (STATIC / "app.js").read_text()
+    assert 'api("/api/provider-setup"' in script
+    assert 'row.can_complete !== true' in script and 'row.can_test !== true' in script
+    assert 'Simulation only: no real VPN login' in script
+    assert 'view !== providerViewEpoch' in script
+    assert '$("provider-credentials-form").reset()' in script
+
+
 def test_draft_membership_is_explicit_and_not_derived_from_filtered_dom():
     script = (STATIC / "app.js").read_text(encoding="utf-8")
     assert "selected: new Set(service ? (service.endpoint_ids || []) : [])" in script

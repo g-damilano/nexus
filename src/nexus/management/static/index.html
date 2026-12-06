@@ -221,6 +221,25 @@
     <p id="settings-help" class="nx-muted">Manage VPN provider connection files and saved service credentials. These are separate from your Nexus administrator password.</p>
     <section class="nx-stack" aria-labelledby="settings-provider-title">
       <h3 id="settings-provider-title">VPN provider setup</h3>
+      <p id="provider-scope" class="nx-note" role="status">Loading provider setup availability…</p>
+      <div class="nx-field"><label for="provider-select">Provider</label><select id="provider-select" class="nx-input" disabled><option value="">No provider selected</option></select></div>
+      <div class="nx-row"><button id="provider-refresh" class="nx-btn nx-btn-quiet" type="button">Refresh provider setup</button></div>
+      <section id="provider-setup-panel" class="nx-stack" hidden aria-labelledby="provider-setup-title">
+        <h4 id="provider-setup-title">Provider setup</h4>
+        <p id="provider-library-version" class="nx-muted"></p>
+        <p id="provider-phase" class="nx-note" role="status" aria-live="polite"></p>
+        <form id="provider-credentials-form" class="nx-stack">
+          <fieldset id="provider-credential-fields" class="nx-stack" disabled>
+            <legend>1 · Provider service credentials</legend>
+            <div class="nx-field"><label for="provider-username">Service username</label><input id="provider-username" class="nx-input" autocomplete="off" maxlength="1024" required></div>
+            <div class="nx-field"><label for="provider-password">Service password</label><input id="provider-password" class="nx-input" type="password" autocomplete="off" maxlength="1024" required></div>
+            <button id="provider-stage" class="nx-btn" type="submit">Stage credentials for the sample test</button>
+          </fieldset>
+        </form>
+        <p class="nx-muted">Draft credentials are encrypted for this setup session only. Persistent provider accounts and downloads are not connected in this build. HTTP does not encrypt credentials in transit.</p>
+        <div class="nx-row"><button id="provider-test" class="nx-btn nx-btn-primary" type="button" disabled>2 · Test one sample connection</button><button id="provider-complete" class="nx-btn" type="button" disabled>3 · Continue setup</button><button id="provider-cancel" class="nx-btn nx-btn-quiet" type="button" disabled>Cancel provider setup</button></div>
+      </section>
+      <p id="provider-result" class="nx-note" role="status" aria-live="polite" hidden></p>
       <p>Use your provider's VPN/service credentials, which may differ from its website login. Saved credentials are encrypted for this installation and reused for the profiles you select.</p>
       <div class="nx-row"><button id="settings-import" class="nx-btn nx-btn-primary" type="button">Import provider files</button><button id="settings-accounts" class="nx-btn" type="button">Manage service credentials</button></div>
       <p class="nx-muted">Current setup uses provider-supplied files. Automatic provider-specific retrieval is not available yet. Importing or saving credentials does not start or verify a VPN.</p>

@@ -1,5 +1,9 @@
 # Versioned provider connection libraries — active implementation
 
+**Next implemented slice:** [provider-specific Settings state machine](provider-setup-state-v1.md)
+adds protected API/UI gates and actual synthetic browser replay. It does not
+implement real verification, persistent provider accounts or downloads/updates.
+
 **Current publication boundary:** only owned generic tooling/reader, synthetic
 fixtures and this redacted receipt may be checkpointed. The copied PIA collection
 is retained privately and is NOT included in the repository or approved for

@@ -6,10 +6,14 @@ PIA first; curated GitHub provider collections, generic OpenVPN import, independ
 data-library versions/downloads/updates. Each provider has separate credentials
 and status; multiple providers coexist. Test one sample login before full setup.
 PIA collection is retained privately; redistribution basis is unresolved, and35
-legacy CRLs fail the stricter data check. Owned generic safety fixes are in
-progress with a deliberately empty packaged catalogue, not available PIA setup.
-Current sample/UI/download/update/release and permission/package holds remain
-explicit. ND-02 has only an unchanged49-test baseline; no new ND-02 implementation.
+legacy CRLs fail the stricter data check. Owned library safety fixes were published
+at69b1cec1 with an empty packaged catalogue. [Provider-specific Settings/API
+states](provider-setup-state-v1.md) now pass311 combined tests, separate55-case
+catalogue replay and17 actual headless synthetic DOM checks. Default verifier is
+unavailable; continuation is simulation only. Durable accounts, retrieval,
+real verification, full setup and updates remain implementation obligations;
+permission/package/installed/human/live holds remain explicit. ND-02 has only an
+unchanged49-test baseline; no new ND-02 implementation.
 
 **ND-01 profile/authority contract:** [reconciled local Docker/native server
 ownership, access and routing matrix](deployment-profiles-v1.md) plus pure
@@ -34,8 +38,8 @@ interface**, not the temporary desktop prompt.
 Browser-first creation/confirmation and a genuine Settings dialog are now
 implemented and isolated-headless qualified;172 affected tests pass/1 skip.
 Settings reuses manual provider-file import/encrypted endpoint accounts and
-preserves Control/Service status. Automatic provider retrieval awaits reliable
-provider identity; no vendor assumed. New source is not deployed: preserve the
+preserves Control/Service status. PIA is identified; automatic retrieval awaits
+qualified data/permission/downloader integration. New source is not deployed: preserve the
 current administrator/sessions, no reset. See the follow-up evidence in the same
 receipt; complete installed/accessibility/human/live gates remain open.
 

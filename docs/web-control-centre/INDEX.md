@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**Provider setup state machine:** [Settings/API gates and exact evidence](provider-setup-state-v1.md).
+311 combined tests pass; separate55-case catalogue replay and17 actual headless
+synthetic DOM checks pass. Separate credentials/status/library version by provider,
+sample-success-before-continuation, protected sessions and no live adapter.
+The shipped catalogue remains empty; durable accounts/downloads/live setup are
+not delivered. Preserved browser stops and explicit holds are in the receipt.
+
 **Provider libraries / Settings:** [current author contract, PIA source recovery,
 versioned standard-format library and retained holds](provider-libraries-v1.md).
 Multiple provider-specific accounts; sample-login gate before full setup; versioned
@@ -23,8 +30,9 @@ actual installed password login/restart/revocation and direct LAN checks pass.
 Web-interface first-run creation/confirmation and visible Settings implemented;
 172 source tests pass/1 skip and actual isolated headless fresh-owner/password/
 Remember/restart/Settings task replay passes. Existing installed administrator
-preserved; no new deployment. Automatic provider retrieval still needs identified
-vendor; manual file import/encrypted account tasks are real, not an automatic connector.
+preserved; no new deployment. PIA is identified; automatic retrieval still needs
+qualified data/permission/downloader integration. Manual file import/encrypted
+account tasks are real, not an automatic connector.
 
 **AUTH-ROLES requirements clarification:**
 [Admin/User scope and authorised in-interface elevation](DEPLOYMENT-SPECIFICATION.md#admin-and-user-roles--scope-clarification-2026-12-06).

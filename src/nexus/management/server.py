@@ -28,6 +28,8 @@ from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
 from .history_recovery import HistoryRecovery
 from .events import EventRequestError, ManagementEvents, safe_service
+from .provider_setup import ProviderSetup, ProviderSetupError
+from nexus.providers.library import ProviderLibrary, ProviderLibraryError
 
 
 COOKIE = "nexus_management_session"
@@ -220,8 +222,9 @@ class Management:
 
 
 def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
-               runtime_log_source=None, runtime_log_backend=None,
-               insecure_lan_address=None, insecure_lan_network=None) -> web.Application:
+                runtime_log_source=None, runtime_log_backend=None,
+                insecure_lan_address=None, insecure_lan_network=None,
+                provider_setup_factory=None) -> web.Application:
     """Build management for the exact 127.0.0.1:port origin; CLI binds loopback.
 
     Loopback remains default. An explicit insecure LAN scope permits plaintext
@@ -247,6 +250,11 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         owned_source = RuntimeLogSource()
         runtime_log_source = owned_source
     manager = Management(state, port, control_factory, runtime_log_source=runtime_log_source)
+    manager.provider_setup = (
+        ProviderSetup(ProviderLibrary(), manager.accounts) if provider_setup_factory is None
+        else provider_setup_factory(manager.accounts))
+    if type(manager.provider_setup) is not ProviderSetup or manager.provider_setup.accounts is not manager.accounts:
+        raise ValueError("Provider setup must use the canonical account authority.")
 
     @web.middleware
     async def protect(request: web.Request, handler):
@@ -317,6 +325,11 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 {**exc.details, "error": exc.reason, "reason": exc.reason},
                 status=exc.status,
             )
+        except ProviderSetupError as exc:
+            response = web.json_response({"error": exc.reason, "reason": exc.reason}, status=exc.status)
+        except ProviderLibraryError:
+            response = web.json_response({"error": "Provider library unavailable.",
+                                         "reason": "provider_library_unavailable"}, status=503)
         except IdentityConflict as exc:
             response = web.json_response({"error": str(exc), "reason": "service_identity_changed"}, status=409)
         except RevisionConflict as exc:
@@ -470,6 +483,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             manager.admin = store
             store._commit_password(record, create_only=True)
             manager.sessions.clear()
+            manager.provider_setup.cancel_owner("", others=True)
             if hasattr(manager, "history_recovery"):
                 manager.history_recovery.cancel()
             raw, csrf = store.issue(remember)
@@ -494,6 +508,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
 
     async def logout(request):
         raw = request.headers.get(SESSION_HEADER, "")
+        manager.provider_setup.cancel_owner(hashlib.sha256(raw.encode()).hexdigest())
         if manager.admin is not None:
             manager.admin.revoke(raw)
         else:
@@ -506,7 +521,46 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         if manager.admin is None:
             raise web.HTTPBadRequest(text="Administrator password access is not configured.")
         revoked = manager.admin.revoke(request.headers.get(SESSION_HEADER, ""), others=True)
+        manager.provider_setup.cancel_owner(
+            hashlib.sha256(request.headers.get(SESSION_HEADER, "").encode()).hexdigest(), others=True)
         return web.json_response({"revoked": revoked})
+
+    async def provider_setup(request):
+        owner = hashlib.sha256(request.headers.get(SESSION_HEADER, "").encode()).hexdigest()
+        if request.method == "GET":
+            return web.json_response(manager.provider_setup.snapshot(owner))
+        body = await _json(request, strict_constants=True)
+        operation = body.get("operation")
+        fields = {"operation", "provider_id", "expected_revision"}
+        if operation == "credentials":
+            fields |= {"username", "password"}
+        elif operation == "sample":
+            fields |= {"consent"}
+        elif operation not in {"complete", "cancel"}:
+            raise ProviderSetupError("invalid_provider_operation", 400)
+        if set(body) != fields:
+            raise ProviderSetupError("invalid_provider_fields", 400)
+        caller = asyncio.current_task()
+        def authorized():
+            fresh = manager.session(request)
+            transport = request.transport
+            return bool(fresh and hmac.compare_digest(request.headers.get("X-Nexus-CSRF", ""), fresh[1])
+                        and not caller.cancelling() and transport is not None
+                        and transport.is_closing() is not True)
+        if not authorized():
+            raise ProviderSetupError("provider_authorization_ended", 401)
+        args = (owner, body["provider_id"], body["expected_revision"])
+        if operation == "credentials":
+            result = manager.provider_setup.stage(*args, body["username"], body["password"])
+        elif operation == "sample":
+            result = await manager.provider_setup.verify(*args, consent=body["consent"], authorized=authorized)
+        elif operation == "complete":
+            result = manager.provider_setup.complete(*args, authorized=authorized)
+        else:
+            result = manager.provider_setup.cancel(*args)
+        if not authorized():
+            raise ProviderSetupError("provider_authorization_ended", 401)
+        return web.json_response(result)
 
     async def inventory(request):
         return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
@@ -848,6 +902,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_get("/api/configuration", configuration)
     app.router.add_get("/api/accounts", accounts)
     app.router.add_put("/api/accounts", save_accounts)
+    app.router.add_get("/api/provider-setup", provider_setup)
+    app.router.add_post("/api/provider-setup", provider_setup)
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/runtime-logs", runtime_logs)
     app.router.add_get("/api/runtime-logs/export", runtime_logs)

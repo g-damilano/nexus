@@ -1,0 +1,58 @@
+{
+  "base": "69b1cec123c3e75c275ad788cee4259834e06faa",
+  "python": "3.12.10",
+  "dependencies": {
+    "aiohttp": "3.14.5",
+    "cryptography": "51.0.0",
+    "pytest": "9.2.0",
+    "pytest-asyncio": "1.5.0"
+  },
+  "production_sha256": {
+    "src/nexus/management/provider_setup.py": "9f63d75f48babb68109c333052f5819e2643ac191bc077f2bac381c370f621de",
+    "src/nexus/management/server.py": "6e956ac8fcf5db1425c37f874f1b6af15e19f92be2fd1fb24a2652363e0d915f",
+    "src/nexus/management/static/app.js": "53762619ed047138d637a31f04fa0727c2b48fe784a0ca0bf02a28c2608ccf9e",
+    "src/nexus/management/static/index.html": "4c8f25f74ffdf6f7bf643108c688ed0d3131236c43c0bc0382db3567c8c74dce",
+    "src/nexus/providers/library.py": "f218c2e5529c6b3282c13ab1464b306f08b11396dc4f5ded9dd7a4eec658983a"
+  },
+  "mirrors_equal": true,
+  "browser_candidate_equal": true,
+  "runs": [
+    {
+      "id": "baseline",
+      "passed": 182,
+      "seconds": 28.72,
+      "exit": 0,
+      "offline_blocks": []
+    },
+    {
+      "id": "state-first",
+      "passed": 73,
+      "seconds": 19.34,
+      "exit": 0,
+      "offline_blocks": []
+    },
+    {
+      "id": "state-combined",
+      "passed": 311,
+      "seconds": 29.16,
+      "exit": 0,
+      "offline_blocks": []
+    },
+    {
+      "id": "catalogue-final",
+      "passed": 55,
+      "seconds": 4.0,
+      "exit": 0,
+      "offline_blocks": []
+    }
+  ],
+  "browser_final": "PASS_SCOPED_SYNTHETIC_DOM",
+  "browser_atoms": 17,
+  "prior_browser_stops_retained": [
+    1,
+    2
+  ],
+  "real_vpn_verified": false,
+  "durable_provider_accounts": false,
+  "deployed": false
+}

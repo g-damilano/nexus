@@ -35,14 +35,15 @@ class StubControl:
 
 class Requests:
     """Stream real bytes through aiohttp Request.read/json and app middleware."""
-    def __init__(self, state, factory=None):
+    def __init__(self, state, factory=None, *, provider_setup_factory=None):
         self.control = None
 
         def capture(store, profiles_path):
             self.control = StubControl(store, profiles_path)
             return self.control
 
-        self.app = create_app(state, control_factory=factory or capture)
+        self.app = create_app(state, control_factory=factory or capture,
+                              provider_setup_factory=provider_setup_factory)
         self.app.freeze()
         self.session = ""
         self.csrf = ""
