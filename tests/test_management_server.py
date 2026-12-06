@@ -59,7 +59,9 @@ def test_minimal_public_health_and_shell_protected_apis(tmp_path):
         shell = await browser.request("GET", "/", origin=None)
         assert shell.status == 200
         assert "No services configured" not in shell.text  # dynamic, real API only
-        assert "Protected local access" in shell.text
+        assert "Sign in to Nexus" in shell.text
+        assert "Loading sign-in options" in shell.text
+        assert "Restart management" not in shell.text  # Mode-specific guidance is discovered, not assumed.
         assert state.key_path.read_text().strip() not in shell.text
         for path in ("/api/inventory", "/api/configuration", "/api/session", "/api/status"):
             assert (await browser.request("GET", path)).status == 401

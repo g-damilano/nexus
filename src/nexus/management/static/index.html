@@ -23,18 +23,19 @@
   <main id="main" class="nx-shell nx-stack">
     <p id="message" class="nx-note" role="status" aria-live="polite" hidden></p>
     <section id="login" class="nx-panel nx-form nx-stack" aria-labelledby="login-title">
-      <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-lock"></use></svg><h1 id="login-title">Protected local access</h1></div>
+      <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-lock"></use></svg><h1 id="login-title">Sign in to Nexus</h1></div>
       <p>Configure your services without starting VPN routing.</p>
-      <p class="nx-muted">Copy the one-time token from the private bootstrap-token file shown by your launcher. It expires after 15 minutes. Never place it in the address bar.</p>
+      <p id="login-guidance" class="nx-muted">Loading sign-in options…</p>
       <form id="login-form" class="nx-stack">
-        <div class="nx-field"><label for="token">Local login token</label><input class="nx-input" id="token" type="password" autocomplete="off" required maxlength="256" aria-describedby="login-help"></div>
-        <div><button class="nx-btn nx-btn-primary" id="sign-in" type="submit">Sign in</button></div>
+        <div class="nx-field"><label id="login-secret-label" for="token">Password or access code</label><input class="nx-input" id="token" type="password" autocomplete="off" required maxlength="256" aria-describedby="login-help"></div>
+        <label id="remember-choice" class="nx-check" hidden><input id="remember-device" type="checkbox">Remember this device for 30 days</label>
+        <div><button class="nx-btn nx-btn-primary" id="sign-in" type="submit" disabled>Sign in</button></div>
       </form>
-      <p id="login-help" class="nx-muted">Expired or used token? Restart management to issue a new one. Browser sessions end on restart or after eight hours.</p>
+      <p id="login-help" class="nx-muted">Wait for sign-in options to load.</p>
     </section>
     <div id="workspace" class="nx-stack" hidden>
       <div class="nx-row nx-between">
-        <div class="nx-row"><button class="nx-btn nx-btn-quiet" id="refresh" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-refresh"></use></svg>Refresh evidence</button><button class="nx-btn nx-btn-quiet" id="logout" type="button">Sign out</button></div>
+        <div class="nx-row"><button class="nx-btn nx-btn-quiet" id="refresh" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-refresh"></use></svg>Refresh evidence</button><button class="nx-btn nx-btn-quiet" id="logout" type="button">Sign out</button><button class="nx-btn nx-btn-quiet" id="revoke-sessions" type="button" hidden>Sign out other devices</button></div>
       </div>
       <div id="draft-context" class="nx-note nx-row nx-between" hidden>
         <p id="draft-summary" aria-live="polite"></p>

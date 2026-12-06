@@ -17,6 +17,7 @@ from aiohttp import web
 from nexus.utilities.profile_inventory import ProfileInventory
 from nexus.utilities.vpn_registry import VPNRegistry
 from .bootstrap import BootstrapState, insecure_lan_scope
+from .admin_auth import AdminAuthentication
 from .accounts import AccountStore
 from .configuration import ConfigurationError, ConfigurationStore, RevisionConflict, IdentityConflict, IDENTITY_PROTOCOL
 from .profile_library import (
@@ -72,6 +73,11 @@ class Management:
         except Exception:
             self.diagnostics.storage_state = "unavailable"
         self.sessions: dict[str, tuple[float, str]] = {}
+        admin = AdminAuthentication(state.directory)
+        self.admin = admin if admin.configured else None
+        if self.admin is not None:
+            self.admin.load()
+        self.password_checks = asyncio.Semaphore(2)
         self.login_failures = 0
         self.login_blocked_until = 0.0
         self.events = ManagementEvents()
@@ -129,6 +135,8 @@ class Management:
         # Cookies are shared across ports on a loopback host. Accept an explicit
         # header only; the browser keeps this capability in origin-scoped storage.
         token = request.headers.get(SESSION_HEADER, "")
+        if self.admin is not None:
+            return self.admin.session(token)
         digest = hashlib.sha256(token.encode()).hexdigest()
         session = self.sessions.get(digest)
         if session and session[0] > time.time():
@@ -272,7 +280,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
                 raise web.HTTPForbidden(text="Cross-site access is not permitted.")
             public = (
-                request.path in {"/", "/health", "/api/login"}
+                request.path in {"/", "/health", "/api/login", "/api/auth"}
                 or request.path.removeprefix("/") in ASSETS
             )
             session = manager.session(request)
@@ -351,6 +359,41 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         if time.time() < manager.login_blocked_until:
             raise web.HTTPTooManyRequests(text="Wait one minute before trying local login again.")
         body = await _json(request)
+        if manager.admin is not None:
+            password = body.get("password")
+            remember = body.get("remember", False)
+            if type(remember) is not bool:
+                raise web.HTTPBadRequest(text="Remember this device must be true or false.")
+            valid_shape = (isinstance(password, str) and 8 <= len(password) <= 256
+                           and not any(character in password for character in "\r\n\0"))
+            if valid_shape:
+                try:
+                    valid_shape = len(password.encode("utf-8")) <= 1024
+                except UnicodeError:
+                    valid_shape = False
+            if manager.password_checks.locked():
+                raise web.HTTPTooManyRequests(text="Sign-in is busy. Try again shortly.")
+            valid = False
+            if valid_shape:
+                await manager.password_checks.acquire()
+                job = asyncio.create_task(asyncio.to_thread(manager.admin.verify, password))
+                def finished(task):
+                    # Cancelling a client cannot cancel an already-running scrypt.
+                    # Keep its admission charged until that actual worker finishes.
+                    manager.password_checks.release()
+                    if not task.cancelled():
+                        task.exception()
+                job.add_done_callback(finished)
+                valid = await asyncio.shield(job)
+            if not valid:
+                manager.login_failures += 1
+                if manager.login_failures >= 5:
+                    manager.login_blocked_until = time.time() + 60
+                    manager.login_failures = 0
+                raise web.HTTPUnauthorized(text="Incorrect administrator password.")
+            manager.login_failures = 0
+            raw, csrf = manager.admin.issue(remember)
+            return web.json_response({"authenticated": True, "csrf": csrf, "session": raw})
         token = body.get("token")
         if not isinstance(token, str) or len(token) > 256:
             token = ""
@@ -373,12 +416,25 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     async def session(request):
         return web.json_response({"authenticated": True, "csrf": manager.session(request)[1]})
 
+    async def auth_mode(request):
+        return web.json_response({"mode": "password" if manager.admin is not None else "bootstrap",
+                                  "remember_days": 30 if manager.admin is not None else 0})
+
     async def logout(request):
         raw = request.headers.get(SESSION_HEADER, "")
-        manager.sessions.pop(hashlib.sha256(raw.encode()).hexdigest(), None)
+        if manager.admin is not None:
+            manager.admin.revoke(raw)
+        else:
+            manager.sessions.pop(hashlib.sha256(raw.encode()).hexdigest(), None)
         if hasattr(manager, "history_recovery"):
             manager.history_recovery.cancel()
         return web.json_response({"authenticated": False})
+
+    async def revoke_other_sessions(request):
+        if manager.admin is None:
+            raise web.HTTPBadRequest(text="Administrator password access is not configured.")
+        revoked = manager.admin.revoke(request.headers.get(SESSION_HEADER, ""), others=True)
+        return web.json_response({"revoked": revoked})
 
     async def inventory(request):
         return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
@@ -709,8 +765,10 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         app.router.add_get(f"/{name}", asset)
     app.router.add_get("/health", health)
     app.router.add_post("/api/login", login)
+    app.router.add_get("/api/auth", auth_mode)
     app.router.add_get("/api/session", session)
     app.router.add_post("/api/logout", logout)
+    app.router.add_post("/api/sessions/revoke-others", revoke_other_sessions)
     app.router.add_get("/api/inventory", inventory)
     app.router.add_post("/api/profiles", upload_profile)
     app.router.add_post("/api/profiles/batch", upload_profile_batch)

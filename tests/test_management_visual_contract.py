@@ -126,7 +126,15 @@ def test_client_source_auth_status_and_only_canonical_operation_endpoints():
     assert '"X-Nexus-Session": session' in script
     assert '"X-Nexus-CSRF": csrf' in script
     assert 'credentials: "omit"' in script
-    assert 'sessionStorage.setItem("nexus.management.session", session)' in script
+    # Ordinary/legacy sign-in stays tab-scoped; persistence requires an explicit
+    # choice in configured password mode, not unconditional localStorage.
+    assert 'const remember = adminPasswordMode && $("remember-device").checked;' in script
+    assert '(remember ? localStorage : sessionStorage)' in script
+    assert '.setItem("nexus.management.session", session)' in script
+    assert 'sessionStorage.removeItem("nexus.management.session")' in script
+    assert 'localStorage.removeItem("nexus.management.session")' in script
+    tag, attrs = document().ids["remember-device"]
+    assert tag == "input" and attrs["type"] == "checkbox" and "checked" not in attrs
     assert 'localStorage.setItem("nexus.management.advanced"' in script
     assert 'api("/api/status")' in script
     assert "statusProjection.services" in script

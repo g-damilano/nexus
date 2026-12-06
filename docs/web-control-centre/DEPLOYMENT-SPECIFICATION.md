@@ -55,6 +55,21 @@ Local desktop opens the actual management URL after a successful health check. H
 
 ### Everyday authentication — scope clarification (2026-12-06)
 
+Current delivery priority (latest author clarification, 2026-12-06): **admin
+password access only until the first functional-interface testing**. Set the
+administrator password once; normal browser sign-in includes explicit Remember
+this device, sessions survive management restarts, logout and session revocation
+are available, and local administrator recovery is exceptional rather than routine
+SSH/token retrieval. No expiring bootstrap token in this instance's everyday
+password login. Choose the real password privately, never through chat, argv,
+environment variables or public logs.
+
+Defer Google/Apple sign-in, User roles and admin elevation, personalised routing,
+2FA and HTTPS implementation until after that first functional-interface testing.
+Their recorded future scope below remains, but is not a dependency of this
+single-admin testing milestone. This does not remove authentication or revoke the
+explicit trusted-LAN HTTP exception.
+
 Authentication clarification (author, 2026-12-06): **two-factor authentication
 (2FA) is optional and a later feature**. Do not require 2FA enrollment for initial
 setup, normal password login or LAN access, or make its implementation a dependency
@@ -80,6 +95,41 @@ or password belongs in frontend assets or logs. Application-level 2FA stays
 optional/deferred; provider-controlled security challenges are not controlled by
 Nexus. HTTPS/callback architecture and offline/provider-outage behavior remain
 open design dependencies, not authorization to expose this server to the internet.
+
+### Admin and User roles — scope clarification (2026-12-06)
+
+Author requirement: two application access types, **Admin** and **User**.
+Implementation is deferred until after the first functional-interface testing;
+only administrator password access is in the current delivery slice.
+These are authorization roles, separate from Google/Apple or local sign-in
+methods; a provider account must not determine administrative authority by itself.
+
+- **Admin:** manages Nexus overall, including system configuration, shared
+  services/routing policies and user administration.
+- **User:** access is limited to that user's own personalisation, including the
+  proposed dynamic personalised routing. No access to another user's personal
+  settings or overall administrative controls. Personal routing remains within
+  administrator-defined policy and preserves exact endpoint membership,
+  shared-tunnel ownership and existing runtime safety requirements.
+- **In-interface elevation:** a user can enter an administrative elevation flow
+  without leaving the application. Elevation requires authorization as an
+  administrator, not self-promotion by selecting an Admin view. Administrator
+  authentication/approval, elevation duration and return-to-User behavior remain
+  to be designed. Make the effective role explicit; the UI alone must never
+  confer authority. Optional later 2FA must not become an implicit requirement.
+
+Before implementation acceptance, qualify server-side role enforcement on every
+applicable read/write/control boundary, per-user storage and routing isolation,
+denied cross-user/global access, authorized and denied elevation, session
+revocation and explicit return to normal scope. Do not trust a client-supplied
+role or user ID as authority. Resolve administrative support access to personal
+settings explicitly rather than silently granting it through an implementation
+shortcut.
+
+This is a product-scope clarification, not implemented multi-user authentication,
+personalised routing or elevation. The currently installed bootstrap session has
+not acquired new roles, and no live host, credentials or runtime behavior changes
+are authorized or claimed by this documentation increment.
 
 ### Optional LAN HTTPS — scoped, deployment deferred (2026-12-06)
 

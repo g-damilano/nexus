@@ -1,8 +1,9 @@
 """Local management bootstrap. Never constructs or starts the routing runtime.
 
-Each start issues a short-lived, single-use local login token. Browser sessions
-are memory-only and end on restart. The encryption key is private instance state,
-not a browser credential or an environment-wide default.
+Unconfigured instances issue a short-lived local bootstrap token. Configured
+administrator passwords and device sessions persist across management restarts.
+The encryption key is private instance state, not a browser credential or an
+environment-wide default.
 """
 from __future__ import annotations
 
@@ -179,7 +180,8 @@ class BootstrapState:
         return True
 
 
-def prepare_state(directory: Path | str, *, token_lifetime: int = 900) -> BootstrapState:
+def prepare_state(directory: Path | str, *, token_lifetime: int = 900,
+                  admin_recovery: bool = False) -> BootstrapState:
     """Initialize empty storage, preserving identity, key and existing configuration.
 
     Must be called once per management process, not once per request. Existing
@@ -218,6 +220,12 @@ def prepare_state(directory: Path | str, *, token_lifetime: int = 900) -> Bootst
         )
     state.profiles_path.mkdir(mode=0o700, exist_ok=True)
     _private_permissions(state.profiles_path, directory=True)
+    from .admin_auth import AdminAuthentication
+    admin = AdminAuthentication(state.directory)
+    if admin.configured:
+        if not admin_recovery:
+            admin.load()  # Missing/corrupt password state never falls back to tokens.
+        return state
     token = secrets.token_urlsafe(32)
     private_write(state.token_path, (token + "\n").encode())
     private_write(state.auth_path, json.dumps({
@@ -298,8 +306,12 @@ def main(argv: list[str] | None = None) -> int:
                 if lan_address:
                     print(f"WARNING: plaintext LAN management: http://{lan_address}:{args.port}/")
                     print(f"Allowed LAN clients: {lan_network}. Login/session/credentials are not encrypted in transit.")
-                print(f"Copy the one-time login token from: {state.token_path}")
-                print("Token expires in 15 minutes. Restart management to issue a new token. No VPN is started.")
+                from .admin_auth import AdminAuthentication
+                if AdminAuthentication(state.directory).configured:
+                    print("Administrator password sign-in. Sessions survive management restarts. No VPN is started.")
+                else:
+                    print(f"Copy the one-time login token from: {state.token_path}")
+                    print("Token expires in 15 minutes. Restart management to issue a new token. No VPN is started.")
             web.run_app(app, host=(["127.0.0.1", lan_address] if lan_address else "127.0.0.1"),
                         port=args.port, access_log=None, print=ready)
     except BootstrapError as exc:

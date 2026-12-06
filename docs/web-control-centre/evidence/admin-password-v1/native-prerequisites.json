@@ -1,0 +1,13 @@
+{
+  "outcome": "PASS_NATIVE_ADMIN_PASSWORD_PREREQUISITES",
+  "package_files_exact": 96,
+  "isolated_launchers": 2,
+  "native_request_cases": 4,
+  "password_hash_and_verify": true,
+  "no_bootstrap_reissue": true,
+  "session_restart_and_revocation": true,
+  "canonical_service_changes": 0,
+  "create_only_cli_rejects_existing_administrator": true,
+  "canonical_state_changes": 0,
+  "vpn_actions": 0
+}

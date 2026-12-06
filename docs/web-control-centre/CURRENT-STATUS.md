@@ -1,5 +1,21 @@
 # Nexus — current development status
 
+ADMIN-FIRST latest author priority: **administrator password access only for the
+first functional-interface testing**. Set once, normal password sign-in,
+Remember this device, sessions across management restarts, logout/revocation and
+exceptional local recovery. Google/Apple, User roles/elevation, personalised
+routing, 2FA and HTTPS implementation all deferred beyond this milestone.
+[Password candidate](admin-password-v1.md):143 scoped passes/1 skip, frozen actual
+headless DOM password/Remember/logout/restart replay and native96-file prerequisite
+checks pass. Private real-password confirmation/installed transition is pending;
+no installed password-mode claim yet.
+
+AUTH-ROLES author requirement: **Admin** manages Nexus overall; **User** is limited
+to their own personalisation, including proposed dynamic personalised routing.
+Provide in-interface admin-authorised elevation, not self-promotion. Backend
+role/per-user isolation and routing-policy boundaries require implementation and
+acceptance; sign-in providers are separate from roles. No installed behavior change.
+
 AUTH-SCOPE author clarification: **2FA is optional and deferred to a later feature**.
 It must not gate initial setup, normal password login, LAN access or remediation
 of the current bootstrap-token burden. **Google/Apple sign-in is the preferred

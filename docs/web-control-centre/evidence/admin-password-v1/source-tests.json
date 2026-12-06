@@ -1,0 +1,17 @@
+{
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_admin_password_auth.py tests/test_management_server.py tests/test_management_bootstrap.py tests/test_management_lan_http.py tests/test_management_security_review.py tests/test_management_entry_boundary.py tests/test_linux_server_package.py tests/test_creation_firstaccess_trial.py",
+  "packaged_imports": "src/nexus",
+  "passed": 143,
+  "skipped": 1,
+  "seconds": 5.94,
+  "offline_guard_blocked_events": [],
+  "separate_visual_workspace_harness_contracts": {
+    "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_visual_contract.py tests/test_management_workspace.py tests/test_management_browser_smoke.py tests/test_management_control_browser.py",
+    "passed": 108,
+    "seconds": 0.51,
+    "offline_guard_blocked_events": [],
+    "retained_initial_result": {"failed": 1, "passed": 107, "seconds": 0.61}
+  },
+  "warnings_retained": ["pytest-asyncio fixture loop scope unset", "aiohttp NotAppKeyWarning"],
+  "scope": "Scoped source/API regressions, not installed user-password acceptance."
+}

@@ -1,6 +1,7 @@
 "use strict";
 let csrf = "";
-let session = sessionStorage.getItem("nexus.management.session") || "";
+let session = sessionStorage.getItem("nexus.management.session") || localStorage.getItem("nexus.management.session") || "";
+let adminPasswordMode = false;
 let snapshot = null;
 let endpoints = [];
 let accountProjection = null;
@@ -78,7 +79,9 @@ function message(text, error = false) {
 }
 function signedOut(reason = "expired") {
   authorizationNotice = reason === "logout"
-    ? "Signed out. Local drafts and temporary inputs were cleared. Nothing will be replayed. Restart management to issue a new local one-time token."
+    ? (adminPasswordMode
+      ? "Signed out. Local drafts and temporary inputs were cleared. Sign in again with your administrator password."
+      : "Signed out. Local drafts and temporary inputs were cleared. Nothing will be replayed. Restart management to issue a new local one-time token.")
     : "Local authorization ended. Local service drafts and temporary inputs were cleared. Drafts are not retained across sign-in because operator and instance continuity cannot be proved. No operation will be replayed. Sign in again to start a new draft.";
   clearDraft();
   libraryTask = "overview";
@@ -126,6 +129,7 @@ function signedOut(reason = "expired") {
   $("token").value = "";
   mode = "control";
   sessionStorage.removeItem("nexus.management.session");
+  localStorage.removeItem("nexus.management.session");
   $("import-form").reset();
   $("account-form").reset();
   accountProjection = null;
@@ -1317,6 +1321,8 @@ async function openWorkspace() {
 function setBusy(value) {
   if (value && draft) draft.pendingSelectionFocus = endpointFocusKey();
   busy = value;
+  $("revoke-sessions").disabled = value;
+  $("remember-device").disabled = value;
   for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "history-repair-open", "history-archives-open", "history-task-back", "history-close", "history-capacity-action", "history-return-repair", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
   for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
@@ -2178,16 +2184,21 @@ $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (busy) return;
   const token = $("token").value;
+  const remember = adminPasswordMode && $("remember-device").checked;
   $("token").value = "";
   setBusy(true);
   try {
-    const result = await api("/api/login", "POST", {token});
+    const result = await api("/api/login", "POST", adminPasswordMode
+      ? {password: token, remember} : {token});
     csrf = result.csrf;
     session = result.session;
     authorizationNotice = "";
-    sessionStorage.setItem("nexus.management.session", session);
+    sessionStorage.removeItem("nexus.management.session");
+    localStorage.removeItem("nexus.management.session");
+    (remember ? localStorage : sessionStorage)
+      .setItem("nexus.management.session", session);
     await openWorkspace();
-    message("Signed in locally. No runtime action was sent. Service availability remains unknown.");
+    message("Signed in. No runtime action was sent. Service availability remains unknown.");
     $("control-title").focus();
   } catch (error) { message(error.message, true); }
   finally { setBusy(false); }
@@ -2265,10 +2276,39 @@ $("logout").addEventListener("click", async () => {
   } catch (error) { message(error.message, true); }
   finally { setBusy(false); }
 });
+$("revoke-sessions").addEventListener("click", async () => {
+  if (busy || !session || !adminPasswordMode) return;
+  if (!window.confirm("Sign out all other devices? This device will stay signed in.")) return;
+  setBusy(true);
+  try {
+    await api("/api/sessions/revoke-others", "POST", {});
+    message("Other devices have been signed out. This device remains signed in.");
+  } catch (error) { message(error.message, true); }
+  finally { setBusy(false); }
+});
 window.addEventListener("beforeunload", (event) => {
   if (draft && draft.dirty) { event.preventDefault(); event.returnValue = ""; }
 });
-if (session) api("/api/session").then(async (result) => {
-  csrf = result.csrf;
-  await openWorkspace();
+api("/api/auth").then(async (configuration) => {
+  adminPasswordMode = configuration.mode === "password";
+  $("remember-choice").hidden = !adminPasswordMode;
+  $("revoke-sessions").hidden = !adminPasswordMode;
+  $("sign-in").disabled = false;
+  if (adminPasswordMode) {
+    $("login-title").textContent = "Administrator sign in";
+    $("login-secret-label").textContent = "Administrator password";
+    $("token").autocomplete = "current-password";
+    $("login-guidance").textContent = "Sign in to manage Nexus. No SSH or one-time code is needed for normal access.";
+    $("login-help").textContent = "Remembered devices stay signed in for 30 days, including management restarts. HTTP on a trusted LAN does not encrypt your password or session.";
+  } else {
+    $("login-title").textContent = "Protected local access";
+    $("login-secret-label").textContent = "Local login token";
+    $("login-guidance").textContent = "Copy the one-time token from the private bootstrap-token file shown by your launcher. It expires after 15 minutes. Never place it in the address bar.";
+    $("login-help").textContent = "Expired or used token? Restart management to issue a new one. Browser sessions end on restart or after eight hours.";
+  }
+  if (session) {
+    const result = await api("/api/session");
+    csrf = result.csrf;
+    await openWorkspace();
+  }
 }).catch((error) => { message(error.message, true); });

@@ -1,5 +1,18 @@
 # Recoverable development index
 
+**ADMIN-FIRST current delivery priority:**
+[single-admin password access before first functional-interface testing](DEPLOYMENT-SPECIFICATION.md#everyday-authentication--scope-clarification-2026-12-06).
+Password setup once, remembered devices, restart-persistent sessions,
+logout/revocation and exceptional recovery. All other authentication/role/HTTPS
+features deferred. [Password candidate and replay](admin-password-v1.md):143 scoped
+passes/1 skip, actual frozen headless DOM and native prerequisites pass; installed
+real-password provisioning/transition remains pending.
+
+**AUTH-ROLES requirements clarification:**
+[Admin/User scope and authorised in-interface elevation](DEPLOYMENT-SPECIFICATION.md#admin-and-user-roles--scope-clarification-2026-12-06).
+User personalisation is per-user; overall administration remains Admin-only.
+No implemented multi-user roles, personalised routing or elevation claimed.
+
 **AUTH-SCOPE requirements clarification:**
 [Google/Apple preferred sign-in direction; optional later 2FA](DEPLOYMENT-SPECIFICATION.md#everyday-authentication--scope-clarification-2026-12-06).
 Provider identity/HTTPS callback and local fallback design remain open; no login
