@@ -1,0 +1,11 @@
+{
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_linux_server_package.py tests/test_creation_firstaccess_trial.py",
+  "packaged_imports": "src/nexus",
+  "final_source_replay": {
+    "passed": 38,
+    "seconds": 0.69,
+    "offline_guard_blocked_events": []
+  },
+  "warning": "Existing pytest-asyncio asyncio_default_fixture_loop_scope unset deprecation warning.",
+  "scope": "Pure package and browser helper oracle tests; not actual authenticated browser acceptance or full regression."
+}

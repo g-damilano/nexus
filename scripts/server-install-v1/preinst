@@ -8,8 +8,10 @@ case "${1:-}" in
 esac
 [ "$(id -u)" = 0 ] || { echo "Administrator installation is required." >&2; exit 1; }
 . /etc/os-release
-[ "${ID:-}:${VERSION_ID:-}:$(uname -m)" = "debian:12:x86_64" ] ||
-    { echo "This candidate requires Debian 12 amd64." >&2; exit 1; }
+case "${ID:-}:${VERSION_ID:-}:$(uname -m)" in
+    debian:12:x86_64|debian:13:x86_64) ;;
+    *) echo "This candidate requires Debian 12 or 13 amd64." >&2; exit 1 ;;
+esac
 [ -d /run/systemd/system ] && [ -x /usr/bin/systemctl ] ||
     { echo "A running systemd host is required; no installation was started." >&2; exit 1; }
 [ -d /run/systemd/system ] && /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \

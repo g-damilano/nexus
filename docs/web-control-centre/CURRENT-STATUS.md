@@ -1,5 +1,15 @@
 # Nexus — current development status
 
+NATIVE-SERVER [authorized replacement and protected-access HOLD](native-server-install-v1.md):
+verified reversible legacy retirement; actual Debian13 APT/systemd installation
+passes after explicit-directory packaging repair. Nonroot enabled service,
+loopback8766 readiness/401 and exact95 installed files verified;38 old service
+PIDs and stable containers unchanged across61 observed containers.11 preexisting
+unstable records retained separately. SSH tunnel healthy; two real browser
+attempts stop before login submission. Authentication/operator-window HOLD,
+no more automatic retries, no live VPN or release. Historical Docker HOLD intact.
+Unrelated installed-key-custody drafts excluded from this increment.
+
 DIRECT-SERVER [native one-command package candidate and retained HOLD](direct-server-command-v1.md):
 source-free Debian12 amd64 `.deb` producer + first-install systemd adapter,
 offline verified-wheel venv, protected state, override refusal and owned-listener

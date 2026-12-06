@@ -1,0 +1,79 @@
+{
+  "installation-result.json": {
+    "outcome": "PASS_NATIVE_SERVER_INSTALL_AND_WORKLOAD_PRESERVATION",
+    "phase": "complete",
+    "rollback_performed": false,
+    "package_sha256": "6ad8a6bd715f9e1930ab30d3ce721ec2962ee4de0d341e986de8044d475686fd",
+    "management_port": 8766,
+    "live_vpn_actions": 0,
+    "unrelated_stop_requests": 0,
+    "apt_exit": 0,
+    "service_active": true,
+    "service_enabled": true,
+    "service_nonroot": true,
+    "readiness_verified": true,
+    "protected_status": 401,
+    "unrelated_service_pid_changes": 0,
+    "unrelated_stable_container_changes": 0,
+    "preexisting_unstable_containers": 11,
+    "observed_existing_services": 38,
+    "observed_existing_containers": 61
+  },
+  "directory-fix-preflight.json": {
+    "outcome": "PASS_NATIVE_DIRECTORY_REPAIR_CONTINUATION_PREFLIGHT",
+    "directory_records": 10,
+    "payload_regular_files": 5,
+    "directory_order_mode_owner_verified": true,
+    "candidate_specific_files_unowned_and_absent": 5,
+    "old_retired_backup_paths_intact": 9,
+    "preinst_exit": 0,
+    "planned_upgrades": 0,
+    "planned_new_packages": 1,
+    "planned_removals": 0
+  },
+  "installed-source-proof.json": {
+    "outcome": "PASS_INSTALLED_SOURCE_AND_PRIVATE_STATE",
+    "installed_package_files_exact": 95,
+    "retained_wheel_verified": true,
+    "private_state_directories": 2,
+    "private_critical_state_files": 3,
+    "backup_outer_private_and_archive_private": true,
+    "credential_bytes_read_or_exported": false
+  },
+  "installation-result.json.initial-unpack-hold": {
+    "outcome": "HOLD",
+    "apt_exit": 100,
+    "failure": "native_apt_install_not_verified",
+    "rollback_performed": false,
+    "rollback_hold": true
+  },
+  "browser_attempt_1": {
+    "outcome": "HOLD",
+    "login_form_submitted": false,
+    "authenticated_workspace": false,
+    "runtime_actions": 0,
+    "failure_phase": "login-form",
+    "failure": "trial_incomplete_private_details_suppressed"
+  },
+  "browser_attempt_2": {
+    "outcome": "HOLD",
+    "login_form_submitted": false,
+    "authenticated_workspace": false,
+    "runtime_actions": 0,
+    "failure_phase": "login-form",
+    "failure": "trial_incomplete_private_details_suppressed"
+  },
+  "public_browser_probe": {
+    "credential_reads": 0,
+    "login_requests": 0,
+    "navigation_error": null,
+    "application_frame": true,
+    "dom": {
+      "ready": "interactive",
+      "token": true,
+      "form": true
+    },
+    "blocked_foreign_requests": 0
+  },
+  "scope": "Authorized native management-only install; not live VPN, release, rollback or authenticated browser acceptance."
+}

@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+from pathlib import PurePosixPath
 from types import SimpleNamespace
 import tarfile
 import zipfile
@@ -30,9 +31,20 @@ def unpack_deb(raw):
     result = {}
     for name in ("control.tar.gz", "data.tar.gz"):
         with tarfile.open(fileobj=io.BytesIO(gzip.decompress(members[name]))) as archive:
+            entries = archive.getmembers()
+            directories = {
+                item.name.removeprefix("./").rstrip("/")
+                for item in entries if item.isdir()
+            }
+            for item in entries:
+                if item.isfile():
+                    parents = PurePosixPath(item.name.removeprefix("./")).parents
+                    assert all(str(parent) in directories for parent in parents if str(parent) != "."), (
+                        "Debian payload requires explicit parent directory entries"
+                    )
             result[name] = {
                 item.name.removeprefix("./"): (archive.extractfile(item).read(), item.mode)
-                for item in archive.getmembers()
+                for item in entries if item.isfile()
             }
     return result
 
@@ -65,6 +77,10 @@ def test_deb_is_deterministic_and_management_only(tmp_path, package_input):
     with zipfile.ZipFile(package_input[0]) as wheel:
         canonical = wheel.read("nexus/management/service_assets/nexus-management.service")
     canonical = canonical.replace(b"@RELEASE@", first["manifest"]["wheel_sha256"].encode())
+    canonical = canonical.replace(
+        b"--state-dir /var/lib/nexus-management",
+        b"--state-dir /var/lib/nexus-management --port 8765",
+    )
     assert unit == canonical + b"\n[Install]\nWantedBy=multi-user.target\n"
     assert "User=nexus-management" in unit.decode().splitlines()
     assert "CapabilityBoundingSet=" in unit.decode().splitlines()
@@ -93,6 +109,26 @@ def test_existing_output_preserved(tmp_path, package_input):
     with pytest.raises(ValueError, match="fresh_output_required"):
         server.build(output, *package_input, "a" * 40)
     assert marker.read_bytes() == b"unchanged"
+
+
+def test_explicit_port_is_frozen_across_unit_helper_and_manifest(tmp_path, package_input):
+    result = server.build(tmp_path / "port", *package_input, "a" * 40, port=8766)
+    members = unpack_deb((tmp_path / "port" / result["package"]).read_bytes())
+    data = members["data.tar.gz"]
+    assert b"--port 8766" in data["usr/lib/systemd/system/nexus-management.service"][0]
+    assert b"PORT = 8766\n" in data["usr/bin/nexus-server-status"][0]
+    assert result["manifest"]["management_url"] == "http://127.0.0.1:8766/"
+    assert result["manifest"]["management_port"] == 8766
+    preinst = members["control.tar.gz"]["preinst"][0]
+    assert b"debian:12:x86_64|debian:13:x86_64" in preinst
+
+
+@pytest.mark.parametrize("port", [True, 0, 1023, 65536, "8766"])
+def test_invalid_port_refused_before_output(tmp_path, package_input, port):
+    output = tmp_path / "absent"
+    with pytest.raises(ValueError, match="management_port_rejected"):
+        server.build(output, *package_input, "a" * 40, port=port)
+    assert not output.exists()
 
 
 @pytest.mark.parametrize("commit", ["main", "a" * 39, "A" * 40, "a" * 40 + "\n"])

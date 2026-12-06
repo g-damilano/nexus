@@ -6,9 +6,11 @@ Does not create services, import profiles or invoke VPN controls.
 """
 import asyncio
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -40,10 +42,17 @@ def qualify_workspace(report):
         raise RuntimeError("login_form_contract_failed")
 
 
-async def run(browser, output, url):
+async def run(browser, output, url, *, handoff=False):
     base = origin(url)
     output.mkdir(exist_ok=False)
     profile = output / "browser-profile"
+    if handoff:
+        # A real operator session belongs under the OS user's private profile,
+        # never in a source/evidence directory that might later be published.
+        profile = Path(tempfile.mkdtemp(
+            prefix="nexus-server-handoff-",
+            dir=Path(os.environ["LOCALAPPDATA"]) / "Temp/opencode",
+        ))
     report = {
         "outcome": "HOLD", "origin": base, "login_form_submitted": False,
         "authenticated_workspace": False, "runtime_actions": 0,
@@ -51,10 +60,11 @@ async def run(browser, output, url):
     }
     process = None
     token = ""
+    handed_off = False
     phase = "browser-start"
     try:
         process = subprocess.Popen([
-            str(browser), "--headless=new",
+            str(browser), *([] if handoff else ["--headless=new"]),
             "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0",
             f"--user-data-dir={profile}", "--no-first-run",
             "--no-default-browser-check", "--disable-background-networking",
@@ -77,6 +87,11 @@ async def run(browser, output, url):
                     await cdp.call("Fetch.enable", patterns=[{"urlPattern": "*"}])
                     await cdp.call("Page.enable")
                     await cdp.call("Page.navigate", url=base)
+                    if handoff:
+                        # The shared render settle waits for animation frames;
+                        # activate the operator's tab rather than relaxing its
+                        # readiness oracle on an occluded/background window.
+                        await cdp.call("Page.bringToFront")
                     phase = "login-form"
                     await cdp.settle(
                         "document.readyState==='complete' && !!document.getElementById('token')"
@@ -84,6 +99,12 @@ async def run(browser, output, url):
                     report["initial_login_visible"] = await cdp.evaluate(
                         "!document.getElementById('login').hidden"
                     )
+                    if handoff:
+                        report["handoff_document_visible"] = await cdp.evaluate(
+                            "document.visibilityState==='visible'"
+                        )
+                        if not report["handoff_document_visible"]:
+                            raise RuntimeError("operator_document_not_visible")
                     token = sys.stdin.readline().strip()
                     if len(token) != 43 or any(
                         c not in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"
@@ -133,16 +154,25 @@ async def run(browser, output, url):
                     qualify_workspace(report)
                     report["foreign_requests_blocked"] = cdp.blocked
                     report["outcome"] = "PASS_ACTUAL_BROWSER_LOGIN_AND_READONLY_WORKSPACE"
-                    # Clear the test browser session without any service action.
-                    await cdp.evaluate("sessionStorage.clear();true")
-                    await cdp.call("Browser.close")
+                    if handoff:
+                        (output / "browser-custody-private.json").write_text(json.dumps({
+                            "pid": process.pid, "profile": str(profile),
+                            "ownership": "Operator handoff; keep the authenticated application open.",
+                        }, indent=2) + "\n")
+                        report["authenticated_browser_handed_to_operator"] = True
+                        handed_off = True
+                    else:
+                        # Test-only mode clears its session; real operator mode
+                        # must not consume a one-time code and then discard access.
+                        await cdp.evaluate("sessionStorage.clear();true")
+                        await cdp.call("Browser.close")
     except Exception:
         report["outcome"] = "HOLD"
         report["failure_phase"] = phase
         report["failure"] = "trial_incomplete_private_details_suppressed"
     finally:
         token = ""
-        if process is not None:
+        if process is not None and not handed_off:
             try:
                 process.wait(timeout=10)
             except subprocess.TimeoutExpired:
@@ -155,6 +185,9 @@ async def run(browser, output, url):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        raise SystemExit("browser, fresh output directory and explicit loopback URL required")
-    raise SystemExit(0 if asyncio.run(run(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])) else 1)
+    handoff = len(sys.argv) == 5 and sys.argv[4] == "--handoff"
+    if len(sys.argv) != 4 and not handoff:
+        raise SystemExit("browser, fresh output, loopback URL and optional --handoff required")
+    raise SystemExit(0 if asyncio.run(run(
+        Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], handoff=handoff,
+    )) else 1)

@@ -9,7 +9,8 @@ import sys
 import time
 
 UNIT = "nexus-management.service"
-ADDRESS = "0100007F:223D"  # 127.0.0.1:8765, Linux procfs representation.
+PORT = 8765  # @MANAGEMENT_PORT@
+ADDRESS = f"0100007F:{PORT:04X}"  # Loopback IPv4 in Linux procfs.
 
 
 def owned_listener(pid, proc=Path("/proc")):
@@ -47,7 +48,7 @@ def ready():
         pid = int(result.stdout.strip())
         if not owned_listener(pid):
             return False
-        connection = http.client.HTTPConnection("127.0.0.1", 8765, timeout=2)
+        connection = http.client.HTTPConnection("127.0.0.1", PORT, timeout=2)
         connection.request("GET", "/health")
         response = connection.getresponse()
         payload = response.read(1025)
@@ -67,14 +68,14 @@ def main():
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         if ready():
-            print("Nexus management ready: http://127.0.0.1:8765/")
+            print(f"Nexus management ready: http://127.0.0.1:{PORT}/")
             print("This address is on the server loopback interface, not publicly exposed.")
-            print("For remote access, forward local port 8765 to server 127.0.0.1:8765 using your SSH connection.")
+            print(f"For remote access, forward local port {PORT} to server 127.0.0.1:{PORT} using your SSH connection.")
             print("One-time sign-in token: /var/lib/nexus-management/bootstrap-token (private; expires in 15 minutes).")
             print("No VPN was started. Keep credentials out of logs and shared transcripts.")
             return 0
         time.sleep(.25)
-    print("Nexus is not verified ready. Check nexus-management.service and port 8765; state is retained.", file=sys.stderr)
+    print(f"Nexus is not verified ready. Check nexus-management.service and port {PORT}; state is retained.", file=sys.stderr)
     return 1
 
 

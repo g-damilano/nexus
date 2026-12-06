@@ -1,5 +1,12 @@
 # Recoverable development index
 
+**NATIVE-SERVER authorized actual host replacement:**
+[Debian13 reversible retirement, repaired directory-complete package, real
+APT/systemd readiness and workload preservation](native-server-install-v1.md).
+Exact95 installed files;38 old running services/61 containers observed without
+stable workload changes. Protected browser handoff remains HOLD before
+submission after two attempts; no live VPN, release or rollback qualification.
+
 **DIRECT-SERVER one-command native package development:**
 [Debian package producer/first-install adapter, source checks and explicit
 consumer HOLD](direct-server-command-v1.md).37 baseline/22 new pure checks pass;

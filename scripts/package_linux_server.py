@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from pathlib import PurePosixPath
 import re
 import sys
 import tarfile
@@ -33,10 +34,20 @@ def digest(raw):
 def tar_members(files):
     output = io.BytesIO()
     with tarfile.open(fileobj=output, mode="w", format=tarfile.USTAR_FORMAT) as archive:
-        for name, (raw, mode) in sorted(files.items()):
+        directories = set()
+        for name in files:
             if (not re.fullmatch(r"[A-Za-z0-9_./+-]+", name)
                     or name.startswith("/") or ".." in name.split("/")):
                 raise ValueError("unsafe_package_member")
+            directories.update(str(parent) for parent in PurePosixPath(name).parents if str(parent) != ".")
+        # dpkg's unpacker, unlike a general tar extractor, requires explicit
+        # parent directory records before files in a previously absent prefix.
+        for name in sorted(directories, key=lambda value: (value.count("/"), value)):
+            info = tarfile.TarInfo("./" + name + "/")
+            info.type, info.mode = tarfile.DIRTYPE, 0o755
+            info.uid = info.gid = info.mtime = 0
+            archive.addfile(info)
+        for name, (raw, mode) in sorted(files.items()):
             info = tarfile.TarInfo("./" + name)
             info.size, info.mode = len(raw), mode
             info.uid = info.gid = info.mtime = 0
@@ -59,9 +70,11 @@ def deb_archive(control, data):
     return bytes(output)
 
 
-def build(output, wheel, artifact, source_commit):
+def build(output, wheel, artifact, source_commit, *, port=8765):
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("exact_source_commit_required")
+    if type(port) is not int or not 1024 <= port <= 65535:
+        raise ValueError("management_port_rejected")
     output = Path(output)
     if output.exists() or output.is_symlink():
         raise ValueError("fresh_output_required")
@@ -81,26 +94,36 @@ def build(output, wheel, artifact, source_commit):
         **{"scripts/server-install-v1/" + name: digest((ASSETS / name).read_bytes())
            for name in ("preinst", "postinst", "prerm", "postrm", "nexus-server-status")},
     }
-    builder_digest = digest(json.dumps(builder_files, sort_keys=True).encode())
+    builder_digest = digest(json.dumps({"files": builder_files, "port": port}, sort_keys=True).encode())
     version = "0.1.0+candidate." + builder_digest[:12]
     rendered = {
         name: content.replace(b"@RELEASE@", release.encode())
         for name, content in wheel_assets.items()
     }
+    unit = rendered["nexus-management.service"]
+    state_argument = b"--state-dir /var/lib/nexus-management"
+    if unit.count(state_argument) != 1:
+        raise ValueError("management_unit_boundary_rejected")
+    unit = unit.replace(state_argument, state_argument + b" --port " + str(port).encode())
+    helper = (ASSETS / "nexus-server-status").read_bytes()
+    port_marker = b"PORT = 8765  # @MANAGEMENT_PORT@"
+    if helper.count(port_marker) != 1:
+        raise ValueError("management_helper_boundary_rejected")
+    helper = helper.replace(port_marker, b"PORT = " + str(port).encode())
     data = {
         prefix + wheel_name: (raw, 0o644),
         "usr/lib/systemd/system/nexus-management.service": (
-            rendered["nexus-management.service"] + b"\n[Install]\nWantedBy=multi-user.target\n", 0o644),
+            unit + b"\n[Install]\nWantedBy=multi-user.target\n", 0o644),
         "usr/lib/sysusers.d/nexus.conf": (rendered["nexus.sysusers"], 0o644),
-        "usr/bin/nexus-server-status": ((ASSETS / "nexus-server-status").read_bytes(), 0o755),
+        "usr/bin/nexus-server-status": (helper, 0o755),
     }
     manifest = {
         "purpose": "nexus-direct-server-first-install-candidate-v1",
         "builder_base_commit": source_commit, "builder_files": builder_files,
         "wheel_source_commit": WHEEL_SOURCE_COMMIT, "wheel_sha256": release,
         "package_count": proof["package_count"], "version": version,
-        "target": "Debian 12 amd64, running systemd",
-        "management_url": "http://127.0.0.1:8765/",
+        "target": "Debian 12/13 amd64, running systemd",
+        "management_port": port, "management_url": f"http://127.0.0.1:{port}/",
         "vpn_started": False, "upgrades_qualified": False,
         "publisher_authenticated": False,
         "files": {name: {"sha256": digest(content), "mode": oct(mode)}
@@ -145,8 +168,9 @@ def main():
     for name in ("output", "wheel", "artifact"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
-    result = build(args.output, args.wheel, args.artifact, args.source_commit)
+    result = build(args.output, args.wheel, args.artifact, args.source_commit, port=args.port)
     print(json.dumps(result, indent=2))
 
 
