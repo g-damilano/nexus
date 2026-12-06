@@ -163,3 +163,12 @@ repetition for unchanged engine/backend. Active time/provider costs UNKNOWN;
 actual timeout durations are observations, not human effort or efficiency claims.
 Keep viewer-tool hold, direct-server clean installation, native/human,
 accessibility/zoom and full VPN end-to-end acceptance separate and open.
+
+## Verified publication and continuation
+
+Feature/integration/owner `work/first-access-recovery-v1`:
+`5dba81a7d985eea54761879da3d9136f5b2020b4`,27 exact GitHub blobs verified.
+README-only main `745abb98ac89a32a79fd619e009a8a5726b89356`.
+The subsequent [direct-server command](direct-server-command-v1.md) develops a
+native package; its consumer/environment HOLD does not invalidate this scoped
+actual recovery/browser result or authorize another replay of it.

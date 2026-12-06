@@ -1,0 +1,82 @@
+#!/usr/bin/python3 -I
+"""Health and listener-owner check; never reads bootstrap credentials."""
+import http.client
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+UNIT = "nexus-management.service"
+ADDRESS = "0100007F:223D"  # 127.0.0.1:8765, Linux procfs representation.
+
+
+def owned_listener(pid, proc=Path("/proc")):
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    try:
+        sockets = {
+            os.readlink(fd) for fd in (proc / str(pid) / "fd").iterdir()
+        }
+        lines = (proc / str(pid) / "net/tcp").read_text().splitlines()[1:]
+        return any(
+            len(fields) > 9 and fields[1] == ADDRESS and fields[3] == "0A"
+            and "socket:[" + fields[9] + "]" in sockets
+            for fields in (line.split() for line in lines)
+        )
+    except (OSError, ValueError):
+        return False
+
+
+def ready():
+    connection = None
+    try:
+        active = subprocess.run(
+            ["/usr/bin/systemctl", "is-active", "--quiet", UNIT],
+            timeout=2, capture_output=True, check=False,
+            env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin"},
+        )
+        result = subprocess.run(
+            ["/usr/bin/systemctl", "show", "--property=MainPID", "--value", UNIT],
+            timeout=2, capture_output=True, check=False,
+            env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin"},
+        )
+        if active.returncode or result.returncode:
+            return False
+        pid = int(result.stdout.strip())
+        if not owned_listener(pid):
+            return False
+        connection = http.client.HTTPConnection("127.0.0.1", 8765, timeout=2)
+        connection.request("GET", "/health")
+        response = connection.getresponse()
+        payload = response.read(1025)
+        return (
+            response.status == 200 and len(payload) <= 1024
+            and json.loads(payload) == {"management": "available"}
+            and owned_listener(pid)
+        )
+    except (OSError, ValueError, http.client.HTTPException, subprocess.SubprocessError):
+        return False
+    finally:
+        if connection is not None:
+            connection.close()
+
+
+def main():
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        if ready():
+            print("Nexus management ready: http://127.0.0.1:8765/")
+            print("This address is on the server loopback interface, not publicly exposed.")
+            print("For remote access, forward local port 8765 to server 127.0.0.1:8765 using your SSH connection.")
+            print("One-time sign-in token: /var/lib/nexus-management/bootstrap-token (private; expires in 15 minutes).")
+            print("No VPN was started. Keep credentials out of logs and shared transcripts.")
+            return 0
+        time.sleep(.25)
+    print("Nexus is not verified ready. Check nexus-management.service and port 8765; state is retained.", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

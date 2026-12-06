@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    remove|purge|abort-install)
+        /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/systemctl daemon-reload
+        ;;
+    abort-upgrade|failed-upgrade|disappear|upgrade) ;;
+    *) exit 1 ;;
+esac
+# No data deletion, key rotation, account removal or unrelated service action.

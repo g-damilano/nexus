@@ -1,12 +1,23 @@
 # Nexus — current development status
 
+DIRECT-SERVER [native one-command package candidate and retained HOLD](direct-server-command-v1.md):
+source-free Debian12 amd64 `.deb` producer + first-install systemd adapter,
+offline verified-wheel venv, protected state, override refusal and owned-listener
+readiness.37 existing packaging baseline and22 new pure checks pass.
+**Not a qualified installer:** initial daemon bind unavailable; one accepted
+COPY-only transport preserved base/config, but the isolated proof then stopped
+at package prerequisites before installed application/health/401. Cause UNKNOWN;
+no further harness retry. Owned container stopped, no host/ports/VPN changes.
+Actual APT/systemd-host installation and acquisition/release remain HOLD.
+Independent source/HOLD custody accepted; exact publication pending.
+
 FA-RECOVERY [same-instance protected-access recovery and automated sign-in](first-access-recovery-v1.md):
 creator re-enables explicit access after cancel/timeout, with fresh authority
 checks, focus and same-instance/expiry guidance. Baseline defect reproduced;
 candidate Form regressions and ten browser-oracle controls pass. One actual
 fresh GUI replay passes cancel/reopen/60.17s idle/reopen, same boot, real browser
 form login plus five GET200, protected401 and owned Stop/final stopped. No VPN.
-Independent final evidence accepted; exact publication pending. Next priority: direct
+Published5dba81a7/27 exact blobs/README-only main745abb98. Next priority: direct
 Linux server deployment using one target-system command, no elaborate wizard,
 ending in a health-verified protected web-interface access instruction.
 
@@ -353,11 +364,16 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Finish FA-RECOVERY exact publication, then deliver
-   the direct Linux server install command. Reuse existing nexus-management,
-   systemd/sysusers and offline artifact custody; these are not a working host
-   installer yet. One command must install/start/check health and point to the
-   protected running interface. No separate deployment GUI required.
+1. Persist DIRECT-SERVER source/tests/blocked receipt, then qualify the actual
+   one-command native installer on an explicitly authorized Debian12 amd64
+   systemd test target. The first-install `.deb` now exists locally; consumer
+   proof is HOLD and normal supported installation must not be advertised.
+   No further fixture expansion/retry in the held Docker package-proof family.
+   Agent runs installation tests, not the operator. Do not create a privileged
+   container/VM, provision a real host or publish a release by inference.
+   One command must install/start/check health and point to the protected running
+   interface. No separate deployment GUI required. Independent safe work may
+   continue while native-host prerequisites are unavailable.
    Current95 graphical creation, explicit recovery, same-boot real browser login,
    protected401 and owned Stop now pass. Normal WSH nonsecret-control automation
    remains held; prior18915 creation was operator-driven. No fully automated

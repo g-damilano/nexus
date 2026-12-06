@@ -1,0 +1,18 @@
+{
+  "outcome": "HOLD",
+  "phase": "actual-isolated-replay",
+  "application_attempts": 1,
+  "initial_failed_bind_container_listed": false,
+  "base_layers_preserved": true,
+  "base_config_preserved": true,
+  "proof_copy_layers": 2,
+  "replay": {
+    "outcome": "HOLD",
+    "phase": "package",
+    "real_systemd_install": false,
+    "host_changes": false,
+    "vpn_actions": 0,
+    "failure": "native_package_replay_unverified_private_details_suppressed"
+  },
+  "failure": "qualification_incomplete_details_retained_privately"
+}

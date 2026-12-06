@@ -1,0 +1,46 @@
+{
+  "package": "nexus-server_0.1.0+candidate.0a57c6885660_all.deb",
+  "sha256": "e7c9f51100b43cff27b52470688039e66066718701fa7781046042389e9e7893",
+  "bytes": 288064,
+  "manifest": {
+    "purpose": "nexus-direct-server-first-install-candidate-v1",
+    "builder_base_commit": "5dba81a7d985eea54761879da3d9136f5b2020b4",
+    "builder_files": {
+      "scripts/package_linux_server.py": "5bbe1c775e34a1e07612a949ccb76a19ce5d1053ab4c38d9894fc95b845bae9d",
+      "scripts/server-install-v1/preinst": "57dfff4979b5875a8439c5ef5db225fff603f939b890630d6559d8f05545e087",
+      "scripts/server-install-v1/postinst": "824717931cfb3c8582b35814018ffd4403db7b022704f9c64250b0f5ea96a14c",
+      "scripts/server-install-v1/prerm": "d14075a9fd7ea115c7d923ea41cd060b7b0b2ebde55261ab23ca3f47683e16f1",
+      "scripts/server-install-v1/postrm": "c2da7de51983e1998d23b04192b02391f1d68456c81f43b73eb0d4875223307b",
+      "scripts/server-install-v1/nexus-server-status": "a8eaabf62bb800bfdd6e0a7b7476fff20a682416f2d32b5f0bf95414608015ed"
+    },
+    "wheel_source_commit": "518760cbba42de9afb60b826919973ebc48231a1",
+    "wheel_sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+    "package_count": 95,
+    "version": "0.1.0+candidate.0a57c6885660",
+    "target": "Debian 12 amd64, running systemd",
+    "management_url": "http://127.0.0.1:8765/",
+    "vpn_started": false,
+    "upgrades_qualified": false,
+    "publisher_authenticated": false,
+    "files": {
+      "opt/nexus/releases/302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33/nexus_router-0.1.0-py3-none-any.whl": {
+        "sha256": "302b52d1aa21b2b4976c7fd7101c477ae35044ffca00ecd567b6cb9fc1780b33",
+        "mode": "0o644"
+      },
+      "usr/bin/nexus-server-status": {
+        "sha256": "a8eaabf62bb800bfdd6e0a7b7476fff20a682416f2d32b5f0bf95414608015ed",
+        "mode": "0o755"
+      },
+      "usr/lib/systemd/system/nexus-management.service": {
+        "sha256": "56097b4daed44857a1f9abb7b113afde12d99b80e55d3728797f44047d7a5366",
+        "mode": "0o644"
+      },
+      "usr/lib/sysusers.d/nexus.conf": {
+        "sha256": "ede54af8d5729edd35bfa9e2ca824d4e1078f5d4b88e563e49e829c450a3b51a",
+        "mode": "0o644"
+      }
+    }
+  },
+  "install_command": "sudo apt install ./nexus-server_0.1.0+candidate.0a57c6885660_all.deb",
+  "scope": "Candidate artifact only; no host installation or service execution."
+}

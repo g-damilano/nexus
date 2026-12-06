@@ -1,0 +1,18 @@
+{
+    "outcome":  "HOLD_NATIVE_PACKAGE_STAGE",
+    "container_stopped":  true,
+    "exit_code":  1,
+    "network_mode":  "none",
+    "readonly_rootfs":  true,
+    "user":  "10001:10001",
+    "cap_drop":  [
+                     "ALL"
+                 ],
+    "security_opt":  [
+                         "no-new-privileges"
+                     ],
+    "published_ports":  false,
+    "non_tmpfs_mount_count":  0,
+    "real_systemd_install":  false,
+    "further_harness_retry":  "HELD_BY_BOUNDED_CORRECTION_RULE"
+}

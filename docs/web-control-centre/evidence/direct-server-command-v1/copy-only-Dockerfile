@@ -1,0 +1,3 @@
+FROM nexus-native-proof-base:61d48cc847bd
+COPY proof/ /proof/
+COPY artifact/ /proof/artifact/

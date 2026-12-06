@@ -1,0 +1,14 @@
+{
+  "package": "nexus-server_0.1.0+candidate.0a57c6885660_all.deb",
+  "package_sha256": "e7c9f51100b43cff27b52470688039e66066718701fa7781046042389e9e7893",
+  "files": {
+    "scripts/package_linux_server.py": "5bbe1c775e34a1e07612a949ccb76a19ce5d1053ab4c38d9894fc95b845bae9d",
+    "tests/test_linux_server_package.py": "c422ae5fb9021c3c51281d41fda3347cd69ef6d1566f1611089be57735833792",
+    "tests/linux_server_package_replay.py": "333ccadb4943532d97512521c06a0424fc99d30c4d8b21eaaee5d61e4ba80b5a",
+    "scripts/server-install-v1/preinst": "57dfff4979b5875a8439c5ef5db225fff603f939b890630d6559d8f05545e087",
+    "scripts/server-install-v1/postinst": "824717931cfb3c8582b35814018ffd4403db7b022704f9c64250b0f5ea96a14c",
+    "scripts/server-install-v1/prerm": "d14075a9fd7ea115c7d923ea41cd060b7b0b2ebde55261ab23ca3f47683e16f1",
+    "scripts/server-install-v1/postrm": "c2da7de51983e1998d23b04192b02391f1d68456c81f43b73eb0d4875223307b",
+    "scripts/server-install-v1/nexus-server-status": "a8eaabf62bb800bfdd6e0a7b7476fff20a682416f2d32b5f0bf95414608015ed"
+  }
+}

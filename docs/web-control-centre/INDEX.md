@@ -1,9 +1,15 @@
 # Recoverable development index
 
+**DIRECT-SERVER one-command native package development:**
+[Debian package producer/first-install adapter, source checks and explicit
+consumer HOLD](direct-server-command-v1.md).37 baseline/22 new pure checks pass;
+local artifact only, isolated Linux package prerequisites held before app startup.
+Actual APT/systemd host installation, updater/rollback, release/trust remain open.
+
 **FA-RECOVERY usable protected-access reentry:**
 [same-instance reopen after cancel/timeout, real automated browser sign-in and
 preserved launcher HOLD](first-access-recovery-v1.md). Actual shared GUI/60.17s/
-browser/401/owned Stop passed; final independent evidence accepted, exact publication pending.
+browser/401/owned Stop passed; published5dba81a7/27 exact blobs/README-only main745abb98.
 Next: one-command direct Linux server installation to the running interface,
 not a separate deployment wizard.
 

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    remove)
+        /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/systemctl stop nexus-management.service
+        /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/systemctl disable nexus-management.service
+        ;;
+    failed-upgrade|deconfigure) exit 0 ;;
+    *) echo "Nexus server upgrade/removal transition is not qualified." >&2; exit 1 ;;
+esac
+# State, account and encryption keys are deliberately never removed.

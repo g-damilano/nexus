@@ -1,12 +1,13 @@
 # Contract-bound development units
 
-Current bounded delivery: **FA-RECOVERY** — restore explicit same-instance
-protected access after cancel/timeout without recreation/restart/reissue, prove
-actual browser sign-in and preserve authority/custody. See
-[receipt and exact baseline/candidate evidence](first-access-recovery-v1.md).
-Next frontier: **DIRECT-SERVER** — one target-system install command, existing
-application/systemd/state authority, health-verified protected interface handoff;
+Current bounded delivery: **DIRECT-SERVER** — one target-system install command,
+existing application/systemd/state authority and protected interface handoff;
 no deployment wizard, live provisioning or release publication by inference.
+[Native package source, pure tests and explicit consumer HOLD](direct-server-command-v1.md).
+Producer checks pass; isolated package proof stops before application startup,
+further harness retry held; actual APT/systemd target qualification required.
+Previous **FA-RECOVERY** source/tests/actual browser evidence published5dba81a7:
+[receipt](first-access-recovery-v1.md). Do not repeat closed recovery cohorts.
 
 ## Purpose and evidence
 

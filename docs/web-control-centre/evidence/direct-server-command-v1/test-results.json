@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_service_packaging.py tests/test_service_packaging_review.py",
+    "passed": 37,
+    "failed": 0,
+    "seconds": 4.81,
+    "exit": 0,
+    "guard": []
+  },
+  "initial_new_suite": {
+    "passed": 20,
+    "failed": 1,
+    "seconds": 2.4,
+    "exit": 1,
+    "cause": "Windows CRLF lexical empty-capability assertion; repaired exact wheel-asset materialization and semantic line assertion; no weakened byte oracle",
+    "guard": []
+  },
+  "final_new_suite": {
+    "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_linux_server_package.py",
+    "passed": 22,
+    "failed": 0,
+    "seconds": 2.6,
+    "exit": 0,
+    "guard": []
+  },
+  "warning": "Existing pytest_asyncio default fixture-loop-scope deprecation",
+  "summary_not_raw_log": true,
+  "previous_artifacts_retained_local": [
+    {
+      "directory": "G:/NexusQualification/direct-server-native-v1/artifact",
+      "sha256": "ea0bc1b569b6779fd02d478b5c72251d948091b1a3914afb1feb2db5c610bcb7",
+      "executed": false
+    },
+    {
+      "directory": "G:/NexusQualification/direct-server-native-v1/artifact-v2",
+      "sha256": "cb9c537b52a2de41183eacb8532ace9c53f356032358f0bc43467e61d50c04ba",
+      "executed": false
+    }
+  ]
+}

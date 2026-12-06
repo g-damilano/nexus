@@ -1,0 +1,48 @@
+#!/bin/sh
+# First-install-only candidate. Never adopt an existing service or state.
+set -eu
+case "${1:-}" in
+    install) ;;
+    abort-upgrade) exit 0 ;;
+    *) echo "Nexus server upgrades are not yet qualified; existing installation preserved." >&2; exit 1 ;;
+esac
+[ "$(id -u)" = 0 ] || { echo "Administrator installation is required." >&2; exit 1; }
+. /etc/os-release
+[ "${ID:-}:${VERSION_ID:-}:$(uname -m)" = "debian:12:x86_64" ] ||
+    { echo "This candidate requires Debian 12 amd64." >&2; exit 1; }
+[ -d /run/systemd/system ] && [ -x /usr/bin/systemctl ] ||
+    { echo "A running systemd host is required; no installation was started." >&2; exit 1; }
+[ -d /run/systemd/system ] && /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+    /usr/bin/systemctl show --property=Version --value >/dev/null ||
+    { echo "The systemd manager is unavailable; no installation was started." >&2; exit 1; }
+# Use the live manager's complete load path, including runtime/generator/control
+# paths. Reject per-unit, dash-prefix and global service drop-ins rather than
+# silently inheriting root execution or weaker hardening.
+unit_paths=$(/usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+    /usr/bin/systemctl show --property=UnitPath --value)
+[ -n "$unit_paths" ] || { echo "Cannot verify the systemd unit load path." >&2; exit 1; }
+for directory in $unit_paths; do
+    case "$directory" in /*) ;; *) echo "Unsupported systemd unit load path." >&2; exit 1 ;; esac
+    for suffix in nexus-management.service nexus-management.service.d nexus-.service.d service.d; do
+        path=$directory/$suffix
+        if [ -e "$path" ] || [ -L "$path" ]; then
+            echo "Existing Nexus unit or applicable service override found; installation refused." >&2
+            exit 1
+        fi
+    done
+done
+for path in /opt/nexus /var/lib/nexus-management \
+    /usr/lib/systemd/system/nexus-management.service \
+    /lib/systemd/system/nexus-management.service \
+    /etc/systemd/system/nexus-management.service \
+    /usr/lib/sysusers.d/nexus.conf /etc/sysusers.d/nexus.conf \
+    /usr/lib/nexus-server /usr/bin/nexus-server-status; do
+    if [ -e "$path" ] || [ -L "$path" ]; then
+        echo "Existing Nexus installation or state found. No adoption, reset or upgrade is allowed." >&2
+        exit 1
+    fi
+done
+if getent passwd nexus-management >/dev/null || getent group nexus-management >/dev/null; then
+    echo "Existing Nexus service identity found; no account adoption is allowed." >&2
+    exit 1
+fi
