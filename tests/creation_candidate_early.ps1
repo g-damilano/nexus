@@ -54,13 +54,21 @@ $results.Add(@{case='native_valid_and_dual_pipe_overflow_negative';pass=$true;ac
 # Actual original Form, test-only fixed projections instead of any native
 # prerequisite/creation/verification. Fixture counts are NOT Docker counts.
 $script:Early=[pscustomobject]@{Stages=(New-Object Collections.Generic.List[string]);AttemptWrites=0
-    Step=0;Ticks=0;CloseDeferred=$false;Failure=$null;Form=$null;CloseTiming=$null;Selected=$null}
+    Step=0;Ticks=0;CloseDeferred=$false;Failure=$null;Form=$null;CloseTiming=$null;Selected=$null
+    OriginalInput=$null;ClosedTick=0;RecoveryCount=0}
 $script:FakeChild=$null
 function Start-CreationChild {
     param($InputData,$Stage)
     $script:Early.Selected=$InputData
     $script:Early.Stages.Add($Stage)
-    $outcome=switch($Stage){'PREFLIGHT'{'PREFLIGHT_READY'} 'CREATE'{'CREATOR_REPORTED_HEALTHY'} 'VERIFY'{'FRESH_VERIFIED'} default{throw 'unexpected_handoff'}}
+    if($script:Early.OriginalInput){
+        Check-Early ([object]::ReferenceEquals($InputData,$script:Early.OriginalInput)) 'recovery_input_changed'
+    }else{$script:Early.OriginalInput=$InputData}
+    $outcome=switch($Stage){'PREFLIGHT'{'PREFLIGHT_READY'} 'CREATE'{'CREATOR_REPORTED_HEALTHY'} 'VERIFY'{'FRESH_VERIFIED'}
+        'HANDOFF'{
+            if(@($script:Early.Stages|Where-Object {$_ -ceq 'HANDOFF'}).Count -le 2){'HANDOFF_CLOSED'}else{'UNKNOWN'}
+        }
+        default{throw 'unexpected_stage'}}
     $child=[pscustomobject]@{Terminal=($Stage -ne 'CREATE');StartupUncertain=$false;Seconds=0;Verified=$true;Outcome=$outcome;Released=$false}
     $child|Add-Member ScriptMethod Evaluate {}
     $child|Add-Member ScriptMethod Release {$this.Released=$true;return $true}
@@ -113,9 +121,36 @@ $driver.Add_Tick({
             }
             3 {
                 if(-not $c.Handoff.Enabled){return}
-                Check-Early ($c.Status.Text.Contains('Not signed in')) 'false_auth_claim'
-                Check-Early (($script:Early.Stages -join '|') -ceq 'PREFLIGHT|CREATE|VERIFY') 'fixture_duplicate_or_handoff'
-                $script:Early.Step=4;$form.Close()
+                 Check-Early ($c.Status.Text.Contains('Not signed in')) 'false_auth_claim'
+                 Check-Early (($script:Early.Stages -join '|') -ceq 'PREFLIGHT|CREATE|VERIFY') 'fixture_duplicate_or_handoff'
+                 $c.Handoff.PerformClick();$c.Handoff.PerformClick()
+                 Check-Early (-not $c.Handoff.Enabled) 'pending_handoff_not_disabled'
+                 $script:Early.Step=4
+             }
+             4 {
+                 if(-not $c.Status.Text.StartsWith('Protected first access closed.')){return}
+                 Check-Early ($c.Handoff.Enabled -and $c.Handoff.Text.StartsWith('Reopen') -and
+                     $c.Handoff.AccessibleName -ceq $c.Handoff.Text) 'closed_dialog_recovery_unavailable'
+                 Check-Early (-not $c.Create.Enabled -and -not $c.Check.Enabled) 'recovery_reenabled_creation'
+                 Check-Early ($form.ActiveControl -eq $c.Handoff) 'recovery_focus_missing'
+                 $script:Early.RecoveryCount++
+                 $script:Early.ClosedTick=$script:Early.Ticks;$script:Early.Step=5
+             }
+             5 {
+                 if($script:Early.Ticks -lt $script:Early.ClosedTick+4){return}
+                 Check-Early (@($script:Early.Stages|Where-Object {$_ -ceq 'HANDOFF'}).Count -eq
+                     $script:Early.RecoveryCount) 'automatic_recovery_handoff'
+                 $c.Handoff.PerformClick();$c.Handoff.PerformClick()
+                 $script:Early.Step=if($script:Early.RecoveryCount -eq 1){4}else{6}
+             }
+             6 {
+                 if(-not $c.Status.Text.StartsWith('UNKNOWN.')){return}
+                 Check-Early (-not $c.Handoff.Enabled -and -not $c.Create.Enabled -and
+                     -not $c.Check.Enabled) 'failed_recovery_not_fenced'
+                 $c.Handoff.PerformClick();$c.Create.PerformClick()
+                 Check-Early (($script:Early.Stages -join '|') -ceq
+                     'PREFLIGHT|CREATE|VERIFY|HANDOFF|HANDOFF|HANDOFF') 'duplicate_recovery_or_creation'
+                 $script:Early.Step=7;$form.Close()
             }
         }
         if($script:Early.Ticks -gt 200){throw 'gui_watchdog'}
@@ -131,12 +166,14 @@ if($script:Early.Failure){
     @{failure=$script:Early.Failure;step=$script:Early.Step;fixture_stages=$script:Early.Stages.ToArray()} |
         ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Root 'failure.json')
 }
-Check-Early (-not $script:Early.Failure -and $script:Early.Step -eq 4 -and $script:Early.AttemptWrites -eq 1) 'early_gui_failed'
+Check-Early (-not $script:Early.Failure -and $script:Early.Step -eq 7 -and $script:Early.AttemptWrites -eq 1) 'early_gui_failed'
 Check-Early ($script:Early.Form.IsDisposed -and [NexusCreationV1.Child]::CustodyCount -eq 0) 'custody_not_released'
 $results.Add(@{case='actual_form_synthetic_late_creation';pass=$true
     fixture_creator_invocations=1;fixture_attempt_writes=1;pending_close_deferred=$script:Early.CloseDeferred
     pending_close_ms=$script:Early.CloseTiming;ui_timer_deliveries=$script:Early.Ticks
-    actual_docker_event_counts='NOT_RUN';automatic_handoff_or_read=0})
+    actual_docker_event_counts='NOT_RUN';automatic_handoff_or_read=0
+    explicit_handoffs=3;successful_recovery_offers=$script:Early.RecoveryCount
+    failed_recovery_fenced=$true;frozen_input_reused=$true})
 $record=@{outcome='PASS_SCOPED_EARLY_ONLY';results=$results.ToArray();actual_docker_calls=0
     token_browser_clipboard_calls=0;production_preflight_creation_handoff='NOT_RUN'
     broad_gui_custody_fault_matrix='HELD_FOR_INDEPENDENT_REVIEW'}

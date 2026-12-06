@@ -1,0 +1,20 @@
+{
+    "status":  "PASS_SCOPED_GRAPHICAL_RECOVERY_AND_BROWSER_SIGNIN",
+    "driver_read_requests":  1,
+    "browser_requests":  6,
+    "login_requests":  1,
+    "subtype":  "Real UI and owned processes; no mocks. WM_CLOSE targets only owned PID and exact dialog title.",
+    "recovery_offers":  2,
+    "actual_timeout_dialog_seen":  true,
+    "actual_idle_timeout_seconds":  60.17,
+    "same_instance_boot_preserved":  true,
+    "browser_login_and_workspace_verified":  true,
+    "current95_and_subnet_bound":  true,
+    "protected_status":  401,
+    "final_stopped":  true,
+    "dialog_opened_and_cancelled":  true,
+    "child_custody_released":  true,
+    "source_manifest_sha256":  "f440f0de39f932855ab6e088744ec1eca330fd6a30b736f60e118ddfecf9c478",
+    "phase_step":  9,
+    "dialog_seen":  true
+}

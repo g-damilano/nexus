@@ -1,5 +1,15 @@
 # Nexus — current development status
 
+FA-RECOVERY [same-instance protected-access recovery and automated sign-in](first-access-recovery-v1.md):
+creator re-enables explicit access after cancel/timeout, with fresh authority
+checks, focus and same-instance/expiry guidance. Baseline defect reproduced;
+candidate Form regressions and ten browser-oracle controls pass. One actual
+fresh GUI replay passes cancel/reopen/60.17s idle/reopen, same boot, real browser
+form login plus five GET200, protected401 and owned Stop/final stopped. No VPN.
+Independent final evidence accepted; exact publication pending. Next priority: direct
+Linux server deployment using one target-system command, no elaborate wizard,
+ending in a health-verified protected web-interface access instruction.
+
 GUI95 [graphical current95 creation through protected-access dialog](graphical95-integrated-v1.md):
 Advanced exposes existing qualified95/explicit subnet; legacy defaults retained.
 Actual source-free GUI Check → consent/Create → cold authenticated Verify →
@@ -8,8 +18,9 @@ released child custody and owned Stop/final stopped. Fixed a real cold-worker
 event-buffer initialization defect; preserved the failed attempt and restored
 the explicit NTFS gate found in source review. Desktop gate passed in the newly
 approved session, unchanged; no driver Read/Browser/login action.
-Final evidence independently accepted; exact publication pending. Viewer, secret presentation/
-browser sign-in, signed normal installation and final product acceptance stay open.
+Published03b336b9/29 exact blobs/README-only mainc7bddda8.
+Subsequent scoped browser sign-in/recovery is above. Normal signed installation,
+native code-presentation accessibility, viewer and final product acceptance stay open.
 
 DEP-REC-INCOMPLETE [installed incomplete-recreation refusal](recovery-incomplete-v1.md):
 reuse exact retained95 application/wheel, no production change or rebuild.
@@ -342,25 +353,21 @@ Original interrupted outcomes and missing observations remain unchanged.
 
 ## Next executable frontier and holds
 
-1. Complete exact GUI95 publication as one delivery batch.
-   Actual graphical current95 creation, cold verification and protected dialog/
-   cancel now pass in the authorized interactive session. Secret Read/presentation,
-   browser sign-in and ordinary protected installation remain unqualified.
-   Direct-launch network allocation
-   and real95 management ownership/capsule issuance now pass. Positive installed95
-   token/browser qualification still requires its own authorized actual journey;
-   no gate bypass or old-resource adoption. Management ownership is not protected
-   browser handoff or installed/human acceptance.
-   No further replay of closed current95 startup or this prerequisite seam absent
-   changed dependencies. Continue ordinary deployment/protected first access at
-   their unblocked prerequisites; current desktop gate passed, not bypassed.
-   Qualify coherent installed accessibility/security at meaningful integration points.
-   User-authorized subnet recovery resolved the tested capacity blocker without
-   deleting retained resources or changing daemon pools. No repeated completed lab.
+1. Finish FA-RECOVERY exact publication, then deliver
+   the direct Linux server install command. Reuse existing nexus-management,
+   systemd/sysusers and offline artifact custody; these are not a working host
+   installer yet. One command must install/start/check health and point to the
+   protected running interface. No separate deployment GUI required.
+   Current95 graphical creation, explicit recovery, same-boot real browser login,
+   protected401 and owned Stop now pass. Normal WSH nonsecret-control automation
+   remains held; prior18915 creation was operator-driven. No fully automated
+   launcher/clean-server installation, acquisition/trust or human acceptance claim.
+   Keep original instances/resources intact; do not repeat closed current95 labs
+   absent concrete defects or changed dependencies. Desktop gate passed unchanged.
    SEC-H-HTTP, SEC-H source/installed, Docker exact
    binding/restart and Windows artifact compatibility stay
    closed; no repeated labs without a changed dependency or concrete defect.
-   Next distinct deployment gaps are ordinary protected handoff, acquisition/trust,
+   Next distinct deployment gaps are direct-server installation, acquisition/trust,
    recreation and actual restore/fault recovery, subject to their prerequisites.
    Do not bypass held viewer/desktop paths or adopt retained instances.
 2. Qualify remaining zoom/accessibility/security/final coherent regression and

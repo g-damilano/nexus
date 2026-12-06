@@ -1,9 +1,16 @@
 # Recoverable development index
 
+**FA-RECOVERY usable protected-access reentry:**
+[same-instance reopen after cancel/timeout, real automated browser sign-in and
+preserved launcher HOLD](first-access-recovery-v1.md). Actual shared GUI/60.17s/
+browser/401/owned Stop passed; final independent evidence accepted, exact publication pending.
+Next: one-command direct Linux server installation to the running interface,
+not a separate deployment wizard.
+
 **GUI95 usable graphical current-image path:**
 [advanced selection, canonical checks, actual fresh95 creation/verification and
 protected-dialog cancel](graphical95-integrated-v1.md). No Read/browser/login;
-final evidence independently accepted, exact publication pending. Viewer hold remains separate.
+Published03b336b9/29 exact blobs/README-only mainc7bddda8. Viewer hold remains separate.
 
 **DEP-REC-INCOMPLETE installed recovery fail-closed:**
 [three installed CLI-function refusals, retained guard/import holds and source

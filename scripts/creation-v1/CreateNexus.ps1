@@ -175,7 +175,15 @@ function Show-CreationCandidate {
                         [void]$buttons.Handoff.Focus()
                     }
                     'HANDOFF_CLOSED' {
-                        $state.Stage='FINISHED';$status.Text='Protected first access closed. No automatic login, restart or reissue requested by this creator.'
+                        if(-not $verified){& $unknown;return}
+                        # Reopen only this frozen instance through the same fresh
+                        # authority/source/boot/health checks, never creation.
+                        $state.Stage='VERIFIED'
+                        $buttons.Handoff.Text='Reopen protected first access (same instance)'
+                        $buttons.Handoff.AccessibleName=$buttons.Handoff.Text
+                        $buttons.Handoff.Enabled=$true
+                        $status.Text='Protected first access closed. Reopen it here for the same instance; existing code expiry still applies. Sign-in is not checked here. No automatic login, restart or code reissue.'
+                        [void]$buttons.Handoff.Focus()
                     }
                     default {& $unknown}
                 }

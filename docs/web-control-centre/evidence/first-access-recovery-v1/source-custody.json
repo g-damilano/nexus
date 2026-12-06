@@ -1,0 +1,74 @@
+{
+  "base": "03b336b92ddf0c3fddf5bc57557250252348581d",
+  "directory": "G:\\NexusQualification\\launcher-firstaccess-journey-v1\\recovery-package-v1\\Create Nexus",
+  "archive": "G:\\NexusQualification\\launcher-firstaccess-journey-v1\\recovery-package-v1\\Create Nexus source.zip",
+  "zip_sha256": "93199c5a3e0901982ab9d0878bb4a1fb50e2aca8cd3cf5d0062dfc8aab06b698",
+  "manifest_sha256": "f440f0de39f932855ab6e088744ec1eca330fd6a30b736f60e118ddfecf9c478",
+  "source": {
+    "CreateNexus.ps1": {
+      "path": "scripts/creation-v1/CreateNexus.ps1",
+      "blob": "ff20553af70ebeab4fe64d2b67d5ff98903f66d0",
+      "sha256": "cea4f58c21d077731b4de013c11ce64b403d4ba946f3337da913e535a2336793"
+    },
+    "CreationLibrary.ps1": {
+      "path": "scripts/creation-v1/CreationLibrary.ps1",
+      "blob": "56c2651518e85520eecd0bd0febd53d423819b03",
+      "sha256": "c771208cf31e1f157a64055121c263c9b38de166c9f6ccd5c3fcc255316bc8b1"
+    },
+    "CreationNative.cs": {
+      "path": "scripts/creation-v1/CreationNative.cs",
+      "blob": "e612ca09a9df799b3fed54e779838caf4e8be580",
+      "sha256": "1acddfd4172ab8596dd1e968afb53a11262bc90828f79d10a00deab6961725fd"
+    },
+    "CreationChecks.ps1": {
+      "path": "scripts/creation-v1/CreationChecks.ps1",
+      "blob": "0f682c411a96d5ce481fa65b24d30bd3001f916f",
+      "sha256": "2854ca3818e9ab926ef9bf534bf6a5b3dee434ae36928520fc6a748f521f2b5d"
+    },
+    "LaunchCreate.vbs": {
+      "path": "scripts/creation-v1/LaunchCreate.vbs",
+      "blob": "00535b6a9a096a8f351df9a9180f4e8ff8ed525c",
+      "sha256": "641433df886509e8222e9c8c56602e97570688f100259ac759de6f7ff76e26d6"
+    },
+    "FirstAccess.ps1": {
+      "path": "scripts/first-access-v1/FirstAccess.ps1",
+      "blob": "25451a3e51d7ca12a74f214657b2bd2486d0fae7",
+      "sha256": "1d86c49ea85bf3bd246cf4b0cf8fca30ba8d367fa9737c33e2549cd76abd8a2f"
+    },
+    "NativeFirstAccess.cs": {
+      "path": "scripts/first-access-v1/NativeFirstAccess.cs",
+      "blob": "4ac0bf32972ab8afc77867c68e6b6fb4c3e9d1c6",
+      "sha256": "190320706dd13fcb90d493a694ddf292f188ce7d3a57cc040651553b7982146e"
+    },
+    "New-FirstAccessCandidate.ps1": {
+      "path": "scripts/first-access-v1/New-FirstAccessCandidate.ps1",
+      "blob": "e4a29bbb0fa78ac9864620a0095a1ebe64da0155",
+      "sha256": "f56b80969e529bc1db84076f8fd657bf6f3c3b85a40f5549e804dbb706b50a9b"
+    },
+    "LaunchFirstAccess.vbs": {
+      "path": "scripts/first-access-v1/LaunchFirstAccess.vbs",
+      "blob": "811e3826ecac2bc00c5eb5f7cc7e34ddeb647a5f",
+      "sha256": "47f4a6e40771b8f5942c24506d61dbec54a421551dc544576a0241aba6be6f7e"
+    },
+    "Manage-NexusManagementCandidate.ps1": {
+      "path": "scripts/Manage-NexusManagementCandidate.ps1",
+      "blob": "e0dbf56f6ed7d68e547c280fd2b2e62396a7b697",
+      "sha256": "41b66428c8964fc3f20e3b9d745e163cf836bc1e9dccf5d2eb37c5aa851cc095"
+    },
+    "Start-NexusManagementCandidate.ps1": {
+      "path": "scripts/Start-NexusManagementCandidate.ps1",
+      "blob": "db347f15aff6ab0b4a354213acb422333ff84f56",
+      "sha256": "254c8f29e28058300a6336abc0ffa3abfa0b8f829d78a382c0fd99e14fe27e03"
+    },
+    "tokens.css": {
+      "path": "docs/web-control-centre/design-system/tokens.css",
+      "blob": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863"
+    },
+    "nexus-mark.svg": {
+      "path": "docs/web-control-centre/design-system/nexus-mark.svg",
+      "blob": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff"
+    }
+  }
+}

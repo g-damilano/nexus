@@ -161,3 +161,11 @@ independent runtime replay. Exact publication pending. This is not
 signed installation, automatic token/browser handoff, 200% zoom/full accessibility,
 human/native-method acceptance or end-to-end VPN delivery. All such gates remain.
 Actual effort/cost totals UNKNOWN; no measured-efficiency or whole-stage claim.
+
+## Verified publication and continuation
+
+Published `03b336b92ddf0c3fddf5bc57557250252348581d`, 29 exact GitHub blobs;
+README-only main `c7bddda829727836fbf5c21847b6e4500610d715`.
+Later [protected-access recovery](first-access-recovery-v1.md) records the
+closed-dialog defect, same-instance correction and actual browser login.
+Original no-Read GUI95 scope is not retroactively expanded.

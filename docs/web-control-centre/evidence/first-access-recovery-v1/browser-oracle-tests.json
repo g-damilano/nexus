@@ -1,0 +1,11 @@
+{
+  "scope": "Exact population observed in this session; summary is not a raw pytest log",
+  "command": "F:/GitHub/nexus/.venv/Scripts/python.exe -B -P -m pytest -q -p no:cacheprovider tests/test_creation_firstaccess_trial.py",
+  "population": "tests/test_creation_firstaccess_trial.py",
+  "sha256": "1ddf68c6ffbe9370222f16461f03066a3f1e61592dfeb6e46b4d8ac8e94dff96",
+  "passed": 10,
+  "failed": 0,
+  "exit_code": 0,
+  "warning": "Existing pytest_asyncio fixture-loop-scope deprecation warning",
+  "product_browser_execution": false
+}

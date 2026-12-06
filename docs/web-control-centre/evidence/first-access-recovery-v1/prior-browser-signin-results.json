@@ -1,0 +1,43 @@
+{
+  "outcome": "PASS_ACTUAL_BROWSER_LOGIN_AND_READONLY_WORKSPACE",
+  "origin": "http://127.0.0.1:18915",
+  "login_form_submitted": true,
+  "authenticated_workspace": true,
+  "runtime_actions": 0,
+  "scope": "Actual existing trial instance; real browser login DOM handler and read-only workspace.",
+  "initial_login_visible": true,
+  "token_input_cleared": true,
+  "requests": [
+    {
+      "path": "/api/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/inventory",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/configuration",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/service-control",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "foreign_requests_blocked": 0
+}

@@ -39,6 +39,18 @@ Candidate deployment tiers (not implemented or supported claims):
 
 Normal user: select target (or accept detected target), install location/data location and startup/access preference only if consequential. Defaults should work without configuration decisions. Display detected host and available resources, required permissions, estimated disk requirements only when measured, and actionable blockers. Do not ask for VPN credentials during host installation unless required by an existing migration. Stage first-run profile import/account/service creation inside the existing guided web UI.
 
+Direct-server author clarification (2026-12-06): provide one well-structured
+command executed on the target system. No elaborate deployment GUI or separate
+wizard is required for this target. The command installs the verified version
+and required service/dependencies, preserves private persistent state, checks
+actual management readiness, and points to the running web interface (or the
+protected tunnel/access instruction when remote). Normal application setup then
+continues in that same interface. Optional flags may expose consequential advanced
+choices. This does not waive authentication, least privilege, explicit privilege/
+port exposure, safe update/rollback or artifact verification; it does not authorize
+provisioning a live server or release publication. A proposed command/URL is not
+evidence that a downloadable installer is already available.
+
 Local desktop opens the actual management URL after a successful health check. Headless server provides an authenticated access route, using a secure initial local/SSH-tunnel path or explicitly authorized protected remote access. Never publish an unauthenticated management or proxy endpoint. Do not expose management on all host interfaces by default. Require authentication, secure transport for remote access and expiring one-time bootstrap credentials or an equivalent qualified local-admin flow. Distinguish the management port from user-configured service ports. Display chosen URL and recovery path if default management port conflicts. No fixed password/key, no unrestricted command runner, no privileged host/container control socket in the web app.
 
 Container deployment: image runs without preexisting config or profiles; named or explicitly selected persistent storage for state, profiles, credentials and logs; preserve state on recreate/restart. Use least privilege; management can boot without enabling live VPN or unnecessary tunnel privileges. Qualify required OpenVPN/TUN/network capability for live routing only, with explicit host support/permission checks. No blanket privileged container. Docker host port mapping is a deployment boundary: adding a service in the GUI cannot imply host publication automatically. Define a supported port-range/gateway strategy or bounded deployment reconfiguration mechanism; disclose exposure, check collisions, authenticate/limit access, and never mount the Docker socket merely to make UI configuration convenient. Verify host access and actual service route separately. Test empty/incorrect/missing mounts, existing volumes, permission errors and different host/container networking arrangements.
