@@ -172,6 +172,24 @@ def test_control_review_has_native_modal_structure_and_named_explicit_buttons():
     assert "dataset.controlAction" in script
 
 
+def test_settings_is_a_real_named_dialog_without_replacing_primary_modes():
+    doc = document()
+    tag, attrs = doc.ids["settings-open"]
+    assert tag == "button" and attrs["aria-controls"] == "settings-dialog"
+    assert attrs["aria-haspopup"] == "dialog" and "hidden" in attrs
+    tag, attrs = doc.ids["settings-dialog"]
+    assert tag == "dialog" and attrs["aria-labelledby"] == "settings-title"
+    for identity in ("settings-import", "settings-accounts", "settings-close"):
+        tag, attrs = doc.ids[identity]
+        assert tag == "button" and attrs["type"] == "button"
+    assert "control-tab" in doc.ids and "status-tab" in doc.ids
+    script = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert 'settingsLibrary("import")' in script
+    assert 'settingsLibrary("accounts")' in script
+    assert 'showMode(settingsReturnMode)' in script
+    assert 'Automatic provider-specific retrieval is not available yet' in (STATIC / "index.html").read_text()
+
+
 def test_draft_membership_is_explicit_and_not_derived_from_filtered_dom():
     script = (STATIC / "app.js").read_text(encoding="utf-8")
     assert "selected: new Set(service ? (service.endpoint_ids || []) : [])" in script

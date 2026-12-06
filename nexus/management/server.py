@@ -78,6 +78,7 @@ class Management:
         if self.admin is not None:
             self.admin.load()
         self.password_checks = asyncio.Semaphore(2)
+        self.initialisation_job = None
         self.login_failures = 0
         self.login_blocked_until = 0.0
         self.events = ManagementEvents()
@@ -411,14 +412,85 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         if hasattr(manager, "history_recovery"):
             manager.history_recovery.cancel()
         manager.sessions[hashlib.sha256(raw.encode()).hexdigest()] = (time.time() + SESSION_SECONDS, csrf)
-        return web.json_response({"authenticated": True, "csrf": csrf, "session": raw})
+        return web.json_response({"authenticated": True, "csrf": csrf, "session": raw,
+                                  "setup_required": True})
 
     async def session(request):
-        return web.json_response({"authenticated": True, "csrf": manager.session(request)[1]})
+        return web.json_response({"authenticated": True, "csrf": manager.session(request)[1],
+                                  "setup_required": manager.admin is None})
 
     async def auth_mode(request):
-        return web.json_response({"mode": "password" if manager.admin is not None else "bootstrap",
-                                  "remember_days": 30 if manager.admin is not None else 0})
+        value = {"mode": "password" if manager.admin is not None else "bootstrap",
+                 "remember_days": 30 if manager.admin is not None else 0}
+        if manager.admin is None:
+            value["setup_required"] = True
+        return web.json_response(value)
+
+    async def initialise_admin(request):
+        store = AdminAuthentication(state.directory)
+        if manager.admin is not None or store.configured:
+            raise web.HTTPConflict(text="Administrator setup is already complete. Sign in normally.")
+        if manager.initialisation_job is not None and not manager.initialisation_job.done():
+            raise web.HTTPConflict(text="Administrator setup is already in progress.")
+        body = await _json(request)
+        password, confirmation = body.get("password"), body.get("confirmation")
+        remember = body.get("remember", False)
+        if type(remember) is not bool:
+            raise web.HTTPBadRequest(text="Remember this device must be true or false.")
+        if (not isinstance(password, str) or not 8 <= len(password) <= 256
+                or any(character in password for character in "\r\n\0")
+                or password != confirmation):
+            raise web.HTTPBadRequest(text="Enter and confirm an administrator password of 8–256 characters.")
+        try:
+            if len(password.encode("utf-8")) > 1024:
+                raise ValueError()
+        except (UnicodeError, ValueError):
+            raise web.HTTPBadRequest(text="The administrator password is not valid.") from None
+        if manager.password_checks.locked():
+            raise web.HTTPTooManyRequests(text="Sign-in is busy. Try again shortly.")
+        # Recheck after body parsing: another request may have started meanwhile.
+        if manager.initialisation_job is not None and not manager.initialisation_job.done():
+            raise web.HTTPConflict(text="Administrator setup is already in progress.")
+        await manager.password_checks.acquire()
+        caller = asyncio.current_task()
+        cancelled = asyncio.Event()
+        async def initialise():
+            record = await asyncio.to_thread(store.prepare_password, password)
+            transport = request.transport
+            if (cancelled.is_set() or caller.cancelling()
+                    or transport is None or transport.is_closing() is True):
+                return None
+            if store.configured:
+                raise web.HTTPConflict(text="Administrator setup is already complete. Sign in normally.")
+            owner = manager.session(request)
+            if owner is None or not hmac.compare_digest(request.headers.get("X-Nexus-CSRF", ""), owner[1]):
+                raise web.HTTPUnauthorized(text="Installation authorisation ended before setup was saved.")
+            # Commit is synchronous after the final cancellation/ownership check.
+            # Promote authority first: uncertain writes can never restore tokens.
+            manager.admin = store
+            store._commit_password(record, create_only=True)
+            manager.sessions.clear()
+            if hasattr(manager, "history_recovery"):
+                manager.history_recovery.cancel()
+            raw, csrf = store.issue(remember)
+            return {"authenticated": True, "csrf": csrf, "session": raw, "setup_required": False}
+        job = asyncio.create_task(initialise())
+        manager.initialisation_job = job
+        def finished(task):
+            manager.password_checks.release()
+            if manager.initialisation_job is task:
+                manager.initialisation_job = None
+            if not task.cancelled():
+                task.exception()
+        job.add_done_callback(finished)
+        try:
+            result = await asyncio.shield(job)
+        except asyncio.CancelledError:
+            cancelled.set()
+            raise
+        if result is None:
+            raise web.HTTPConflict(text="Administrator setup was cancelled before saving.")
+        return web.json_response(result)
 
     async def logout(request):
         raw = request.headers.get(SESSION_HEADER, "")
@@ -765,6 +837,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         app.router.add_get(f"/{name}", asset)
     app.router.add_get("/health", health)
     app.router.add_post("/api/login", login)
+    app.router.add_post("/api/admin/initialise", initialise_admin)
     app.router.add_get("/api/auth", auth_mode)
     app.router.add_get("/api/session", session)
     app.router.add_post("/api/logout", logout)

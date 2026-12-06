@@ -64,6 +64,15 @@ SSH/token retrieval. No expiring bootstrap token in this instance's everyday
 password login. Choose the real password privately, never through chat, argv,
 environment variables or public logs.
 
+First-access clarification (author, 2026-12-06): initialise the administrator
+password **from the web interface**, not a separate desktop password prompt.
+First authorised browser access presents Create administrator password and Confirm
+password, then opens Nexus; configured instances use normal sign-in. The existing
+administrator/password must never be reset just to display initialisation.
+Preserve protected installation-owner authorisation; an anonymous LAN visitor
+cannot claim an uninitialised instance. Initial installation authorisation is not
+routine login or mandatory 2FA. Reuse the canonical authentication/state model.
+
 Defer Google/Apple sign-in, User roles and admin elevation, personalised routing,
 2FA and HTTPS implementation until after that first functional-interface testing.
 Their recorded future scope below remains, but is not a dependency of this

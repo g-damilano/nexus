@@ -17,6 +17,7 @@
       <a href="#status" id="status-tab">Service status</a>
     </nav>
     <div class="nx-grow"></div>
+    <button id="settings-open" class="nx-btn nx-btn-quiet" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" hidden><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-settings"></use></svg>Settings</button>
     <label id="advanced-toggle" class="nx-check" hidden><input id="advanced" type="checkbox">Advanced</label>
     <span class="nx-muted">Local management</span>
   </header>
@@ -28,8 +29,9 @@
       <p id="login-guidance" class="nx-muted">Loading sign-in options…</p>
       <form id="login-form" class="nx-stack">
         <div class="nx-field"><label id="login-secret-label" for="token">Password or access code</label><input class="nx-input" id="token" type="password" autocomplete="off" required maxlength="256" aria-describedby="login-help"></div>
+        <div id="initialise-confirm" class="nx-field" hidden><label for="confirm-password">Confirm administrator password</label><input class="nx-input" id="confirm-password" type="password" autocomplete="new-password" maxlength="256"></div>
         <label id="remember-choice" class="nx-check" hidden><input id="remember-device" type="checkbox">Remember this device for 30 days</label>
-        <div><button class="nx-btn nx-btn-primary" id="sign-in" type="submit" disabled>Sign in</button></div>
+        <div class="nx-row"><button class="nx-btn nx-btn-primary" id="sign-in" type="submit" disabled>Sign in</button><button class="nx-btn nx-btn-quiet" id="initialise-cancel" type="button" hidden>Cancel</button></div>
       </form>
       <p id="login-help" class="nx-muted">Wait for sign-in options to load.</p>
     </section>
@@ -214,6 +216,17 @@
       </section>
     </div>
   </main>
+  <dialog id="settings-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="settings-title" aria-describedby="settings-help">
+    <h2 id="settings-title">Settings</h2>
+    <p id="settings-help" class="nx-muted">Manage VPN provider connection files and saved service credentials. These are separate from your Nexus administrator password.</p>
+    <section class="nx-stack" aria-labelledby="settings-provider-title">
+      <h3 id="settings-provider-title">VPN provider setup</h3>
+      <p>Use your provider's VPN/service credentials, which may differ from its website login. Saved credentials are encrypted for this installation and reused for the profiles you select.</p>
+      <div class="nx-row"><button id="settings-import" class="nx-btn nx-btn-primary" type="button">Import provider files</button><button id="settings-accounts" class="nx-btn" type="button">Manage service credentials</button></div>
+      <p class="nx-muted">Current setup uses provider-supplied files. Automatic provider-specific retrieval is not available yet. Importing or saving credentials does not start or verify a VPN.</p>
+    </section>
+    <div class="nx-row"><button id="settings-sessions" class="nx-btn" type="button" hidden>Sign out other devices</button><button id="settings-close" class="nx-btn nx-btn-quiet" type="button">Close settings</button></div>
+  </dialog>
   <dialog id="control-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="control-review-title" aria-describedby="control-review-help">
     <h2 id="control-review-title">Review runtime action</h2>
     <p id="control-review-help" class="nx-muted">Review the exact server target and peer impact. Cancel or Escape sends no action.</p>

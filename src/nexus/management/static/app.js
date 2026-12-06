@@ -2,6 +2,8 @@
 let csrf = "";
 let session = sessionStorage.getItem("nexus.management.session") || localStorage.getItem("nexus.management.session") || "";
 let adminPasswordMode = false;
+let initialisationMode = false;
+let settingsReturnMode = "control";
 let snapshot = null;
 let endpoints = [];
 let accountProjection = null;
@@ -77,7 +79,36 @@ function message(text, error = false) {
   $("message").hidden = !text;
   $("message").classList.toggle("nx-note-error", error);
 }
+function renderLoginMode() {
+  $("initialise-confirm").hidden = !initialisationMode;
+  $("confirm-password").required = initialisationMode;
+  $("initialise-cancel").hidden = !initialisationMode;
+  $("remember-choice").hidden = !adminPasswordMode;
+  $("revoke-sessions").hidden = !adminPasswordMode || initialisationMode;
+  $("settings-sessions").hidden = !adminPasswordMode || initialisationMode;
+  $("sign-in").textContent = initialisationMode ? "Create password and open Nexus" : "Sign in";
+  if (initialisationMode) {
+    $("login-title").textContent = "Create administrator password";
+    $("login-secret-label").textContent = "Administrator password";
+    $("token").autocomplete = "new-password";
+    $("login-guidance").textContent = "Set your administrator password once, here in Nexus. Use it for normal sign-in on your devices.";
+    $("login-help").textContent = "Use 8–256 characters and confirm the same password. No VPN starts. HTTP on a trusted LAN does not encrypt your password or session.";
+  } else if (adminPasswordMode) {
+    $("login-title").textContent = "Administrator sign in";
+    $("login-secret-label").textContent = "Administrator password";
+    $("token").autocomplete = "current-password";
+    $("login-guidance").textContent = "Sign in to manage Nexus. No SSH or one-time code is needed for normal access.";
+    $("login-help").textContent = "Remembered devices stay signed in for 30 days, including management restarts. HTTP on a trusted LAN does not encrypt your password or session.";
+  } else {
+    $("login-title").textContent = "Initialise Nexus";
+    $("login-secret-label").textContent = "Installation access code";
+    $("token").autocomplete = "off";
+    $("login-guidance").textContent = "Open the protected first-access entry supplied by your installation. Once access is approved, create your administrator password here.";
+    $("login-help").textContent = "Installation approval is needed only for first setup. Normal sign-in uses your administrator password, not an installation code.";
+  }
+}
 function signedOut(reason = "expired") {
+  if (initialisationMode) { initialisationMode = false; adminPasswordMode = false; }
   authorizationNotice = reason === "logout"
     ? (adminPasswordMode
       ? "Signed out. Local drafts and temporary inputs were cleared. Sign in again with your administrator password."
@@ -127,6 +158,7 @@ function signedOut(reason = "expired") {
   csrf = "";
   session = "";
   $("token").value = "";
+  $("confirm-password").value = "";
   mode = "control";
   sessionStorage.removeItem("nexus.management.session");
   localStorage.removeItem("nexus.management.session");
@@ -137,7 +169,9 @@ function signedOut(reason = "expired") {
   $("account-endpoints").replaceChildren();
   $("account-fields").disabled = true;
   $("login").hidden = false;
-  for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = true;
+  if ($("settings-dialog").open) $("settings-dialog").close("signed-out");
+  renderLoginMode();
+  for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open"]) $(id).hidden = true;
   message(authorizationNotice, true);
   $("token").focus();
 }
@@ -259,6 +293,7 @@ function openLibrary(origin = "overview", importProfile = false, task = importPr
   accountContext = null;
   libraryTask = task;
   libraryOrigin = origin;
+  $("library-close").textContent = origin === "settings" ? "Back to Settings" : "Close library";
   controlView = "library";
   showMode("control");
   $("library-tasks").open = true;
@@ -285,8 +320,22 @@ function closeLibrary() {
   } else {
     controlView = "overview";
     renderWorkspace();
-    $("library-open").focus();
+    if (libraryOrigin === "settings") {
+      showMode(settingsReturnMode);
+      openSettings();
+    } else $("library-open").focus();
   }
+}
+function openSettings() {
+  if (busy || !session || initialisationMode) return;
+  settingsReturnMode = mode;
+  $("settings-dialog").returnValue = "";
+  $("settings-dialog").showModal();
+}
+function settingsLibrary(task) {
+  const origin = controlView === "editor" && draft ? "editor" : "settings";
+  $("settings-dialog").close("navigate");
+  openLibrary(origin, task === "import", task);
 }
 function discardQuestion() {
   return draft?.saveUncertain
@@ -1312,7 +1361,7 @@ async function refresh() {
 }
 async function openWorkspace() {
   $("login").hidden = true;
-  for (const id of ["workspace", "mode-nav", "advanced-toggle"]) $(id).hidden = false;
+  for (const id of ["workspace", "mode-nav", "advanced-toggle", "settings-open"]) $(id).hidden = false;
   $("advanced").checked = advancedPreference();
   showAdvanced();
   showMode(mode);
@@ -1323,6 +1372,8 @@ function setBusy(value) {
   busy = value;
   $("revoke-sessions").disabled = value;
   $("remember-device").disabled = value;
+  $("initialise-cancel").disabled = value;
+  for (const id of ["settings-open", "settings-import", "settings-accounts", "settings-sessions"]) $(id).disabled = value;
   for (const id of ["save", "add-service", "cancel-edit", "editor-back", "resume-edit", "editor-library", "library-open", "library-close", "library-import", "library-accounts", "library-overview", "import-account-action", "refresh", "logout", "sign-in", "editor-import", "import-submit", "return-to-selection", "history-export", "history-preview", "history-repair-open", "history-archives-open", "history-task-back", "history-close", "history-capacity-action", "history-return-repair", "archive-list", "archive-preview"]) $(id).disabled = value || $(id).dataset.blocked === "true";
   $("archive-fields").disabled = value;
   for (const button of $("archive-items").querySelectorAll("button")) button.disabled = value;
@@ -1957,6 +2008,17 @@ $("resume-edit").addEventListener("click", () => resumeEditor());
 $("editor-library").addEventListener("click", () => openLibrary("editor"));
 $("editor-import").addEventListener("click", () => openLibrary("editor", true));
 $("library-open").addEventListener("click", () => openLibrary());
+$("settings-open").addEventListener("click", openSettings);
+$("settings-close").addEventListener("click", () => $("settings-dialog").close());
+$("settings-import").addEventListener("click", () => settingsLibrary("import"));
+$("settings-accounts").addEventListener("click", () => settingsLibrary("accounts"));
+$("settings-sessions").addEventListener("click", () => {
+  $("settings-dialog").close("navigate");
+  $("revoke-sessions").click();
+});
+$("settings-dialog").addEventListener("close", () => {
+  if (session && $("settings-dialog").returnValue !== "navigate") $("settings-open").focus();
+});
 $("library-close").addEventListener("click", closeLibrary);
 $("library-import").addEventListener("click", () => openLibrary(libraryOrigin, true));
 $("library-accounts").addEventListener("click", () => openLibrary(libraryOrigin, false, "accounts"));
@@ -2182,14 +2244,23 @@ $("service-form").addEventListener("keydown", (event) => {
 });
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (busy) return;
+  if (busy) return; // One submitted sign-in/setup attempt at a time.
   const token = $("token").value;
   const remember = adminPasswordMode && $("remember-device").checked;
+  const initialising = initialisationMode;
+  const confirmation = $("confirm-password").value;
+  if (initialising && (token.length < 8 || token !== confirmation)) {
+    message("Enter and confirm the same administrator password (8–256 characters).", true);
+    $("confirm-password").focus();
+    return;
+  }
   $("token").value = "";
+  $("confirm-password").value = "";
   setBusy(true);
   try {
-    const result = await api("/api/login", "POST", adminPasswordMode
-      ? {password: token, remember} : {token});
+    const result = initialising
+      ? await api("/api/admin/initialise", "POST", {password: token, confirmation, remember})
+      : await api("/api/login", "POST", adminPasswordMode ? {password: token, remember} : {token});
     csrf = result.csrf;
     session = result.session;
     authorizationNotice = "";
@@ -2197,10 +2268,39 @@ $("login-form").addEventListener("submit", async (event) => {
     localStorage.removeItem("nexus.management.session");
     (remember ? localStorage : sessionStorage)
       .setItem("nexus.management.session", session);
+    if (result.setup_required) {
+      initialisationMode = true;
+      adminPasswordMode = true;
+      renderLoginMode();
+      message("Installation access approved. Create your administrator password to open Nexus.");
+      $("token").focus();
+      return;
+    }
+    initialisationMode = false;
+    adminPasswordMode = true;
+    renderLoginMode();
     await openWorkspace();
     message("Signed in. No runtime action was sent. Service availability remains unknown.");
     $("control-title").focus();
-  } catch (error) { message(error.message, true); }
+  } catch (error) {
+    if (initialising) {
+      try {
+        const configuration = await api("/api/auth");
+        if (configuration.mode === "password") {
+          initialisationMode = false;
+          adminPasswordMode = true;
+          session = ""; csrf = "";
+          authorizationNotice = "";
+          sessionStorage.removeItem("nexus.management.session");
+          localStorage.removeItem("nexus.management.session");
+          renderLoginMode();
+          message("Password setup may have completed. Sign in with your chosen administrator password; setup was not repeated.", true);
+          return;
+        }
+      } catch (_) { /* Preserve the original error; never retry setup automatically. */ }
+    }
+    message(error.message, true);
+  }
   finally { setBusy(false); }
 });
 $("service-form").addEventListener("submit", async (event) => {
@@ -2286,29 +2386,31 @@ $("revoke-sessions").addEventListener("click", async () => {
   } catch (error) { message(error.message, true); }
   finally { setBusy(false); }
 });
+$("initialise-cancel").addEventListener("click", () => {
+  if (busy || !initialisationMode) return;
+  $("token").value = "";
+  $("confirm-password").value = "";
+  $("remember-device").checked = false;
+  message("Initialisation was not submitted. No password was set. You can continue here when ready.");
+  $("token").focus();
+});
 window.addEventListener("beforeunload", (event) => {
   if (draft && draft.dirty) { event.preventDefault(); event.returnValue = ""; }
 });
 api("/api/auth").then(async (configuration) => {
   adminPasswordMode = configuration.mode === "password";
-  $("remember-choice").hidden = !adminPasswordMode;
-  $("revoke-sessions").hidden = !adminPasswordMode;
+  renderLoginMode();
   $("sign-in").disabled = false;
-  if (adminPasswordMode) {
-    $("login-title").textContent = "Administrator sign in";
-    $("login-secret-label").textContent = "Administrator password";
-    $("token").autocomplete = "current-password";
-    $("login-guidance").textContent = "Sign in to manage Nexus. No SSH or one-time code is needed for normal access.";
-    $("login-help").textContent = "Remembered devices stay signed in for 30 days, including management restarts. HTTP on a trusted LAN does not encrypt your password or session.";
-  } else {
-    $("login-title").textContent = "Protected local access";
-    $("login-secret-label").textContent = "Local login token";
-    $("login-guidance").textContent = "Copy the one-time token from the private bootstrap-token file shown by your launcher. It expires after 15 minutes. Never place it in the address bar.";
-    $("login-help").textContent = "Expired or used token? Restart management to issue a new one. Browser sessions end on restart or after eight hours.";
-  }
   if (session) {
     const result = await api("/api/session");
     csrf = result.csrf;
-    await openWorkspace();
+    if (result.setup_required) {
+      initialisationMode = true;
+      adminPasswordMode = true;
+      renderLoginMode();
+      $("token").focus();
+    } else {
+      await openWorkspace();
+    }
   }
 }).catch((error) => { message(error.message, true); });

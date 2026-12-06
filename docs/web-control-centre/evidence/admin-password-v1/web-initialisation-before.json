@@ -1,0 +1,14 @@
+{
+  "outcome": "HOLD",
+  "scope": "Frozen isolated application; synthetic password; headless actual DOM.",
+  "production_requests": 0,
+  "runtime_actions": 0,
+  "candidate_sha256": "3c87d3304954d40b014a8e41196bfb8624b844d0532f54c0a7582fbaa28a054f",
+  "web_initialisation_prompt": {
+    "visible": false,
+    "workspace_hidden": false,
+    "heading": false
+  },
+  "failure_kind": "AssertionError",
+  "failure_phase": "web-initialisation"
+}

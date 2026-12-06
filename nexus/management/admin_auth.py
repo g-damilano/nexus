@@ -121,19 +121,26 @@ class AdminAuthentication:
     def save(self, value):
         self._write(self.path, json.dumps(value, allow_nan=False).encode())
 
-    def set_password(self, password):
+    @staticmethod
+    def prepare_password(password):
         salt = secrets.token_bytes(16)
         encoded = _hash(_password(password), salt)
+        return {"algorithm": "scrypt-32768-8-1", "salt": salt.hex(), "hash": encoded}
+
+    def _commit_password(self, record, *, create_only=False):
+        if create_only and self.configured:
+            raise BootstrapError("An administrator already exists.")
         # Persist the no-downgrade decision first, even if credential writing fails.
         self._write(self.marker, b"password-v1\n")
-        self.save({"version": 1, "password": {
-            "algorithm": "scrypt-32768-8-1", "salt": salt.hex(), "hash": encoded,
-        }, "sessions": {}})
+        self.save({"version": 1, "password": record, "sessions": {}})
         # Once password access is configured, bootstrap tokens cannot log in.
         for name in ("bootstrap-token", "bootstrap-auth.json"):
             path = self.path.with_name(name)
             _unlinked(path)
             path.unlink(missing_ok=True)
+
+    def set_password(self, password, *, create_only=False):
+        self._commit_password(self.prepare_password(password), create_only=create_only)
 
     def verify(self, password):
         value = self.load()["password"]
@@ -197,7 +204,7 @@ def main(argv=None):
                 password = getpass("Administrator password: ")
                 if password != getpass("Confirm administrator password: "):
                     raise BootstrapError("Passwords do not match.")
-            AdminAuthentication(state.directory).set_password(password)
+            AdminAuthentication(state.directory).set_password(password, create_only=args.create_only)
         print("Administrator password configured. Previous sessions revoked. No VPN started.")
         return 0
     except (BootstrapError, UnicodeError, OSError):

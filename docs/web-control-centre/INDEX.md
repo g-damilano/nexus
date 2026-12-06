@@ -4,9 +4,13 @@
 [single-admin password access before first functional-interface testing](DEPLOYMENT-SPECIFICATION.md#everyday-authentication--scope-clarification-2026-12-06).
 Password setup once, remembered devices, restart-persistent sessions,
 logout/revocation and exceptional recovery. All other authentication/role/HTTPS
-features deferred. [Password candidate and replay](admin-password-v1.md):143 scoped
-passes/1 skip, actual frozen headless DOM and native prerequisites pass; installed
-real-password provisioning/transition remains pending.
+features deferred. [Password implementation and replay](admin-password-v1.md):
+actual installed password login/restart/revocation and direct LAN checks pass.
+Web-interface first-run creation/confirmation and visible Settings implemented;
+172 source tests pass/1 skip and actual isolated headless fresh-owner/password/
+Remember/restart/Settings task replay passes. Existing installed administrator
+preserved; no new deployment. Automatic provider retrieval still needs identified
+vendor; manual file import/encrypted account tasks are real, not an automatic connector.
 
 **AUTH-ROLES requirements clarification:**
 [Admin/User scope and authorised in-interface elevation](DEPLOYMENT-SPECIFICATION.md#admin-and-user-roles--scope-clarification-2026-12-06).

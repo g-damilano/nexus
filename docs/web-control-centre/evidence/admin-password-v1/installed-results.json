@@ -1,0 +1,79 @@
+{
+  "source_checkpoint": "d1f6719f2aa46da82ced68ea17d72c71444b1fba",
+  "actual_native_transition": {
+    "outcome": "PASS_NATIVE_ADMIN_PASSWORD_ACTIVATED",
+    "phase": "complete",
+    "vpn_actions": 0,
+    "unrelated_stop_requests": 0,
+    "firewall_changes": 0,
+    "candidate_sha256": "3c87d3304954d40b014a8e41196bfb8624b844d0532f54c0a7582fbaa28a054f",
+    "password_login": true,
+    "actual_restart_session_persistence": true,
+    "second_device_revocation": true,
+    "actual_logout": true,
+    "no_bootstrap_credential": true,
+    "critical_state_preserved": true,
+    "protected_status": 401,
+    "service_nonroot": true,
+    "exact_owned_listeners": true,
+    "observed_existing_services": 38,
+    "observed_existing_containers": 61,
+    "unrelated_service_pid_changes": 0,
+    "unrelated_stable_container_changes": 0,
+    "preexisting_unstable_records": 11,
+    "management_starts": 2,
+    "rollback_performed": false
+  },
+  "direct_lan_password_mode": {
+    "outcome": "PASS_ACTUAL_LAN_PASSWORD_MODE_AND_GUARDS",
+    "cases": [
+      {
+        "case": "password_mode",
+        "status": 200,
+        "expected": 200,
+        "password_mode": true
+      },
+      {
+        "case": "health",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "case": "login_document",
+        "status": 200,
+        "expected": 200,
+        "password_and_remember_controls": true,
+        "no_static_token_restart_instructions": true
+      },
+      {
+        "case": "protected_configuration",
+        "status": 401,
+        "expected": 401
+      },
+      {
+        "case": "protected_session",
+        "status": 401,
+        "expected": 401
+      },
+      {
+        "case": "foreign_origin",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "wrong_host",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "case": "forged_forwarding",
+        "status": 403,
+        "expected": 403
+      }
+    ],
+    "password_reads": 0,
+    "login_requests": 0,
+    "runtime_actions": 0
+  },
+  "scope": "Actual configured single-admin password access; not first-run browser initialization, user functional acceptance, HTTPS, roles or live VPN."
+}

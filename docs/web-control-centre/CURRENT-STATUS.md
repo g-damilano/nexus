@@ -5,10 +5,17 @@ first functional-interface testing**. Set once, normal password sign-in,
 Remember this device, sessions across management restarts, logout/revocation and
 exceptional local recovery. Google/Apple, User roles/elevation, personalised
 routing, 2FA and HTTPS implementation all deferred beyond this milestone.
-[Password candidate](admin-password-v1.md):143 scoped passes/1 skip, frozen actual
-headless DOM password/Remember/logout/restart replay and native96-file prerequisite
-checks pass. Private real-password confirmation/installed transition is pending;
-no installed password-mode claim yet.
+[Password access](admin-password-v1.md) is installed: actual password login,
+restart persistence, logout/revocation, preserved state/workloads and eight direct
+LAN guards pass. User correction requires first-run password creation **in the web
+interface**, not the temporary desktop prompt.
+Browser-first creation/confirmation and a genuine Settings dialog are now
+implemented and isolated-headless qualified;172 affected tests pass/1 skip.
+Settings reuses manual provider-file import/encrypted endpoint accounts and
+preserves Control/Service status. Automatic provider retrieval awaits reliable
+provider identity; no vendor assumed. New source is not deployed: preserve the
+current administrator/sessions, no reset. See the follow-up evidence in the same
+receipt; complete installed/accessibility/human/live gates remain open.
 
 AUTH-ROLES author requirement: **Admin** manages Nexus overall; **User** is limited
 to their own personalisation, including proposed dynamic personalised routing.

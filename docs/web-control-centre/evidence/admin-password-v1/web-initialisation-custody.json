@@ -1,0 +1,37 @@
+{
+  "operator_local_root": "H:/NexusQualification/admin-password-v1",
+  "access": "Operator workspace required; not a public release or downloadable installer.",
+  "artifacts": {
+    "browser_trial.py": {
+      "sha256": "4641c0532e0ac3cbec7b24647fb1785ce8e6e6a90cd6061886d54adc12ea49f6",
+      "qualification": "Executed synthetic before/after headless DOM; reuses repository CDP helper."
+    },
+    "build_candidate.py": {
+      "sha256": "a310e892024730a917d85ca78b1f404b3caaaa79898fa1fc752596dfcda1eefe",
+      "qualification": "Executed to freeze candidate; uses retained LAN candidate as immutable base."
+    },
+    "web-initialisation-candidate/candidate.zip": {
+      "sha256": "109c04f419a4d464165bf412877efe562b087f9a72b4ad775e74b28d15a0083f",
+      "qualification": "96 application files plus two isolated launchers; source manifest published separately."
+    },
+    "web-initialisation-candidate/candidate.json": {
+      "sha256": "2efba4c24f9dd791fa4ffc0ab2e231d3749d4fdd9b6667bed5f31f47b3898c9b",
+      "qualification": "Exact copied public manifest."
+    },
+    "web-initialisation-source-final.txt": {
+      "sha256": "46985f46cb5dc677da8289129eb0e837b60305b098077c4ea63f59d738f06ea5",
+      "qualification": "UTF-16 PowerShell capture; pytest172 pass/1 skip/12.29s and empty guards, wrapper1."
+    },
+    "prepare_candidate.py": {
+      "sha256": "a3729782c84fe5e77f093e330cfbc7839e3b90229806b83a9fa81722faaaca15",
+      "qualification": "Draft only; unreviewed/unexecuted for this candidate. No remote authority."
+    },
+    "upgrade_preserving_admin.py": {
+      "sha256": "441f2c254274a40a5972f25d85cded0c1872624290616dd681c72f9c161af88c",
+      "qualification": "Draft only; unreviewed/unexecuted. No installed upgrade or rollback qualification."
+    }
+  },
+  "public_source_recovery": "Feature source and API tests are committed; browser candidate and driver recovery requires operator-local custody.",
+  "integrated_G17": "HOLD",
+  "secret_material_published": false
+}

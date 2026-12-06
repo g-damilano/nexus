@@ -1,0 +1,32 @@
+{
+  "outcome": "PASS_FROZEN_ADMIN_PASSWORD_HEADLESS_DOM",
+  "scope": "Frozen isolated application; synthetic password; headless actual DOM.",
+  "production_requests": 0,
+  "runtime_actions": 0,
+  "candidate_sha256": "109c04f419a4d464165bf412877efe562b087f9a72b4ad775e74b28d15a0083f",
+  "web_initialisation_prompt": {
+    "visible": true,
+    "workspace_hidden": true,
+    "heading": true
+  },
+  "cancel_preserves_uninitialised_owner": true,
+  "initialisation_360_no_overflow": true,
+  "password_created_by_real_web_handler": true,
+  "ordinary_session_storage_only": true,
+  "settings_preserves_status_origin": true,
+  "settings_360_no_overflow": true,
+  "settings_real_import_task": true,
+  "settings_real_account_task": true,
+  "settings_returns_focus_and_mode": true,
+  "logout_clears_both_stores": true,
+  "password_login_render": {
+    "label": true,
+    "no_token_restart_help": true,
+    "autocomplete": true
+  },
+  "remember_local_storage_only": true,
+  "actual_management_restart_session_preserved": true,
+  "revocation_control_visible": true,
+  "foreign_request_blocks": 0,
+  "final_logout": true
+}

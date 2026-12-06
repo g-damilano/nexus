@@ -1,0 +1,37 @@
+{
+  "base_checkpoint": "d1f6719f2aa46da82ced68ea17d72c71444b1fba",
+  "python": "3.12.10",
+  "command": "J:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_admin_password_auth.py tests/test_management_server.py tests/test_management_bootstrap.py tests/test_management_security_review.py tests/test_management_visual_contract.py tests/test_management_workspace.py",
+  "packaged_imports": "src/nexus",
+  "passed": 172,
+  "skipped": 1,
+  "seconds": 12.29,
+  "offline_guard_blocked_events": [],
+  "capture": {
+    "powershell_warning_stream_wrapper_exit": 1,
+    "native_python_exit": "NOT_CAPTURED",
+    "pytest_summary": "172 passed, 1 skipped, 1 warning in 12.29s",
+    "interpretation": "Passing pytest summary; PowerShell stderr redirection produced NativeCommandError on the existing pytest-asyncio warning. Not a captured native exit0."
+  },
+  "retained_results": [
+    {"scope": "Fresh six-file baseline", "passed": 164, "skipped": 1, "seconds": 6.16},
+    {"scope": "New missing-route counterexample", "failed": 1, "expected_status": 200, "observed_status": 404},
+    {"scope": "Mirrored static byte equality", "passed": 167, "failed": 2, "skipped": 1, "cause": "One CRLF/LF materialisation difference; source semantics equal; fixed both mirrors without oracle changes."},
+    {"scope": "Before two final commit-boundary guard corrections", "passed": 169, "skipped": 1, "seconds": 8.03}
+  ],
+  "critical_cases": [
+    "Anonymous setup refused",
+    "Owner session and CSRF required",
+    "Confirmation and exact Remember shape",
+    "Concurrent setup refused",
+    "Cancelled request before commit preserves unconfigured state",
+    "Owner logout during hashing prevents commit",
+    "Vanished or closed transport prevents commit",
+    "Uncertain credential write fails closed",
+    "Lost response after commit permits ordinary password login",
+    "Repeated setup never overwrites configured administrator or valid sessions"
+  ],
+  "warnings_retained": ["pytest-asyncio fixture loop scope unset", "aiohttp NotAppKeyWarning"],
+  "independent_static_source_review": "ACCEPT_SCOPED_WEB_INIT_AND_SETTINGS_SOURCE",
+  "scope": "Affected source/API and UI contracts; no installed upgrade, human acceptance or live VPN qualification."
+}
