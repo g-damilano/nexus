@@ -3,7 +3,9 @@ from copy import deepcopy
 
 import pytest
 
-from scripts.management_deployment_preflight import STATE, state_mount_preflight
+from scripts.management_deployment_preflight import (
+    STATE, deployment_profile_contract, state_mount_preflight,
+)
 
 
 def plan():
@@ -101,3 +103,60 @@ def test_rejection_never_echoes_untrusted_private_values():
     declaration = plan()
     declaration[0]["source"] = "/PRIVATE_TOKEN/key"
     assert "PRIVATE_TOKEN" not in str(state_mount_preflight(declaration))
+
+
+@pytest.mark.parametrize("profile,invocation,adapter,state,owner,docker", [
+    ("LOCAL-DOCKER", "local", "local_docker", "/var/lib/nexus", "container_uid_10001", True),
+    ("DIRECT-SERVER", "direct", "native_systemd", "/var/lib/nexus-management", "nexus-management", False),
+    ("DIRECT-SERVER", "ssh", "native_systemd", "/var/lib/nexus-management", "nexus-management", False),
+])
+def test_profile_contract_resolves_explicit_packaging_without_granting_authority(
+    profile, invocation, adapter, state, owner, docker,
+):
+    result = deployment_profile_contract(profile, invocation)
+    assert result["outcome"] == "CONTRACT_ONLY"
+    assert result["adapter"] == adapter and result["state_directory"] == state
+    assert result["state_owner"] == owner and result["docker_required"] is docker
+    for field in ("launch_authorized", "authentication_change_authorized", "migration_authorized",
+                  "management_ready", "routing_verified"):
+        assert result[field] is False
+    assert result["current_access"] == "protected_bootstrap_or_configured_administrator"
+    assert result["routing_scope"] == "explicit_selected_traffic_only"
+    assert result["routing_mechanism"] == "requires_platform_qualification"
+    assert "actual_selected_traffic" in result["required_gates"]
+    assert "state_preserving_lifecycle" in result["required_gates"]
+
+
+@pytest.mark.parametrize("profile,invocation", [
+    (None, "local"), ([], "direct"), ({}, "ssh"), (True, "direct"),
+    ("LOCAL-DOCKER", None), ("LOCAL-DOCKER", "ssh"), ("LOCAL-DOCKER", "direct"),
+    ("DIRECT-SERVER", "local"), ("SERVER-DOCKER", "ssh"), ("", ""),
+    ("local-docker", "local"), ("DIRECT-SERVER", "/PRIVATE_TOKEN/command"),
+])
+def test_ambiguous_or_unqualified_profile_cannot_choose_policy_or_echo_inputs(profile, invocation):
+    result = deployment_profile_contract(profile, invocation)
+    assert result["outcome"] == "BLOCKED"
+    assert "profile" not in result and "adapter" not in result
+    assert result["authentication_change_authorized"] is False
+    assert "PRIVATE_TOKEN" not in str(result)
+
+
+def test_direct_and_ssh_share_native_contract_not_different_installations():
+    direct = deployment_profile_contract("DIRECT-SERVER", "direct")
+    ssh = deployment_profile_contract("DIRECT-SERVER", "ssh")
+    assert direct.pop("invocation") == "direct" and ssh.pop("invocation") == "ssh"
+    assert direct == ssh
+    assert direct["target_access"] == "authenticated_admin_user"
+    assert direct["target_status"] == "login_free_sanitized"
+    assert "server_roles_and_ingress_identity" in direct["required_gates"]
+
+
+def test_local_target_never_removes_existing_authentication_or_grants_expert_privileges():
+    result = deployment_profile_contract("LOCAL-DOCKER", "local")
+    assert result["target_access"] == "qualified_single_owner_loopback"
+    assert result["disclosure"] == "simple_expert"
+    assert "local_no_login" in result["required_gates"]
+    assert result["authentication_change_authorized"] is False
+    assert result["migration_authorized"] is False
+    result["shared_state"] = ()
+    assert "credential.key" in deployment_profile_contract("LOCAL-DOCKER", "local")["shared_state"]

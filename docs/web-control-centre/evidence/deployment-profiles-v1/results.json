@@ -1,0 +1,18 @@
+{
+  "base_checkpoint": "a836b29364ca67574a89ce45e4aa927334f19546",
+  "unit": "ND-01",
+  "scope": "Pure declared deployment profile contract and adjacent existing native package/mount regressions; no deployed profile support.",
+  "command": "J:/GitHub/nexus/.venv/Scripts/python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_deployment_preflight.py tests/test_linux_server_package.py",
+  "python": "3.12.10",
+  "packaged_imports": "src/nexus",
+  "baseline": {"passed": 60, "seconds": 19.69, "native_python_exit": 0, "offline_guard_blocked_events": []},
+  "after": {"passed": 77, "seconds": 19.56, "native_python_exit": 0, "offline_guard_blocked_events": []},
+  "new_cases": 17,
+  "warning_retained": "pytest-asyncio fixture loop scope unset",
+  "runtime_source_changed": false,
+  "authentication_changed": false,
+  "installed_state_changed": false,
+  "host_network_or_vpn_actions": 0,
+  "new_deployment_qualified": false,
+  "cost_active_wait_tokens_provider": "UNKNOWN"
+}

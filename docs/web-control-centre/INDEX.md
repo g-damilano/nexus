@@ -1,6 +1,12 @@
 # Recoverable development index
 
-**LOCAL-DOCKER / DIRECT-SERVER — current author requirements:** [deployment blueprint section 0, HORE outcome contract and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Local Docker and direct native server via shell/SSH, automatic startup, verified actual route, interoperability (Pi-hole/DNS/firewall/VPN), local loopback Simple/Expert no routine login, server Admin/User personalized routes, mandatory login-free status. Native capability is the primary server route; existing installed admin-only test retained. Requirements only; new units NOT_RUN; no release or runtime change. See [current frontier](CURRENT-STATUS.md).
+**ND-01:** [deployment profiles, ownership/trust and routing scope](deployment-profiles-v1.md).
+Executable pure contract reuses the existing preflight seam; local Docker and
+native direct/SSH server remain distinct, same canonical engine/state. Current
+authentication preserved; future no-login/roles/status unqualified.77 scoped
+tests pass after60-test baseline, native exit0, guard[]. No host/runtime change.
+
+**LOCAL-DOCKER / DIRECT-SERVER — current author requirements:** [deployment blueprint section 0, HORE outcome contract and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Local Docker and direct native server via shell/SSH, automatic startup, verified actual route, interoperability (Pi-hole/DNS/firewall/VPN), local loopback Simple/Expert no routine login, server Admin/User personalized routes, mandatory login-free status. Native capability is the primary server route; existing installed admin-only test retained. ND-01 contract progress is above; new profile runtime support remains unqualified. No release or runtime change. See [current frontier](CURRENT-STATUS.md).
 
 **ADMIN-FIRST current delivery priority:**
 [single-admin password access before first functional-interface testing](DEPLOYMENT-SPECIFICATION.md#everyday-authentication--scope-clarification-2026-12-06).

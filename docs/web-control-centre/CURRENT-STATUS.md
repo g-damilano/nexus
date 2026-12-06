@@ -1,6 +1,15 @@
 # Nexus — current development status
 
-**LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. Requirements only, all new unit implementation/qualification NOT_RUN. First new unit ND-01; ND-02 and status design when dependencies permit. No deployment or migration authorized.
+**ND-01 profile/authority contract:** [reconciled local Docker/native server
+ownership, access and routing matrix](deployment-profiles-v1.md) plus pure
+profile resolver in the existing deployment-preflight seam. Three explicit
+profile/transports; direct and SSH share one native contract. Target local
+no-login is not a current auth switch; launch/migration/auth change/readiness/
+verified routing remain denied.60 baseline/77 after offline tests pass, native
+exit0/guard[]. No runtime/deployment/state change. ND-02 is the next independent
+implementation unit; actual target/profile acceptance and native-method holds remain.
+
+**LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
 first functional-interface testing**. Set once, normal password sign-in,
