@@ -1,5 +1,7 @@
 # Nexus — current development status
 
+**DOCKER-FIRST author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-docker-first-deployment-access-and-interoperability--author-refinement-2026-12-06). Two primary Docker routes: local and server (direct/SSH). Qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path preserved; current installed ADMIN-FIRST milestone unchanged. Requirements only, all new unit implementation/qualification NOT_RUN. First new unit ND-01; ND-02 and status design when dependencies permit. No deployment or migration authorized.
+
 ADMIN-FIRST latest author priority: **administrator password access only for the
 first functional-interface testing**. Set once, normal password sign-in,
 Remember this device, sessions across management restarts, logout/revocation and

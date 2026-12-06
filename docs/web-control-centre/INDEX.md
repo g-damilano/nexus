@@ -1,5 +1,7 @@
 # Recoverable development index
 
+**DOCKER-FIRST — current author requirements:** [deployment blueprint section 0, HORE outcome contract and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-docker-first-deployment-access-and-interoperability--author-refinement-2026-12-06). Local Docker and server Docker direct/SSH, automatic startup, verified actual route, interoperability (Pi-hole/DNS/firewall/VPN), local loopback Simple/Expert no routine login, server Admin/User personalized routes, mandatory login-free status. Native capability and existing installed admin-only test retained. Requirements only; new units NOT_RUN; no release or runtime change. See [current frontier](CURRENT-STATUS.md).
+
 **ADMIN-FIRST current delivery priority:**
 [single-admin password access before first functional-interface testing](DEPLOYMENT-SPECIFICATION.md#everyday-authentication--scope-clarification-2026-12-06).
 Password setup once, remembered devices, restart-persistent sessions,
