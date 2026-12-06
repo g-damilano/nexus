@@ -1,5 +1,13 @@
 # Nexus — current development status
 
+AUTH-SCOPE author clarification: **2FA is optional and deferred to a later feature**.
+It must not gate initial setup, normal password login, LAN access or remediation
+of the current bootstrap-token burden. **Google/Apple sign-in is the preferred
+direction**, not a completed integration or a local-password-only commitment.
+Provider setup, authorized-admin identity, local fallback and HTTPS/callback/
+outage design remain open. No authentication/session implementation or installed-
+server change in this requirements-only clarification.
+
 LAN-HTTP [explicit trusted-LAN activation and retained holds](lan-access-v1.md):
 author subsequently requested HTTP after plaintext-risk disclosure. Supported
 exact-address/private-client-CIDR mode preserves default loopback and auth/origin/

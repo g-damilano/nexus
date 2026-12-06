@@ -1,5 +1,10 @@
 # Recoverable development index
 
+**AUTH-SCOPE requirements clarification:**
+[Google/Apple preferred sign-in direction; optional later 2FA](DEPLOYMENT-SPECIFICATION.md#everyday-authentication--scope-clarification-2026-12-06).
+Provider identity/HTTPS callback and local fallback design remain open; no login
+implementation, provider registration or live-server change.
+
 **LAN-HTTP explicit activation:**
 [source, preserved failures, native activation and direct LAN guards](lan-access-v1.md).
 One exact interface/address/client-CIDR/TCP-port UFW rule, eleven actual HTTP cases,

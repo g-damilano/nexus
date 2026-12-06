@@ -53,6 +53,34 @@ evidence that a downloadable installer is already available.
 
 Local desktop opens the actual management URL after a successful health check. Headless server provides an authenticated access route, using a secure initial local/SSH-tunnel path or explicitly authorized protected remote access. Never publish an unauthenticated management or proxy endpoint. Do not expose management on all host interfaces by default. Require authentication, secure transport for remote access and expiring one-time bootstrap credentials or an equivalent qualified local-admin flow. Distinguish the management port from user-configured service ports. Display chosen URL and recovery path if default management port conflicts. No fixed password/key, no unrestricted command runner, no privileged host/container control socket in the web app.
 
+### Everyday authentication — scope clarification (2026-12-06)
+
+Authentication clarification (author, 2026-12-06): **two-factor authentication
+(2FA) is optional and a later feature**. Do not require 2FA enrollment for initial
+setup, normal password login or LAN access, or make its implementation a dependency
+of the everyday-login remediation. A one-time bootstrap/recovery code is not
+itself a second authentication factor. The future 2FA method, enrollment and
+recovery design remain unselected. This clarification changes requirements only;
+it does not implement persistent password login, change current sessions or
+disable authentication on the installed server.
+
+Preferred everyday-login direction (author, 2026-12-06): ideally offer **Sign in
+with Google** and **Sign in with Apple**. Record this as the desired sign-in
+experience, not a claim of provider integration or permission to create provider
+applications, incur fees or publish a callback service. Do not hard-wire the
+everyday-login remediation to a local-password-only architecture.
+
+Design must preserve an explicitly authorized administrator identity and a local
+fallback/recovery route; possession of any Google/Apple account must not grant
+Nexus administration. Resolve provider application requirements, approved HTTPS
+redirect addresses, identity/session validation and account linking before
+implementation. Do not assume a raw LAN HTTP address is an accepted callback or
+that this can be added solely by displaying provider buttons. No provider secret
+or password belongs in frontend assets or logs. Application-level 2FA stays
+optional/deferred; provider-controlled security challenges are not controlled by
+Nexus. HTTPS/callback architecture and offline/provider-outage behavior remain
+open design dependencies, not authorization to expose this server to the internet.
+
 ### Optional LAN HTTPS — scoped, deployment deferred (2026-12-06)
 
 Author decision: include authenticated LAN HTTPS as an optional deployment mode,
