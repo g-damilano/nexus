@@ -166,6 +166,6 @@ Gates: G01–G05 scoped contract/source review; G06/G08/G09 scoped synthetic tes
 G07/G14 partial actual headless source-candidate evidence only; G10/G11 retained
 failures and current dependency/evidence binding. G00 native authority, G12
 comparative cost, G13 installed end-to-end delivery, G15 product sufficiency and
-integrated G17 remain HOLD. G16 is pending exact feature readback and main
-README-only discovery at receipt creation. This bounded foundation is not
+integrated G17 remain HOLD. G16 PASS_SCOPED resolved: exact feature readback and
+README-only discovery at remote 892ccddb. This bounded foundation is not
 operational provider onboarding or a clean convergence round.

@@ -94,7 +94,7 @@ COPY-only transport preserved base/config, but the isolated proof then stopped
 at package prerequisites before installed application/health/401. Cause UNKNOWN;
 no further harness retry. Owned container stopped, no host/ports/VPN changes.
 Actual APT/systemd-host installation and acquisition/release remain HOLD.
-Independent source/HOLD custody accepted; exact publication pending.
+Independent source/HOLD custody accepted; exact publication resolved at remote 892ccddb.
 
 FA-RECOVERY [same-instance protected-access recovery and automated sign-in](first-access-recovery-v1.md):
 creator re-enables explicit access after cancel/timeout, with fresh authority

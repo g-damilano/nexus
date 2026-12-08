@@ -203,5 +203,5 @@ release by inference.
 artifact and result/readback hashes reconcile. This accepts source and accurate
 blocked-evidence custody, **not** native consumer/installer operation. Static
 review only, not an independent runtime replay. G16 exact source/receipt readback
-and README-only index pending; source recovery remains scoped to available
+and README-only index resolved at remote 892ccddb; source recovery remains scoped to available
 retained-wheel/local-artifact custody, not publisher/host/G00/G17 acceptance.
