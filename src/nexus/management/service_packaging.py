@@ -215,10 +215,18 @@ def _wheel(raw, *, match_current_assets=True):
         raise PackagingError("candidate_wheel_rejected") from None
 
 
-def stage_release(path, wheel, *, source_commit):
+def stage_release(path, wheel, *, source_commit, platform_arch="unknown", dependency_lock=None):
     path = _workspace(path)
     if not _id(source_commit, 40):
         raise PackagingError("candidate_source_rejected")
+    if platform_arch is not None and (not isinstance(platform_arch, str) or platform_arch.strip() == ""
+            or platform_arch.lower() != platform_arch):
+        raise PackagingError("candidate_platform_rejected")
+    if (dependency_lock is not None and (type(dependency_lock) is not dict or len(dependency_lock) > 16
+            or not all(isinstance(key, str) and re.fullmatch("[a-z][a-z0-9-]*", key) is not None
+                       for key in dependency_lock)
+            or not all(_id(value, 64) for value in dependency_lock.values()))):
+        raise PackagingError("candidate_dependency_rejected")
     wheel_filename, _ = _wheel(wheel)
     release = _digest(wheel)
     with instance_lock(path):
@@ -233,6 +241,7 @@ def stage_release(path, wheel, *, source_commit):
         files = render_assets(release) | {"nexus.whl": wheel}
         manifest = dict(version=1, release=release, source_commit=source_commit,
                         protocol_version=1, custody_schema=1, applied=False,
+                        platform_arch=platform_arch, dependency_lock=dependency_lock,
                         wheel_filename=wheel_filename, install_map=install_map(release, wheel_filename),
                         install_directories=install_directories(release),
                         files={name: _digest(raw) for name, raw in files.items()})
@@ -252,7 +261,8 @@ def verify_release(path, release):
     names = set(ASSET_NAMES) | {"nexus.whl"}
     if (type(manifest) is not dict or set(manifest) != {
             "version", "release", "source_commit", "protocol_version", "custody_schema",
-            "applied", "files", "install_map", "install_directories", "wheel_filename"}
+            "applied", "files", "install_map", "install_directories", "wheel_filename",
+            "platform_arch", "dependency_lock"}
             or type(manifest["version"]) is not int or manifest["version"] != 1
             or manifest["release"] != release or not _id(manifest["source_commit"], 40)
             or type(manifest["protocol_version"]) is not int or manifest["protocol_version"] != 1
@@ -262,7 +272,15 @@ def verify_release(path, release):
                 install_map(release, manifest["wheel_filename"]), sort_keys=True)
             or json.dumps(manifest["install_directories"], sort_keys=True) != json.dumps(
                 install_directories(release), sort_keys=True)
-            or set(manifest["files"]) != names):
+            or set(manifest["files"]) != names
+            or manifest["platform_arch"] is not None and (
+                not isinstance(manifest["platform_arch"], str) or manifest["platform_arch"].strip() == ""
+                or manifest["platform_arch"].lower() != manifest["platform_arch"])
+            or manifest["dependency_lock"] is not None and (
+                type(manifest["dependency_lock"]) is not dict or len(manifest["dependency_lock"]) > 16
+                or not all(isinstance(key, str) and re.fullmatch("[a-z][a-z0-9-]*", key) is not None
+                       for key in manifest["dependency_lock"])
+                or not all(_id(value, 64) for value in manifest["dependency_lock"].values()))):
         raise PackagingError("candidate_manifest_rejected")
     if {p.name for p in directory.iterdir()} != names | {"manifest.json"}:
         raise PackagingError("candidate_unexpected_files")
