@@ -2,6 +2,10 @@
 
 Scope: this feature branch. Do not treat this file as authorization to change live Nexus, deploy, or merge into main.
 
+## Authoritative development policy
+
+The [Industrial Agentic Production procedure](INDUSTRIAL-AGENTIC-PRODUCTION.md), adopted by the author on 2026-12-08, is the authoritative production policy for all development on this repository: orchestrator/subagent authority, production-line structure, work orders, checkpoints, validation and delivery gates. Where earlier working logic (for example reconstructed IPC-ASD v0.3 pipeline notes) differs, this procedure takes precedence. The pinned Kairos methodology remains the source for G00–G17 gates and documentation/custody requirements; this procedure does not waive them. Maintain the authoritative production record at [production-record-v1.md](docs/web-control-centre/production-record-v1.md).
+
 ## Recover before changing code
 
 1. Read [OpenCode handoff](docs/web-control-centre/OPENCODE-HANDOFF.md), then the linked product specifications and receipts. Resolve the current feature branch head and compare it with the handoff checkpoint. Preserve intervening work.
