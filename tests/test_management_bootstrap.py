@@ -179,3 +179,24 @@ def test_candidate_workspace_derived_and_never_adopted(tmp_path):
     assert again.workspace_path == state.directory / "candidate"
     assert again.workspace_path.is_relative_to(again.directory)
     assert not again.workspace_path.exists()  # bootstrap exposes path only; create_workspace is separate
+
+
+def test_recreation_never_overwrites_existing_instance(tmp_path, capsys):
+    """Spec L151: an existing instance is detected and offered explicit
+    repair/upgrade/migration, not overwritten. Recovery must not run on a
+    destination that already hosts a live instance."""
+    source = prepare_state(tmp_path / "source")
+    destination = prepare_state(tmp_path / "destination")
+    config = destination.config_path.read_bytes()
+    key = destination.key_path.read_bytes()
+    token = destination.token_path.read_text().strip()
+    assert main(["--recreate-from", str(source.directory),
+                 "--state-dir", str(destination.directory)]) == 1
+    err = capsys.readouterr().err
+    assert "Recovery never overwrites" in err
+    assert "repair/upgrade/migration" in err
+    assert "absent --state-dir" in err
+    assert "Recovery destination must not exist" not in err
+    assert destination.config_path.read_bytes() == config
+    assert destination.key_path.read_bytes() == key
+    assert destination.token_path.read_text().strip() == token

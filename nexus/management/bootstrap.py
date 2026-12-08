@@ -287,8 +287,16 @@ def main(argv: list[str] | None = None) -> int:
         args.state_dir = Path(os.environ.get("NEXUS_STATE_DIR", str(Path.home() / ".nexus-management")))
     try:
         if args.recreate_from is not None:
+            destination = args.state_dir
+            if destination.exists():
+                raise BootstrapError(
+                    "An existing instance is detected at " + str(destination) +
+                    ". Recovery never overwrites it: stop that instance, then use explicit "
+                    "repair/upgrade/migration with a separate authorized workflow, or choose "
+                    "an absent --state-dir for offline recovery."
+                ) from None
             from .state_recreation import recreate_state
-            recreate_state(args.recreate_from, args.state_dir)
+            recreate_state(args.recreate_from, destination)
         if args.container_gateway:
             from .container_transport import serve
             return serve(args.state_dir, args.port)
