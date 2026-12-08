@@ -160,6 +160,7 @@ class BootstrapState:
         self.auth_path = directory / "bootstrap-auth.json"
         self.config_path = directory / "configuration.json"
         self.profiles_path = directory / "profiles"
+        self.workspace_path = directory / "candidate"
 
     def consume_login(self, token: str, *, now: float | None = None) -> bool:
         """Single-process single-use verifier; called without awaiting by server."""
