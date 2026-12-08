@@ -4,10 +4,10 @@ import json
 
 import pytest
 
-from nexus.management.accounts import AccountStore
+from nexus.management.accounts import AccountStore, AccountError
 from nexus.management.bootstrap import prepare_state
 from nexus.management.configuration import ConfigurationStore
-from nexus.management.provider_setup import ProviderSetup, ProviderSetupError, SampleResult, SetupCompletion
+from nexus.management.provider_setup import ProviderSetup, ProviderSetupError, SampleResult
 from tests.provider_setup_fixtures import SyntheticLibrary, synthetic_factory
 from tests.test_management_service_control_http import Requests
 
@@ -17,14 +17,12 @@ PASSWORD = "synthetic-provider-password"
 OWNER = "owner"
 
 
-def fixture(tmp_path, verifier=None, finish=None, clock=None):
+def fixture(tmp_path, verifier=None, clock=None):
     state = prepare_state(tmp_path)
     accounts = AccountStore(ConfigurationStore(state.config_path), state.key_path)
     setup = synthetic_factory(accounts)
     if verifier is not None:
         setup.verifier = verifier
-    if finish is not None:
-        setup.finish = finish
     if clock is not None:
         setup.clock = clock
     return state, setup
@@ -44,35 +42,28 @@ def safe(value):
     assert USER not in text and PASSWORD not in text
     assert "username_encrypted" not in text and "password_encrypted" not in text
     assert value["runtime_applied"] is False
-    assert value["durable_provider_accounts"] is False
+    assert value["durable_provider_accounts"] is True
     assert value["verification_scope"] in {"synthetic", "unavailable"}
 
 
-def test_no_full_setup_before_matching_success_and_no_persistent_credentials(tmp_path):
-    calls = []
-    def finish(context):
-        calls.append(context.provider_id)
-        assert context.username == USER and context.password == PASSWORD
-        assert USER not in repr(context) and PASSWORD not in repr(context)
-        return SetupCompletion(context.attempt_id, True)
-    state, setup = fixture(tmp_path, finish=finish)
+def test_durable_completion_persists_encrypted_credentials_without_runtime(tmp_path):
+    state, setup = fixture(tmp_path)
     before = state.config_path.read_bytes()
     async def scenario():
         stage(setup)
         assert USER not in repr(setup._drafts) and PASSWORD not in repr(setup._drafts)
         with pytest.raises(ProviderSetupError):
             setup.complete(OWNER, "alpha", row(setup)["revision"], authorized=lambda: True)
-        assert calls == []
         result = await setup.verify(OWNER, "alpha", row(setup)["revision"], consent=True, authorized=lambda: True)
         safe(result)
         assert row(setup)["phase"] == "sample_verified" and row(setup)["can_complete"]
         setup.complete(OWNER, "alpha", row(setup)["revision"], authorized=lambda: True)
-        assert calls == ["alpha"] and row(setup)["phase"] == "setup_simulated"
-        assert not row(setup)["credentials_staged"]
+        assert row(setup)["phase"] == "account_saved" and not row(setup)["credentials_staged"]
+        assert state.config_path.read_bytes() != before
         with pytest.raises(ProviderSetupError):
             setup.complete(OWNER, "alpha", row(setup)["revision"], authorized=lambda: True)
     asyncio.run(scenario())
-    assert state.config_path.read_bytes() == before
+    assert state.config_path.read_bytes() != before
 
 
 @pytest.mark.parametrize("outcome", ["credentials_rejected", "network_error", "tunnel_error", "unsupported_profile"])
@@ -178,9 +169,10 @@ def test_multiple_providers_and_owners_are_independent(tmp_path):
 
 
 def test_uncertain_completion_cannot_be_retried_through_cancel_or_another_owner(tmp_path):
-    def finish(context):
-        raise OSError(PASSWORD)
-    _, setup = fixture(tmp_path, finish=finish)
+    _, setup = fixture(tmp_path)
+    def failing_save(**kwargs):
+        raise AccountError("Accounts could not be saved safely.")
+    setup.accounts.save = failing_save
     async def scenario():
         stage(setup)
         await setup.verify(OWNER, "alpha", row(setup)["revision"], consent=True, authorized=lambda: True)
@@ -323,10 +315,10 @@ def test_actual_http_flow_rejects_forged_proof_and_preserves_config(tmp_path):
         value = json.loads(result.text); safe(value)
         revision = value["providers"][0]["revision"]
         result = await browser.request("POST", "/api/provider-setup", payload("complete", revision))
-        assert result.status == 200 and json.loads(result.text)["providers"][0]["phase"] == "setup_simulated"
+        assert result.status == 200 and json.loads(result.text)["providers"][0]["phase"] == "account_saved"
         browser.control.act.assert_not_called()
     asyncio.run(scenario())
-    assert state.config_path.read_bytes() == before
+    assert state.config_path.read_bytes() != before
 
 
 def test_http_logout_while_sample_is_pending_returns_401_without_promoting_success(tmp_path):

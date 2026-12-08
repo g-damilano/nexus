@@ -2,7 +2,7 @@
 import copy
 import hashlib
 
-from nexus.management.provider_setup import ProviderSetup, SampleResult, SetupCompletion
+from nexus.management.provider_setup import ProviderSetup, SampleResult
 
 
 class SyntheticLibrary:
@@ -18,6 +18,7 @@ class SyntheticLibrary:
     def manifest(self, provider):
         return {"provider_id": provider, "name": f"Synthetic {provider.title()}",
                 "version": self.versions[provider], "profile_count": 1,
+                "endpoint_ids": ["sample.synthetic.invalid:1198"],
                 "profiles": [{"path": "openvpn/Synthetic/sample.ovpn",
                               "sha256": hashlib.sha256(self.raw).hexdigest()}]}
 
@@ -32,7 +33,4 @@ def synthetic_factory(accounts):
         return SampleResult(context.attempt_id,
                             "credentials_rejected" if context.password == "reject" else "success", True)
 
-    def finish(context):
-        assert context.authorized() and not context.cancelled.is_set()
-        return SetupCompletion(context.attempt_id, True)
-    return ProviderSetup(SyntheticLibrary(), accounts, verifier=verify, finish=finish, scope="synthetic")
+    return ProviderSetup(SyntheticLibrary(), accounts, verifier=verify, scope="synthetic")

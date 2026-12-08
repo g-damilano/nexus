@@ -2,7 +2,8 @@
 
 Only explicitly synthetic trusted Python adapters are admitted in this slice.
 Draft secrets use the canonical AccountStore's instance key, never another
-credential file. Completion is a synchronous synthetic handoff, not persistence.
+credential file. Completion persists through AccountStore.save, not a synthetic
+handoff. Runtime credentials are never applied; runtime_applied stays False.
 """
 from __future__ import annotations
 
@@ -45,12 +46,6 @@ class SampleResult:
     cleanup_confirmed: bool
 
 
-@dataclass(frozen=True)
-class SetupCompletion:
-    attempt_id: str
-    completed: bool
-
-
 @dataclass
 class _Draft:
     binding: str
@@ -69,15 +64,13 @@ class ProviderSetup:
     PROOF_SECONDS = 300
     OUTCOMES = {"success", "credentials_rejected", "network_error", "tunnel_error", "unsupported_profile"}
 
-    def __init__(self, library, accounts, *, verifier=None, finish=None,
+    def __init__(self, library, accounts, *, verifier=None,
                  scope="unavailable", clock=time.monotonic):
         if (scope not in {"unavailable", "synthetic"}
-                or (verifier is not None and (scope != "synthetic" or not callable(verifier)))
-                or (finish is not None and (verifier is None or not callable(finish)
-                                           or inspect.iscoroutinefunction(finish)))):
+                or (verifier is not None and (scope != "synthetic" or not callable(verifier)))):
             raise ValueError("Only explicit synthetic provider setup adapters are supported.")
         self.library, self.accounts = library, accounts
-        self.verifier, self.finish, self.scope, self.clock = verifier, finish, scope, clock
+        self.verifier, self.scope, self.clock = verifier, scope, clock
         self._drafts, self._inflight = {}, {}
         self._cleanup_hold = False
         self._setup_holds = set()
@@ -150,12 +143,12 @@ class ProviderSetup:
                                   and entry["id"] not in self._setup_holds),
                 "can_test": bool(row and row.username and not active and not self._cleanup_hold
                                  and phase in {"sample_required", "credentials_rejected", "network_error", "tunnel_error", "unsupported_profile"}),
-                "can_complete": bool(row and phase == "sample_verified" and self.finish
+                "can_complete": bool(row and phase == "sample_verified"
                                      and not active and not self._cleanup_hold),
-                "can_cancel": bool(row and phase != "setup_simulated"),
+                "can_cancel": bool(row and phase != "account_saved"),
             })
         return {"providers": result, "verification_scope": self.scope,
-                "cleanup_hold": self._cleanup_hold, "durable_provider_accounts": False,
+                "cleanup_hold": self._cleanup_hold, "durable_provider_accounts": True,
                 "runtime_applied": False}
 
     def stage(self, owner, provider, revision, username, password):
@@ -248,22 +241,25 @@ class ProviderSetup:
 
     def complete(self, owner, provider, revision, *, authorized):
         manifest, _, row = self._check(owner, provider, revision)
-        if (row is None or row.phase != "sample_verified" or not self.finish
+        if (row is None or row.phase != "sample_verified"
                 or self._cleanup_hold or provider in self._setup_holds
                 or (owner, provider) in self._inflight):
             raise ProviderSetupError("verified_sample_required")
         if not authorized():
             raise ProviderSetupError("provider_authorization_ended", 401)
         context = self._context(provider, row, manifest, authorized)
-        row.phase, row.verified_until = "setting_up", 0  # Consume before callback; never retry automatically.
+        row.phase, row.verified_until = "setting_up", 0  # Consume before save; never retry automatically.
         self._setup_holds.add(provider)
+        endpoint_ids = manifest.get("endpoint_ids", [])
         try:
-            result = self.finish(context)
-            valid = (type(result) is SetupCompletion and result.completed is True
-                     and isinstance(result.attempt_id, str)
-                     and hmac.compare_digest(result.attempt_id, context.attempt_id)
-                     and authorized())
-            self._invalidate(row, "setup_simulated" if valid else "setup_unconfirmed")
+            saved = self.accounts.save(
+                expected_revision=row.config_revision,
+                endpoint_ids=endpoint_ids,
+                username=context.username,
+                password=context.password,
+            )
+            valid = saved["state"] == "managed" and authorized()
+            self._invalidate(row, "account_saved" if valid else "setup_unconfirmed")
             if valid:
                 self._setup_holds.discard(provider)
         except Exception:
@@ -272,7 +268,7 @@ class ProviderSetup:
 
     def cancel(self, owner, provider, revision):
         _, _, row = self._check(owner, provider, revision)
-        if row and row.phase != "setup_simulated":
+        if row and row.phase != "account_saved":
             self._invalidate(row, "cancelling" if (owner, provider) in self._inflight else "cancelled")
         return self.snapshot(owner)
 
