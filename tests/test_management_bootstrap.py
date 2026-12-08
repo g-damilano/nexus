@@ -166,3 +166,16 @@ def test_running_instance_lock_prevents_token_rotation(tmp_path, capsys):
     assert "already using this state directory" in capsys.readouterr().err
     with instance_lock(tmp_path):
         pass  # OS lock released, lock file need not be deleted to restart.
+
+
+def test_candidate_workspace_derived_and_never_adopted(tmp_path):
+    """Packaging workspace path is derived from state.directory; bootstrap never
+    adopts or validates an existing workspace — creation/validation belongs to the
+    service_packaging workflow."""
+    state = prepare_state(tmp_path / "state")
+    assert state.workspace_path == state.directory / "candidate"
+    assert state.workspace_path.is_relative_to(state.directory)
+    again = prepare_state(state.directory)
+    assert again.workspace_path == state.directory / "candidate"
+    assert again.workspace_path.is_relative_to(again.directory)
+    assert not again.workspace_path.exists()  # bootstrap exposes path only; create_workspace is separate
