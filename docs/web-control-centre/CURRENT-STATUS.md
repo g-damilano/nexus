@@ -802,13 +802,26 @@ README-only discovery links, not application merges.
   re-freeze (a02-integration-v2, ui-i-composition-v2, inventory-extension-v3
   + deltas) only under explicit re-freeze authorization — until then booked as
   pre-existing drift, never refreshed in place, never weakened/skipped/xfail'd.
+- L20 docker source gaps landed `2d8fcadc`: `docker/Dockerfile.debian`
+  default CMD `pytest -q` → `nexus-management` (spec gap 1 closed; plain
+  gateway-free management app — root-required `require_container()` keeps the
+  `--container-gateway` CMD in `management.Dockerfile`). Gap 2 resolved by
+  reconciliation ruling, not edit: `run-runtime.sh` already matches spec
+  behavior byte-for-byte; legacy preservation directive locked by 6 structural
+  tests (file untouched, pure LF). RED `1 failed, 9 passed` @ base → GREEN
+  `10 passed` exit 0; regression `30 passed` exit 0; guard clean in all runs.
+  Orchestrator independently replayed oracle + regression in the campaign
+  worktree: identical results. Disclosed residuals: harness blocks subprocesses
+  so `run-runtime.sh` was verified by structural parsing only (no bash run);
+  image-level `docker build/run` qualification remains out of authority (DEP-IMG95-
+  style host unit); consumers relying on the pytest default must pass it
+  explicitly. Pin drift `eb9e7fda`→`022e744f` verified irrelevant (empty diff
+  over docker/, oracle, spec).
 - In flight: L11 (L03 requalification), L19 (BUILD, ND-05 qualification fence
   wiring — oracle-first, owns server.py + fence module + mirror copies +
-  test_server_qualification_fence.py), L20 (BUILD, docker source gaps —
-  Dockerfile.debian pytest default, run-runtime.sh config-less exit;
-  test_docker_source_gaps.py present untracked, lane mid-edit, do not stage).
-  Next wave per L17 memo: bounded BUILD to refresh the container-test literal
-  (L21); harness remediation line for safe_pytest.py artifacts (L22).
+  test_server_qualification_fence.py), L21 (BUILD, container-test literal
+  refresh per L17 Group 4), L22 (BUILD, safe_pytest.py harness remediation:
+  cleanup PermissionError exit-code fidelity + relative-nodeid resolution).
 
 ## Evidence
 
