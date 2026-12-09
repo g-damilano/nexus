@@ -766,6 +766,50 @@ README-only discovery links, not application merges.
 - In flight: L11 (L03 requalification), L15 (seam wiring map). Next wave:
   BUILD lines from L15's memo; decide nexus_config.json remediation lane.
 
+## 2026-12-09: Integration campaign, mirror equivalence and pin-drift disposition landed
+
+- L16 integration campaign landed `da7eb3b8`: full-suite baseline equality
+  **CONFIRMED** at `eb9e7fda` — `9 failed, 3591 passed, 5 skipped, 4 deselected`,
+  offline guard clean (`[]`). The 9 failures match the L3 9-failure baseline
+  exactly (all pre-existing at `69b1cec1`; L17 independently re-reproduced all
+  at HEAD). Suite grew 3249→3591 passed; zero new failures. Full-suite PASS
+  register entry stays NOT_RUN-as-PASS: the 9-failure carve-out is disclosed,
+  not silently absorbed. Integrator replayed the suite independently in the
+  campaign worktree (`H:\nexus-campaign-wt`, left in place per L16 receipt);
+  harness exit 1 is a post-evidence tempdir-cleanup artifact, summary line
+  authoritative. Harness findings booked: (1) `safe_pytest.py` tempdir cleanup
+  raises PermissionError on `nexus_debug.log` forcing exit 1; (2) relative
+  `path::nodeid` args fail through the harness (isolated cwd) — absolute node
+  ids required.
+- Egress supersession: `test_probe_egress_identity_binds_interface` **passes**
+  at this pin; earlier "known Windows platform failure" receipts are superseded
+  (recorded, not restated).
+- L18 mirror equivalence landed `50bc1c4e`: verdict **MIRROR-EQUAL** — 102
+  tracked files each side, identical path/mode/blob triples, 0 raw-byte SHA-256
+  mismatches, both trees clean. The historical bootstrap one-byte exception
+  (`management/bootstrap.py` newline encoding) is resolved at current checkout
+  (byte-identical, CRLF-normalized); no mirror-repair line needed. Bare
+  `import nexus` still resolves to the root mirror; all five seam modules
+  import cleanly. New `src/nexus` files still obligate mirror copy + blob
+  verify + single commit.
+- L17 pin-drift disposition landed `fe119ae2`: 8 stale content-pin failures
+  ruled — 1 **PIN-REFRESH-SAFE** (`test_gateway_never_selected_by_normal_
+  management_startup`; stale `web.run_app` literal only, invariant preserved by
+  the LAN-aware binding of `83d78e8a`/`d1f6719f`) and 7 **AMBIGUOUS** (A02
+  projection ×2, batch composition ×4, 94-file inventory ×1). No REAL-DEFECT
+  signals; all PROOF pins valid; `style.css` still matches every static pin
+  (oracle still discriminates). The 7 require a versioned sealed-evidence
+  re-freeze (a02-integration-v2, ui-i-composition-v2, inventory-extension-v3
+  + deltas) only under explicit re-freeze authorization — until then booked as
+  pre-existing drift, never refreshed in place, never weakened/skipped/xfail'd.
+- In flight: L11 (L03 requalification), L19 (BUILD, ND-05 qualification fence
+  wiring — oracle-first, owns server.py + fence module + mirror copies +
+  test_server_qualification_fence.py), L20 (BUILD, docker source gaps —
+  Dockerfile.debian pytest default, run-runtime.sh config-less exit;
+  test_docker_source_gaps.py present untracked, lane mid-edit, do not stage).
+  Next wave per L17 memo: bounded BUILD to refresh the container-test literal
+  (L21); harness remediation line for safe_pytest.py artifacts (L22).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
