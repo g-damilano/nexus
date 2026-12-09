@@ -673,6 +673,29 @@ README-only discovery links, not application merges.
 - In flight: L10 D02 log-access seam, L11 L03 requalification. Launched: ND-04
   local-journey seam, ND-07 role-boundary seam (fixture-only, pure modules).
 
+## 2026-12-09: ND-10 and ND-07 fixture seams landed
+
+- L10 landed `4f45a28d` (`06b04ebb..4f45a28d`, remote head exact): ND-10
+  bounded log-access seam — pure fixture-only source module under `scripts/`
+  (grant-gated, bounded, redacted query over injected records), 45 frozen
+  oracle tests replayed exit 0 with empty guard by the orchestrator; receipt.
+  D02 register stays HOLD: no HTTP wiring, no real log-source qualification,
+  no full D02 closure.
+- L13 landed `b0d96aa4` (`4f45a28d..b0d96aa4`, remote head exact): ND-07
+  role-boundary fixture seam — pure Admin/User capability projection
+  (fail-closed, fixed vocabulary, no cross-subject leakage), 31 oracle tests
+  exit 0 empty guard; sibling routing-scope re-confirmed 33 exit 0; receipt.
+  ND-07 flow-level task-flow comparison (spec §0.9 line-118 directive)
+  deferred to qualified runs. G06–G09 stay PENDING AUTHORIZATION.
+- L12 ND-04 local-journey slice reviewed: replay clean (28 exit 0) but one
+  defect — raw `profile`/`invocation` echo in both projection functions
+  contradicts the never-echo guarantee; fix delegated to the lane owner;
+  landing held pending re-replay of the sanitized slice.
+- In flight: L11 L03 requalification, L12 fix subagent. ND-09 remains the
+  only uncovered ND unit (reviewer-unit; seam viability reassessed after
+  ND-04/ND-07 land). Single-agent lanes plus integrator replay; no
+  independent-agent review claimed.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
