@@ -38,6 +38,28 @@ blob SHAs `cd59892a…`/`a3e2a0ab…` via API at that commit). The earlier "no n
 implementation" line above predates this unit and referred to provider-settings
 baseline only.
 
+**ND-03 lifecycle contract seam (source+fixture only):** [deployment lifecycle
+declaration and evaluator](deployment-lifecycle-v1.md) consuming the frozen ND-01
+`deployment_profile_contract()` with no resolver duplication: contract
+`nexus.deployment-lifecycle/1`, eight ordered phases, deterministic outcome mapping
+(OK/CONFLICT/UNKNOWN/BLOCKED) over structured fixture observations, fail-closed
+BLOCKED default, all seven auth/readiness flags hardcoded False, no secret echo, and
+the required local-manual/container vs local-installer comparison clause. Placed in
+`scripts/` as a pure module so no mirror-equality obligation attaches. 50 new fixture
+tests plus 95 sibling (49 preflight/46 topology) and 15 baseline — 160 combined, all
+exit 0, independently replayed by the integrator at commit time. One real first-run
+test defect (parametrize id/arity) was corrected without weakening the oracle; the
+initial 54 cases were trimmed by exactly 4 parametrize cases to 50. Recorded deviations:
+169 lines vs the ~100–140 guideline; the `scripts/start_docker.sh` exposed-key defect is
+referenced only as a held security item and is never sourced by installer work. Slice
+committed nothing itself; integrator commit `70b4083d` on the feature branch, exact
+remote readback verified (head `7439b31c..70b4083d` and blob SHAs `035a567c…`/
+`09224f00…`/`1a61cc1c…` via API). ND-06 native target-side transaction implementation
+may now be delegated from this interface; no installer, adapter, host transaction,
+Docker, network or filesystem write in this slice. The earlier "ND-02 is the next
+independent implementation unit" and "Next ND-02" lines above are historical; ND-02 and
+ND-03 have since landed.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
@@ -503,6 +525,7 @@ README-only discovery links, not application merges.
 - [Batch UI current capacity/discovery and exact-byte transport hold](bulk-import-ui-capacity-discovery-pass-cdp-hold-20261204.md)
 - [Batch UI uncertainty and controlled delivery](bulk-import-ui-delivery-pass-startup-hold-20261204.md)
 - [Viewer independent review blocked](events-ui-review-blocked-20261204.md)
+- [ND-03 deployment lifecycle contract seam](deployment-lifecycle-v1.md)
 - [Graphical initialization desktop-context gate](graphical-creation-initialize-origin-v1.md)
 - [Method authority and unchanged limitations](method-authority-recovery.md)
 - [Full chronological development index](INDEX.md)
