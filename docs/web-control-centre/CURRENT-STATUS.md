@@ -60,6 +60,29 @@ Docker, network or filesystem write in this slice. The earlier "ND-02 is the nex
 independent implementation unit" and "Next ND-02" lines above are historical; ND-02 and
 ND-03 have since landed.
 
+**Regression receipt and provider read-seam landings (2026-12-09):** L3 replay
+[receipt](regression-verification-20261209-v1.md) landed at `7db0bdbe` (docs-only,
+exact remote head/blob readback). All four registry populations PASS replayed at
+`d7825bd4`; full suite `9 failed, 3249 passed, 5 skipped, 4 deselected` — all nine
+failures reproduce at parent `69b1cec1` (8 content-pin drift, 1 harness-gated) and
+none is attributable to `d7825bd4`; the full-suite obligation stays NOT_RUN-as-PASS.
+Pre-publication integrator correction appended to the receipt's cleanup section
+(stale `H:/nexus-main-wt` line, since advanced to `73f026fe` and removed); original
+text preserved as written, correction disclosed in the landing commit; receipt
+SHA-256 now `A88E1FE5…`. L2 authenticated catalogue read seam landed at `74278053`:
+`GET /api/provider-library` over `ProviderLibrary.catalogue()` with fail-closed
+`collection_unavailable_or_changed` mapping, 64 KB index cap, no config/state
+writes; [receipt](provider-library-read-seam-v1.md). Both mirrors byte-equal at
+blob `74fef880…` (+17 lines each); test blob `739dfb21…`; receipt blob `8ef30db6…`;
+exact remote head/blob readbacks verified. Independent integrator replay at the
+supported J: interpreter (3.12.10, aiohttp 3.14.5, pytest 9.2.0): new file 8/8 and
+the seven-file population 316/316 passed, exit 0, offline guard empty in both runs —
+reconciling the earlier 311 recorded count (+5 net committed cases in
+`test_provider_library.py`). Current feature tip `74278053`; main remains
+docs-only at `73f026fe`. In flight: L5 applied-revision write boundary and L6 UX
+register reconciliation; ND-06 fixture-only native-target transaction slice being
+delegated from `nexus.deployment-lifecycle/1` without touching ND-03 slice files.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
