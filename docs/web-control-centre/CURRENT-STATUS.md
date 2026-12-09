@@ -120,6 +120,28 @@ projection seam, owning only `scripts/management_status_projection.py`,
 `tests/test_management_status_projection.py` and its receipt; no overlap with
 L5/L6 files. Single-agent lanes; no independent-agent review claimed.
 
+**ND-08 fixture-only status projection seam landing (2026-12-09):** L8 landed
+at `46f4e535` (`f782b106..46f4e535`; exact remote head and blob readbacks:
+module `6f316088…`, tests `9328f823…`,
+[receipt](nd-08-status-projection-fixture-slice-20261209.md) `11b5d959…`;
+752 insertions). Pure `nexus.status-projection/1` seam projects structured
+fixture observations into the §0.6 bounded public contract: five states, coarse
+components with conditional DNS, observed/unavailable/stale evidence,
+sanitization by fixed vocabulary (hostile canaries never echoed), all seven
+authority flags False. ND-08 design comparison executed fixture-only across
+seven identical seeded faults: same-process endpoint vs separate minimal
+responder diverge exactly on management_down and total_outage (unknown/not
+answerable vs outage/answerable); independent monitor considered-but-deferred.
+Independent integrator replay on J: (3.12.10, pytest 9.2.0): 31 new + 44
+sibling smoke = **75 passed, exit 0**, offline guard empty. Developer's first
+run had three failures from one fixture-layer cause (refusal reason-key
+collapse); disclosed in receipt; oracle unchanged. Fixture evidence only:
+logged-out access, real seeded faults, detection/recovery measurement,
+configured reachability and server integration remain PENDING AUTHORIZATION.
+Single-agent slice plus integrator replay; no independent-agent review claimed.
+In flight: L5 and L6 remain mid-edit (L6 now also dirty on
+UX-IMPLEMENTATION-PLAN-v1.md); dirty files stay unstaged.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
