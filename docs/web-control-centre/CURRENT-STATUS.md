@@ -847,6 +847,38 @@ README-only discovery links, not application merges.
   oracle-first, owns server.py + fence module + mirror copies +
   test_server_qualification_fence.py; nothing written to the tree yet).
 
+## 2026-12-09: L25 skill-application disposition landed; full-suite replay and slice ledger in flight
+
+- L25 skill-application disposition landed `fca0ff9b` (remote-exact): the
+  goal-mandated application of the four skill repositories
+  (mattpocock/skills, multica-ai/andrej-karpathy-skills, DietrichGebert/ponytail,
+  Leonxlnx/taste-skill) is now recorded at SKILL.md/CLAUDE.md granularity in
+  [skill-application-disposition-20261209.md](skill-application-disposition-20261209.md).
+  All four repos fetched via raw.githubusercontent.com + GitHub tree API at
+  pinned HEAD tree SHAs (no 404s; HTML page fetches returned chrome only, as
+  previously booked). Disposition: 9 APPLY items (fresh-context lane dispatch,
+  two-axis standards/spec review adapted to the orchestrator role,
+  every-changed-line-traces-to-request surgical diffs, verification-first lane
+  goals, adapted non-interactive ambiguity protocol, ponytail minimality
+  ladder + never-cut list + "not checked / residual risk" receipt closing
+  line), 1 PROSPECTIVE (taste-skill browser-gate/waiver discipline as a future
+  UI-qualification reference only — UI chain stays authority-gated, design
+  system v1.0 remains authoritative), 6 NOT-APPLICABLE (external merger role,
+  taste-skill site conventions vs mandated design system, interactive ponytail
+  modes, copy-lint). Pinned methodology outranks every fetched skill; no
+  certification or acceptance by inference. Concrete effect: orchestrator
+  adopts the two-axis integration review structure and the receipt-template
+  additions at the next lane dispatches. Environment note booked: `node` is
+  absent from this workspace shell (matters only if the PROSPECTIVE gate
+  pattern is ever activated).
+- In flight: L11 (L03 requalification), L19 (ND-05 qualification fence),
+  L23 (VALIDATE, full-suite replay at `896b1c0c` in isolated worktree
+  `H:\nexus-fullsuite-wt` — expected outcome: failures drop 9→7 AMBIGUOUS
+  content-pin drift; exit-code fidelity end-to-end check; owns
+  full-suite-replay-post-l22-20261209.md + its evidence dir), L24 (EXPLORE,
+  remaining-slice ledger over all DEVELOPMENT-UNITS — LANDED / IN-FLIGHT /
+  RUNNABLE-NOW / AUTHORITY-HOLD; owns remaining-slice-ledger-20261209.md).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
