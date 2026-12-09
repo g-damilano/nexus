@@ -562,6 +562,22 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             raise ProviderSetupError("provider_authorization_ended", 401)
         return web.json_response(result)
 
+    async def provider_library(request):
+        """Authenticated read seam: safe catalogue rows plus the library version."""
+        library = manager.provider_setup.library
+        rows = library.catalogue()  # Fully validates the index and every manifest.
+        try:
+            raw = (library.root / "index.json").read_bytes()
+            if len(raw) > 64 * 1024:
+                raise ValueError
+            index = json.loads(raw)
+            version = index["library_version"] if isinstance(index, dict) else None
+        except (AttributeError, OSError, ValueError, KeyError, TypeError, ProviderLibraryError):
+            raise ProviderLibraryError("collection_unavailable_or_changed") from None
+        if not isinstance(version, str):
+            raise ProviderLibraryError("collection_unavailable_or_changed")
+        return web.json_response({"providers": rows, "library_version": version})
+
     async def inventory(request):
         return web.json_response({"endpoints": manager.inventory(), "live_verification": "not_run"})
 
@@ -904,6 +920,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_put("/api/accounts", save_accounts)
     app.router.add_get("/api/provider-setup", provider_setup)
     app.router.add_post("/api/provider-setup", provider_setup)
+    app.router.add_get("/api/provider-library", provider_library)
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/runtime-logs", runtime_logs)
     app.router.add_get("/api/runtime-logs/export", runtime_logs)
