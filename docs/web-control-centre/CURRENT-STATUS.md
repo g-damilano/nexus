@@ -83,6 +83,22 @@ docs-only at `73f026fe`. In flight: L5 applied-revision write boundary and L6 UX
 register reconciliation; ND-06 fixture-only native-target transaction slice being
 delegated from `nexus.deployment-lifecycle/1` without touching ND-03 slice files.
 
+**ND-06 fixture-only native transaction seam landing (2026-12-09):** L7 landed at
+`7219c404` (`241396c7..7219c404`, exact remote head and blob readbacks: module
+`d11391c1…`, tests `11f97e15…`, [receipt](native-transaction-fixture-slice-20261209.md)
+`d8cb8ef3…`). Pure module maps native Debian/systemd fixture observations to per-phase
+OK/CONFLICT/UNKNOWN/BLOCKED results under the frozen `nexus.deployment-lifecycle/1`
+contract imported from `70b4083d`, never duplicated; container-shaped observations
+rejected (`container_target_not_native`), no Docker substitution, all seven authority
+flags False, no observed-value echo, fail-closed defaults. Independent integrator
+replay on J: (3.12.10, pytest 9.2.0): 44 new + 50 sibling smoke = **94 passed, exit 0**,
+offline guard empty. One fixture-layer correction during developer replay (base
+`failure_recorded` value) disclosed in the receipt; oracle and module unchanged.
+Fixture evidence only: actual native-server qualification (real APT/systemd install,
+remote browser, client routing, reboot) stays PENDING AUTHORIZATION; G06/G08/G09/G13/G14
+unqualified on real hosts. Single-agent slice plus integrator replay; no independent-agent
+review claimed. In flight: L5 and L6 remain mid-edit; their dirty files stay unstaged.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
