@@ -174,6 +174,28 @@ comparison) launched with exclusive ownership of three new files; L6 still
 mid-edit with its dirty register/plan files unstaged. Single-agent lane plus
 integrator replay; no independent-agent review claimed.
 
+**UX register reconciliation landed (L6) (2026-12-09):** feature branch at
+`2b2b0cd5` (`f5eca930..2b2b0cd5`, remote head exact): docs-only, 3 files,
++412/−30 — register audit-text/`execution_history` refreshes (S07/C01 →
+`A01-INTEGRATED-20261204` carry-forward; L02/L03 attribution corrections;
+D01–D04, E04 320px obligation, P05 entry-block), plan re-pins (app.js/
+index.html/style.css at HEAD blobs `18d99398…`/`3d53a3a0…`/`1f37d42c…`;
+server.py/configuration.py marked stale with pending-refresh notes; obsolete
+line locators annotated), receipt
+[ux-register-reconciliation-20261209.md](ux-register-reconciliation-20261209.md).
+Landed blob SHAs: register `07eda37b…`, plan `4f13e166…`, receipt `b9b67550…`.
+Integrator-level verification before landing: static-asset re-pins match HEAD
+blobs exactly; register diff is append-only `execution_history` with 0
+status/disposition flips; JSON parses (41 requirements, 12 execution records);
+the two "missing" md citations match the receipt's documented descriptive-
+reference exceptions. Docs-only, so no test population re-run. Open register
+items after reconciliation: C01 HOLD pending requalification against current
+HEAD UI bytes; D02 HOLD pending full authenticated bounded redacted
+logs/filter/export delivery; H01/H02 and Q01–Q03 NOT_RUN, authority-blocked
+(no running authorized target). In flight: L9 ND-05 routing-scope fixture
+seam, now three untracked files (module/tests/receipt) present; untouched.
+Single-agent review; no independent-agent review claimed.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
