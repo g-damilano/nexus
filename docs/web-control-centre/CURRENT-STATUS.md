@@ -99,6 +99,27 @@ remote browser, client routing, reboot) stays PENDING AUTHORIZATION; G06/G08/G09
 unqualified on real hosts. Single-agent slice plus integrator replay; no independent-agent
 review claimed. In flight: L5 and L6 remain mid-edit; their dirty files stay unstaged.
 
+**Main-index landing and parallel-lane state (2026-12-09):** Default-branch
+README index updated documentation-only at `ab1afb17` (`a1a29e17..ab1afb17`),
+citing the ND-06 fixture-only landing `7219c404` with blob-pinned links, the
+fixture-only caveat and the PENDING AUTHORIZATION note; remote head and README
+blob `068a508d…` verified exact; temporary detached main-index worktree removed.
+Feature tip remains `5f4e725a`. Integrator review of the in-flight L5 diff:
+fail-closed `record_applied_revision` (rejects unknown service, legacy
+membership, empty selection, stale revision, CAS conflict) plus the
+`applied_revision_writer` runtime hook; no listener added; both `src/nexus/`
+and `nexus/` mirrors equal; coherent but NOT committed — held until the lane
+reports. L6 register reconciliation (S07/C01 → `A01-INTEGRATED-20261204`) also
+mid-edit and unstaged. Working tree attribution re-verified: the five known
+dirty files plus untracked L5-owned `tests/test_applied_revision_boundary.py`;
+diff stat 5 files, 132 insertions, 30 deletions. The deferred applied_revision
+"not recorded" display line is confirmed already present at line 1233 of both
+`app.js` mirrors — resolved, not to be re-implemented. Next independent slice
+delegated: L8 ND-08 login-free sanitized status design comparison + fixture-only
+projection seam, owning only `scripts/management_status_projection.py`,
+`tests/test_management_status_projection.py` and its receipt; no overlap with
+L5/L6 files. Single-agent lanes; no independent-agent review claimed.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
