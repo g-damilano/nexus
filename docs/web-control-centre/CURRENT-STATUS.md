@@ -151,6 +151,29 @@ verified; temporary worktree removed. No runtime main merge. L6 receipt
 the lane is still mid-edit; L5/L6 dirty files stay unstaged and untouched.
 Single-agent review throughout; no independent-agent review claimed.
 
+**Applied-revision write boundary landed (L5) and L9 launched (2026-12-09):**
+feature branch at `b49e9354` (`42147d02..b49e9354`, remote head exact):
+fail-closed `record_applied_revision` in `ConfigurationStore` persists
+`applied_revision` via CAS transaction only at managed activation success;
+unknown service, legacy membership, empty selection, stale desired revision
+and CAS conflict raise without writing; idempotent no-op when the saved claim
+already equals the desired revision (no rollback token discarded).
+`runtime.py` gains an optional `applied_revision_writer` hook invoked only
+after managed activation success; writer failure tears the service down
+(fail closed). Both `src/nexus` files byte-equal to `nexus/` mirrors
+(`dc9af70c…`, `ee393413…`); new test blob `a27a2f86…`; receipt
+`applied-revision-boundary-v1.md`. Integrator replay with the supported J:
+interpreter: 86 passed exit 0 (17 boundary + 15 endpoint-selection +
+44 service-config + 10 service-routing), offline guard empty. Disclaimed and
+held: atomic apply across restart, restart-rollback, live edits during
+activation, config migration, live connectivity, UI display of applied
+revision (L6), provider persistence, shared-tunnel lifecycle, deployment;
+G00 native-method HOLD retained for CALR/AKSA/DoE/INCREMENTAL. Lane L9
+(ND-05 routing-scope fixture seam, scripts/ placement, four-design adapter
+comparison) launched with exclusive ownership of three new files; L6 still
+mid-edit with its dirty register/plan files unstaged. Single-agent lane plus
+integrator replay; no independent-agent review claimed.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
