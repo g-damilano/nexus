@@ -716,6 +716,16 @@ README-only discovery links, not application merges.
   landings close. Single-agent lanes plus integrator replay; no
   independent-agent review claimed.
 
+## 2026-12-09: ND-09 seam viability reassessed — deferred
+
+- With ND-04 (`9f92b14b`) and ND-07 (`b0d96aa4`) landed, the ND-09 fixture
+  seam was reassessed and deferred: ND-09 is a reviewer/end-to-end
+  qualification unit (G00–G17 scoped) whose dependencies (DEP-U/R/D, E2E,
+  UI/F acceptance, real-host gates) are unresolved or authority-held. A
+  fixture-only ND-09 seam would resolve no named risk and would expand the
+  evidence apparatus against the leanest-tracking directive. ND-09 stays
+  HOLD with explicit gates; no subunit launched for it.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
