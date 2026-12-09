@@ -382,6 +382,46 @@ class ConfigurationStore:
         return self._transact(expected_revision, mutation, expected_identity=(
             None if expected_incarnation is _UNSET else (service_id, expected_incarnation)))
 
+    def record_applied_revision(self, *, service_id: str, desired_revision: Any) -> dict:
+        """Persist one activation claim at a managed success boundary.
+
+        Fail closed: an unknown service, legacy membership, an empty explicit
+        selection, a stale desired revision, or a CAS conflict raises without
+        writing. When the saved claim already equals the desired revision
+        nothing is written and no rollback token is minted. No listener is
+        added, so no exposure check applies; host, credentials, and advanced
+        settings stay untouched.
+        """
+        if type(desired_revision) is not int or desired_revision <= 0:
+            raise ConfigurationError("Applied revision claim requires a positive integer.")
+        before = self.snapshot()
+        row = next(
+            (entry for entry in before["services"] if entry["service_id"] == service_id),
+            None,
+        )
+        if row is None:
+            raise ConfigurationError("Service was not found.")
+        if row["recorded_applied_revision"] == desired_revision:
+            return {"snapshot": before, "rollback_token": None}
+        expected = before["revision"]
+
+        def mutation(document: dict, config: RuntimeConfig) -> None:
+            port, existing = self._find(config, service_id)
+            if existing.endpoint_ids is None:
+                raise ConfigurationError("Legacy services do not record applied revisions.")
+            if not existing.endpoint_ids:
+                raise ConfigurationError("explicit service selection is empty; activation is unsafe")
+            if existing.desired_revision != desired_revision:
+                raise ConfigurationError("Saved desired revision changed; discard the activation claim.")
+            # Preserve legacy numeric spelling for untouched entries.
+            service_key = next(key for key in document["services"] if int(key) == port)
+            document["services"][service_key] = ServiceConfig(
+                existing.service_id, existing.endpoint_ids,
+                desired_revision, desired_revision,
+            ).to_dict()
+
+        return self._transact(expected, mutation)
+
     @staticmethod
     def _find(config: RuntimeConfig, service_id: str) -> tuple[int, ServiceConfig]:
         for port, service in config.services.items():

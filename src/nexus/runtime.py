@@ -7,7 +7,7 @@ import copy
 import random
 import os
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional
+from typing import Any, Callable, Dict, Iterable, Optional
 
 from nexus.config import LISTENER_HOST, PROXY_PORTS, PROXY_PORT_REDISTRIBUTION
 from nexus.logger import get_logger
@@ -60,6 +60,7 @@ class NexusRuntime:
         vpn_dns_region_fallback: Optional[Dict[str, Iterable[str]]] = None,
         vpn_registry: Optional[VPNRegistry] = None,
         dns_state_path: Optional[Path] = None,
+        applied_revision_writer: Optional[Callable[..., Any]] = None,
     ) -> None:
         self.host = host
         self.port_map = dict(port_map or PROXY_PORTS)
@@ -136,6 +137,7 @@ class NexusRuntime:
         self._managed_cleanup_incomplete: set[str] = set()
         self._managed_stop_requests: Dict[str, int] = {}
         self._managed_control_authority: object | None = None
+        self._applied_revision_writer = applied_revision_writer
 
     # ------------------------------------------------------------------
     # Lifecycle helpers
@@ -285,6 +287,13 @@ class NexusRuntime:
                 ):
                     raise RuntimeError("Service stop is pending; retry after stop completes")
                 self._managed_active_service_ids.add(service_id)
+                # Persist the activation claim only after success; any writer
+                # failure tears the service down again (fail closed).
+                if self._applied_revision_writer is not None:
+                    self._applied_revision_writer(
+                        service_id=service_id,
+                        desired_revision=service.desired_revision,
+                    )
             except BaseException:
                 await self._finish_service_stop(service_id, port)
                 raise
