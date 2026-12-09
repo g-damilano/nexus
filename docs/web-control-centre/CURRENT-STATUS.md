@@ -196,6 +196,14 @@ logs/filter/export delivery; H01/H02 and Q01–Q03 NOT_RUN, authority-blocked
 seam, now three untracked files (module/tests/receipt) present; untouched.
 Single-agent review; no independent-agent review claimed.
 
+**Erratum to the L6 record (2026-12-09):** the open-items line above
+misstates "C01 HOLD pending requalification against current HEAD UI bytes".
+Register truth: C01 is PASS_SCOPED (A01-INTEGRATED-20261204 carry-forward,
+affected-source evidence pending); the open Stage-06 item is **L03** (HOLD,
+pending requalification against current HEAD UI bytes and a separate
+evidence-grounded proposal), matching receipt §7 and the register entries.
+Append-only correction; no other content change.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
