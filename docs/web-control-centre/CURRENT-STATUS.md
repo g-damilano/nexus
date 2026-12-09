@@ -750,6 +750,22 @@ README-only discovery links, not application merges.
   wiring map). Next wave: spawn wiring/fixture BUILD lines from L15's memo
   when it lands.
 
+## 2026-12-09: start_docker.sh credential remediation landed
+
+- L14 landed `63a5b67e` (remote-exact; 3 files, +187/-1): held security
+  defect cleared — scripts/start_docker.sh no longer hardcodes the
+  credential key; runtime resolution (env var → secret file → fail-fast
+  stderr instruction, before any docker action), key passed via variable
+  expansion only. Frozen oracle tests/test_start_docker_credential.py:
+  **7 passed, exit 0**, guard empty (integrator replay). Negative control:
+  oracle fails 4/6 checks against the pre-fix HEAD script.
+- New held items (from lane report): the same literal remains in
+  nexus_config.json (tracked, ×2) and in git history (b3c1a385, f2708bde);
+  rotation/scrubbing needs separate authority. Operator note: script now
+  requires NEXUS_CREDENTIAL_KEY or NEXUS_CREDENTIAL_FILE at invocation.
+- In flight: L11 (L03 requalification), L15 (seam wiring map). Next wave:
+  BUILD lines from L15's memo; decide nexus_config.json remediation lane.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
