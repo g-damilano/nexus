@@ -662,6 +662,17 @@ gates remain separate. No release, real provisioning, live VPN change or runtime
 merge into main is authorized by this status. Default-branch updates are
 README-only discovery links, not application merges.
 
+## 2026-12-09: ND-05 landed; lean tracking policy (author directive)
+
+- L9 landed `0b5da5a8`: ND-05 routing-scope fixture seam (pure fail-closed
+  projection, 33 oracle tests replayed exit 0 by orchestrator; sibling 46 exit 0).
+  ND-05 live gates stay PENDING_AUTHORIZATION; fixture-only.
+- Author directive: tracking must be leanest-useful for retrieval/recovery.
+  Compact receipts only (header, owned paths, replay result, holds, next
+  frontier); short append-only entries here. No evidence-apparatus expansion.
+- In flight: L10 D02 log-access seam, L11 L03 requalification. Launched: ND-04
+  local-journey seam, ND-07 role-boundary seam (fixture-only, pure modules).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
