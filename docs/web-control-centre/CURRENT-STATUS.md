@@ -726,6 +726,30 @@ README-only discovery links, not application merges.
   evidence apparatus against the leanest-tracking directive. ND-09 stays
   HOLD with explicit gates; no subunit launched for it.
 
+## 2026-12-09: Recursive loop goal established (v0.7 loop contract)
+
+- The orchestrator runs PROCEDURE INDUSTRIAL_AGENTIC_DEVELOPMENT v0.7 as an
+  event-driven recursive loop: every lane `<background-result>` and every
+  spine completion re-enters at STEP 06/07 (review → independent replay →
+  commit lane-owned paths → push → exact remote readback → register/status
+  integration), then STEP 07 regulation picks the limiting dependency, then
+  STEP 03 spawns the next ready BUILD lines with disjoint write sets.
+- Loop exit condition ("full development attained"): every executable,
+  ungated development line has landed, been independently replayed and
+  integrated; the only remaining gaps are the recorded authority/prerequisite
+  blockers (native-method authority G00/G17, live-host gates G06–G13,
+  reviewer/desktop prerequisites, D02 full closure, ND-09 reviewer unit).
+  Those gates are mandatory and are never removed by orchestration; at exit
+  the loop delivers verified partial results plus the exact blocker list.
+- Anti-thrash rules retained: no polling of active lanes, no work created to
+  occupy agents, single evidence writer for status/register (orchestrator),
+  lanes never commit/push themselves.
+- In flight at loop establishment: L11 (L03 requalification), L14 (BUILD,
+  credential-exposure remediation of scripts/start_docker.sh; oracle test
+  file present untracked — lane mid-edit, do not stage), L15 (EXPLORE, seam
+  wiring map). Next wave: spawn wiring/fixture BUILD lines from L15's memo
+  when it lands.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
