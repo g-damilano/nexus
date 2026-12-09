@@ -142,6 +142,15 @@ Single-agent slice plus integrator replay; no independent-agent review claimed.
 In flight: L5 and L6 remain mid-edit (L6 now also dirty on
 UX-IMPLEMENTATION-PLAN-v1.md); dirty files stay unstaged.
 
+**Main-index landing for ND-08 and lane state (2026-12-09):** main-branch
+documentation index updated via temporary detached worktree, landed at
+`08b20041` (`ab1afb17..08b20041`): README-only, +2 lines, citing ND-08
+landing `46f4e535`; exact remote head and README blob readback `b30ffed5…`
+verified; temporary worktree removed. No runtime main merge. L6 receipt
+`ux-register-reconciliation-20261209.md` now exists untracked, confirming
+the lane is still mid-edit; L5/L6 dirty files stay unstaged and untouched.
+Single-agent review throughout; no independent-agent review claimed.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
