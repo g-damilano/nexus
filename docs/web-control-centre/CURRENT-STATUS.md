@@ -24,6 +24,18 @@ verified routing remain denied.60 baseline/77 after offline tests pass, native
 exit0/guard[]. No runtime/deployment/state change. ND-02 is the next independent
 implementation unit; actual target/profile acceptance and native-method holds remain.
 
+**ND-02 topology/interop preflight (source+fixture only):** [read-only declaration
+and pure evaluator](deployment-topology-preflight-v1.md) for the three ND-01 pairs:
+required inventory domains (ports incl. 8766, DNS/Pi-hole, firewall backend, default
+route, systemd/Docker, VPN workloads, protected paths) plus conflict detection
+(port occupied, tunnel contention, shadowed DNS, unknown firewall, absent
+systemd/Docker, ambiguous route, subnet overlap). 46 new tests pass, 49-test seam
+and 15-test baseline green; all readiness flags denied; no secrets echoed; inputs
+immutable. G06/G08/G09 remain product-acceptance HOLD; actual-host inspection
+PENDING AUTHORIZATION; no commit/push in this slice. The earlier "no new ND-02
+implementation" line above predates this unit and referred to provider-settings
+baseline only.
+
 **LOCAL-DOCKER / DIRECT-SERVER author refinement (2026-12-06):** [current deployment blueprint and ND-01–09](DEPLOYMENT-SPECIFICATION.md#0-local-docker-and-direct-server-deployment-access-and-interoperability--author-refinement-2026-12-06). Two principal routes: local Docker and native direct-server (direct/SSH), without a server Docker requirement. Require qualified local loopback no-login with Simple/Expert; server Admin/User per-user routing and mandatory login-free sanitized status. Pi-hole, VPN, DNS, firewall and existing workloads must coexist with verified selected-traffic routing. Native path is primary for server; current installed ADMIN-FIRST milestone unchanged. New profile runtime support remains unqualified; ND-01 contract progress is above. Next ND-02 and status design when dependencies permit. No deployment or migration authorized.
 
 ADMIN-FIRST latest author priority: **administrator password access only for the
