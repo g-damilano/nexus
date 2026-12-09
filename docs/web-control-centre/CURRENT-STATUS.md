@@ -696,6 +696,26 @@ README-only discovery links, not application merges.
   ND-04/ND-07 land). Single-agent lanes plus integrator replay; no
   independent-agent review claimed.
 
+## 2026-12-09: ND-04 local-journey fixture seam landed
+
+- L12 fix verified: sanitize inside the module (emit fixed vocabulary
+  `profile`/`invocation` tokens only for `PAIRS` members, else `None` in both
+  projection functions); two new oracle tests
+  (`test_hostile_profile_string_never_echoed`,
+  `test_valid_pair_emits_fixed_vocabulary_tokens`); oracle otherwise unchanged.
+- L12 landed `9f92b14b` (`9640e66c..9f92b14b`, remote head exact; 3 files,
+  +583): ND-04 local-journey fixture seam — pure projection module
+  (`nexus.local-journey/1`: loopback-qualified no-gate vs remote gated,
+  Simple/Expert disclosure eligibility, startup/launch posture), 30 frozen
+  oracle tests, receipt. Integrator independent replay: 30 local-journey +
+  33 routing-scope sibling = **63 passed, exit 0**, guard empty. All
+  authority flags hardcoded False; host qualification PENDING_AUTHORIZATION;
+  fixture-only evidence. ND-04 real-host gates stay PENDING AUTHORIZATION.
+- In flight: L11 L03 requalification (awaiting lane report). ND-09 remains
+  the only uncovered ND unit; seam viability reassessed once ND-04/ND-07
+  landings close. Single-agent lanes plus integrator replay; no
+  independent-agent review claimed.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
