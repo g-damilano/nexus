@@ -22,10 +22,10 @@
       "S04": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
       "S05": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
       "S06": {"disposition": "historical_scope", "record": "UX-00-01-LOCAL"},
-      "S07": {"disposition": "reopened_composition", "record": "UX-00-01-LOCAL", "audit": "A01; retain Stop safety, do not hide distinct blockers"},
-      "C01": {"disposition": "reopened_composition", "record": "UX-02-INTEGRATED-20261203", "audit": "A01"},
+      "S07": {"disposition": "reopened_composition", "record": "A01-INTEGRATED-20261204", "audit": "A01; retain Stop safety, do not hide distinct blockers; historical scoped only, carry-forward to current HEAD UI bytes pending affected-source evidence"},
+      "C01": {"disposition": "reopened_composition", "record": "A01-INTEGRATED-20261204", "audit": "A01; expanded explanation/unknown composition scoped; carry-forward to current HEAD UI bytes pending affected-source evidence"},
       "C02": {"disposition": "historical_scope", "record": "UX-02-INTEGRATED-20261203"},
-      "C03": {"disposition": "reopened_composition", "record": "UX-02-INTEGRATED-20261203", "audit": "A01"},
+      "C03": {"disposition": "reopened_composition", "record": "A01-INTEGRATED-20261204", "audit": "A01; distinct blocker explanations scoped; carry-forward to current HEAD UI bytes pending affected-source evidence"},
       "E01": {"disposition": "usability_followup", "record": "UX-03-INTEGRATED-20261203", "audit": "A02"},
       "E02": {"disposition": "historical_scope", "record": "UX-03-INTEGRATED-20261203"},
       "E03": {"disposition": "historical_scope", "record": "UX-03-INTEGRATED-20261203"},
@@ -45,11 +45,11 @@
       "R07": {"disposition": "historical_scope", "record": "UX-05-INTEGRATED-20261203"},
       "L01": {"disposition": "historical_scope", "record": "UX-06-INTEGRATED-20261203"},
       "L02": {"disposition": "usability_followup", "record": "UX-06-INTEGRATED-20261203", "audit": "A02; retain exact targets and secret-clearing behavior"},
-      "L03": {"disposition": "hold", "record": "UX-06-INTEGRATED-20261203", "audit": "A08; batch remains unimplemented"},
-      "D01": {"disposition": "hold", "audit": "A03; canonical candidate2 independent/integrated replay pending"},
-      "D02": {"disposition": "hold", "audit": "A03/A07; honest log absence does not deliver logs"},
-      "D03": {"disposition": "hold", "audit": "A03; history repair/archive exact protections and final independent/integrated replay pending"},
-      "D04": {"disposition": "hold", "audit": "A03; final contextual recovery and custody qualification pending"},
+      "L03": {"disposition": "hold", "record": "UX-06-INTEGRATED-20261203", "audit": "A08 corrected 20261209: bounded L03 critical acceptance U01-U08 PASS_SCOPED on owner 24f271ea and batch UI selectively integrated at f6bf7577 supersede 'batch remains unimplemented'; requalification against current HEAD UI bytes pending"},
+      "D01": {"disposition": "hold", "audit": "A03; canonical candidate2 composite producer/independent/parent evidence PASS_SCOPED (named historical scope); full independent/parent/live qualification pending"},
+      "D02": {"disposition": "hold", "audit": "A03/A07; honest log absence does not deliver logs; LOG-R source integration PASS_SCOPED 20261204 is source-only, not full D02 logs"},
+      "D03": {"disposition": "hold", "audit": "A03; canonical candidate2 archive/repair exact protections PASS_SCOPED (named historical scope); foreign/expiry browser focus and final independent/integrated replay pending"},
+      "D04": {"disposition": "hold", "audit": "A03; canonical candidate2 contextual capacity/uncertainty/return PASS_SCOPED (named historical scope); broader expiry/foreign/retained-Stop and independent/parent qualification pending"},
       "H01": {"disposition": "not_run", "audit": "A06; narrower management/IO scopes do not qualify ordinary installation"},
       "H02": {"disposition": "not_run", "audit": "A06; complete applicable recovery/update journey pending"},
       "Q01": {"disposition": "not_run", "audit": "A09; frozen final full/installed/critical-case qualification pending, narrower prior suites retained"},
@@ -406,8 +406,9 @@
       "scenario": "Keyboard/touch on blocked actions; check reason and next action without hover.",
       "oracle": "Relevant explanation accessible; no fake enabled control, no critical action hidden.",
       "status": "PASS_SCOPED",
-      "execution_record": "UX-00-01-LOCAL",
-      "evidence": ["../evidence/ux-remediation/stage01/projection-after/counterexamples.json", "../evidence/ux-remediation/stage01/action-after/report.json"],
+      "execution_record": "A01-INTEGRATED-20261204",
+      "execution_history": [{"status": "PASS_SCOPED", "scope": "Prior UX-00-01-LOCAL scoped evidence retained unchanged; A01-INTEGRATED-20261204 integrated scoped run (2534 passed, 5 skipped, 4 deselected; zero guard events) carries S07 disposition. Carry-forward to current HEAD UI bytes pending affected-source evidence."}],
+      "evidence": ["../evidence/ux-remediation/stage01/projection-after/counterexamples.json", "../evidence/ux-remediation/stage01/action-after/report.json", "../a01-qualified-20261204.md", "../a01-paired-installed-20261204.md"],
       "observed": "Every disabled runtime action has visible inline reason with exact aria-describedby binding. Keyboard cancellation restores Stop focus; expiry preserves Configure focus. Actual 360/768/1440 renders have no reported overflow, unnamed controls or sub-44px targets. Full accessibility/narrow/zoom qualification remains separate."
     },
     {
@@ -424,12 +425,13 @@
       "scenario": "Control one/many services, normal/advanced toggle.",
       "oracle": "Action-led cards; technical ledger disclosed not default; important state and configured-address qualification preserved.",
       "status": "PASS_SCOPED",
-      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_record": "A01-INTEGRATED-20261204",
       "execution_history": [
         {"status": "HOLD", "scope": "Producer candidate2 installed32/32 at1/5/25, independent/true200% pending. Later coordinator identified redundant conceptual notice despite passing task count."},
-        {"status": "PASS_SCOPED", "scope": "Candidate3 moves only conceptual notice to Advanced; actual producer32/32 each, independent final9, combined genuine200% and raw full regression pass within recorded limits; publication separately gated."}
+        {"status": "PASS_SCOPED", "scope": "Candidate3 moves only conceptual notice to Advanced; actual producer32/32 each, independent final9, combined genuine200% and raw full regression pass within recorded limits; publication separately gated."},
+        {"status": "PASS_SCOPED", "scope": "A01-INTEGRATED-20261204 integrated scoped run (2534 passed, 5 skipped, 4 deselected; zero guard events) carries C01 expanded explanation/unknown composition disposition. Prior UX-02-INTEGRATED-20261203 scope retained. Carry-forward to current HEAD UI bytes pending affected-source evidence."}
       ],
-      "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer-custody.json", "../evidence/ux-remediation/stage02/producer/validation.json"],
+      "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer-custody.json", "../evidence/ux-remediation/stage02/producer/validation.json", "../a01-qualified-20261204.md", "../a01-paired-installed-20261204.md"],
       "observed": "Final candidate3 producer32/32 at1/5/25 and independent9 pass; normal/details/Advanced, exact membership, qualified facts and actual expiry focus/rerender preserved. Combined same-image100/200% actual Chromium passes. Redundant concept paragraph now Advanced-only, real warning/live-message/shared-control boundaries preserved. Exact publication and human/native/full-product gates remain separate."
     },
     {
@@ -467,12 +469,13 @@
       "scenario": "Copy/configure and allowed retained cleanup after rerender; desktop/mobile.",
       "oracle": "Exact address copied without live claim; focus returns; no overflow and critical control reachable.",
       "status": "PASS_SCOPED",
-      "execution_record": "UX-02-INTEGRATED-20261203",
+      "execution_record": "A01-INTEGRATED-20261204",
       "execution_history": [
         {"status": "HOLD", "scope": "Candidate2 producer Copy/configure/focus/retained Stop and responsive matrix pass; true200%/independent final artifact/publication pending."},
-        {"status": "PASS_SCOPED", "scope": "Candidate3 independent exact copy/expiry-refresh action-focus/direct retained Stop and producer responsive/keyboard cases pass; combined actual100/200% passes. Full accessibility and host clipboard remain separate."}
+        {"status": "PASS_SCOPED", "scope": "Candidate3 independent exact copy/expiry-refresh action-focus/direct retained Stop and producer responsive/keyboard cases pass; combined actual100/200% passes. Full accessibility and host clipboard remain separate."},
+        {"status": "PASS_SCOPED", "scope": "A01-INTEGRATED-20261204 integrated scoped run (2534 passed, 5 skipped, 4 deselected; zero guard events) carries C03 disposition. Prior UX-02-INTEGRATED-20261203 scope retained. Carry-forward to current HEAD UI bytes pending affected-source evidence."}
       ],
-      "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer/validation.json"],
+      "evidence": ["../evidence/ux-remediation/stage02/producer-receipt.md", "../evidence/ux-remediation/stage02/producer/validation.json", "../a01-qualified-20261204.md", "../a01-paired-installed-20261204.md"],
       "observed": "Final producer matrix covers320/360/768/1440/1920 and long identities, Configure/cancel, actual summary/action focus and retained Stop cancel/confirm with read failures. Independent final9 proves exact Configure after observed expiry/refresh DOM replacement and direct enabled exact-target Stop, including hidden-Stop negative. Copy handler API argument exact and configured-only/non-probe caveat preserved; host clipboard isolated. Genuine200% final combined image passes; full assistive/physical-pointer/human acceptance remains unqualified."
     },
     {
@@ -489,8 +492,8 @@
       "oracle": "One draft and target preserved, irrelevant forms hidden, no mutation on navigation.",
       "status": "PASS_SCOPED",
       "execution_record": "UX-03-INTEGRATED-20261203",
-      "execution_history": [{"status": "HOLD", "scope": "Producer candidate5 passes48; independent final, combined genuine200%, integrated regression/publication pending."}],
-      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/candidate5-custody.json", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "execution_history": [{"status": "HOLD", "scope": "Producer candidate5 passes48; independent final, combined genuine200%, integrated regression/publication pending."}, {"status": "PASS_SCOPED", "scope": "A02 selective integration recorded original N216 editor45/45 and native editor T6 216/216 on integrated sources (separate fact cohorts); A02 receipts carry no case-ID mapping, so this link is scope evidence for the editor draft/target scope only, not a per-case acceptance. Independent disclosure hold retained; requalification against current HEAD UI bytes open."}],
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/candidate5-custody.json", "../evidence/ux-remediation/stage03/producer/validation.json", "../a02-selective-integration-20261204.md", "../a02-independent-disclosure-hold-20261204.md"],
       "observed": "Producer48 and independent final11 confirm same draft/target/fields/exact members/base revision through Status, Back/Resume/library, hidden overview/forms and zero navigation mutations. Actual combined editor/library100/200% preserves draft/focus and unchanged authoritative config on discard. Raw integrated2335 pass/one unchanged known failure. Final source/default-index readback required; no full focused-editor or stage05 closure."
     },
     {
@@ -544,8 +547,8 @@
       "oracle": "Focus logical, hidden forms not focusable, Save/Cancel reachable, exact origin/fallback return.",
       "status": "PASS_SCOPED",
       "execution_record": "UX-03-INTEGRATED-20261203",
-      "execution_history": [{"status": "HOLD", "scope": "Producer320/360/768/1440, Tab/AX/Enter/hidden-submit/return checks pass; genuine200% and full source parent-owned."}],
-      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json"],
+      "execution_history": [{"status": "HOLD", "scope": "Producer320/360/768/1440, Tab/AX/Enter/hidden-submit/return checks pass; genuine200% and full source parent-owned."}, {"status": "HOLD", "scope": "A02 independent disclosure hold: remaining T6 extension 1 pass/1 fail at the first320px disclosure state (320x800 native Enter on focused summary); accounts and subsequent T6 states/native paths NOT_RUN. Later A02 selective integration passed native editor T6 216/216 across 320-1920 as a separate cohort; the 320px disclosure obligation is not closed by either receipt and requires requalification against current HEAD UI bytes. Entry status unchanged."}],
+      "evidence": ["../evidence/ux-remediation/stage03/producer-receipt.md", "../evidence/ux-remediation/stage03/producer/validation.json", "../a02-independent-disclosure-hold-20261204.md", "../a02-selective-integration-20261204.md"],
       "observed": "Producer installed320/360/768/1440 short/long renders, actual Tab/AX exclusion/field Enter/hidden-submit/Back/Resume/import-return/Save/Cancel checks pass; independent final cases retain exact origin and hidden-control/retained-Stop protections. Combined real100/200% editor/library tasks pass focus containment, named44px targets and no overflow with exact draft return. Full source2335 pass/one unchanged known failure, final publication required. Full assistive/physical-pointer/human acceptance remains unqualified."
     },
     {
@@ -633,8 +636,8 @@
       "oracle": "Stable exact ID selection, focus and no overflow; no HTML injection or geographic guess.",
       "status": "PASS_SCOPED",
       "execution_record": "UX-04-INTEGRATED-20261203",
-      "execution_history": [{"status": "HOLD", "scope": "Producer0/1/72, long labels, keyboard/AX/focus and source456/installed1194 pass; genuinezoom/full source pending."}],
-      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json"],
+      "execution_history": [{"status": "HOLD", "scope": "Producer0/1/72, long labels, keyboard/AX/focus and source456/installed1194 pass; genuinezoom/full source pending."}, {"status": "PASS_SCOPED", "scope": "A02 selective integration recorded original N216 selection 45/45 and native N216 selection T6 216/216 plus N72 mixed selection keyboard/44px/overflow/AX scope at 320-1920 as separate fact cohorts on integrated sources; A02 receipts carry no case-ID mapping. Requalification against current HEAD UI bytes open."}],
+      "evidence": ["../evidence/ux-remediation/stage04/producer-receipt.md", "../evidence/ux-remediation/stage04/producer/validation.json", "../a02-selective-integration-20261204.md"],
       "observed": "Producer installed0/1/72 pass7/8/9, exact72 IDs, actual single save, distinct same-basename/mixed-case IDs,320/360/768/1440 long-label geometry/names/44px and native keyboard/AX checks. Independent actual collapse/hidden focus/native reopen preserves exact draft, after an evidenced search-clear setup adaptation. Combined genuine100/200% tasks and full2402 pass/known failure; full assistive/physical-pointer/human acceptance remains unqualified. Final publication required."
     },
     {
@@ -819,8 +822,8 @@
       "oracle": "No group/wildcard credential widening, no replay, encrypted canonical store and clear secret inputs.",
       "status": "PASS_SCOPED",
       "execution_record": "UX-06-INTEGRATED-20261203",
-      "execution_history": [{"status": "HOLD", "scope": "Baseline hidden unsaved input retention and producer/independent first failures retained."}, {"status": "PASS_SCOPED", "scope": "Independent exact target/CAS/encryption/faults/import-submit401/exit clearing/disappearance/cleanup and canonical stale boundary pass; full and combined scope recorded separately."}],
-      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/producer/core-validation.json", "../evidence/ux-remediation/stage06/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage06/producer/affected-validation-v1.json"],
+      "execution_history": [{"status": "HOLD", "scope": "Baseline hidden unsaved input retention and producer/independent first failures retained."}, {"status": "PASS_SCOPED", "scope": "Independent exact target/CAS/encryption/faults/import-submit401/exit clearing/disappearance/cleanup and canonical stale boundary pass; full and combined scope recorded separately."}, {"status": "PASS_SCOPED", "scope": "UI-X combined installed caller seams on source f6bf7577 record original accounts 30/30 and native accounts T6 46/46 as separate fact cohorts with A02 selectively integrated; batch capacity notice of 512 rows per authorized app lifetime present at that source. Not full integrated regression; requalification against current HEAD UI bytes open."}],
+      "evidence": ["../evidence/ux-remediation/stage06/producer-core-receipt.md", "../evidence/ux-remediation/stage06/producer/core-validation.json", "../evidence/ux-remediation/stage06/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage06/producer/affected-validation-v1.json", "../ui-x-combined-installed-20261204.md", "../a02-selective-integration-20261204.md"],
       "observed": "Unchanged candidate1: cancel7, Status exit7, Control-origin9, hidden valid account/import submissions6, actual revoked-session contextual account Refresh401 cleanup12 and actual committed account lost-response17 pass. Prior checkbox scope changes only on explicit Use-only action; exact encrypted target/canonical request/revision and subsequent original-proof service Save, no replay or widening. Source776/installed1194 and disclosed compatibility pass. Independent baseline confirms new-password Close retention gap, not encryption/CAS/leak defect. Import-submit expiry, target-removal/fallback/problem-origin and exhaustive account failures remain unqualified; final independent/integration acceptance HOLD. No server/credential/protocol policy change."
     },
     {
@@ -839,8 +842,9 @@
       "oracle": "Per-file outcomes, no blind overwrite/auto-select; stable ID and honest port suggestion. Hold unimplemented candidates.",
       "status": "HOLD",
       "execution_record": "UX-06-INTEGRATED-20261203",
-      "evidence": ["../evidence/ux-remediation/stage06/producer-preparation.md", "../evidence/ux-remediation/stage06/producer-core-receipt.md"],
-      "observed": "Explicitly unimplemented/out of this bounded single-file slice: batch/archive import, friendly labels and new schema/account-target contracts. No batch fan-out, unsupported capability or human acceptance claimed. NOT_RUN for those operations; held for a separate evidence-grounded proposal."
+      "execution_history": [{"status": "PASS_SCOPED", "scope": "Bounded independent L03 critical acceptance (U01-U08 named scope) PASS_SCOPED on owner candidate 24f271ea; batch UI selectively integrated on source f6bf7577 via the UI-X combined installed record. Neither qualifies full combined scope, release, or human acceptance; entry remains HOLD pending requalification against current HEAD UI bytes."}],
+      "evidence": ["../evidence/ux-remediation/stage06/producer-preparation.md", "../evidence/ux-remediation/stage06/producer-core-receipt.md", "../bulk-import-ui-critical-acceptance-20261204.md", "../ui-x-combined-installed-20261204.md"],
+      "observed": "At UX-06-INTEGRATED-20261203 the batch/archive import, friendly labels and new schema/account-target contracts were explicitly unimplemented/out of that bounded single-file slice, and that record claimed no batch fan-out or human acceptance. Reconciliation 20261209 supersedes the earlier 'NOT_RUN for those operations' claim: bounded independent L03 critical acceptance U01-U08 is PASS_SCOPED on owner candidate 24f271ea, and batch UI was selectively integrated on source f6bf7577 (UI-X combined installed record, including the 512-row batch capacity notice at that source). Neither receipt qualifies full combined scope, release or human acceptance; entry remains HOLD pending requalification against current HEAD UI bytes and a separate evidence-grounded proposal."
     },
     {
       "id": "D01",
@@ -877,9 +881,9 @@
       "oracle": "Relevant concise normal status, full details reachable; no fake stream or secret leaks; logs hold if absent.",
       "status": "HOLD",
       "current_execution_record": "UX-07-INTEGRATED-20261203",
-      "current_disposition": "Honest normal/Advanced disclosure independently and parent-installed qualified; full logging/filter/export remains unimplemented HOLD/A07.",
+      "current_disposition": "Honest normal/Advanced disclosure independently and parent-installed qualified; full logging/filter/export remains unimplemented HOLD/A07. LOG-R runtime retry source integration (2026-12-04, PASS_SCOPED) is source-only - explicitly not full D02 logs - with remote readback pending.",
       "execution_record": "UX-07-PRODUCER-FINAL-CANDIDATE2",
-      "evidence": ["../evidence/ux-remediation/stage07/producer-core-receipt.md", "../evidence/ux-remediation/stage07/producer/core-validation.json", "../evidence/ux-remediation/stage07/producer-candidate2-receipt.md", "../evidence/ux-remediation/stage07/producer/candidate2-validation.json", "../evidence/ux-remediation/stage07/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage07/producer/candidate2-affected-validation-v1.json", "../evidence/ux-remediation/stage07/producer-final-affected-receipt.md", "../evidence/ux-remediation/stage07/producer/candidate2-remaining-validation.json"],
+      "evidence": ["../evidence/ux-remediation/stage07/producer-core-receipt.md", "../evidence/ux-remediation/stage07/producer/core-validation.json", "../evidence/ux-remediation/stage07/producer-candidate2-receipt.md", "../evidence/ux-remediation/stage07/producer/candidate2-validation.json", "../evidence/ux-remediation/stage07/producer-affected-receipt-v1.md", "../evidence/ux-remediation/stage07/producer/candidate2-affected-validation-v1.json", "../evidence/ux-remediation/stage07/producer-final-affected-receipt.md", "../evidence/ux-remediation/stage07/producer/candidate2-remaining-validation.json", "../runtime-log-source-integrated-20261204.md"],
       "observed": "Candidate2 status14 and timer-focus-scroll7 pass normal hierarchy, explicit unavailable statement, keyed disclosure/focus/scroll retention without network or invented samples. Original diagnostics8/history7 preserved; seven actual HTTP-served assets bound in minimum cohort. Baseline Advanced/log absence was already honest. See stage07/producer-affected-receipt-v1.md and producer/candidate2-affected-validation-v1.json. Full authenticated bounded redacted logs/filter/export delivery, assistive/keyboard/zoom and independent final qualification remain HOLD."
     },
     {
