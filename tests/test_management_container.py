@@ -125,7 +125,7 @@ def test_gateway_never_selected_by_normal_management_startup():
     source = (Path(__file__).resolve().parents[1] / "src/nexus/management/bootstrap.py").read_text()
     assert 'parser.add_argument("--container-gateway", action="store_true"' in source
     assert "if args.container_gateway:" in source
-    assert 'web.run_app(app, host="127.0.0.1"' in source
+    assert 'web.run_app(app, host=(["127.0.0.1", lan_address] if lan_address else "127.0.0.1")' in source
 
 
 def test_gateway_rejects_native_windows_before_touching_state():
