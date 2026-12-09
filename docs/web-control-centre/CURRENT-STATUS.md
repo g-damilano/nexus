@@ -817,11 +817,35 @@ README-only discovery links, not application merges.
   style host unit); consumers relying on the pytest default must pass it
   explicitly. Pin drift `eb9e7fda`→`022e744f` verified irrelevant (empty diff
   over docker/, oracle, spec).
-- In flight: L11 (L03 requalification), L19 (BUILD, ND-05 qualification fence
-  wiring — oracle-first, owns server.py + fence module + mirror copies +
-  test_server_qualification_fence.py), L21 (BUILD, container-test literal
-  refresh per L17 Group 4), L22 (BUILD, safe_pytest.py harness remediation:
-  cleanup PermissionError exit-code fidelity + relative-nodeid resolution).
+- L21 container source-literal pin refresh landed `87c2f2e0`: the L17 Group 4
+  PIN-REFRESH-SAFE item — one-line source-literal refresh at
+  `tests/test_management_container.py` line 128, stale `web.run_app(app,
+  host="127.0.0.1"` replaced with the LAN-aware binding form (pins loopback in
+  both branches — strictly stronger than the stale literal; the LAN-aware
+  binding of `83d78e8a`/`d1f6719f` remains the invariant under test). Diff
+  reviewed by the orchestrator as exactly that one line plus the
+  [receipt](container-pin-refresh-20261209-v1.md). Independent orchestrator
+  replay: 10 passed, offline guard `[]`, exit 0 — matches the lane claim. The
+  7 AMBIGUOUS L17 pins remain HOLD (no re-freeze authorization; sealed evidence
+  untouched).
+- L22 harness remediation landed `b91d0acf`: both `scripts/safe_pytest.py`
+  defects fixed — tempdir cleanup moved to `finally`/`best_effort_cleanup()`
+  (post-evidence PermissionError exit-1 artifact eliminated for full-suite
+  runs) and `resolve_test_path_args()` resolves relative `path::nodeid` args
+  against the invocation cwd. Guard logic preserved verbatim (+146/−102 on the
+  harness file). Oracle `tests/test_safe_pytest_harness_remediation.py`;
+  [receipt](harness-remediation-20261209-v1.md) citing campaign receipt lines
+  81–83 and 142–151. Orchestrator replays: harness mode 3 passed / 3 skipped
+  exit 0; bare mode 6 passed exit 0; backward-compat control
+  (`test_verify_github_checkpoint.py::test_content_mismatch_remains_a_failure`)
+  1 passed exit 0. The "absolute node ids required" booking recorded above is
+  superseded for relative-nodeid args by this remediation; the summary line
+  remains authoritative until a fresh full-suite replay at a post-L22 pin
+  confirms the exit-code fidelity end-to-end.
+- In flight: L11 (L03 requalification — evidence dir populated, lane-owned,
+  unstaged until lane report), L19 (BUILD, ND-05 qualification fence wiring —
+  oracle-first, owns server.py + fence module + mirror copies +
+  test_server_qualification_fence.py; nothing written to the tree yet).
 
 ## Evidence
 
