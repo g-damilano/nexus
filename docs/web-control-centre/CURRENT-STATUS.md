@@ -32,7 +32,9 @@ route, systemd/Docker, VPN workloads, protected paths) plus conflict detection
 systemd/Docker, ambiguous route, subnet overlap). 46 new tests pass, 49-test seam
 and 15-test baseline green; all readiness flags denied; no secrets echoed; inputs
 immutable. G06/G08/G09 remain product-acceptance HOLD; actual-host inspection
-PENDING AUTHORIZATION; no commit/push in this slice. The earlier "no new ND-02
+PENDING AUTHORIZATION. Slice itself committed nothing; integrator commit
+`57633c21` on the feature branch, exact remote readback verified (commit SHA and
+blob SHAs `cd59892a…`/`a3e2a0ab…` via API at that commit). The earlier "no new ND-02
 implementation" line above predates this unit and referred to provider-settings
 baseline only.
 
