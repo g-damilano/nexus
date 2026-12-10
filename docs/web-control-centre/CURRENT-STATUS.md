@@ -1135,6 +1135,53 @@ README-only discovery links, not application merges.
   and R1 remains gated on L19.
 - Five lanes running: L19, L29, L30, L33, L34.
 
+## 2026-12-10: L29 (S2) landed; refill lane L35 (F2) dispatched
+
+- **L29 landed at `3c2e52d4`** (S2 bootstrap-journey projection seam — slice S2
+  of the L27 obligations map). Integrator verification, both axes:
+  (1) lane report — oracle-first on the uncommitted tree at HEAD `75439153`:
+  RED exit 2 (module withheld, 1 collection error) → GREEN **41 passed** exit 0;
+  the post-freeze mechanical parametrize fix (3-tuples vs 2 names; assertions
+  unchanged) was disclosed and RED re-captured against the final oracle, so the
+  recorded RED matches the committed oracle; earlier UTF-16-contaminated
+  transcripts were discarded, custody stated honestly; module imports only
+  `copy.deepcopy` plus the canonical `deployment_profile_contract` resolver;
+  four §2 gaps enumerated with `closed: False` fixed and closure claims
+  rejected (`gap_closure_unauthorized`); sibling replay 250 passed against
+  HEAD `75439153` (not a substitute for integrator replay).
+  (2) independent integrator replay fresh against `a494b45a`: oracle
+  **41 passed EXITCODE=0**; six siblings — preflight 49, topology 46, lifecycle
+  50, local-journey 30, status-projection 31, native-transaction 44 = **250
+  passed**, all EXITCODE=0; guard active and empty (`Offline guard blocked
+  events: []`) in every run. Sealed `oracle-nodeids.txt` (41 ids) matches the
+  fresh `--collect-only` population exactly; all deliverable and evidence
+  SHA-256 hashes match `hash-manifest.txt`; credential scan clean (only a
+  hostile-path fixture and a "secret-value never echoed" negative assertion).
+  Remote readback verified exact: HEAD == origin == `3c2e52d4`; blobs —
+  `scripts/management_bootstrap_journey.py` `20ca0a59…`,
+  `tests/test_management_bootstrap_journey.py` `62ff43ac…`, evidence
+  `hash-manifest.txt` `25ad71db…`. No `src/nexus` change — mirror obligation
+  not triggered. The four §2 gaps remain OPEN; S1 (L30) and S3 (L33) still in
+  flight; **S4 stays held until S1–S3 land**.
+- Refill dispatch (lane L35) — **F2 deterministic preformat replay
+  provisioning** per L23b receipt §10 item 2 (open candidate after F1 fixed and
+  F3 closed): make the full-suite replay deterministic for the preformat node —
+  the two-layer dependency (① real-loguru import via the untracked campaign
+  plugin `zt_real_loguru.py` in replay worktree `H:\nexus-fullsuite-wt`;
+  ② `LOGR_FACTS` env var written unconditionally by the test body). Build a
+  fixture-verifiable provisioning of the canonical replay invocation: record
+  the plugin pin with its hash (read-only location of the plugin; plugin use
+  observed, never inferred), provision `LOGR_FACTS` into the canonical replay
+  environment, and demonstrate the preformat node passing deterministically
+  under the provisioned invocation via a targeted node replay. Owns:
+  `scripts/management_replay_preformat_provision.py`, one new frozen oracle
+  test, evidence dir `preformat-replay-provision-20261210/`, receipt. Must not
+  edit sealed evidence (full-suite stdout/exit, hash manifests, the L23b
+  receipt) or any frozen test body; no full-suite run required; no `src/nexus`
+  change — mirror obligation not triggered. Disjoint from L19/L30/L33/L34
+  in-flight paths.
+- Five lanes running: L19, L30, L33, L34, L35.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
