@@ -1691,6 +1691,58 @@ README-only discovery links, not application merges.
   remains sequenced behind lane results, using memo §4 wording. No lane
   results had landed at this fold; the preview target remained healthy.
 
+## 2026-12-10: L46 landed at `62b8b9fb`, L48 landed at `8df48353`, L50 landed at `1dce9509`; refill dispatched
+
+- **L46 landed at `62b8b9fb`** (`62b8b9fbfc785438cd3b8659d434108c813ffab1`,
+  container lifecycle qualification receipt + evidence), pushed and
+  remote-verified via `ls-remote`. Integrator verification: boundary clean,
+  zero credential-scan hits, receipt pinned to real HEAD `90f56d3f`, no
+  register overclaim, NOT_RUN items honest. Observed: 6 cases PASS (fresh
+  volume install, token reuse rejection, restart state persistence, occupied
+  port refusal, read-only rootfs behavior, hardened flags). NOT_RUN: 5-failure
+  lockout, natural 900s expiry, H02 upgrade/rollback/uninstall, non-Docker
+  clean-host journey. Register untouched — H01/H02 remain NOT_RUN in
+  `UX-ACCEPTANCE-REGISTER-v1.json` (this subset does not close them).
+  Cleanup verified: zero `nexus-l46-*` resources; `nexus-preview` untouched.
+- **L48 landed at `8df48353`** (`8df48353a35d0cb668f043056f3070b11a20ee3e`,
+  rendered browser checks receipt + evidence: `checks.md` + 7 PNGs), pushed
+  and remote-verified. Q02 pre-login first-access screen: checks 1–4
+  (viewports 320/768/1280/1920) PASS; check 5 PARTIAL — actual browser zoom
+  NOT achieved (synthetic CDP keys ineffective); zoom-equivalent emulation
+  479×472@dpr2 passed clean, honestly recorded; check 6 PASS with 1 deviation
+  (skip link sets `#main` hash but focus does not move — `#main` lacks
+  `tabindex="-1"`); check 7 PASS (contrast 11.51/6.7/6.22:1, all ≥ AA);
+  check 8 PASS (13 tokens match `tokens.css`); check 9: 1 minor error
+  (`favicon.ico` → 401). Credential scan of `checks.md`: zero hits. Register
+  untouched; Q02 closure remains orchestrator-written. Triage findings
+  booked: skip-link focus gap, favicon 401, actual-zoom clause still needs
+  human/real-browser confirmation.
+- **L50 landed at `1dce9509`** (`1dce95095d625feb6c13e85d249f6931d9d0727a`,
+  `q01-installed-regression-readiness-20261210.md`, 173 lines), pushed and
+  remote-verified. Integrator verification: boundary exactly the one memo
+  file; zero credential-scan hits. The memo defines the Q01 execution
+  population (frozen full suite via `safe_pytest.py` + verbatim 7-node
+  AMBIGUOUS-H12 floor + installed-app HTTP-only probes P1–P4), the exact
+  harness commands and guard lines, preflight against L46/L48 landings, and
+  the write boundary for the future Q01 execution lane. That execution lane
+  stays preflighted behind L45/L47 outcomes per `APPROACH-VALIDATION-20261204.md`.
+- **Refill (3 lanes, disjoint write boundaries):** with L45 and L47 still in
+  flight (2 of 5), three legitimately scoped lanes dispatched —
+  - **L51** (VALIDATE): L46 NOT_RUN subset — 5-failure auth lockout and
+    natural token-expiry behavior, reusing the qualified image `c5796335857b`
+    (no rebuild; avoids L47's H14 build territory), isolated `nexus-l51-*`
+    container/volume, loopback port 18767.
+  - **L52** (VALIDATE): H01 partial — non-Docker local install journey on this
+    host in an isolated directory (venv + local run, loopback port 18768,
+    protected first access, service-health checks, no VPN, no live operation).
+  - **L53** (EXPLORE, read-only): mirror-parity audit of `src/nexus` vs
+    `nexus/` tracked files at current HEAD + register/status consistency
+    cross-check; report only, no edits.
+- **Lane count: 5 of 5** (L45, L47, L51, L52, L53). Blocker-report reframe
+  remains sequenced behind L45–L47 results (condition-(b) premise still
+  failing while those lanes run); reframe will use L49 memo §4 wording.
+  Preview health: `nexus-preview` up, HTTP 200.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
