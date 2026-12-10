@@ -1541,6 +1541,61 @@ README-only discovery links, not application merges.
   terminal deliverable is the explicit blocker report (H1–H17 with named
   authorities) — condition (b) of the loop contract.
 
+## 2026-12-10: L43 landed at `bd7145e9`; dependent replay lane L44 dispatched
+
+- **L43 landed at `bd7145e9`**
+  (`bd7145e9d8138a2ff80062632282f65cbd36800f`, test-side ND-05 attestation
+  fix). Sole source edit: `tests/test_managed_service_control_integration.py`
+  (10 insertions, 5 deletions) — imports `ATTESTATION_HEADER`/`FENCE_CONTRACT`
+  from `qualification_fence`, adds `extra_headers` to the local `request()`
+  helper, sends `X-Nexus-Routing-Scope-Attestation: nexus.routing-scope/1`
+  only from the `command()` helper (the sole fenced-POST path,
+  `/api/service-control/{plan,action}`); unfenced requests untouched; zero
+  assertion/semantic changes; fence files read-only. Integrator verification,
+  all axes: (1) custody — exactly the 3 lane-owned paths in the working tree,
+  nothing under `src/` or the `nexus/` mirror (test-side only, mirror
+  obligation not triggered); (2) evidence manifest 9 files re-hashed, **0
+  problems**; (3) receipt read in full (201 lines) — RED exit 1
+  `assert (403 == 200)` at line 123, GREEN node + full-file both
+  `1 passed` exit 0 (file contains exactly 1 test); (4) diff custody — the
+  raw-byte mismatch between sealed `source_diff.txt` and the working-tree diff
+  was diagnosed as the PowerShell UTF-16 redirection artifact (4658 vs 2331
+  bytes); normalized text comparison (CRLF→LF, trimmed): byte-faithful match
+  **True**; (5) independent credential rescan (script-file regex after the
+  first attempt failed on PowerShell nested-quote parsing) — 10 files
+  scanned, **0 assignment hits, 0 PEM/token-prefix hits**; the only
+  credential-shaped string is the synthetic `"synthetic"` fixture value; (6)
+  fresh independent replay at HEAD: **1 passed EXITCODE=0**, guard lines
+  verbatim (`Packaged imports: <repo>/src/nexus; offline guard active`,
+  `Offline guard blocked events: []`). Three lane-recorded deviations accepted
+  as honest, not blocking: pin discrepancy (`9e2c559a` vs run-time `26bebe3f`,
+  in-scope files byte-identical); guard line renders the literal `<repo>`
+  placeholder (safe_pytest.py line 171 behavior, script unmodified); RED shows
+  bare 403 with the reason `routing_scope_attestation_missing` derived from
+  the fence contract rather than the output. GREEN's aiohttp
+  `NotAppKeyWarning` (server.py:327) is pre-existing and surfaced, not
+  silenced. Three lane-owned paths committed; HEAD == origin == remote
+  `bd7145e9…` confirmed via `ls-remote` at the landing.
+- **L44 dispatched** (VALIDATE, `ses_da0ad67a3ffewPdg44LRZEU7jt`):
+  post-fix full-suite replay at pin `bd7145e9` in clean worktree
+  `H:\nexus-fullsuite-l44-wt`, reproducing the L41 receipt's exact collection
+  procedure verbatim; write boundary = new receipt
+  `fullsuite-replay-post-l43-receipt-20261210.md` + evidence dir
+  `evidence/fullsuite-replay-post-l43-20261210/`; delta reconciliation
+  mandatory — expected 8→7 failures with the 7 remaining equal to the L41
+  failure set minus the fixed node, cross-checked against the L23b AMBIGUOUS
+  set (`full-suite-replay-post-l22-20261209.md`, pin `896b1c0c`: 9 failed /
+  3604 passed); passed-count drift vs L41's 3807 to be attributed per-commit
+  honestly (`716aacb4..bd7145e9`), not forced. The 7 remaining failures stay
+  known-HOLD; no HOLD gate is closed or given equivalent evidence.
+- **Lane-count shortfall recorded honestly**: 1 of the 5 target lanes running.
+  Ledger re-check stands: R1–R5 consumed, H1–H17 gated behind named authority
+  blockers; L44 is the dependent lane L41 §5.4/§11.1 earmarked for exactly
+  this restart. No further legal refill exists; fabricating work to occupy
+  agents is prohibited. If L44 confirms the 7-failure HOLD floor, the terminal
+  deliverable is the explicit blocker report (H1–H17 with named authorities)
+  — condition (b) of the loop contract.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
