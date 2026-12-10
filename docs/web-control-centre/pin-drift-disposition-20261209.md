@@ -18,6 +18,12 @@ The failures are pre-existing at the receipts' own base `69b1cec1`
 (`tests/test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks`,
 harness-gated on `LOGR_FACTS`) is excluded by instruction.
 
+[Erratum 2026-12-10 (F3 per L23b): the exclusion reason stated in the sentence above
+("harness-gated on `LOGR_FACTS`") is corrected — the gating is two-layered (real-loguru
+`-p zt_real_loguru` import dependency plus the `LOGR_FACTS` environment variable);
+neither layer is pin drift. See the Erratum at the end of this memo. The original
+wording above is preserved unchanged for custody.]
+
 Ruling legend: (a) PIN-REFRESH-SAFE, (b) REAL-DEFECT-SIGNAL (HOLD), (c) AMBIGUOUS.
 
 Timeline anchor: stage07 integration-final (commit `190cea15`, 2026-12-03) ran the
@@ -176,3 +182,53 @@ MAY NOT:
   is static-file/test-level.
 - HEAD `eb9e7fda` already carries untracked evidence directories from other work; this
   subunit created only this memo.
+
+## Erratum (2026-12-10, F3 per L23b)
+
+Authorship: lane L32 (BUILD, docs-only follow-up), single agent; **no independent-agent
+review is claimed**. No tests were run in this pass; nothing was committed or pushed by
+it. The original memo body above is preserved for custody: this erratum only adds a
+bracketed pointer line after the exclusion passage (lines 17–19 of the original) and
+appends this section. No credential literal is reproduced here.
+
+**Corrected exclusion reason (supersedes the "harness-gated on `LOGR_FACTS`" wording in
+the original body).** The exclusion of
+`tests/test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks`
+from the drift set was given as "harness-gated on `LOGR_FACTS`". Per the L23b
+full-suite replay receipt, that single-cause characterization is wrong: the gating is
+**two-layered** —
+
+1. **Import layer (campaign plugin).** `src/nexus/observability/runtime_logs.py` imports
+   `loguru._datetime`, which requires **real** loguru; under the dummy loguru shim
+   installed by `tests/__init__.py` the import fails with
+   `ModuleNotFoundError: No module named 'loguru._datetime'; 'loguru' is not a package`.
+   The captured replay preloaded real loguru via the untracked campaign plugin
+   `-p zt_real_loguru` (preserved in replay worktree `H:\nexus-fullsuite-wt`); the
+   call-phase failure signature is only reproducible with real loguru preloaded.
+   **Without the plugin the node fails at collection** with the error above → pytest
+   exit code **4** (control re-run `rerun-preformat-node-20261210.txt`, L23b §5.2).
+2. **Environment layer (`LOGR_FACTS`).** The test body unconditionally writes
+   `Path(os.environ["LOGR_FACTS"]).write_text(...)`; with the variable absent the node
+   fails at the **call phase** with `KeyError: 'LOGR_FACTS'` — the captured replay
+   signature, exactly reproduced by the faithful re-run with `-p zt_real_loguru`
+   (`rerun-preformat-node-realloguru-20261210.txt`, exit 1).
+
+Neither layer is pin drift, and neither is a harness regression. The exclusion itself
+remains (it was excluded by instruction); only its stated reason is corrected.
+
+Replay facts as recorded by L23b: replay pin `896b1c0caf6274579dd36fa5c8373139234cc0de`
+(`896b1c0c`), capture HEAD `f9be1c870ec2a2e2fcbca15f4a832aa06ffaf0ff` (`f9be1c87`),
+verify HEAD `f7310564c6417dd7202d895c4750f085f0a07fff` (`f7310564`); interpreter
+python 3.12.10, pytest 9.2.0, loguru 0.8.0, aiohttp 3.14.5.
+
+**Citation.** `docs/web-control-centre/full-suite-replay-post-l22-20261209.md` —
+paragraph "Correction to the L17 memo" (lines 138–140) and §10 follow-up item 3, with
+the full two-layer diagnosis in §5.2 and the exit-4 control evidence in §5.2/§7.
+
+**What this erratum does NOT change.** All eight drift failures and their rulings
+(Groups 1–4 and the Summary rulings table) stand exactly as originally written. The
+L23b receipt §4 additionally records that the Group 4 container node was refreshed by
+commit `87c2f2e0` within `eb9e7fda..896b1c0c` and no longer fails, so the predicted
+drift-set drop 8→7 held for the seven AMBIGUOUS nodes; the total failure count stayed
+at 9 because of two out-of-set nodes (the docker CMD spec-gap test and this
+preformat node). Those observations live in the L23b receipt, not in this memo.
