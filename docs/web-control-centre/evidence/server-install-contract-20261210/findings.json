@@ -1,0 +1,57 @@
+﻿[
+ {
+  "check": "identity-and-home",
+  "status": "satisfied",
+  "evidence": "sysusers: u nexus-management - \"Nexus local management\" /var/lib/nexus-management; unit: User=nexus-management, Group=nexus-management, StateDirectory=nexus-management, WorkingDirectory=/var/lib/nexus-management, ExecStart --state-dir /var/lib/nexus-management; preinst guard: if getent passwd nexus-management >/dev/null || getent group nexus-management >/dev/null; then"
+ },
+ {
+  "check": "unit-permissions",
+  "status": "satisfied",
+  "evidence": "management unit and probe channel declare: UMask=0077, StateDirectoryMode=0700, SocketMode=0660"
+ },
+ {
+  "check": "probe-cross-reference",
+  "status": "satisfied",
+  "evidence": "unit cross-references: Sockets=nexus-probe.socket, Service=nexus-probe.service, SocketGroup=nexus-management"
+ },
+ {
+  "check": "helper-default-off",
+  "status": "satisfied",
+  "evidence": "helper default off: default_helper_enabled: false; probe policy enabled: false; enable --now nexus-management.service; packaging installs only nexus-management.service"
+ },
+ {
+  "check": "packaging-layout",
+  "status": "satisfied",
+  "evidence": "packaging layout: builder: \"usr/lib/sysusers.d/nexus.conf\": (rendered[\"nexus.sysusers\"], 0o644),; builder: \"usr/lib/systemd/system/nexus-management.service\": (; postinst: /usr/bin/systemd-sysusers /usr/lib/sysusers.d/nexus.conf; postinst: /usr/bin/nexus-server-status; helper: PORT = 8765  # @MANAGEMENT_PORT@"
+ },
+ {
+  "check": "first-install-only",
+  "status": "satisfied",
+  "evidence": "first-install-only: actions: install, abort-upgrade, *, debian:12:x86_64|debian:13:x86_64, *; root gate: id -u = 0; platform gate: debian:12/13 x86_64; refuses existing /opt/nexus; refusal: echo \"Existing Nexus unit or applicable service override found; installation refused.\" >&2; identity guard: if getent passwd nexus-management >/dev/null || getent group nexus-management >/dev/null; then; drop-in suffixes considered"
+ },
+ {
+  "check": "preservation-on-removal",
+  "status": "satisfied",
+  "evidence": "preservation on removal: prerm: /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/systemctl stop nexus-management.service; prerm: /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/systemctl disable nexus-management.service; postrm: /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/systemctl daemon-reload; prerm: state/account/keys never removed; postrm: no data deletion, key rotation or account removal"
+ },
+ {
+  "check": "idempotence-safe-commands",
+  "status": "satisfied",
+  "evidence": "idempotence-safe commands: postinst: /usr/bin/systemd-sysusers /usr/lib/sysusers.d/nexus.conf; postinst: pip --isolated --no-index --no-deps --ignore-installed from the packaged wheel; postinst: /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/systemctl enable --now nexus-management.service"
+ },
+ {
+  "check": "status-helper-consistency",
+  "status": "satisfied",
+  "evidence": "status helper consistency: helper: UNIT = \"nexus-management.service\"; helper: print(\"One-time sign-in token: /var/lib/nexus-management/bootstrap-token (private; expires in 15 minutes).\"); helper: never reads bootstrap credentials; helper: PORT = 8765  # @MANAGEMENT_PORT@"
+ },
+ {
+  "check": "mirror-equality",
+  "status": "satisfied",
+  "evidence": "byte-identical mirror for: nexus-management.service, nexus-probe.service, nexus-probe.socket, nexus.sysusers, probe-policy.disabled.json, service-contract.json"
+ },
+ {
+  "check": "contract-declaration",
+  "status": "satisfied",
+  "evidence": "contract declaration: version=1; protocol_version=1; custody_schema=1; activation_name='nexus-probe'; default_helper_enabled=False; probe policy enabled=False"
+ }
+]
