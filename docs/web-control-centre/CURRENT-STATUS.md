@@ -1495,6 +1495,52 @@ README-only discovery links, not application merges.
   pin-drift nodes remain known-HOLD. Lane-count shortfall recorded honestly:
   1 of the 5 target lanes running, no legal refill available.
 
+## 2026-12-10: L41 baseline landed at `9e2c559a`; §5.4 refill lane L43 dispatched; shortfall persists
+
+- **L41 landed at `9e2c559a`** (`9e2c559a5b39893b9ebb7394837540ec5e285944`,
+  integration baseline post-L39). Integrator verification, all axes: (1)
+  custody — evidence dir 20 entries (19 files + manifest), receipt 341 lines
+  read in full, credential scan on the receipt clean (0 assignment candidates).
+  (2) Manifest integrity — all 19 manifest entries re-hashed against disk
+  SHA-256 and byte counts: **0 problems**. (3) NEW-failure reproduction at
+  HEAD `8cac6645` — `test_managed_service_control_integration.py::test_authenticated_commands_preserve_shared_runtime_and_configuration`
+  still fails `assert (403 == 200)`, reason `routing_scope_attestation_missing`,
+  EXITCODE=1, guard lines verbatim and empty — genuine fence-related test-side
+  leak (fence `d354dfe7` landed after the test's last touch `c9dfbc0c`; the
+  test was absent from L19's sealed 25-test required set), **not** a fence
+  defect. (4) Replay outcome at pin `716aacb4`: `8 failed, 3807 passed,
+  8 skipped, 4 deselected` (exit 1, 91.31s); 7 in-set AMBIGUOUS identical to
+  L23b; F1 docker CMD PASS (`1ac15390`), F2 preformat PASS via
+  `provision_logr_facts()`, connection-executor PASS; deltas reconcile exactly
+  (+203 passed = +202 new-file tests +1 F1 −1 preformat, receipt §6). Plugin
+  SHA-256 `C56915F7…`; exit-file tamper-evidence intact (`EXITCODE=0` files
+  all `1be9c1b8…`, the single `EXITCODE=1` file `acacdef1…`). Worktree
+  `H:\nexus-baseline-l41-wt` left in place at pin. Two lane-owned paths
+  committed (receipt + 20-file evidence dir); no `src/nexus` change —
+  mirror obligation not triggered. HEAD == origin == remote at landing
+  confirmed via `ls-remote` (push NativeCommandError was stderr progress text).
+- **Supersession of the "no ungated refill" finding**: the prior fold's
+  conclusion predated L41's §5.4 discovery. L41 now identifies a concrete
+  ungated BUILD slice — the test-side attestation-header fix, oracle-first
+  RED→GREEN per receipt §11.1. The fence itself (`qualification_fence.py`,
+  `server.py` protect()) must not be weakened.
+- **L43 dispatched** (BUILD, `ses_da0cbb1ffffew4PTUKUr1KrRBS`): add
+  `X-Nexus-Routing-Scope-Attestation: nexus.routing-scope/1` to fenced-endpoint
+  requests in `tests/test_managed_service_control_integration.py` (cohort
+  pattern: `test_management_service_control_http.py`); write boundary = that
+  test file + new receipt `attestation-fix-followup-receipt-20261210.md` +
+  evidence dir `evidence/attestation-fix-followup-20261210/`; no commits by
+  the lane.
+- **Ledger re-check after L41**: R1–R5 consumed; H1–H17 gated; L43 is the
+  sole ungated runnable slice. The next dependent lane — post-fix full-suite
+  VALIDATE replay (expect 8→7 failures, remaining 7 = known-HOLD AMBIGUOUS
+  set) — launches at the restart immediately after L43's owning commit lands.
+  Lane-count shortfall recorded honestly: 1 of the 5 target lanes running; no
+  other legal refill exists; fabricating work to occupy agents is prohibited.
+  If L43 lands and the final replay confirms the 7-failure HOLD floor, the
+  terminal deliverable is the explicit blocker report (H1–H17 with named
+  authorities) — condition (b) of the loop contract.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
