@@ -1331,6 +1331,70 @@ README-only discovery links, not application merges.
   credential literal reproduced (the fixed key stays unrepeated).
 - Four lanes running: L36, L37, L38, L39; plus L40 dispatched = five.
 
+## 2026-12-10: L37 and L39 landed; refill lanes L41 (baseline VALIDATE) and L42 (skill-repo EXPLORE) dispatched
+
+- **L37 landed at `ca5da693`** (`ca5da693088841d88ed3c19fd60619c5a696651e`,
+  ND-05 attestation-header remediation). Seven edited test files + the
+  `evidence/nd05-attestation-remediation-20261210/` artifacts (8) + receipt
+  `nd05-attestation-remediation-receipt-20261210.md`. Integrator verification,
+  both axes: (1) fresh replay against HEAD `ca5da693` of the 11-file population
+  — **438 passed EXITCODE=0**; guard files (`test_server_qualification_fence.py` 7 +
+  `test_management_server.py` 16) — **23 passed EXITCODE=0**; diff audit confirmed only
+  import and header-dict entries, zero assertion changes, frozen oracles not
+  weakened; (2) credential scan hit was the synthetic fixture only
+  (`password="synthetic-password"`); no real literal reproduced anywhere.
+  Evidence-defect precedent stands: the defective `hash-record.txt` was
+  superseded by `hash-record-authoritative.txt`; the original is retained
+  untouched under the no-in-place-edit rule. Remote blob readbacks exact.
+  Fixture-only evidence stands; the ND-05 live gate remains HOLD.
+- **L39 landed at `31c81aed`** (`31c81aed9c50d1e9d3c5420bfc6dd9a61a510636`,
+  R4 deployment-bootstrap native producer seam). Eleven lane-owned paths;
+  pushed `ca5da693..31c81aed`. Integrator verification, both axes: (1) all
+  three deliverable SHA-256 hashes matched `hash-manifest.txt`; (2) fresh
+  replay against the prior HEAD — oracle
+  `tests/test_deployment_bootstrap_native_producer.py` **49 passed
+  EXITCODE=0**, siblings **205 passed EXITCODE=0** (preflight 49, topology 46,
+  lifecycle 50, S1 release-context 19, S2 bootstrap-journey 41); guard lines
+  present on every run; credential scan clean. L39's disclosed mid-flight
+  module fix (oracle-forbidden substring in a flag key; "systemctl" in a
+  docstring) accepted — frozen oracle NOT weakened, disclosure carried in the
+  receipt and manifest. Blob readbacks exact: module `a16f09a9…`, oracle
+  `5c2ac20f…`, receipt `58d972c5…`. Consumer HOLD maintained:
+  `host_qualification: PENDING_AUTHORIZATION`; the map §2 gap (c) is projected
+  OPEN; single-agent review only — no independent-agent review claimed.
+- R5 follow-up class is fully consumed: F1 landed (`1ac15390`), F2 landed
+  (`dcc7571f`), F3 closed (`75439153`); the earlier "open candidate" note is
+  stale relative to these landings. No R-class ledger slice remains ungated
+  and unstarted.
+- Three lanes running: L36 (R3 provider-setup HTTP integration), L38 (R1
+  Settings integration), L40 (S4 legacy-path separation). The working tree
+  carries only their artifacts (three new test files, one new `scripts/`
+  declaration module, one new `src/nexus/` integration module, one evidence
+  dir) — integrator does not touch them; no other modified tracked files.
+- Refill dispatch (lane L41) — **VALIDATE fresh integration baseline at HEAD
+  `31c81aed`**: deterministic full-suite replay reconciled against the L23b/L16
+  baseline (pin `896b1c0c`: 9 failed / 3604 passed / 8 skipped / 4 deselected),
+  explicitly excluding the three in-flight untracked test files owned by
+  L36/L38/L40 — recorded as exclusions with reasons, never silently dropped;
+  the 7 AMBIGUOUS pin-drift tests stay known-HOLD, not new failures; the
+  known-unrelated `test_probe_egress_identity_binds_interface` failure is
+  reclassified against the current head, not assumed. Owns ONLY the evidence
+  dir `evidence/integration-baseline-post-l39-20261210/` + receipt
+  `integration-baseline-receipt-20261210.md`; read-only on everything else;
+  campaign plugin/`LOGR_FACTS` handling per the F2 provisioning; no commit,
+  push, or source edit.
+- Refill dispatch (lane L42) — **EXPLORE skill-repo deep ingestion**: fetch
+  actual skill content (not READMEs only) from the four goal-mandated public
+  repos (mattpocock/skills, multica-ai/andrej-karpathy-skills,
+  DietrichGebert/ponytail, Leonxlnx/taste-skill) and produce a bounded
+  disposition mapping against the pinned Kairos v0.3 methodology and current
+  lane practice, superseding/annotating the L25 README-level disposition
+  (`fca0ff9b`) as a NEW dated artifact — the L25 file is not edited in place.
+  Directional references only; no method certification or acceptance by
+  inference; the pinned v0.3 methodology outranks all four repos. Writes only
+  its own receipt/doc file; no overlap with any lane boundary.
+- Five lanes running: L36, L38, L40, L41, L42.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
