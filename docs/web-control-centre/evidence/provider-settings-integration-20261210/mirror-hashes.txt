@@ -1,0 +1,28 @@
+# Hash records — slice R1 (2026-12-10), HEAD 716aacb4
+
+## New integration module (owned) — src and mirror byte-identical
+
+git hash-object (blob):
+  src/nexus/management/provider_settings_integration.py  43283bc32e7a1e8b0687e8a9df8e48e0c5a22eca
+  nexus/management/provider_settings_integration.py      43283bc32e7a1e8b0687e8a9df8e48e0c5a22eca  (EQUAL)
+
+SHA256 (direct byte comparison, Get-FileHash):
+  src:    3908412340BDDEDB2A274DF1D5EFAADCF6E223A645E9AD8C02B5C6DFDB29EC6F
+  mirror: 3908412340BDDEDB2A274DF1D5EFAADCF6E223A645E9AD8C02B5C6DFDB29EC6F  (IDENTICAL)
+
+## Read-only qualified API consumed (must remain unmodified)
+
+git hash-object:
+  src/nexus/management/provider_setup.py  8af801166a7e3875771020bdba9907173aea0a8f
+  nexus/management/provider_setup.py      8af801166a7e3875771020bdba9907173aea0a8f  (mirror equality preserved)
+  src/nexus/management/server.py          17bfda929eac08b1e3ab185c14bd84e2ebbe894f
+
+git status --porcelain on all three paths: EMPTY (unmodified vs HEAD).
+The provider_setup.py blob matches the value recorded in the R2 receipt run log, confirming
+the qualified API was consumed read-only across both slices.
+
+## Oracle and sibling test files (sealed hashes at replay time)
+
+  tests/test_provider_settings_integration.py  6716d0c32cb3e833cea157ce718e9ee4620eefcd  (NEW, post-fix oracle; 10 functions / 13 nodes)
+  tests/test_provider_setup_obligations.py     8e5673ca8e2a1dc519f943bcddb47568c243f218  (R2 landed oracle, untouched)
+  tests/test_provider_setup.py                 9965ceec8be580cf8e6e406f34aaf692692a3ddf  (untouched)
