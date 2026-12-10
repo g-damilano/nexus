@@ -1,0 +1,569 @@
+﻿J:\GitHub\nexus\.venv\Scripts\python.exe : J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:32
++ ... NG='utf-8'; J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+F....................................F..........................F....... [ 16%]
+........................FF.............................................. [ 32%]
+.........FFF..........................................F................. [ 48%]
+...........F.............F........................FFFFFF.FFFFFFF.FFFFFFF [ 64%]
+FF.............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 80%]
+FFFFFFFFFFFFFFFFFFF..F..FF.F..................................FFFFFF.... [ 96%]
+................                                                         [100%]
+================================== FAILURES ===================================
+E   assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_state_recreation.py:69: assert 403 == 200
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_credential_onboarding_http.py:20: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   assert 403 == 409
+H:\nexus-wcc-v01\tests\test_management_accounts_integration.py:91: assert 403 == 409
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_conflict_workspace.py:301: assert 403 == 400
+E   assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_profile_batch.py:75: assert 403 == 200
+E   assert 403 == 413
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_profile_batch.py:305: assert 403 == 413
+E   assert 403 == 413
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_profile_batch.py:305: assert 403 == 413
+E   assert 403 == 413
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_profile_batch.py:305: assert 403 == 413
+E   assert 403 == 200
+H:\nexus-wcc-v01\tests\test_credential_qualification_integration.py:95: assert 403 == 200
+E   assert 403 == 413
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_profile_upload.py:183: assert 403 == 413
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_profile_upload.py:252: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:107: assert 403 == 200
+E   assert 403 in {400, 500}
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:144: assert 403 in {400, 500}
+E   assert 403 in {400, 500}
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:144: assert 403 in {400, 500}
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:160: assert (403 == 200)
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:174: assert (403 == 200)
+E   Failed: DID NOT RAISE CancelledError
+H:\nexus-wcc-v01\tests\test_management_events_http.py:186: Failed: DID NOT RAISE CancelledError
+E   assert (0 == 1)
+     +  where 0 = len([])
+H:\nexus-wcc-v01\tests\test_management_events_http.py:233: assert (0 == 1)
+E   assert (0 == 1)
+     +  where 0 = len([])
+H:\nexus-wcc-v01\tests\test_management_events_http.py:233: assert (0 == 1)
+E   assert (0 == 1)
+     +  where 0 = len([])
+H:\nexus-wcc-v01\tests\test_management_events_http.py:233: assert (0 == 1)
+E   assert (0 == 1)
+     +  where 0 = len([])
+H:\nexus-wcc-v01\tests\test_management_events_http.py:233: assert (0 == 1)
+E   assert (0 == 1)
+     +  where 0 = len([])
+H:\nexus-wcc-v01\tests\test_management_events_http.py:233: assert (0 == 1)
+E   assert (0 == 1)
+     +  where 0 = len([])
+H:\nexus-wcc-v01\tests\test_management_events_http.py:233: assert (0 == 1)
+E   IndexError: list index out of range
+H:\nexus-wcc-v01\tests\test_management_events_http.py:247: IndexError: list index out of range
+E   assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:307: assert 403 == 200
+E   assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:307: assert 403 == 200
+E   assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:307: assert 403 == 200
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:326: assert (403 == 200)
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:326: assert (403 == 200)
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:326: assert (403 == 200)
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:364: assert (403 == 200)
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:364: assert (403 == 200)
+E   assert (403 == 200)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_http.py:364: assert (403 == 200)
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:133: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:133: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:133: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:133: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:133: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:133: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:179: assert 403 == 400
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 415
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 415
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 413
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 413
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:202: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   assert 403 == 400
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:217: assert 403 == 400
+E   assert 403 == 500
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:235: assert 403 == 500
+E   assert 403 == 500
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:235: assert 403 == 500
+E   assert 403 == 409
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:258: assert 403 == 409
+E   AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+    assert 403 == 200
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:319: AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E   AssertionError: assert not True
+     +  where True = <built-in method done of _asyncio.Task object at 0x000002574BB7B1C0>()
+     +    where <built-in method done of _asyncio.Task object at 0x000002574BB7B1C0> = <Task finished name='Task-927' coro=<Requests.request() done, defined at H:\nexus-wcc-v01\tests\test_management_service_control_http.py:52> result=<HTTPForbidde... not prepared>>.done
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:387: AssertionError: assert not True
+E   AssertionError: assert not True
+     +  where True = <built-in method done of _asyncio.Task object at 0x000002574BB7A200>()
+     +    where <built-in method done of _asyncio.Task object at 0x000002574BB7A200> = <Task finished name='Task-931' coro=<Requests.request() done, defined at H:\nexus-wcc-v01\tests\test_management_service_control_http.py:52> result=<HTTPForbidde... not prepared>>.done
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:387: AssertionError: assert not True
+E   assert (403, True) == (400, True)
+      
+      At index 0 diff: 403 != 400
+      Use -v to get more diff
+H:\nexus-wcc-v01\tests\test_management_security_review.py:90: assert (403, True) == (400, True)
+E   assert (403 == 400)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_config_failure.py:40: assert (403 == 400)
+E   assert (403 == 400)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_config_failure.py:40: assert (403 == 400)
+E   assert (403 == 400)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_config_failure.py:40: assert (403 == 400)
+E   assert (403 == 400)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_config_failure.py:40: assert (403 == 400)
+E   assert (403 == 400)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_config_failure.py:40: assert (403 == 400)
+E   assert (403 == 400)
+     +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+H:\nexus-wcc-v01\tests\test_management_events_config_failure.py:40: assert (403 == 400)
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_state_recreation.py::test_recreated_state_authentication_and_accounts
+FAILED H:\nexus-wcc-v01\tests\test_management_credential_onboarding_http.py::test_old_hold_optin_account_configuration_exact_service_and_blocked_start
+FAILED H:\nexus-wcc-v01\tests\test_management_accounts_integration.py::test_saved_accounts_require_explicit_binding_and_rotation_preserves_retained_stop
+FAILED H:\nexus-wcc-v01\tests\test_management_conflict_workspace.py::test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401
+FAILED H:\nexus-wcc-v01\tests\test_management_profile_batch.py::test_mixed_same_target_retention_optin_and_unrelated_state
+FAILED H:\nexus-wcc-v01\tests\test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[-1-200]
+FAILED H:\nexus-wcc-v01\tests\test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[0-200]
+FAILED H:\nexus-wcc-v01\tests\test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[1-413]
+FAILED H:\nexus-wcc-v01\tests\test_credential_qualification_integration.py::test_onboarding_acquisition_cleanup_and_input_invalidation
+FAILED H:\nexus-wcc-v01\tests\test_management_profile_upload.py::test_maximum_profile_and_other_routes_still_bounded
+FAILED H:\nexus-wcc-v01\tests\test_management_profile_upload.py::test_persistence_conflict_fresh_inventory_and_membership_unchanged
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception0]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_exception_body_never_becomes_event_message[exception1]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_delivery_failure_preserves_exact_result_no_operation_retry
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_record_wrapper_failure_also_cannot_change_operation_response
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_cancellation_is_uncertain_no_invented_HTTP_result_or_retry
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[error_details]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[raw_duplicate]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[oversize_body]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[malicious_id]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[secret_alias]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_all_untrusted_canary_sources_excluded_from_export[body_fields]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_HTTP_generation_restart_expiry_and_filter_page_cursor_metadata
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[SECRET_ALIAS_CANARY]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[../private-secret-alias]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_canonical_but_unsafe_legacy_identity_is_omitted_not_echoed[private-secret-aliasprivate-secret-aliasprivate-secret-aliasprivate-secret-alias]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result0]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result1]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_unproven_or_malformed_applied_projection_never_becomes_success_or_changes_HTTP[result2]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[allowed]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[denied]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_actual_control_manager_plan_and_action_results_once[failed]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-stop]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-reconnect]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-start]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-stop]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_exact_arguments_and_response_projection[action-reconnect]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[proof-value0-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[authorization-True-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[dry_run-False-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[adapter-runtime-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[qualifications-value4-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[client_proof-trusted-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[control_factory-runtime-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-None-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[service_id-1-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-value9-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-restart-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[action-None-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-1-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_configuration_revision-None-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-True-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-False-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision--1-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0.0-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-0-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[expected_control_revision-None-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-None-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[service_id-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[action-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_configuration_revision-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_all_revision_and_identity_fields_required[expected_control_revision-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[[]-400-headers0-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[null-400-headers1-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[{-400-headers2-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\xff-400-headers3-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[\xff-400-headers3-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw4-400-headers4-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw5-415-headers5-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_real_parser_duplicates_media_type_and_size[raw6-413-headers6-action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_impact_token_only_accepted_for_action_and_is_optional
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_unexpected_exceptions_are_redacted[action]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_control_error_protocol
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_default_http_control_cannot_start_saved_service
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[POST]
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_configuration_inventory_and_store_mutation_share_control_lock[PUT]
+FAILED H:\nexus-wcc-v01\tests\test_management_security_review.py::test_duplicate_membership_is_rejected_without_persisting_last_value
+FAILED H:\nexus-wcc-v01\tests\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events/export]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-corrupt-/api/events/export]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-read_denied-/api/events/export]
+119 failed, 329 passed in 21.26s
+Offline guard blocked events: []

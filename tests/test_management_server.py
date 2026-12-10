@@ -7,6 +7,7 @@ from aiohttp.test_utils import make_mocked_request
 import pytest
 
 from nexus.management.bootstrap import prepare_state
+from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import SESSION_HEADER, create_app, main
 
 
@@ -146,7 +147,8 @@ def test_real_inventory_and_guided_create_edit_revision_conflict(tmp_path):
             "expected_revision": config["revision"], "service_id": "my-service",
             "port": 9011, "endpoint_ids": ["eu:safe"], "region": "*",
         }
-        response = await browser.request("POST", "/api/services", body)
+        attest = {ATTESTATION_HEADER: FENCE_CONTRACT}  # ND-05 fence attestation.
+        response = await browser.request("POST", "/api/services", body, headers=attest)
         assert response.status == 200, response.text
         created = json.loads(response.text)
         assert created["runtime_applied"] is False
@@ -154,22 +156,22 @@ def test_real_inventory_and_guided_create_edit_revision_conflict(tmp_path):
         assert created["services"][0]["desired_revision"] == 1
         body["expected_revision"] = created["revision"]
         body["port"] = 9012
-        response = await browser.request("PUT", "/api/services", body)
+        response = await browser.request("PUT", "/api/services", body, headers=attest)
         assert response.status == 200, response.text
         edited = json.loads(response.text)
         assert edited["services"][0]["port"] == 9012
         assert edited["services"][0]["desired_revision"] == 2
-        assert (await browser.request("PUT", "/api/services", body)).status == 409
+        assert (await browser.request("PUT", "/api/services", body, headers=attest)).status == 409
         body["expected_revision"] = edited["revision"]
         body["endpoint_ids"] = ["eu:blocked"]
-        assert (await browser.request("PUT", "/api/services", body)).status == 400
+        assert (await browser.request("PUT", "/api/services", body, headers=attest)).status == 400
         body["endpoint_ids"] = ["eu:missing"]
-        assert (await browser.request("PUT", "/api/services", body)).status == 400
+        assert (await browser.request("PUT", "/api/services", body, headers=attest)).status == 400
         body["endpoint_ids"] = []
-        assert (await browser.request("PUT", "/api/services", body)).status == 400
+        assert (await browser.request("PUT", "/api/services", body, headers=attest)).status == 400
         body["endpoint_ids"] = ["eu:safe"]
         body["port"] = 8765
-        assert (await browser.request("PUT", "/api/services", body)).status == 400
+        assert (await browser.request("PUT", "/api/services", body, headers=attest)).status == 400
         assert not (state.directory / "runtime.json").exists()
     run(scenario())
 

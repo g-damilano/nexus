@@ -24,6 +24,7 @@ from .profile_library import (
     MAX_PROFILE_BYTES, MAX_BATCH_REQUEST, ProfileBatchError, ProfileLibrary, import_profile_batch,
 )
 from .service_control import ControlError, ManagedServiceControl
+from .qualification_fence import ATTESTATION_HEADER, check_operation
 from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
 from .history_recovery import HistoryRecovery
@@ -302,6 +303,17 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                     csrf = request.headers.get("X-Nexus-CSRF", "")
                     if session is None or not hmac.compare_digest(csrf, session[1]):
                         raise web.HTTPForbidden(text="Reload the page before saving.")
+            # ND-05 routing-scope fence: refusal precedes the event ring and the
+            # operation handlers; only fixed reason codes, never caller text.
+            refusal = check_operation(
+                request.method, request.path,
+                request.headers.getall(ATTESTATION_HEADER, ()))
+            if refusal is not None:
+                raise web.HTTPForbidden(
+                    text=json.dumps({"error": "Routing scope attestation is required.",
+                                    "reason": refusal.reason}),
+                    content_type="application/json",
+                )
             # Only these real authenticated operation boundaries are instrumented.
             # No auth/CSRF failure, GET, export or arbitrary route enters the ring.
             operation = {

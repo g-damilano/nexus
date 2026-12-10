@@ -1,0 +1,1118 @@
+﻿J:\GitHub\nexus\.venv\Scripts\python.exe : J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:782
++ ... -lines.txt; J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/sa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+______________ test_recreated_state_authentication_and_accounts _______________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-c1gd_5f7/pytest/test_recreated_state_authentic0')
+
+    def test_recreated_state_authentication_and_accounts(tmp_path):
+        source = prepare_state(tmp_path / "source")
+        app = app_for(source)
+    
+        async def scenario():
+            token = source.token_path.read_text().strip()
+            login = await request(app, "POST", "/api/login", {"token": token})
+            assert login.status == 200
+            auth = json.loads(login.text)
+            session, csrf = auth["session"], auth["csrf"]
+            for region, filename in (("North", "alpha.ovpn"), ("South", "beta.ovpn"), ("North", "spare.ovpn")):
+                response = await request(app, "POST", "/api/profiles",
+                                         {"region": region, "filename": filename, "credential_mode": "managed",
+                                          "content_base64": base64.b64encode(PROFILE).decode()}, session, csrf)
+                assert response.status == 201
+            accounts = json.loads((await request(app, "GET", "/api/accounts", session=session)).text)
+            saved = await request(app, "PUT", "/api/accounts",
+                                  {"expected_revision": accounts["configuration_revision"], "endpoint_ids": MEMBERS,
+                                   "username": "synthetic-recovery-user", "password": "synthetic-recovery-password"},
+                                  session, csrf)
+            assert saved.status == 200
+            revision = json.loads(saved.text)["configuration_revision"]
+            service = await request(app, "POST", "/api/services",
+                                    {"expected_revision": revision, "service_id": "recovery-scope", "port": 19080,
+                                     "region": "*", "endpoint_ids": MEMBERS}, session, csrf)
+            assert service.status == 200
+            prepare_state(source.directory)  # Fresh still-valid source capability, not a copied/consumed token.
+            old_token = source.token_path.read_text().strip()
+            before = bytes_of(source)
+            destination = recovery.recreate_state(source.directory, tmp_path / "destination")
+            assert bytes_of(source) == before
+            assert not destination.token_path.exists() and not destination.auth_path.exists()
+            copied = bytes_of(destination)
+            assert set(copied) == {"instance-id", "credential.key", "configuration.json",
+                                   "profiles/North/alpha.ovpn", "profiles/North/spare.ovpn", "profiles/South/beta.ovpn"}
+            assert all(copied[n] == raw for n, raw in before.items() if n in copied and n != "configuration.json")
+            original_config, new_config = json.loads(before["configuration.json"]), json.loads(copied["configuration.json"])
+            assert new_config["credentials"]["fernet_key_file"] == str(destination.key_path)
+            assert new_config["credentials"]["entries"] == original_config["credentials"]["entries"]
+            new_config["credentials"]["fernet_key_file"] = original_config["credentials"]["fernet_key_file"]
+            assert new_config == original_config  # Exactly one explicit canonical path change.
+            store = ConfigurationStore(destination.config_path)
+            loaded = AccountStore(store, destination.key_path).load_credentials()
+            assert all(loaded.get_credentials(m) == ("synthetic-recovery-user", "synthetic-recovery-password") for m in MEMBERS)
+            with instance_lock(destination.directory):
+                started = prepare_state(destination.directory)
+                fresh = started.token_path.read_text().strip()
+                assert fresh != old_token
+                new_app = app_for(started)
+                assert (await request(new_app, "GET", "/api/session", session=session)).status == 401
+                assert (await request(new_app, "POST", "/api/login", {"token": old_token})).status == 401
+                response = await request(new_app, "POST", "/api/login", {"token": fresh})
+                assert response.status == 200
+                current = json.loads(response.text)
+                current_session, current_csrf = current["session"], current["csrf"]
+                dto = json.loads((await request(new_app, "GET", "/api/configuration", session=current_session)).text)
+                assert dto["runtime_applied"] is False
+                row, = dto["services"]
+                assert row["endpoint_ids"] == MEMBERS and row["desired_revision"] == 1
+                assert row["recorded_applied_revision"] is None
+                assert (await request(new_app, "GET", "/api/accounts", session=current_session)).status == 200
+                assert (await request(new_app, "POST", "/api/logout", {}, current_session, current_csrf)).status == 200
+                assert (await request(new_app, "GET", "/api/session", session=current_session)).status == 401
+            assert bytes_of(source) == before
+            assert not (destination.directory / recovery.MARKER).exists()
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_state_recreation.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+main = <coroutine object test_recreated_state_authentication_and_accounts.<locals>.scenario at 0x000002CE6EF50C90>
+debug = None, loop_factory = None
+
+    def run(main, *, debug=None, loop_factory=None):
+        """Execute the coroutine and return the result.
+    
+        This function runs the passed coroutine, taking care of
+        managing the asyncio event loop, finalizing asynchronous
+        generators and closing the default executor.
+    
+        This function cannot be called when another asyncio event loop is
+        running in the same thread.
+    
+        If debug is True, the event loop will be run in debug mode.
+        If loop_factory is passed, it is used for new event loop creation.
+    
+        This function always creates a new event loop and closes it at the end.
+        It should be used as a main entry point for asyncio programs, and should
+        ideally only be called once.
+    
+        The executor is given a timeout duration of 5 minutes to shutdown.
+        If the executor hasn't finished within that duration, a warning is
+        emitted and the executor is closed.
+    
+        Example:
+    
+            async def main():
+                await asyncio.sleep(1)
+                print('hello')
+    
+            asyncio.run(main())
+        """
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "asyncio.run() cannot be called from a running event loop")
+    
+        with Runner(debug=debug, loop_factory=loop_factory) as runner:
+>           return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <asyncio.runners.Runner object at 0x000002CE701314F0>
+coro = <coroutine object test_recreated_state_authentication_and_accounts.<locals>.scenario at 0x000002CE6EF50C90>
+context = <_contextvars.Context object at 0x000002CE711F0080>
+
+    def run(self, coro, *, context=None):
+        """Run a coroutine inside the embedded event loop."""
+        if not coroutines.iscoroutine(coro):
+            raise ValueError("a coroutine was expected, got {!r}".format(coro))
+    
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "Runner.run() cannot be called from a running event loop")
+    
+        self._lazy_init()
+    
+        if context is None:
+            context = self._context
+        task = self._loop.create_task(coro, context=context)
+    
+        if (threading.current_thread() is threading.main_thread()
+            and signal.getsignal(signal.SIGINT) is signal.default_int_handler
+        ):
+            sigint_handler = functools.partial(self._on_sigint, main_task=task)
+            try:
+                signal.signal(signal.SIGINT, sigint_handler)
+            except ValueError:
+                # `signal.signal` may throw if `threading.main_thread` does
+                # not support signals (e.g. embedded interpreter with signals
+                # not registered - see gh-91880)
+                sigint_handler = None
+        else:
+            sigint_handler = None
+    
+        self._interrupt_count = 0
+        try:
+>           return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ProactorEventLoop running=False closed=True debug=False>
+future = <Task finished name='Task-1' coro=<test_recreated_state_authentication_and_accounts.<locals>.scenario() done, defined ...on.py:48> exception=AssertionError('assert 403 == 200\n +  where 403 = <HTTPForbidden Forbidden not prepared>.status')>
+
+    def run_until_complete(self, future):
+        """Run until the Future is done.
+    
+        If the argument is a coroutine, it is wrapped in a Task.
+    
+        WARNING: It would be disastrous to call run_until_complete()
+        with the same coroutine twice -- it would wrap it in two
+        different Tasks and that can't be good.
+    
+        Return the Future's result, or raise its exception.
+        """
+        self._check_closed()
+        self._check_running()
+    
+        new_task = not futures.isfuture(future)
+        future = tasks.ensure_future(future, loop=self)
+        if new_task:
+            # An exception is raised if the future didn't complete, so there
+            # is no need to log the "destroy pending task" message
+            future._log_destroy_pending = False
+    
+        future.add_done_callback(_run_until_complete_cb)
+        try:
+            self.run_forever()
+        except:
+            if new_task and future.done() and not future.cancelled():
+                # The coroutine raised a BaseException. Consume the exception
+                # to not log a warning, the caller doesn't have access to the
+                # local task.
+                future.exception()
+            raise
+        finally:
+            future.remove_done_callback(_run_until_complete_cb)
+        if not future.done():
+            raise RuntimeError('Event loop stopped before Future completed.')
+    
+>       return future.result()
+               ^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def scenario():
+        token = source.token_path.read_text().strip()
+        login = await request(app, "POST", "/api/login", {"token": token})
+        assert login.status == 200
+        auth = json.loads(login.text)
+        session, csrf = auth["session"], auth["csrf"]
+        for region, filename in (("North", "alpha.ovpn"), ("South", "beta.ovpn"), ("North", "spare.ovpn")):
+            response = await request(app, "POST", "/api/profiles",
+                                     {"region": region, "filename": filename, "credential_mode": "managed",
+                                      "content_base64": base64.b64encode(PROFILE).decode()}, session, csrf)
+            assert response.status == 201
+        accounts = json.loads((await request(app, "GET", "/api/accounts", session=session)).text)
+        saved = await request(app, "PUT", "/api/accounts",
+                              {"expected_revision": accounts["configuration_revision"], "endpoint_ids": MEMBERS,
+                               "username": "synthetic-recovery-user", "password": "synthetic-recovery-password"},
+                              session, csrf)
+        assert saved.status == 200
+        revision = json.loads(saved.text)["configuration_revision"]
+        service = await request(app, "POST", "/api/services",
+                                {"expected_revision": revision, "service_id": "recovery-scope", "port": 19080,
+                                 "region": "*", "endpoint_ids": MEMBERS}, session, csrf)
+>       assert service.status == 200
+E       assert 403 == 200
+E        +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_state_recreation.py:69: AssertionError
+__ test_old_hold_optin_account_configuration_exact_service_and_blocked_start __
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-c1gd_5f7/pytest/test_old_hold_optin_account_co0')
+
+    def test_old_hold_optin_account_configuration_exact_service_and_blocked_start(tmp_path):
+        state = prepare_state(tmp_path)
+        browser = Requests(state)
+        original = state.config_path.read_bytes()
+    
+        async def scenario():
+            await browser.login(state)
+            decoded(await browser.request("POST", "/api/profiles", upload(MANAGED)), 422)
+            assert not list(state.profiles_path.rglob("*.ovpn"))
+            imported = decoded(await browser.request(
+                "POST", "/api/profiles", upload(MANAGED, credential_mode="managed")), 201)
+            assert imported["profile"] == {
+                "endpoint_id": TARGET, "region": "Test Region", "status": "static_valid",
+                "connectivity": "unverified", "credential_requirement": "managed_account",
+            }
+            assert state.config_path.read_bytes() == original
+            path = state.profiles_path / "Test Region" / "endpoint.ovpn"
+            assert path.read_bytes() == MANAGED
+            decoded(await browser.request(
+                "POST", "/api/profiles", upload(MANAGED, credential_mode="managed")), 409)
+            assert path.read_bytes() == MANAGED
+            inventory = decoded(await browser.request("GET", "/api/inventory"))["endpoints"]
+            assert inventory[0]["credential_requirement"] == "managed_account"
+            assert inventory[0]["account_state"] == "required"
+            account = decoded(await browser.request("GET", "/api/accounts"))
+            saved = decoded(await browser.request("PUT", "/api/accounts", {
+                "expected_revision": account["configuration_revision"],
+                "endpoint_ids": [TARGET], "username": "onboarding-user",
+                "password": "onboarding-password",
+            }))
+            disk = state.config_path.read_bytes()
+            assert b"onboarding-user" not in disk and b"onboarding-password" not in disk
+            assert b"password_encrypted" in disk
+            row = decoded(await browser.request("GET", "/api/inventory"))["endpoints"][0]
+            assert (row["account_state"], row["status"], row["connectivity"]) == (
+                "configured", "static_valid", "unverified")
+            service = decoded(await browser.request("POST", "/api/services", {
+                "expected_revision": saved["configuration_revision"], "service_id": "onboarded",
+                "port": 8123, "endpoint_ids": [TARGET],
+            }))
+            assert service["services"][0]["endpoint_ids"] == [TARGET]
+            control = decoded(await browser.request("GET", "/api/service-control"))
+            plan = decoded(await browser.request("POST", "/api/service-control/plan", {
+                "service_id": "onboarded", "action": "start",
+                "expected_configuration_revision": control["configuration_revision"],
+                "expected_control_revision": control["control_revision"],
+            }))
+            assert plan["allowed"] is False
+            assert control["runtime_binding"] != "configured"
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_management_credential_onboarding_http.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+main = <coroutine object test_old_hold_optin_account_configuration_exact_service_and_blocked_start.<locals>.scenario at 0x000002CE6F0C75C0>
+debug = None, loop_factory = None
+
+    def run(main, *, debug=None, loop_factory=None):
+        """Execute the coroutine and return the result.
+    
+        This function runs the passed coroutine, taking care of
+        managing the asyncio event loop, finalizing asynchronous
+        generators and closing the default executor.
+    
+        This function cannot be called when another asyncio event loop is
+        running in the same thread.
+    
+        If debug is True, the event loop will be run in debug mode.
+        If loop_factory is passed, it is used for new event loop creation.
+    
+        This function always creates a new event loop and closes it at the end.
+        It should be used as a main entry point for asyncio programs, and should
+        ideally only be called once.
+    
+        The executor is given a timeout duration of 5 minutes to shutdown.
+        If the executor hasn't finished within that duration, a warning is
+        emitted and the executor is closed.
+    
+        Example:
+    
+            async def main():
+                await asyncio.sleep(1)
+                print('hello')
+    
+            asyncio.run(main())
+        """
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "asyncio.run() cannot be called from a running event loop")
+    
+        with Runner(debug=debug, loop_factory=loop_factory) as runner:
+>           return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <asyncio.runners.Runner object at 0x000002CE70187200>
+coro = <coroutine object test_old_hold_optin_account_configuration_exact_service_and_blocked_start.<locals>.scenario at 0x000002CE6F0C75C0>
+context = <_contextvars.Context object at 0x000002CE71173240>
+
+    def run(self, coro, *, context=None):
+        """Run a coroutine inside the embedded event loop."""
+        if not coroutines.iscoroutine(coro):
+            raise ValueError("a coroutine was expected, got {!r}".format(coro))
+    
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "Runner.run() cannot be called from a running event loop")
+    
+        self._lazy_init()
+    
+        if context is None:
+            context = self._context
+        task = self._loop.create_task(coro, context=context)
+    
+        if (threading.current_thread() is threading.main_thread()
+            and signal.getsignal(signal.SIGINT) is signal.default_int_handler
+        ):
+            sigint_handler = functools.partial(self._on_sigint, main_task=task)
+            try:
+                signal.signal(signal.SIGINT, sigint_handler)
+            except ValueError:
+                # `signal.signal` may throw if `threading.main_thread` does
+                # not support signals (e.g. embedded interpreter with signals
+                # not registered - see gh-91880)
+                sigint_handler = None
+        else:
+            sigint_handler = None
+    
+        self._interrupt_count = 0
+        try:
+>           return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ProactorEventLoop running=False closed=True debug=False>
+future = <Task finished name='Task-4' coro=<test_old_hold_optin_account_configuration_exact_service_and_blocked_start.<locals>....outing_scope_attestation_missing"}\nassert 403 == 200\n +  where 403 = <HTTPForbidden Forbidden not prepared>.status')>
+
+    def run_until_complete(self, future):
+        """Run until the Future is done.
+    
+        If the argument is a coroutine, it is wrapped in a Task.
+    
+        WARNING: It would be disastrous to call run_until_complete()
+        with the same coroutine twice -- it would wrap it in two
+        different Tasks and that can't be good.
+    
+        Return the Future's result, or raise its exception.
+        """
+        self._check_closed()
+        self._check_running()
+    
+        new_task = not futures.isfuture(future)
+        future = tasks.ensure_future(future, loop=self)
+        if new_task:
+            # An exception is raised if the future didn't complete, so there
+            # is no need to log the "destroy pending task" message
+            future._log_destroy_pending = False
+    
+        future.add_done_callback(_run_until_complete_cb)
+        try:
+            self.run_forever()
+        except:
+            if new_task and future.done() and not future.cancelled():
+                # The coroutine raised a BaseException. Consume the exception
+                # to not log a warning, the caller doesn't have access to the
+                # local task.
+                future.exception()
+            raise
+        finally:
+            future.remove_done_callback(_run_until_complete_cb)
+        if not future.done():
+            raise RuntimeError('Event loop stopped before Future completed.')
+    
+>       return future.result()
+               ^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def scenario():
+        await browser.login(state)
+        decoded(await browser.request("POST", "/api/profiles", upload(MANAGED)), 422)
+        assert not list(state.profiles_path.rglob("*.ovpn"))
+        imported = decoded(await browser.request(
+            "POST", "/api/profiles", upload(MANAGED, credential_mode="managed")), 201)
+        assert imported["profile"] == {
+            "endpoint_id": TARGET, "region": "Test Region", "status": "static_valid",
+            "connectivity": "unverified", "credential_requirement": "managed_account",
+        }
+        assert state.config_path.read_bytes() == original
+        path = state.profiles_path / "Test Region" / "endpoint.ovpn"
+        assert path.read_bytes() == MANAGED
+        decoded(await browser.request(
+            "POST", "/api/profiles", upload(MANAGED, credential_mode="managed")), 409)
+        assert path.read_bytes() == MANAGED
+        inventory = decoded(await browser.request("GET", "/api/inventory"))["endpoints"]
+        assert inventory[0]["credential_requirement"] == "managed_account"
+        assert inventory[0]["account_state"] == "required"
+        account = decoded(await browser.request("GET", "/api/accounts"))
+        saved = decoded(await browser.request("PUT", "/api/accounts", {
+            "expected_revision": account["configuration_revision"],
+            "endpoint_ids": [TARGET], "username": "onboarding-user",
+            "password": "onboarding-password",
+        }))
+        disk = state.config_path.read_bytes()
+        assert b"onboarding-user" not in disk and b"onboarding-password" not in disk
+        assert b"password_encrypted" in disk
+        row = decoded(await browser.request("GET", "/api/inventory"))["endpoints"][0]
+        assert (row["account_state"], row["status"], row["connectivity"]) == (
+            "configured", "static_valid", "unverified")
+>       service = decoded(await browser.request("POST", "/api/services", {
+            "expected_revision": saved["configuration_revision"], "service_id": "onboarded",
+            "port": 8123, "endpoint_ids": [TARGET],
+        }))
+
+H:\nexus-wcc-v01\tests\test_management_credential_onboarding_http.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = <HTTPForbidden Forbidden not prepared>, status = 200
+
+    def decoded(response, status=200):
+>       assert response.status == status, response.text
+E       AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E       assert 403 == 200
+E        +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_management_credential_onboarding_http.py:20: AssertionError
+_ test_saved_accounts_require_explicit_binding_and_rotation_preserves_retained_stop _
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-c1gd_5f7/pytest/test_saved_accounts_require_ex0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002CE7118F4A0>
+
+    @pytest.mark.asyncio
+    async def test_saved_accounts_require_explicit_binding_and_rotation_preserves_retained_stop(tmp_path, monkeypatch):
+        state = prepare_state(tmp_path / "state")
+        state.config_path.write_text(json.dumps({
+            "host": "127.0.0.1", "dry_run": False, "port_map": {"19080": "east"},
+            "port_redistribution": {},
+            "services": {"19080": {"service_id": "account-service",
+                                  "desired_revision": 1, "endpoint_ids": ["east:alpha"]}},
+        }))
+        folder = state.profiles_path / "east"
+        folder.mkdir()
+        (folder / "alpha.ovpn").write_text(
+            "client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHETIC CA\n</ca>\n")
+        key_before = state.key_path.read_bytes()
+        browser = Browser(create_app(state))
+        await browser.login(state)
+        status, before = await browser.request("GET", "/api/accounts")
+        assert status == 200
+        status, saved = await browser.request("PUT", "/api/accounts", {
+            "expected_revision": before["configuration_revision"],
+            "endpoint_ids": ["east:alpha"], "username": "synthetic-user",
+            "password": "synthetic-password-old",
+        })
+        assert status == 200
+        assert state.key_path.read_bytes() == key_before
+        assert "synthetic-password-old" not in state.config_path.read_text()
+        assert "synthetic-user" not in json.dumps(saved)
+        assert (await browser.request("GET", "/api/service-control"))[1]["runtime_binding"] == "unavailable"
+>       assert (await browser.command("start"))[0] == 409
+E       assert 403 == 409
+
+H:\nexus-wcc-v01\tests\test_management_accounts_integration.py:91: AssertionError
+_______ test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401 ________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-c1gd_5f7/pytest/test_versioned_HTTP_proof_enfo0')
+
+    def test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401(tmp_path):
+        import asyncio
+        import json
+        from unittest.mock import patch
+        from nexus.management.bootstrap import prepare_state
+        from nexus.management.configuration import ConfigurationStore
+        from nexus.management.server import create_app
+        from tests.test_management_server import Browser
+        state = prepare_state(tmp_path)
+        folder = state.profiles_path / "UK"
+        folder.mkdir()
+        (folder / "a.ovpn").write_text("client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHETIC\n</ca>\n")
+        store = ConfigurationStore(state.config_path)
+        with patch("nexus.management.server.ConfigurationStore", return_value=store):
+            app = create_app(state)
+        app.freeze()
+        client = Browser(app)
+        headers = {"X-Nexus-Configuration-Protocol": "incarnation-v1"}
+        async def scenario():
+            await client.login(state)
+            default = json.loads((await client.request("GET", "/api/configuration")).text)
+            assert default == store.snapshot()
+            assert (await client.request("GET", "/api/configuration",
+                headers={"X-Nexus-Configuration-Protocol": "foreign"})).status == 400
+            view = json.loads((await client.request("GET", "/api/configuration", headers=headers)).text)
+            body = {"service_id": "service-one", "port": 8001, "region": "UK", "endpoint_ids": ["UK:a"],
+                "expected_revision": view["revision"], "expected_incarnation": None}
+            empty_bytes = store.path.read_bytes()
+            for invalid in [{k: v for k, v in body.items() if k != "expected_incarnation"},
+                            {**body, "expected_incarnation": "a" * 32}]:
+                assert (await client.request("POST", "/api/services", invalid, headers=headers)).status == 400
+                assert store.path.read_bytes() == empty_bytes
+            response = await client.request("POST", "/api/services", body, headers=headers)
+            assert response.status == 200
+            created = json.loads(response.text)
+            original = created["services"][0]["incarnation"]
+            created_bytes = store.path.read_bytes()
+            collision = {"service_id": "service-one", "port": 8009, "region": "UK", "endpoint_ids": ["UK:a"],
+                "expected_revision": created["revision"], "expected_incarnation": None}
+            assert (await client.request("POST", "/api/services", collision, headers=headers)).status == 400
+            assert store.path.read_bytes() == created_bytes and token(store) == original
+            body.update(expected_revision=created["revision"], expected_incarnation=original, port=8002)
+            before = store.path.read_bytes()
+            for bad in [None, "", True, 12, "z" * 32]:
+                response = await client.request("PUT", "/api/services", {**body, "expected_incarnation": bad}, headers=headers)
+                assert response.status == 400 and store.path.read_bytes() == before
+            missing = {k: v for k, v in body.items() if k != "expected_incarnation"}
+            assert (await client.request("PUT", "/api/services", missing, headers=headers)).status == 400
+            response = await client.request("PUT", "/api/services", {**body, "expected_incarnation": "f" * 32}, headers=headers)
+            assert response.status == 409 and json.loads(response.text)["reason"] == "service_identity_changed"
+            assert store.path.read_bytes() == before
+            assert (await client.request("PUT", "/api/services", body, headers=headers)).status == 200
+            assert token(store) == original
+            # Deliberate legacy expert call remains the old shape and old contract.
+            missing.update(expected_revision=store.snapshot()["revision"], port=8003)
+            response = await client.request("PUT", "/api/services", missing)
+            assert response.status == 200 and json.loads(response.text) == store.snapshot()
+            assert "identity_protocol" not in json.loads(response.text)
+            restarted = create_app(state)
+            restarted.freeze()
+            foreign = Browser(restarted)
+            foreign.cookie, foreign.csrf = client.cookie, client.csrf
+            assert (await foreign.request("GET", "/api/configuration", headers=headers)).status == 401
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_management_conflict_workspace.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+main = <coroutine object test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401.<locals>.scenario at 0x000002CE6EF4F220>
+debug = None, loop_factory = None
+
+    def run(main, *, debug=None, loop_factory=None):
+        """Execute the coroutine and return the result.
+    
+        This function runs the passed coroutine, taking care of
+        managing the asyncio event loop, finalizing asynchronous
+        generators and closing the default executor.
+    
+        This function cannot be called when another asyncio event loop is
+        running in the same thread.
+    
+        If debug is True, the event loop will be run in debug mode.
+        If loop_factory is passed, it is used for new event loop creation.
+    
+        This function always creates a new event loop and closes it at the end.
+        It should be used as a main entry point for asyncio programs, and should
+        ideally only be called once.
+    
+        The executor is given a timeout duration of 5 minutes to shutdown.
+        If the executor hasn't finished within that duration, a warning is
+        emitted and the executor is closed.
+    
+        Example:
+    
+            async def main():
+                await asyncio.sleep(1)
+                print('hello')
+    
+            asyncio.run(main())
+        """
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "asyncio.run() cannot be called from a running event loop")
+    
+        with Runner(debug=debug, loop_factory=loop_factory) as runner:
+>           return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <asyncio.runners.Runner object at 0x000002CE71193FE0>
+coro = <coroutine object test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401.<locals>.scenario at 0x000002CE6EF4F220>
+context = <_contextvars.Context object at 0x000002CE711F1000>
+
+    def run(self, coro, *, context=None):
+        """Run a coroutine inside the embedded event loop."""
+        if not coroutines.iscoroutine(coro):
+            raise ValueError("a coroutine was expected, got {!r}".format(coro))
+    
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "Runner.run() cannot be called from a running event loop")
+    
+        self._lazy_init()
+    
+        if context is None:
+            context = self._context
+        task = self._loop.create_task(coro, context=context)
+    
+        if (threading.current_thread() is threading.main_thread()
+            and signal.getsignal(signal.SIGINT) is signal.default_int_handler
+        ):
+            sigint_handler = functools.partial(self._on_sigint, main_task=task)
+            try:
+                signal.signal(signal.SIGINT, sigint_handler)
+            except ValueError:
+                # `signal.signal` may throw if `threading.main_thread` does
+                # not support signals (e.g. embedded interpreter with signals
+                # not registered - see gh-91880)
+                sigint_handler = None
+        else:
+            sigint_handler = None
+    
+        self._interrupt_count = 0
+        try:
+>           return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ProactorEventLoop running=False closed=True debug=False>
+future = <Task finished name='Task-10' coro=<test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401.<locals>.scenario()...e.py:289> exception=AssertionError('assert 403 == 400\n +  where 403 = <HTTPForbidden Forbidden not prepared>.status')>
+
+    def run_until_complete(self, future):
+        """Run until the Future is done.
+    
+        If the argument is a coroutine, it is wrapped in a Task.
+    
+        WARNING: It would be disastrous to call run_until_complete()
+        with the same coroutine twice -- it would wrap it in two
+        different Tasks and that can't be good.
+    
+        Return the Future's result, or raise its exception.
+        """
+        self._check_closed()
+        self._check_running()
+    
+        new_task = not futures.isfuture(future)
+        future = tasks.ensure_future(future, loop=self)
+        if new_task:
+            # An exception is raised if the future didn't complete, so there
+            # is no need to log the "destroy pending task" message
+            future._log_destroy_pending = False
+    
+        future.add_done_callback(_run_until_complete_cb)
+        try:
+            self.run_forever()
+        except:
+            if new_task and future.done() and not future.cancelled():
+                # The coroutine raised a BaseException. Consume the exception
+                # to not log a warning, the caller doesn't have access to the
+                # local task.
+                future.exception()
+            raise
+        finally:
+            future.remove_done_callback(_run_until_complete_cb)
+        if not future.done():
+            raise RuntimeError('Event loop stopped before Future completed.')
+    
+>       return future.result()
+               ^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def scenario():
+        await client.login(state)
+        default = json.loads((await client.request("GET", "/api/configuration")).text)
+        assert default == store.snapshot()
+        assert (await client.request("GET", "/api/configuration",
+            headers={"X-Nexus-Configuration-Protocol": "foreign"})).status == 400
+        view = json.loads((await client.request("GET", "/api/configuration", headers=headers)).text)
+        body = {"service_id": "service-one", "port": 8001, "region": "UK", "endpoint_ids": ["UK:a"],
+            "expected_revision": view["revision"], "expected_incarnation": None}
+        empty_bytes = store.path.read_bytes()
+        for invalid in [{k: v for k, v in body.items() if k != "expected_incarnation"},
+                        {**body, "expected_incarnation": "a" * 32}]:
+>           assert (await client.request("POST", "/api/services", invalid, headers=headers)).status == 400
+E           assert 403 == 400
+E            +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_management_conflict_workspace.py:301: AssertionError
+_____ test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan] _____
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-c1gd_5f7/pytest/test_untrusted_fields_and_wron0')
+operation = 'plan', field = 'impact_token', value = 3
+
+    @pytest.mark.parametrize("operation", ["plan", "action"])
+    @pytest.mark.parametrize("field,value", [
+        ("proof", {}), ("authorization", True), ("dry_run", False),
+        ("adapter", "runtime"), ("qualifications", {"passed": True}),
+        ("client_proof", "trusted"), ("control_factory", "runtime"),
+        ("service_id", None), ("service_id", 1),
+        ("action", []), ("action", "restart"), ("action", None),
+        ("expected_configuration_revision", 1),
+        ("expected_configuration_revision", None),
+        ("expected_control_revision", True), ("expected_control_revision", False),
+        ("expected_control_revision", -1), ("expected_control_revision", 0.0),
+        ("expected_control_revision", "0"), ("expected_control_revision", None),
+        ("impact_token", None), ("impact_token", 3),
+    ])
+    def test_untrusted_fields_and_wrong_types_rejected(tmp_path, operation, field, value):
+        state = prepare_state(tmp_path)
+        browser = Requests(state)
+    
+        async def scenario():
+            await browser.login(state)
+            response = await browser.request(
+                "POST", CONTROL + "/" + operation, {**BASE, field: value},
+            )
+            assert response.status == 400, response.text
+            browser.control.plan.assert_not_called()
+            browser.control.act.assert_not_called()
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+main = <coroutine object test_untrusted_fields_and_wrong_types_rejected.<locals>.scenario at 0x000002CE715E4E80>
+debug = None, loop_factory = None
+
+    def run(main, *, debug=None, loop_factory=None):
+        """Execute the coroutine and return the result.
+    
+        This function runs the passed coroutine, taking care of
+        managing the asyncio event loop, finalizing asynchronous
+        generators and closing the default executor.
+    
+        This function cannot be called when another asyncio event loop is
+        running in the same thread.
+    
+        If debug is True, the event loop will be run in debug mode.
+        If loop_factory is passed, it is used for new event loop creation.
+    
+        This function always creates a new event loop and closes it at the end.
+        It should be used as a main entry point for asyncio programs, and should
+        ideally only be called once.
+    
+        The executor is given a timeout duration of 5 minutes to shutdown.
+        If the executor hasn't finished within that duration, a warning is
+        emitted and the executor is closed.
+    
+        Example:
+    
+            async def main():
+                await asyncio.sleep(1)
+                print('hello')
+    
+            asyncio.run(main())
+        """
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "asyncio.run() cannot be called from a running event loop")
+    
+        with Runner(debug=debug, loop_factory=loop_factory) as runner:
+>           return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <asyncio.runners.Runner object at 0x000002CE7119C7A0>
+coro = <coroutine object test_untrusted_fields_and_wrong_types_rejected.<locals>.scenario at 0x000002CE715E4E80>
+context = <_contextvars.Context object at 0x000002CE6F59FB80>
+
+    def run(self, coro, *, context=None):
+        """Run a coroutine inside the embedded event loop."""
+        if not coroutines.iscoroutine(coro):
+            raise ValueError("a coroutine was expected, got {!r}".format(coro))
+    
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "Runner.run() cannot be called from a running event loop")
+    
+        self._lazy_init()
+    
+        if context is None:
+            context = self._context
+        task = self._loop.create_task(coro, context=context)
+    
+        if (threading.current_thread() is threading.main_thread()
+            and signal.getsignal(signal.SIGINT) is signal.default_int_handler
+        ):
+            sigint_handler = functools.partial(self._on_sigint, main_task=task)
+            try:
+                signal.signal(signal.SIGINT, sigint_handler)
+            except ValueError:
+                # `signal.signal` may throw if `threading.main_thread` does
+                # not support signals (e.g. embedded interpreter with signals
+                # not registered - see gh-91880)
+                sigint_handler = None
+        else:
+            sigint_handler = None
+    
+        self._interrupt_count = 0
+        try:
+>           return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ProactorEventLoop running=False closed=True debug=False>
+future = <Task finished name='Task-13' coro=<test_untrusted_fields_and_wrong_types_rejected.<locals>.scenario() done, defined a...outing_scope_attestation_missing"}\nassert 403 == 400\n +  where 403 = <HTTPForbidden Forbidden not prepared>.status')>
+
+    def run_until_complete(self, future):
+        """Run until the Future is done.
+    
+        If the argument is a coroutine, it is wrapped in a Task.
+    
+        WARNING: It would be disastrous to call run_until_complete()
+        with the same coroutine twice -- it would wrap it in two
+        different Tasks and that can't be good.
+    
+        Return the Future's result, or raise its exception.
+        """
+        self._check_closed()
+        self._check_running()
+    
+        new_task = not futures.isfuture(future)
+        future = tasks.ensure_future(future, loop=self)
+        if new_task:
+            # An exception is raised if the future didn't complete, so there
+            # is no need to log the "destroy pending task" message
+            future._log_destroy_pending = False
+    
+        future.add_done_callback(_run_until_complete_cb)
+        try:
+            self.run_forever()
+        except:
+            if new_task and future.done() and not future.cancelled():
+                # The coroutine raised a BaseException. Consume the exception
+                # to not log a warning, the caller doesn't have access to the
+                # local task.
+                future.exception()
+            raise
+        finally:
+            future.remove_done_callback(_run_until_complete_cb)
+        if not future.done():
+            raise RuntimeError('Event loop stopped before Future completed.')
+    
+>       return future.result()
+               ^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def scenario():
+        await browser.login(state)
+        response = await browser.request(
+            "POST", CONTROL + "/" + operation, {**BASE, field: value},
+        )
+>       assert response.status == 400, response.text
+E       AssertionError: {"error": "Routing scope attestation is required.", "reason": "routing_scope_attestation_missing"}
+E       assert 403 == 400
+E        +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_management_service_control_http.py:163: AssertionError
+_____ test_real_create_edit_rejected_conflict_profile_and_secret_canaries _____
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-c1gd_5f7/pytest/test_real_create_edit_rejected0')
+
+    def test_real_create_edit_rejected_conflict_profile_and_secret_canaries(tmp_path):
+        state, browser, ring = setup(tmp_path)
+        folder = state.profiles_path / "eu"
+        folder.mkdir()
+        canary = "BODY_CANARY_PRIVATE"
+        (folder / "private-filename.ovpn").write_text(
+            "client\ndev tun\nproto udp\nremote secret-host.invalid 1194\n<ca>\nPROFILE_CANARY_PRIVATE\n</ca>\n")
+        async def scenario():
+            await browser.login(state)
+            csrf, session = browser.csrf, browser.session
+            revision = json.loads((await browser.request("GET", "/api/configuration")).text)["revision"]
+            body = {"expected_revision": revision, "service_id": "service-a", "port": 19080,
+                    "endpoint_ids": ["eu:private-filename"], "region": "*"}
+            response = await browser.request("POST", "/api/services", body)
+            assert response.status == 200
+            body.update(expected_revision=json.loads(response.text)["revision"], port=19081)
+            response = await browser.request("PUT", "/api/services", body)
+            assert response.status == 200
+            assert (await browser.request("PUT", "/api/services", body)).status == 409
+            assert (await browser.request("POST", "/api/services",
+                {**body, "service_id": canary, "password": canary, "username": canary})).status == 400
+            # Successful import/account boundaries are deliberately not instrumented.
+            await browser.request("PUT", "/api/accounts", {"password": canary, "username": canary})
+            await browser.request("POST", "/api/profiles", {"filename": canary, "content_base64": canary})
+            response, page = await history(browser, export=True)
+            assert [row["outcome"] for row in page["events"]] == ["saved", "saved", "rejected", "rejected"]
+            assert [row["service_id"] for row in page["events"]] == ["service-a", "service-a", "service-a", None]
+            assert all(row["runtime_applied"] is False for row in page["events"])
+            for secret in (canary, "PROFILE_CANARY_PRIVATE", "private-filename",
+                           "secret-host", csrf, session, revision):
+                assert secret not in response.text
+            filtered, subset = await history(browser, headers={"X-Nexus-Events-Service": "service-a",
+                "X-Nexus-Events-Severity": "warning", "X-Nexus-Events-Limit": "1"})
+            assert len(subset["events"]) == 1 and subset["events"][0]["http_status"] == 409
+            assert ring.sequence == 4
+            browser.control.act.assert_not_called()
+            browser.control.plan.assert_not_called()
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_management_events_http.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+main = <coroutine object test_real_create_edit_rejected_conflict_profile_and_secret_canaries.<locals>.scenario at 0x000002CE6EF4E9C0>
+debug = None, loop_factory = None
+
+    def run(main, *, debug=None, loop_factory=None):
+        """Execute the coroutine and return the result.
+    
+        This function runs the passed coroutine, taking care of
+        managing the asyncio event loop, finalizing asynchronous
+        generators and closing the default executor.
+    
+        This function cannot be called when another asyncio event loop is
+        running in the same thread.
+    
+        If debug is True, the event loop will be run in debug mode.
+        If loop_factory is passed, it is used for new event loop creation.
+    
+        This function always creates a new event loop and closes it at the end.
+        It should be used as a main entry point for asyncio programs, and should
+        ideally only be called once.
+    
+        The executor is given a timeout duration of 5 minutes to shutdown.
+        If the executor hasn't finished within that duration, a warning is
+        emitted and the executor is closed.
+    
+        Example:
+    
+            async def main():
+                await asyncio.sleep(1)
+                print('hello')
+    
+            asyncio.run(main())
+        """
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "asyncio.run() cannot be called from a running event loop")
+    
+        with Runner(debug=debug, loop_factory=loop_factory) as runner:
+>           return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <asyncio.runners.Runner object at 0x000002CE711A6210>
+coro = <coroutine object test_real_create_edit_rejected_conflict_profile_and_secret_canaries.<locals>.scenario at 0x000002CE6EF4E9C0>
+context = <_contextvars.Context object at 0x000002CE711F1000>
+
+    def run(self, coro, *, context=None):
+        """Run a coroutine inside the embedded event loop."""
+        if not coroutines.iscoroutine(coro):
+            raise ValueError("a coroutine was expected, got {!r}".format(coro))
+    
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+            raise RuntimeError(
+                "Runner.run() cannot be called from a running event loop")
+    
+        self._lazy_init()
+    
+        if context is None:
+            context = self._context
+        task = self._loop.create_task(coro, context=context)
+    
+        if (threading.current_thread() is threading.main_thread()
+            and signal.getsignal(signal.SIGINT) is signal.default_int_handler
+        ):
+            sigint_handler = functools.partial(self._on_sigint, main_task=task)
+            try:
+                signal.signal(signal.SIGINT, sigint_handler)
+            except ValueError:
+                # `signal.signal` may throw if `threading.main_thread` does
+                # not support signals (e.g. embedded interpreter with signals
+                # not registered - see gh-91880)
+                sigint_handler = None
+        else:
+            sigint_handler = None
+    
+        self._interrupt_count = 0
+        try:
+>           return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ProactorEventLoop running=False closed=True debug=False>
+future = <Task finished name='Task-16' coro=<test_real_create_edit_rejected_conflict_profile_and_secret_canaries.<locals>.scena...p.py:100> exception=AssertionError('assert 403 == 200\n +  where 403 = <HTTPForbidden Forbidden not prepared>.status')>
+
+    def run_until_complete(self, future):
+        """Run until the Future is done.
+    
+        If the argument is a coroutine, it is wrapped in a Task.
+    
+        WARNING: It would be disastrous to call run_until_complete()
+        with the same coroutine twice -- it would wrap it in two
+        different Tasks and that can't be good.
+    
+        Return the Future's result, or raise its exception.
+        """
+        self._check_closed()
+        self._check_running()
+    
+        new_task = not futures.isfuture(future)
+        future = tasks.ensure_future(future, loop=self)
+        if new_task:
+            # An exception is raised if the future didn't complete, so there
+            # is no need to log the "destroy pending task" message
+            future._log_destroy_pending = False
+    
+        future.add_done_callback(_run_until_complete_cb)
+        try:
+            self.run_forever()
+        except:
+            if new_task and future.done() and not future.cancelled():
+                # The coroutine raised a BaseException. Consume the exception
+                # to not log a warning, the caller doesn't have access to the
+                # local task.
+                future.exception()
+            raise
+        finally:
+            future.remove_done_callback(_run_until_complete_cb)
+        if not future.done():
+            raise RuntimeError('Event loop stopped before Future completed.')
+    
+>       return future.result()
+               ^^^^^^^^^^^^^^^
+
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def scenario():
+        await browser.login(state)
+        csrf, session = browser.csrf, browser.session
+        revision = json.loads((await browser.request("GET", "/api/configuration")).text)["revision"]
+        body = {"expected_revision": revision, "service_id": "service-a", "port": 19080,
+                "endpoint_ids": ["eu:private-filename"], "region": "*"}
+        response = await browser.request("POST", "/api/services", body)
+>       assert response.status == 200
+E       assert 403 == 200
+E        +  where 403 = <HTTPForbidden Forbidden not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_management_events_http.py:107: AssertionError
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_state_recreation.py::test_recreated_state_authentication_and_accounts
+FAILED H:\nexus-wcc-v01\tests\test_management_credential_onboarding_http.py::test_old_hold_optin_account_configuration_exact_service_and_blocked_start
+FAILED H:\nexus-wcc-v01\tests\test_management_accounts_integration.py::test_saved_accounts_require_explicit_binding_and_rotation_preserves_retained_stop
+FAILED H:\nexus-wcc-v01\tests\test_management_conflict_workspace.py::test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401
+FAILED H:\nexus-wcc-v01\tests\test_management_service_control_http.py::test_untrusted_fields_and_wrong_types_rejected[impact_token-3-plan]
+FAILED H:\nexus-wcc-v01\tests\test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries
+6 failed in 1.20s
+Offline guard blocked events: []
