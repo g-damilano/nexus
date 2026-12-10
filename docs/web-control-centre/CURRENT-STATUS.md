@@ -1036,7 +1036,34 @@ README-only discovery links, not application merges.
   mirror obligation (docker/ only); no overlap with L30 (read-only audit),
   L29, L19, L28. L30's concurrent audit records its own HEAD for timing
   reconciliation.
-- Five lanes running: L19, L28, L29, L30, L31.
+- **L31 landed at `1ac15390`** (F1 Dockerfile CMD fix). Integrator verification,
+  both axes: (1) diff is exactly one line in `docker/Dockerfile.debian`
+  (`CMD ["pytest", "-q"]` → `CMD ["nexus-management"]`), blob
+  `6a4920ea6d04c67cf0f6b0041b475aa46fe59003`, CRLF preserved; working-tree
+  `git hash-object` matches the diff post-image; (2) independent integrator
+  replay of the full frozen oracle file `tests/test_docker_source_gaps.py`:
+  **10 passed, EXITCODE=0**. All three evidence SHA-256 values and byte lengths
+  (885 / 2258 / 21) match the receipt exactly; receipt custody statement
+  (pinned HEAD `e2ab3ca1` before/after, boundaries observed, no HOLD-gate
+  equivalence claimed) consistent. One disclosed lane deviation recorded in the
+  receipt: the first BEFORE artifact was re-captured cleanly after a UTF-16
+  Tee-Object botch (test content identical, still 1 failed / EXITCODE=1).
+  Remote readback exact: HEAD == origin == `1ac15390a2034794126a3df678e9c1b010445a5b`;
+  all four committed blobs present in `git ls-tree` on the remote branch.
+  F1 status: fixed and landed. No src change was needed — mirror obligation not
+  triggered. Residual risk per the receipt: oracle is structural/text-only;
+  image-level `docker build/run` remains out of authority (same constraint as
+  the L20 residual).
+- Refill dispatch (F3, lane L32): L17 memo erratum — docs-only bounded slice on
+  `docs/web-control-centre/pin-drift-disposition-20261209.md`. Correct the
+  preformat exclusion reason to the two-layer dependency diagnosed by L23b
+  (`-p zt_real_loguru` real-loguru plugin import **plus** `LOGR_FACTS` env var;
+  without the plugin, collection fails at exit 4); neither layer is pin drift
+  or harness regression. Custody-preserving erratum section appended with an
+  explicit date and citation to the L23b receipt; original memo body preserved,
+  sealed evidence and population manifests untouched. No overlap with L19,
+  L28, L29, L30, or L31's landed paths.
+- Five lanes running: L19, L28, L29, L30, L32.
 - Skill-repo ingestion note: the four goal-mandated public skill repos
   (mattpocock/skills, multica-ai/andrej-karpathy-skills, DietrichGebert/ponytail,
   Leonxlnx/taste-skill) were re-fetched via raw.githubusercontent.com READMEs
