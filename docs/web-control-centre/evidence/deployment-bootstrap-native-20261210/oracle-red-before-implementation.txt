@@ -1,0 +1,35 @@
+Genuine RED captured BEFORE any producer implementation existed, before the
+evidence directory was created, and against the frozen oracle file as authored
+(minus one no-op assertion removed before implementation; the module-absent
+RED condition is unchanged).
+
+Command:
+$env:PYTHONIOENCODING='utf-8'; J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin H:\nexus-wcc-v01\tests\test_deployment_bootstrap_native_producer.py
+Workdir: H:\nexus-wcc-v01
+
+--- transcript ---
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the test suite. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+
+=================================== ERRORS ====================================
+_____ ERROR collecting tests/test_deployment_bootstrap_native_producer.py _____
+ImportError while importing test module 'H:\nexus-wcc-v01\tests\test_deployment_bootstrap_native_producer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-wcc-v01\tests\test_deployment_bootstrap_native_producer.py:14: in <module>
+    from scripts.management_bootstrap_native_producer import (
+E   ModuleNotFoundError: No module named 'scripts.management_bootstrap_native_producer'
+=========================== short test summary info ===========================
+ERROR H:\nexus-wcc-v01\tests\test_deployment_bootstrap_native_producer.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+Offline guard blocked events: []
+
+Exit code: 1
+--- end transcript ---
+
+Note: the harness wrapper reported exit code 1 for this collection error; the
+driver-captured oracle-red.txt records pytest's own returncode separately.

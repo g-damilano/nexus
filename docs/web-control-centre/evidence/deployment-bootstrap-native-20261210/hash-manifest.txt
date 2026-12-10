@@ -1,0 +1,38 @@
+Slice R4 (lane L39) hash manifest — deployment-bootstrap native producer
+Generated 2026-12-10 by the L39 session; SHA-256, lowercase.
+
+=== lane deliverables ===
+a74c0902ea9ce7077234f2042d82a69d52beeda9fb2d0af96da7535d0d37e140  scripts/management_bootstrap_native_producer.py
+a52de475c6e7a80992075ed62ef3efeb1e747d9d36cba5a8dc4e1213c7cc2090  tests/test_deployment_bootstrap_native_producer.py
+304e69edb73341a15bc13e827afd3528997e3ef0dd30cee0ea6893c2d542deff  docs/web-control-centre/deployment-bootstrap-native-receipt-20261210.md
+
+=== evidence directory contents ===
+4d027d4dd3654fe794f68fda3ce636480cfb6b3e97ad7b765f7414e52f8af6e7  docs/web-control-centre/evidence/deployment-bootstrap-native-20261210/environment.txt
+223100a9c26ad16080f6b386b924cc5feb80b348e622477be1749232a597948c  docs/web-control-centre/evidence/deployment-bootstrap-native-20261210/oracle-green.txt
+01173f4c05ffc3ec88c79710c9e87e1914bb8745af3d3ed7caa099c99ba89903  docs/web-control-centre/evidence/deployment-bootstrap-native-20261210/oracle-nodeids.txt
+4f68d6563d08bfea9360770808a92a5956b05368d586e5dac1833ba015ff5819  docs/web-control-centre/evidence/deployment-bootstrap-native-20261210/oracle-red-before-implementation.txt
+87e14f099fc29a41c882afc5f4f1eb15ed04193ed967dec5081e066d090fb763  docs/web-control-centre/evidence/deployment-bootstrap-native-20261210/oracle-red.txt
+ae79bee6876337b9d11ad58a2e8af8a49a1680ca3b10d4395e953ccd617be61a  docs/web-control-centre/evidence/deployment-bootstrap-native-20261210/replay_driver.py
+ccb6c0b2a27f7bb48040b2b974dbc633fc4fa596c50b3fe2fd136a17e14b5511  docs/web-control-centre/evidence/deployment-bootstrap-native-20261210/sibling-replay.txt
+
+=== reproduction notes ===
+- Environment: python 3.12.10, pytest 9.2.0 (see environment.txt).
+- Transcripts were captured by replay_driver.py in this directory; the final
+  run's content is what is hashed here. The oracle RED capture temporarily
+  renames scripts/management_bootstrap_native_producer.py out of the package
+  and restores it in a finally block; nothing else is touched.
+- oracle-red-before-implementation.txt is a manual transcript captured before
+  any implementation existed and before the evidence directory was created;
+  it is preserved verbatim and was not regenerated.
+- All runs are wrapped by scripts/safe_pytest.py (offline guard active);
+  every transcript shows "Packaged imports: <repo>/src/nexus; offline guard
+  active" and "Offline guard blocked events: []".
+- Exit codes recorded: environment/nodeids/green/siblings = 0; oracle-red = 2
+  (collection error, expected RED, same shape as S2's historical RED).
+- One disclosed correction after the first replay: two oracle failures were
+  fixed in the producer module (a flag key and a docstring containing oracle-
+  forbidden substrings); the frozen oracle was not weakened, and the full
+  replay was re-run. See the receipt.
+- Consumer HOLD (actual install on a host) untouched; no commit or push by
+  this lane.
+- The manifest itself is intentionally not self-hashed.
