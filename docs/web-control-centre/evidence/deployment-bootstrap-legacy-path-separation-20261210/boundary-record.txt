@@ -1,0 +1,83 @@
+L40 (S4) legacy-path separation declaration — boundary record (2026-12-10)
+==========================================================================
+
+Lane: BUILD lane L40, slice S4 "legacy-path separation declaration".
+This lane is NOT the committer; the orchestrator is sole committer.
+No commit, push, stash, checkout, merge or branch operation was performed
+by this lane. All lane deliverables are untracked in the working tree.
+
+HEAD pin
+--------
+At lane dispatch:  fbb0f5c7415bc6498f26bb9ee338aec915655cc8
+At this record:    716aacb4a3cbc4f9cdfd161a4d7c5b1963100b9d
+Orchestrator moves during the lane (no conflict with lane files):
+  ca5da693  L37 (ND-05) attestation-header remediation landed
+  31c81aed  L39 (R4) native producer seam landed
+  716aacb4  status fold; L41/L42 dispatched
+Re-verify HEAD at lane end before handoff.
+
+Files created by this lane (write boundary; git hash-object blob hashes)
+------------------------------------------------------------------------
+61d0f921f6246122f7f7aa879fe54169651be7fe  scripts/management_legacy_path_separation.py
+1af840d16045b9ae351a83dafa7803517e7c064b  tests/test_deployment_bootstrap_legacy_path_separation.py
+0591eef070bb1141a9b568d470a42d58cc155dbe  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/red-module-missing.txt
+5e803baa304a0a6c904383fb3e1d79e37d193b00  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/green-replay.txt
+d1adc1a06a28f54e610f54aedf7f6ca275519dce  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/green-replay-prefix-superseded.txt
+4877d90b023040f32970421a406ff34a52a36349  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/sibling-s1-oracle.txt
+e539f69ae863d4a4f649d2b403a876d1d0ef6446  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/sibling-s2-oracle.txt
+a23a4571ced8184217639bc215f4c04684d28cbf  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/sibling-s3-oracle.txt
+5110041129a865ce117c7bf24f09f000cc2d458e  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/sibling-s3-set.txt
+(this file)  docs/web-control-centre/evidence/deployment-bootstrap-legacy-path-separation-20261210/boundary-record.txt
+(to write)   docs/web-control-centre/deployment-bootstrap-legacy-path-separation-receipt-20261210.md
+
+Note: the superseded pre-fix green log was renamed (content untouched) from
+green-replay.txt to green-replay-prefix-superseded.txt before the fresh
+GREEN run; it records a pre-fix state that was never accepted as GREEN.
+Evidence log files are UTF-16LE with BOM (PowerShell 5.1 Out-File default),
+matching the sealed RED log; this record and the receipt are UTF-8.
+
+Forbidden areas — confirmed untouched by this lane
+--------------------------------------------------
+- docker/ scripts (docker/run-runtime.sh, docker/entrypoint.sh,
+  docker/management.Dockerfile, docker/compose.management.yaml,
+  docker/Dockerfile.debian-bullseye): read-only structural text/regex
+  parsing only. Never executed with bash (L20 residual HOLD stands).
+  Never modified.
+- Landed S1 module scripts/management_release_context_audit.py and its
+  oracle tests/test_management_release_context_audit.py: read-only.
+- Landed S2 module scripts/management_bootstrap_journey.py and its oracle
+  tests/test_management_bootstrap_journey.py: read-only. S2's
+  evaluate_journey gap_closure_unauthorized behaviour respected: this
+  declaration is standalone and names gap (d) with closed: False.
+- Landed S3 module scripts/management_server_install_contract_check.py and
+  its oracle/replay files: read-only.
+- L39 files (scripts/management_bootstrap_native_producer*,
+  tests/test_deployment_bootstrap_native_producer*): untouched.
+- L37's 11 attestation test files: untouched.
+- L36/L38 files: untouched. Other lanes' untracked working-tree files
+  (nexus/management/provider_settings_integration.py,
+  src/nexus/management/provider_settings_integration.py,
+  tests/test_provider_settings_integration.py,
+  tests/test_provider_setup_http_integration.py, .tmp-l36-red-full.txt)
+  were not touched or attributed to this lane.
+
+Credential-literal avoidance
+----------------------------
+The fixed credential-encryption key literal is never reproduced anywhere in
+this lane's files. The declaration references it only as a named
+placeholder. All credential-shape audit findings are masked; RHS values are
+never stored or echoed. Synthetic fixtures only (marker
+SYNTHETIC_NOT_A_REAL_SECRET_MARKER is asserted absent from serialized
+results).
+
+Execution constraints honoured
+------------------------------
+- No Docker engine, systemd, live host, VPN, deployment, or release
+  publication operations.
+- No subprocess or network use inside the declaration module.
+- Mandatory test pattern only (scripts/safe_pytest.py wrapper, absolute
+  test paths, explicit exit codes); no bare repo-root pytest.
+- Guard lines present in every run:
+  "Packaged imports: <repo>/src/nexus; offline guard active" and
+  "Offline guard blocked events: []".
+- Single-agent lane; no independent-agent review claimed.
