@@ -1182,6 +1182,47 @@ README-only discovery links, not application merges.
   in-flight paths.
 - Five lanes running: L19, L30, L33, L34, L35.
 
+## 2026-12-10: L30 (S1) landed at `1702efa4`; refill lane L36 (R3) dispatched
+
+- **L30 landed at `1702efa4`** (full `1702efa426ced44e7495190f6eae11c7081ba7d8`;
+  S1 release build-context audit — slice S1 of the L27 obligations map, ND-03
+  support). Integrator verification, both axes: (1) custody — receipt carries
+  13/13 evidence-file hashes plus 2 deliverable hashes (11 distinct hashes; the
+  three run-stderr files share one hash, disclosed); sealed node ids 19/19 exact
+  match against the oracle file; audit-target blob hashes identical
+  (`0cead70e…`, `bc0596c6…`, `d6abeeb3…`, `6a4920ea…`). (2) Fresh independent
+  integrator replay against `6d2a6c58`+tree (uncontaminated: L30 imports stdlib
+  plus `scripts.management_release_context_audit` only, nothing in L19/L34 write
+  scope): oracle **19 passed EXITCODE=0**; sibling population
+  `tests/test_docker_source_gaps.py` + `tests/test_management_topology_preflight.py`
+  **56 passed EXITCODE=0**; guard lines verbatim in both; credential scan clean.
+  Exactly four lane-owned paths committed (16 files, 896 insertions, 0
+  deletions): `scripts/management_release_context_audit.py`,
+  `tests/test_management_release_context_audit.py`, evidence dir
+  `release-context-audit-20261210/` (13 sealed files), receipt. L19-owned
+  `tests/test_management_server.py` modification was never staged. No `src/nexus`
+  change — mirror obligation not triggered. Pushed `6d2a6c58..1702efa4`; remote
+  head + tree readback exact (all 16 blobs verified). The L20/L31 residual
+  (image-level `docker build/run`, bash execution of `run-runtime.sh`) is
+  restated in the receipt §4 as HOLD — out of authority, no equivalent evidence
+  claimed.
+- Refill dispatch (lane L36) — **R3 actual protected HTTP integration** per
+  remaining-slice-ledger §3 (ledger dependency: after R2 fencing semantics land;
+  R2 landed at `9eae1371`, obligation-5 cancel/late-response fence tests present
+  in `tests/test_provider_setup_obligations.py`). Drive the qualified provider
+  setup state machine through the existing request harness / protected HTTP path
+  in local test scope only: request fencing, pending-request state, late-response
+  handling against a loopback test server. Oracle-first; minimal source change
+  to `src/nexus/management/provider_setup.py` only on a genuine gap (mirror
+  copy + blob verify if touched). Owns: one new oracle test
+  `tests/test_provider_setup_http_integration.py`, evidence dir
+  `provider-setup-http-20261210/`, receipt. Read-only on `server.py` (L19
+  in-flight), `test_management_server.py` (L19), fence files (L19), install
+  contract check (L33), preformat provision (L35), accounts (L34). No deployment,
+  no live routing, no external network. **S4 stays held until S1–S3 land**
+  (S3/L33 still in flight).
+- Five lanes running: L19, L33, L34, L35, L36.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
