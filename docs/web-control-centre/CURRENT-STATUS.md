@@ -982,6 +982,9 @@ README-only discovery links, not application merges.
   `rerun-preformat-node-20261210.txt` `D9B97895…`,
   `rerun-preformat-node-realloguru-20261210.txt` `FDC08B4D…`). Authorship
   remains single-agent verification; no independent review is claimed.
+  Remote readback after push `94c5ec40` verified exact: all six blob hashes
+  (`git ls-tree` on origin vs local `git hash-object`) identical — evidence
+  sealed, no line-ending drift.
 - Verdict (from the receipt, replayed not remembered): pin `896b1c0c`,
   `EXITCODE=1`, `9 failed / 3604 passed / 8 skipped / 4 deselected`. Set
   arithmetic CONFIRMED: the 7 in-set failures are exactly the L17 predicted
@@ -1018,8 +1021,22 @@ README-only discovery links, not application merges.
   build-context audit, oracle-first, owns `scripts/management_release_context_audit.py`
   + one new oracle test file + evidence dir + receipt; read-only on
   `docker/Dockerfile.debian` and `.dockerignore`; no overlap with L29/L19/L28.
-  Five lanes now running: L19, L28, L29, L30 (this dispatch) — L23b slot
-  retires on this landing commit.
+  L23b slot retired on landing commit `94c5ec40`.
+- Refill dispatch (F1, lane L31): Dockerfile CMD fix — the genuine spec gap
+  confirmed by L23b and independently reconfirmed by the integrator at the
+  current HEAD (`docker/Dockerfile.debian` line 57 still reads
+  `CMD ["pytest", "-q"]`). Oracle-first against the frozen oracle
+  `tests/test_docker_source_gaps.py` (read-only): before-node must fail,
+  single-line CMD fix to `CMD ["nexus-management"]` (console script exists in
+  pyproject `[project.scripts]`: `nexus-management =
+  "nexus.management.bootstrap:main"`), full frozen-oracle file green after.
+  Owns: `docker/Dockerfile.debian` (CMD line only), evidence dir
+  `evidence/dockerfile-cmd-fix-20261210/`, receipt
+  `dockerfile-cmd-fix-receipt-20261210.md`. Never edits the frozen oracle; no
+  mirror obligation (docker/ only); no overlap with L30 (read-only audit),
+  L29, L19, L28. L30's concurrent audit records its own HEAD for timing
+  reconciliation.
+- Five lanes running: L19, L28, L29, L30, L31.
 - Skill-repo ingestion note: the four goal-mandated public skill repos
   (mattpocock/skills, multica-ai/andrej-karpathy-skills, DietrichGebert/ponytail,
   Leonxlnx/taste-skill) were re-fetched via raw.githubusercontent.com READMEs
