@@ -1,0 +1,44 @@
+﻿diff --git a/tests/test_managed_service_control_integration.py b/tests/test_managed_service_control_integration.py
+index 0e4ce24d..b80a1368 100644
+--- a/tests/test_managed_service_control_integration.py
++++ b/tests/test_managed_service_control_integration.py
+@@ -11,6 +11,7 @@ from aiohttp.test_utils import make_mocked_request
+ import pytest
+ 
+ from nexus.management.bootstrap import prepare_state
++from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
+ from nexus.management.runtime_adapter import RuntimeServiceAdapter
+ from nexus.management.server import create_app
+ from nexus.management.service_control import (
+@@ -88,15 +89,16 @@ async def test_authenticated_commands_preserve_shared_runtime_and_configuration(
+     app.freeze()
+     session, csrf = "", ""
+ 
+-    async def request(method, path, body=None):
++    async def request(method, path, body=None, extra_headers=None):
+         raw = json.dumps(body).encode()
+         payload = Mock()
+         payload.readany = AsyncMock(side_effect=[raw, b""])
++        headers = {"Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765",
++                   "Content-Type": "application/json", "X-Nexus-Session": session,
++                   "X-Nexus-CSRF": csrf}
++        headers.update(extra_headers or {})
+         incoming = make_mocked_request(
+-            method, path, app=app, payload=payload,
+-            headers={"Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765",
+-                     "Content-Type": "application/json", "X-Nexus-Session": session,
+-                     "X-Nexus-CSRF": csrf},
++            method, path, app=app, payload=payload, headers=headers,
+         )
+         response = await app._handle(incoming)
+         try:
+@@ -117,6 +119,9 @@ async def test_authenticated_commands_preserve_shared_runtime_and_configuration(
+             "service_id": name, "action": action,
+             "expected_control_revision": snapshot["control_revision"],
+             "expected_configuration_revision": snapshot["configuration_revision"],
++        }, extra_headers={
++            # ND-05 routing-scope attestation; plan/action are fenced operations.
++            ATTESTATION_HEADER: FENCE_CONTRACT,
+         })
+ 
+     status, plan = await command("a", "start", "plan")
