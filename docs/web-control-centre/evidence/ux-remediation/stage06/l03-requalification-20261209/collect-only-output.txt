@@ -1,0 +1,183 @@
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+tests/test_bulk_profile_import_baseline.py::test_existing_discovery_and_mixed_singles_preserve_success_and_accounts
+tests/test_bulk_profile_import_baseline.py::test_postpublication_fault_rejected_response_does_not_prove_no_write
+tests/test_bulk_profile_import_baseline.py::test_confirmed_import_then_inventory_fault_keeps_success_without_reimport
+tests/test_bulk_profile_import_baseline.py::test_current_route_has_no_batch_body_contract[body0]
+tests/test_bulk_profile_import_baseline.py::test_current_route_has_no_batch_body_contract[body1]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[None]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[all_accepted]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[overwrite]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[retry_unconfirmed]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[auto_select]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[secret]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[unbounded]
+tests/test_bulk_profile_import_baseline.py::test_proposal_oracle_positive_and_seven_negative_controls[unproved_atomic]
+tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]
+tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]
+tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-style.css]
+tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]
+tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]
+tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-style.css]
+tests/test_management_batch_composition.py::test_frozen_inputs_and_unchanged_a02_authority
+tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed
+tests/test_management_batch_composition.py::test_recovered_tests_and_only_needed_import_dependency_are_exact_owner_bytes
+tests/test_management_batch_composition.py::test_two_literal_resolutions_preserve_one_shared_focus_rule_and_guidance
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-const MAX_BATCH_RESULT_ROWS = 512;-const MAX_BATCH_RESULT_ROWS = 513;]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-row.file = null; // Move-row.file = row.file; // Move]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-row.retry = false;-row.retry = true;]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-batchResultCount() + count <=-batchResultCount() + count >=]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-fold(row.filename) === fold(filename)-true]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-await api("/api/profiles", "POST", body)-await api("/api/services", "POST", body)]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-accountSelected.size} endpoint-accountSelected.size + 1} endpoint]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-draft.selected-draft.widened]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-const SVG_NS =-const managementEvents = [];\nconst SVG_NS =]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-app.js-let authorizationNotice =-const restoreOwner = true;\nlet authorizationNotice =]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-index.html-id="batch-files"-id="batch-file-picker"]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-index.html-aria-label="Available endpoint profiles"-aria-label="All profiles"]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-index.html-id="library-import-help" class="nx-muted" hidden-class="nx-muted"]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-style.css-.nx :is(#editor,#library)-.nx #library]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-style.css-scroll-margin-block:var(--nx-space-2)-scroll-margin-block:var(--nx-space-3)]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[parent-style.css-.nx-batch-row { min-width: 0;-.nx-batch-row { min-width: 600px;]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-const MAX_BATCH_RESULT_ROWS = 512;-const MAX_BATCH_RESULT_ROWS = 513;]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-row.file = null; // Move-row.file = row.file; // Move]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-row.retry = false;-row.retry = true;]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-batchResultCount() + count <=-batchResultCount() + count >=]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-fold(row.filename) === fold(filename)-true]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-await api("/api/profiles", "POST", body)-await api("/api/services", "POST", body)]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-accountSelected.size} endpoint-accountSelected.size + 1} endpoint]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-draft.selected-draft.widened]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-const SVG_NS =-const managementEvents = [];\nconst SVG_NS =]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-app.js-let authorizationNotice =-const restoreOwner = true;\nlet authorizationNotice =]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-index.html-id="batch-files"-id="batch-file-picker"]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-index.html-aria-label="Available endpoint profiles"-aria-label="All profiles"]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-index.html-id="library-import-help" class="nx-muted" hidden-class="nx-muted"]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-style.css-.nx :is(#editor,#library)-.nx #library]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-style.css-scroll-margin-block:var(--nx-space-2)-scroll-margin-block:var(--nx-space-3)]
+tests/test_management_batch_composition.py::test_unauthorized_writer_member_fence_budget_style_names_and_held_code_rejected[batch-style.css-.nx-batch-row { min-width: 0;-.nx-batch-row { min-width: 600px;]
+tests/test_management_batch_import_ui.py::test_batch_is_one_existing_import_task_with_explicit_native_multiple_choice
+tests/test_management_batch_import_ui.py::test_single_handler_retained_and_batch_does_not_use_client_fanout
+tests/test_management_batch_import_ui.py::test_batch_never_reuses_inventory_as_reconciliation_or_service_writer
+tests/test_management_batch_import_ui.py::test_result_and_review_nodes_have_status_and_safe_text_creation
+tests/test_management_batch_import_ui.py::test_strict_evaluator_positive
+tests/test_management_batch_import_ui.py::test_evaluator_never_passes_empty_false_or_nonboolean_evidence[results0]
+tests/test_management_batch_import_ui.py::test_evaluator_never_passes_empty_false_or_nonboolean_evidence[results1]
+tests/test_management_batch_import_ui.py::test_evaluator_never_passes_empty_false_or_nonboolean_evidence[results2]
+tests/test_management_batch_import_ui.py::test_evaluator_never_passes_empty_false_or_nonboolean_evidence[results3]
+tests/test_management_batch_import_ui.py::test_evaluator_never_passes_empty_false_or_nonboolean_evidence[results4]
+tests/test_management_batch_import_ui.py::test_evaluator_never_passes_empty_false_or_nonboolean_evidence[results5]
+tests/test_management_batch_retention.py::test_ordinary_disposal_drops_every_file_retry_but_retains_nonsecret_attempts
+tests/test_management_batch_retention.py::test_full_existing_form_reset_still_clears_all_metadata_without_new_reset_feature
+tests/test_management_batch_retention.py::test_complete_reviewed_count_capacity_guard_precedes_any_file_read_or_request
+tests/test_management_batch_retention.py::test_retained_metadata_has_no_persistence_and_reselection_is_explained
+tests/test_management_import_target_fence.py::test_shared_target_helper_is_read_only_and_ascii_only_not_body_normalization
+tests/test_management_import_target_fence.py::test_single_target_guard_precedes_read_and_legacy_request_is_still_unique
+tests/test_management_import_target_fence.py::test_batch_guard_not_only_disabled_dom_precedes_reads_and_capacity_is_retained
+tests/test_management_import_target_fence.py::test_fence_blocker_is_fixed_and_does_not_reconcile_or_disable_all_single_imports
+tests/test_management_profile_batch.py::test_mixed_same_target_retention_optin_and_unrelated_state
+tests/test_management_profile_batch.py::test_security_before_batch_body[headers0-401]
+tests/test_management_profile_batch.py::test_security_before_batch_body[headers1-403]
+tests/test_management_profile_batch.py::test_security_before_batch_body[headers2-403]
+tests/test_management_profile_batch.py::test_security_before_batch_body[headers3-403]
+tests/test_management_profile_batch.py::test_security_before_batch_body[headers4-403]
+tests/test_management_profile_batch.py::test_security_before_batch_body[headers5-403]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[[]]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[null]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[{]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[\xff]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[{"files":[],"files":[]}]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[{"files":[{"region":"a","region":"b","filename":"a.ovpn","content_base64":""}]}]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[{"files":[{"region":NaN,"filename":"a.ovpn","content_base64":""}]}]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[{"files":[{"region":Infinity,"filename":"a.ovpn","content_base64":""}]}]
+tests/test_management_profile_batch.py::test_json_refusals_before_import[{"files":[{"region":-Infinity,"filename":"a.ovpn","content_base64":""}]}]
+tests/test_management_profile_batch.py::test_envelope_refusals[body0-invalid_batch_fields]
+tests/test_management_profile_batch.py::test_envelope_refusals[body1-invalid_batch_fields]
+tests/test_management_profile_batch.py::test_envelope_refusals[body2-invalid_batch_fields]
+tests/test_management_profile_batch.py::test_envelope_refusals[body3-invalid_batch_fields]
+tests/test_management_profile_batch.py::test_envelope_refusals[body4-invalid_batch_fields]
+tests/test_management_profile_batch.py::test_envelope_refusals[body5-invalid_batch_count]
+tests/test_management_profile_batch.py::test_envelope_refusals[body6-invalid_batch_count]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[None-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last1-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last2-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last3-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last4-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last5-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last6-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last7-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last8-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last9-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last10-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last11-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last12-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last13-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last14-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last15-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last16-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last17-invalid_upload_fields]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last18-invalid_base64]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last19-invalid_base64]
+tests/test_management_profile_batch.py::test_invalid_last_item_is_preflight_not_partial_import[last20-invalid_base64]
+tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[decoded_item]
+tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[encoded_item]
+tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[decoded_total]
+tests/test_management_profile_batch.py::test_all_byte_overflows_before_any_import[encoded_total]
+tests/test_management_profile_batch.py::test_individual_at_and_below_limit[1048575]
+tests/test_management_profile_batch.py::test_individual_at_and_below_limit[1048576]
+tests/test_management_profile_batch.py::test_encoded_aggregate_exact_edge_precedes_decode[-4-profile_too_large-1]
+tests/test_management_profile_batch.py::test_encoded_aggregate_exact_edge_precedes_decode[0-profile_too_large-1]
+tests/test_management_profile_batch.py::test_encoded_aggregate_exact_edge_precedes_decode[4-batch_too_large-0]
+tests/test_management_profile_batch.py::test_count_and_exact_aggregate_limits[1]
+tests/test_management_profile_batch.py::test_count_and_exact_aggregate_limits[31]
+tests/test_management_profile_batch.py::test_count_and_exact_aggregate_limits[32]
+tests/test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[-1-200]
+tests/test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[0-200]
+tests/test_management_profile_batch.py::test_raw_cap_at_below_above_and_other_caps_unchanged[1-413]
+tests/test_management_profile_batch.py::test_encoding_before_read[gzip]
+tests/test_management_profile_batch.py::test_encoding_before_read[deflate]
+tests/test_management_profile_batch.py::test_encoding_before_read[br]
+tests/test_management_profile_batch.py::test_encoding_before_read[]
+tests/test_management_profile_batch.py::test_encoding_before_read[identity, gzip]
+tests/test_management_profile_batch.py::test_media_type
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[../outside.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[/absolute.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[C:\\absolute.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[C:drive.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[\\\\server\\share\\file.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[one\\two.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[nul.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[eight~1.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\nname.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\rname.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\tname.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[bad\x00name.ovpn]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[archive.zip]
+tests/test_management_profile_batch.py::test_canonical_names_are_per_item_without_echo_or_renaming[PROFILE.OVPN]
+tests/test_management_profile_batch.py::test_case_alias_and_existing_dependency_policy_unchanged
+tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[../outside]
+tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[C:\\outside]
+tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[\\\\host\\share]
+tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[bad\nPRIVATE_BATCH_CANARY]
+tests/test_management_profile_batch.py::test_canonical_region_refusal_is_not_a_target_path[CON]
+tests/test_management_profile_batch.py::test_link_targets_not_touched[region]
+tests/test_management_profile_batch.py::test_link_targets_not_touched[profile]
+tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[reported_write_failure]
+tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[escaped_exception]
+tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[invalid_projection]
+tests/test_management_profile_batch.py::test_ambiguous_postwrite_failure_stops_suffix_preserves_prefix[unknown_reason]
+tests/test_management_profile_batch.py::test_real_postpublication_exception_path_is_unconfirmed
+tests/test_management_profile_batch.py::test_unexpected_before_write_is_conservatively_unconfirmed
+tests/test_management_profile_batch.py::test_task_cancellation_cannot_promise_to_stop_synchronous_imports
+tests/test_management_profile_batch.py::test_lost_delivery_and_refresh_failure_do_not_cause_retry_or_rollback
+tests/test_management_profile_batch.py::test_canonical_reason_projection_covers_current_parser_without_expanding_it
+tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[all_accepted]
+tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[wrong_index]
+tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[secret]
+tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[retry_suffix]
+tests/test_management_profile_batch.py::test_actual_response_evaluator_rejects_corruption[live]
+
+175 tests collected in 0.57s
+Offline guard blocked events: []

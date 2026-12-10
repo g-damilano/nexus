@@ -1,0 +1,289 @@
+{
+  "lane": "ux-remediation stage06 L03 requalification (single agent; no independent-agent review claimed)",
+  "generated_utc_note": "generated during session on 2026-12-09",
+  "repo": "H:\\nexus-wcc-v01",
+  "branch": "feature/web-control-centre-v01",
+  "head": "eb9e7fdadfe19708498da53fe7c2ea782ba6d0ec",
+  "replay_pinned_head": "101638e6b0c0cb291b02ea59ed40228e15370adf",
+  "status_porcelain": [
+    "?? docs/web-control-centre/evidence/ux-remediation/stage06/l03-requalification-20261209/"
+  ],
+  "status_note": "At manifest refresh, only this lane's evidence directory is uncommitted. The concurrent start-docker lane's files (CURRENT-STATUS.md, scripts/start_docker.sh, start-docker-credential-remediation-20261209.md, tests/test_start_docker_credential.py) were observed uncommitted mid-session and later committed by that lane at eb9e7fda; this lane never touched them.",
+  "head_lineage_note": "HEAD moved repeatedly during this session as parallel lanes landed commits. Task-designated HEAD at lane start: 847be676d1c8d94ebdebc4c241e1a10f4fd4904f. Full observed chain 847be676..eb9e7fda (9 intervening commits) verified below: UI static blobs (src + mirror) and all 6 replay-population test files are byte-identical across every observed HEAD, so replay results are invariant across the chain. Replays were executed at 0b5da5a8, 06b04ebb, b0d96aa4, 72b0fe8d and 101638e6; the 101638e6..eb9e7fda diff touches only docs/start_docker-lane files (verified by name-only diff and per-file blob equality), so no further replay run was needed.",
+  "head_lineage": [
+    {
+      "commit": "847be676d1c8d94ebdebc4c241e1a10f4fd4904f",
+      "role": "task-designated HEAD at lane start",
+      "ui_blob_identity_verified": true
+    },
+    {
+      "commit": "0b5da5a8fa833f9bb007672d0d5e9c9f24e96f79",
+      "subject": "ND-05 routing-scope interoperability fixture seam",
+      "ui_blob_identity_verified": true,
+      "replay_run": "collect EXIT=0 (175 in 0.57s); replay EXIT=1 (5 failed/170 passed/1 warning in 6.86s)"
+    },
+    {
+      "commit": "06b04ebb3b590e61c01fe2dc5c069ea7801f8dc5",
+      "subject": "CURRENT-STATUS: record ND-05 landing and lean tracking policy",
+      "ui_blob_identity_verified": true,
+      "replay_run": "collect EXIT=0 (175 in 0.59s); replay EXIT=1 (5 failed/170 passed/1 warning in 7.08s)"
+    },
+    {
+      "commit": "4f45a28d6ac682aa53e8662d9bd08b8ae4c846bc",
+      "subject": "ND-10 bounded log-access seam",
+      "ui_blob_identity_verified": true
+    },
+    {
+      "commit": "b0d96aa4ba722c1b868cdbe5059621949edf5f58",
+      "subject": "ND-07 role-boundary fixture seam",
+      "ui_blob_identity_verified": true,
+      "replay_run": "collect EXIT=0 (175 in 0.59s); replay EXIT=1 (5 failed/170 passed/1 warning in 7.01s)"
+    },
+    {
+      "commit": "9640e66c0bbb071faeddf1a390c71da508b3c745",
+      "subject": "CURRENT-STATUS: record ND-10 and ND-07 fixture seam landings",
+      "ui_blob_identity_verified": true
+    },
+    {
+      "commit": "9f92b14b36eb436982dac154d433aca5ce6dd880",
+      "subject": "ND-04 local-journey fixture seam",
+      "ui_blob_identity_verified": true,
+      "replay_run": "collect EXIT=0 (175 in 0.65s)"
+    },
+    {
+      "commit": "72b0fe8da5114aa7b29b8f6a446c4f014010ede6",
+      "subject": "CURRENT-STATUS: ND-04 landed at 9f92b14b",
+      "ui_blob_identity_verified": true,
+      "replay_run": "replay EXIT=1 (5 failed/170 passed/1 warning in 7.04s)"
+    },
+    {
+      "commit": "101638e6b0c0cb291b02ea59ed40228e15370adf",
+      "subject": "CURRENT-STATUS: ND-09 fixture seam deferred after ND-04/ND-07 landings",
+      "role": "final HEAD at replay time",
+      "ui_blob_identity_verified": true,
+      "replay_run": "replay EXIT=1 (5 failed/170 passed/1 warning in 7.06s); HEAD stable during run (verified before and after)"
+    },
+    {
+      "commit": "eb9e7fdadfe19708498da53fe7c2ea782ba6d0ec",
+      "subject": "CURRENT-STATUS: start_docker credential remediation landed at 63a5b67e",
+      "role": "HEAD at manifest refresh and receipt time",
+      "ui_blob_identity_verified": true,
+      "no_replay_note": "git diff --name-only 101638e6 eb9e7fda touched CURRENT-STATUS.md, start-docker-credential-remediation-20261209.md, scripts/start_docker.sh and tests/test_start_docker_credential.py only; all 7 UI files (src+mirror) and all 6 replay-population test files verified byte-identical, and 101638e6 is an ancestor of eb9e7fda. No replay re-run required."
+    }
+  ],
+  "replay_failing_id_equality": "The 5 FAILED test IDs are byte-identical across all five full replay runs (0b5da5a8, 06b04ebb, b0d96aa4, 72b0fe8d, 101638e6), verified by set comparison. Differences in pytest E-line dumps between runs are truncation/set-iteration-order artifacts, not behavioral change.",
+  "replay_population_blob_pins": {
+    "tests/test_bulk_profile_import_baseline.py": "01254311fdcfeb0dc4ae0c5abd9285c6426258f6",
+    "tests/test_management_batch_composition.py": "0c3fa0d7862f9f1580abafce0892e81075e1ab6d",
+    "tests/test_management_batch_import_ui.py": "0f256b4121057e2bd5a0564bd9158e84ecc6e567",
+    "tests/test_management_batch_retention.py": "7fbaf2a7eaec2d53fb90a2cd3854fd64389c5cb1",
+    "tests/test_management_import_target_fence.py": "9c8b93d72a0ca96d4d17d6167e92b0172c777688",
+    "tests/test_management_profile_batch.py": "fd6e2ee8514911e87e0a6a9b9b803ddd6f8a8e97"
+  },
+  "scope_notes": [
+    "core.autocrlf=true: HEAD blobs stored LF; worktree files CRLF. raw_sha256_crlf (worktree bytes) therefore differs from content_sha256_lf (blob content).",
+    "lf_normalized_sha256 = worktree bytes with CRLF->LF conversion; equals content_sha256_lf iff checkout is faithful."
+  ],
+  "head_ui_files": {
+    "src/nexus/management/static/app.js": {
+      "blob": {
+        "blob_sha1": "18d99398096c3eceaa341682afb8be4c6249c63c",
+        "content_sha256_lf": "07264d24b1060b9d5122a889bb9bef0d9a817f94d3ca41b10ed436b935dcfd45",
+        "content_bytes": 144907
+      },
+      "worktree": {
+        "raw_sha256_crlf": "36d077ef1ab4e67a7c030435229eedd0d8efe45e5eee39e55936c8eafbe31585",
+        "lf_normalized_sha256": "07264d24b1060b9d5122a889bb9bef0d9a817f94d3ca41b10ed436b935dcfd45",
+        "crlf_count": 2569,
+        "size_bytes": 147476
+      }
+    },
+    "src/nexus/management/static/index.html": {
+      "blob": {
+        "blob_sha1": "3d53a3a0630b31ee8adf11a8c236267f16034ce4",
+        "content_sha256_lf": "2a68f72e3a8381998cffdcc27052f669420fc16a0ea457b137cd4ba5a8f6d3dc",
+        "content_bytes": 29694
+      },
+      "worktree": {
+        "raw_sha256_crlf": "a27759480068d2363c09c8a54c9571affbddfcf15f2526eb27a5da5c3564c118",
+        "lf_normalized_sha256": "2a68f72e3a8381998cffdcc27052f669420fc16a0ea457b137cd4ba5a8f6d3dc",
+        "crlf_count": 268,
+        "size_bytes": 29962
+      }
+    },
+    "src/nexus/management/static/style.css": {
+      "blob": {
+        "blob_sha1": "1f37d42cbe3d83dc374502494615662a5eee5b84",
+        "content_sha256_lf": "fb53b28290b62a88d7cf77c670f0a30031e8261b083f48e4536ae5fa8512ec08",
+        "content_bytes": 2364
+      },
+      "worktree": {
+        "raw_sha256_crlf": "b65da081044e2a9147c2c9e40d9f39139f77e556753356f80af9977851d0892d",
+        "lf_normalized_sha256": "fb53b28290b62a88d7cf77c670f0a30031e8261b083f48e4536ae5fa8512ec08",
+        "crlf_count": 35,
+        "size_bytes": 2399
+      }
+    },
+    "src/nexus/management/static/tokens.css": {
+      "blob": {
+        "blob_sha1": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+        "content_sha256_lf": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "content_bytes": 1397
+      },
+      "worktree": {
+        "raw_sha256_crlf": "773e50bd40a699ef2bf3d0145505e3f3a6585a835d421b096b0a631865840386",
+        "lf_normalized_sha256": "f8e6d7365a6c68106492e869632857db3524ff078f47431f4acda60b26c64863",
+        "crlf_count": 53,
+        "size_bytes": 1450
+      }
+    },
+    "src/nexus/management/static/components.css": {
+      "blob": {
+        "blob_sha1": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+        "content_sha256_lf": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "content_bytes": 7656
+      },
+      "worktree": {
+        "raw_sha256_crlf": "f60bc7f87ea6be0e072f838cfb09522869144c3d4ffb00b1f9d9e2680e58a3c8",
+        "lf_normalized_sha256": "9544e5b5a831de89c8a855486e6dac26b131b0918d33bd2465228b583a3a2c20",
+        "crlf_count": 75,
+        "size_bytes": 7731
+      }
+    },
+    "src/nexus/management/static/icons.svg": {
+      "blob": {
+        "blob_sha1": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+        "content_sha256_lf": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "content_bytes": 5090
+      },
+      "worktree": {
+        "raw_sha256_crlf": "72ccca089b92d5655c2addba8ca802f873a73d7b76bb60109fd23b5be003615a",
+        "lf_normalized_sha256": "926cfacddec327d29ceb1fd2281cfcf61ed8afcdd5aeb6ac1759b2cb5c2d5cb1",
+        "crlf_count": 24,
+        "size_bytes": 5114
+      }
+    },
+    "src/nexus/management/static/nexus-mark.svg": {
+      "blob": {
+        "blob_sha1": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+        "content_sha256_lf": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "content_bytes": 587
+      },
+      "worktree": {
+        "raw_sha256_crlf": "00cb3151f86a3f71d47968a765dedb39287f76cfd71649b34f3733394e5df88c",
+        "lf_normalized_sha256": "ea2e79bd2ff36c4dc32621984df03c146b617ad2e870d4b0566aab48516824ff",
+        "crlf_count": 9,
+        "size_bytes": 596
+      }
+    }
+  },
+  "mirror_equality_at_head": {
+    "app.js": {
+      "src_blob_sha1": "18d99398096c3eceaa341682afb8be4c6249c63c",
+      "mirror_blob_sha1": "18d99398096c3eceaa341682afb8be4c6249c63c",
+      "equal": true
+    },
+    "index.html": {
+      "src_blob_sha1": "3d53a3a0630b31ee8adf11a8c236267f16034ce4",
+      "mirror_blob_sha1": "3d53a3a0630b31ee8adf11a8c236267f16034ce4",
+      "equal": true
+    },
+    "style.css": {
+      "src_blob_sha1": "1f37d42cbe3d83dc374502494615662a5eee5b84",
+      "mirror_blob_sha1": "1f37d42cbe3d83dc374502494615662a5eee5b84",
+      "equal": true
+    },
+    "tokens.css": {
+      "src_blob_sha1": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "mirror_blob_sha1": "b6857fdc7da4acc1f7a28007498404b3883b61ca",
+      "equal": true
+    },
+    "components.css": {
+      "src_blob_sha1": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "mirror_blob_sha1": "cca6ffe49cbe588c63f1f9bdebcd7811e2f0d882",
+      "equal": true
+    },
+    "icons.svg": {
+      "src_blob_sha1": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "mirror_blob_sha1": "9986cd8c5fd1d7c21e398ba4992d4a22f019848c",
+      "equal": true
+    },
+    "nexus-mark.svg": {
+      "src_blob_sha1": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "mirror_blob_sha1": "04ff014c96e38e0fcf5948eb193d769849ffb54a",
+      "equal": true
+    }
+  },
+  "historical_pins": {
+    "24f271ea6fb084216c42cc1088e588db89e8fdad": {
+      "src/nexus/management/static/app.js": {
+        "blob_sha1": "d375946af4647520fdf8f97c63677fa70854a1ac",
+        "content_sha256_lf": "7c7aaf6b2facc868c42edda6ee6a9ad3122139e9afa4efa36a0612a7cabc3b47",
+        "content_bytes": 128188
+      },
+      "src/nexus/management/static/index.html": {
+        "blob_sha1": "2f8cd9155994091eace8baf2df88cca35f8cfe03",
+        "content_sha256_lf": "224f120e55d23d1568c43aa84d35243291ff60caf29628db3f853e0d8200ce5c",
+        "content_bytes": 25121
+      },
+      "src/nexus/management/static/style.css": {
+        "blob_sha1": "64207dd5a6a1559e21d047547b5751e619667a72",
+        "content_sha256_lf": "1c5a2b4b1f42e874cf2201ea9ab955ac1432f0d2f7fe7e993d60d58fcb270234",
+        "content_bytes": 2188
+      }
+    },
+    "f6bf7577add2909fcff0f7ceeeea76400737029c": {
+      "src/nexus/management/static/app.js": {
+        "blob_sha1": "a6dbde667837a69d365bbe53dbe01015eefbd0cc",
+        "content_sha256_lf": "a08039bb2f620a065562329410d7061a14fa30e1993c0c9fe0b17ce8de24b3d7",
+        "content_bytes": 128596
+      },
+      "src/nexus/management/static/index.html": {
+        "blob_sha1": "eef1a09b720e24b13b1d5b53db29cb39217ed14b",
+        "content_sha256_lf": "a3450cb9185503b60f83d5c86dfdcbe619899542564ef9be374b38666923a48d",
+        "content_bytes": 25442
+      },
+      "src/nexus/management/static/style.css": {
+        "blob_sha1": "1f37d42cbe3d83dc374502494615662a5eee5b84",
+        "content_sha256_lf": "fb53b28290b62a88d7cf77c670f0a30031e8261b083f48e4536ae5fa8512ec08",
+        "content_bytes": 2364
+      }
+    },
+    "f5eca930": {
+      "src/nexus/management/static/app.js": {
+        "blob_sha1": "18d99398096c3eceaa341682afb8be4c6249c63c",
+        "content_sha256_lf": "07264d24b1060b9d5122a889bb9bef0d9a817f94d3ca41b10ed436b935dcfd45",
+        "content_bytes": 144907
+      },
+      "src/nexus/management/static/index.html": {
+        "blob_sha1": "3d53a3a0630b31ee8adf11a8c236267f16034ce4",
+        "content_sha256_lf": "2a68f72e3a8381998cffdcc27052f669420fc16a0ea457b137cd4ba5a8f6d3dc",
+        "content_bytes": 29694
+      },
+      "src/nexus/management/static/style.css": {
+        "blob_sha1": "1f37d42cbe3d83dc374502494615662a5eee5b84",
+        "content_sha256_lf": "fb53b28290b62a88d7cf77c670f0a30031e8261b083f48e4536ae5fa8512ec08",
+        "content_bytes": 2364
+      }
+    }
+  },
+  "ancestry": {
+    "24f271ea6fb084216c42cc1088e588db89e8fdad": {
+      "is_ancestor_of_head": false,
+      "rc": 1
+    },
+    "f6bf7577add2909fcff0f7ceeeea76400737029c": {
+      "is_ancestor_of_head": true,
+      "rc": 0
+    },
+    "f5eca930": {
+      "is_ancestor_of_head": true,
+      "rc": 0
+    },
+    "commits_touching_main_ui_files_since_f6bf7577": [
+      "d7825bd4 Gate provider Settings setup behind current sample verification",
+      "185cb96c Implement owner-authorised browser password initialisation and visible Settings",
+      "d1f6719f Implement single-admin password and persistent remembered sessions for interface testing"
+    ]
+  }
+}

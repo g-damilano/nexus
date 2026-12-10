@@ -1,0 +1,317 @@
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- J:\GitHub\nexus\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: H:\nexus-wcc-v01
+configfile: pyproject.toml
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 42 items / 41 deselected / 1 selected
+
+H:\nexus-wcc-v01\tests\test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed FAILED [100%]
+
+================================== FAILURES ===================================
+_________ test_all_94_composed_package_members_and_mirrors_are_closed _________
+
+    def test_all_94_composed_package_members_and_mirrors_are_closed():
+        extension_path = ROOT / "docs/web-control-centre/evidence/runtime-log-source-v1/inventory-extension-v2.json"
+        extension_raw = extension_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(extension_raw).hexdigest() == "ebf0999ae52691f4c39fffb35e410b31641518c044aabad2dbede25b97fa6b91"
+        extension = json.loads(extension_raw)
+        assert extension["parent"] == "6bc96d67a04c45357b69531ff2c3a9d8807d2ea4"
+        assert extension["old_authority"] == PROOF.relative_to(ROOT).as_posix()
+        assert extension["old_authority_sha256"] == PROOF_SHA256
+        assert extension["old_count"] == 93
+        assert extension["new_count"] == 94
+        assert set(extension["added"]) == {"src/nexus/observability/runtime_logs.py"}
+        expected = dict(proof()["unchanged_package"])
+        assert len(expected) == 90
+        for name, record in proof()["files"].items():
+            expected["src/nexus/management/static/" + name] = record["merged_sha256"]
+        assert len(expected) == 93
+        assert not set(extension["added"]) & set(expected)
+        expected.update(extension["added"])
+        delta_path = ROOT / "docs/web-control-centre/evidence/runtime-log-api-v1/inventory-delta.json"
+        delta_raw = delta_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(delta_raw).hexdigest() == "ece0f185c51bc3a5e346d53c04cdef723fd4678f52d4508eff435f1e99d88bb2"
+        delta = json.loads(delta_raw)
+        assert delta["parent"] == "0353059a00f8988bafe689def971bca686988673"
+        assert delta["previous_extension"] == extension_path.relative_to(ROOT).as_posix()
+        assert delta["previous_extension_sha256"] == sha256(extension_raw).hexdigest()
+        assert delta["count"] == len(expected) == 94
+        assert set(delta["replaced"]) == {"src/nexus/management/server.py"}
+        for path, change in delta["replaced"].items():
+            assert expected[path] == change["before"]
+            expected[path] = change["after"]
+        owner_path = ROOT / "docs/web-control-centre/evidence/runtime-log-owner-v1/inventory-delta.json"
+        owner_raw = owner_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(owner_raw).hexdigest() == "1160a6f423c7289acc3ec4d08f393c66ceaffa63dad766c5fd1fc56987a4b7b3"
+        owner = json.loads(owner_raw)
+        assert owner["parent"] == "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4"
+        assert owner["previous_delta"] == delta_path.relative_to(ROOT).as_posix()
+        assert owner["previous_delta_sha256"] == sha256(delta_raw).hexdigest()
+        assert owner["count"] == len(expected) == 94
+        assert set(owner["replaced"]) == {"src/nexus/management/server.py"}
+        for path, change in owner["replaced"].items():
+            assert expected[path] == change["before"]
+            expected[path] = change["after"]
+        export_path = ROOT / "docs/web-control-centre/evidence/runtime-log-export-v1/inventory-delta.json"
+        export_raw = export_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(export_raw).hexdigest() == "2097c34de3665e9a1dac4627aaaa05fe74451a21d99e9d93a5c85c7e2fa6c099"
+        export_delta = json.loads(export_raw)
+        assert export_delta["parent"] == "cb6066b9836d3af599552207ea867a5dae4a88ef"
+        assert export_delta["previous_delta"] == owner_path.relative_to(ROOT).as_posix()
+        assert export_delta["previous_delta_sha256"] == sha256(owner_raw).hexdigest()
+        assert export_delta["count"] == len(expected) == 94
+        assert set(export_delta["replaced"]) == {"src/nexus/management/server.py"}
+        for path, change in export_delta["replaced"].items():
+            assert expected[path] == change["before"]
+            expected[path] = change["after"]
+        actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src/nexus").rglob("*") if p.is_file()}
+>       assert actual == set(expected)
+E       AssertionError: assert {'src/nexus/testing_cli.py', 'src/nexus/management/admin_auth.py', 'src/nexus/observability/runtime_logs.py', 'src/nexus/controllers/transaction_controller.py', 'src/nexus/executors/__init__.py', 'src/nexus/management/integration.py', 'src/nexus/utils/credentials_store.py', 'src/nexus/management/service_assets/nexus-probe.socket', 'src/nexus/management/namespace_worker.py', 'src/nexus/providers/__init__.py', 'src/nexus/management/static/icons.svg', 'src/nexus/nexus_config.sample.json', 'src/nexus/logger.py', 'src/nexus/vpn_loader.py', 'src/nexus/providers/.gitattributes', 'src/nexus/log_compat.py', 'src/nexus/management/history_recovery.py', 'src/nexus/management/service_packaging.py', 'src/nexus/wrappers/https_wrapper.py', 'src/nexus/utils/vpn_registry.py', 'src/nexus/management/service_assets/nexus.sysusers', 'src/nexus/__init__.py', 'src/nexus/utilities/credentials_store.py', 'src/nexus/proxy/proxy_controller.py', 'src/nexus/management/events.py', 'src/nexus/management/static/components.css', 'src/nexus/management/__init__.py', 'src/nexus/utilities/endpoint_selection.py', 'src/nexus/proxy/__init__.py', 'src/nexus/management/runtime_adapter.py', 'src/nexus/runtime_service.py', 'src/nexus/runtime_config.py', 'src/nexus/management/diagnostic_history.py', 'src/nexus/tracers/base_tracer.py', 'src/nexus/utils/__init__.py', 'src/nexus/tracers/connection_tracer.py', 'src/nexus/proxy/proxy_listener.py', 'src/nexus/management/diagnostics.py', 'src/nexus/observability/prometheus.py', 'src/nexus/database/db_handler.py', 'src/nexus/management/profile_library.py', 'src/nexus/management/probe_broker.py', 'src/nexus/proxy/proxy_executor.py', 'src/nexus/controllers/__init__.py', 'src/nexus/management/namespace_probe.py', 'src/nexus/tracers/transaction_tracer.py', 'src/nexus/management/accounts.py', 'src/nexus/management/static/tokens.css', 'src/nexus/utilities/config_tools.py', 'src/nexus/observability/__init__.py', 'src/nexus/management/service_assets/nexus-probe.service', 'src/nexus/utils/vpn_scoring.py', 'src/nexus/wrappers/__init__.py', 'src/nexus/cli.py', 'src/nexus/debug/__init__.py', 'src/nexus/providers/library.py', 'src/nexus/utilities/secrets.py', 'src/nexus/utilities/logger.py', 'src/nexus/utilities/__init__.py', 'src/nexus/executors/transaction_executor.py', 'src/nexus/management/provider_setup.py', 'src/nexus/utils/async_tools.py', 'src/nexus/management/state_recreation.py', 'src/nexus/tracers/__init__.py', 'src/nexus/management/probe_custody.py', 'src/nexus/wrappers/base_wrapper.py', 'src/nexus/management/probe_supervisor.py', 'src/nexus/controllers/base_controller.py', 'src/nexus/management/probe_service.py', 'src/nexus/utilities/profile_inventory.py', 'src/nexus/management/static/index.html', 'src/nexus/executors/connection_executor.py', 'src/nexus/providers/index.json', 'src/nexus/management/static/app.js', 'src/nexus/utilities/vpn_registry.py', 'src/nexus/__pycache__/__init__.cpython-312.pyc', 'src/nexus/runtime.py', 'src/nexus/management/service_control.py', 'src/nexus/management/bootstrap.py', 'src/nexus/utils/policies.py', 'src/nexus/management/configuration.py', 'src/nexus/config.py', 'src/nexus/connection_pool.py', 'src/nexus/management/server.py', 'src/nexus/utilities/secret_tools.py', 'src/nexus/observability/metrics_server.py', 'src/nexus/utilities/vpn_populator.py', 'src/nexus/wrappers/http_wrapper.py', 'src/nexus/management/static/nexus-mark.svg', 'src/nexus/management/archive_custody.py', 'src/nexus/debug/connection_flow_tracer.py', 'src/nexus/executors/base_executor.py', 'src/nexus/management/service_assets/probe-policy.disabled.json', 'src/nexus/controllers/connection_controller.py', 'src/nexus/management/container_transport.py', 'src/nexus/management/static/style.css', 'src/nexus/management/probe_socket.py', 'src/nexus/management/qualification.py', 'src/nexus/utils/vpn_populator.py', 'src/nexus/providers/README.md', 'src/nexus/utils/structured_error.py', 'src/nexus/management/service_assets/service-contract.json', 'src/nexus/management/service_assets/nexus-management.service'} == {'src/nexus/testing_cli.py', 'src/nexus/observability/runtime_logs.py', 'src/nexus/controllers/transaction_controller.py', 'src/nexus/executors/__init__.py', 'src/nexus/management/integration.py', 'src/nexus/observability/__init__.py', 'src/nexus/management/service_assets/nexus-probe.service', 'src/nexus/utils/vpn_scoring.py', 'src/nexus/wrappers/__init__.py', 'src/nexus/cli.py', 'src/nexus/debug/__init__.py', 'src/nexus/management/service_assets/nexus-probe.socket', 'src/nexus/utilities/secrets.py', 'src/nexus/utils/credentials_store.py', 'src/nexus/management/namespace_worker.py', 'src/nexus/utilities/__init__.py', 'src/nexus/utilities/logger.py', 'src/nexus/executors/transaction_executor.py', 'src/nexus/management/static/icons.svg', 'src/nexus/nexus_config.sample.json', 'src/nexus/logger.py', 'src/nexus/utils/async_tools.py', 'src/nexus/vpn_loader.py', 'src/nexus/log_compat.py', 'src/nexus/tracers/__init__.py', 'src/nexus/management/history_recovery.py', 'src/nexus/management/service_packaging.py', 'src/nexus/management/probe_custody.py', 'src/nexus/wrappers/base_wrapper.py', 'src/nexus/management/probe_supervisor.py', 'src/nexus/wrappers/https_wrapper.py', 'src/nexus/utils/vpn_registry.py', 'src/nexus/management/service_assets/nexus.sysusers', 'src/nexus/__init__.py', 'src/nexus/utilities/credentials_store.py', 'src/nexus/proxy/proxy_controller.py', 'src/nexus/controllers/base_controller.py', 'src/nexus/management/probe_service.py', 'src/nexus/utilities/profile_inventory.py', 'src/nexus/management/events.py', 'src/nexus/executors/connection_executor.py', 'src/nexus/management/static/app.js', 'src/nexus/management/static/components.css', 'src/nexus/management/static/index.html', 'src/nexus/management/__init__.py', 'src/nexus/utilities/vpn_registry.py', 'src/nexus/utilities/endpoint_selection.py', 'src/nexus/proxy/__init__.py', 'src/nexus/management/runtime_adapter.py', 'src/nexus/runtime.py', 'src/nexus/management/service_control.py', 'src/nexus/management/diagnostic_history.py', 'src/nexus/runtime_config.py', 'src/nexus/runtime_service.py', 'src/nexus/management/bootstrap.py', 'src/nexus/utils/policies.py', 'src/nexus/management/configuration.py', 'src/nexus/config.py', 'src/nexus/tracers/base_tracer.py', 'src/nexus/connection_pool.py', 'src/nexus/utils/__init__.py', 'src/nexus/tracers/connection_tracer.py', 'src/nexus/management/server.py', 'src/nexus/utilities/secret_tools.py', 'src/nexus/observability/metrics_server.py', 'src/nexus/utilities/vpn_populator.py', 'src/nexus/management/static/nexus-mark.svg', 'src/nexus/proxy/proxy_listener.py', 'src/nexus/management/diagnostics.py', 'src/nexus/wrappers/http_wrapper.py', 'src/nexus/management/archive_custody.py', 'src/nexus/debug/connection_flow_tracer.py', 'src/nexus/executors/base_executor.py', 'src/nexus/observability/prometheus.py', 'src/nexus/database/db_handler.py', 'src/nexus/management/service_assets/probe-policy.disabled.json', 'src/nexus/management/profile_library.py', 'src/nexus/controllers/connection_controller.py', 'src/nexus/management/container_transport.py', 'src/nexus/management/probe_broker.py', 'src/nexus/management/static/style.css', 'src/nexus/proxy/proxy_executor.py', 'src/nexus/management/probe_socket.py', 'src/nexus/controllers/__init__.py', 'src/nexus/management/namespace_probe.py', 'src/nexus/management/qualification.py', 'src/nexus/utils/vpn_populator.py', 'src/nexus/tracers/transaction_tracer.py', 'src/nexus/management/accounts.py', 'src/nexus/management/static/tokens.css', 'src/nexus/utils/structured_error.py', 'src/nexus/management/service_assets/service-contract.json', 'src/nexus/management/service_assets/nexus-management.service', 'src/nexus/utilities/config_tools.py'}
+E         
+E         Extra items in the left set:
+E         'src/nexus/management/provider_setup.py'
+E         'src/nexus/providers/.gitattributes'
+E         'src/nexus/management/state_recreation.py'
+E         'src/nexus/__pycache__/__init__.cpython-312.pyc'
+E         'src/nexus/providers/library.py'
+E         'src/nexus/management/admin_auth.py'
+E         'src/nexus/providers/__init__.py'
+E         'src/nexus/providers/index.json'
+E         'src/nexus/providers/README.md'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'src/nexus/__init__.py',
+E         +     'src/nexus/__pycache__/__init__.cpython-312.pyc',
+E               'src/nexus/cli.py',
+E               'src/nexus/config.py',
+E               'src/nexus/connection_pool.py',
+E               'src/nexus/controllers/__init__.py',
+E               'src/nexus/controllers/base_controller.py',
+E               'src/nexus/controllers/connection_controller.py',
+E               'src/nexus/controllers/transaction_controller.py',
+E               'src/nexus/database/db_handler.py',
+E               'src/nexus/debug/__init__.py',
+E               'src/nexus/debug/connection_flow_tracer.py',
+E               'src/nexus/executors/__init__.py',
+E               'src/nexus/executors/base_executor.py',
+E               'src/nexus/executors/connection_executor.py',
+E               'src/nexus/executors/transaction_executor.py',
+E               'src/nexus/log_compat.py',
+E               'src/nexus/logger.py',
+E               'src/nexus/management/__init__.py',
+E               'src/nexus/management/accounts.py',
+E         +     'src/nexus/management/admin_auth.py',
+E               'src/nexus/management/archive_custody.py',
+E               'src/nexus/management/bootstrap.py',
+E               'src/nexus/management/configuration.py',
+E               'src/nexus/management/container_transport.py',
+E               'src/nexus/management/diagnostic_history.py',
+E               'src/nexus/management/diagnostics.py',
+E               'src/nexus/management/events.py',
+E               'src/nexus/management/history_recovery.py',
+E               'src/nexus/management/integration.py',
+E               'src/nexus/management/namespace_probe.py',
+E               'src/nexus/management/namespace_worker.py',
+E               'src/nexus/management/probe_broker.py',
+E               'src/nexus/management/probe_custody.py',
+E               'src/nexus/management/probe_service.py',
+E               'src/nexus/management/probe_socket.py',
+E               'src/nexus/management/probe_supervisor.py',
+E               'src/nexus/management/profile_library.py',
+E         +     'src/nexus/management/provider_setup.py',
+E               'src/nexus/management/qualification.py',
+E               'src/nexus/management/runtime_adapter.py',
+E               'src/nexus/management/server.py',
+E               'src/nexus/management/service_assets/nexus-management.service',
+E               'src/nexus/management/service_assets/nexus-probe.service',
+E               'src/nexus/management/service_assets/nexus-probe.socket',
+E               'src/nexus/management/service_assets/nexus.sysusers',
+E               'src/nexus/management/service_assets/probe-policy.disabled.json',
+E               'src/nexus/management/service_assets/service-contract.json',
+E               'src/nexus/management/service_control.py',
+E               'src/nexus/management/service_packaging.py',
+E         +     'src/nexus/management/state_recreation.py',
+E               'src/nexus/management/static/app.js',
+E               'src/nexus/management/static/components.css',
+E               'src/nexus/management/static/icons.svg',
+E               'src/nexus/management/static/index.html',
+E               'src/nexus/management/static/nexus-mark.svg',
+E               'src/nexus/management/static/style.css',
+E               'src/nexus/management/static/tokens.css',
+E               'src/nexus/nexus_config.sample.json',
+E               'src/nexus/observability/__init__.py',
+E               'src/nexus/observability/metrics_server.py',
+E               'src/nexus/observability/prometheus.py',
+E               'src/nexus/observability/runtime_logs.py',
+E         +     'src/nexus/providers/.gitattributes',
+E         +     'src/nexus/providers/README.md',
+E         +     'src/nexus/providers/__init__.py',
+E         +     'src/nexus/providers/index.json',
+E         +     'src/nexus/providers/library.py',
+E               'src/nexus/proxy/__init__.py',
+E               'src/nexus/proxy/proxy_controller.py',
+E               'src/nexus/proxy/proxy_executor.py',
+E               'src/nexus/proxy/proxy_listener.py',
+E               'src/nexus/runtime.py',
+E               'src/nexus/runtime_config.py',
+E               'src/nexus/runtime_service.py',
+E               'src/nexus/testing_cli.py',
+E               'src/nexus/tracers/__init__.py',
+E               'src/nexus/tracers/base_tracer.py',
+E               'src/nexus/tracers/connection_tracer.py',
+E               'src/nexus/tracers/transaction_tracer.py',
+E               'src/nexus/utilities/__init__.py',
+E               'src/nexus/utilities/config_tools.py',
+E               'src/nexus/utilities/credentials_store.py',
+E               'src/nexus/utilities/endpoint_selection.py',
+E               'src/nexus/utilities/logger.py',
+E               'src/nexus/utilities/profile_inventory.py',
+E               'src/nexus/utilities/secret_tools.py',
+E               'src/nexus/utilities/secrets.py',
+E               'src/nexus/utilities/vpn_populator.py',
+E               'src/nexus/utilities/vpn_registry.py',
+E               'src/nexus/utils/__init__.py',
+E               'src/nexus/utils/async_tools.py',
+E               'src/nexus/utils/credentials_store.py',
+E               'src/nexus/utils/policies.py',
+E               'src/nexus/utils/structured_error.py',
+E               'src/nexus/utils/vpn_populator.py',
+E               'src/nexus/utils/vpn_registry.py',
+E               'src/nexus/utils/vpn_scoring.py',
+E               'src/nexus/vpn_loader.py',
+E               'src/nexus/wrappers/__init__.py',
+E               'src/nexus/wrappers/base_wrapper.py',
+E               'src/nexus/wrappers/http_wrapper.py',
+E               'src/nexus/wrappers/https_wrapper.py',
+E           }
+
+H:\nexus-wcc-v01\tests\test_management_batch_composition.py:117: AssertionError
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed - AssertionError: assert {'src/nexus/testing_cli.py', 'src/nexus/management/admin_auth.py', 'src/nexus/observability/runtime_logs.py', 'src/nexus/controllers/transaction_controller.py', 'src/nexus/executors/__init__.py', 'src/nexus/management/integration.py', 'src/nexus/utils/credentials_store.py', 'src/nexus/management/service_assets/nexus-probe.socket', 'src/nexus/management/namespace_worker.py', 'src/nexus/providers/__init__.py', 'src/nexus/management/static/icons.svg', 'src/nexus/nexus_config.sample.json', 'src/nexus/logger.py', 'src/nexus/vpn_loader.py', 'src/nexus/providers/.gitattributes', 'src/nexus/log_compat.py', 'src/nexus/management/history_recovery.py', 'src/nexus/management/service_packaging.py', 'src/nexus/wrappers/https_wrapper.py', 'src/nexus/utils/vpn_registry.py', 'src/nexus/management/service_assets/nexus.sysusers', 'src/nexus/__init__.py', 'src/nexus/utilities/credentials_store.py', 'src/nexus/proxy/proxy_controller.py', 'src/nexus/management/events.py', 'src/nexus/management/static/components.css', 'src/nexus/management/__init__.py', 'src/nexus/utilities/endpoint_selection.py', 'src/nexus/proxy/__init__.py', 'src/nexus/management/runtime_adapter.py', 'src/nexus/runtime_service.py', 'src/nexus/runtime_config.py', 'src/nexus/management/diagnostic_history.py', 'src/nexus/tracers/base_tracer.py', 'src/nexus/utils/__init__.py', 'src/nexus/tracers/connection_tracer.py', 'src/nexus/proxy/proxy_listener.py', 'src/nexus/management/diagnostics.py', 'src/nexus/observability/prometheus.py', 'src/nexus/database/db_handler.py', 'src/nexus/management/profile_library.py', 'src/nexus/management/probe_broker.py', 'src/nexus/proxy/proxy_executor.py', 'src/nexus/controllers/__init__.py', 'src/nexus/management/namespace_probe.py', 'src/nexus/tracers/transaction_tracer.py', 'src/nexus/management/accounts.py', 'src/nexus/management/static/tokens.css', 'src/nexus/utilities/config_tools.py', 'src/nexus/observability/__init__.py', 'src/nexus/management/service_assets/nexus-probe.service', 'src/nexus/utils/vpn_scoring.py', 'src/nexus/wrappers/__init__.py', 'src/nexus/cli.py', 'src/nexus/debug/__init__.py', 'src/nexus/providers/library.py', 'src/nexus/utilities/secrets.py', 'src/nexus/utilities/logger.py', 'src/nexus/utilities/__init__.py', 'src/nexus/executors/transaction_executor.py', 'src/nexus/management/provider_setup.py', 'src/nexus/utils/async_tools.py', 'src/nexus/management/state_recreation.py', 'src/nexus/tracers/__init__.py', 'src/nexus/management/probe_custody.py', 'src/nexus/wrappers/base_wrapper.py', 'src/nexus/management/probe_supervisor.py', 'src/nexus/controllers/base_controller.py', 'src/nexus/management/probe_service.py', 'src/nexus/utilities/profile_inventory.py', 'src/nexus/management/static/index.html', 'src/nexus/executors/connection_executor.py', 'src/nexus/providers/index.json', 'src/nexus/management/static/app.js', 'src/nexus/utilities/vpn_registry.py', 'src/nexus/__pycache__/__init__.cpython-312.pyc', 'src/nexus/runtime.py', 'src/nexus/management/service_control.py', 'src/nexus/management/bootstrap.py', 'src/nexus/utils/policies.py', 'src/nexus/management/configuration.py', 'src/nexus/config.py', 'src/nexus/connection_pool.py', 'src/nexus/management/server.py', 'src/nexus/utilities/secret_tools.py', 'src/nexus/observability/metrics_server.py', 'src/nexus/utilities/vpn_populator.py', 'src/nexus/wrappers/http_wrapper.py', 'src/nexus/management/static/nexus-mark.svg', 'src/nexus/management/archive_custody.py', 'src/nexus/debug/connection_flow_tracer.py', 'src/nexus/executors/base_executor.py', 'src/nexus/management/service_assets/probe-policy.disabled.json', 'src/nexus/controllers/connection_controller.py', 'src/nexus/management/container_transport.py', 'src/nexus/management/static/style.css', 'src/nexus/management/probe_socket.py', 'src/nexus/management/qualification.py', 'src/nexus/utils/vpn_populator.py', 'src/nexus/providers/README.md', 'src/nexus/utils/structured_error.py', 'src/nexus/management/service_assets/service-contract.json', 'src/nexus/management/service_assets/nexus-management.service'} == {'src/nexus/testing_cli.py', 'src/nexus/observability/runtime_logs.py', 'src/nexus/controllers/transaction_controller.py', 'src/nexus/executors/__init__.py', 'src/nexus/management/integration.py', 'src/nexus/observability/__init__.py', 'src/nexus/management/service_assets/nexus-probe.service', 'src/nexus/utils/vpn_scoring.py', 'src/nexus/wrappers/__init__.py', 'src/nexus/cli.py', 'src/nexus/debug/__init__.py', 'src/nexus/management/service_assets/nexus-probe.socket', 'src/nexus/utilities/secrets.py', 'src/nexus/utils/credentials_store.py', 'src/nexus/management/namespace_worker.py', 'src/nexus/utilities/__init__.py', 'src/nexus/utilities/logger.py', 'src/nexus/executors/transaction_executor.py', 'src/nexus/management/static/icons.svg', 'src/nexus/nexus_config.sample.json', 'src/nexus/logger.py', 'src/nexus/utils/async_tools.py', 'src/nexus/vpn_loader.py', 'src/nexus/log_compat.py', 'src/nexus/tracers/__init__.py', 'src/nexus/management/history_recovery.py', 'src/nexus/management/service_packaging.py', 'src/nexus/management/probe_custody.py', 'src/nexus/wrappers/base_wrapper.py', 'src/nexus/management/probe_supervisor.py', 'src/nexus/wrappers/https_wrapper.py', 'src/nexus/utils/vpn_registry.py', 'src/nexus/management/service_assets/nexus.sysusers', 'src/nexus/__init__.py', 'src/nexus/utilities/credentials_store.py', 'src/nexus/proxy/proxy_controller.py', 'src/nexus/controllers/base_controller.py', 'src/nexus/management/probe_service.py', 'src/nexus/utilities/profile_inventory.py', 'src/nexus/management/events.py', 'src/nexus/executors/connection_executor.py', 'src/nexus/management/static/app.js', 'src/nexus/management/static/components.css', 'src/nexus/management/static/index.html', 'src/nexus/management/__init__.py', 'src/nexus/utilities/vpn_registry.py', 'src/nexus/utilities/endpoint_selection.py', 'src/nexus/proxy/__init__.py', 'src/nexus/management/runtime_adapter.py', 'src/nexus/runtime.py', 'src/nexus/management/service_control.py', 'src/nexus/management/diagnostic_history.py', 'src/nexus/runtime_config.py', 'src/nexus/runtime_service.py', 'src/nexus/management/bootstrap.py', 'src/nexus/utils/policies.py', 'src/nexus/management/configuration.py', 'src/nexus/config.py', 'src/nexus/tracers/base_tracer.py', 'src/nexus/connection_pool.py', 'src/nexus/utils/__init__.py', 'src/nexus/tracers/connection_tracer.py', 'src/nexus/management/server.py', 'src/nexus/utilities/secret_tools.py', 'src/nexus/observability/metrics_server.py', 'src/nexus/utilities/vpn_populator.py', 'src/nexus/management/static/nexus-mark.svg', 'src/nexus/proxy/proxy_listener.py', 'src/nexus/management/diagnostics.py', 'src/nexus/wrappers/http_wrapper.py', 'src/nexus/management/archive_custody.py', 'src/nexus/debug/connection_flow_tracer.py', 'src/nexus/executors/base_executor.py', 'src/nexus/observability/prometheus.py', 'src/nexus/database/db_handler.py', 'src/nexus/management/service_assets/probe-policy.disabled.json', 'src/nexus/management/profile_library.py', 'src/nexus/controllers/connection_controller.py', 'src/nexus/management/container_transport.py', 'src/nexus/management/probe_broker.py', 'src/nexus/management/static/style.css', 'src/nexus/proxy/proxy_executor.py', 'src/nexus/management/probe_socket.py', 'src/nexus/controllers/__init__.py', 'src/nexus/management/namespace_probe.py', 'src/nexus/management/qualification.py', 'src/nexus/utils/vpn_populator.py', 'src/nexus/tracers/transaction_tracer.py', 'src/nexus/management/accounts.py', 'src/nexus/management/static/tokens.css', 'src/nexus/utils/structured_error.py', 'src/nexus/management/service_assets/service-contract.json', 'src/nexus/management/service_assets/nexus-management.service', 'src/nexus/utilities/config_tools.py'}
+  
+  Extra items in the left set:
+  'src/nexus/management/provider_setup.py'
+  'src/nexus/providers/.gitattributes'
+  'src/nexus/management/state_recreation.py'
+  'src/nexus/__pycache__/__init__.cpython-312.pyc'
+  'src/nexus/providers/library.py'
+  'src/nexus/management/admin_auth.py'
+  'src/nexus/providers/__init__.py'
+  'src/nexus/providers/index.json'
+  'src/nexus/providers/README.md'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+        'src/nexus/__init__.py',
+  +     'src/nexus/__pycache__/__init__.cpython-312.pyc',
+        'src/nexus/cli.py',
+        'src/nexus/config.py',
+        'src/nexus/connection_pool.py',
+        'src/nexus/controllers/__init__.py',
+        'src/nexus/controllers/base_controller.py',
+        'src/nexus/controllers/connection_controller.py',
+        'src/nexus/controllers/transaction_controller.py',
+        'src/nexus/database/db_handler.py',
+        'src/nexus/debug/__init__.py',
+        'src/nexus/debug/connection_flow_tracer.py',
+        'src/nexus/executors/__init__.py',
+        'src/nexus/executors/base_executor.py',
+        'src/nexus/executors/connection_executor.py',
+        'src/nexus/executors/transaction_executor.py',
+        'src/nexus/log_compat.py',
+        'src/nexus/logger.py',
+        'src/nexus/management/__init__.py',
+        'src/nexus/management/accounts.py',
+  +     'src/nexus/management/admin_auth.py',
+        'src/nexus/management/archive_custody.py',
+        'src/nexus/management/bootstrap.py',
+        'src/nexus/management/configuration.py',
+        'src/nexus/management/container_transport.py',
+        'src/nexus/management/diagnostic_history.py',
+        'src/nexus/management/diagnostics.py',
+        'src/nexus/management/events.py',
+        'src/nexus/management/history_recovery.py',
+        'src/nexus/management/integration.py',
+        'src/nexus/management/namespace_probe.py',
+        'src/nexus/management/namespace_worker.py',
+        'src/nexus/management/probe_broker.py',
+        'src/nexus/management/probe_custody.py',
+        'src/nexus/management/probe_service.py',
+        'src/nexus/management/probe_socket.py',
+        'src/nexus/management/probe_supervisor.py',
+        'src/nexus/management/profile_library.py',
+  +     'src/nexus/management/provider_setup.py',
+        'src/nexus/management/qualification.py',
+        'src/nexus/management/runtime_adapter.py',
+        'src/nexus/management/server.py',
+        'src/nexus/management/service_assets/nexus-management.service',
+        'src/nexus/management/service_assets/nexus-probe.service',
+        'src/nexus/management/service_assets/nexus-probe.socket',
+        'src/nexus/management/service_assets/nexus.sysusers',
+        'src/nexus/management/service_assets/probe-policy.disabled.json',
+        'src/nexus/management/service_assets/service-contract.json',
+        'src/nexus/management/service_control.py',
+        'src/nexus/management/service_packaging.py',
+  +     'src/nexus/management/state_recreation.py',
+        'src/nexus/management/static/app.js',
+        'src/nexus/management/static/components.css',
+        'src/nexus/management/static/icons.svg',
+        'src/nexus/management/static/index.html',
+        'src/nexus/management/static/nexus-mark.svg',
+        'src/nexus/management/static/style.css',
+        'src/nexus/management/static/tokens.css',
+        'src/nexus/nexus_config.sample.json',
+        'src/nexus/observability/__init__.py',
+        'src/nexus/observability/metrics_server.py',
+        'src/nexus/observability/prometheus.py',
+        'src/nexus/observability/runtime_logs.py',
+  +     'src/nexus/providers/.gitattributes',
+  +     'src/nexus/providers/README.md',
+  +     'src/nexus/providers/__init__.py',
+  +     'src/nexus/providers/index.json',
+  +     'src/nexus/providers/library.py',
+        'src/nexus/proxy/__init__.py',
+        'src/nexus/proxy/proxy_controller.py',
+        'src/nexus/proxy/proxy_executor.py',
+        'src/nexus/proxy/proxy_listener.py',
+        'src/nexus/runtime.py',
+        'src/nexus/runtime_config.py',
+        'src/nexus/runtime_service.py',
+        'src/nexus/testing_cli.py',
+        'src/nexus/tracers/__init__.py',
+        'src/nexus/tracers/base_tracer.py',
+        'src/nexus/tracers/connection_tracer.py',
+        'src/nexus/tracers/transaction_tracer.py',
+        'src/nexus/utilities/__init__.py',
+        'src/nexus/utilities/config_tools.py',
+        'src/nexus/utilities/credentials_store.py',
+        'src/nexus/utilities/endpoint_selection.py',
+        'src/nexus/utilities/logger.py',
+        'src/nexus/utilities/profile_inventory.py',
+        'src/nexus/utilities/secret_tools.py',
+        'src/nexus/utilities/secrets.py',
+        'src/nexus/utilities/vpn_populator.py',
+        'src/nexus/utilities/vpn_registry.py',
+        'src/nexus/utils/__init__.py',
+        'src/nexus/utils/async_tools.py',
+        'src/nexus/utils/credentials_store.py',
+        'src/nexus/utils/policies.py',
+        'src/nexus/utils/structured_error.py',
+        'src/nexus/utils/vpn_populator.py',
+        'src/nexus/utils/vpn_registry.py',
+        'src/nexus/utils/vpn_scoring.py',
+        'src/nexus/vpn_loader.py',
+        'src/nexus/wrappers/__init__.py',
+        'src/nexus/wrappers/base_wrapper.py',
+        'src/nexus/wrappers/http_wrapper.py',
+        'src/nexus/wrappers/https_wrapper.py',
+    }
+====================== 1 failed, 41 deselected in 0.08s =======================
+Offline guard blocked events: []
