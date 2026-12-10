@@ -1,0 +1,22 @@
+﻿# L41 evidence hash manifest - integration baseline post-L39 (2026-12-10)
+# Scope: all 19 evidence files in this directory. This manifest excludes itself.
+# Format: SHA-256 (lowercase hex), filename, byte count.
+8ac3e941e63e29996a734a421497e2fd6855b2a56bc20d3ab16d551283d4891e  environment-pins.txt  81 bytes
+7fab96735b2309e320ff41cfe27d20681aa928036322cfc1c5b6a10d2ee47101  f2-logr-facts-path.txt  77 bytes
+6ebd47386f9a770bf1ef6948f3e4ef547c4b03f747144595d0265f48e63dace5  full-suite-exit.txt  31 bytes
+9e4417af10394901a814c92146cbb6268e7403609dbb0241777e8b2cbf93a75b  full-suite-stdout.txt  24887 bytes
+12525fe672495806ff8bbd382374f78f44bff7a434f4eb795d7ace316e56b6e7  new-test-files-collection.txt  22907 bytes
+2e0d2ffe110812932172accb661dfbdc6b42eaf033e0a4018597b91b4ff36706  rerun-connection-executor-node-20261210.txt  1324 bytes
+1be9c1b8f630d1605efca03190263ad0afc251501bee0ed9cd46f314b66cf23c  rerun-connection-executor-node-exit.txt  12 bytes
+1fbca9eb53a17a5f64c528d3045b95fbc74dbdb0ac9ba5e4cfa15cc38c5fcc6d  rerun-connection-executor-nodeid-confirm-20261210.txt  1339 bytes
+1be9c1b8f630d1605efca03190263ad0afc251501bee0ed9cd46f314b66cf23c  rerun-connection-executor-nodeid-confirm-exit.txt  12 bytes
+ed1fd9424535abcb3006ce33588a79dbe1f1b6592d52c516b55af95a66a20238  rerun-docker-cmd-node-20261210.txt  1225 bytes
+1be9c1b8f630d1605efca03190263ad0afc251501bee0ed9cd46f314b66cf23c  rerun-docker-cmd-node-exit.txt  12 bytes
+fdc75e41ed43d4a0dfaff2d907e8a10907013f5936114adb1ec35d769b868c47  rerun-docker-cmd-nodeid-confirm-20261210.txt  1268 bytes
+1be9c1b8f630d1605efca03190263ad0afc251501bee0ed9cd46f314b66cf23c  rerun-docker-cmd-nodeid-confirm-exit.txt  12 bytes
+14efe01568bb6f5ee169947b293f015820a7259af4c5366d507db98f8e4dddcd  rerun-managed-service-control-node-20261210.txt  8069 bytes
+acacdef1a2de862a115c49b3c058a8c4a9dba4da9bcdc8d471807372c2eaabdb  rerun-managed-service-control-node-exit.txt  12 bytes
+6aaec3af29a6b7d3633f42e21c89a985c9c21188406598c016c0aaa769a202dd  rerun-preformat-node-20261210.txt  1324 bytes
+1be9c1b8f630d1605efca03190263ad0afc251501bee0ed9cd46f314b66cf23c  rerun-preformat-node-exit.txt  12 bytes
+a4da21f7476dffccb3b4e3a6e7dd64ba4627515a8a132e673d52dc681edd709d  rerun-preformat-nodeid-confirm-20261210.txt  1488 bytes
+1be9c1b8f630d1605efca03190263ad0afc251501bee0ed9cd46f314b66cf23c  rerun-preformat-nodeid-confirm-exit.txt  12 bytes
