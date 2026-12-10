@@ -64,6 +64,30 @@ runnable slices for this lane to start.
 | H16 | Provider gates G00 native authority, G12 comparative cost, G13 installed end-to-end, G15 product sufficiency, integrated G17; G16 pending exact feature readback and main-branch action | Authority-gated per provider-setup-state-v1.md |
 | H17 | U01–U08 installed-app/browser L03 cases | NOT_REPLAYABLE_AT_HEAD without an authorized running target |
 
+### 2a. Owner scope revision (2026-12-10) — re-scope under owner-authorized local testing
+
+Owner directive supersedes the standing "no deployment / no live operations"
+exclusions for the owner's own explicit requests on this machine. The running
+owner-authorized Docker preview (`nexus-preview`, `127.0.0.1:8765`, no
+credentials in image, no VPN ports) is a qualified local test target. Under
+this revision:
+
+| Item | Revised disposition |
+|------|---------------------|
+| H4 | Partially runnable: real-browser qualification against the local Docker preview is owner-authorized. Native/direct-server host qualification remains gated. |
+| H10 | Partially runnable: register cases H01/H02 (clean-host container install, lifecycle failures) are owner-authorized on this host via Docker; Q01 installed regression runnable against the preview; Q02 rendered-browser checks runnable; Q03 remains human-owner review. |
+| H14 | Runnable: image-level `docker build/run` qualification and in-container `run-runtime.sh` execution are owner-authorized on this host. Build/run has been performed as preview bring-up (HTTP 200); formal qualification record pending. Not yet an H14 closure claim. |
+| H17 | Runnable: an authorized running target now exists (preview on `127.0.0.1:8765`); U01–U08 replay is no longer NOT_REPLAYABLE_AT_HEAD. |
+| H11 | Partially runnable: D02's real log-source seam may be probed against the preview's login-free sanitized status; register closure remains orchestrator-written. |
+
+Not re-scoped (unchanged authority gates): H1 (private Kairos native method
+authority), H2/H3/H5/H6 (real remote-server topology/lifecycle/traffic/native
+server), H8/H9 (dependent ND-09 and owner-artifact browser chain), H12
+(sealed-evidence versioned re-freeze), H13 (credential rotation/history
+scrub), H15/H16 (provider permission and provider gates). The preview itself
+is not an H14 qualification claim, and no HOLD gate may be closed by
+inference from local preview evidence alone.
+
 ## 3. RUNNABLE-NOW (bounded slices, priority order)
 
 Priority rationale: author directive puts provider-settings obligations first;

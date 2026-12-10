@@ -1596,6 +1596,59 @@ README-only discovery links, not application merges.
   deliverable is the explicit blocker report (H1–H17 with named authorities)
   — condition (b) of the loop contract.
 
+## 2026-12-10: L44 landed at `ae2fb7c3`; owner scope revision re-scopes H4/H10/H11/H14/H17; five local-qualification lanes dispatched
+
+- **L44 landed at `ae2fb7c3`**
+  (`ae2fb7c345ba69417506a6c63bec2cdb3aed25ec`, post-L43 full-suite replay
+  receipt + evidence), pushed and remote-verified via `ls-remote`. Result:
+  **7 failed / 3850 passed / 8 skipped / 4 deselected, exit 1** — the 7
+  failures equal the known-HOLD set verbatim (L41's 8 minus the L43-fixed
+  node); integrator verification: manifest 7/7 re-hash clean, 0 credential
+  hits across 9 files, boundary exactly the two lane paths. The 7 remaining
+  failures stay H12-gated (sealed-evidence re-freeze authority); no HOLD gate
+  was closed or given equivalent evidence.
+- **Owner scope revision (directive, 2026-12-10):** the standing "no
+  deployment / no live operations" exclusions do not gate the owner's own
+  explicit requests on this machine. The owner-authorized Docker preview
+  (`nexus-preview`, `127.0.0.1:8765`, HTTP 200, no credentials in image —
+  dockerignore allowlist excludes `nexus_config.json` — no VPN ports,
+  hardened flags: non-root user, read-only rootfs, all caps dropped,
+  no-new-privileges) is a qualified local test target. Ledger §2a records the
+  re-scope: H4 (partial, local browser), H10 (partial — H01/H02/Q01/Q02
+  local, Q03 human-owner), H11 (partial — D02 log-source probe), H14
+  (runnable locally), H17 (running target now exists). Unchanged gates: H1,
+  H2/H3/H5/H6, H8/H9, H12, H13, H15/H16. The preview is explicitly **not**
+  an H14 closure claim and no HOLD gate closes by inference from it.
+- **Five lanes dispatched (all local-scope, disjoint write boundaries;
+  orchestrator sole committer):**
+  - **L45** (VALIDATE, `ses_da06e2db6ffediM7cGmOXhThUF`): U01–U08
+    installed-app/browser replay against the preview (H17).
+  - **L46** (VALIDATE, `ses_da06e2db6ffdOCuMCh4uIQPBMy`): container lifecycle
+    qualification — fresh-volume install, token expiry/reuse, restart state
+    persistence, occupied port, read-only rootfs (register H01/H02 cases).
+  - **L47** (VALIDATE, `ses_da06e2db5ffdtWFvEpj6kbz94c`): H14 image-level
+    qualification record + in-container `run-runtime.sh` inspection/execution
+    where safe + D02 log-source probe (H11 partial).
+  - **L48** (VALIDATE, `ses_da06e2db1ffeZCKdyy8CK70aWn`): register Q02 —
+    rendered app at 320–1920 px, 200% zoom, keyboard, accessibility against
+    the preview.
+  - **L49** (EXPLORE, `ses_da06e2db0ffecJk3p7313UtubN`): reconcile the H12
+    7-node attribution between the L44 evidence and the blocker-report draft
+    ("batch composition ×4 + inventory ×1" vs "batch composition ×5 incl.
+    `test_all_94_composed_package_members_and_mirrors_are_closed`") — memo
+    `h12-attribution-reconciliation-20261210.md`.
+  Lane count: 5 of 5 target lanes running. Lane receipts integrate as they
+  land; the blocker-report draft is reframed only after L49's reconciliation
+  and this re-scope (its "condition (b) terminal" premise no longer holds
+  while local-qualification lanes are runnable).
+- **Phase-plan position (owner question, answered 2026-12-10):** against
+  `UX-IMPLEMENTATION-PLAN-v1.md` / `UX-ACCEPTANCE-REGISTER-v1.json` (41
+  requirements): stages 00–05 fully PASS_SCOPED (29/29); stage 06 5/6
+  (L03 HOLD); stage 07 3/4 (D02 HOLD); stage 08 0/2 (H01/H02 NOT_RUN — now
+  partially runnable via L46); stage 09 0/3 (Q01–Q03 NOT_RUN — Q02 via L48,
+  Q01 installed regression next, Q03 human-owner). Register overall:
+  34 PASS_SCOPED / 2 HOLD / 5 NOT_RUN.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
