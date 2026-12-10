@@ -1,0 +1,29 @@
+SL-2 update-failure preservation contract — lane L34 boundary record
+Date: 2026-12-10 (UTC-local working session)
+Branch: feature/web-control-centre-v01
+
+HEAD at dispatch:  a494b45a095311da43a0ceb10cfe382619660db2
+HEAD at resume:    1702efa426ced44e7495190f6eae11c7081ba7d8
+HEAD at lane end:  4067e09b52dda0f3928d5cf0aa8f5d5083d67e41
+Final readback at report: d354dfe702038d3314fa091e6b62b55b7ae939e9
+(HEAD moved repeatedly during the lane due to concurrent-lane commits; nothing from this lane
+was committed. This lane's files verified present and unmodified at final readback.)
+
+Write boundary observed — this lane produced exactly:
+  tests/test_sl2_update_preservation_contract.py                    (new, untracked)
+  docs/web-control-centre/evidence/sl2-update-preservation-20261210/  (new)
+  docs/web-control-centre/sl2-update-preservation-receipt-20261210.md (new)
+
+src/nexus/management/accounts.py: NOT modified (zero source change outcome).
+nexus/management/accounts.py (mirror): NOT touched; mirror obligation not triggered.
+Both accounts.py copies byte-identical at git hash-object b46ec1e46e313ed1a59f1578e3affa3bc03a2862, matching HEAD content (git diff empty).
+
+Concurrent-lane files observed dirty and NOT touched by this lane:
+  M src/nexus/management/server.py, M nexus/management/server.py, M tests/test_management_server.py
+  ?? src|nexus/management/qualification_fence.py + tests/test_server_qualification_fence.py
+  ?? scripts/management_replay_preformat_provision.py, scripts/management_server_install_contract_check.py
+  ?? tests/test_management_replay_preformat_provision.py, tests/test_management_server_install_contract_check.py
+  ?? docs/web-control-centre/evidence/nd05-fence-20261210/, docs/web-control-centre/evidence/preformat-replay-provision-20261210/
+  ?? docs/web-control-centre/preformat-replay-provision-20261210.md
+
+No git add/commit/push/stash/checkout performed by this lane. Orchestrator is sole committer.

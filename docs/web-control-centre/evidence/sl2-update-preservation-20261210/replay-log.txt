@@ -1,0 +1,48 @@
+SL-2 update-failure preservation contract — test replay log (lane L34)
+Interpreter: J:\GitHub\nexus\.venv\Scripts\python.exe
+All runs via scripts/safe_pytest.py wrapper; never bare pytest at repo root.
+Guard line observed on EVERY run: "Packaged imports: <repo>/src/nexus; offline guard active"
+Offline guard blocked events on every run: []
+
+Run 1 — frozen oracle, FIRST execution (RED/GREEN determination), before any edit to source:
+  Command:
+    $env:PYTHONIOENCODING='utf-8'; J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin H:\nexus-wcc-v01\tests\test_sl2_update_preservation_contract.py
+  Result: 1 failed, 14 passed — EXIT_CODE=1
+  Failure: test_cas_conflict_preserves_newer_winner_bytes, AssertionError on the endpoint set.
+  Classification: ORACLE DEFECT (not a source gap).
+  Cause: the winning save by a second AccountStore sharing the same path legitimately contains
+  BOTH Region:one (written by the initial save) and Region:winner. The oracle wrongly asserted
+  the winner document contained only Region:winner. The preservation contract itself held:
+  the loser's stale save raised RevisionConflict and path.read_bytes() == winner_bytes passed.
+  Fix applied: assertion changed to entries == {"Region:one", "Region:winner"} and an explicit
+  "Region:loser" not in entries check. No oracle weakening — the byte-preservation and
+  conflict-propagation assertions are unchanged; the corrected assertion is strictly stronger.
+
+Run 2 — frozen oracle after oracle-defect fix (GREEN determination, source still untouched):
+  Same command as Run 1.
+  Result: 15 passed — EXIT_CODE=0
+  Guard line: "Packaged imports: <repo>/src/nexus; offline guard active"
+  Offline guard blocked events: []
+
+Run 3 — sibling suite tests/test_managed_credential_profiles.py (read-only, not edited):
+  $env:PYTHONIOENCODING='utf-8'; J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin H:\nexus-wcc-v01\tests\test_managed_credential_profiles.py
+  Result: 48 passed — EXIT_PROFILES=0
+  Guard line confirmed; blocked events: []
+
+Run 4 — sibling suite tests/test_management_accounts.py:
+  ... same template ... H:\nexus-wcc-v01\tests\test_management_accounts.py
+  Result: 70 passed — EXIT_ACCOUNTS=0
+  Guard line confirmed; blocked events: []
+
+Run 5 — sibling suite tests/test_management_accounts_review.py:
+  ... same template ... H:\nexus-wcc-v01\tests\test_management_accounts_review.py
+  Result: 19 passed — EXIT_REVIEW=0
+  Guard line confirmed; blocked events: []
+
+Note: every run also emitted a pytest-asyncio PytestDeprecationWarning about
+asyncio_default_fixture_loop_scope; pre-existing environment warning, unrelated to this slice,
+not suppressed and not caused by this lane.
+
+Source under test was NEVER modified during this lane: git hash-object for
+src/nexus/management/accounts.py and its mirror remained b46ec1e46e313ed1a59f1578e3affa3bc03a2862
+throughout (identical to HEAD content).

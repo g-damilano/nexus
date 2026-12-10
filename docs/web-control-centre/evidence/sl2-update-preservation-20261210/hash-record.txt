@@ -1,0 +1,12 @@
+git hash-object values captured at lane end (2026-12-10, HEAD 4067e09b52dda0f3928d5cf0aa8f5d5083d67e41):
+
+  src/nexus/management/accounts.py                b46ec1e46e313ed1a59f1578e3affa3bc03a2862  (unchanged, == HEAD)
+  nexus/management/accounts.py                    b46ec1e46e313ed1a59f1578e3affa3bc03a2862  (unchanged mirror, byte-identical)
+  tests/test_sl2_update_preservation_contract.py  7ae2ac29522ffb129b1aea64fc950da5c53d81a8  (new file, working tree)
+
+`git diff --stat -- src/nexus/management/accounts.py nexus/management/accounts.py` → empty (no source change).
+Mirror equality preserved; mirror write obligation not triggered.
+
+Fixture hygiene: all credentials in the oracle are synthetic placeholders
+("synthetic-user", SYNTHETIC CA, *.invalid); no credential literal or secret appears
+in any file produced by this lane.

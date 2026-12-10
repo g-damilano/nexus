@@ -1,0 +1,46 @@
+SL-2 contract evaluation — source verification notes (lane L34)
+
+Surface evaluated: AccountStore.save (src/nexus/management/accounts.py) over
+ConfigurationStore._transact (src/nexus/management/configuration.py).
+ProfileLibrary has no update/replace/delete path; library-side preservation is
+covered by the read-only import tests in tests/test_managed_credential_profiles.py (48 passed, unedited).
+
+Contract mechanics confirmed by full source read (no changes required):
+
+1. Mutation-on-copy: _transact deepcopies the configuration before invoking the
+   mutation (configuration.py:295-297), so any mutation error (AccountError, e.g.
+   invalid endpoint IDs at accounts.py:174, legacy-state guard at accounts.py:181)
+   never touches stored bytes.
+2. Revision gate: _check_revision (configuration.py:232) raises RevisionConflict
+   ("Configuration changed; reload before editing.") on stale expected_revision;
+   accounts.save re-raises RevisionConflict unwrapped (accounts.py:207-208).
+3. Atomic replace: _replace (configuration.py:236) writes a temp file and
+   os.replace under the store lock; OSError wraps as ConfigurationError
+   ("Unable to atomically persist configuration.") and accounts.save converts
+   non-conflict failures to AccountError("Accounts could not be saved safely.")
+   (accounts.py, save path). Temp file is unlinked in finally (264-268), so no
+   temp leftovers on failure; stored bytes remain the pre-failure winner.
+4. Rollback hygiene: the rollback token is popped immediately after every
+   successful save (accounts.py:211); _rollbacks is replaced only on success
+   (configuration.py:308), so failed saves never install a token — _rollbacks == {}
+   on all failure paths. Discarded tokens are non-replayable (rollback raises).
+5. Secrets: account credentials are encrypted (utilities/secrets.py); error
+   representations in the oracle assert no password leakage into exception text.
+6. Defaults preserved: routing inactive, live_verification "not_run"
+   (accounts.py:155), durable_provider_accounts False, empty shipped catalogue —
+   oracle pins these so silent default drift would fail the suite.
+
+Oracle coverage (15 tests, tests/test_sl2_update_preservation_contract.py):
+  - snapshot shape exactly {configuration_revision, account_revision, accounts, state, live_verification};
+    accounts entries sorted by endpoint; legacy state -> account_revision "legacy_unmanaged", accounts [].
+  - stale-revision save raises RevisionConflict, bytes unchanged, revision gate intact.
+  - CAS conflict with a concurrent newer winner: winner bytes preserved byte-for-byte,
+    loser endpoints not added, both prior entries preserved.
+  - atomic os.replace failure: AccountError, bytes preserved, no temp leftovers,
+    no rollback token installed, no secret in exception repr; subsequent save recovers.
+  - malformed-input validation errors preserve bytes.
+  - successful save discards rollback token (non-replayable), _rollbacks empty.
+
+Outcome: zero source change. The update-failure preservation contract is already
+fully implemented by the existing accounts.py/configuration.py machinery; the new
+frozen oracle freezes it. Mirror equality preserved without touching the mirror.
