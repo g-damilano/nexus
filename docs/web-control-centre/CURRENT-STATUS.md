@@ -924,6 +924,32 @@ README-only discovery links, not application merges.
   L24's ledger; L23b's diagnosis determines whether the 2 out-of-set failures
   are findings or environment artifacts; L27's map feeds the deployment
   bootstrap path (protected requirement per AGENTS.md).
+- Main-branch documentation index batch unblocked and landed (L11/L12 cluster
+  closed): main tip `6b5b49d0` (readback exact via detached worktree, since
+  removed) indexes ND-10 `4f45a28d`, ND-07 `b0d96aa4`, ND-04 `9f92b14b` and
+  the L03 requalification `b6b18a92` in the README. Documentation-only; no
+  runtime change merged to main.
+- L24 ledger landed (single file
+  `docs/web-control-centre/remaining-slice-ledger-20261209.md`, integrator
+  reviewed on both axes): DONE 17 / HOLD-BLOCKED 17 / RUNNABLE-NOW 5. Top
+  priority R2 (provider setup six-obligation oracle-first batch) ∥ R4
+  (deployment bootstrap pure-source extension, scoped by L27's map) → R1
+  (Settings integration, gated on L19's server.py ownership) → R3 (protected
+  HTTP integration test scope); R5 conditional on L23b diagnosis.
+- L27 deployment-bootstrap obligations map landed (single file
+  `docs/web-control-centre/deployment-bootstrap-obligations-map-20261209.md`,
+  integrator reviewed on both axes): ND-01–09 counts LANDED-source 3 (ND-01,
+  ND-04, ND-08) / FIXTURE-ONLY 5 (ND-02, 03, 05, 06, 07) / DEFERRED 1
+  (ND-09) / MISSING 0; every row keeps its live-qualification HOLD. Minimum
+  repo-local gap = one composed install→first-access→browser→service journey
+  projection; slices S2 (journey projection) > S1 (release build-context
+  audit) > S3 (server-install contract check) > S4 (legacy-path separation).
+- Next-wave dispatch (five lanes running): L28 = R2 provider-setup scoped
+  obligation batch (oracle-first BUILD; owns `src/nexus/management/
+  provider_setup.py` + mirror + new oracle tests + evidence dir; must not touch
+  server.py — L19 owns it). L29 = S2 bootstrap journey projection (BUILD; owns
+  `scripts/management_bootstrap_journey.py` + oracle tests + receipt;
+  scripts/ only, no mirror obligation). L19, L23b, L26 continue.
 
 ## Evidence
 
