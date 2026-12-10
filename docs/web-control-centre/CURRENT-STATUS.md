@@ -1297,6 +1297,40 @@ README-only discovery links, not application merges.
 - **S4 stays held until S1–S3 land** (S3/L33 still in flight).
 - Five lanes running: L33, L36, L37, L38, L39.
 
+## 2026-12-10: L33 server-install contract check landed; S4 gate cleared, dispatched as L40
+
+- **L33 landed at `a6009c08`** (S3 server-install contract check). Static
+  checker cross-checking `scripts/server-install-v1/` against
+  `service-contract.json` and the packaging layout; imports limited to
+  `json`/`re`/`pathlib`, banned-substring grep zero matches. Integrator
+  verification: all 7 blob hashes match the lane report exactly
+  (`1eded156…` checker, `ac8198a6…` oracle); fresh replay on the new head —
+  oracle **8 passed EXITCODE=0**, siblings (`test_linux_server_package.py` 28,
+  `test_management_packaging.py` 3, `test_service_packaging_review.py` 7,
+  `test_service_packaging.py` 30) **68 passed EXITCODE=0**; guard active and
+  empty every run; receipt read in full (honest RED via move-aside, oracle
+  never weakened, two checker-side spelling bugs fixed checker-only);
+  findings: 0 violations / 0 unknowns / 11/11 checks satisfied; credential
+  scan hit only an evidence-cited token *path* string, no literal. Seven
+  lane-owned paths committed; pushed `aa88638a..a6009c08`; remote head + both
+  code blob readbacks exact. **ND-06 stays HOLD** — fixture evidence is not
+  equivalent to the live native-server gate; container proof script not run
+  (out of static-lane scope, recorded with reason). `scripts/` carries no
+  mirror obligation; no `src/nexus` touched.
+- **S4 gate cleared**: S1 (`1702efa4`), S2 and S3 (`a6009c08`) have all
+  landed, satisfying the deployment map's "source only if S1–S3 land first".
+  Refill dispatch (lane L40) — **S4 legacy-path separation declaration
+  (service stage)**: fixture-verifiable declaration that ordinary journey
+  service start uses the management entrypoint only, with `run-runtime.sh` /
+  `start_docker.sh` confined to legacy expert paths and the fixed credential
+  key excluded from any packaging path. Owns a new declaration module +
+  new oracle `tests/test_deployment_bootstrap_legacy_path_separation.py` +
+  evidence dir + receipt. Read-only on the landed S1–S3 modules and on
+  L39's in-flight producer files; structural parsing of the legacy scripts
+  only — no bash execution (L20 residual stays HOLD), no modification, no
+  credential literal reproduced (the fixed key stays unrepeated).
+- Four lanes running: L36, L37, L38, L39; plus L40 dispatched = five.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
