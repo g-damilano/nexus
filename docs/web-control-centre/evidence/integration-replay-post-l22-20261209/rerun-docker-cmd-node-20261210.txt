@@ -1,0 +1,40 @@
+﻿python.exe : J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:86
++ ... tf-8'; $o = & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_dockerfile_default_cmd_starts_management_application __________
+
+    def test_dockerfile_default_cmd_starts_management_application() -> None:
+        """The image default must start the management application, not pytest.
+    
+        docker/entrypoint.sh execs "$@" inside the venv, so the CMD argument list must be
+        a console script from pyproject [project.scripts]. nexus-management binds loopback
+        8765 and works in this root image; the --container-gateway relay is rejected here
+        because container_transport.require_container() requires a non-root Linux container,
+        so that variant stays with the dedicated non-root management.Dockerfile.
+        """
+        lines = _dockerfile_text().splitlines()
+        cmd_args = _exec_form(lines, "CMD")
+>       assert cmd_args != '"pytest", "-q"', "image default must not be pytest (spec gap 1)"
+E       AssertionError: image default must not be pytest (spec gap 1)
+E       assert '"pytest", "-q"' != '"pytest", "-q"'
+
+H:\nexus-fullsuite-wt\tests\test_docker_source_gaps.py:59: AssertionError
+=========================== short test summary info ===========================
+FAILED H:\nexus-fullsuite-wt\tests\test_docker_source_gaps.py::test_dockerfile_default_cmd_starts_management_application
+1 failed in 0.14s
+Offline guard blocked events: []
+EXITCODE=1

@@ -968,6 +968,67 @@ README-only discovery links, not application merges.
   `.dockerignore`; no lane overlap with L29's journey module or L19's fence).
   Five lanes running: L19, L23b, L28, L29, L30.
 
+## 2026-12-10: L23b reviewed and landing; five-lane lineup restored
+
+- L23b full-suite replay receipt reviewed by the integrator on both axes and
+  landing as a single lane-owned commit: receipt
+  [full-suite-replay-post-l22-20261209.md](full-suite-replay-post-l22-20261209.md)
+  plus the 5-file evidence dir
+  `evidence/integration-replay-post-l22-20261209/` (sealed at commit; never
+  edited in place afterwards). All five SHA-256 values and byte lengths were
+  recomputed by the integrator and match the receipt's own §2 table exactly
+  (`full-suite-exit.txt` `D487C7F2…`, `full-suite-stdout.txt` `CE79DF89…`,
+  `rerun-docker-cmd-node-20261210.txt` `F204944F…`,
+  `rerun-preformat-node-20261210.txt` `D9B97895…`,
+  `rerun-preformat-node-realloguru-20261210.txt` `FDC08B4D…`). Authorship
+  remains single-agent verification; no independent review is claimed.
+- Verdict (from the receipt, replayed not remembered): pin `896b1c0c`,
+  `EXITCODE=1`, `9 failed / 3604 passed / 8 skipped / 4 deselected`. Set
+  arithmetic CONFIRMED: the 7 in-set failures are exactly the L17 predicted
+  AMBIGUOUS drift set — the 8→7 drop held for the drift set (the
+  container-gateway node was refreshed by `87c2f2e0`); the prior status note
+  "predicted drop to 7 did NOT hold" is reconciled — total stayed 9 because two
+  out-of-set nodes joined/remain. The 7 remain AMBIGUOUS per the L17 sealed-
+  evidence re-pin hold; this receipt alters nothing there.
+- The 2 out-of-set failures are FINDINGS with diagnosed earliest causes:
+  1. **Docker CMD** (`test_docker_source_gaps.py:59`): genuine spec gap —
+     `2d8fcadc` added the frozen-oracle test but never committed
+     `CMD ["nexus-management"]`; integrator independently reconfirmed
+     `docker/Dockerfile.debian` still reads `CMD ["pytest", "-q"]` at the
+     current feature HEAD. BUILD-side follow-up (F1 below).
+  2. **Preformat** (`test_independent_preformat.py`): two-layer environment
+     dependency — real loguru import (`loguru._datetime` via the
+     `-p zt_real_loguru` campaign plugin) plus the `LOGR_FACTS` env var. The
+     faithful re-run (plugin + env) reproduces the captured call-phase
+     `KeyError` exactly; the no-plugin control fails at collection (exit 4).
+     Neither layer is pin drift or harness regression; the L17 memo's
+     "harness-gated" exclusion reason is corrected by the receipt's erratum
+     (F3 below).
+- R5 follow-up classification, all scopable as bounded slices in the next wave:
+  - **F1 (BUILD):** Dockerfile CMD fix `CMD ["nexus-management"]` + its own
+    receipt (Dockerfile currently unowned by any running lane), or explicit
+    re-scope of spec gap 1.
+  - **F2 (VALIDATE/environment):** deterministic replay for the preformat node
+    — canonical `LOGR_FACTS` provisioning + pinned `-p zt_real_loguru`
+    invocation recorded in the replay-environment spec, or gate/skip on the
+    missing variable.
+  - **F3 (docs):** L17 memo erratum — correct the preformat exclusion reason
+    to the two-layer dependency.
+- L30 dispatch re-confirmed as an actual spawn (slot restored): S1 release
+  build-context audit, oracle-first, owns `scripts/management_release_context_audit.py`
+  + one new oracle test file + evidence dir + receipt; read-only on
+  `docker/Dockerfile.debian` and `.dockerignore`; no overlap with L29/L19/L28.
+  Five lanes now running: L19, L28, L29, L30 (this dispatch) — L23b slot
+  retires on this landing commit.
+- Skill-repo ingestion note: the four goal-mandated public skill repos
+  (mattpocock/skills, multica-ai/andrej-karpathy-skills, DietrichGebert/ponytail,
+  Leonxlnx/taste-skill) were re-fetched via raw.githubusercontent.com READMEs
+  this increment; content is consistent with the already-landed L25
+  application disposition (`fca0ff9b`,
+  [skill-application-disposition-20261209.md](skill-application-disposition-20261209.md)).
+  They remain directional references only — no method certification or
+  acceptance by inference; the pinned Kairos v0.3 methodology outranks them.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

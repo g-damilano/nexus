@@ -1,0 +1,83 @@
+﻿python.exe : J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:86
++ ... tf-8'; $o = & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_foreign_exception_no_additional_format_callbacks ____________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x0000020AEB091DC0>
+
+    def test_foreign_exception_no_additional_format_callbacks(capsys):
+        from nexus.utilities.logger import _logger, get_logger
+    
+        facade = get_logger("IndependentForeign")
+        counts = {"str": 0, "repr": 0}
+        private_value = uuid4().hex
+    
+        class InstrumentedError(Exception):
+            def __str__(self):
+                counts["str"] += 1
+                return private_value
+    
+            def __repr__(self):
+                counts["repr"] += 1
+                return private_value
+    
+        error = InstrumentedError()
+        source = RuntimeLogSource()
+        _logger.complete()
+        capsys.readouterr()
+    
+        def emit():
+            counts.update(str=0, repr=0)
+            facade.error("Foreign synthetic event", exception=error)
+            _logger.complete()
+            captured = capsys.readouterr()
+            return {**counts, "stderr_nonempty": bool(captured.err)}
+    
+        baseline = emit()
+        source.attach(_logger)
+        try:
+            attached = emit()
+            snapshot = source.snapshot()
+            facts = {
+                "baseline": baseline,
+                "attached": attached,
+                "additional_str": attached["str"] - baseline["str"],
+                "additional_repr": attached["repr"] - baseline["repr"],
+                "rows": len(snapshot["rows"]),
+                "ignored": snapshot["ignored"],
+                "observer_failures": snapshot["observer_failures"],
+                "phase": "real_foreign_record_handler_preformat",
+            }
+>           Path(os.environ["LOGR_FACTS"]).write_text(json.dumps(facts, indent=2))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+H:\nexus-fullsuite-wt\tests\test_independent_preformat.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = environ({'AGENT': '1', 'AI_AGENT': 'opencode', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'APPDATA': 'C:\\Users\\giaco\\App...ST_CURRENT_TEST': 'tests/test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks (call)'})
+key = 'LOGR_FACTS'
+
+>   ???
+E   KeyError: 'LOGR_FACTS'
+
+<frozen os>:714: KeyError
+=========================== short test summary info ===========================
+FAILED H:\nexus-fullsuite-wt\tests\test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks
+1 failed in 0.12s
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result
+EXITCODE=1
