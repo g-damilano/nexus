@@ -1649,6 +1649,31 @@ README-only discovery links, not application merges.
   Q01 installed regression next, Q03 human-owner). Register overall:
   34 PASS_SCOPED / 2 HOLD / 5 NOT_RUN.
 
+## 2026-12-10: L49 landed at `a8b2d9a5`; H12 attribution reconciled — the blocker draft's counts were correct, the defect is axis ambiguity
+
+- **L49 landed at `a8b2d9a5`** (`a8b2d9a547c7cb396a874a36d60902f779891d1e`,
+  `h12-attribution-reconciliation-20261210.md`), pushed and remote-verified.
+  Integrator verification: boundary exactly the one memo file (git status
+  before commit showed only it); spot-checked verbatim against
+  `full-suite-stdout.txt` lines 237–245 (7 FAILED lines + summary + guard)
+  and `tests/test_management_batch_composition.py` line 62 (test name).
+- **Finding:** both wordings in circulation count the same 7 known-HOLD nodes
+  on different axes — group axis "A02 projection ×2, batch parent/merged ×4,
+  94-file inventory ×1" (blocker draft line 62, sealed L17 memo Groups 1–3)
+  vs file axis "`test_management_a02_projection.py` ×2,
+  `test_management_batch_composition.py` ×5" (the inventory test physically
+  lives in the batch file). 2+4+1 = 2+5 = 7. No contradiction; the defect is
+  that neither wording stated its axis. §4 of the memo carries the
+  paste-ready disambiguated H12 wording for the reframe.
+- **Side-note recorded, sealed record untouched:** the sealed L17 memo
+  (`pin-drift-disposition-20261209.md` line 66) names node #7 as
+  `test_all_94_composed_package_members_and_are_closed`, omitting "mirrors".
+  Not edited; slip noted in the L49 memo only.
+- **Sequencing:** blocker-report reframe remains behind L45–L48 (its
+  "condition (b) terminal / no runnable work" premise fails while those
+  local-qualification lanes are in flight); reframe uses memo §4 wording.
+  Lane count after L49's landing: 4 of 5 still running (L45, L46, L47, L48).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
