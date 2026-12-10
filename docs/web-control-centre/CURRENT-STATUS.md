@@ -871,13 +871,59 @@ README-only discovery links, not application merges.
   additions at the next lane dispatches. Environment note booked: `node` is
   absent from this workspace shell (matters only if the PROSPECTIVE gate
   pattern is ever activated).
-- In flight: L11 (L03 requalification), L19 (ND-05 qualification fence),
-  L23 (VALIDATE, full-suite replay at `896b1c0c` in isolated worktree
-  `H:\nexus-fullsuite-wt` — expected outcome: failures drop 9→7 AMBIGUOUS
-  content-pin drift; exit-code fidelity end-to-end check; owns
-  full-suite-replay-post-l22-20261209.md + its evidence dir), L24 (EXPLORE,
-  remaining-slice ledger over all DEVELOPMENT-UNITS — LANDED / IN-FLIGHT /
-  RUNNABLE-NOW / AUTHORITY-HOLD; owns remaining-slice-ledger-20261209.md).
+## 2026-12-09/10: L11 L03 requalification landed; full-suite replay ran; five-lane lineup post-cancellation
+
+- L11 landed `b6b18a92` (remote-exact, readback verified): the L03
+  requalification receipt
+  [ux-l03-requalification-20261209.md](ux-l03-requalification-20261209.md)
+  plus its 11-file evidence dir under
+  `evidence/ux-remediation/stage06/l03-requalification-20261209/` (pins
+  spot-verified by orchestrator). Register `execution_history` refreshed at
+  the stage06 entry (JSON revalidated after edit). Disposition: HOLD with
+  refreshed pins — current HEAD UI bytes pinned (origin `f5eca930`, ancestors
+  of HEAD; L03-era owner `24f271ea` not an ancestor of HEAD); automated
+  batch-import replay at pinned HEAD `101638e6` yielded 5 failed / 170
+  passed, failures byte-identical across 5 runs and classified as pre-existing
+  stale pins in `test_management_batch_composition.py` (finding, not
+  regression); U01–U08 are installed-app/browser cases NOT_REPLAYABLE_AT_HEAD
+  without an authorized running target. Entry remains HOLD; browser /
+  installed-app requalification requires separate authorization. No claim of
+  equivalent evidence for the HOLD gate.
+- L23 full-suite replay at `896b1c0c` (isolated worktree `H:\nexus-fullsuite-wt`)
+  completed: EXITCODE=1, wall 95.54s, 9 failed / 3604 passed. The predicted
+  drop to 7 did NOT hold. 7 failures are the known L17 Groups 1–3 AMBIGUOUS
+  content-pin drift set; 2 failures are OUT-OF-SET (`test_docker_source_gaps`,
+  `test_independent_preformat`) — any out-of-set failure is a finding
+  requiring earliest-cause diagnosis. Exit-code fidelity confirmed: harness is
+  the L22-fixed `scripts/safe_pytest.py` (exit code reflects pytest result;
+  cleanup message is best-effort only). Evidence captured under
+  `evidence/integration-replay-post-l22-20261209/` — sealed, not edited in
+  place. L16 baseline-equality CONFIRMED; L18 mirror equality confirmed
+  (102/102 files, 0 mismatches).
+- Post-cancellation reconciliation complete: five fresh lanes dispatched with
+  disjoint write boundaries, orchestrator sole committer:
+  - **L23b** (VALIDATE): full-suite replay receipt + diagnosis of the 2
+    out-of-set failures; owns
+    `docs/web-control-centre/full-suite-replay-post-l22-20261209.md` +
+    a new evidence dir (no in-place edits).
+  - **L19** (BUILD, oracle-first): ND-05 qualification fence wiring; owns
+    `src/nexus/management/qualification_fence.py`,
+    `src/nexus/management/server.py`, mirror copies,
+    `tests/test_server_qualification_fence.py`,
+    `tests/test_management_server.py` (only if strictly required), evidence
+    dir `nd05-fence-20261210`.
+  - **L24** (EXPLORE): remaining-slice ledger over all DEVELOPMENT-UNITS
+    (LANDED / IN-FLIGHT / RUNNABLE-NOW / AUTHORITY-HOLD); owns
+    `docs/web-control-centre/remaining-slice-ledger-20261209.md`.
+  - **L26** (EXPLORE): provider-settings obligations map; owns
+    `docs/web-control-centre/provider-settings-obligations-map-20261209.md`.
+  - **L27** (EXPLORE): deployment bootstrap obligations map (ND-01–09); owns
+    `docs/web-control-centre/deployment-bootstrap-obligations-map-20261209.md`.
+- L11's lane slot retired: its artifacts are orchestrator-integration work
+  (landed above), not re-dispatch. Next-wave slice selection is driven by
+  L24's ledger; L23b's diagnosis determines whether the 2 out-of-set failures
+  are findings or environment artifacts; L27's map feeds the deployment
+  bootstrap path (protected requirement per AGENTS.md).
 
 ## Evidence
 
