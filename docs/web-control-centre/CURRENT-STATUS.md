@@ -1674,6 +1674,23 @@ README-only discovery links, not application merges.
   local-qualification lanes are in flight); reframe uses memo §4 wording.
   Lane count after L49's landing: 4 of 5 still running (L45, L46, L47, L48).
 
+## 2026-12-10: lane L50 dispatched (Q01 installed-regression readiness) — lane count 5 of 5
+
+- **Refill:** with only L45–L48 in flight after L49's landing, the 5-lane
+  target was refilled with a legitimately scoped lane — no fabricated work.
+  **L50** (EXPLORE, `ses_da036f5e8ffeU1cFzux2wVuyhW`): Q01 readiness memo
+  for register stage 09 — exact test-population definition (frozen full +
+  installed regression), integrator harness plan, preflight against
+  L45–L48 outcomes per `APPROACH-VALIDATION-20261204.md`, and a proposed
+  write boundary + receipt layout for the future Q01 execution lane.
+  Write boundary: the single memo file
+  `docs/web-control-centre/q01-installed-regression-readiness-20261210.md`
+  only; read-only HTTP GET to the preview permitted for target health; no
+  container/volume writes; no PASS/HOLD closure claims.
+- **Lane count: 5 of 5** (L45, L46, L47, L48, L50). Blocker-report reframe
+  remains sequenced behind lane results, using memo §4 wording. No lane
+  results had landed at this fold; the preview target remained healthy.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
