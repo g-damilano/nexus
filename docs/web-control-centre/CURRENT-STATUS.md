@@ -1073,6 +1073,68 @@ README-only discovery links, not application merges.
   They remain directional references only — no method certification or
   acceptance by inference; the pinned Kairos v0.3 methodology outranks them.
 
+## 2026-12-10: L28 (R2) and L32 (F3) landed; refill lanes L33 (S3) and L34 (SL-2) dispatched
+
+- **L28 landed at `9eae1371`** (R2 provider-setup six-obligation oracle).
+  Integrator verification, both axes: (1) lane report — oracle-first RED→GREEN
+  on `tests/test_provider_setup_obligations.py` (23 nodes): initial RED run
+  3 failed / 20 passed; all three RED failures classified as oracle defects
+  (clock arithmetic; wrong expected phase `sample_required` vs
+  `credentials_required`; obligation-5 over-specification), fixed in-test only;
+  the obligation-5 judgment call is recorded in the evidence dir's
+  `failure-classification.md` — the administrative `cancel_owner` sweep erases
+  completed setups (the targeted `cancel()` is fenced; no gate or frozen test
+  requires sparing completed setups), classified as over-specification, not a
+  source gap; (2) independent integrator replay — combined run of the oracle
+  file plus the 95 sibling provider-setup nodes: **118 passed, EXITCODE=0**;
+  oracle alone: **23 passed, EXITCODE=0**; guard line clean (`Packaged
+  imports: <repo>/src/nexus; offline guard active`). All six provider-setup
+  obligations (provider-setup-state-v1.md lines 156–163) are satisfied by
+  existing source; zero production changes — mirror obligation not triggered;
+  mirror `provider_setup.py` blob `8af80116…` identical on both copies per the
+  landed `mirror-hashes.txt`. Remote blob readback verified: test blob
+  `8e5673ca…`, receipt blob `6b7d9e49…`. R1 gating updated: R2 semantics now
+  exist, so R1 (Settings integration) is gated only on L19 landing.
+- **L32 landed at `75439153`** (F3 L17 memo erratum, docs-only). Integrator
+  verification, both axes: (1) diff is purely additive (+56/-0) on
+  `pin-drift-disposition-20261209.md` — a bracketed pointer paragraph after the
+  exclusion passage (original lines 17–19 byte-preserved) plus an appended
+  `## Erratum (2026-12-10, F3 per L23b)` section correcting the preformat
+  exclusion reason to the two-layer dependency (① `-p zt_real_loguru` plugin
+  import; ② `LOGR_FACTS` env var); neither layer is pin drift or harness
+  regression; all eight L17 rulings stand; (2) new receipt
+  `l17-memo-erratum-receipt-20261210.md` (blob `589d9336…`) custody-consistent.
+  Remote blob readback verified: memo `3544690e…`, receipt `589d9336…`.
+  F3 status: closed. With L31's landing, F1 fixed and F3 closed; F2
+  (deterministic preformat replay provisioning) remains an open candidate.
+- Refill dispatch (lane L33) — **S3 server-install contract check** per the
+  L27 map §3 priority (S2 and S1 already in flight as L29/L30; S3 next; S4
+  held until S1–S3 land): static/idempotence contract check of the
+  `scripts/server-install-v1/` maintainer scripts against
+  `service_assets/service-contract.json` declarations, fixture host state,
+  supporting ND-06 without resolving any live gate. Owns:
+  `scripts/management_server_install_contract_check.py`, one new frozen oracle
+  test file, evidence dir `server-install-contract-20261210/`, receipt.
+  Read-only on `scripts/server-install-v1/` and
+  `src/nexus/management/service_assets/` (mirror-inclusive; no writes). No
+  src change expected — mirror obligation not triggered. No overlap with
+  L19/L29/L30 in-flight paths.
+- Refill dispatch (lane L34) — **SL-2 update-failure preservation contract**
+  per the L26 map §4 (closes part of O-DEP-6/7; update safety is a protected
+  invariant): define and test the "preserve last good version / other
+  providers / credentials / exact endpoint selections; no silent widening"
+  contract at the account/library boundary using the existing CAS and
+  no-overwrite guards. Owns: `src/nexus/management/accounts.py` preservation
+  logic + `tests/test_managed_credential_profiles.py` / one new scoped oracle
+  test + receipt. **Mirror obligation triggered**: `nexus/management/accounts.py`
+  must stay byte-identical with `git hash-object` verification. No live update
+  execution; fixtures only for the contract, not equivalent evidence for held
+  PIA/private-dataset items (H-1/H-6/H-7 stand). Independently closable per
+  the map — not gated on L19; disjoint from all in-flight lanes. SL-3 not
+  chosen this slot: its boundary (`static/app.js`) rides the gated UI chain
+  and R1 remains gated on L19.
+- Five lanes running: L19, L29, L30, L33, L34.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
