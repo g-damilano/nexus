@@ -11,6 +11,7 @@ import pytest
 from yarl import URL
 
 from nexus.management.bootstrap import BootstrapError, prepare_state
+from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import COOKIE, SESSION_HEADER, create_app
 
 
@@ -27,6 +28,7 @@ class LocalRequests:
             "Origin": "http://127.0.0.1:8765",
             "Content-Type": "application/json",
             "X-Nexus-CSRF": self.csrf,
+            ATTESTATION_HEADER: FENCE_CONTRACT,  # ND-05 routing-scope attestation.
         }
         if self.cookie:
             values[SESSION_HEADER] = self.cookie

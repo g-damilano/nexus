@@ -8,6 +8,7 @@ from aiohttp.test_utils import make_mocked_request
 import pytest
 
 from nexus.management.bootstrap import prepare_state
+from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import (
     MAX_PROFILE_BASE64, MAX_PROFILE_BYTES, MAX_PROFILE_REQUEST,
     SESSION_HEADER, create_app,
@@ -41,6 +42,7 @@ class Requests:
             "Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765",
             "Content-Type": "application/json", SESSION_HEADER: self.session,
             "X-Nexus-CSRF": self.csrf,
+            ATTESTATION_HEADER: FENCE_CONTRACT,  # ND-05 routing-scope attestation.
         }
         values.update(headers or {})
         if raw is None:

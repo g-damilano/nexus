@@ -1,0 +1,184 @@
+HEAD: fbb0f5c7415bc6498f26bb9ee338aec915655cc8
+AFTER-STATE REPLAY 2026-12-10T07:02:46.5847807+01:00
+=== tests/test_management_service_control_http.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 75%]
+........................                                                 [100%]
+============================== warnings summary ===============================
+tests/test_management_service_control_http.py::test_exact_arguments_and_response_projection[plan-start]
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+96 passed, 1 warning in 4.46s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_events_http.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+................................................                         [100%]
+============================== warnings summary ===============================
+tests/test_management_events_http.py::test_real_create_edit_rejected_conflict_profile_and_secret_canaries
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+48 passed, 1 warning in 2.50s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_events_config_failure.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+......................                                                   [100%]
+============================== warnings summary ===============================
+tests/test_management_events_config_failure.py::test_unfiltered_retained_evidence_survives_config_fault_without_actions_or_writes[1-missing-/api/events]
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 1 warning in 1.60s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_profile_batch.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 71%]
+.............................                                            [100%]
+============================== warnings summary ===============================
+tests/test_management_profile_batch.py::test_mixed_same_target_retention_optin_and_unrelated_state
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+101 passed, 1 warning in 5.94s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_profile_upload.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+...........................................                              [100%]
+============================== warnings summary ===============================
+tests/test_management_profile_upload.py::test_maximum_profile_and_other_routes_still_bounded
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 1 warning in 2.48s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_security_review.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+..............................                                           [100%]
+============================== warnings summary ===============================
+tests/test_management_security_review.py::test_duplicate_membership_is_rejected_without_persisting_last_value
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 1 warning in 1.51s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_state_recreation.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+.....................................                                    [100%]
+============================== warnings summary ===============================
+tests/test_state_recreation.py::test_recreated_state_authentication_and_accounts
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 1 warning in 2.38s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_accounts_integration.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+.                                                                        [100%]
+============================== warnings summary ===============================
+tests/test_management_accounts_integration.py::test_saved_accounts_require_explicit_binding_and_rotation_preserves_retained_stop
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.55s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_credential_onboarding_http.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+...........................                                              [100%]
+============================== warnings summary ===============================
+tests/test_management_credential_onboarding_http.py::test_old_hold_optin_account_configuration_exact_service_and_blocked_start
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 1 warning in 1.67s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_credential_qualification_integration.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+.                                                                        [100%]
+============================== warnings summary ===============================
+tests/test_credential_qualification_integration.py::test_onboarding_acquisition_cleanup_and_input_invalidation
+  H:\nexus-wcc-v01\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.63s
+Offline guard blocked events: []
+EXIT_CODE: 0
+=== tests/test_management_conflict_workspace.py ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+................................                                         [100%]
+32 passed in 0.80s
+Offline guard blocked events: []
+EXIT_CODE: 0

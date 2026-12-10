@@ -2,6 +2,7 @@
 import json
 import pytest
 from nexus.management.configuration import ConfigurationStore, RevisionConflict
+from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from scripts.management_conflict_workspace_browser import strict_proof, legacy_body_projection
 
 
@@ -285,7 +286,8 @@ def test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401(tmp_path):
         app = create_app(state)
     app.freeze()
     client = Browser(app)
-    headers = {"X-Nexus-Configuration-Protocol": "incarnation-v1"}
+    headers = {"X-Nexus-Configuration-Protocol": "incarnation-v1",
+               ATTESTATION_HEADER: FENCE_CONTRACT}  # ND-05 routing-scope attestation.
     async def scenario():
         await client.login(state)
         default = json.loads((await client.request("GET", "/api/configuration")).text)
@@ -323,7 +325,8 @@ def test_versioned_HTTP_proof_enforced_legacy_exact_and_restart401(tmp_path):
         assert token(store) == original
         # Deliberate legacy expert call remains the old shape and old contract.
         missing.update(expected_revision=store.snapshot()["revision"], port=8003)
-        response = await client.request("PUT", "/api/services", missing)
+        response = await client.request("PUT", "/api/services", missing,
+            headers={ATTESTATION_HEADER: FENCE_CONTRACT})
         assert response.status == 200 and json.loads(response.text) == store.snapshot()
         assert "identity_protocol" not in json.loads(response.text)
         restarted = create_app(state)

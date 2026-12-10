@@ -1,0 +1,28 @@
+﻿HASH RECORD (AUTHORITATIVE) - git hash-object, working tree, at seal time
+HEAD: fbb0f5c7415bc6498f26bb9ee338aec915655cc8  (branch feature/web-control-centre-v01)
+Supersedes hash-record.txt, which contained two truncated/incorrect hash lines
+(credential_onboarding and conflict_workspace) and two garbled placeholder entries;
+hash-record.txt is retained untouched per the no-in-place-edit rule for sealed artifacts.
+
+=== In-scope test population (11 files) ===
+b47f112fa83e06f2dee4d4ddc0b3b1b77bfa92fd  tests/test_management_service_control_http.py
+eed732ff36169d1896eb4bd1517170b0e56f3ffc  tests/test_management_events_http.py
+6dc0b2e7916ba8857b8a4e8140ea7eb9dbc2241a  tests/test_management_events_config_failure.py
+fd6e2ee8514911e87e0a6a9b9b803ddd6f8a8e97  tests/test_management_profile_batch.py
+3bfa76ac5439fb6f6c5b8f17501937f158383b1c  tests/test_management_profile_upload.py
+093c346ec5119959b274b77b945a5890aed8de77  tests/test_management_security_review.py
+708d1bb3965d4f332b3f215913b7a8faf8e2a4f0  tests/test_state_recreation.py
+0b1bec8c8350e5797749dc974464fa52cd13cb01  tests/test_management_accounts_integration.py
+010f6b65e81db14edfc620fa29993df1eb33f437  tests/test_management_credential_onboarding_http.py
+6969cdc16dd9a26f611cebaae95acfd5489f8780  tests/test_credential_qualification_integration.py
+a29f72477c78575d89980189d619bd9123866676  tests/test_management_conflict_workspace.py
+
+=== Untouched oracle sources / harness (verified unmodified by this lane) ===
+1e4e50e90fb2945cd67e35d8cd490a18174243de  src/nexus/management/qualification_fence.py  (working-tree vs HEAD status:)
+  status: clean
+dbce382ad769fb62eca143facdd841704f7a0452  scripts/safe_pytest.py  (working-tree vs HEAD status:)
+  status: clean
+4e758e4612a7ea711809346023ac752480efdb43  tests/test_server_qualification_fence.py  (working-tree vs HEAD status:)
+  status: clean
+4f0bb452bbc94592a6769cbc4335a1d8c598a959  tests/test_management_server.py  (working-tree vs HEAD status:)
+  status: clean

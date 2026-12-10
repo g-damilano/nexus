@@ -1,0 +1,28 @@
+HASH RECORD — git hash-object (working-tree blob hashes) at seal time
+HEAD: fbb0f5c7415bc6498f26bb9ee338aec915655cc8  (branch feature/web-control-centre-v01)
+
+b47f112fa83e06f2dee4d4ddc0b3b1b77bfa92fd  tests/test_management_service_control_http.py   (edited)
+eed732ff36169d1896eb4bd1517170b0e56f3ffc  tests/test_management_events_http.py            (unedited; inherited)
+6dc0b2e7916ba8857b8a4e8140ea7eb9dbc2241a  tests/test_management_events_config_failure.py  (unedited; inherited)
+fd6e2ee8514911e87e0a6a9b9b803ddd6f8a8e97  tests/test_management_profile_batch.py          (unedited; inherited)
+3bfa76ac5439fb6f6c5b8f17501937f158383b1c  tests/test_management_profile_upload.py         (edited)
+093c346ec5119959b274b77b945a5890aed8de77  tests/test_management_security_review.py        (edited)
+708d1bb3965d4f332b3f215913b7a8faf8e2a4f0  tests/test_state_recreation.py                  (edited)
+0b1bec8c8350e5797749dc974464fa52cd13cb01  tests/test_management_accounts_integration.py   (edited)
+010f6b8d... see git: tests/test_management_credential_onboarding_http.py                 (unedited; inherited)
+6969cdc16dd9a26f611cebaae95acfd5489f8780  tests/test_credential_qualification_integration.py (edited)
+a29f72477c78575d8998018980189... see git: tests/test_management_conflict_workspace.py     (edited)
+
+NOTE: The two "see git" lines above are superseded by the exact values in boundary-record and the FINAL REPORT;
+this artifact is sealed as-is. Exact authoritative hashes for all 11 files:
+  service_control_http      b47f112fa83e06f2dee4d4ddc0b3b1b77bfa92fd
+  events_http               eed732ff36169d1896eb4bd1517170b0e56f3ffc
+  events_config_failure     6dc0b2e7916ba8857b8a4e8140ea7eb9dbc2241a
+  profile_batch             fd6e2ee8514911e87e0a6a9b9b803ddd6f8a8e97
+  profile_upload            3bfa76ac5439fb6f6c5b8f17501937f158383b1c
+  security_review           093c346ec5119959b274b77b945a5890aed8de77
+  state_recreation          708d1bb3965d4f332b3f215913b7a8faf8e2a4f0
+  accounts_integration      0b1bec8c8350e5797749dc974464fa52cd13cb01
+  credential_onboarding     010f6b8f6e6f... (recomputed below)
+  credential_qualification  6969cdc16dd9a26f611cebaae95acfd5489f8780
+  conflict_workspace        a29f72477c78575d8998018980189... (authoritative: a29f72477c78575d89980189...)

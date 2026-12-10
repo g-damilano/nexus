@@ -1,0 +1,45 @@
+BOUNDARY RECORD — ND-05 attestation remediation (lane scope: test-header additions only)
+Sealed: 2026-12-10. Do not edit in place; corrections require a new artifact.
+
+Branch: feature/web-control-centre-v01
+HEAD at before-replay: aa88638a
+HEAD at after-replay/seal: fbb0f5c7
+Intervening commits aa88638a..fbb0f5c7 (orchestrator/other lanes): a6009c08 (L33 S3), fbb0f5c7 (status fold).
+Verified: git diff --name-only aa88638a fbb0f5c7 touches ONLY L33-owned files and L33/status docs.
+No intervening contact with any of the 11 in-scope test files, src/nexus/management/qualification_fence.py,
+scripts/safe_pytest.py, or the regression-guard population. Before/after comparison valid for this population.
+All lane work remains UNCOMMITTED at slice end; orchestrator is sole committer/pusher.
+
+FILES DIRECTLY EDITED (7) — git diff --stat confirmed 18 insertions, 5 deletions total:
+  tests/test_management_service_control_http.py   (+2: import + default-dict header in Requests.request)
+  tests/test_management_profile_upload.py         (+2: import + default-dict header in Requests.request)
+  tests/test_management_security_review.py        (+2: import + default-dict header in LocalRequests.request)
+  tests/test_state_recreation.py                  (+4/-1: import + module-level request() headers dict)
+  tests/test_management_accounts_integration.py   (+3/-1: import + Browser.request inline headers dict)
+  tests/test_credential_qualification_integration.py (+3/-1: import + Browser.request inline headers dict)
+  tests/test_management_conflict_workspace.py     (+7/-2: import + test-local headers dict + explicit headers
+                                                   on the legacy expert PUT call at former line 326)
+
+FILES COVERED VIA SHARED HELPERS (4) — zero edits to these files:
+  tests/test_management_events_http.py            imports Requests from test_management_service_control_http.py
+  tests/test_management_events_config_failure.py  imports setup from test_management_events_http.py
+  tests/test_management_profile_batch.py          imports Requests from test_management_profile_upload.py
+  tests/test_management_credential_onboarding_http.py imports Requests from test_management_profile_upload.py
+
+FORBIDDEN SCOPE — verified untouched (git status/diff clean for all):
+  src/nexus/**, nexus/**, server.py — no edits.
+  scripts/safe_pytest.py (harness) — no edits.
+  L33-owned: scripts/management_server_install_contract_check.py,
+             tests/test_management_server_install_contract_check.py — untouched (landed by orchestrator in a6009c08).
+  L36-owned: tests/test_provider_setup_http_integration.py, src/nexus/management/provider_setup.py — untouched.
+  tests/test_server_qualification_fence.py, tests/test_management_server.py — untouched (guard population).
+  Untracked other-lane artifacts (deployment-bootstrap-native-*) — untouched.
+
+EDIT CONTENT CONSTRAINT: header additions only; no assertion weakened, deleted or altered.
+Shared-helper safety verified: out-of-boundary importers of the two shared Requests helpers
+(test_archive_custody, test_management_accounts_review, test_history_recovery, test_management_accounts_http,
+test_provider_library_read, test_provider_setup, test_bulk_profile_import_baseline, test_qualification_review)
+issue NO fenced operations (POST/PUT /api/services, POST /api/service-control/plan, POST /api/service-control/action),
+so the default-dict addition cannot alter their outcomes.
+Fence ordering verified: session-auth 401 and CSRF 403 fire BEFORE the fence 403, so unauthenticated/CSRF
+rejection tests (including the restart-401 assertion in conflict_workspace) are unaffected by the added header.

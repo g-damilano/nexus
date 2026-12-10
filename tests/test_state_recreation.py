@@ -12,6 +12,7 @@ from nexus.management import state_recreation as recovery
 from nexus.management.accounts import AccountStore
 from nexus.management.bootstrap import BootstrapError, instance_lock, main, prepare_state, private_write
 from nexus.management.configuration import ConfigurationStore
+from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import SESSION_HEADER, create_app
 
 PROFILE = (
@@ -24,7 +25,8 @@ MEMBERS = ["North:alpha", "South:beta"]
 
 async def request(app, method, path, body=None, session="", csrf=""):
     headers = {"Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765",
-               "Content-Type": "application/json", SESSION_HEADER: session, "X-Nexus-CSRF": csrf}
+               "Content-Type": "application/json", SESSION_HEADER: session, "X-Nexus-CSRF": csrf,
+               ATTESTATION_HEADER: FENCE_CONTRACT}  # ND-05 routing-scope attestation.
     req = make_mocked_request(method, path, app=app, headers=headers)
     with patch.object(type(req), "read", AsyncMock(return_value=json.dumps(body).encode())):
         return await app._handle(req)

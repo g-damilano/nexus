@@ -1,0 +1,41 @@
+SOURCE-VERIFICATION NOTES — ND-05 attestation remediation, lane slice 2026-12-10
+Sealed: 2026-12-10. Do not edit in place.
+
+Fence source (read-only, unmodified by this lane):
+  File: src/nexus/management/qualification_fence.py
+  git hash-object (working tree, status clean): 1e4e50e90fb2945cd67e35d8cd490a18174243de
+  Constants verified verbatim at seal time (grep of file):
+    Line 10: FENCE_CONTRACT = "nexus.routing-scope/1"
+    Line 11: ATTESTATION_HEADER = "X-Nexus-Routing-Scope-Attestation"
+  Fenced operations (per fence source and L19 receipt): POST /api/services,
+  PUT /api/services, POST /api/service-control/plan, POST /api/service-control/action.
+  Refusal: 403 JSON {"error": "Routing scope attestation is required.", "reason": <missing|ambiguous|invalid>}.
+  Ordering: session-auth 401 and CSRF 403 fire BEFORE the fence 403 overlay; therefore
+  pre-existing unauthenticated/CSRF-rejection assertions are unaffected by adding the
+  attestation header to authenticated default header dicts.
+
+Test harness (read-only, unmodified by this lane):
+  scripts/safe_pytest.py — hash dbce382ad769fb62eca143facdd841704f7a0452, status clean.
+  Mandatory invocation pattern used for every run:
+    $env:PYTHONIOENCODING='utf-8'; J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin <ABSOLUTE test file path>
+  Exit code captured explicitly per run. Guard lines observed in every run:
+    "Packaged imports: <repo>/src/nexus; offline guard active"
+    "Offline guard blocked events: []"
+  No bare root pytest invocation was used (it would collect frozen evidence).
+
+Interpreter: J:\GitHub\nexus\.venv\Scripts\python.exe (local supported interpreter).
+Repository state: branch feature/web-control-centre-v01.
+  HEAD at before-replay: aa88638a
+  HEAD at after-replay/seal: fbb0f5c7
+  Intervening commits aa88638a..fbb0f5c7 touched ONLY L33-owned files and status docs
+  (verified via git diff --name-only; no contact with the 11 in-scope files, fence source,
+  harness, or guard population). Before/after comparison valid for this population.
+
+Credential policy: no real credential literals reproduced or introduced. All fixtures in the
+touched files are pre-existing synthetic fixtures, left exactly as-is.
+
+Scope discipline: zero edits under src/nexus/, nexus/, server.py, harness, or L33/L36-owned
+files. Edits limited to header additions (imports + header dict entries) in 7 test files;
+no assertion weakened, deleted or altered (git diff reviewed line-by-line at slice time).
+
+Mirror obligation: NOT triggered — tests only; nexus/ historical mirror untouched.

@@ -11,6 +11,7 @@ import pytest
 
 from nexus.management.bootstrap import prepare_state
 from nexus.management.configuration import ConfigurationStore
+from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import Management, SESSION_HEADER, create_app
 from nexus.management.service_control import ControlError
 
@@ -54,6 +55,7 @@ class Requests:
             "Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765",
             "Content-Type": "application/json", SESSION_HEADER: self.session,
             "X-Nexus-CSRF": self.csrf,
+            ATTESTATION_HEADER: FENCE_CONTRACT,  # ND-05 routing-scope attestation.
         }
         values.update(headers or {})
         if raw is None:

@@ -14,6 +14,7 @@ from nexus.management.integration import QualificationRegistry, build_managed_co
 from nexus.management.qualification import (
     ProbeCleanup, ProbeObservation, QualificationAcquirer, QualificationError,
 )
+from nexus.management.qualification_fence import ATTESTATION_HEADER, FENCE_CONTRACT
 from nexus.management.server import create_app
 from nexus.management.service_control import ServiceIntent
 
@@ -30,7 +31,7 @@ class Browser:
         request = make_mocked_request(method, path, app=self.app, payload=payload, headers={
             "Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765",
             "Content-Type": "application/json", "X-Nexus-Session": self.session,
-            "X-Nexus-CSRF": self.csrf,
+            "X-Nexus-CSRF": self.csrf, ATTESTATION_HEADER: FENCE_CONTRACT,
         })
         response = await self.app._handle(request)
         try:
