@@ -1,0 +1,371 @@
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+FFF.FF                                                                   [100%]
+================================== FAILURES ===================================
+___ test_credentials_and_sample_through_harness_reach_pending_request_state ___
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-821n6nol/pytest/test_credentials_and_sample_th0')
+
+    def test_credentials_and_sample_through_harness_reach_pending_request_state(tmp_path):
+        """(a) Harness-driven setup reaches the state machine and stops at a pending state."""
+        browser = Requests(prepare_state(tmp_path), provider_setup_factory=synthetic_factory)
+        owner = Session(browser)
+    
+        async def scenario():
+            await owner.login()
+            response = await owner.request("GET", ROUTE)
+            assert response.status == 200, response.text
+            value = safe(json.loads(response.text))
+            alpha = row(value)
+            assert alpha["phase"] == "credentials_required"
+            assert alpha["revision"] == "none"
+            assert alpha["can_stage"] is True and alpha["can_test"] is False
+    
+            response = await owner.operation("credentials", "none", username=USER, password=PASSWORD)
+            assert response.status == 200, response.text
+            value = safe(json.loads(response.text))
+            alpha = row(value)
+            assert alpha["phase"] == "sample_required"
+            assert alpha["credentials_staged"] is True
+            assert alpha["can_test"] is True and alpha["can_complete"] is False
+            revision = alpha["revision"]
+            assert isinstance(revision, str) and revision != "none"
+    
+            response = await owner.operation("sample", revision, consent=True)
+            assert response.status == 200, response.text
+            value = safe(json.loads(response.text))
+            alpha = row(value)
+            # Pending-request state: verified sample exists, nothing completed or applied.
+            assert alpha["phase"] == "sample_verified"
+            assert alpha["can_complete"] is True and alpha["can_cancel"] is True
+            assert value["cleanup_hold"] is False
+            assert alpha["setup_hold"] is False
+            assert value["durable_provider_accounts"] is False
+            assert value["runtime_applied"] is False
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:80: in scenario
+    await owner.login()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.test_provider_setup_http_integration.Session object at 0x0000027F33ACE8D0>
+password = 'synthetic administrator oracle password'
+
+    async def login(self, password=ADMIN_PASSWORD):
+        response = await self.browser.request(
+            "POST", "/api/login", {"password": password, "remember": False})
+>       assert response.status == 200, response.text
+E       AssertionError: Invalid, used or expired token. Restart management for a new local token.
+E       assert 401 == 200
+E        +  where 401 = <HTTPUnauthorized Unauthorized not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:51: AssertionError
+______ test_cancel_through_harness_fences_late_success_without_promotion ______
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-821n6nol/pytest/test_cancel_through_harness_fe0')
+
+    def test_cancel_through_harness_fences_late_success_without_promotion(tmp_path):
+        """(b) Cancel mid-verification fences the late success; no promotion to verified."""
+        started, release = asyncio.Event(), asyncio.Event()
+    
+        def factory(accounts):
+            setup = synthetic_factory(accounts)
+    
+            async def verify(context):
+                started.set()
+                await release.wait()
+                return SampleResult(context.attempt_id, "success", True)
+            setup.verifier = verify
+            return setup
+    
+        browser = Requests(prepare_state(tmp_path), provider_setup_factory=factory)
+        owner = Session(browser)
+    
+        async def scenario():
+            await owner.login()
+            response = await owner.operation("credentials", "none", username=USER, password=PASSWORD)
+            assert response.status == 200, response.text
+            revision = row(json.loads(response.text))["revision"]
+    
+            job = asyncio.create_task(owner.operation("sample", revision, consent=True))
+            await started.wait()
+            response = await owner.operation("cancel", revision)
+            assert response.status == 200, response.text
+            assert row(json.loads(response.text))["phase"] == "cancelling"
+    
+            release.set()
+            result = await job
+            value = safe(json.loads(result.text))
+            alpha = row(value)
+            assert alpha["phase"] == "cancelled"  # Fenced late success; never promoted.
+            assert alpha["phase"] != "sample_verified"
+            assert alpha["credentials_staged"] is False
+            assert alpha["can_complete"] is False
+            assert value["cleanup_hold"] is False
+    
+            # Fail-closed: stale revision cannot complete or retest after cancel.
+            response = await owner.operation("complete", revision)
+            assert response.status == 409, response.text
+            assert json.loads(response.text)["reason"] == "provider_setup_changed"
+            response = await owner.operation("sample", revision, consent=True)
+            assert response.status == 409, response.text
+            assert json.loads(response.text)["reason"] == "provider_setup_changed"
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:131: in scenario
+    await owner.login()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.test_provider_setup_http_integration.Session object at 0x0000027F33B75D30>
+password = 'synthetic administrator oracle password'
+
+    async def login(self, password=ADMIN_PASSWORD):
+        response = await self.browser.request(
+            "POST", "/api/login", {"password": password, "remember": False})
+>       assert response.status == 200, response.text
+E       AssertionError: Invalid, used or expired token. Restart management for a new local token.
+E       assert 401 == 200
+E        +  where 401 = <HTTPUnauthorized Unauthorized not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:51: AssertionError
+________ test_stale_revision_after_completion_is_rejected_fail_closed _________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-821n6nol/pytest/test_stale_revision_after_comp0')
+
+    def test_stale_revision_after_completion_is_rejected_fail_closed(tmp_path):
+        """(c) Post-completion and post-cancel stale revisions are rejected with 409."""
+        browser = Requests(prepare_state(tmp_path), provider_setup_factory=synthetic_factory)
+        owner = Session(browser)
+    
+        async def scenario():
+            await owner.login()
+            response = await owner.operation("credentials", "none", username=USER, password=PASSWORD)
+            assert response.status == 200, response.text
+            revision = row(json.loads(response.text))["revision"]
+    
+            response = await owner.operation("sample", revision, consent=True)
+            assert response.status == 200, response.text
+            revision = row(json.loads(response.text))["revision"]
+    
+            response = await owner.operation("complete", revision)
+            assert response.status == 200, response.text
+            value = safe(json.loads(response.text))
+            alpha = row(value)
+            assert alpha["phase"] == "setup_simulated"
+            assert alpha["setup_hold"] is False
+            completed_revision = alpha["revision"]
+            assert completed_revision != revision
+    
+            # Every operation replayed with the stale pre-completion revision is refused.
+            for name, fields in (("complete", {}), ("sample", {"consent": True}),
+                                 ("credentials", {"username": USER, "password": PASSWORD}),
+                                 ("cancel", {})):
+                response = await owner.operation(name, revision, **fields)
+                assert response.status == 409, (name, response.status, response.text)
+                assert json.loads(response.text)["reason"] == "provider_setup_changed"
+    
+            # The fresh revision cannot complete again either: completion is not retryable.
+            response = await owner.operation("complete", completed_revision)
+            assert response.status == 409, response.text
+            assert json.loads(response.text)["reason"] == "verified_sample_required"
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:168: in scenario
+    await owner.login()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.test_provider_setup_http_integration.Session object at 0x0000027F33B8AC90>
+password = 'synthetic administrator oracle password'
+
+    async def login(self, password=ADMIN_PASSWORD):
+        response = await self.browser.request(
+            "POST", "/api/login", {"password": password, "remember": False})
+>       assert response.status == 200, response.text
+E       AssertionError: Invalid, used or expired token. Restart management for a new local token.
+E       assert 401 == 200
+E        +  where 401 = <HTTPUnauthorized Unauthorized not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:51: AssertionError
+____________ test_unclean_sample_result_never_promotes_to_verified ____________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-821n6nol/pytest/test_unclean_sample_result_nev0')
+
+    def test_unclean_sample_result_never_promotes_to_verified(tmp_path):
+        """(e) Invalid/unclean verifier outcomes fence setup and never reach verified."""
+    
+        def factory(accounts):
+            setup = synthetic_factory(accounts)
+    
+            async def verify(context):
+                return SampleResult(context.attempt_id, "success", False)  # Cleanup unconfirmed.
+            setup.verifier = verify
+            return setup
+    
+        browser = Requests(prepare_state(tmp_path), provider_setup_factory=factory)
+        owner = Session(browser)
+    
+        async def scenario():
+            await owner.login()
+            response = await owner.operation("credentials", "none", username=USER, password=PASSWORD)
+            assert response.status == 200, response.text
+            revision = row(json.loads(response.text))["revision"]
+    
+            response = await owner.operation("sample", revision, consent=True)
+            assert response.status == 200, response.text
+            value = safe(json.loads(response.text))
+            alpha = row(value)
+            assert alpha["phase"] == "cleanup_unconfirmed"
+            assert alpha["phase"] != "sample_verified"
+            assert value["cleanup_hold"] is True
+            assert alpha["can_stage"] is False and alpha["can_test"] is False
+            assert alpha["can_complete"] is False
+            assert value["durable_provider_accounts"] is False
+            assert value["runtime_applied"] is False
+    
+            revision = alpha["revision"]
+            response = await owner.operation("credentials", revision, username=USER, password=PASSWORD)
+            assert response.status == 409, response.text
+            assert json.loads(response.text)["reason"] == "sample_cleanup_or_test_pending"
+            response = await owner.operation("sample", revision, consent=True)
+            assert response.status == 409, response.text
+            assert json.loads(response.text)["reason"] == "sample_test_not_available"
+            response = await owner.operation("complete", revision)
+            assert response.status == 409, response.text
+            assert json.loads(response.text)["reason"] == "verified_sample_required"
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:260: in scenario
+    await owner.login()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.test_provider_setup_http_integration.Session object at 0x0000027F33C2FC20>
+password = 'synthetic administrator oracle password'
+
+    async def login(self, password=ADMIN_PASSWORD):
+        response = await self.browser.request(
+            "POST", "/api/login", {"password": password, "remember": False})
+>       assert response.status == 200, response.text
+E       AssertionError: Invalid, used or expired token. Restart management for a new local token.
+E       assert 401 == 200
+E        +  where 401 = <HTTPUnauthorized Unauthorized not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:51: AssertionError
+_____________ test_verifier_exception_never_promotes_to_verified ______________
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-821n6nol/pytest/test_verifier_exception_never_0')
+
+    def test_verifier_exception_never_promotes_to_verified(tmp_path):
+        """(e) A raising verifier fences cleanup the same fail-closed way."""
+    
+        def factory(accounts):
+            setup = synthetic_factory(accounts)
+    
+            async def verify(context):
+                raise RuntimeError("synthetic verifier failure")
+            setup.verifier = verify
+            return setup
+    
+        browser = Requests(prepare_state(tmp_path), provider_setup_factory=factory)
+        owner = Session(browser)
+    
+        async def scenario():
+            await owner.login()
+            response = await owner.operation("credentials", "none", username=USER, password=PASSWORD)
+            assert response.status == 200, response.text
+            revision = row(json.loads(response.text))["revision"]
+    
+            response = await owner.operation("sample", revision, consent=True)
+            assert response.status == 200, response.text
+            value = safe(json.loads(response.text))
+            alpha = row(value)
+            assert alpha["phase"] == "cleanup_unconfirmed"
+            assert value["cleanup_hold"] is True
+            assert alpha["can_complete"] is False
+    
+            response = await owner.operation("complete", alpha["revision"])
+            assert response.status == 409, response.text
+            assert json.loads(response.text)["reason"] == "verified_sample_required"
+>       asyncio.run(scenario())
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:321: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:305: in scenario
+    await owner.login()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <tests.test_provider_setup_http_integration.Session object at 0x0000027F33C3D0A0>
+password = 'synthetic administrator oracle password'
+
+    async def login(self, password=ADMIN_PASSWORD):
+        response = await self.browser.request(
+            "POST", "/api/login", {"password": password, "remember": False})
+>       assert response.status == 200, response.text
+E       AssertionError: Invalid, used or expired token. Restart management for a new local token.
+E       assert 401 == 200
+E        +  where 401 = <HTTPUnauthorized Unauthorized not prepared>.status
+
+H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py:51: AssertionError
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py::test_credentials_and_sample_through_harness_reach_pending_request_state
+FAILED H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py::test_cancel_through_harness_fences_late_success_without_promotion
+FAILED H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py::test_stale_revision_after_completion_is_rejected_fail_closed
+FAILED H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py::test_unclean_sample_result_never_promotes_to_verified
+FAILED H:\nexus-wcc-v01\tests\test_provider_setup_http_integration.py::test_verifier_exception_never_promotes_to_verified
+5 failed, 1 passed in 1.02s
+Offline guard blocked events: []

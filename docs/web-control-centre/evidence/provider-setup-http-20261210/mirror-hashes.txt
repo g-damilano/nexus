@@ -1,0 +1,24 @@
+git hash-object (blob hashes, working tree at evidence-seal HEAD bd19ecca56f1044a7053cac21899fc8b0398df7c)
+
+src/nexus/management/provider_setup.py  8af801166a7e3875771020bdba9907173aea0a8f
+nexus/management/provider_setup.py      8af801166a7e3875771020bdba9907173aea0a8f
+
+Both copies identical; both UNMODIFIED vs HEAD (git status clean for both paths;
+last commit touching either copy: d7825bd4). No source change was needed by this
+slice, therefore no mirror creation was performed — the mirror equality above is
+verified, not produced.
+
+Oracle deliverable (untracked, not committed by this lane):
+tests/test_provider_setup_http_integration.py  1ab559aee8544579f5a29421641a04931e060535
+(321 lines, 6 test nodes; final admin-mode construction form; byte-identical
+restoration hash-verified after the temporary RED-recapture revert.)
+
+Harness dependencies verified byte-identical between working tree and HEAD
+bd19ecca56f1044a7053cac21899fc8b0398df7c (oracle import graph):
+src/nexus/management/server.py                 17bfda929eac08b1e3ab185c14bd84e2ebbe894f
+src/nexus/management/qualification_fence.py    1e4e50e90fb2945cd67e35d8cd490a18174243de
+src/nexus/management/admin_auth.py             096a819d7d91970b23ee80fe2f981c559fa9e187
+src/nexus/management/bootstrap.py              eb4d4f6095a17f8681b7b89568ddf01586741859
+tests/test_management_service_control_http.py  b47f112fa83e06f2dee4d4ddc0b3b1b77bfa92fd
+tests/provider_setup_fixtures.py               ecd1ed572a63dc54076d816a16b6f57d491afb3b
+scripts/safe_pytest.py                         dbce382ad769fb62eca143facdd841704f7a0452
