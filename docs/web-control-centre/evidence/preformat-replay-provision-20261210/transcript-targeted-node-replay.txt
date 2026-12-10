@@ -1,0 +1,45 @@
+# F2 targeted-node replay transcript - provisioned invocation (2026-12-10).
+# Invocation composed by scripts/management_replay_preformat_provision.py itself (end-to-end):
+# record -> build_replay_invocation -> subprocess. Module never executes; driver did.
+
+== Invocation record (JSON) ==
+{
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "repo_root": "H:\\nexus-wcc-v01",
+  "wrapper": "H:\\nexus-wcc-v01\\scripts\\safe_pytest.py",
+  "pytest_args": [
+    "-q",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_asyncio.plugin"
+  ],
+  "plugin_pin": {
+    "module": "zt_real_loguru",
+    "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+    "sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+    "observation": "observed"
+  }
+}
+
+== Provisioned environment (LOGR_FACTS fresh per-run temp path; PYTHONPATH prepends plugin dir) ==
+LOGR_FACTS=C:\Users\giaco\AppData\Local\Temp\nexus-logr-facts-0tgncey7\logr-facts.json
+PYTHONPATH=H:\nexus-fullsuite-wt
+
+== Exact command line ==
+J:\GitHub\nexus\.venv\Scripts\python.exe -B -P H:\nexus-wcc-v01\scripts\safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru H:/nexus-wcc-v01/tests/test_independent_preformat.py::test_foreign_exception_no_additional_format_callbacks
+
+== Combined output ==
+Packaged imports: <repo>/src/nexus; offline guard active
+.                                                                        [100%]
+1 passed in 0.18s
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result
+
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+
+EXITCODE=0

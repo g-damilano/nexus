@@ -1,0 +1,32 @@
+﻿python.exe : J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:37
++ ... tf-8'; $o = & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+
+=================================== ERRORS ====================================
+____ ERROR collecting tests/test_management_replay_preformat_provision.py _____
+ImportError while importing test module 'H:\nexus-wcc-v01\tests\test_management_replay_preformat_provision.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-wcc-v01\tests\test_management_replay_preformat_provision.py:32: in <module>
+    from scripts.management_replay_preformat_provision import (  # noqa: E402
+E   ModuleNotFoundError: No module named 'scripts.management_replay_preformat_provision'
+=========================== short test summary info ===========================
+ERROR H:\nexus-wcc-v01\tests\test_management_replay_preformat_provision.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+Offline guard blocked events: []
+
+EXIT CODE: 2
+

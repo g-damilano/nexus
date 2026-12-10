@@ -1,0 +1,12 @@
+﻿# F2 preformat replay provision - environment capture (2026-12-10), observed live.
+# Interpreter under test: J:\GitHub\nexus\.venv\Scripts\python.exe
+#   python 3.12.10
+#   pytest 9.2.0
+#   loguru 0.8.0
+# Branch/HEAD: feature/web-control-centre-v01 @ 6d2a6c58dd5bd22efb3fe045f0d431527ff105f2 (lane brief HEAD; working tree uncommitted, orchestrator commits).
+# Replay worktree (read-only plugin source): H:\nexus-fullsuite-wt @ 896b1c0caf6274579dd36fa5c8373139234cc0de, clean except untracked zt_real_loguru.py.
+# Harness: scripts/safe_pytest.py wrapper (offline guard); mandated invocation pattern:
+#   python -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin <ABSOLUTE test path>
+# Reference hashes (read-only inputs, re-verified at capture time):
+#   tests/test_independent_preformat.py 2fc2628ffa63f85e437708bf06b8dc515c815219102fb08151632bf9fb903a0a
+#   scripts/safe_pytest.py 4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad
