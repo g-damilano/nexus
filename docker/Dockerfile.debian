@@ -54,4 +54,4 @@ RUN install -d /usr/local/bin \
     && install -m 755 docker/run-runtime.sh /usr/local/bin/nexus-run-runtime
 
 ENTRYPOINT ["/usr/local/bin/nexus-container-entrypoint"]
-CMD ["pytest", "-q"]
+CMD ["nexus-management"]
