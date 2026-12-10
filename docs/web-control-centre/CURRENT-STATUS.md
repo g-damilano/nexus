@@ -1223,6 +1223,80 @@ README-only discovery links, not application merges.
   (S3/L33 still in flight).
 - Five lanes running: L19, L33, L34, L35, L36.
 
+## 2026-12-10: L19 fence, L35 preformat provisioning, L34 preservation contract landed; refill dispatches L37/L38/L39
+
+- **L19 landed at `d354dfe7`** (ND-05 wiring fence — header-carried routing-scope
+  attestation on the four mutating endpoints). Integrator verification: mirror
+  hashes exact (`qualification_fence.py` both `1e4e50e9…`, `server.py` both
+  `17bfda92…`); fresh replay **23 passed EXITCODE=0** with guard lines; receipt
+  read in full; 8 evidence artifacts on disk; spot-checked failure attribution in
+  `test_management_security_review.py` matches receipt (fence-caused; baseline
+  448/448 proves no unrelated regression); credential scan clean. Exactly 14
+  files committed (6 lane-owned code/test paths + evidence dir, 2498 insertions);
+  pushed `4067e09b..d354dfe7`; remote head + all 6 blob readbacks exact. The 119
+  out-of-boundary failures are proven fence-caused caller gaps (missing
+  attestation header) in 11 test files owned by no running lane — remediation
+  dispatched below as lane L37 so the branch returns to green within this
+  increment.
+- **L35 landed at `dcc7571f`** (F2 deterministic preformat replay provisioning).
+  All 9/9 SHA-256 hashes match the sealed manifest exactly; fresh replay on the
+  new head **81 passed EXITCODE=0** (40 oracle + 41 bootstrap-journey siblings);
+  HEAD-pin anomaly resolved — `6d2a6c58` is a real ancestor (the L29 fold); the
+  slice simply started before L30 landed. Four lane-owned paths committed; pushed
+  `d354dfe7..dcc7571f`; remote head + blob readback exact
+  (`faae8518…`, `a8eb517c…`). Scope limit restated: F2 closes only the
+  determinism-provisioning obligation; the 7 AMBIGUOUS pin-drift tests stay HOLD;
+  no equivalence claim.
+- **L34 landed at `24f072f7`** (SL-2 update-failure preservation contract).
+  Outcome: **zero source change** — the contract is already fully implemented
+  (`_transact` deepcopy mutation, `_replace` temp cleanup in `finally`,
+  unwrapped `RevisionConflict`, rollback-token pop on all failure paths); the
+  new frozen oracle (15 tests) now pins it. The single RED was classified an
+  oracle defect and fixed with a strictly stronger assertion (nothing weakened).
+  Integrator verification: fresh oracle replay **15 passed EXITCODE=0**; siblings
+  `test_managed_credential_profiles.py` + `test_management_accounts.py` +
+  `test_management_accounts_review.py` **137 passed EXITCODE=0**; guard active
+  and empty every run; no `src/nexus` change — mirror obligation not triggered
+  (`accounts.py` both `b46ec1e4…` == HEAD); 4 evidence hashes recorded; receipt
+  read in full; credential scan hits only the declared synthetic fixture
+  literal. Six lane-owned files committed (540 insertions); pushed
+  `dcc7571f..24f072f7`; remote head exact. H-1/H-6/H-7 remain HOLD; fixture
+  evidence advances no HOLD gate.
+- Refill dispatch (lane L37) — **ND-05 attestation-header caller remediation**
+  per the L19 receipt §impact list: add
+  `X-Nexus-Routing-Scope-Attestation: nexus.routing-scope/1` to the authenticated
+  ND-05 requests in the 11 named test files (service_control_http 79, events_http
+  22, events_config_failure 6, profile_batch 4, profile_upload 2, security_review
+  1, state_recreation 1, accounts_integration 1, credential_onboarding_http 1,
+  credential_qualification_integration 1, conflict_workspace 1). Oracle-first:
+  freeze the expected per-file pass counts before editing; no fence-source,
+  server or harness edits; no weakening of any assertion. Owns exactly those 11
+  test files + evidence dir `nd05-attestation-remediation-20261210/` + receipt.
+  Boundary clean: no running lane owns any of them (L34 landed; L33/L36 own
+  disjoint paths).
+- Refill dispatch (lane L38) — **R1 Provider Settings setup gating / Settings
+  integration** (ledger top priority; gate cleared by L19 landing; consumes R2
+  semantics landed at `9eae1371`). Wire the qualified state machine
+  (`69b1cec1`) into the Settings surface as fixture-verified source integration:
+  state transitions, gating of Continue on proof currency, unchanged-pending
+  behavior, four-case entry flow. Owns a NEW integration module under
+  `src/nexus/` (+ mirror copy, blob verify) and new oracle
+  `tests/test_provider_settings_integration.py` + evidence dir + receipt.
+  **Read-only on `src/nexus/management/provider_setup.py` and
+  `tests/test_provider_setup_http_integration.py` (L36 in flight)** — stop and
+  report if a genuine gap there blocks the slice; do not edit. No held wheel
+  build, real verifier or PIA catalogue.
+- Refill dispatch (lane L39) — **R4 deployment-bootstrap native producer
+  extension** (ledger RUNNABLE-NOW; L27 map scoped). Pure fixture-tested source
+  for the bootstrap journey's remaining testable pieces (systemd unit/state
+  generation, uninstall/rollback transaction logic, access-handoff projection);
+  consumer HOLD (actual install) stays. Owns new `scripts/` producer module(s) +
+  new `tests/test_deployment_bootstrap_*.py` oracle(s) + evidence dir + receipt.
+  **Read-only on `scripts/server-install-v1/` (L33 in flight)** and on the S1–S3
+  landed modules; no duplication of `deployment_profile_contract()`.
+- **S4 stays held until S1–S3 land** (S3/L33 still in flight).
+- Five lanes running: L33, L36, L37, L38, L39.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
