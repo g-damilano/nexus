@@ -1,0 +1,57 @@
+{
+  "blocklist_unproven_fixture_domain": {
+    "build_authorized": false,
+    "code": "release_context_conflicts_found",
+    "conflicts": [
+      "fixture_regions_in_build_context"
+    ],
+    "contract": "nexus.management-release-context-audit/1",
+    "daemon_inspection_authorized": false,
+    "domains": {
+      "cmd_exec_form": "OK",
+      "copy_inputs_allowlisted": "UNKNOWN",
+      "fixture_inventory_screened": "CONFLICT"
+    },
+    "image_qualified": false,
+    "outcome": "CONFLICT",
+    "release_authorized": false,
+    "unknowns": []
+  },
+  "malformed_inventory_entry": {
+    "build_authorized": false,
+    "code": "insufficient_context_input",
+    "conflicts": [],
+    "contract": "nexus.management-release-context-audit/1",
+    "daemon_inspection_authorized": false,
+    "domains": {
+      "cmd_exec_form": "OK",
+      "copy_inputs_allowlisted": "OK",
+      "fixture_inventory_screened": "UNKNOWN"
+    },
+    "image_qualified": false,
+    "outcome": "UNKNOWN",
+    "release_authorized": false,
+    "unknowns": [
+      "malformed_inventory_entry"
+    ]
+  },
+  "note": "Synthetic demo inputs (not real repo files). Demonstrates fixture-only CONFLICT/UNKNOWN output shapes: unknown never becomes OK; malformed input fails closed.",
+  "secret_reincluded_by_allowlist": {
+    "build_authorized": false,
+    "code": "release_context_conflicts_found",
+    "conflicts": [
+      "fixture_secrets_in_build_context"
+    ],
+    "contract": "nexus.management-release-context-audit/1",
+    "daemon_inspection_authorized": false,
+    "domains": {
+      "cmd_exec_form": "OK",
+      "copy_inputs_allowlisted": "OK",
+      "fixture_inventory_screened": "CONFLICT"
+    },
+    "image_qualified": false,
+    "outcome": "CONFLICT",
+    "release_authorized": false,
+    "unknowns": []
+  }
+}

@@ -1,0 +1,15 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+
+=================================== ERRORS ====================================
+_______ ERROR collecting tests/test_management_release_context_audit.py _______
+ImportError while importing test module 'H:\nexus-wcc-v01\tests\test_management_release_context_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-wcc-v01\tests\test_management_release_context_audit.py:35: in <module>
+    from scripts.management_release_context_audit import (  # noqa: E402
+E   ModuleNotFoundError: No module named 'scripts.management_release_context_audit'
+=========================== short test summary info ===========================
+ERROR H:\nexus-wcc-v01\tests\test_management_release_context_audit.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
+Offline guard blocked events: []

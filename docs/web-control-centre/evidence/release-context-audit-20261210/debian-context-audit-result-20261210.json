@@ -1,0 +1,18 @@
+{
+  "build_authorized": false,
+  "code": "insufficient_context_input",
+  "conflicts": [],
+  "contract": "nexus.management-release-context-audit/1",
+  "daemon_inspection_authorized": false,
+  "domains": {
+    "cmd_exec_form": "OK",
+    "copy_inputs_allowlisted": "UNKNOWN",
+    "fixture_inventory_screened": "OK"
+  },
+  "image_qualified": false,
+  "outcome": "UNKNOWN",
+  "release_authorized": false,
+  "unknowns": [
+    "blocklist_coverage_unprovable_from_text"
+  ]
+}

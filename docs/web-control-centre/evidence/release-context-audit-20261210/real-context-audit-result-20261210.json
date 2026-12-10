@@ -1,0 +1,16 @@
+{
+  "build_authorized": false,
+  "code": "build_context_audit_passed_scoped",
+  "conflicts": [],
+  "contract": "nexus.management-release-context-audit/1",
+  "daemon_inspection_authorized": false,
+  "domains": {
+    "cmd_exec_form": "OK",
+    "copy_inputs_allowlisted": "OK",
+    "fixture_inventory_screened": "OK"
+  },
+  "image_qualified": false,
+  "outcome": "PASS_SCOPED",
+  "release_authorized": false,
+  "unknowns": []
+}
