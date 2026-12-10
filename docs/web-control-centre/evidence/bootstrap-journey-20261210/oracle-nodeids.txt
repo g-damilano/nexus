@@ -1,0 +1,52 @@
+=== oracle node ids (collect-only) ===
+Packaged imports: <repo>/src/nexus; offline guard active
+tests/test_management_bootstrap_journey.py::test_journey_contract_declares_ordered_stages_without_authority[LOCAL-DOCKER-local-local_docker]
+tests/test_management_bootstrap_journey.py::test_journey_contract_declares_ordered_stages_without_authority[DIRECT-SERVER-direct-native_systemd]
+tests/test_management_bootstrap_journey.py::test_journey_contract_declares_ordered_stages_without_authority[DIRECT-SERVER-ssh-native_systemd]
+tests/test_management_bootstrap_journey.py::test_each_stage_references_existing_landed_declarations[LOCAL-DOCKER-local]
+tests/test_management_bootstrap_journey.py::test_each_stage_references_existing_landed_declarations[DIRECT-SERVER-direct]
+tests/test_management_bootstrap_journey.py::test_each_stage_references_existing_landed_declarations[DIRECT-SERVER-ssh]
+tests/test_management_bootstrap_journey.py::test_unknown_pairs_are_rejected_without_escalation[None-local]
+tests/test_management_bootstrap_journey.py::test_unknown_pairs_are_rejected_without_escalation[LOCAL-DOCKER-None]
+tests/test_management_bootstrap_journey.py::test_unknown_pairs_are_rejected_without_escalation[LOCAL-DOCKER-ssh]
+tests/test_management_bootstrap_journey.py::test_unknown_pairs_are_rejected_without_escalation[SERVER-DOCKER-ssh]
+tests/test_management_bootstrap_journey.py::test_missing_pieces_name_all_four_gaps_and_claim_no_closure[LOCAL-DOCKER-local]
+tests/test_management_bootstrap_journey.py::test_missing_piece_enumeration_is_independent_of_evaluation
+tests/test_management_bootstrap_journey.py::test_consistent_fixture_composes_without_authority[LOCAL-DOCKER-local]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_unsupported_pairs_fail_closed[None-local]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_unsupported_pairs_fail_closed[LOCAL-DOCKER-ssh]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_unsupported_pairs_fail_closed[SERVER-DOCKER-direct]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_malformed_input[None]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_malformed_input[journey]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_malformed_input[7]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_malformed_input[observed3]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_malformed_input[observed4]
+tests/test_management_bootstrap_journey.py::test_evaluate_rejects_malformed_input[observed5]
+tests/test_management_bootstrap_journey.py::test_evaluate_fails_closed_on_unknown_stage
+tests/test_management_bootstrap_journey.py::test_evaluate_fails_closed_on_missing_stage[install]
+tests/test_management_bootstrap_journey.py::test_evaluate_fails_closed_on_missing_stage[first_access]
+tests/test_management_bootstrap_journey.py::test_evaluate_fails_closed_on_missing_stage[browser]
+tests/test_management_bootstrap_journey.py::test_evaluate_fails_closed_on_missing_stage[service]
+tests/test_management_bootstrap_journey.py::test_evidence_must_match_landed_declarations_exactly[install]
+tests/test_management_bootstrap_journey.py::test_evidence_must_match_landed_declarations_exactly[first_access]
+tests/test_management_bootstrap_journey.py::test_evidence_must_match_landed_declarations_exactly[browser]
+tests/test_management_bootstrap_journey.py::test_evidence_must_match_landed_declarations_exactly[service]
+tests/test_management_bootstrap_journey.py::test_malformed_evidence_is_rejected[install]
+tests/test_management_bootstrap_journey.py::test_malformed_evidence_is_rejected[None]
+tests/test_management_bootstrap_journey.py::test_malformed_evidence_is_rejected[3]
+tests/test_management_bootstrap_journey.py::test_malformed_evidence_is_rejected[evidence3]
+tests/test_management_bootstrap_journey.py::test_fixture_cannot_claim_a_gap_closed
+tests/test_management_bootstrap_journey.py::test_stage_entries_must_be_dicts
+tests/test_management_bootstrap_journey.py::test_observed_values_are_never_echoed
+tests/test_management_bootstrap_journey.py::test_hostile_stage_key_is_rejected_without_echo
+tests/test_management_bootstrap_journey.py::test_journey_contract_matches_lifecycle_composition
+tests/test_management_bootstrap_journey.py::test_module_exposes_no_host_or_process_surface
+
+41 tests collected in 0.04s
+Offline guard blocked events: []
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT_CODE=0

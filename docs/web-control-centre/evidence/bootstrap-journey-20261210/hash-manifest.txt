@@ -1,0 +1,27 @@
+Slice S2 (lane L29) hash manifest — bootstrap journey projection
+Generated 2026-12-10 by the orchestrating session; SHA-256, lowercase.
+
+=== lane deliverables ===
+001d0becd02178645c7d0e3f03ecc5d76bd7382f311d6ebadcb62aee9dc263ec  scripts/management_bootstrap_journey.py
+2b782984ae439a0d0461aa5ebc84497559d9488ba3b65aab10f56aa5daaf58d5  tests/test_management_bootstrap_journey.py
+c2f78b88a00f1b14ae54dd0019d70cfa56172aebdd5cf9979b5d8f84d9379a1b  docs/web-control-centre/bootstrap-journey-projection-20261210.md
+
+=== evidence directory contents ===
+4d027d4dd3654fe794f68fda3ce636480cfb6b3e97ad7b765f7414e52f8af6e7  docs/web-control-centre/evidence/bootstrap-journey-20261210/environment.txt
+c437d6a4210e84ca63426e60533ff93f5f7cfd0c8857be81eaf9ccb7d70bb197  docs/web-control-centre/evidence/bootstrap-journey-20261210/oracle-nodeids.txt
+b972a2e4f940a3a1ef2357f44e2b02d0c28d16a96639fa814ffe64563bb7a950  docs/web-control-centre/evidence/bootstrap-journey-20261210/oracle-red.txt
+f58b781452dba14eaefb3a212d92fbb4b161a322332fd4f42f584808604be93c  docs/web-control-centre/evidence/bootstrap-journey-20261210/oracle-green.txt
+70b598fe69bdf988acc20dce08a510509bdec2c9d726cb455aad1d35b10b3426  docs/web-control-centre/evidence/bootstrap-journey-20261210/sibling-replay.txt
+654feedceb39f41c9cea50d0c4bb4e2ad2fcb1852e28adfeff63a7e12887b355  docs/web-control-centre/evidence/bootstrap-journey-20261210/replay_driver.py
+
+=== reproduction notes ===
+- Environment: python 3.12.10, pytest 9.2.0 (see environment.txt).
+- All transcripts were captured by replay_driver.py in this directory, so a
+  re-run regenerates identical content. The oracle RED capture temporarily
+  renames scripts/management_bootstrap_journey.py out of the package and
+  restores it in a finally block; nothing else is touched.
+- Every run is wrapped by scripts/safe_pytest.py (offline guard active);
+  every transcript shows "Offline guard blocked events: []".
+- Exit codes recorded in each transcript: environment/nodeids/green/siblings
+  = 0; oracle-red = 2 (collection error, expected RED).
+- The manifest itself is intentionally not self-hashed.
