@@ -1443,6 +1443,58 @@ README-only discovery links, not application merges.
   continues on the three in-flight lanes; on their landings the same check
   applies.
 
+## 2026-12-10: L42 and L36 landed; ledger check finds no ungated refill; L41 only lane running
+
+- **L42 landed at `f0bf7adf`** (`f0bf7adf7f1f1129a6fae15854f736f71797a5e2`,
+  skill-repo deep-ingestion disposition). Supersession pattern accepted: the new
+  dated disposition artifact annotates the L25 README-level disposition without
+  editing it in place — L25 `skill-application-disposition-20261209.md` blob
+  `8669060d…` verified untouched. All inventories and all 39 fetches
+  hash-verified; ponytail HEAD drift recorded honestly. No node execution
+  (`node` unavailable per the L25 receipt) — all techniques are pattern-only
+  references; nothing executed, nothing certified; the pinned Kairos v0.3
+  methodology (`8e0522f9…`) outranks all four repos. Blob readbacks exact:
+  disposition `c921a4c2…`, fetch-manifest `1890ad8b…`; HEAD == origin == remote
+  at the landing confirmed.
+- **L36 landed at `c336981b`** (`c336981beeae411dd4dad8735421964a71aa58c2`,
+  R3 provider-setup HTTP integration oracle). Integrator verification, all
+  axes: (1) content audit — oracle working blob `1ab559ae…` matched the lane
+  report; `src/nexus/management/provider_setup.py` and its `nexus/` mirror
+  untouched, both `8af801166a7e3875771020bdba9907173aea0a8f`; all 6 sealed
+  evidence files verified against `MANIFEST.sha256`; receipt clean (synthetic
+  credentials only, HOLDs restated, write boundary respected). (2) Independent
+  fresh replay at `f0bf7adf` — oracle **6 passed EXITCODE=0** (`1.69s`);
+  siblings `test_provider_setup_obligations.py` + `test_provider_setup.py`
+  **55 passed EXITCODE=0** (`1.98s`, 23+32); guard lines verbatim, `Offline
+  guard blocked events: []` in every run. (3) Post-commit readback replay: the
+  apparent committed-blob mismatch (`f0baca5f…` vs `1ab559ae…`) was diagnosed
+  as PowerShell pipeline corruption of the temp copy, not a content defect — a
+  clean detached worktree checkout of `c336981b` yields blob `1ab559ae…`
+  exactly, and replaying that checkout passes **6 passed EXITCODE=0** (`2.40s`)
+  with guard active and empty. Nine lane-owned files committed (oracle test,
+  receipt, 7-file sealed evidence dir); HEAD == origin == remote
+  `c336981beeae411dd4dad8735421964a71aa58c2` verified via `ls-remote`. No
+  `src/nexus` change — mirror obligation not triggered. Fixture-only evidence;
+  real-verifier/live-VPN HOLDs stand.
+- **Ledger check for refill candidates (complete)**: R1–R5 all
+  consumed/landed (R1 `b3b7f657`, R2 `9eae1371`, R3 `c336981b`, R4 `31c81aed`,
+  R5 closed via F1 `1ac15390` / F2 `dcc7571f` / F3 `75439153` + H12 hold);
+  H1–H17 all gated behind named authority blockers (UI chain H9, provider HOLDs
+  H15/H16, live gates H2–H7, install/live verification H14/H17, credential
+  scrubbing H13, methodology authority H1, register dispositions H10/H11, pin
+  drift H12); SL-3/SL-5 remain gated behind the UI chain. **No ungated
+  runnable refill exists.** No further lane is dispatched; fabricating work to
+  occupy agents is prohibited.
+- **One lane running: L41** (baseline VALIDATE at `716aacb4` in isolated
+  worktree `H:\nexus-baseline-l41-wt` — untracked artifacts: evidence dir
+  `evidence/integration-baseline-post-l39-20261210/` and receipt
+  `integration-baseline-receipt-20261210.md`; receipt ownership reconciled at
+  landing). Expected deltas vs the L23b baseline pin `896b1c0c` (9 failed /
+  3604 passed / 8 skipped / 4 deselected): docker CMD node passes (F1
+  `1ac15390`); preformat deterministic (F2 `dcc7571f`); the 7 AMBIGUOUS
+  pin-drift nodes remain known-HOLD. Lane-count shortfall recorded honestly:
+  1 of the 5 target lanes running, no legal refill available.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
