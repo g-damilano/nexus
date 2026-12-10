@@ -950,6 +950,23 @@ README-only discovery links, not application merges.
   server.py — L19 owns it). L29 = S2 bootstrap journey projection (BUILD; owns
   `scripts/management_bootstrap_journey.py` + oracle tests + receipt;
   scripts/ only, no mirror obligation). L19, L23b, L26 continue.
+- L26 provider-settings obligations map landed (single file
+  `docs/web-control-centre/provider-settings-obligations-map-20261209.md`,
+  integrator reviewed on both axes): 32 discrete obligations — NONE(scoped) 10
+  / PARTIAL 16 / MISSING 1 (O-GUIDE-4 Simple/Expert governed surface) / HOLD 5
+  discrete grouped into clusters H-1..H-9, all held obligations refuse fixture
+  equivalence. Top candidate slices named with write boundaries only: SL-1
+  Settings-driven library gating (named frontier, UI-bound → rides the UI
+  browser gate), SL-3 reusable guided configuration for later changes, SL-2
+  library update-failure preservation contract. R1 integration remains gated on
+  L19 landing plus R2 semantics; L28's oracles freeze from
+  provider-setup-state-v1.md, not from this in-flight map.
+- Refill dispatch: L26 slot retired; L30 = S1 release build-context audit
+  (oracle-first BUILD per L27 map §3 slice 1; owns
+  `scripts/management_release_context_audit.py` + one new oracle test file +
+  its own evidence dir + receipt; read-only on `docker/` Dockerfile and
+  `.dockerignore`; no lane overlap with L29's journey module or L19's fence).
+  Five lanes running: L19, L23b, L28, L29, L30.
 
 ## Evidence
 
