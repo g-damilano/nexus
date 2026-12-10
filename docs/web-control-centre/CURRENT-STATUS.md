@@ -1395,6 +1395,54 @@ README-only discovery links, not application merges.
   its own receipt/doc file; no overlap with any lane boundary.
 - Five lanes running: L36, L38, L40, L41, L42.
 
+## 2026-12-10: L38 (R1) and L40 (S4) landed; lane count recorded honestly short
+
+- **L38 landed at `b3b7f657`** (R1 provider-settings integration — Settings
+  surface wired to the qualified provider-setup state machine, consuming landed
+  R2 `9eae1371` read-only). Integrator verification, all axes: (1) mirror
+  blob identity pre-commit — `src/nexus/management/provider_settings_integration.py`
+  and `nexus/management/provider_settings_integration.py` both
+  `43283bc32e7a1e8b0687e8a9df8e48e0c5a22eca` (mirror obligation met, byte-equal);
+  (2) fresh independent replay of the frozen oracle
+  `tests/test_provider_settings_integration.py` (blob `6716d0c3…`, 10 functions /
+  13 nodes): **13 passed EXITCODE=0**, guard lines present; (3) sibling replay
+  `test_provider_setup_obligations.py` + `test_provider_setup.py`: **55 passed
+  EXITCODE=0** (23 R2 obligations + 32 provider_setup); (4) credential scan
+  zero hits across all lane files; receipt audited in full. Lane-disclosed
+  post-RED oracle kwargs-merge fix stands (semantics preserved, oracle never
+  weakened). Fixture-only evidence stands; H15/H16 provider HOLDs stand.
+  Remote blob readback after push verified exact on the remote tree:
+  src/mirror `43283bc3…` (identical), oracle `6716d0c3…`.
+- **L40 landed at `bd19ecca`** (S4 legacy-path separation declaration —
+  ordinary stage management-only; expert paths declared legacy-only;
+  declaration module `scripts/management_legacy_path_separation.py` blob
+  `61d0f921…`, frozen oracle `tests/test_deployment_bootstrap_legacy_path_separation.py`
+  blob `1af840d1…`). Integrator verification: (1) all 11 lane-owned paths'
+  `git hash-object` readback matched the lane manifest 11/11; (2) fresh
+  independent replay of the frozen oracle: **23 passed EXITCODE=0**, guard
+  lines present; receipt audited in full — declaration outcome
+  `PASS_SCOPED` / `legacy_path_separation_declared_scoped`, all authority
+  flags false, RED-before proof (`ModuleNotFoundError` exit 2) recorded;
+  mission discrepancy (`docker/start_docker.sh` never existed; real launcher
+  `scripts/start_docker.sh`, added `b3c1a385`) recorded in the receipt; the
+  superseded UTF-16 prefix log retained as `green-replay-prefix-superseded.txt`
+  and never accepted as GREEN (UTF-16LE+BOM evidence encoding by design);
+  gap (d) recorded `closed: false`; L20 bash HOLD stands. Remote blob
+  readback exact for both deliverables. Single-agent review only.
+- Push `716aacb4..bd19ecca`; remote HEAD confirmed `bd19ecca56f1044a7053cac21899fc8b0398df7c`
+  (ls-remote), HEAD == origin. Working tree carries only in-flight artifacts:
+  L41 evidence dir `evidence/integration-baseline-post-l39-20261210/` and
+  L36 oracle `tests/test_provider_setup_http_integration.py`.
+- **Lane-count shortfall recorded honestly**: after these landings only three
+  lanes remain running (L36 R3 BUILD, L41 baseline VALIDATE, L42 skill-repo
+  EXPLORE). Per the scoping decision, every RUNNABLE-NOW ledger class is
+  consumed or in flight (R1→L38 landed, R2 `9eae1371`, R3→L36, R4 `31c81aed`;
+  F1/F2/F3 closed), SL-3/SL-5 remain gated behind the UI chain (H9), and L42
+  was the only non-gated refill candidate (now running). No further refill is
+  dispatched; fabricating work to occupy agents is prohibited. The loop
+  continues on the three in-flight lanes; on their landings the same check
+  applies.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
