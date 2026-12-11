@@ -4129,6 +4129,23 @@ README-only discovery links, not application merges.
   custody. No in-place sealed pin refresh, weakening or assumed pass.
 - No push/live operations or terminal declaration. Register remains unchanged.
 
+## 2026-12-11: post-feature frontier delta selects exact saved-account reuse
+
+- [Frontier delta](evidence/terminal-reconciliation-20261211/post-feature-frontier.md)
+  reviews only gaps affected by new functional source; does not repeat full
+  41-row/95-line maps or duplicate running full integration.
+- Ranked next: protected provider/release/sample-specific saved-account reuse
+  through canonical encrypted draft and explicit verification flow. No global
+  credential inference from mixed endpoint records, schema/namespace/default/
+  runtime fallback expansion, secret HTTP projection or automatic action.
+- Same BUILD session freezes contract only while integration source is frozen.
+  Current public attribution needs qualified pure captures; active acquisition
+  needs seven production decisions; operational update six decisions/downgrade
+  remain separate. Those gaps are not all private/live authority holds.
+- Two useful lines active: exact full-integration replay and rank1 source-contract
+  design. No source/test writes or new per-case qualification campaigns during
+  integration; no push, full-head pass or terminal predicate assumed.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
