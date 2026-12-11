@@ -4421,6 +4421,22 @@ README-only discovery links, not application merges.
   proof. Viewer STOP/full D02/installed/live/native/H12/Q01/G17 remain separate.
   No push, operation, register promotion or terminal declaration.
 
+## 2026-12-11: reviewed credential-change contract frozen during integration
+
+- [ACR contract](account-change-review-contract-20261211.md) defines additive
+  protected preview/confirm/cancel. Preview accepts no secrets; exact saved
+  explicit service intersections, legacy/runtime impact unknown, desired-only.
+- One nonsecret account-local review slot reuses existing preview conventions
+  without a generic token service. Original whole-config CAS, exact endpoint/
+  inventory/scope/session, exclusive60s expiry and one-attempt consumption.
+  Canonical save once, provider binding omitted/preserved without new proof.
+- Existing GET/PUT behavior unchanged; unselected ciphertext/member/defaults/key
+  remain protected. Post-save uncertainty consumes review without retry/rollback
+  claims. Proposed accounts/server mirrors/new tests only; no schema change.
+- Independent contract review required; running full integration retains source
+  freeze. No source/test execution or implementation acceptance from this design,
+  no push/live operation, register promotion or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
