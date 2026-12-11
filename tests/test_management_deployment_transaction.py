@@ -575,3 +575,99 @@ def test_every_result_hardcodes_all_read_only_flags_false():
     ]
     for result in results:
         read_only_flags(result)
+
+
+# ------------------------------------------------- retry conflict-overwrite
+# Review-derived oracle (independent-review-l67-receipt-20261211.md, finding
+# #1 [Low, ND-03]): retry_step on a recorded CONFLICT/failed entry replaces the
+# entry with the caller's new evaluation (producer lines 336-341), so a recorded
+# CONFLICT can be recovered to OK and the ledger state can move failed ->
+# in_progress. The L67 reviewer judged this safe at the fixture/contract level
+# (caller owns the ledger; nothing real consumes this seam yet) and advised
+# re-qualification before the seam drives a real installer. The tests below pin
+# the CURRENT observed behavior deliberately: they FAIL if the overwrite path
+# is ever refused (semantics tightened) and FAIL if the open-time conflict guard
+# is ever weakened (semantics loosened). Module semantics unchanged by this
+# slice; the recovery path remains fixture-level only and is NOT qualified for
+# real installers.
+
+
+def test_retry_overwrite_of_recorded_conflict_pins_failed_to_in_progress():
+    # (a) The overwrite path, pinned end-to-end: a recorded CONFLICT entry is
+    # replaced in place (not appended), the ledger moves failed -> in_progress,
+    # the effect records at most once, and a subsequent record_step proceeds
+    # normally. The entry kind chosen at open time is never rewritten by retry.
+    ledger = open_fresh()
+    recorded = record_step(ledger, "discover",
+                           {"outcome": "CONFLICT", "code": "host_probe_failed"})
+    assert recorded["outcome"] == "CONFLICT"
+    assert recorded["ledger_state"] == "failed"
+    assert ledger["effects"] == []
+
+    recovered = retry_step(ledger, "discover", ok(code="host_discovered"))
+    assert recovered["outcome"] == "OK"
+    assert recovered["code"] == "host_discovered"
+    assert recovered["step"] == "discover"
+    assert recovered["replayed"] is False
+    assert recovered["ledger_state"] == "in_progress"
+    # Entry overwritten in place: exactly one discover entry, outcome and code
+    # replaced by the caller's recovery evaluation.
+    assert ledger["steps"] == [
+        {"step": "discover", "outcome": "OK", "code": "host_discovered"},
+    ]
+    assert ledger["effects"] == ["discover"]
+    assert ledger["entry_kind"] == "fresh"
+    read_only_flags(recovered)
+
+    # The ledger continues normally after the overwrite.
+    subsequent = record_step(ledger, "plan", ok(code="plan_ready"))
+    assert subsequent["outcome"] == "OK"
+    assert subsequent["ledger_state"] == "in_progress"
+    assert ledger["effects"] == ["discover", "plan"]
+    read_only_flags(subsequent)
+
+
+def test_retry_overwrite_window_closes_once_entry_is_ok():
+    # The overwrite applies only to recorded non-OK entries. Once a CONFLICT
+    # entry is recovered to OK by retry, the overwrite window closes: further
+    # retries — even with hostile CONFLICT evaluations — replay the recorded OK
+    # with zero ledger change, and the effect is never duplicated or removed.
+    ledger = open_fresh()
+    record_step(ledger, "discover",
+                {"outcome": "CONFLICT", "code": "host_probe_failed"})
+    recovered = retry_step(ledger, "discover", ok(code="host_discovered"))
+    assert recovered["outcome"] == "OK"
+    assert recovered["ledger_state"] == "in_progress"
+    assert ledger["effects"] == ["discover"]
+    before = deepcopy(ledger)
+
+    hostile = retry_step(ledger, "discover",
+                         {"outcome": "CONFLICT", "code": "still_blocked"})
+    assert hostile["outcome"] == "OK"
+    assert hostile["code"] == "host_discovered"
+    assert hostile["replayed"] is True
+    assert hostile["ledger_state"] == "in_progress"
+    assert ledger == before
+    read_only_flags(hostile)
+
+    for _ in range(3):
+        retry_step(ledger, "discover", ok())
+    assert ledger["effects"].count("discover") == 1
+    assert len(ledger["steps"]) == 1
+
+
+def test_open_guard_still_refuses_conflict_entries_despite_retry_overwrite():
+    # (b) Negative companion: the recovery path above is reachable only INSIDE
+    # an already-opened ledger. It must never become a way to OPEN a conflicting
+    # entry: all three conflict observations still refuse with BLOCKED
+    # install_entry_conflict and no steps key. This invariant must not weaken.
+    for observed in (
+        observations(conflicting_workloads=["pihole"]),
+        observations(existing_nexus=True, state_preserved=False),
+        observations(failure_recorded=True, management_ready_claimed=True),
+    ):
+        result = open_transaction(observed, "LOCAL-DOCKER", "local", IDENTITY)
+        assert result["outcome"] == "BLOCKED"
+        assert result["code"] == "install_entry_conflict"
+        assert "steps" not in result
+        read_only_flags(result)

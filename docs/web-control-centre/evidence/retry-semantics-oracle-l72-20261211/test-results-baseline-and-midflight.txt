@@ -1,0 +1,62 @@
+L72 retry-semantics oracle pin — baseline and mid-flight test captures (verbatim)
+Date: 2026-12-11. Harness (never bare pytest):
+$env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_deployment_transaction.py
+
+===========================================================================
+1) BASELINE — before any edit, working tree at lane-start pin bd0ec57b
+   (test-file blob b78e9c1de5caa19db5ffb5c6979543596adb4cff; producer blob
+   6c8fea8b5419b219569727adc58010c29a2c619b). Exit 0.
+
+Packaged imports: <repo>/src/nexus; offline guard active
+.......................................................................  [100%]
+71 passed in 0.10s
+Offline guard blocked events: []
+
+===========================================================================
+2) MID-FLIGHT — first version of the three new tests. Test 2 as drafted
+   asserted a reverse overwrite (recovered-OK entry re-overwritten to
+   CONFLICT). It FAILED against the real module: retry_step on a recorded OK
+   entry replays the recorded outcome permanently (producer lines 330-335),
+   so the hostile CONFLICT evaluation was ignored (replayed: True, outcome
+   OK). The draft was corrected to pin the ACTUAL semantics
+   (test_retry_overwrite_window_closes_once_entry_is_ok). This failure is
+   retained as direct evidence that the new tests bind to real module
+   behavior, not to the test author's assumptions. Exit 1.
+
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 97%]
+F.                                                                       [100%]
+================================== FAILURES ===================================
+___ test_retry_overwrite_back_to_conflict_restores_failed_and_keeps_effect ____
+
+    def test_retry_overwrite_back_to_conflict_restores_failed_and_keeps_effect():
+        # The overwrite is bidirectional and effects are append-only: recovering a
+        # CONFLICT entry to OK, then re-recording CONFLICT, restores the failed
+        # state and the new code wins, while the already-recorded effect is NOT
+        # removed (ledger validation only requires OK steps to be a subset of
+        # effects). A recorded-OK entry, by contrast, still replays unchanged.
+        ledger = open_fresh()
+        record_step(ledger, "discover",
+                    {"outcome": "CONFLICT", "code": "host_probe_failed"})
+        retry_step(ledger, "discover", ok(code="host_discovered"))
+        assert ledger["state"] == "in_progress"
+        assert ledger["effects"] == ["discover"]
+
+        reconflicted = retry_step(ledger, "discover",
+                                  {"outcome": "CONFLICT", "code": "still_blocked"})
+>       assert reconflicted["outcome"] == "CONFLICT"
+E       AssertionError: assert 'OK' == 'CONFLICT'
+E
+E         - CONFLICT
+E         + OK
+
+H:\nexus-wcc-v01\tests\test_management_deployment_transaction.py:645: AssertionError
+=========================== short test summary info ===========================
+FAILED H:\nexus-wcc-v01\tests\test_management_deployment_transaction.py::test_retry_overwrite_back_to_conflict_restores_failed_and_keeps_effect
+1 failed, 73 passed in 0.14s
+Offline guard blocked events: []
+
+===========================================================================
+3) POST — final state (see test-results-post.txt): 74 passed, exit 0,
+   both guard lines verbatim, run at final HEAD 8c4176e5 (docs-only
+   intervening landings; test/producer blobs identical at every pin).
