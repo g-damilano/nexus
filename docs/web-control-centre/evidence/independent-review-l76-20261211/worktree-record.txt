@@ -1,0 +1,23 @@
+L76 worktree / isolation record
+
+- Review target pinned at lane start: git rev-parse HEAD =
+  4568e8e23d082f2c1e5581ac8eafa3e4fb6a7de2 (branch feature/web-control-centre-v01).
+  The commit under review WAS the branch head at pin time.
+- Dirty tree observed at pin (NOT reviewed, NOT run): M tests/test_management_no_login_posture.py
+  (L74), M tests/test_management_topology_preflight.py (L75), untracked L69/L45c/L74/L75
+  evidence dirs + receipts. All review reads used `git show 4568e8e2:<path>` /
+  `git cat-file -p` (committed blobs only).
+- Scratch worktree: `git worktree add --detach H:\nexus-l76-wt 4568e8e2` — detached,
+  HEAD verified 4568e8e23d082f2c1e5581ac8eafa3e4fb6a7de2 before any run.
+- Runs performed inside the worktree only (see test-capture.txt):
+  (1) landing-commit run: 74 passed, exit 0;
+  (2) baseline replay with 4568e8e2^ test blob swapped in: 71 passed, exit 0;
+      file restored with `git checkout -- tests/...` afterwards.
+- Teardown: `git worktree remove --force H:\nexus-l76-wt` — confirmed gone via
+  `git worktree list`. Out-of-repo scratch blob dumps in %TEMP%
+  (l76-module.py, l76-tests.py, l76-tests-old.py, l76-spec.md, l76-scan.txt) deleted.
+- HEAD moved during the review (orchestrator activity): lane saw 4568e8e2 -> cd02c16d
+  (L74) -> 56c80890 (L75) -> 210aac99 (dispatch docs). `git merge-base --is-ancestor
+  4568e8e2 HEAD` exit 0 — review target remains in branch history. L76 made NO commits,
+  NO pushes, NO source/test/doc modifications outside the write boundary
+  (receipt + this evidence dir). No docker, no app runs, no live anything.
