@@ -3525,6 +3525,46 @@ README-only discovery links, not application merges.
   Integrator persists report only; no application tests, deployment,
   credentials, push, worker or occupancy changes.
 
+## 2026-12-11: concrete provider work found — BUILD resumed
+
+- [Provider/ledger reconciliation](evidence/terminal-reconciliation-20261211/provider-ledger-goals.md)
+  identifies missing durable provider/library/version binding and safe
+  synthetic acquisition/activation. PIA rights/live-verifier holds do not
+  block every source implementation. Prior all-blocked conclusion invalid.
+- R1 pure composition and R2/R3 tests are not proof of delivered provider
+  workflow. Atomic coverage, shipping Settings equivalence and packaging
+  prerequisites remain UNKNOWN, not implicitly HOLD.
+- BUILD owns accounts.py in packaged/root mirrors, account tests, and one
+  receipt/evidence set: integrate canonical durable binding without changing
+  encryption, defaults or persistence policy. Synthetic state only, fresh
+  scoped baseline/after replay, CAS/restart/failure preservation.
+- Independent VALIDATE owns its separate receipt/evidence and first reviews
+  contract/oracles only. Exact-version independent replay is sequenced after
+  BUILD integration; no racing tests against in-flight files.
+- Five lines running: three remaining clause reconciliation lanes plus
+  provider-binding BUILD and VALIDATE. Acquisition/update source work queued
+  behind qualified storage contract, not discarded.
+- No real credentials, network/downloads, live operations, deployment, push,
+  worker or occupancy changes. No acceptance or terminal predicate claimed.
+
+## 2026-12-11: protected-product mapping adds independent source work
+
+- [Protected-product reconciliation](evidence/terminal-reconciliation-20261211/protected-product.md):
+  48 grouped obligations mapped, not atomic completeness or acceptance.
+  Advanced editability, log viewer, qualification/progress integration,
+  inventory change projection and apply/rollback journeys remain functional
+  gaps or UNKNOWNs. They are not all blocked by live/human acceptance.
+- Selected S1 BUILD: canonical desired regional main-count/rotation-interval
+  projection/edit through ConfigurationStore and protected HTTP authority.
+  Whole-document revision required; shared-region impact disclosed; exact
+  membership/credentials/defaults/unknown fields preserved. No runtime apply.
+- Disjoint production boundary: configuration.py/server.py and mirrors;
+  new dedicated tests plus receipt/evidence. Provider binding BUILD retains
+  accounts.py boundary. UI/rendered editor explicitly out of this increment.
+- Five useful lines active: acceptance and deployment reconciliation,
+  provider binding BUILD/VALIDATE, advanced-pool BUILD. Deferred source gaps
+  retained as queue, not silently reclassified HOLD. No terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
