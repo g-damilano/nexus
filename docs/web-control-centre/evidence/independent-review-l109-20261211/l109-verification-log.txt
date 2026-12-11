@@ -1,0 +1,126 @@
+L109 (VALIDATE) — independent soundness review of the L52c H01 native-journey receipt
+Reviewer session: lane L109, read-only audit. 2026-12-11. No commits, no pushes, no register/status/ledger edits, no test runs, no docker.
+
+== Review target ==
+Receipt:  docs/web-control-centre/native-journey-h01-l52c-receipt-20261211.md (91 lines)
+Evidence: docs/web-control-centre/evidence/native-journey-h01-l52c-20261211/ (10 files)
+Referenced historical evidence: docs/web-control-centre/evidence/native-journey-h01-l52-20261210/ (8 files, cancelled lane)
+Register: docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json (read-only)
+Status:   docs/web-control-centre/CURRENT-STATUS.md (read-only)
+
+== HEAD pin at review start ==
+git rev-parse HEAD -> 2e250b62e86a15e952eac356805d512652447b78
+Branch: feature/web-control-centre-v01
+Pre-existing untracked (other lanes, untouched by L109): independent-review-l102/l104/l105 receipts + evidence dirs.
+No modified tracked files at review start.
+
+== Q1 claim-backing checks (all read-only) ==
+1. L52c evidence dir listing: 10 files, sizes auth-mode-response.txt 102, health-response.txt 1422,
+   launch-stderr.txt 0, launch-stdout.txt 246, protected-probe-bodies.txt 424, protected-probes.txt 415,
+   root-body.html 29996, root-headers.txt 1382, teardown.txt 2003, token-issuance.txt 720.
+   Matches receipt section 4 index (10 files) and section 4 capture note (root-body.html on-disk 29996 B).
+2. launch-stdout.txt: "Local management: http://127.0.0.1:18768/" + bootstrap-token guidance +
+   "Token expires in 15 minutes" — backs step 1/2/3 stdout claims verbatim.
+3. health-response.txt: Status 200, Content-Length 27, Content-Type application/json, Cache-Control
+   no-store, full security headers, Server Python/3.12 aiohttp/3.14.5, Body {"management": "available"}.
+   CL 27 arithmetic: {"management": "available"} = 27 chars — internally consistent. Backs step 4.
+4. root-headers.txt: Status 200, Content-Length 29962, CSP default-src 'none'…, nosniff, DENY,
+   no-referrer, no-store, text/html. Backs step 5 (CL 29962) and section 4 authoritative-size note.
+5. token-issuance.txt: bootstrap-token 44 B, bootstrap-auth.json 113 B, credential.key 45 B,
+   instance-id 37 B, configuration.json 49 B, profiles/ + diagnostic-history/ dirs, admin-auth.json
+   present False, verifier hash present (value NOT recorded), expires_at=1796952711.436954.
+   Expiry arithmetic: epoch 1796952711 - 1796947200 (= 2026-12-11T00:00:00Z) = 5511.44 s = 01:31:51Z.
+   Launch implied ~01:16:51Z (~900 s lifetime), inside the claimed ~01:13-01:37 UTC window. Backs step 3.
+6. protected-probes.txt: 6 unauthenticated GETs (/api/inventory, /api/configuration, /api/session,
+   /api/status, /api/service-control, /api/accounts) all -> 401; POST /api/login invalid-token:
+   no Origin -> 403, same-origin -> 401, cross-origin -> 403. Backs step 6 exactly.
+7. protected-probe-bodies.txt: exact bodies "Local login required." (401) and "Invalid, used or
+   expired token. Restart management for a new local token." (401); NOTE records 2 deliberate
+   invalid-token attempts, lockout threshold 5, no lockout. Threshold 5 corroborated in source:
+   src/nexus/management/server.py lines 441/453 "manager.login_failures >= 5". "Local login required."
+   corroborated at server.py:302. Backs step 6.
+8. auth-mode-response.txt: GET /api/auth -> 200 {"mode": "bootstrap", "remember_days": 0,
+   "setup_required": true}. Backs step 7 /api/auth claim verbatim.
+9. root-body.html markers: "Sign in to Nexus" (line 27), "login-guidance" (line 29), "login-form"
+   (line 30), "initialise-confirm" + "confirm-password" (line 32) — all present. Backs step 7 markup claims.
+   Static asset references (/app.js, /style.css, /components.css) present at lines 7-9.
+10. teardown.txt: PID 26212 killed, exit 1 expected, port 18768 0 listeners, 8765/8766 never bound,
+    both temp dirs Test-Path False, no src/*.log, repo-root log baseline sizes, nexus-preview 200 before/after,
+    l51r containers untouched, uptime observation recorded as not caused by this lane, working-tree M
+    index.html attributed to parallel L54. Backs section 7 items 1-6 and the L54 attribution.
+11. Cancelled-lane dir (historical): exactly 8 files on disk (launch-stderr/stdout 0 B, launch2-stderr/
+    stdout-unbuffered 0 B, get-health-response.txt, get-root-body.html 29996 B, get-root-headers.txt,
+    state-dir-listing.txt). Receipt section 2's honest "task text said 9; only 8 exist" is correct;
+    CURRENT-STATUS line 1793 dispatch text indeed says "9 existing evidence files".
+    get-health-response.txt: 200 {"management": "available"} — backs section 2.
+    get-root-headers.txt: CL 29962, full CSP header line, Server Python/3.12 aiohttp/3.14.5 — backs
+    section 2 (CL identical to L52c run; Server string match).
+    state-dir-listing.txt: bootstrap-auth.json 114 (cancelled run) vs 113 (L52c run) — receipt quotes
+    each correctly in its own section; no conflation.
+    get-root-body.html contains the same multibyte re-encoding artifacts (lines 29/96/113/139/149) —
+    backs the section 4 "cancelled lane's copy shows the same artifact" note.
+12. Source-side claims:
+    src/nexus/utilities/logger.py:40 DEFAULT_LOG_DIR = Path(os.getenv("NEXUS_LOG_DIR", Path.cwd())) —
+    matches the code quoted in section 6 verbatim.
+    src/nexus/management/bootstrap.py:315 web.run_app host=127.0.0.1 unless lan_address — backs
+    section 2a loopback-only bind claim (no LAN flags passed).
+13. Residue claims at review time: src/*.log absent (Get-ChildItem src -Filter *.log: none);
+    repo-root logs: nexus.log 0, nexus_debug.log 9475515, nexus_info.log 29521957, two 2025 rotated
+    logs present — byte sizes match section 6/teardown baseline exactly. No .log files tracked in git.
+14. HEAD pin existence/ordering: f5ddc4f784544bcc1c8a5b7d12d97abb83ac98b2 and
+    4fdb39ef37a6745eea1fe7300553ad5d4a524fc7 both resolve; both are ancestors of landing commit
+    6a298389 (merge-base --is-ancestor OK). Consistent with the receipt narrative; wall-clock HEAD
+    at lane start/teardown not retroactively re-verifiable (advisory, see receipt F-2).
+15. Static-asset size cross-check (finding F-1): receipt step 7 claims served /app.js 147729 B,
+    /style.css 2399 B, /components.css 7731 B. No cited evidence file records any asset response.
+    Git blob sizes (LF): app.js 144907 at f5ddc4f7, 4fdb39ef, 6a298389, 3922ed75 and HEAD — unchanged
+    by any commit since d7825bd4. Working tree (CRLF checkout, clean status): app.js 147476,
+    style.css 2399, components.css 7731. The two CSS figures match the working tree exactly;
+    the app.js figure (147729) matches NO plausible tree state (+253 B vs working tree, +2822 vs blob).
+    Unbacked numeric sub-claim; journey-relevant HTML/auth claims unaffected.
+
+== Q2/Q3 coherence checks (read-only) ==
+Register H01 (design-system/UX-ACCEPTANCE-REGISTER-v1.json):
+  - case entry line ~928: "id": "H01", stage 08, findings UX09, invariants INV05/INV08,
+    scenario "Actual supported clean-host install, protected access, expired/reused/foreign token and
+    reissue/restart", oracle "... Hold unavailable platform.", "status": "NOT_RUN". No execution_record.
+  - disposition map line 53: "H01": {"disposition": "not_run", "audit": "A06; narrower management/IO
+    scopes do not qualify ordinary installation"}.
+  Receipt alignment: receipt claims zero closure (sections 3 steps 8-15 NOT_RUN; section 5 "qualifies
+  nothing on the Linux native or Docker routes, and no H01 closure is claimed"; section 8 "H01 closure:
+  not claimed. Any kind of closure claim: not made."). A source-tree Windows run does not meet the
+  register's clean-host-install scenario — exactly the A06 audit rationale. No tension; register state
+  at HEAD (NOT_RUN/not_run) is unaffected by this receipt.
+CURRENT-STATUS.md mentions:
+  - line 1792-1795: L52c dispatch matches receipt scope (isolated nexus-l52c-state, port 18768,
+    no source-tree residue, Windows-approximation caveat mandatory) — all present in receipt.
+  - lines 1849-1866: L52c landing fold at 6a298389 — substance matches receipt item-for-item (loopback
+    bind, health 200, CL 29962, 6x401, 403 fence, 401 invalid, cross-origin 403, 2 attempts, first-run
+    markup, /api/auth bootstrap, NOT_RUN list, no closure claim, register untouched, teardown).
+    "19 committed files" arithmetic: 1 receipt + 10 L52c evidence + 8 cancelled-lane evidence = 19,
+    confirmed by git show --stat 6a298389 (19 files, 746 insertions).
+    Note (advisory): the fold's phrase "journey observed PASS at HTTP level" is a compression; the
+    receipt itself claims only per-step OBSERVED results with steps 8-15 NOT_RUN and no overall PASS.
+    Fold-level wording only; register untouched; no coherence impact on H01.
+  - line 3096-3097: dispatch of L109 to review this receipt — matches this task.
+
+== Q4 hygiene + custody ==
+Credential scan (regex [A-Za-z0-9+/=_-]{40,} + assignment patterns token|secret|password|
+passphrase|apikey|credential):
+  - receipt: 6 long runs — 2 commit SHAs (40-hex: f5ddc4f7…, 4fdb39ef…) and 4 long file paths
+    (docs/web-control-centre/…, 64-66 chars). All classified false-positive (SHAs/paths). 0 assignments.
+  - all 10 L52c evidence files: 0 hits.
+  - all 8 cancelled-lane evidence files: 0 hits.
+  - "invalid-probe-not-a-real-token" (28 chars) is the deliberate placeholder named in receipt section 7;
+    below scan threshold; correctly classified by the receipt itself.
+  - token-issuance.txt records only file names, byte sizes, and the expiry timestamp — no credential
+    values anywhere, consistent with the receipt's credential-handling boundary claim.
+Custody (landing -> HEAD byte identity):
+  - landing commit 6a2983891f52947b2e0e964e704babe80fe1f965 exists, 2026-12-11 03:00:19 +0100.
+  - git diff --stat 6a298389 HEAD -- (receipt + both evidence dirs): EMPTY -> byte-identical.
+  - 6a298389 is an ancestor of HEAD 2e250b62.
+Boundary confirmation (L109 writes):
+  - created: docs/web-control-centre/independent-review-l109-receipt-20261211.md
+  - created: docs/web-control-centre/evidence/independent-review-l109-20261211/ (this file only)
+  - zero modifications to any tracked file; no L102/L104/L105 dirs or receipts touched; no register/
+    CURRENT-STATUS/ledger edits; no worktrees; no commits/pushes.
