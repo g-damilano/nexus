@@ -2843,6 +2843,35 @@ README-only discovery links, not application merges.
   soundness, pin-drift characterization, no-closure framing, hygiene.
 - **Lane count: 5 confirmed** (L94, L95, L96, L97, L98).
 
+## 2026-12-11: L95 landed at `d448a04f`; L99 dispatched
+
+- **L95 landed at `d448a04f`** — review of the L88 lifecycle receipt:
+  **SOUND overall**, 4 minor advisories. Timing arithmetic independently
+  re-derived (kill-delivery delta 1575.86 ms ≈ 1576 ms recorded — exact;
+  48 B at 8 B/250 ms coherent); W1 pre-commit classification sound (drip
+  aborted at offset 64 < 114 → scrypt never ran); spec lines 29/110
+  characterization neither over- nor underclaimed (fresh bootstrap token
+  correctly labeled observed behavior, not spec-sanctioned); scrub **CLEAN**
+  (REDACTED marker only, no literal remains); cleanup/preview continuity
+  verified against live read-only docker state. **Advisories:** A1 — kill-
+  delivery/scrypt calibration raw outputs not preserved (observed delivery
+  ~629 ms; conclusion holds either way); A2 — inspector invocation line not
+  preserved verbatim; A3 — receipt §5 Phase-A timestamps mis-transcribed
+  ~101 s early (evidence 03 authoritative; no substantive claim depends on
+  it); A4 — build pin `eb49dfa9` vs landing pin `1dd88250` by design with
+  ancestor proof. **H02 picture now fully fed** (L88 + L95) — stays NOT_RUN.
+- **L99 dispatched (VALIDATE):** fresh full-suite replay at current HEAD in
+  an isolated worktree (`H:\nexus-l99-wt`, own name, disjoint from all
+  lanes) with the `zt_real_loguru` plugin. Expect **4009 passed** (4008 +
+  `c81249e9`'s +1 test — disclosed delta vs the L81 floor, not a
+  regression); verify the 7-failure AMBIGUOUS set is byte-identical
+  normalized against the L81 floor and the L58 origin; guard lines
+  mandatory; no docker, no preview contact. Feeds Q01/Q02 and the reframe's
+  §2.3 at landing time.
+- **Lane count: 5 confirmed** (L94, L96, L97, L98, L99). Blocker reframe
+  finalization waits on L94/L96/L97/L98 confirming the cited receipts plus
+  L99's fresh floor.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
