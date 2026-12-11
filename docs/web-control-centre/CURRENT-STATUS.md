@@ -1801,6 +1801,51 @@ README-only discovery links, not application merges.
   same results (condition-(b) premise still failing while lanes run), using
   L49 memo §4 wording.
 
+## 2026-12-11: L53r landed at `aac83d22`, L47c landed at `4fa73187`; L54 (BUILD) and L55 (Q01 execution) dispatched — lane count 5 of 5
+
+- **L53r landed at `aac83d22`** (`aac83d2292f3507922516282080b00764cf5e37b`,
+  mirror-parity + register audit memo), pushed and remote-verified; credential
+  scan clean, boundary exactly the one memo. Findings: **mirror parity HOLDS**
+  (104 tracked files each side, strict 1:1 mapping, zero mismatches, zero
+  one-side-only); **register tally consistent** — 34 PASS_SCOPED / 2 HOLD
+  (L03, D02) / 5 NOT_RUN (H01, H02, Q01, Q02, Q03), matching CURRENT-STATUS
+  and ledger §2a claims; **all five recent landings verified** (commit exists,
+  paths match description, pinned HEADs are real ancestors, no src/tests/register
+  touches). One wording-level flag booked: ledger H11's "Register HOLD:
+  D01–D04" is the per-case `currentness_record` disposition axis, while the
+  register *status* field shows D01/D03/D04 PASS_SCOPED — not a numeric
+  divergence. **Ledger H11 line clarified in place** (axis note added) in this
+  fold commit; no register edits.
+- **L47c landed at `4fa73187`** (`4fa73187f2ac07b98755a0b72746fc481b41be61`,
+  H14 image qualification receipt + L47 evidence dir incl. L47c verification
+  file 07), pushed and remote-verified; credential scan clean (long-string hits
+  are hashes/hexdumps only), append-only boundary honored (files 01–06
+  byte-unchanged). Observed PASS (scoped): image identity/provenance, isolated
+  hardened run, unauthenticated HTTP surface (Host pinning, CSRF rejection),
+  in-container `run-runtime.sh` execution (guard demo, dry-run lifecycle,
+  byte-exact transfer; EXIT=130 harness-stop caveat recorded as inference),
+  D02 unauthenticated log-source probe (all log endpoints session-gated →
+  finding: no log endpoints on the login-free surface). NOT_RUN honest: image
+  **build** qualification (no rebuild performed), D02 full authenticated
+  qualification (H11 HOLD stands). Cleanup independently verified: zero
+  `nexus-l47*` resources, ports free, image retained, preview untouched (HTTP
+  200, 0 restarts). Register untouched — H14/D02 closures remain gated.
+- **L54 dispatched (BUILD, `ses_d9d57b34affee7jmgOLbnDZ4cK`):** the bounded
+  accessibility fix from L48 triage — skip-link focus gap (`#main` lacks
+  `tabindex="-1"`). Minimal source change + identical mirror change (parity
+  mandatory) + one bounded test, run via the safe_pytest harness with guard
+  lines. Favicon 401 explicitly out of scope. Write boundary: the changed
+  src/nexus + nexus/ files, test file(s), receipt + evidence dir. No docker.
+- **L55 dispatched (VALIDATE, `ses_d9d4d8c3fffe0dwvx1Hlc3RwDd`):** Q01
+  installed-regression EXECUTION per the L50 readiness memo — preflight
+  satisfied (L45 `f5ddc4f7`, L46 `62b8b9fb`, L47c `4fa73187`, L48 `8df48353`
+  all landed). Frozen full suite in a scratch worktree pinned at `4fa73187`
+  (isolation mandatory: L54's uncommitted source edits must not contaminate
+  the replay), verbatim 7-node H12 floor check, guard self-check, P1–P4
+  read-only probes. No Q01 closure claim.
+- **Lane count: 5 of 5** (L45c, L51r, L52c, L54, L55). Blocker-report reframe
+  remains sequenced behind L45c (condition-(b) premise still failing).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
