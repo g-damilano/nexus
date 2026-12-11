@@ -1,0 +1,59 @@
+=== Phase 0: resource creation 2026-12-11T04:55:32.6715724+01:00 ===
+nexus-l60-vol
+docker run exit: 0; container id: 31cd55da0f5e
+v1 ready; startup log:
+Container listener ready; requires host publication 127.0.0.1:8765:8766.
+One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+Host reachability must be checked by the launcher. No VPN is started.
+
+=== Phase 1: fresh bootstrap surface ===
+GET / -> 200 (html length 29960)
+GET /health -> 200 {"management": "available"}
+GET /api/auth -> 200 {"mode": "bootstrap", "remember_days": 0, "setup_required": true}
+GET /api/inventory unauthenticated -> 401
+GET /api/configuration unauthenticated -> 401
+GET /app.js -> 200
+GET /style.css -> 200
+GET /tokens.css -> 200
+GET /components.css -> 200
+GET /nexus-mark.svg -> 200
+GET /icons.svg -> 200
+state dir before initialise (names/modes only):
+total 40
+drwx------ 4 nexus nexus 4096 Dec 11 03:55 .
+drwxr-xr-x 1 root  root  4096 Dec 10 10:15 ..
+-rw------- 1 nexus nexus    1 Dec 11 03:55 .management.lock
+-rw------- 1 nexus nexus  114 Dec 11 03:55 bootstrap-auth.json
+-rw------- 1 nexus nexus   44 Dec 11 03:55 bootstrap-token
+-rw------- 1 nexus nexus   49 Dec 11 03:55 configuration.json
+-rw------- 1 nexus nexus   45 Dec 11 03:55 credential.key
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 diagnostic-history
+-rw------- 1 nexus nexus   37 Dec 11 03:55 instance-id
+-rw------- 1 nexus nexus    0 Dec 11 03:55 nexus_debug.log
+-rw------- 1 nexus nexus    0 Dec 11 03:55 nexus_info.log
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 profiles
+
+=== Phase 2: first access ===
+bootstrap-token read once into memory (exec exit 0; value NOT printed or persisted)
+POST /api/login (bootstrap token) -> 200 [session+csrf held in memory only]
+POST /api/admin/initialise -> 200 authenticated=True setup_required=False [new session+csrf held in memory only]
+GET /api/auth after initialise -> 200 {"mode": "password", "remember_days": 30}
+GET /api/inventory (authenticated session) -> 200
+GET /api/configuration (authenticated session) -> 200
+GET / (with session) -> 200 (html length 29960)
+state dir after initialise (names/modes only):
+total 44
+drwx------ 4 nexus nexus 4096 Dec 11 03:55 .
+drwxr-xr-x 1 root  root  4096 Dec 10 10:15 ..
+-rw------- 1 nexus nexus    1 Dec 11 03:55 .management.lock
+-rw------- 1 nexus nexus  351 Dec 11 03:55 admin-auth.json
+-rw------- 1 nexus nexus   12 Dec 11 03:55 admin-password-required
+-rw------- 1 nexus nexus   49 Dec 11 03:55 configuration.json
+-rw------- 1 nexus nexus   45 Dec 11 03:55 credential.key
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 diagnostic-history
+-rw------- 1 nexus nexus   37 Dec 11 03:55 instance-id
+-rw------- 1 nexus nexus  163 Dec 11 03:55 nexus_debug.log
+-rw------- 1 nexus nexus    0 Dec 11 03:55 nexus_info.log
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 profiles
+instance-id sha256: 4dbb4fa82ca2d542b54fb50b62aa6167427b98c5f7822d9a01f833f192413904
+admin-auth.json sha256: e57a6dd5716210dd043f59c6ad197e6c966aef007a2950a086e430889d9d8fb9

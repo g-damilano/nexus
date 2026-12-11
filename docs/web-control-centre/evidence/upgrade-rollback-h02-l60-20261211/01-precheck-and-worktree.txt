@@ -1,0 +1,12 @@
+L60 precheck 2026-12-11T04:24:47.2195445+01:00
+HEAD: f0f52fa77fc86ce221b8e9e597864bc6d6f2fb48
+Branch: feature/web-control-centre-v01
+docker server: 29.10.1
+--- nexus-l60 containers (expect none):
+--- nexus-l60 volumes (expect none):
+--- images:
+nexus-management:development c5796335857b 2026-12-10 11:15:43 +0100 CET
+--- port check 18772/18773 (expect no listener):
+none listening
+--- preview continuity (read-only):
+4e3fe5827e9c nexus-preview Up 2 hours

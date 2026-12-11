@@ -1,0 +1,24 @@
+=== Phase 5: uninstall residual check 2026-12-11T04:56:16.4427309+01:00 ===
+Running containers (nexus-l60 scope):
+2ae7dd8fbc3f nexus-l60-v1b nexus-management:development Up 28 seconds
+Stopping and removing all nexus-l60 containers (v1 and v2 were already docker-rm'd during the sequence):
+nexus-l60-v1b
+Containers remaining after removal (expect none):
+Volume nexus-l60-vol final contents while no container is attached (names/modes only; what an uninstall leaves behind):
+total 44
+drwx------ 4 nexus nexus 4096 Dec 11 03:55 .
+drwxr-xr-x 1 root  root  4096 Dec 10 10:15 ..
+-rw------- 1 nexus nexus    1 Dec 11 03:55 .management.lock
+-rw------- 1 nexus nexus  662 Dec 11 03:55 admin-auth.json
+-rw------- 1 nexus nexus   12 Dec 11 03:55 admin-password-required
+-rw------- 1 nexus nexus   49 Dec 11 03:55 configuration.json
+-rw------- 1 nexus nexus   45 Dec 11 03:55 credential.key
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 diagnostic-history
+-rw------- 1 nexus nexus   37 Dec 11 03:55 instance-id
+-rw------- 1 nexus nexus  489 Dec 11 03:55 nexus_debug.log
+-rw------- 1 nexus nexus    0 Dec 11 03:55 nexus_info.log
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 profiles
+Images intentionally retained (NOT deleted by this lane):
+nexus-management:l60-v2 19d54e1969b1
+nexus-management:development c5796335857b
+

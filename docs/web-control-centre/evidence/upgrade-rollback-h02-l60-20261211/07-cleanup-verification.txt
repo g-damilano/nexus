@@ -1,0 +1,20 @@
+=== Cleanup: volume removal + verification 2026-12-11T04:56:22.1841548+01:00 ===
+nexus-l60-vol
+containers (expect none):
+volumes (expect none):
+ports 18772/18773 (expect no listener):
+none listening
+images retained:
+nexus-management:l60-v2 19d54e1969b1
+nexus-management:development c5796335857b
+preview continuity (read-only, untouched):
+4e3fe5827e9c nexus-preview Up 3 hours
+scratch worktree removal:
+worktree remove exit: 0
+worktree list (expect only main):
+H:/nexus-wcc-v01          4ff95bae [feature/web-control-centre-v01]
+H:/nexus-baseline-l41-wt  716aacb4 (detached HEAD)
+H:/nexus-campaign-wt      eb9e7fda (detached HEAD)
+H:/nexus-fullsuite-l44-wt bd7145e9 (detached HEAD)
+H:/nexus-fullsuite-wt     896b1c0c (detached HEAD)
+H:\nexus-l60-wt still exists (expect False): False

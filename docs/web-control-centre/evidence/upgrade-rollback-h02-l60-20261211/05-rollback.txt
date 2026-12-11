@@ -1,0 +1,36 @@
+
+=== Phase 4: rollback (stop v2, start v1 image, same volume) 2026-12-11T04:55:44.9763270+01:00 ===
+nexus-l60-v2
+v2 logs after stop:
+Container listener ready; requires host publication 127.0.0.1:8765:8766.
+One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+Host reachability must be checked by the launcher. No VPN is started.
+2026-12-11T03:55:44.311 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=-                        | Loaded VPN endpoints
+nexus-l60-v2
+docker run (v1 image again, port 18772) exit: 0; container id: 2ae7dd8fbc3f
+v1 (rollback) ready; startup log:
+Container listener ready; requires host publication 127.0.0.1:8765:8766.
+One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+Host reachability must be checked by the launcher. No VPN is started.
+GET /api/auth (v1 rollback) -> 200 {"mode": "password", "remember_days": 30}
+GET / (v1 rollback) -> 200 (html length 29960)
+GET /api/inventory (v1 rollback, unauthenticated) -> 401
+GET /api/inventory (v1 rollback, pre-existing session) -> 200
+POST /api/login (v1 rollback, admin password) -> 200 [new session held in memory only]
+instance-id sha256: 4dbb4fa82ca2d542b54fb50b62aa6167427b98c5f7822d9a01f833f192413904  (v2-phase: 4dbb4fa82ca2d542b54fb50b62aa6167427b98c5f7822d9a01f833f192413904)
+admin-auth.json sha256: f7f3f4fedeb0327f823bec2b5fbd8eefac064a185a3d47ea0c51ab10b5a7813d  (v2-phase: b97db06f263c715071d01e14fcafb1722575991fcc4bdfba319eaec0ae0e925c; expected to differ after a new session is issued)
+state dir after rollback (names/modes only):
+total 44
+drwx------ 4 nexus nexus 4096 Dec 11 03:55 .
+drwxr-xr-x 1 root  root  4096 Dec 10 10:15 ..
+-rw------- 1 nexus nexus    1 Dec 11 03:55 .management.lock
+-rw------- 1 nexus nexus  662 Dec 11 03:55 admin-auth.json
+-rw------- 1 nexus nexus   12 Dec 11 03:55 admin-password-required
+-rw------- 1 nexus nexus   49 Dec 11 03:55 configuration.json
+-rw------- 1 nexus nexus   45 Dec 11 03:55 credential.key
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 diagnostic-history
+-rw------- 1 nexus nexus   37 Dec 11 03:55 instance-id
+-rw------- 1 nexus nexus  489 Dec 11 03:55 nexus_debug.log
+-rw------- 1 nexus nexus    0 Dec 11 03:55 nexus_info.log
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 profiles
+=== sequence complete 2026-12-11T04:55:51.5178616+01:00 ===

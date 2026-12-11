@@ -1,0 +1,37 @@
+
+=== Phase 3: upgrade (stop v1, start v2 image, same volume) 2026-12-11T04:55:38.3704613+01:00 ===
+nexus-l60-v1
+v1 logs after stop:
+Container listener ready; requires host publication 127.0.0.1:8765:8766.
+One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+Host reachability must be checked by the launcher. No VPN is started.
+2026-12-11T03:55:37.925 | DEBUG    | VPNRegistry              | tx=-                                    | endpoint=-                        | Loaded VPN endpoints
+nexus-l60-v1
+docker run (v2, port 18773) exit: 0; container id: a3b7a9d60bcf
+v2 ready; startup log:
+Container listener ready; requires host publication 127.0.0.1:8765:8766.
+One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+Host reachability must be checked by the launcher. No VPN is started.
+GET /api/auth (v2, prior state) -> 200 {"mode": "password", "remember_days": 30}
+GET / (v2) -> 200 (html length 29974)
+GET /api/inventory (v2, unauthenticated) -> 401
+GET /api/inventory (v2, pre-existing session) -> 200
+GET /api/configuration (v2, pre-existing session) -> 200
+POST /api/admin/initialise (v2, prior admin state) -> 409 [expect 409: setup already complete]
+POST /api/login (v2, admin password) -> 200 [new session held in memory only]
+instance-id sha256: 4dbb4fa82ca2d542b54fb50b62aa6167427b98c5f7822d9a01f833f192413904  (v1-phase: 4dbb4fa82ca2d542b54fb50b62aa6167427b98c5f7822d9a01f833f192413904)
+admin-auth.json sha256: b97db06f263c715071d01e14fcafb1722575991fcc4bdfba319eaec0ae0e925c  (v1-phase: e57a6dd5716210dd043f59c6ad197e6c966aef007a2950a086e430889d9d8fb9; expected to differ after a new session is issued)
+state dir on v2 (names/modes only):
+total 44
+drwx------ 4 nexus nexus 4096 Dec 11 03:55 .
+drwxr-xr-x 1 root  root  4096 Dec 11 03:29 ..
+-rw------- 1 nexus nexus    1 Dec 11 03:55 .management.lock
+-rw------- 1 nexus nexus  506 Dec 11 03:55 admin-auth.json
+-rw------- 1 nexus nexus   12 Dec 11 03:55 admin-password-required
+-rw------- 1 nexus nexus   49 Dec 11 03:55 configuration.json
+-rw------- 1 nexus nexus   45 Dec 11 03:55 credential.key
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 diagnostic-history
+-rw------- 1 nexus nexus   37 Dec 11 03:55 instance-id
+-rw------- 1 nexus nexus  326 Dec 11 03:55 nexus_debug.log
+-rw------- 1 nexus nexus    0 Dec 11 03:55 nexus_info.log
+drwx------ 2 nexus nexus 4096 Dec 11 03:55 profiles
