@@ -3942,6 +3942,28 @@ README-only discovery links, not application merges.
   Prior red validation record is sealed. Twelve validator files scanned: zero
   credential-pattern matches. Candidate acceptance withheld; no push/live action.
 
+## 2026-12-11: versioned exact-size fixture correction and new source mismatch
+
+- Test-only integration correction retains full padded-byte equality, redacted
+  verifier context, sample-only ordering and typed matching-attempt/cleanup
+  result. Shared fixture/README/other controls unchanged. Original exact-size
+  node now1 passed/1.60s/native exit0/guard[], no broad211/216 repeat.
+- Integrator verified exact test hash `7a1a6146…ab9` and reviewed its minimal
+  branch-local diff. All producer-recorded production hashes unchanged for this
+  replay. This is not a fresh green216 cohort or full critical-IAC acceptance.
+- Separate independent static triage identifies source mismatch:
+  acquisition.py277 gives iterator close a fresh1s budget rather than remaining
+  original lifetime (contract154–157). Later guard rejects expired readiness,
+  so no late-proof exploit/readiness bypass is claimed.
+- Same BUILD tasked with separate source correction after closing fixture cut:
+  shared close path/original cutoff only, source mirror and discriminating tests;
+  no inferred cleanup grace. New correction receipt required; sealed records
+  untouched. Next coherent independent controls prioritize duplicate Continue,
+  dynamic revocation, root/link admission and close-budget guard.
+- Test-only candidate integrated separately so its production-unchanged evidence
+  remains exact. Source acceptance and independent fixture verification pending;
+  no source-policy weakening, new harness, push or live operation.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

@@ -1,0 +1,42 @@
+{
+  "scope": "one integrator-authorized TEST-ONLY integrated correction",
+  "input_head": "9f34746036b008ef9d14bde51b9b76ee4c6af585",
+  "status": "PASS_SCOPED_TARGETED_PRODUCER; independent correction review pending",
+  "sealed_historical_results": [
+    "Producer baseline137 PASS",
+    "Producer combined210 PASS/1 FAIL, native1/guard[]",
+    "Independent integrated215 PASS/1 FAIL,216 collected,25.53s/native1/guard[]; five held-out controls PASS"
+  ],
+  "change": "Only exact128KiB sample branch captures setup and installs verifier with context.profile == its exact padded raw reference; same redaction/sample-only order/typed matching attempt/success/confirmed cleanup assertions",
+  "test_path": "tests/test_provider_inactive_acquisition.py",
+  "test_sha256_before": "0211c805452cb1fa6febb4acd7b81040d8f7c234871a42764ffdf4c60aca82af",
+  "test_sha256_after": "7a1a614676dab9d5162abfc03a799dc404dda29c20d005abbcb1025eabad4ab9",
+  "command": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py -q --tb=short -o addopts= -p pytest_asyncio.plugin 'tests/test_provider_inactive_acquisition.py::test_actual_positive_file_size_boundary[sample]'",
+  "result": {
+    "collected": 1, "passed": 1, "failed": 0, "seconds": 1.60,
+    "native_exit": 0, "guard_blocked_events": [], "imports": "packaged src/nexus",
+    "warnings": ["Existing pytest-asyncio unset-loop-scope deprecation"],
+    "reached": "Original exact-size positive sample_verified assertion; exact reference equality and sample-only typed verifier cleanup contract pass",
+    "not_claimed": "New full-membership replay, all-IAC acceptance, full211/216 replay, independent acceptance or installed/product delivery"
+  },
+  "unchanged_production_before_after_sha256": {
+    "src/nexus/providers/acquisition.py": "bff55ac886ae0b57e2039da5d23f558842e387e44c3daff69deeb5550a5bb669",
+    "nexus/providers/acquisition.py": "bff55ac886ae0b57e2039da5d23f558842e387e44c3daff69deeb5550a5bb669",
+    "src/nexus/providers/public_data.py": "ff1ff5a06f9bbf816975a8d137c27deb6a0d057d9167664902b05184ef93bbb1",
+    "nexus/providers/public_data.py": "ff1ff5a06f9bbf816975a8d137c27deb6a0d057d9167664902b05184ef93bbb1",
+    "src/nexus/management/provider_setup.py": "7c1a19179a17591c39b25266167e199ac52ae3a19c67457c0ab012dc0e02f0f7",
+    "nexus/management/provider_setup.py": "7c1a19179a17591c39b25266167e199ac52ae3a19c67457c0ab012dc0e02f0f7",
+    "src/nexus/management/server.py": "4170929e2787231d16f7de4a11874c1f62d0afdcca4506a83f3d61868a9afdc8",
+    "nexus/management/server.py": "4170929e2787231d16f7de4a11874c1f62d0afdcca4506a83f3d61868a9afdc8",
+    "scripts/curate_provider_library.py": "fd62a3a7a3bffdebc3d0ff92042202add7cb1d344edb72be93425ff1bf636cea"
+  },
+  "unchanged_sealed_before_after_sha256": {
+    "docs/web-control-centre/provider-inactive-acquisition-receipt-20261211.md": "3d44ad0a74da2442a7dd549ca6833d415e183b861bbdce3c24354a4cc3261dc5",
+    "docs/web-control-centre/evidence/provider-inactive-acquisition-20261211/results.json": "c7fea263b3ac41eb5a45d7fb652f6d2667fa7d618cf43d06b3181f52487c4993",
+    "docs/web-control-centre/provider-inactive-acquisition-validation-20261211.md": "8a0213b1aaba70518596858104553e53045b20b67f7e8c6c2e6beee595931c3f",
+    "docs/web-control-centre/evidence/provider-inactive-acquisition-validation-20261211/test_independent_iac.py": "99296886ed06ef1639d587410d260c46d2775c7ff212756edb3d43fc05f4ba80",
+    "docs/web-control-centre/evidence/provider-inactive-acquisition-validation-20261211/results.json": "4f31e3c778987936f1c41d2b45d26ad9bc1d1d1c51de560fe5da01a88c7bcc1d"
+  },
+  "constraints": "No source/limits/harness/framework/environment/held-out/oracle weakening, xfail/skip, broad replay, commit/push/live/network/Docker/workers/occupancy",
+  "residual": "Same independent validator resumes after exact integrator commit; all prior PARTIAL IAC and production UNKNOWNs remain"
+}

@@ -525,12 +525,18 @@ def test_protected_route_refuses_acquisition_authority_fields(tmp_path, field):
 
 @pytest.mark.parametrize("boundary", ["sample", "readme"])
 def test_actual_positive_file_size_boundary(tmp_path, boundary):
-    state, source, acq, transport, _, _, browser = fixture(tmp_path)
+    state, source, acq, transport, _, setup, browser = fixture(tmp_path)
     if boundary == "sample":
         raw = PROFILE + b"#" + b"x" * (131072 - len(PROFILE) - 1)
         transport.sample_data = raw
         acq.release = replace(acq.release, sample=replace(
             acq.release.sample, profile_bytes=len(raw), profile_sha256=hashlib.sha256(raw).hexdigest()))
+        async def verifier(context):
+            assert context.profile == raw
+            assert USER not in repr(context) and PASSWORD not in repr(context)
+            assert [call[0] for call in transport.calls] == ["sample"]
+            return SampleResult(context.attempt_id, "success", True)
+        setup.verifier = verifier
     else:
         entries = [(path.relative_to(source).as_posix(),
                     b"x" * 65536 if path.name == "README.md" else path.read_bytes(), stat.S_IFREG)
