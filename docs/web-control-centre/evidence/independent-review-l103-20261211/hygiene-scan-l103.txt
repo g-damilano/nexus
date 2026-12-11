@@ -1,0 +1,40 @@
+L103 independent credential-scan of the L74 receipt + its evidence dir (read-only)
+Date: 2026-12-11. Orchestrator is sole committer; no credential literals written by this lane.
+
+== Scope (5 files) ==
+1. docs/web-control-centre/no-login-oracle-pin-l74-receipt-20261211.md
+2. docs/web-control-centre/evidence/no-login-oracle-pin-l74-20261211/test-output-l74.txt
+3. docs/web-control-centre/evidence/no-login-oracle-pin-l74-20261211/test-diff-l74.txt
+4. docs/web-control-centre/evidence/no-login-oracle-pin-l74-20261211/observed-behavior-l74.txt
+5. docs/web-control-centre/evidence/no-login-oracle-pin-l74-20261211/module-unmodified-l74.txt
+
+== Patterns run (Select-String, case-sensitive) ==
+- URL userinfo shape:        '://[^/\s]+:[^/\s]+@'
+- PEM private-key headers:   'BEGIN [A-Z ]*PRIVATE KEY'
+- AWS access key id:         'AKIA[0-9A-Z]{16}'
+- GitHub PAT (classic):      'ghp_[A-Za-z0-9]{20,}'
+- GitHub PAT (fine-grained): 'github_pat_'
+- OpenAI-style secret:       'sk-[A-Za-z0-9_-]{16,}'
+- Assignment-style secrets:  '(password|passwd|secret|api_?key|token)\s*[:=]\s*\S'
+
+== Result ==
+ZERO hits on all 7 patterns across all 5 files. Result: CLEAN.
+
+== Known false-positive classes observed (classified, not echoed) ==
+- The token strings in these files are git object SHAs / blob hashes (40-hex) and
+  diff index prefixes (8-hex) — digest class, not credentials; not echoed as secret-shaped values.
+- HOSTILE_CANARIES are referenced BY NAME only in test-diff-l74.txt (indices [3], [5]);
+  the canary VALUES live in the test file's disclosed fixture block at lines 55-65
+  (.invalid domains per the receipt's own disclosure) and are never echoed in the receipt or evidence.
+- No PEM headers, no URL userinfo, no provider token shapes anywhere in the scanned set.
+
+== Boundary confirmation (L103's own writes) ==
+Written by this lane, exactly:
+- docs/web-control-centre/independent-review-l103-receipt-20261211.md
+- docs/web-control-centre/evidence/independent-review-l103-20261211/ (pin-verification-l103.txt, hygiene-scan-l103.txt)
+No source/test/doc edits, no CURRENT-STATUS/ledger/register edits, no other lane's
+artifacts created or touched (L99/L100/L101/L102 dirs untouched), no worktrees, no test
+runs, no docker, no commits, no pushes.
+Note: the working tree already carried untracked L99/L100 artifacts and a modified
+CURRENT-STATUS.md BEFORE this lane started (observed via git status at entry); these are
+not L103's and were not touched.

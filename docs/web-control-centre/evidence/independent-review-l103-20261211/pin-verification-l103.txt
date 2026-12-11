@@ -1,0 +1,55 @@
+L103 pin verification (read-only git audit; no test runs, no docker, no writes outside L103 boundary)
+Date: 2026-12-11. Branch feature/web-control-centre-v01.
+
+== HEAD pin ==
+$ git log -1 --format="%H %s"
+b581736927810a50670dfa3c50058881e83f199e docs(L98): review of L58 replay receipt ...
+(HEAD = L98 landing or later, as expected)
+
+== Object types of the pins the L74 receipt cites ==
+$ git cat-file -t bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b   -> blob
+$ git cat-file -t 0fefb1823694ca5d74cc99fa8a7a7a04634b5cdc   -> commit
+$ git log -1 --format="%h %s" 0fefb182...
+0fefb182 docs(status): fold L70 b7b52ecd + L71 8c4176e5 landings ... dispatch L74 no-login oracle-pin + L75 ...
+
+== L74 landing commit (found via git log --oneline -- <receipt path>) ==
+cd02c16d test(ND-04): pin project_disclosure_binding non-dict branch per L70 finding ...
+$ git rev-parse cd02c16d^  -> 4568e8e23d082f2c1e5581ac8eafa3e4fb6a7de2
+$ git merge-base --is-ancestor 0fefb182 cd02c16d  -> exit 0 (0fefb182 is an ancestor)
+$ git log --oneline 0fefb182..cd02c16d | count -> 2 commits
+$ git merge-base --is-ancestor cd02c16d HEAD      -> exit 0
+
+== Module blob invariant (receipt claim: bb2d0747 at start AND at 0fefb182) ==
+$ git rev-parse 0fefb182:scripts/management_no_login_posture.py -> bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b
+$ git rev-parse cd02c16d:scripts/management_no_login_posture.py -> bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b
+$ git rev-parse cd02c16d^:scripts/management_no_login_posture.py -> bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b
+All three pins carry the SAME module blob; bb2d0747 IS that blob (type: blob, verified above).
+
+== Test file blob indices (test-diff-l74.txt header says 01cb0ce1..d2acab41) ==
+$ git rev-parse cd02c16d^:tests/test_management_no_login_posture.py -> 01cb0ce1b09df5a0ada9ad5e7b89f348d1a06e01  (prefix 01cb0ce1 MATCH)
+$ git rev-parse cd02c16d:tests/test_management_no_login_posture.py  -> d2acab4188c4cb4315f3dd6e69186f79148cf912  (prefix d2acab41 MATCH)
+
+== Test population counts ("45 passed (42 existing + 3 new)") ==
+$ git show cd02c16d^:tests/... | Select-String '^def test_' | count -> 42
+$ git show cd02c16d:tests/...  | Select-String '^def test_' | count -> 45
+42 pre-existing defs + 3 new defs = 45; matches "45 passed" in test-output-l74.txt line 17.
+
+== Helpers referenced by the appended tests exist pre-append ==
+In cd02c16d test file: HOSTILE_CANARIES defined at line 55 (receipt cites fixture canaries at lines 55-65: consistent);
+def _assert_denied_authority at line 68; def _assert_no_canaries at line 72; def _serialized at line 102.
+All defined before the appended section 8 (diff hunk starts at line 476).
+
+== Module line citation (receipt cites module lines 319-322 for the non-dict `observed` branch) ==
+$ git cat-file blob bb2d0747... | lines 318-322:
+  319:    if not isinstance(observed, dict):
+  320:        return dict(result, mode="simple", posture="fail_closed_default",
+  321:                    expert_disclosure_eligible=False, privileges_granted=False,
+  322:                    code="fail_closed_default")
+Citation is exact; the fail-closed vocabulary matches the observed-behavior note field-for-field.
+
+== Byte-identity: landing commit vs HEAD ==
+$ git diff --stat cd02c16d..HEAD -- docs/web-control-centre/no-login-oracle-pin-l74-receipt-20261211.md docs/web-control-centre/evidence/no-login-oracle-pin-l74-20261211/
+(empty output, exit 0)
+$ git status --porcelain -- <same paths>
+(empty output)
+-> receipt + all 4 evidence files are byte-identical between landing cd02c16d and HEAD b5817369, and clean in the working tree.
