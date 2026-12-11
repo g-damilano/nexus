@@ -1,0 +1,15 @@
+{
+  "phase": "pre-test custody observation",
+  "native_exit": 1,
+  "application_tests_started": false,
+  "failed_assumption": "server workspace is uniformly CRLF-only relative to committed LF",
+  "actual": "both server workspace copies have1060 LF bytes,970 CRLF pairs; committed source has1060 LF and0 CRLF",
+  "diagnosis": "mixed checkout newlines, not source-content divergence",
+  "normalizing_CRLF_to_LF_only_equals_committed": true,
+  "raw_mirror_bytes_equal": true,
+  "source_or_test_rewritten": false,
+  "stdout_capture": "empty; no server-checkout-line-endings.json file created",
+  "stderr_observed": "AssertionError in custody assertion; no pytest execution",
+  "corrected_observation": "server-line-ending-diagnosis.json",
+  "scope": "one metadata-observer assumption correction, no fixture/oracle/source correction"
+}

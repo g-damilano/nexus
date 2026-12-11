@@ -4107,6 +4107,28 @@ README-only discovery links, not application merges.
   all-ND08, current pure intent/binding producer, DNS/ingress/egress monitoring,
   UI/installed/live/human or product acceptance. No push or runtime operation.
 
+## 2026-12-11: independent public-status backend PSO accepted
+
+- Exact `d189dea2`:fresh220 passed/7.63s/native exit0/guard[]:
+  original137 + producer80 + independent3. PSO01–14 scoped observations
+  reached, including real synthetic admin/no-session/no-private-auth dependency,
+  complete state/detachment, public null context, matched AUTH parity and
+  exact v2 privacy/DNS/time plus unchanged v1 behavior.
+- All28 candidate/dependency hashes unchanged;57 sealed files unchanged.
+  Thirteen validator files scanned: zero credential-pattern matches.
+  A pre-test custody assertion about uniform CRLF was wrong; mixed-newline
+  diagnosis retained, no source/oracle/test retry. Checkout/blob bytes labelled.
+- PASS_SCOPED_PSO_BACKEND, not all-ND08/current public-health/live/installed/
+  human/native/G17. Full pure intent/runtime/profile capture still absent;
+  public overall/routing/request health correctly remains unknown.
+- Accumulated source feature families now warrant one coherent fresh integration
+  campaign, not another per-case historical audit. Previous L99 7F/4009P floor
+  at `d27acafb` is comparator only; current whole-head regression NOT_RUN.
+  Source remains frozen while delegated integration replays canonical population,
+  reconciles retained failures/new test delta and verifies complete mirror/import
+  custody. No in-place sealed pin refresh, weakening or assumed pass.
+- No push/live operations or terminal declaration. Register remains unchanged.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

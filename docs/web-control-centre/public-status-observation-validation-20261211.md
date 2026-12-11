@@ -160,3 +160,138 @@ Next operation: explicit exact committed candidate handoff for PSO-01–14 repla
 
 Evidence:
 [immutable inputs](evidence/public-status-observation-validation-20261211/contract-inputs.json).
+
+---
+
+## Explicit candidate review and fresh replay — 2026-12-11
+
+**PASS_SCOPED_PSO_BACKEND** at explicit handoff
+`d189dea212e9eca524280d0fe5f0b709008b7de5`. The contract-only statements above
+remain the frozen pre-candidate record; this section records the subsequent
+authorized review/replay, not a retroactive change to those oracles.
+
+### Source review and custody
+
+Reviewed the committed baseline-to-candidate production diagnostics/shared pure
+evaluator/view, v2 projection, middleware/route and exact literal route-test delta,
+and all503 lines of the new80-case test file before execution. Reviewed affected
+diagnostics/history fixture/review populations and supported harness dependencies.
+The v1 projection AST is an unchanged prefix of candidate projection; the private
+test reference's snapshot AST equals the actual baseline snapshot after removing
+only its test-function name/docstring. This avoids trusting an independently
+rewritten paraphrase of private behavior.
+
+The whole-route blocker is **closed within this scoped replay**: session lookup
+is skipped only for GET/HEAD `/status`, after shared request admission checks.
+Protected API/non-GET session gates remain. The handler consumes the real
+diagnostics view with one wall/monotonic read pair and DNS None; failures return
+fixed unknown metadata, not exception text or request-time event evidence.
+The view is bounded in-memory classification without binding/identity/storage
+callbacks. Both production consumers call the same pure currentness evaluator;
+the public caller supplies explicit None, while authenticated extraction retains
+fresh binding capture, retention/persistence and invalidation effects.
+
+The exact-body route delta versions the contract to v2, removes fixture_only,
+adds closed observation_scope/request_path and changes unsupported DNS False to
+unknown. It neither accepts both versions nor replaces exact equality with a
+subset assertion. No source defect requiring owner correction was found.
+
+Raw diagnostics bytes (both mirrors) and projection copies equal committed
+bytes. Server workspace mirrors are byte-identical to each other, with mixed
+newlines (1060 LF bytes/970 CRLF pairs); committed server blobs are LF-only.
+CRLF-to-LF normalization proves content equality, **not raw-byte equality**.
+The reviewed/executed checkout SHA256 values are retained separately from Git
+blob/raw committed SHA256. No source normalization or other source edit occurred.
+Thus the producer's post-replay diagnostics normalization is independently
+qualified on the final actual raw diagnostics bytes; server custody is explicitly
+reported as checkout-vs-blob newline difference.
+
+One pre-test custody assertion incorrectly assumed uniformly CRLF server
+checkout bytes and exited1. Recorded the empty stdout/no capture file, assertion
+failure and corrected mixed-newline diagnosis; no application tests had started, no
+source/test oracle was changed. No reviewer test fixture correction was needed.
+
+### Fresh execution, exact population and failures
+
+Supported Python3.12.10, pytest9.2.0/pytest-asyncio1.5.0,
+aiohttp3.14.5/cryptography51.0.0. Executed once using
+`J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py`
+with `-v -s`, the seven listed affected test files and evidence-local
+`test_independent_pso.py`. Harness enforced packaged `src/nexus` imports and
+isolated temporary state; this is a defensive audit guard, not an OS sandbox.
+
+| Population | Passed |
+| --- | ---: |
+| Existing projection | 31 |
+| Versioned route | 8 |
+| Service diagnostics | 20 |
+| Service diagnostics review | 25 |
+| Diagnostic history | 19 |
+| Diagnostic history review | 34 |
+| New producer public observation closure | 80 |
+| Minimal independent held-outs | 3 |
+| **Total collected/passed** | **220** |
+
+**220 passed in7.63s; native exit0; wrapper elapsed8.3948586s; guard events `[]`.**
+No failures, deselection or fixture corrections in this reviewer replay.
+Retained the environment's unset asyncio fixture-loop-scope deprecation warning;
+it did not change native exit or test population.
+
+Producer history remains distinct and sealed: baseline137 passed; initial
+215 passed/2 failed due to redistribution fixture setup before GET; one
+producer fixture correction; final217 passed. This reviewer did not erase those
+failures, count them as fresh reviewer results, or repeat their failed setup.
+
+### Reached critical facts
+
+All PSO-01–14 are **PASS_SCOPED**, based on source review plus these fresh
+assertions; no conclusion is inferred solely from the aggregate test count.
+
+| Oracle | Reached fact in fresh replay |
+| --- | --- |
+| PSO-01 | Actual GET/HEAD literal v2 consumes real completed passive requests, including qualified redistribution and both200/503; DNS unknown, null currentness and false qualification flags. |
+| PSO-02 | Whole-route poisoned manager/config/control/adapter/profile/binding/history/observer/task dependencies not called. Real admin held-out: four GET/HEAD reads, session calls0/private admin load calls0, four wall and four monotonic reads. |
+| PSO-03 | Canonical value state and binding identities, runtime controllers/active membership, sessions and file bytes/mtime preserved. Held-out additionally populated incarnation/rollback identity state and retained file mode/hash facts; all unchanged. Nested returned incident mutation cannot affect later views. |
+| PSO-04 | Public evaluator spies observed explicit context=None; held-out private caller reached the same evaluator once with non-null context. No public fresh binding producer/cached approval hook. |
+| PSO-05 | Successful/degraded passive source/target requests leave overall/routing/request health unknown; latest event is selected regardless of request outcome. Only management process is operational. |
+| PSO-06 | Wrong shapes,128/64/32 overflow, boolean/negative/nonfinite/over-bound/missing event clocks and bad kind/outcome/incident metadata fail closed; poisoned/missing view and clock dependency fallbacks emit no private failure. |
+| PSO-07 |59.999/60 TTL boundary, negative/nonfinite/missing monotonic age, historical precedence and inclusive seven-day memory-only cutoff reached without mutation. Held-out newest future event with an older still-valid event returns unknown/null, not older evidence. |
+| PSO-08 | Event0 retained; greatest actual outcome-neutral event floored to60s; repeated later reads leave event minute unchanged. Rollback held-out minute=null; returning to valid wall yields actual newer minute1020. |
+| PSO-09 | Tied unknown/historical/stale/unverified cases respect conservative precedence across reversed private record order/outcomes; historical binding requires all tied samples historical. |
+| PSO-10 | Open/resolved/coverage_lost fixed previous-issue metadata independent of chosen sample; expiry/malformed incident filtering and complete state preservation. No counts/chronology/current incident health. |
+| PSO-11 | Exact DNS None/False/True classification and invalid falsy-type refusal; literal actual route remains unknown. Existing v1 refusal/design-comparison population passes; unchanged v1 AST confirmed. |
+| PSO-12 |15 matched original-snapshot cases compare output, exception class, complete diagnostic state and retention/persist counts after inserted public read. Include store/no-store expiry, binding/profile/member/controller changes, restore, malformed tick/event and negative clocks. Held-out negative event+wall preserves private available result while public rejects it, with shared evaluator reached. Existing review regressions preserve sticky invalidation and restored/foreign/reverted-intent ceilings. |
+| PSO-13 | Hostile private field canaries and extra DTO fields cannot cross closed public projection; detached nested copies verified. Event minute/fixed previous-issue presence are the explicitly authorized disclosures, not anonymity. |
+| PSO-14 | Host/origin/query/forwarded/fetch-site/duplicate case-insensitive security-header gates reached for GET/HEAD. Protected API401 and POST403 still resolve sessions; real expired admin capability remains rejected by protected API. Existing route/diagnostic consumers pass and mirror equality is preserved. |
+
+Mocked in-process HEAD assertions cover the existing application handler
+boundary, not real HTTP wire/body suppression or installed browser behavior.
+Bounded source review plus representative adverse tests are not exhaustive
+arbitrary-object fuzzing or a general security proof.
+
+### Preservation and disposition
+
+Before/after **28** candidate/test/dependency/held-out hashes unchanged;
+**57** sealed producer/prior receipt/evidence files unchanged.
+No account/acquisition/full-suite rerun; no source/original-test/oracle/status/
+register edits, commit, push, UI, real network/credentials, Docker, workers,
+occupancy or live actions. Synthetic admin setup occurred solely inside an
+isolated fixture before the public-read boundary. This same-model separate
+review is not model diversity or independent human acceptance.
+
+Evidence in `evidence/public-status-observation-validation-20261211/`:
+`reviewer-replay.txt`, `reviewer-replay-result.json`,
+`test_independent_pso.py`, `reference-and-raw-identities.json`,
+`server-line-ending-diagnosis.json`, `custody-observer-stop.json`,
+`candidate-hashes-before.json`/`candidate-hashes-after.json`,
+`sealed-before.json`/`sealed-after.json`, `preservation-result.json`.
+The original `contract-inputs.json` remains the frozen contract-phase record.
+
+Approach validation: inspected prerequisites before execution; one coherent
+217-test affected cohort plus three discriminating controls, no broad reruns.
+Recorded immediate custody-assumption cause and actual runtime cost above;
+no measured efficiency/provider-cost claim. Fourteen scoped validator
+obligations now reached; this is not fourteen whole-product acceptances.
+No all-ND-08, current public health, installed/live/release or native-method/
+G17 qualification. Publication/remote readback remains integrator-owned,
+NOT_RUN. No source bug handoff is pending.

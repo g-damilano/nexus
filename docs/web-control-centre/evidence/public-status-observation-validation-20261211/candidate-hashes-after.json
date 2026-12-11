@@ -1,0 +1,142 @@
+[
+    {
+        "path":  "src/nexus/management/diagnostics.py",
+        "sha256":  "b789f310434d93159a3108a87656a3b524af39315453b0585eacfab8b59365f8",
+        "unchanged":  true
+    },
+    {
+        "path":  "nexus/management/diagnostics.py",
+        "sha256":  "b789f310434d93159a3108a87656a3b524af39315453b0585eacfab8b59365f8",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/status_projection.py",
+        "sha256":  "5655e53600a1ca537de66927b32641f9910649129775765e2a5ed02247480f38",
+        "unchanged":  true
+    },
+    {
+        "path":  "nexus/management/status_projection.py",
+        "sha256":  "5655e53600a1ca537de66927b32641f9910649129775765e2a5ed02247480f38",
+        "unchanged":  true
+    },
+    {
+        "path":  "scripts/management_status_projection.py",
+        "sha256":  "5655e53600a1ca537de66927b32641f9910649129775765e2a5ed02247480f38",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/server.py",
+        "sha256":  "7415a7c6ac7216a8b000764906a7d536c2235b757aefd4bbb70ee8bf4fc8b980",
+        "unchanged":  true
+    },
+    {
+        "path":  "nexus/management/server.py",
+        "sha256":  "7415a7c6ac7216a8b000764906a7d536c2235b757aefd4bbb70ee8bf4fc8b980",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/configuration.py",
+        "sha256":  "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/diagnostic_history.py",
+        "sha256":  "aab1d71ddcbd5f14c25206edb9447185c505f778633842b4574175e17edb5d12",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/runtime_adapter.py",
+        "sha256":  "535209adfaaf1015071c2df03e15e278342e4b1ff1b3a1d5219cb86d74d5006b",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/service_control.py",
+        "sha256":  "59c5d53597a6c2ac52df98e43f409ddef30c6ec1da8eac4eca42622ca095281d",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/admin_auth.py",
+        "sha256":  "15014d94100d3f9be045d8d81454420961d29de4d366102704d45ccd397691ff",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/bootstrap.py",
+        "sha256":  "42820eb849482cd60abf6b6f7029821ab9370ed4a79ee997009f8c921662de64",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/management/qualification_fence.py",
+        "sha256":  "4ad79d778d16c3a0ffe1eb3372b747f5ae5e3ad4ae4ddb60842050f4947ab3c5",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/utilities/profile_inventory.py",
+        "sha256":  "ef84ae118e8aae8f2051e3c15b2fcf38a82e0b127f3ed4302456df6ceb1c5b60",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/utilities/vpn_registry.py",
+        "sha256":  "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+        "unchanged":  true
+    },
+    {
+        "path":  "src/nexus/runtime_config.py",
+        "sha256":  "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_management_status_projection.py",
+        "sha256":  "034f91fb088a7a77493e9423f136df5ac94089996fddde89e6cc4080707041de",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_management_status_route.py",
+        "sha256":  "f4c66eafd5c4ce67c4ac2e93e3343e85f82762abf8be9dcedf3bb58bb7c5a407",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_service_diagnostics.py",
+        "sha256":  "8a101ce664b984c4cd5db9102e443cbb8d6c647d43edfa6b25858906a750d382",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_service_diagnostics_review.py",
+        "sha256":  "01eac40336947d06c6f234479855f7cec88349a9763a8a5cc165812df8118b7b",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_diagnostic_history.py",
+        "sha256":  "fa81e8118d1d17e53902478819848d0f53dbb1e4b5d7e10eac34e29077284e66",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_diagnostic_history_review.py",
+        "sha256":  "65e91f2792b6d3df405739b8f593d21c7fc94c0d7c12b86d99b27c4d4581d5a0",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_public_status_observation.py",
+        "sha256":  "f22a704038fb69288e6dcec4ed780d2e7573a70e5812ed47408e496df28e183e",
+        "unchanged":  true
+    },
+    {
+        "path":  "tests/test_management_server.py",
+        "sha256":  "8924245bb096af8f75a44ed402f12b2a5195ee1670039c216d0b5fb040bb7683",
+        "unchanged":  true
+    },
+    {
+        "path":  "scripts/safe_pytest.py",
+        "sha256":  "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+        "unchanged":  true
+    },
+    {
+        "path":  "pyproject.toml",
+        "sha256":  "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c",
+        "unchanged":  true
+    },
+    {
+        "path":  "docs/web-control-centre/evidence/public-status-observation-validation-20261211/test_independent_pso.py",
+        "sha256":  "b13f5a985d7e2f66e52736e48c6a21e546f68c87544289c1441e5a816efbfb95",
+        "unchanged":  true
+    }
+]
