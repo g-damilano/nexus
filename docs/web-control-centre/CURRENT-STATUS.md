@@ -1846,6 +1846,55 @@ README-only discovery links, not application merges.
 - **Lane count: 5 of 5** (L45c, L51r, L52c, L54, L55). Blocker-report reframe
   remains sequenced behind L45c (condition-(b) premise still failing).
 
+## 2026-12-11: L52c landed at `6a298389`, L54 landed at `3922ed75` (first source change since L44); L57/L58/L59 dispatched — lane count 5 of 5
+
+- **L52c landed at `6a298389`** (`6a2983891f52947b2e0e964e704babe80fe1f965`,
+  H01 non-Docker journey receipt + L52c evidence + the cancelled-L52 evidence
+  dir as historical record), pushed and remote-verified; credential scan zero
+  hits across 19 committed files. Substance: journey observed PASS at HTTP
+  level — loopback 18768 bind, `/health` 200 `{"management":"available"}`,
+  root page 200 (CL 29962) with full security headers, protected first access
+  (6 unauthenticated GETs → 401; login without Origin → 403 same-origin fence;
+  invalid token → 401; cross-origin → 403, 2 attempts, no lockout), guided
+  first-run markup reachable, `/api/auth` bootstrap mode. NOT_RUN honest:
+  login-success path, admin initialise, installer journey, Linux systemd,
+  Docker route, admin-only milestone, upgrade/rollback/uninstall, live server.
+  Windows-approximation caveat explicit — qualifies neither principal route;
+  **no H01 closure claim**, register untouched. Teardown verified: port 18768
+  free, temp dirs removed, zero `src/` residue (log-dir redirect worked),
+  preview untouched (its 14 h→14 min uptime drop attributed to the authorized
+  L45c restart, honestly recorded as not caused by L52c).
+- **L54 landed at `3922ed75`** (`3922ed754993b39695fe896718d60801af8dd759`,
+  skip-link focus fix — `tabindex="-1"` on `<main id="main">`, closing the
+  L48 check-6 deviation at markup level), pushed and remote-verified.
+  Integrator independent verification: mirror SHA-256 equality confirmed
+  (`BDF8F015…90EE7E`, both 29976 B), attribute present in src, changed-test
+  replay **15 passed, exit 0**, guard lines verbatim (`Packaged imports:
+  <repo>/src/nexus; offline guard active` / `Offline guard blocked events:
+  []`). Lane-run adjacent suites: 6 mirror-parity nodes passed; pinned-hash
+  suites 7 failed / 49 passed with the failure set **identical to the
+  pre-edit baseline** (the known AMBIGUOUS-H12 floor — pre-existing, not
+  caused by this change; repairing them needs sealed-evidence regeneration
+  outside lane authority). Credential scan zero hits. **First source change
+  since the L44 full-suite replay** — hence lane L58 below. Q02 register
+  disposition unchanged (closure decisions remain orchestrator/register).
+- **Three lanes dispatched (refill to 5 of 5):**
+  - **L57** (BUILD, `ses_d9d257cdeffeC4vAtkZazbu44h`): favicon.ico → 401
+    resolution from L48 check 9 — root-cause investigation, minimal fix
+    (preferred: explicit icon link to an existing public asset, no new public
+    route — strict endpoint membership protected requirement), mirror parity,
+    bounded test. Unblocked by L54's landing (index.html free).
+  - **L58** (VALIDATE, `ses_d9d257cdeffdK8q7xFYSv9mh3Q`): post-L54 full-suite
+    replay at pin `3922ed75` in an isolated worktree; expect the 7-node H12
+    floor verbatim + zero new failures; delta attribution vs L44 (and vs L55
+    if landed). CPU contention with concurrent L55 noted, accepted.
+  - **L59** (EXPLORE, `ses_d9d257cdeffcQajYs52uGEmYca`): deployment ND-01–09
+    + §0 compliance reconciliation across the L46/L47c/L52c/L45 receipts and
+    preview state; ranked next-slice list (runnable vs authority-gated). One
+    memo, read-only otherwise.
+- **Lane count: 5 of 5** (L51r, L55, L57, L58, L59). Blocker-report reframe
+  remains sequenced behind L45c (condition-(b) premise still failing).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
