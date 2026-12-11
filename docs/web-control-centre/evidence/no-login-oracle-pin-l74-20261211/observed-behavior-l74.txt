@@ -1,0 +1,38 @@
+L74 observed-behavior note — project_disclosure_binding non-dict `observed` branch
+===================================================================================
+
+Finding cited: docs/web-control-centre/independent-review-l70-receipt-20261211.md,
+Q1 "minor unpinned items": "project_disclosure_binding's non-dict `observed`
+branch (module lines 319-322) has no test" (scripts/management_no_login_posture.py).
+
+Pin: HEAD bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b; module blob
+bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b == working-copy git hash-object
+(byte-unmodified since landing; see module-unmodified-l74.txt).
+
+Observation method (empirical, not assumed): executed the module directly with
+the supported interpreter (J:\GitHub\nexus\.venv\Scripts\python.exe -B -P) over
+eight non-dict inputs: None, "expert" (str), 42 (int), 3.5 (float), [] (list),
+True (bool), b"expert" (bytes), {"mode": "simple"} (set).
+
+Observed result — uniform for ALL eight inputs, no exception raised:
+  mode                     = "simple"
+  posture                  = "fail_closed_default"
+  code                     = "fail_closed_default"
+  expert_disclosure_eligible = False
+  privileges_granted       = False
+  plus the _base_result invariants: contract "nexus.no-login-posture/1",
+  host_qualification "PENDING_AUTHORIZATION", pending_gates G06/G07/G09/G13/G14,
+  live_posture_changed False, transition_authorized False, all 9 FLAGS False,
+  remaining_obligations carried in full.
+
+Conclusion: the non-dict path IS fail-closed (fixed-vocabulary denial; no
+permissive result, no unhandled exception type). It is therefore safe to pin
+per the lane mandate; no contract defect requiring orchestrator decision.
+
+Pinned by three tests appended to tests/test_management_no_login_posture.py,
+section "--- 8. L70 oracle pin: project_disclosure_binding non-dict input path ---":
+  test_l70_nondict_observed_fails_closed_uniformly
+  test_l70_nondict_observed_carries_denied_authority
+  test_l70_nondict_observed_never_raises_and_never_echoes
+Suite result: 45 passed (42 existing + 3 new), exit 0; guard lines verbatim in
+test-output-l74.txt.

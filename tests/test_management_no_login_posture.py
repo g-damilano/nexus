@@ -476,3 +476,47 @@ def test_repeat_projection_is_identical_and_inputs_not_mutated():
     assert _serialized(declared) == declared_snapshot
     assert _serialized(attempt) == attempt_snapshot
 
+
+# --- 8. L70 oracle pin: project_disclosure_binding non-dict input path ---
+#
+# L70 independent review (docs/web-control-centre/independent-review-l70-receipt-
+# 20261211.md, Q1 "minor unpinned items") disclosed that the non-dict `observed`
+# branch of `project_disclosure_binding` (scripts/management_no_login_posture.py,
+# module lines 319-322) was not exercised by any test. The tests below pin the
+# behavior observed at HEAD bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b: every
+# non-dict input returns the SAME fail-closed projection (mode "simple",
+# posture/code "fail_closed_default", expert_disclosure_eligible False,
+# privileges_granted False) carrying the base authority denials — never an
+# exception, never a permissive result. Tests-only pin; the module is
+# byte-unmodified.
+
+NON_DICT_OBSERVED_INPUTS = (
+    None, "expert", 42, 3.5, [], True, b"expert", {"mode", "simple"},
+)
+
+
+def test_l70_nondict_observed_fails_closed_uniformly():
+    for observed in NON_DICT_OBSERVED_INPUTS:
+        result = project_disclosure_binding(observed)
+        assert result["mode"] == "simple"
+        assert result["posture"] == "fail_closed_default"
+        assert result["code"] == "fail_closed_default"
+        assert result["expert_disclosure_eligible"] is False
+        assert result["privileges_granted"] is False
+
+
+def test_l70_nondict_observed_carries_denied_authority():
+    for observed in NON_DICT_OBSERVED_INPUTS:
+        result = project_disclosure_binding(observed)
+        _assert_denied_authority(result)
+
+
+def test_l70_nondict_observed_never_raises_and_never_echoes():
+    # The non-dict path returns a fixed-vocabulary projection; raising on
+    # arbitrary input would be a contract defect, so the plain call pins
+    # non-raise, and hostile strings as input are never echoed.
+    for observed in (HOSTILE_CANARIES[3], HOSTILE_CANARIES[5], object()):
+        result = project_disclosure_binding(observed)
+        assert result["posture"] == "fail_closed_default"
+        _assert_no_canaries(result)
+
