@@ -1,0 +1,81 @@
+L90 — consistency, credential scan, byte-identity, disposition completeness — 2026-12-11
+
+=== A. Independent credential scan (all 5 L84 files) ===
+Pattern set (this lane's own, PowerShell [regex]::Matches over raw file text):
+  JWT     : eyJ[A-Za-z0-9_-]{8,}
+  ASSIGN  : (?i)(password|secret|token|api_key|credential)\s*[:=]\s*\S{6,}
+  HEX32   : [0-9a-fA-F]{32,}
+  PEM     : BEGIN [A-Z ]*PRIVATE KEY
+  CLOUD   : (AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36}|xox[abprs]-[A-Za-z0-9-]{10,})
+  BEARER  : (?i)Authorization\s*:\s*Bearer\s+\S+
+
+Results (file: JWT / ASSIGN / HEX32 / PEM / CLOUD / BEARER):
+  l46-coverage-reconciliation-l84-receipt-20261211.md : 0/0/3/0/0/0
+    hex hits @1041 c81249e914bf…, @1146 e4e046d4ab72…, @1556 b4e57172f766…
+  00-head-pin.txt   : 0/0/3/0/0/0  (@158, @375, @2223 — same three hashes)
+  01-case-list-provenance.txt : 0/0/0/0/0/0
+  02-per-case-map.md          : 0/0/0/0/0/0
+  03-credential-scan.txt      : 0/0/0/0/0/0
+
+Classification: the only long-hex matches are the three 40-char git commit hashes recorded
+as L84's lane pins — c81249e9… (lane-start), e4e046d4… (writing-time), b4e57172…
+(final-observed) — each appearing exactly twice (receipt + 00-head-pin.txt). Full values
+are in 00-head-pin.txt lines 6/10/41 and are git commit ids, not credentials. This MATCHES
+L84's own 03-credential-scan.txt claim ("zero credential hits; the only 6 long-hex matches
+are three git commit hashes, each appearing twice"). VERDICT: credential hygiene clean;
+scan independently reproduced.
+
+=== B. Byte-identity HEAD (18b7d2da) <-> eb49dfa9 for the 5 subject paths ===
+- git diff --stat eb49dfa9 HEAD -- <receipt> <evidence dir>: EMPTY output, exit 0.
+- git status --porcelain -- <receipt> <evidence dir>: EMPTY.
+- eb49dfa9 commit stat: 5 files changed, 447 insertions(+) — exactly the receipt +
+  4 evidence files (00-head-pin 47 lines, 01-case-list-provenance 53, 02-per-case-map 136,
+  03-credential-scan 55, receipt 156).
+VERDICT: all five artifacts byte-identical between landing and current HEAD; no post-landing
+edits; working tree clean for these paths.
+
+=== C. Disposition completeness / contradiction check ===
+Map counts (02-per-case-map.md lines 107-115) vs receipt table (receipt lines 75-80):
+  SUBSUMED by L45c:        0  — both agree
+  COVERED ELSEWHERE (L51r): 2 (N1, N2) — both agree
+  PARTIALLY covered (L60):  1 (N3)     — both agree
+  NOT covered anywhere:     2 (N2b, N4) — both agree
+Open set framing: 5 tracked items (N1, N2, N2b, N3, N4) — receipt §1 and map header agree.
+Per-case dispositions: every one of the five items carries an explicit disposition,
+runnability statement and justification in the map (N1 lines 30-40, N2 42-50, N2b 52-64,
+N3 66-90, N4 92-105). No item lacks a disposition; no two files assign contradictory
+dispositions to the same item. The N2b sub-item framing ("adds a sub-item, not a fifth
+case", 01-case-list-provenance.txt line 25) is consistent with counting it as a tracked
+open item alongside the four L46 NOT_RUN items.
+VERDICT: internally consistent; no contradictions.
+
+=== D. Pin/landing existence and ancestry (read-only git) ===
+All cited commits exist (git cat-file -e): c81249e9, e4e046d4, b4e57172, 1a6e9d7a,
+dda9ad91, 6d88b0b9, e582fcb7, 62b8b9fb (L46), f0f52fa7 (L51r), 2514237e (L60), 43cee469
+(L59), fd7838eb (L45c), 4568e8e2 (L72), 846937d2 (L79), d1fa5461 (L62), 18b7d2da (L85).
+EXCEPTION: 1a6b2d5a (as cited by L84) does NOT exist — see defect F-2.
+Ancestry: c81249e9 -> e4e046d4 (3 commits between: 1a6e9d7a, 6d88b0b9, e4e046d4 — all
+docs/status, matching L84's "three … docs/status landings" modulo the hash error);
+e4e046d4 -> b4e57172 (3 commits: e582fcb7, dda9ad91, b4e57172 — L84 says "two further",
+see defect F-3). 43cee469 is an ancestor of f0f52fa7 (L59 landed ~8.5 min before L51r).
+Register file UX-ACCEPTANCE-REGISTER-v1.json: diff empty across c81249e9..eb49dfa9 and
+eb49dfa9..HEAD — register untouched throughout, confirming L84's "no register change".
+remaining-slice-ledger-20261209.md: grep "L46" returns 0 matches — reproduces L84's
+provenance claim.
+
+=== E. Register line-reference audit (for F-1) ===
+UX-ACCEPTANCE-REGISTER-v1.json (identical at all three pins):
+  line 811 "id": "L02"; line 823 "status": "PASS_SCOPED"  -> belongs to L02
+  line 830 "id": "L03"; line 843 "status": "HOLD"         -> L03's actual status
+  line 845 execution_history: "entry remains HOLD pending requalification against current
+    HEAD UI bytes" (L03)
+  line 48  index: "L03": {"disposition": "hold", …}
+  line 928 "id": "H01"; line 939 "status": "NOT_RUN"      -> L84's H01 ref exact
+  line 942 "id": "H02"; line 951 scenario (…interrupted upgrade/rollback/uninstall.);
+  line 953 "status": "NOT_RUN"                            -> L84's H02 refs exact
+L84's L03 references (receipt "line 823 … PASS_SCOPED"; map "line 830 … PASS_SCOPED")
+misattribute L02's status field to L03; L03 is HOLD. Defect F-1.
+
+=== F. Boundary compliance of the reviewed lane (as committed) ===
+eb49dfa9 touches exactly the 5 subject paths (commit stat). No source/test/register/ledger
+files in the commit. Consistent with L84's write-boundary statement (receipt lines 33-44).

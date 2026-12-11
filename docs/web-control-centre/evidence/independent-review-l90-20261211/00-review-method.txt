@@ -1,0 +1,39 @@
+L90 (VALIDATE — independent retrospective review) — method and pins — 2026-12-11
+
+Subject of review: lane L84's L46 coverage reconciliation, landed at eb49dfa9
+("docs(L84): L46 coverage reconciliation — subsumption by L45c = 0 …"). Five files:
+  1. docs/web-control-centre/l46-coverage-reconciliation-l84-receipt-20261211.md
+  2. docs/web-control-centre/evidence/l46-coverage-reconciliation-l84-20261211/00-head-pin.txt
+  3. docs/web-control-centre/evidence/l46-coverage-reconciliation-l84-20261211/01-case-list-provenance.txt
+  4. docs/web-control-centre/evidence/l46-coverage-reconciliation-l84-20261211/02-per-case-map.md
+  5. docs/web-control-centre/evidence/l46-coverage-reconciliation-l84-20261211/03-credential-scan.txt
+
+Review lane pins:
+- Branch: feature/web-control-centre-v01
+- HEAD at review start (git rev-parse HEAD): 18b7d2da (L85 independent audit of the L45c
+  receipt — the audit that found F-1 U04 sha-readback gap and F-2 62-char digest error in
+  u02/u03). eb49dfa9 is an ancestor of HEAD, landed between 8cdff42a and bc1d5c9a per
+  git log.
+- This lane made no commits and no pushes (orchestrator is sole committer).
+
+Method (documentation/evidence audit only):
+- Read all 5 L84 files in full.
+- Re-verified every substantive claim against primary sources, NOT against L84's prose:
+  the nine L45c evidence artifacts (u01–u08-results.json, baseline.json), the L46 receipt +
+  case-log (62b8b9fb), the L51r receipt + evidence (f0f52fa7), the L60 receipt (2514237e),
+  the L59 memo (43cee469), the L69 memo, and UX-ACCEPTANCE-REGISTER-v1.json at the pinned
+  commit.
+- Read-only git checks only: git log/show/diff/merge-base/cat-file for commit existence,
+  ancestry, landing order, docs-only claims, and byte-identity between HEAD and eb49dfa9.
+- Independent credential scan of all 5 L84 files with this lane's own pattern set.
+
+Hard constraints honored:
+- No docker commands, no app runs, no browser, no test-suite execution. L88's docker
+  journey was not interfered with.
+- Live-state claims (preview session expiry / no recovery path) are inherited from L84/L45c
+  records and are labeled as such, not re-observed.
+- Write boundary (exact): this receipt +
+  docs/web-control-centre/evidence/independent-review-l90-20261211/. Nothing else written.
+- Concurrent-lane untracked artifacts (L86/L87/L88/L89 dirs) observed and left untouched.
+- Single-reviewer audit; no independent-agent review claimed.
+- No register change; no closure claims; findings advisory to the orchestrator.

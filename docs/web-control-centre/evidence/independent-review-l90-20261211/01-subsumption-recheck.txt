@@ -1,0 +1,68 @@
+L90 — Q1 subsumption re-verification against the ACTUAL u0X result JSONs — 2026-12-11
+
+Inputs read in full (docs/web-control-centre/evidence/installed-browser-replay-full-l45c-20261211/):
+baseline.json, u01-results.json, u01-empty-inventory.json, u02-results.json,
+u03-results.json, u04-results.json, u05-results.json, u06-results.json, u07-results.json,
+u08-results.json. (L85's audit of these files at 18b7d2da found F-1: U04 sha-readback gap;
+F-2: 62-char digest in u02/u03 — recorded fields were therefore treated critically.)
+
+Structural re-verification of L84's claim "subsumption by L45c U01–U08 = 0":
+
+U01 — inventory display + empty-inventory artifact (dirty/Control context return).
+       No container lifecycle, no auth-lockout, no expiry wait, no install journey.
+U02 — batch boundary probes (400/413/415; 1 MiB/2 MiB/32-file client limits) + ordered
+       mixed batch. No lifecycle/auth/expiry content.
+U03 — duplicate/partial-batch dispositions, no-overwrite honesty. No lifecycle content.
+U04 — controlled delivery-loss simulation via an in-page fetch wrapper; the patched
+       endpoints are /api/profiles/batch-class import writes. This is application
+       delivery-honesty, NOT /api/login auth lockout. Does not touch N1.
+U05 — refresh recovery + explicit-intent retry chain (Attempt 6). UI-level batch retry
+       after lost delivery ("Evidence refreshed. Results retained…"), NOT bootstrap-token
+       expiry. Does not touch N2/N2b.
+U06 — fresh single-file write delivery contract + secret-sink check. No lifecycle content.
+U07 — "Carried ordinary lifecycle, File clearing/history/fences and exact fresh
+       single-file contract" (named_coverage, line 3). The word "lifecycle" here is
+       UI/app lifecycle: u05-results.json line 41 records the mechanism — library exit
+       disposes batch inputs (clearLibrarySecrets -> disposeBatchInputs, app.js:215/308/327)
+       while fences/result rows persist. NOT container lifecycle.
+U08 — focus/geometry at 320/1440px. No lifecycle content.
+
+Grep over all u0*-results.json for
+  lifecycle|restart|recreate|uninstall|lockout|429|expir|clean-host
+returns only the u05/u07 UI-level "lifecycle" hits above. Zero container-lifecycle
+observations, zero lockout probes, zero wall-clock expiry waits, zero install journeys.
+
+Per-case "partially touched?" check (L46 NOT_RUN list):
+  N1  (5-failure lockout/429)      — touched by: NONE. U04 is import-delivery loss, not auth.
+  N2  (~900 s genuine expiry)      — touched by: NONE. U05 is UI retry, not token expiry.
+  N2b (tight-boundary expiry)      — touched by: NONE. No expiry wait of any kind in L45c.
+  N3  (interrupted lifecycle)      — touched by: NONE. No container operations in any U0X.
+  N4  (clean-host install journey) — touched by: NONE. Replay targets an already-installed preview.
+=> Subsumption = 0 CONFIRMED. No case L84 missed.
+
+Advisory nuance (baseline.json — lane setup, not a U0X case):
+- baseline.json line 59: "restart_by_this_lane": "docker restart nexus-preview at
+  2026-12-11T01:22:48Z (authorized preview operation; re-issues fresh 15-min bootstrap
+  token)".
+- line 64: fresh token expires_at ~2026-12-11T01:37:48Z = start + 900 s TTL; read once,
+  used once, never written to any file.
+- line 65: single token-bearing login 200 at 01:30:37Z inside the fresh TTL; "zero 401s in
+  this lane".
+- line 77: login_failure_budget "0 burned"; counter zeroed on success (server.py:432).
+- line 88: container kept running the whole lane; restart alone sufficed.
+This is authorized lane SETUP touching the lifecycle/expiry domain tangentially (a restart
+was performed; a fresh ~900 s token existed and was used inside its TTL). It is not a case
+observation: no expiry wait, no lockout probe, no interruption, no clean-host journey. It
+does not constitute subsumption of N1/N2/N2b/N3/N4.
+Wording note: L84 receipt §2 is correctly case-scoped ("Its U01–U08 cases perform no
+container restart…"); L84 map line 23 ("It performed NO container restart") is imprecise
+against baseline.json's own record — advisory, conclusion unaffected.
+
+Digest criticality (does not affect subsumption):
+- u02/u03 record sha256 9b9ff09cf6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92
+  (62 chars — missing "0f" after 9b9ff09c); internally consistent (sha == local_expected,
+  match:true) but truncated — matches L85 F-2.
+- u05/u06/u08 record the full 64-char 9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92.
+- u07 references the digest only by ellipsis ("9b9ff09c…1d92").
+The digest identifies served UI bytes, not case coverage; truncation does not change the
+subsumption result.

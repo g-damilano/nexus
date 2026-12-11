@@ -1,0 +1,125 @@
+L90 — Q2/Q3/Q4 source verification and the three defects found — 2026-12-11
+
+=== Q2: L51r (f0f52fa7) N1/N2 — genuine observations ===
+Sources: docs/web-control-centre/container-lifecycle-followup-l51r-receipt-20261211.md +
+evidence/container-lifecycle-followup-l51r-20261211/{01-case-lockout.txt, 02-case-expiry.txt, case-log.md}.
+
+Case A (N1 lockout) — REAL, observed:
+- 5x POST /api/login foreign token at 01:05:40Z -> 401 x5, fixed text "Invalid, used or
+  expired token. Restart management for a new local token."
+- 6th attempt -> 429 "Wait one minute before trying local login again."
+- Valid bootstrap token during block -> 429, token NOT consumed (file still present):
+  block precedes credential handling.
+- Recovery: valid token 200 at 01:06:52Z ~= 12 s after failure5 + 60 s cooldown.
+- Isolation: nexus-l51r-lockout, own volume nexus-l51r-lockout-state, port 18767,
+  hardened flags; preview untouched; cleanup verified empty at 02:41Z.
+- Honest observed/inferred split (threshold=5, cooldown=60 s observed; counter reset
+  inferred from server.py:415-431); repeated-block behavior NOT claimed.
+=> N1 COVERED ELSEWHERE by a genuine wall-clock observation. L84's classification SOUND.
+
+Case B (N2 900 s expiry) — REAL wall-clock, observed:
+- token1: StartedAt 00:52:24.742Z; expires_at 01:07:26.266Z (T0 + 901.5 s). Pre-expiry
+  login 200 at 01:03:38.95Z (714 s after issuance, ~3 min 47 s before expiry); consumed
+  (both state files absent after).
+- token2 via docker restart: StartedAt 01:04:55.45Z; expires_at 01:19:56.757Z (T1 + 901.3 s).
+  Post-expiry probe 02:20:10.36Z -> 401; token provably unused (state present, expired:
+  True, margin 3613.4 s); NOT consumed by the refusal.
+- Expiry elapsed by real wall clock — no simulation, no shortening.
+- Disclosed deviation (receipt §Deviations 1; case-log lines 93-99): probe intended ~13 s
+  post-expiry ran ~60 min late — PowerShell local-Kind vs UTC ticks bug slept ~4000 s
+  instead of ~400 s. Refusal still genuine; NO near-boundary observation exists -> L84
+  correctly keeps N2b (tight-boundary) open as a separate tracked item.
+- 401 text does not distinguish expired/used/foreign; expiry attribution = inference from
+  observed state (unused token + expires_at in past), labeled as such by L51r and not
+  upgraded by L84.
+=> N2 COVERED ELSEWHERE SOUND; N2b NOT COVERED SOUND.
+
+=== Q3: L60 (2514237e) N3 characterization ===
+Sources: docs/web-control-centre/upgrade-rollback-h02-l60-receipt-20261211.md;
+design-system/UX-ACCEPTANCE-REGISTER-v1.json lines 942-953.
+
+- L60 per-step table (lines 38-46): 7 steps, all PASS, nothing skipped.
+- Step 6 "Uninstall residual" = PASS (observation): post-removal volume contents recorded
+  (names/modes only); NO product uninstaller command run; receipt line 76: whether a
+  supported uninstall path exists "remains open for H02 disposition".
+- No step interrupted an operation mid-flight. The only mid-lane abort (receipt §5, lines
+  66-68) was a harness defect (PowerShell 5.1 quoting) on the FIRST volume before any image
+  swap; resources destroyed with that volume; no product-interruption observation resulted.
+- §6 (lines 70-76): "upgrade/rollback" = stop-on-A/start-on-B with same volume; no
+  launcher/systemd paths touched.
+- Register H02: id line 942; scenario line 951 "Empty volume, denied permission, occupied
+  port, existing state, interrupted upgrade/rollback/uninstall."; status NOT_RUN line 953.
+  The "interrupted" qualifier is a named scenario element L60 did not exercise.
+=> L84's "PARTIALLY covered (L60 adjacent facts only; interrupted element uncovered; step 6
+   residual observation)" is accurate; line refs 951/953 exact. Recommendation #1 (new
+   bounded N3 interrupted-variant lane via L60-style isolated local-Docker precedent,
+   disposition-only) is sound. L88 already dispatched by orchestrator; this review is
+   retrospective and does not redirect L88.
+
+=== Q4: L69 frontier item 1 ===
+Sources: goal-state-reconciliation-l69-20261211.md §6 (lines 148-176) / §7 (lines 178-188);
+nd-compliance-reconciliation-l59-20261211.md §3 item 5 (line 46).
+
+- L69 §6 item 1: "Conditional on the L45c outcome — if L45c's U01–U08 replay covers the
+  same cases, queue them in the integrated round instead" (lines 155-156). §7 line 186:
+  "Frontier item 1 … YES (duplicate-avoidance)". L84's quote is faithful.
+- Condition resolved negatively: L45c landed fd7838eb, covers 0 (Q1). NOT met — verified.
+  Frontier item 1 not consumed by L45c; remains open. "UNCHANGED / recorded-open" correct
+  condition-scoped.
+- Blocker shift ("no longer wait for L45c; now owner authorization / orchestrator dispatch;
+  preview session no recovery path") — accurate refinement. Preview-expiry/no-recovery is
+  INHERITED from L84/L45c records (initialise consumed the single bootstrap token; admin
+  password unrecoverable by design); not re-observed live within this lane's constraints.
+- Advisory nuance: receipt §3 "neither consumed nor partially consumed" is true for the
+  L45c condition, but the item's WORK SET was partly consumed before L69 was written —
+  L51r executed N1/N2 on isolated namespaced containers, which is what L59 §3 item 5 /
+  L69 item 1 asked for. L84 records this consistently in 01-case-list-provenance.txt
+  lines 50-53 ("open set after L51r's landings is smaller than the frontier wording
+  implies") and tracks the reduced 5-item set. Read-as-a-whole: internally consistent.
+- Landing order verified: 43cee469 (L59) 2026-12-11 04:01:24 +0100; f0f52fa7 (L51r)
+  04:09:58 +0100; merge-base --is-ancestor 43cee469 f0f52fa7 exit 0. L59 §3 item 5
+  predates the L51r landing by ~8.5 min and was written while L51r was in flight. L84's
+  provenance note ("frontier wording overstates the open set") is CORRECT.
+
+=== Defects found (advisory; no disposition changes) ===
+
+F-1 — L03 register status misattributed (4 occurrences):
+- Receipt line 98: "L03 = PASS_SCOPED (line 823, last history entry notes requalification
+  against current HEAD UI bytes open)".
+- Receipt line 144: "L03 remains PASS_SCOPED".
+- Map lines 16-17: "L03 (line 830) PASS_SCOPED"; map line 136: "L03 untouched at PASS_SCOPED".
+- Actual register (identical at c81249e9, eb49dfa9 and HEAD — register diff empty across
+  the whole range): line 823 "status": "PASS_SCOPED" belongs to L02 (id line 811). L03's
+  id is line 830; L03's status field is "status": "HOLD" at line 843; its execution_history
+  (line 845) says "entry remains HOLD pending requalification against current HEAD UI
+  bytes"; index line 48 gives "L03": {"disposition": "hold", …}.
+- The two L84 artifacts also disagree with each other on the line (823 vs 830).
+- Impact: none on subsumption/coverage conclusions or on "no register change" (register is
+  indeed untouched). But a "verified this lane" status statement is wrong; downstream folds
+  citing "L03 = PASS_SCOPED" from L84 should be re-checked. Correction candidate: docs fold.
+
+F-2 — invalid commit hash 1a6b2d5a (4 occurrences):
+- Receipt line 23 (three intervening landings), receipt line 95 (orchestrator decision
+  folded at), 00-head-pin.txt line 23 (commit listing), 02-per-case-map.md line 69.
+- `git log -1 1a6b2d5a` / `git cat-file -e 1a6b2d5a^{commit}` FAIL: unknown revision.
+- Intended commit: 1a6e9d7a (2026-12-11 10:37:37 +0100), subject "docs(status): fold L79
+  846937d2 + L45c fd7838eb + L80 c81249e9 landings; dispatch L82/L83/L84 (refill to 5);
+  H02 disposition recorded — stays NOT_RUN, L60 local-Docker observation input noted,
+  uninstall-path question retained open" — verbatim matches the text L84 quotes.
+- Same defect class as L85's F-2 (62-char digest in u02/u03): recorded fields need critical
+  treatment. Semantics unaffected. Correction candidate: docs fold (hash correction).
+
+F-3 — post-receipt commit count undercount (2 occurrences):
+- Receipt lines 27-30 and 00-head-pin.txt lines 40-44: "two further concurrent-lane docs
+  commits (dda9ad91 …, b4e57172 …)" between e4e046d4 and b4e57172.
+- Actual range git log e4e046d4..b4e57172 = THREE commits: e582fcb7 (10:57:07 +0100,
+  "docs(L73): no-cache cause established at source level …"), dda9ad91 (11:03:48),
+  b4e57172 (11:06:00). e582fcb7 is the landing dda9ad91 folded.
+- All three are docs-only (e582fcb7 stat: only
+  docs/web-control-centre/evidence/nocache-cause-l73-20261211/ files), so "none touches any
+  source cited by this lane" still holds; the enumeration is incomplete.
+- Correction candidate: docs fold (count/enumeration).
+
+Minor wording nuance (advisory): map line 23 "It performed NO container restart" vs
+baseline.json line 59's recorded authorized setup restart ("restart_by_this_lane").
+Receipt §2's case-scoped wording is the accurate formulation.
