@@ -83,6 +83,22 @@ def test_actual_shell_reuses_components_brand_and_sprite_without_reference_data(
             assert attrs["focusable"] == "false"
 
 
+def test_explicit_icon_link_targets_existing_public_static_asset():
+    """L48 check 9 / L45 §3.4: without an icon link the browser implicitly requests
+    /favicon.ico, and the session gate (server.py's public allowlist) rejects it
+    with 401 before login. An explicit icon link to an existing public ASSET
+    suppresses that request. Static markup contract only — not a claim of browser
+    re-verification."""
+    doc = document()
+    icons = [attrs for tag, attrs in doc.tags if tag == "link" and attrs.get("rel") == "icon"]
+    assert len(icons) == 1
+    assert icons[0]["href"] == "/nexus-mark.svg"
+    name = icons[0]["href"].removeprefix("/")
+    assert (STATIC / name).is_file()  # Exists as a deliverable static asset.
+    server = (ROOT / "src/nexus/management/server.py").read_text(encoding="utf-8")
+    assert f'"{name}": "image/svg+xml"' in server  # Member of the ASSETS public allowlist.
+
+
 def test_static_form_and_navigation_accessibility_structure_not_browser_claim():
     doc = document()
     ids = set(doc.ids)

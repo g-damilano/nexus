@@ -1,0 +1,29 @@
+lane-start pin: 3922ed754993b39695fe896718d60801af8dd759
+effective pre-edit pin: 43cee469035b50e7d518f069857eca09f87ce5cd
+intervening commits (all docs-only, no src/nexus, nexus/ or tests/ changes): 6b605c9b (status/case-log), e17721d8 (L55 receipt), 43cee469 (L59 receipt)
+
+git status --short:
+ M docs/web-control-centre/CURRENT-STATUS.md
+?? docs/web-control-centre/container-lifecycle-followup-l51r-receipt-20261211.md
+?? docs/web-control-centre/evidence/container-lifecycle-followup-l51r-20261211/
+?? docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/
+?? docs/web-control-centre/evidence/fullsuite-replay-post-l54-l58-20261211/
+?? docs/web-control-centre/evidence/installed-browser-replay-full-l45c-20261211/
+
+src index.html sha256: BDF8F015B7F3B44E0B6397869A940B4EAF3316DC8397501EDECD2F48EE90EE7E length: 29976
+nexus index.html sha256: BDF8F015B7F3B44E0B6397869A940B4EAF3316DC8397501EDECD2F48EE90EE7E length: 29976
+visual-contract test sha256: E03C90BB7BC6F0F47D5D34A0BC7649BA252F4DF96FC4C1CAD96CD24952991942
+
+head excerpt (src index.html lines 1-12, UTF-8):
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nexus · Local management</title>
+  <link rel="stylesheet" href="/components.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body class="nx">
+  <a class="nx-skip" href="#main">Skip to content</a>

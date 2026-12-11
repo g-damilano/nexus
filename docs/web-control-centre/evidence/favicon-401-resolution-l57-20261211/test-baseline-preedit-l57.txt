@@ -1,0 +1,52 @@
+L57 baseline transcripts — PRE-EDIT working tree (before the icon-link change was
+applied), effective pin 43cee469035b50e7d518f069857eca09f87ce5cd.
+
+PROVENANCE NOTE: these two transcripts are transcribed verbatim from this lane's
+shell background output (background shell IDs sh_263003d080016vhcvut2xpOC6z and
+sh_263030393001qduaanzRjY2keq) captured BEFORE the edits were applied. They were
+not re-captured into files at run time; they are recorded here as verbatim
+transcriptions. The post-edit re-runs (test-visual-contract-l57.txt,
+test-pinned-hash-suites-after-l57.txt) are direct captures.
+
+================================================================================
+RUN 1 — tests/test_management_visual_contract.py (baseline, pre-edit)
+Command: $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_visual_contract.py
+Exit code: 0
+
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+...............                                                          [100%]
+15 passed in 0.25s
+Offline guard blocked events: []
+
+================================================================================
+RUN 2 — tests/test_management_batch_composition.py tests/test_management_a02_projection.py (baseline, pre-edit)
+Command: $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_batch_composition.py tests/test_management_a02_projection.py
+Exit code: 1 (pre-existing stale-pin failures only)
+
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+FF.FF..F...................................FF...........                 [100%]
+7 failed, 49 passed in 0.25s
+Offline guard blocked events: []
+
+FAILED nodeids (baseline, pre-edit):
+FAILED H:\nexus-wcc-v01\tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]
+FAILED H:\nexus-wcc-v01\tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]
+FAILED H:\nexus-wcc-v01\tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]
+FAILED H:\nexus-wcc-v01\tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]
+FAILED H:\nexus-wcc-v01\tests\test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed
+FAILED H:\nexus-wcc-v01\tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]
+FAILED H:\nexus-wcc-v01\tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]
+
+These 7 are the documented pre-existing stale-pin set (evidence records pinned at
+f6bf7577; index.html/app.js legitimately drifted through later commits). Recorded
+pre-existing in fullsuite-replay-post-l43-receipt-20261210.md (lines 70-76),
+installed-regression-q01-l55-receipt-20261211.md (lines 89-95) and
+CURRENT-STATUS.md (lines 885-888). They are NOT caused by this lane.
