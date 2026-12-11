@@ -1,0 +1,55 @@
+{
+  "lane": "L45",
+  "date": "2026-12-10",
+  "browser": "in-app browser tools (relay 0.4.0, Chrome via extension 0.3.1) — connected throughout this lane",
+  "tab": 1092375767,
+  "tab_note": "Lane-dedicated fresh tab. Pre-existing tab 1092375716 (group l48-q02, other lane) was never touched.",
+  "observations": [
+    {
+      "id": "B1",
+      "what": "Automation-initiated navigations to http://127.0.0.1:8765/ (three attempts: fresh tab, in-tab re-navigation, network-captured re-navigation)",
+      "observed": "All three returned HTTP 403 with body 'Cross-site access is not permitted.'",
+      "mechanism_evidence": "Network capture at 2026-12-10T12:41:28.695Z recorded the request headers: Sec-Fetch-Site: cross-site, Sec-Fetch-Mode: navigate, Sec-Fetch-Dest: document, no Referer, no Origin. The server gate (server.py:290 allowlist {None, same-origin, none}) therefore rejects it exactly as designed.",
+      "classification": "OBSERVATION: 403 + header values. INFERENCE: the automation/CDP navigation context is classified cross-site by the browser; this is an automation-context artifact, NOT an application defect — the gate rule itself is independently proven correct by fetch-site probes F1-F5."
+    },
+    {
+      "id": "B2",
+      "what": "In-page location.reload() executed from the served document (browser-initiated → Sec-Fetch-Site: same-origin)",
+      "observed": "HTTP 200; the Nexus app renders. Repeated successfully multiple times (refs e1/e2, then e3/e4 as the page re-rendered)."
+    },
+    {
+      "id": "B3",
+      "what": "Rendered screen snapshot (accessibility tree)",
+      "observed": "heading 'Initialise Nexus' [level=1]; p 'Configure your services without starting VPN routing.'; p 'Open the protected first-access entry supplied by your installation. Once access is approved, create your administrator password here.'; textbox 'Installation access code'; button 'Sign in'; p 'Installation approval is needed only for first setup. Normal sign-in uses your administrator password, not an administrator password.' — exact footer text per snapshot: 'Installation approval is needed only for first setup. Normal sign-in uses your administrator password, not an administrator password.'"
+    },
+    {
+      "id": "B4",
+      "what": "Document title",
+      "observed": "'Nexus · Local management'"
+    },
+    {
+      "id": "B5",
+      "what": "Console capture across an in-page reload (start → reload → read → stop)",
+      "observed": "0 entries — no console messages, no uncaught errors, no CSP violations recorded in the capture window.",
+      "classification": "OBSERVATION: zero buffered entries. INFERENCE: the initialise screen loads without JS errors; capture coverage is limited to the reload window, so this is not a claim about all session history."
+    },
+    {
+      "id": "B6",
+      "what": "Viewport screenshot of the rendered initialise screen",
+      "observed": "browser-initialise-screen.png, 1920x945 px, 59060 bytes (saved to this evidence dir)",
+      "safety_note": "No text was entered into the access-code field and 'Sign in' was never clicked. An expired-token submission would reach consume_login and increment login_failures (server.py:427); the field was deliberately left empty."
+    },
+    {
+      "id": "B7",
+      "what": "Favicon request observed inside the network capture",
+      "observed": "GET /favicon.ico with Sec-Fetch-Site: same-origin → HTTP 401.",
+      "classification": "Consistent with the gate order: same-origin passes the fetch-site gate, but no session exists → session gate 401. Supports the F1-F5 probe interpretation."
+    }
+  ],
+  "browser_dependent_parts_NOT_RUN": [
+    "All U01-U08 authenticated replay steps (see token-blocker.json): no session could be created because the bootstrap token expired and re-issue requires a forbidden management restart.",
+    "U08 focus/keyboard/AX checks at 320px and 1440px on the authenticated workspace: not runnable without a session.",
+    "The post-login management console render: not runnable without a session."
+  ],
+  "gate_refusal_note": "The 403 on automation navigations is recorded as observed browser behaviour with exact strings. It does not block future replay: in-page reload (same-origin) renders the app, so an authorised session transfer into this tab remains viable."
+}

@@ -1,0 +1,59 @@
+{
+  "lane": "L45",
+  "date": "2026-12-10",
+  "head_pin_at_lane_start": "ae2fb7c345ba69417506a6c63bec2cdb3aed25ec",
+  "head_pin_at_lane_end": "5a46ed34d68ce93243a55114d670736128b5b2df",
+  "head_chain_since_lane_start": [
+    "9ada5bf1301d09f95639bd0941fc9ccb9c24e2cb docs(status): fold L44 ae2fb7c3; ledger 2a owner scope revision (H4/H10/H11/H14/H17 local-qualification re-scope); dispatch L45-L49",
+    "0ba68447edc25cb2d3737189a00b0039e1f0df8e docs(status): fold L49 a8b2d9a5 — H12 two-axis reconciliation; blocker reframe sequenced behind L45-L48",
+    "a8b2d9a547c7cb396a874a36d60902f779891d1e docs(L49): H12 attribution reconciliation memo — two-axis count of 7 known-HOLD nodes; paste-ready corrected H12 wording; sealed-memo naming slip noted, not edited",
+    "90f56d3f8117bb5d8df3132f3c2a154556751ef2 docs(status): fold L50 dispatch (Q01 readiness memo) — lane count 5 of 5; blocker reframe stays sequenced behind L45-L48",
+    "62b8b9fbfc785438cd3b8659d434108c813ffab1 docs(L46): container lifecycle qualification receipt — 6 local-Docker cases PASS observed, NOT_RUN honest, H01/H02 not closed by this subset",
+    "8df48353a35d0cb668f04304b11a20ee3e docs(L48): rendered browser checks receipt — Q02 pre-login evidence, 4 viewports/keyboard/a11y/tokens PASS, actual-zoom NOT achieved, register untouched",
+    "1dce95095d625feb6c13e85d249f6931d9d0727a docs(L50): Q01 installed-regression readiness memo — population, harness, preflight against L46/L48 landings, boundary and honesty pins",
+    "5a46ed34d68ce93243a55114d670736128b5b2df docs(status): fold L46/L48/L50 landings (62b8b9fb, 8df48353, 1dce9509); refill lanes L51/L52/L53 — lane count 5 of 5"
+  ],
+  "head_chain_character": "All eight commits touch docs/ only (CURRENT-STATUS.md, receipts, evidence markdown/png). No src/ or tests/ changes anywhere in the chain; verified via git diff --stat at 62b8b9fb..5a46ed34 and by the blob re-checks below at the final pin.",
+  "container": {
+    "name": "nexus-preview",
+    "status_at_lane_end": "running",
+    "started_at": "2026-12-10T10:29:37.456416726Z",
+    "image": "nexus-management:development",
+    "cmd": ["--container-gateway"],
+    "ports": "127.0.0.1:8765->8766/tcp",
+    "env_NEXUS_STATE_DIR": "/var/lib/nexus",
+    "restarted_during_lane": false,
+    "state_dir_readonly_listing_at_lane_end": [
+      ".management.lock (1 B)",
+      "bootstrap-auth.json (114 B)",
+      "bootstrap-token (44 B)",
+      "configuration.json (49 B)",
+      "credential.key (45 B)",
+      "diagnostic-history/ (dir)",
+      "profiles/ (dir)",
+      "nexus_debug.log (0 B)",
+      "nexus_info.log (0 B)"
+    ],
+    "admin_auth_json_present": false,
+    "note": "No admin-auth.json in the state dir at lane end → admin mode remains bootstrap-only. Read-only inspection only; container and volume untouched by this lane."
+  },
+  "blob_provenance_final_recheck_at_5a46ed34": {
+    "static_blobs_served_vs_repo": "7/7 MATCH",
+    "static_blob_details": [
+      "app.js served 147476 36d077ef1ab4e67a | repo 147476 36d077ef1ab4e67a | MATCH",
+      "style.css served 2399 b65da081044e2a91 | repo 2399 b65da081044e2a91 | MATCH",
+      "tokens.css served 1450 773e50bd40a699ef | repo 1450 773e50bd40a699ef | MATCH",
+      "components.css served 7731 f60bc7f87ea6be0e | repo 7731 f60bc7f87ea6be0e | MATCH",
+      "nexus-mark.svg served 596 00cb3151f86a3f71 | repo 596 00cb3151f86a3f71 | MATCH",
+      "icons.svg served 5114 72ccca089b92d565 | repo 5114 72ccca089b92d565 | MATCH",
+      "index.html served 29962 a27759480068d236 | repo 29962 a27759480068d236 | MATCH"
+    ],
+    "server_side_python_files": "87/87 MATCH (DIFF 0, NOT-IN-REPO-SRC 0, REPO-ONLY 0)",
+    "earlier_runs": "Identical all-MATCH results observed at intermediate pins 9ada5bf1, 90f56d3f and 62b8b9fb; docs-only deltas cannot affect src/nexus bytes.",
+    "scripts": [
+      "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\l45_blobcheck.py (7 static blobs, served-vs-repo)",
+      "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\l45_server_blobcheck.py (87 server-side .py files, served-image-vs-repo)"
+    ]
+  },
+  "conclusion": "The running preview serves exactly the bytes of the pinned repository checkout at lane end. All HTTP/browser observations in this lane's evidence therefore describe the code at 5a46ed34 (with the docs-only chain recorded above)."
+}

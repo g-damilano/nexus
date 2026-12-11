@@ -1,0 +1,40 @@
+{
+  "lane": "L45",
+  "date": "2026-12-10",
+  "blocker": "bootstrap token expired before any login could be attempted; re-issue requires a management restart which this lane is forbidden to perform",
+  "timeline_utc": {
+    "container_started": "2026-12-10T10:29:37.456416726Z",
+    "token_expires_at_epoch": 1796899481.3202624,
+    "token_expires_at_utc": "2026-12-10T10:44:41.320262+00:00",
+    "token_ttl_minutes": 15,
+    "first_http_probe_in_this_lane": "2026-12-10T12:22:31.801200+00:00",
+    "token_already_expired_by_first_probe": "~1h37m50s before first probe",
+    "expiry_metadata_read_at": "2026-12-10T12:54:16.843693+00:00",
+    "expired_seconds_ago_at_read": 7776
+  },
+  "state_dir_facts_readonly": {
+    "bootstrap-token": "present, 44 bytes, mtime 2026-12-10 10:29 (matches container start; token issued at container boot)",
+    "bootstrap-auth.json": "present, 114 bytes; JSON keys exactly ['expires_at', 'verifier']; verifier is a 64-hex-char digest — value intentionally NOT reproduced in any file (security metadata, not needed to identify the blocker; expires_at uniquely identifies this token instance)",
+    "admin-auth.json": "ABSENT → admin mode remains bootstrap-only; no password sign-in path exists"
+  },
+  "login_attempts_made": 0,
+  "login_failures_burned": {
+    "observed": "No POST /api/login carrying a token was issued anywhere in this lane (browser access-code field deliberately left empty; 'Sign in' never clicked; all HTTP-suite /api/login probes were malformed-shape probes refused at content-type/parse/duplicate/object-shape/same-origin checks BEFORE token verification — see public-http-checks.json login_failures_note).",
+    "classification": "OBSERVATION: zero token-bearing login POSTs by this lane (lane's own action record). INFERENCE: the server-side login_failures counter is unchanged — the counter is not exposed by any endpoint and was never directly read; inference rests on code order (server.py:423-431: consume_login is reached only after the shape checks that refused every probe) and on the observed refusal texts.",
+    "lockout_rule": "5 failures → 60s block (server.py:427-430); budget therefore intact at 0/5 (inferred, not observed)"
+  },
+  "why_no_login_was_possible": [
+    "Token expired ~2h09m before the lane's HTTP work began; an expired-token submission would reach consume_login and increment login_failures (server.py:426-430) — probing was avoided entirely.",
+    "Re-issue requires restarting management. The server's own 401 text states this: 'Invalid, used or expired token. Restart management for a new local token.' (server.py:431). Restarting nexus-preview is forbidden under this lane's read-only constraint.",
+    "/api/admin/initialise is forbidden: it persists admin-auth.json, deletes the token file and clears sessions — a durable state change beyond read-only scope.",
+    "No admin-auth.json exists → no password sign-in path."
+  ],
+  "second_layer_blocker_even_with_fresh_token": "With a valid session but setup_required:true (server.py:440-441 login response; 444-445 /api/session; 447-452 /api/auth), the app remains on the initialise screen (app.js:2424-2430, 2560-2564). The workspace — and therefore the substance of U01-U08 — opens only after administrator-password initialisation completes (app.js:2414-2415, 2432-2436). Full replay therefore ALSO requires owner authorization for the initialise step (or the owner performing it and handing over a password session).",
+  "owner_action_required_for_full_replay": [
+    "1. Restart container nexus-preview (owner action; re-issues a fresh 15-minute bootstrap token at boot).",
+    "2. Fetch the fresh token promptly (docker exec nexus-preview cat /var/lib/nexus/bootstrap-token) and use it ONCE, in-memory only, never written to any file/receipt/log.",
+    "3. Decide the initialise question: authorize one /api/admin/initialise run (durable: creates admin-auth.json, deletes token, clears sessions) OR have the owner perform initialisation and supply a password session. Without this, the workspace stays gated and U-case substance remains limited.",
+    "4. Transfer session+CSRF into the lane browser tab via sessionStorage key 'nexus.management.session' (8h TTL), keep the tab same-origin (in-page reload; automation-initiated navigate sends Sec-Fetch-Site: cross-site → correct 403, see browser-observation.json B1), then run U01-U08."
+  ],
+  "token_value_policy": "The bootstrap token value was never printed into any file, receipt, log or report in this lane. It is referenced only as 'token (redacted)'."
+}

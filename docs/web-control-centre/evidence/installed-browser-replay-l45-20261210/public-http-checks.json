@@ -1,0 +1,724 @@
+{
+  "lane": "L45",
+  "date": "2026-12-10",
+  "target": "http://127.0.0.1:8765/ (container nexus-preview, read-only)",
+  "started_utc": "2026-12-10T12:22:31.801200+00:00",
+  "finished_utc": "2026-12-10T12:22:32.205549+00:00",
+  "probe_count": 29,
+  "matched": 29,
+  "mismatched": [],
+  "login_failures_burned": 0,
+  "login_failures_note": "No probe reached state.consume_login: all /api/login probes were refused at content-type/parse/duplicate/object-shape or same-origin checks before token verification (server.py _json 954-974, protect 299-305). Inference from code order + observed refusal texts; counter not directly observable.",
+  "results": [
+    {
+      "id": "A1",
+      "name": "GET / serves the app document",
+      "note": "",
+      "expected": {
+        "status": 200,
+        "headers": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy"
+        ],
+        "body_contains": "Nexus"
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "<!doctype html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"utf-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\r\n  <title>Nexus · Local management</title>\r\n  <link rel=\"stylesheet\" href=\"/components.css\">\r\n  <link rel=\"stylesheet\" href=\"/style.css\">\r\n  <script src=\"/app.js",
+      "observed_headers": {
+        "content-type": "text/html",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "29962",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A2",
+      "name": "GET /health",
+      "note": "",
+      "expected": {
+        "status": 200,
+        "body_contains": "available"
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "{\"management\": \"available\"}",
+      "observed_headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "27",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A3",
+      "name": "GET /api/auth reports bootstrap mode, setup required",
+      "note": "remember_days/setup_required shape checked in receipt",
+      "expected": {
+        "status": 200,
+        "body_contains": "\"mode\": \"bootstrap\""
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "{\"mode\": \"bootstrap\", \"remember_days\": 0, \"setup_required\": true}",
+      "observed_headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "65",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A4",
+      "name": "GET /app.js served with correct content type",
+      "note": "expected content-type text/javascript",
+      "expected": {
+        "status": 200
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "\"use strict\";\r\nlet csrf = \"\";\r\nlet session = sessionStorage.getItem(\"nexus.management.session\") || localStorage.getItem(\"nexus.management.session\") || \"\";\r\nlet adminPasswordMode = false;\r\nlet initialisationMode = false;\r\nlet settingsReturnMode = \"control\";\r\nlet providerProjection = null;\r\nlet provid",
+      "observed_headers": {
+        "content-type": "text/javascript",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "147476",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A5",
+      "name": "GET /components.css served with correct content type",
+      "note": "expected content-type text/css",
+      "expected": {
+        "status": 200
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "@import url(\"./tokens.css\");\r\n/* Reusable component reference. Scope to Nexus; do not import a second theme. */\r\n.nx {color:var(--nx-text);background:var(--nx-canvas);font:400 var(--nx-type-body)/1.5 var(--nx-font);margin:0;min-width:0;overflow-wrap:anywhere}\r\n.nx *, .nx *::before, .nx *::after {box",
+      "observed_headers": {
+        "content-type": "text/css",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "7731",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A6",
+      "name": "GET /icons.svg served with correct content type",
+      "note": "expected content-type image/svg+xml",
+      "expected": {
+        "status": 200
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "<svg xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\r\n<symbol id=\"nx-power\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v9M7 5.5a8.5 8.5 0 1 0 10 0\"/></symbol>\r\n<symbol id=\"nx-refresh\" viewBox=\"0 0 24 24",
+      "observed_headers": {
+        "content-type": "image/svg+xml",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "5114",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A7",
+      "name": "GET /nexus-mark.svg served with correct content type",
+      "note": "expected content-type image/svg+xml",
+      "expected": {
+        "status": 200
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" role=\"img\" aria-labelledby=\"title\">\r\n<title id=\"title\">Nexus network mark</title>\r\n<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#193B56\"/>\r\n<g stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\">\r\n<path",
+      "observed_headers": {
+        "content-type": "image/svg+xml",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "596",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A8",
+      "name": "GET /style.css served with correct content type",
+      "note": "expected content-type text/css",
+      "expected": {
+        "status": 200
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "/* Application composition only. Palette, controls and typography are canonical. */\r\n.nx [hidden] {display:none!important}\r\n.nx h1,.nx h2,.nx h3,.nx p,.nx label,.nx summary,.nx button {overflow-wrap:anywhere}\r\n.nx-brand {padding:var(--nx-space-2)}\r\n.nx-top .nx-grow {min-width:0}\r\n.nx fieldset {borde",
+      "observed_headers": {
+        "content-type": "text/css",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "2399",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "A9",
+      "name": "GET /tokens.css served with correct content type",
+      "note": "expected content-type text/css",
+      "expected": {
+        "status": 200
+      },
+      "observed_status": 200,
+      "observed_body_excerpt": "/* Nexus visual design v1.0 — canonical CSS tokens. No external fonts. */\r\n:root {\r\n  --nx-navy: #193B56;\r\n  --nx-teal: #398B83;\r\n  --nx-action: #276B65;\r\n  --nx-action-hover: #205650;\r\n  --nx-canvas: #F6F8FA;\r\n  --nx-surface: #FFFFFF;\r\n  --nx-text: #253746;\r\n  --nx-muted: #526579;\r\n  --nx-line: #E0",
+      "observed_headers": {
+        "content-type": "text/css",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "1450",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B10",
+      "name": "GET /api/session unauthenticated -> 401",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required.",
+        "headers": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy"
+        ]
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B11",
+      "name": "GET /api/inventory unauthenticated -> 401",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required.",
+        "headers": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy"
+        ]
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B12",
+      "name": "GET /api/configuration unauthenticated -> 401",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required.",
+        "headers": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy"
+        ]
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B13",
+      "name": "GET /api/accounts unauthenticated -> 401",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required.",
+        "headers": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy"
+        ]
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B14",
+      "name": "GET /api/events/export unauthenticated -> 401",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required.",
+        "headers": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy"
+        ]
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:31 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B15",
+      "name": "GET /api/service-control unauthenticated -> 401",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required.",
+        "headers": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy"
+        ]
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B16",
+      "name": "GET unknown non-public path -> 401 (not 404; no route disclosure)",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required."
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B17",
+      "name": "POST /api/logout unauthenticated -> 401 (session gate before CSRF)",
+      "note": "",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required."
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "B18",
+      "name": "POST /api/profiles/batch unauthenticated -> 401 (gate before handler)",
+      "note": "handler never runs; no state touched",
+      "expected": {
+        "status": 401,
+        "body_contains": "Local login required."
+      },
+      "observed_status": 401,
+      "observed_body_excerpt": "Local login required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "C1",
+      "name": "POST /api/login non-JSON content type -> 415",
+      "note": "rejected at _json content-type check; login_failures untouched",
+      "expected": {
+        "status": 415,
+        "body_contains": "JSON request body"
+      },
+      "observed_status": 415,
+      "observed_body_excerpt": "Use a JSON request body.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "24",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "C2",
+      "name": "POST /api/login malformed JSON -> 400",
+      "note": "rejected at parse; login_failures untouched",
+      "expected": {
+        "status": 400,
+        "body_contains": "Invalid request body."
+      },
+      "observed_status": 400,
+      "observed_body_excerpt": "Invalid request body.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "C3",
+      "name": "POST /api/login non-object JSON -> 400",
+      "note": "rejected at object-shape check; login_failures untouched",
+      "expected": {
+        "status": 400,
+        "body_contains": "A request object is required."
+      },
+      "observed_status": 400,
+      "observed_body_excerpt": "A request object is required.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "29",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "C4",
+      "name": "POST /api/login duplicate JSON field -> 400",
+      "note": "duplicate-key rejection; login_failures untouched",
+      "expected": {
+        "status": 400,
+        "body_contains": "Invalid request body."
+      },
+      "observed_status": 400,
+      "observed_body_excerpt": "Invalid request body.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "21",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "C5",
+      "name": "GET /api/login -> 405 method not allowed",
+      "note": "",
+      "expected": {
+        "status": 405
+      },
+      "observed_status": 405,
+      "observed_body_excerpt": "405: Method Not Allowed",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "allow": "POST",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "23",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "D1",
+      "name": "GET / with Forwarded header -> 403 reverse-proxy refusal",
+      "note": "",
+      "expected": {
+        "status": 403,
+        "body_contains": "Reverse-proxy"
+      },
+      "observed_status": 403,
+      "observed_body_excerpt": "Reverse-proxy management is not supported.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "42",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "D2",
+      "name": "GET / with duplicate Origin header -> 400",
+      "note": "",
+      "expected": {
+        "status": 400,
+        "body_contains": "Repeated security headers"
+      },
+      "observed_status": 400,
+      "observed_body_excerpt": "Repeated security headers are not accepted.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "43",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "D3",
+      "name": "GET with query string -> 400 (checked before session gate)",
+      "note": "",
+      "expected": {
+        "status": 400,
+        "body_contains": "Query parameters"
+      },
+      "observed_status": 400,
+      "observed_body_excerpt": "Query parameters are not accepted.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "34",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "D4",
+      "name": "GET / with foreign Host header -> 403",
+      "note": "",
+      "expected": {
+        "status": 403,
+        "body_contains": "configured management address"
+      },
+      "observed_status": 403,
+      "observed_body_excerpt": "Use the configured management address.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "38",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "D5",
+      "name": "POST /api/login cross-origin -> 403 before handler",
+      "note": "refused at same-origin check; login_failures untouched",
+      "expected": {
+        "status": 403,
+        "body_contains": "Cross-origin"
+      },
+      "observed_status": 403,
+      "observed_body_excerpt": "Cross-origin access is not permitted.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "37",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    },
+    {
+      "id": "D6",
+      "name": "GET / with Sec-Fetch-Site cross-site -> 403",
+      "note": "",
+      "expected": {
+        "status": 403,
+        "body_contains": "Cross-site"
+      },
+      "observed_status": 403,
+      "observed_body_excerpt": "Cross-site access is not permitted.",
+      "observed_headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "content-length": "35",
+        "date": "Thu, 10 Dec 2026 12:22:32 GMT",
+        "server": "Python/3.12 aiohttp/3.14.5"
+      },
+      "match": true
+    }
+  ]
+}

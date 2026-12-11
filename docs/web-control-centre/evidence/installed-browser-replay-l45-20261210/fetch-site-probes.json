@@ -1,0 +1,56 @@
+{
+  "suite": "L45 fetch-site gate probes",
+  "target": "http://127.0.0.1:8765/",
+  "server_rule_source": "src/nexus/management/server.py line 290: allowed values are None, 'same-origin', 'none'",
+  "login_failures_burned": 0,
+  "note": "All probes are GET / (public route). No /api/login contact, no session use.",
+  "probes": 5,
+  "matched": 5,
+  "results": [
+    {
+      "id": "F1",
+      "description": "GET / no Sec-Fetch-Site header (gate allows None)",
+      "sent_sec_fetch_site": null,
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body_excerpt": "<!doctype html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"utf-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\r\n  <title>Nexus \u00b7 Local management</title>\r\n  <link rel=\"styl",
+      "match": true
+    },
+    {
+      "id": "F2",
+      "description": "GET / Sec-Fetch-Site: none",
+      "sent_sec_fetch_site": "none",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body_excerpt": "<!doctype html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"utf-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\r\n  <title>Nexus \u00b7 Local management</title>\r\n  <link rel=\"styl",
+      "match": true
+    },
+    {
+      "id": "F3",
+      "description": "GET / Sec-Fetch-Site: same-origin",
+      "sent_sec_fetch_site": "same-origin",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body_excerpt": "<!doctype html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"utf-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\r\n  <title>Nexus \u00b7 Local management</title>\r\n  <link rel=\"styl",
+      "match": true
+    },
+    {
+      "id": "F4",
+      "description": "GET / Sec-Fetch-Site: same-site (NOT in allowlist)",
+      "sent_sec_fetch_site": "same-site",
+      "expected_status": 403,
+      "observed_status": 403,
+      "observed_body_excerpt": "Cross-site access is not permitted.",
+      "match": true
+    },
+    {
+      "id": "F5",
+      "description": "GET / Sec-Fetch-Site: cross-site",
+      "sent_sec_fetch_site": "cross-site",
+      "expected_status": 403,
+      "observed_status": 403,
+      "observed_body_excerpt": "Cross-site access is not permitted.",
+      "match": true
+    }
+  ]
+}
