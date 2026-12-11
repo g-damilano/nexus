@@ -2429,6 +2429,56 @@ README-only discovery links, not application merges.
   Blocker-report reframe remains sequenced behind the L45c outcome; L69's
   frontier ranking + L45c-dependency map now available to feed it.
 
+## 2026-12-11: L79/L45c/L80 landed; L82/L83/L84 dispatched — lane count 5
+
+- **L79 landed at `846937d2`** — retry_semantics declaration reconciliation
+  (ND-03): producer literal now `idempotent_replay_of_completed_steps plus
+  re-evaluation_of_recorded_non_ok_entries` (+2/−1), one pre-existing assertion
+  updated deliberately citing L76 finding #2 (+4/−1), suite stays 74 passed
+  (integrator-replayed, exit 0, guards verbatim). Declaration-only; no evaluator
+  logic change; seam still fixture-only; no H2/H3/H6 closure. Scripts-only —
+  no mirror parity obligation (L67/L62 re-confirmed).
+- **L45c landed at `fd7838eb`** — full installed-app browser replay U01–U08 on
+  the owner-authorized preview: U02–U08 executed with named-scope limits,
+  U01 partial (error-inventory variant NOT_RUN — no safe in-scope induction).
+  Key honest records: U04 was controlled simulation, NOT real wire loss
+  (V2/V3 zero wire exchanges proven by network capture + container ls);
+  served index.html lacks the `3922ed75` tabindex fix so skip-link focus is
+  NOT verified; U08 validation-failure focus falls to BODY (observed, not
+  qualified); timestamps corrected in place against container mtimes; login-
+  failure budget 0 burned (counter not directly observable — inference class
+  noted). No register closure; L03/H17 stand as the register says. Container
+  left running; injected session expires ~09:30Z with no recovery path
+  authorized.
+- **L80 landed at `c81249e9`** — dynamic-import/exec-eval oracle extension
+  (L78 advisory A): four vector classes AST-asserted absent
+  (`__import__` calls, `importlib.import_module`/`importlib.__import__`,
+  `import importlib…`, exec/eval — compile deliberately unpinned, justified);
+  discrimination replay confirmed non-tautological; 77 passed (76+1,
+  integrator-replayed); module blob `d2222714…` byte-unmodified; residual
+  evasion (computed attribute names, string-built refs) disclosed — no source-
+  level oracle is complete; module NOT proven import-free.
+- **H02 disposition decision (orchestrator):** H02 stays **NOT_RUN**. The L60
+  all-7-steps-PASS observation at `e17721d8` (local-Docker approximation; v2
+  image excludes later `838163b8`; no systemd/launcher paths) is recorded here
+  as a disposition INPUT only. The "supported uninstall path" question is
+  explicitly RETAINED OPEN. Rationale: L69 framed this as "weigh", the scope
+  is an approximation of the product journey, and the register is changed only
+  on qualified scope — PASS_SCOPED at `e17721d8` would overstate a local-Docker
+  stand-in for the native/launcher journey (H3). Revisit when L46/preview
+  evidence or owner qualification arrives.
+- **L82/L83/L84 dispatched:** L82 = independent review of `c81249e9` (L80);
+  L83 = independent review of `846937d2` (L79); L84 = L46 persistence/retry
+  coverage reconciliation against L45c evidence (doc-analysis only — the
+  preview session is expired and no recovery path is authorized, so no
+  container/browser ops; answers L69 frontier item 1). All disjoint from L73
+  (docker diagnosis, H:\nexus-l73-wt) and L81 (full-suite replay, isolated
+  worktree).
+- **Lane count: 5 confirmed** (L73, L81, L82, L83, L84). Blocker-report reframe
+  remains sequenced behind L73's `--no-cache` verdict and L81's new-floor
+  numbers (both feed the H14/H12 rows); L69 frontier + L45c dependency map are
+  already in hand.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
