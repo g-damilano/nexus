@@ -1,0 +1,91 @@
+L114 (VALIDATE) — independent soundness audit of the ND-08 /status-route L61 receipt.
+Read-only file + git audit only. No tests run, no docker, no network, no commits.
+Auditor HEAD pin: 97baf0b7d14f43786573200afbf7545a873f3fb6 (branch feature/web-control-centre-v01).
+
+== 1. Custody / byte-identity ==
+Landing commit of receipt + evidence dir: 147923668f9ca32c94112780d7dec3f6349b0c1b (single commit,
+2026-12-11 06:07:29 +0100, feat(status): ND-08 login-free /status route ...).
+git merge-base --is-ancestor 43cee469 55a84c24 -> exit 0 (lane-start pin is an ancestor)
+git merge-base --is-ancestor 55a84c24 14792366 -> exit 0 (receipt-time pin precedes landing)
+git merge-base --is-ancestor 14792366 HEAD -> exit 0 (landing is an ancestor of auditor HEAD)
+git log --oneline 14792366..HEAD -- <receipt path> <evidence dir> -> EMPTY (no intervening commits)
+git diff --stat 14792366..HEAD -- <receipt path> <evidence dir> -> EMPTY (byte-identity confirmed)
+git status --porcelain: receipt/evidence paths clean in working tree (only pre-existing
+CURRENT-STATUS.md modification and L109/L110 untracked artifacts present; not touched by L114).
+
+== 2. Recomputed SHA-256 (mirror parity + packaged triple) ==
+27EC7D57840EC3C85B4998058B842A090FB794018B784EF8D3FF60E12FF58715
+  src/nexus/management/status_projection.py
+  nexus/management/status_projection.py
+  scripts/management_status_projection.py
+  -> matches receipt §3/§6 hash exactly; all three byte-equal.
+A829EDBEAF66413BEC3AD6B2245FC6D9BBA070F184B9B43E39D3776C8FDD75FF
+  src/nexus/management/server.py
+  nexus/management/server.py
+  -> matches receipt §6 hash exactly; mirror pair byte-equal.
+
+== 3. Source line-reference spot checks at HEAD (read-only) ==
+server.py:28  -> 'from .status_projection import project_status'            [receipt §3.2: exact]
+server.py:293-299 -> ND-08 comment + public set {"/","/health","/status","/api/login","/api/auth"} + ASSETS [§3.3: exact]
+server.py:388-407 -> status handler, server-fixed observations
+  (management observed/operational; routing_ingress/egress unavailable; dns_configured False;
+   project_status; no caller input reaches projection)                     [§3.4: exact]
+server.py:946 -> app.router.add_get("/status", status)                     [§3.5: exact]
+server.py:142 -> 'token = request.headers.get(SESSION_HEADER, "")' (pre-existing, outside landing hunks)
+server.py:414 -> 'password = body.get("password")' (pre-existing, outside landing hunks)
+  Landing commit hunks on server.py: @@25, @@289, @@381, @@918 only -> lines 142/414 untouched by L61 [§9: exact]
+server.py line endings: 1011 CRLF, 0 bare LF                               [§6: exact]
+qualification_fence.py:14-19 -> FENCED_OPERATIONS frozenset of (method,path) pairs; /status not a member [§3.7: exact]
+status_projection.py:47-50 -> DESIGN_SAME_PROCESS/SEPARATE_RESPONDER + DEFERRED_DESIGNS=(independent_monitor,) [§10: exact]
+status_projection.py:115-126 -> deferred-design branch (overall unknown, deferred True, all flags False) [§10: exact]
+status_projection.py:144-155 -> aggregation precedence; unavailable/stale -> overall "unknown" [§3.6: exact]
+pyproject.toml:48-52 -> package-dir src, include ["nexus","nexus.*"] -> scripts/ not packaged [§3.1: exact]
+tests/test_linux_server_package.py:228 -> positive assertion 'add_get("/health", health)' [§5: exact]
+tests/test_management_status_route.py -> 8 'def test_' functions; canary fixture (hostile vocabulary,
+  fixture value, not a credential); both §6 mirror-parity test names present; HEAD 200 / 405 conventions asserted [§5/§6: exact]
+
+== 4. Evidence-file verification (23 files: 7 after-* + 4 baseline-* + 12 probe/launch/teardown) ==
+Guard lines 'Packaged imports: <repo>/src/nexus; offline guard active' and
+'Offline guard blocked events: []' present in ALL 11 test-capture files (7 after + 4 baseline),
+2 hits each; zero hits in the 12 probe/launch/teardown files (HTTP/process outputs by nature) [§5: exact].
+Test totals re-read from captures (tail lines):
+  after status_route: 8 passed | after status_projection: 31 passed | after server: 16 passed, 1 warning
+  after linux_server_package: 28 passed | after batch_composition: 5 failed, 37 passed
+  after log_access_seam: 45 passed | after bootstrap_journey: 41 passed
+  baseline status_projection: 31 passed | baseline server: 16 passed, 1 warning
+  baseline linux_server_package: 28 passed | baseline batch_composition: 5 failed, 37 passed
+  -> all match receipt §5 table exactly.
+Batch-composition FAILED name sets: 5 vs 5, Compare-Object -> IDENTICAL [§5 claim exact].
+Probe results (probe-results.txt): 7 probes, statuses 200/200/401/200/403/200/400 -> match §7 table exactly.
+status-body.json: contract nexus.status-projection/1, overall unknown, answerable true,
+  management observed/operational, routing ingress/egress unknown/unavailable, dns unconfigured,
+  fixture_only true, exactly 7 authority flags all false -> match §3.6/§7/§10 exactly.
+status-headers.txt / head-body.txt: 200, Cache-Control: no-store -> match §5/§7.
+post-body.txt: 'A same-origin browser request is required.' (403) -> match §7.
+query-body.txt: 'Query parameters are not accepted.' (400) -> match §7.
+apistatus-body.txt: 'Local login required.' (401) -> match §4/§7.
+health-body.json: {"management": "available"} -> match §4/§7.
+root-body.html contains 'Sign in to Nexus' -> match §7.
+launch-stdout.txt: ready banner http://127.0.0.1:18771/ + bootstrap-token path only (no value) -> match §7.
+teardown.txt: PID 28360 killed/not alive; only client-side TIME_WAIT on 18771 (no LISTENING);
+  redirected logs confined to NEXUS_LOG_DIR temp; log list shows zero .log under src/ or nexus/
+  (only three tracked repo-root logs: nexus.log, nexus_debug.log, nexus_info.log — tracked per git ls-files) -> match §7.
+Current-filesystem re-derivation: src pyc files bootstrap/__init__ timestamped 2026-12-11 02:10:45
+  (still present, predate lane runs) -> match §7 claim; .gitignore contains '*.pyc' -> match §7.
+
+== 5. Credential scan (receipt + all 23 evidence files) ==
+Patterns: eyJ<jwt-shaped>, BEGIN * PRIVATE KEY, AKIA<cloud key>, password=[:value],
+token=[alnum>=8], secret=, api_key=, 'hunter2'.
+Total hits: 2, both inside the receipt prose itself:
+  line 181 — the receipt's own description of its scan pattern list (meta-reference, no value).
+  line 185 — the receipt names the intentional hostile fixture canary from the test file
+    (adversarial fixture vocabulary; known false-positive class; value NOT echoed here).
+Zero credential values in any evidence file; zero hits of any pattern in the 23 evidence files.
+All 64-hex strings in the receipt are SHA-256 digests (recomputed, matched) — known false-positive class.
+
+== 6. Boundary confirmation (L114 writes) ==
+Written by L114 (exactly two paths):
+  docs/web-control-centre/independent-review-l114-receipt-20261211.md
+  docs/web-control-centre/evidence/independent-review-l114-20261211/l114-audit-20261211.txt (this file)
+Nothing else created or modified; no register/CURRENT-STATUS/ledger/source/test/doc edits;
+no L109/L111/L112/L115 artifacts touched; no commits, no pushes, no docker, no network, no test runs.
