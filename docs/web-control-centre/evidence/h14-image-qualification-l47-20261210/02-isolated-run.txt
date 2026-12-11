@@ -1,0 +1,9 @@
+﻿== L47 isolated container run 2026-12-10T13:27:08.9297637+01:00 ==
+CMD: docker run -d --name nexus-l47-preview -p 127.0.0.1:18766:8766 -v nexus-l47-state:/var/lib/nexus --user 10001:10001 --read-only --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:rw,noexec,nosuid,size=32m nexus-management:development --container-gateway --port 8765
+CONTAINER_ID=25ff6ea5f31e0e4e359c2c23891e28f50450a4d5cc2e278dbc5dd0b6d7b48c05
+-- docker logs (token values never printed by app) --
+Container listener ready; requires host publication 127.0.0.1:8765:8766.
+One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+Host reachability must be checked by the launcher. No VPN is started.
+-- inspect status --
+ID=25ff6ea5f31e0e4e359c2c23891e28f50450a4d5cc2e278dbc5dd0b6d7b48c05 STATUS=running STARTED=2026-12-10T12:27:08.169108692Z RESTARTS=0 USER=10001:10001 READONLY=true CAPDROP=["ALL"]

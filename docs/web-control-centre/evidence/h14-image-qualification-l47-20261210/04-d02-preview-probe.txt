@@ -1,0 +1,12 @@
+﻿== D02 preview probe (login-free HTTP surface, untouched read-only) 2026-12-10T13:36:18.9127012+01:00 ==
+TARGET=preview nexus-preview @ http://127.0.0.1:8765 (host publication 127.0.0.1:8765 -> gateway 8766 -> backend 127.0.0.1:8765)
+SCOPE: HTTP-level only; unauthenticated GET; no session login performed (H11 hold respected); no sensitive log content read beyond unauthenticated surface
+GET / -> HTTP_STATUS=200 SIZE=29962 BODY_PREFIX=<!doctype html><html lang="en"><head>  <meta charset="utf-8">  <meta name="viewport" content="width=device-width,initial-scale=1">  <title>Nexus ┬À Local management</title>  <link rel="stylesheet" hre...[truncated]
+GET /health -> HTTP_STATUS=200 SIZE=27 BODY_PREFIX={"management": "available"}
+GET /api/auth -> HTTP_STATUS=200 SIZE=65 BODY_PREFIX={"mode": "bootstrap", "remember_days": 0, "setup_required": true}
+GET /api/status -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+GET /api/runtime-logs -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+GET /api/runtime-logs/export -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+GET /api/events -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+-- log-source availability finding --
+FINDING: unauthenticated login-free surface exposes NO log endpoints; /api/runtime-logs, /api/runtime-logs/export, /api/events are all session-gated (401 without login). Full D02 log-source qualification requires authenticated local session -- remains behind H11 hold.

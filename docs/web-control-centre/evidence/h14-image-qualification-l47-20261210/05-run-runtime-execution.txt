@@ -1,0 +1,124 @@
+﻿== run-runtime.sh scoped execution in nexus-l47-preview (retry 2, clean quoting) 2026-12-10T13:39:08.1829676+01:00 ==
+FINDING: docker cp into the read-only-rootfs container fails ('container rootfs is marked read-only') even for tmpfs targets; workaround = docker exec -i stdin redirect into writable /tmp.
+678 /tmp/run-runtime.sh
+HOST_SHA256=17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3
+CONTAINER_SHA256=73dd43cc071d7a34a8107ba6d62c6cc0248a4db76c15473bf5f5573c1c2a374a  /tmp/run-runtime.sh
+-- step A: guard-failure demo (no NEXUS_CONFIG; expected: config-not-found, exit 1) --
+[nexus-run-runtime] Configuration file not found: /etc/nexus/config.json
+EXIT=1
+-- step B: scoped dry-run execution --
+CONFIG_IN_CONTAINER: {
+CONFIG_IN_CONTAINER:   "dry_run": true,
+CONFIG_IN_CONTAINER:   "port_map": { "18080": "L47 Scoped Dry Run" }
+CONFIG_IN_CONTAINER: }
+2026-12-10T12:39:09.508 | WARNING  | VPNRegistry              | tx=-                                    | endpoint=-                        | Regions directory missing
+2026-12-10T12:39:09.510 | WARNING  | ConnectionExecutor       | tx=-                                    | endpoint=-                        | Process lacks NET_ADMIN capability; OpenVPN may fail to configure routes
+2026-12-10T12:39:09.512 | WARNING  | ConnectionExecutor       | tx=-                                    | endpoint=-                        | No fallback DNS configured ÔÇô applying emergency defaults
+2026-12-10T12:39:09.513 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                        | ProxyListener started
+2026-12-10T12:39:09.513 | INFO     | NexusRuntime             | tx=-                                    | endpoint=-                        | Nexus runtime started
+2026-12-10T12:39:33.897 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                        | ProxyListener stopped
+2026-12-10T12:39:33.899 | INFO     | TransactionController    | tx=-                                    | endpoint=-                        | Controller shutdown complete
+Traceback (most recent call last):
+2026-12-10T12:39:33.900 | INFO     | NexusRuntime             | tx=-                                    | endpoint=-                        | Nexus runtime stopped
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime_service.py", line 14, in _main
+    await runtime.run_forever()
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime.py", line 202, in run_forever
+    await self._shutdown_event.wait()
+  File "/usr/local/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+System.Management.Automation.RemoteException
+During handling of the above exception, another exception occurred:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime_service.py", line 32, in <module>
+    main()
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime_service.py", line 28, in main
+    asyncio.run(_main(args.config))
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+EXIT=130
+-- step C: log dir contents --
+total 8
+drwxr-xr-x 2 nexus nexus   80 Dec 10 12:39 .
+drwxrwxrwt 3 root  root   100 Dec 10 12:39 ..
+-rw-r--r-- 1 nexus nexus 1411 Dec 10 12:39 nexus_debug.log
+-rw-r--r-- 1 nexus nexus 1411 Dec 10 12:39 nexus_info.log
+---INFO-head---
+2026-12-10T12:39:09.508 | WARNING  | VPNRegistry              | tx=-                                    | endpoint=-                        | Regions directory missing
+2026-12-10T12:39:09.510 | WARNING  | ConnectionExecutor       | tx=-                                    | endpoint=-                        | Process lacks NET_ADMIN capability; OpenVPN may fail to configure routes
+2026-12-10T12:39:09.512 | WARNING  | ConnectionExecutor       | tx=-                                    | endpoint=-                        | No fallback DNS configured ÔÇô applying emergency defaults
+2026-12-10T12:39
+---DEBUG-head---
+2026-12-10T12:39:09.508 | WARNING  | VPNRegistry              | tx=-                                    | endpoint=-                        | Regions directory missing
+2026-12-10T12:39:09.510 | WARNING  | ConnectionExecutor       | tx=-                                    | endpoint=-                
+678 /tmp/run-runtime.sh
+0000000   #   !   /   u   s   r   /   b   i   n   /   e   n   v       b
+0000020   a   s   h  \n   s   e   t       -   e   u   o       p   i   p
+0000040   e   f   a   i   l  \n  \n   C   O   N   F   I   G   _   P   A
+FIDELITY_NOTE: host file 676 bytes SHA=23212f7573722f62696e2f656e7620626173680a736574202d65756f20706970656661696c0a0a434f4e4649475f504154483d22247b4e455855535f434f4e4649473a2d2f6574632f6e657875732f636f6e6669672e6a736f6e7d220a524547494f4e535f504154483d22247b4e455855535f524547494f4e535f4449523a2d7d220a4c4f475f4449523d22247b4e455855535f4c4f475f4449523a2d2f7661722f6c6f672f6e657875737d220a0a6966205b5b2021202d66202224434f4e4649475f5041544822205d5d3b207468656e0a20207072696e746620275b6e657875732d72756e2d72756e74696d655d20436f6e66696775726174696f6e2066696c65206e6f7420666f756e643a2025735c6e27202224434f4e4649475f5041544822203e26320a20206578697420310a66690a0a6d6b646972202d702022244c4f475f444952220a0a6966205b5b202d6e202224524547494f4e535f5041544822205d5d3b207468656e0a20206966205b5b2021202d64202224524547494f4e535f5041544822205d5d3b207468656e0a202020207072696e746620275b6e657875732d72756e2d72756e74696d655d20526567696f6e73206469726563746f7279206e6f7420666f756e643a2025735c6e27202224524547494f4e535f5041544822203e26320a202020206578697420310a202066690a20206578706f7274204e455855535f524547494f4e535f4449523d2224524547494f4e535f50415448220a66690a0a6578706f7274204e455855535f434f4e4649475f504154483d2224434f4e4649475f50415448220a6578706f7274204e455855535f4c4f475f4449523d22244c4f475f444952220a0a6578656320707974686f6e202d6d206e657875732e72756e74696d655f73657276696365202224434f4e4649475f50415448220a; container copy differs because PowerShell stdin pipe re-encodes (see container wc/od above). Guard behavior and runtime behavior were verified on the piped copy; byte-exact in-container execution of the repository file is NOT established by this run (image lacks curl/docker-cp path blocked by read-only rootfs).
+-- byte-exact transfer via base64 2026-12-10T13:42:16.8979655+01:00 --
+17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3  /tmp/run-runtime.sh
+676 /tmp/run-runtime.sh
+HOST_SHA256=17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3
+-- byte-exact re-run of scoped execution --
+2026-12-10T12:42:18.102 | WARNING  | VPNRegistry              | tx=-                                    | endpoint=-                        | Regions directory missing
+2026-12-10T12:42:18.104 | WARNING  | ConnectionExecutor       | tx=-                                    | endpoint=-                        | Process lacks NET_ADMIN capability; OpenVPN may fail to configure routes
+2026-12-10T12:42:18.105 | WARNING  | ConnectionExecutor       | tx=-                                    | endpoint=-                        | No fallback DNS configured ÔÇô applying emergency defaults
+2026-12-10T12:42:18.105 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                        | ProxyListener started
+2026-12-10T12:42:18.106 | INFO     | NexusRuntime             | tx=-                                    | endpoint=-                        | Nexus runtime started
+2026-12-10T12:42:42.626 | INFO     | ProxyListener            | tx=-                                    | endpoint=-                        | ProxyListener stopped
+2026-12-10T12:42:42.628 | INFO     | TransactionController    | tx=-                                    | endpoint=-                        | Controller shutdown complete
+2026-12-10T12:42:42.630 | INFO     | NexusRuntime             | tx=-                                    | endpoint=-                        | Nexus runtime stopped
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime_service.py", line 14, in _main
+    await runtime.run_forever()
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime.py", line 202, in run_forever
+    await self._shutdown_event.wait()
+  File "/usr/local/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+System.Management.Automation.RemoteException
+During handling of the above exception, another exception occurred:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime_service.py", line 32, in <module>
+    main()
+  File "/usr/local/lib/python3.12/site-packages/nexus/runtime_service.py", line 28, in main
+    asyncio.run(_main(args.config))
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+EXIT=130
+-- log dir after byte-exact run --
+total 8
+drwxr-xr-x 2 nexus nexus   80 Dec 10 12:39 .
+drwxrwxrwt 3 root  root   100 Dec 10 12:42 ..
+-rw-r--r-- 1 nexus nexus 2822 Dec 10 12:42 nexus_debug.log
+-rw-r--r-- 1 nexus nexus 2822 Dec 10 12:42 nexus_info.log
+b31b358a0f945ba0efad3ea73ee3c2c5dd8f1ccb0b6265e16a96ea3c5c03120d  /tmp/nexus-logs/nexus_debug.log
+b31b358a0f945ba0efad3ea73ee3c2c5dd8f1ccb0b6265e16a96ea3c5c03120d  /tmp/nexus-logs/nexus_info.log
+ENCODING_NOTE: line 79 'ÔÇô' is a PowerShell console-capture display artifact of the UTF-8 em-dash in the container log line ('applying emergency defaults'); it is not a runtime error. The authoritative container log bytes are inside nexus_info.log/nexus_debug.log (hashes above).

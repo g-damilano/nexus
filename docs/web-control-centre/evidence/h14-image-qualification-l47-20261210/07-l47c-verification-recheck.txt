@@ -1,0 +1,40 @@
+== L47c independent verification re-check (append-only; L47 files 01-06 untouched) ==
+TS_LOCAL=2026-12-11T02:01:59+01:00
+TS_UTC=2026-12-11T01:01:59Z
+
+-- HEAD pin (git rev-parse HEAD at L47c lane start) --
+f5ddc4f784544bcc1c8a5b7d12d97abb83ac98b2
+branch: feature/web-control-centre-v01
+
+-- evidence-era pin ancestry (file 01 recorded 62b8b9fb...) --
+git merge-base --is-ancestor 62b8b9fbfc785438cd3b8659d434108c813ffab1 HEAD -> exit 0 (true)
+intervening commits: 5, all docs-only (6bddbd4a, f5ddc4f7, 5a46ed34, 1dce9509, 8df48353)
+
+-- cleanup re-verification of file 06 claim --
+docker ps -a --filter name=nexus-l47  -> EMPTY (no nexus-l47-* containers, incl. exited)
+docker ps -a --filter name=nexus-l47c -> EMPTY (L47c created no docker resources)
+docker volume ls --filter name=nexus-l47 -> EMPTY (no nexus-l47-* volumes)
+PORT_18766_TCP_OPEN=False (L47's isolated publication port free)
+PORT_18769_TCP_OPEN=False (L47c reserved port; free, unused)
+
+-- qualified image retained (no rebuild performed by L47 or L47c) --
+docker images: nexus-management:development c5796335857b (2026-12-10 11:15:43 +0100 CET)
+short ID c5796335857b matches full sha256:c5796335857b5c7a... recorded in file 01
+
+-- nexus-preview continuity (read-only; never touched beyond GET) --
+docker ps: nexus-preview | 4e3fe5827e9c | Up 14 hours | 127.0.0.1:8765->8766/tcp
+ID matches file 06 baseline (4e3fe5827e9c9309d47c9b3c8164239ef43c55405e6d82a3cef45551bd7f8e9a)
+GET http://127.0.0.1:8765/health (Host 127.0.0.1:8765) at 2026-12-11T00:39:49Z -> 200 {"management": "available"}
+
+-- nexus-l46-case1 (file 06 section was empty; current state independently checked) --
+no nexus-l46-* containers or volumes present in docker ps -a / volume listings above
+
+-- run-runtime.sh source integrity vs file 05 hashes --
+docker/run-runtime.sh: 676 bytes SHA256=17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3
+matches HOST_SHA256 recorded in file 05 (both the re-encoded run and the byte-exact base64 run)
+
+-- L47c re-run decision --
+All 7 L47 evidence files read in full; none truncated (the "[truncated]" markers in files 03/04 are
+the probe's intentional body-prefix elisions, not file damage). No probe re-run performed; L47c
+created zero docker resources. Only read-only GET against nexus-preview and read-only docker/git
+inspection were performed.

@@ -1,0 +1,32 @@
+﻿== L47 isolated-container unauthenticated probe 2026-12-10T13:28:21.3874098+01:00 ==
+BASE=http://127.0.0.1:18766 (host publication 18766 -> container gateway 8766 -> backend 127.0.0.1:8765)
+GET / -> HTTP_STATUS=403 SIZE=38 BODY_PREFIX=Use the configured management address.
+GET /health -> HTTP_STATUS=403 SIZE=38 BODY_PREFIX=Use the configured management address.
+GET /api/auth -> HTTP_STATUS=403 SIZE=38 BODY_PREFIX=Use the configured management address.
+GET /api/status -> HTTP_STATUS=403 SIZE=38 BODY_PREFIX=Use the configured management address.
+GET /api/runtime-logs -> HTTP_STATUS=403 SIZE=38 BODY_PREFIX=Use the configured management address.
+GET /api/runtime-logs/export -> HTTP_STATUS=403 SIZE=38 BODY_PREFIX=Use the configured management address.
+GET /api/events -> HTTP_STATUS=403 SIZE=38 BODY_PREFIX=Use the configured management address.
+-- static asset sample (login-free surface) --
+== L47 isolated-container unauthenticated probe pass 2 (declared management Host header) 2026-12-10T13:34:52.7100754+01:00 ==
+BASE=http://127.0.0.1:18766 (host publication 18766 -> container gateway 8766 -> backend 127.0.0.1:8765)
+NOTE: pass 1 (default Host 127.0.0.1:18766) returned 403 'Use the configured management address.' on all paths -- Host pinning active; app requires Host 127.0.0.1:8765 (declared launcher publication). Gateway does not rewrite Host (container_transport.py).
+PROBE HOST HEADER: Host: 127.0.0.1:8765
+GET / -> HTTP_STATUS=200 SIZE=29962 BODY_PREFIX=<!doctype html><html lang="en"><head>  <meta charset="utf-8">  <meta name="viewport" content="width=device-width,initial-scale=1">  <title>Nexus ┬À Local management</title>  <link rel="stylesheet" hre...[truncated]
+GET /health -> HTTP_STATUS=200 SIZE=27 BODY_PREFIX={"management": "available"}
+GET /api/auth -> HTTP_STATUS=200 SIZE=65 BODY_PREFIX={"mode": "bootstrap", "remember_days": 0, "setup_required": true}
+GET /api/status -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+GET /api/runtime-logs -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+GET /api/runtime-logs/export -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+GET /api/events -> HTTP_STATUS=401 SIZE=21 BODY_PREFIX=Local login required.
+-- static asset sample (login-free surface) --
+NO_ASSET_REF_FOUND
+-- non-GET without CSRF (expected rejection; POST /api/status) --
+POST /api/status (no CSRF) -> Local login required. HTTP_STATUS=401
+-- local asset refs on / (probe sample) --
+GET /components.css -> 200 7731
+GET /style.css -> 200 2399
+GET /app.js -> 200 147476
+GET /nexus-mark.svg -> 200 596
+GET /icons.svg#nx-settings -> 200 5114
+GET /icons.svg#nx-lock -> 200 5114

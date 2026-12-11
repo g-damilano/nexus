@@ -1,0 +1,12 @@
+﻿== L47 H14 precheck 2026-12-10T13:22:56.0271854+01:00 ==
+-- git pin --
+62b8b9fbfc785438cd3b8659d434108c813ffab1
+feature/web-control-centre-v01
+-- docker ps (read-only; protected lanes) --
+nexus-preview | 4e3fe5827e9c | Up 2 hours | 127.0.0.1:8765->8766/tcp
+-- l47 volume presence (expect none) --
+NO_L47_VOLUME
+-- host port 18766 (expect free) --
+PORT_18766_TCP_OPEN=False
+-- image record --
+ID=sha256:c5796335857b5c7a288515eb587c7787687361477d2ec8987b48c1462c2c2ad3 DIGEST=["nexus-management@sha256:c5796335857b5c7a288515eb587c7787687361477d2ec8987b48c1462c2c2ad3"] CREATED=2026-12-10T10:15:43.224809354Z ENTRYPOINT=["nexus-management"] CMD=["--container-gateway"] USER=10001:10001 STATE_DIR=["PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305","PYTHON_VERSION=3.12.10","PYTHON_SHA256=07ab697474595e06f06647417d3c7fa97ded07afc1a7e4454c5639919b46eaea","PYTHONDONTWRITEBYTECODE=1","PYTHONUNBUFFERED=1","PIP_NO_CACHE_DIR=1","NEXUS_STATE_DIR=/var/lib/nexus"]
