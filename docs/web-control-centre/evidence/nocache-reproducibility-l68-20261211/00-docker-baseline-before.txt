@@ -1,0 +1,299 @@
+﻿=== L68 precheck — docker baseline (BEFORE any l68 action) ===
+captured 2026-12-11T07:35:46.5107955+01:00 local
+
+--- docker version ---
+client=29.10.1 server=29.10.1
+
+--- docker images (all) ---
+IMAGE                                                          ID             DISK USAGE   CONTENT SIZE   EXTRA
+nexus-d95-local-base:2d479af1d45d                              ef1bf3777a6f        241MB         57.6MB   U    
+nexus-depb-local-base:depb-67ac4bb39617                        12197b8ac377        239MB         57.1MB   U    
+nexus-entry-base:5d05675e4281                                  12197b8ac377        239MB         57.1MB   U    
+nexus-entry-base:stage02-combined-2e4996cd5025                 0ffe213f7b33        242MB           58MB   U    
+nexus-entry-base:stage02-combined-2efc2a6093b7                 0ffe213f7b33        242MB           58MB   U    
+nexus-entry-base:stage02-combined-963aeb90ad1c                 0ffe213f7b33        242MB           58MB   U    
+nexus-entry-base:stage02-combined-ba6c58aca5b0                 0ffe213f7b33        242MB           58MB   U    
+nexus-entry-base:stage02-combined-d229ad1c045b                 0ffe213f7b33        242MB           58MB   U    
+nexus-entry-base:stage02-combined-dddaa03cc460                 0ffe213f7b33        242MB           58MB   U    
+nexus-entry-base:stage02-combined-f986729c5fb4                 0ffe213f7b33        242MB           58MB   U    
+nexus-entry-repair:5d05675e4281                                0ffe213f7b33        242MB           58MB   U    
+nexus-management:development                                   c5796335857b        240MB         57.3MB   U    
+nexus-management:l60-v2                                        19d54e1969b1        240MB         57.3MB        
+nexus-native-proof-base:61d48cc847bd                           9c24a361aa53        243MB         58.2MB   U    
+nexus-native-proof:v1-61d48cc847bd                             3a7c1ad69eb9        244MB         58.5MB   U    
+nexus-qualification:linux-fixture-d21bcc370f03                 9bc98bf2c4fa        403MB         97.2MB        
+nexus-qualification:linux-fixture-exact-d21bcc370f03           1164ad531589        403MB         97.2MB   U    
+nexus-qualification:round23-e5aa0c55787e                       0a3303dc6414        239MB         57.1MB   U    
+nexus-qualification:round23-e5aa0c55787e-gateway               0a42af702807        239MB         57.1MB   U    
+nexus-qualification:round23-linux-tests                        c5d472137593        266MB         62.8MB   U    
+nexus-qualification:round23-raw-git-008cd5749d0a               c717a4caa281        239MB         57.1MB   U    
+nexus-qualification:round23-raw-git-tests-008cd5749d0a         0036c39c7f93        403MB         97.2MB   U    
+nexus-qualification:round23-raw-git-tests-exact-008cd5749d0a   f4742746ed8f        403MB         97.2MB   U    
+nexus-qualification:stage01-combined-52017857cc05              12197b8ac377        239MB         57.1MB   U    
+nexus-qualification:stage02-combined-2e4996cd5025              37653477fdda        246MB           59MB   U    
+nexus-qualification:stage02-combined-2efc2a6093b7              0337463db09b        246MB         58.9MB   U    
+nexus-qualification:stage02-combined-963aeb90ad1c              161f145d703a        246MB           59MB   U    
+nexus-qualification:stage02-combined-ba6c58aca5b0              608e51c96151        246MB         58.9MB   U    
+nexus-qualification:stage02-combined-d229ad1c045b              a99d451d2629        246MB           59MB   U    
+nexus-qualification:stage02-combined-dddaa03cc460              cf18270ffe0f        246MB         58.9MB   U    
+nexus-qualification:stage02-combined-f986729c5fb4              7c924df405bf        246MB           59MB   U
+
+--- dangling images (baseline) ---
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+
+--- containers (running or any) ---
+4e3fe5827e9c nexus-management:development Up 5 hours 127.0.0.1:8765->8766/tcp
+df0b8673bd87 3a7c1ad69eb9 Exited (1) 4 days ago 
+b976ce051cad 9c24a361aa53 Exited (137) 4 days ago 
+4b9b83b9bfdf 9c24a361aa53 Exited (255) 4 days ago 127.0.0.1:18915->8766/tcp
+a05c3cc38471 9c24a361aa53 Exited (137) 5 days ago 
+708963172fe0 9c24a361aa53 Exited (0) 5 days ago 
+7d26b2e7df4e 9c24a361aa53 Exited (137) 5 days ago 
+aea2bc387dc4 9c24a361aa53 Exited (137) 5 days ago 
+142729102a43 9c24a361aa53 Exited (0) 5 days ago 
+f5a5952a4e99 9c24a361aa53 Exited (0) 5 days ago 
+1364121c741f 9c24a361aa53 Exited (0) 5 days ago 
+f1cdc1dc56c8 ef1bf3777a6f Exited (0) 5 days ago 
+6ed1a247bd29 ef1bf3777a6f Exited (0) 5 days ago 
+a265f9f1ec8c ef1bf3777a6f Exited (0) 6 days ago 
+6120aa0a4fff ef1bf3777a6f Exited (0) 6 days ago 
+ae37203b3bb2 ef1bf3777a6f Created 
+fdf9690102c4 ef1bf3777a6f Created 
+d105c696fc6a a99d451d2629 Exited (255) 4 days ago 127.0.0.1:18795->8766/tcp
+16d0c649245a 7c924df405bf Exited (255) 4 days ago 127.0.0.1:18794->8766/tcp
+add56c0879ff 37653477fdda Exited (255) 4 days ago 127.0.0.1:18793->8766/tcp
+38b1dc78aa18 0337463db09b Exited (137) 7 days ago 
+1bb1e703ef61 161f145d703a Exited (255) 4 days ago 127.0.0.1:18791->8766/tcp
+52b376cd590d 0337463db09b Exited (0) 7 days ago 
+ae1130f274fa cf18270ffe0f Exited (255) 4 days ago 127.0.0.1:18773->8766/tcp
+b7433a1b244c 0337463db09b Exited (0) 7 days ago 
+8c2fa8445823 608e51c96151 Exited (255) 4 days ago 127.0.0.1:18772->8766/tcp
+d460bb1fca8b 0337463db09b Exited (0) 7 days ago 
+48e1ac7883a7 0337463db09b Exited (0) 7 days ago 
+ab01c7d733be 0337463db09b Exited (0) 7 days ago 
+1b171fb830c2 0337463db09b Created 
+94c336350df6 0337463db09b Exited (255) 4 days ago 127.0.0.1:18770->8766/tcp
+a51450aebce6 12197b8ac377 Created 
+5b552755e722 0ffe213f7b33 Exited (0) 7 days ago 
+bf36ee6c3de2 0ffe213f7b33 Exited (0) 7 days ago 
+c0132406cc1a 0ffe213f7b33 Exited (1) 7 days ago 
+63c51e905a27 0ffe213f7b33 Exited (0) 7 days ago 
+838b75059178 0ffe213f7b33 Exited (0) 7 days ago 
+a1e13569618c 0ffe213f7b33 Exited (0) 7 days ago 
+13efc423c213 0ffe213f7b33 Exited (0) 7 days ago 
+74db58df1f6d 0ffe213f7b33 Exited (1) 7 days ago 
+4a9c1d1660fb 0ffe213f7b33 Exited (0) 7 days ago 
+d849f4d80bd7 0ffe213f7b33 Exited (0) 7 days ago 
+9fd6161e38b6 0ffe213f7b33 Created 
+12cddab9a31a 0ffe213f7b33 Exited (0) 7 days ago 
+8fb7bd8ce74c 0ffe213f7b33 Exited (0) 7 days ago 
+d3da84573909 0ffe213f7b33 Created 
+6d4985e7aca0 12197b8ac377 Exited (0) 7 days ago 
+93b39e3d9873 12197b8ac377 Exited (1) 7 days ago 
+7bb7367593a9 12197b8ac377 Exited (0) 7 days ago 
+af8e963acff9 12197b8ac377 Exited (0) 7 days ago 
+ddd47e5fb18b 12197b8ac377 Exited (1) 7 days ago 
+fecb56b77c53 12197b8ac377 Exited (0) 7 days ago 
+008212c19be7 12197b8ac377 Exited (0) 7 days ago 
+6b8db70b525c 12197b8ac377 Exited (0) 7 days ago 
+bf07e3cd668c 12197b8ac377 Exited (0) 7 days ago 
+00795c4d8bea 12197b8ac377 Exited (1) 7 days ago 
+31c8afae8048 12197b8ac377 Exited (0) 7 days ago 
+e00ebcb66583 12197b8ac377 Exited (0) 7 days ago 
+8974055f1825 12197b8ac377 Created 
+8866acf67d82 12197b8ac377 Exited (0) 7 days ago 
+dcf24b885ba0 12197b8ac377 Exited (0) 7 days ago 
+e0884ef4f7ab 12197b8ac377 Exited (0) 7 days ago 
+0ae7ddb0c7ab 12197b8ac377 Exited (1) 7 days ago 
+1719e2d63e01 12197b8ac377 Exited (0) 7 days ago 
+fc973eb57721 12197b8ac377 Exited (0) 7 days ago 
+44a34024e5f3 12197b8ac377 Exited (1) 7 days ago 
+2a061146504b 12197b8ac377 Exited (0) 7 days ago 
+4a87a47d9b75 12197b8ac377 Exited (0) 7 days ago 
+8e19adb33852 12197b8ac377 Exited (0) 7 days ago 
+7fc6f8a075c6 12197b8ac377 Exited (0) 7 days ago 
+dc1d1e22a584 12197b8ac377 Exited (1) 7 days ago 
+5cbba3151c5e 12197b8ac377 Exited (0) 7 days ago 
+9118220418dc 12197b8ac377 Exited (0) 7 days ago 
+aaa3e9756702 12197b8ac377 Created 
+3b9f46e40923 12197b8ac377 Exited (0) 7 days ago 
+a83b4b2e982b 12197b8ac377 Exited (0) 7 days ago 
+58e48fbba9c0 12197b8ac377 Exited (1) 7 days ago 
+882c734eb399 12197b8ac377 Exited (0) 7 days ago 
+36b33887a5cb 12197b8ac377 Exited (0) 7 days ago 
+b2181b527c6b 12197b8ac377 Exited (0) 7 days ago 
+846b5c3dd419 12197b8ac377 Exited (0) 7 days ago 
+da633ce59fd2 12197b8ac377 Exited (1) 7 days ago 
+8469d1786e4f 12197b8ac377 Exited (0) 7 days ago 
+cee60de3f92c 12197b8ac377 Exited (0) 7 days ago 
+2c053464140a 12197b8ac377 Created 
+7c20e258953f 12197b8ac377 Exited (0) 7 days ago 
+acd53978d0e2 12197b8ac377 Exited (0) 7 days ago 
+2658584abc75 12197b8ac377 Created 
+6161e4e71db8 12197b8ac377 Exited (0) 7 days ago 
+fda20f1a2aca 12197b8ac377 Exited (0) 7 days ago 
+9cc7168bb02f 12197b8ac377 Exited (0) 7 days ago 
+e8752b61ef2c 12197b8ac377 Exited (0) 7 days ago 
+57fabe82c751 12197b8ac377 Exited (1) 7 days ago 
+77776e03ebe1 12197b8ac377 Exited (0) 7 days ago 
+e9349d0af1e7 12197b8ac377 Exited (0) 7 days ago 
+5b5884cb5ac8 12197b8ac377 Created 
+0dbfbb6a26c2 12197b8ac377 Exited (0) 7 days ago 
+fa974843aac8 12197b8ac377 Exited (0) 7 days ago 
+6c579f89b5d9 12197b8ac377 Exited (0) 7 days ago 
+52b62035a679 12197b8ac377 Exited (255) 4 days ago 127.0.0.1:18768->8766/tcp
+462e4e50e8e9 12197b8ac377 Exited (255) 4 days ago 127.0.0.1:18767->8766/tcp
+e0851563f0af 1164ad531589 Exited (0) 7 days ago 
+0b92e4c2ae8c 1164ad531589 Exited (1) 7 days ago 
+07386e7548ae 1164ad531589 Exited (0) 7 days ago 
+2ea42cdebd09 f4742746ed8f Exited (0) 7 days ago 
+7b0a8d4c7476 f4742746ed8f Exited (1) 7 days ago 
+22538ade8faa f4742746ed8f Exited (0) 7 days ago 
+6b732ee27eaf 0036c39c7f93 Exited (1) 7 days ago 
+f5546bfa1957 0036c39c7f93 Exited (4) 7 days ago 
+28fd7423d880 0036c39c7f93 Exited (1) 7 days ago 
+bcc67fe4ab29 0036c39c7f93 Exited (0) 7 days ago 
+c8db2332a91f c717a4caa281 Exited (255) 4 days ago 127.0.0.1:18766->8766/tcp
+217e84a56eb5 c5d472137593 Exited (0) 7 days ago 
+67816c819679 75a95e20daa0 Exited (0) 7 days ago 
+c5e73ef85741 b97b9e679a81 Exited (0) 7 days ago 
+b650f6140dbc b97b9e679a81 Exited (0) 7 days ago 
+64e079354239 b97b9e679a81 Exited (2) 7 days ago 
+585e054af3ea 0a42af702807 Exited (255) 4 days ago 127.0.0.1:18765->8766/tcp
+d7848a4507b5 0a42af702807 Exited (0) 7 days ago 
+a3c14c0b678c 0a42af702807 Exited (0) 7 days ago 
+6f3902590860 nexus-qualification:round23-e5aa0c55787e Exited (0) 7 days ago 
+f53e8ed69329 nexus-qualification:round23-e5aa0c55787e Exited (0) 7 days ago
+
+--- volumes ---
+DRIVER    VOLUME NAME
+local     1b7488088b997353ca40baf9135216ee1c5f58b194ca17625c93d9f1145f8ff8
+local     3bc68a343d1906b48fe481e5778abfa191baf4865a0e545b373705e72b4cdc48
+local     5a5b480847fd90f14c48673600b5e4ad905f23328f0cfe2021962ef3b6aafbf8
+local     8c70d45bc33bddf523e2884c51b2e4dc6bdc5fd1f6fdac034f458f4a91ebc8e8
+local     26b75086072d0f96d580f915f70b90e0d0b17bf1eac61c74761e5f7f67b773a6
+local     27c04aa52d05c8dc8351addcbbd5f845c35068fec73986cb640c5a0d199d927b
+local     46efcd920dedf84f3187bf3a8d9181e915ef59d3b7f61bcf18a67f39aba63619
+local     0442cc8a83889ec48f6afea1f32cb745a8cb22ad05a3c548fd13f435098db5b6
+local     0937b18a5f55770942ae11ead44c5e232d6d75317efa8a187f50ed2fee3555e9
+local     3166fe0e87652f8029d48262840fc752ea56ccb16e955b3fd2e90fad8ddcb13c
+local     27997f467007ecf77cafe00228b00969c7d43a818375d086a96547e7c5f8337a
+local     75851a04eb354394a0756360dd0171afaeb96708e77b4b4ac1e25ce0442c3ea5
+local     996477d4c137360827b86161aa75b8ba3edb77d875aee9fb4d04fb24d1b119f2
+local     7709922c716cecd22ea52fa226069ff70b800b151cbf577667e0827a1c30d990
+local     23325727b6ab9d978968762596bcd73bea9d6ebb324c8381313964d4daf36288
+local     a4b4acb97d8a7e4349908f517690ab6e0717dbeda3d330b9e224ea1299ee9c63
+local     a43b07c486a6722a35b2a990dafdd40ecfdb0ee5135bfb6f8d76b3c26af521b5
+local     bbf3ab854c514a34ef3b47cb3e67c57ce33c33d3897e5a8774abc813c6380291
+local     ce283a1431fdfb67b645d5f050b69fe4504cbbe46f4da2011db547c893184e6a
+local     docker_nexus-state
+local     nexus-8eb189b70f0c4dd2a7db28fef6bbabab-state
+local     nexus-39491b25ac834439a2234e92d336fd96-state
+local     nexus-a6cb517da03c4158b1c42a5f7feddfed-state
+local     nexus-cc4d417f8d52480aa15260048ced2bfc-state
+local     nexus-depb-1f6533330833-state
+local     nexus-depb-f6d9123e1223-state
+local     nexus-fa95-issuance-v1-state
+local     nexus-failure-0c8a30dc9863-collision-state
+local     nexus-failure-0c8a30dc9863-primary-state
+local     nexus-failure-0c8a30dc9863-root-state
+local     nexus-failure-8f8336cb4858-collision-state
+local     nexus-failure-8f8336cb4858-primary-state
+local     nexus-failure-8f8336cb4858-root-state
+local     nexus-failure-079b792ffddc-collision-state
+local     nexus-failure-079b792ffddc-primary-state
+local     nexus-failure-079b792ffddc-root-state
+local     nexus-failure-217448235bb8-collision
+local     nexus-failure-217448235bb8-primary
+local     nexus-failure-217448235bb8-root
+local     nexus-failure-b768cfc9ba8d-collision-state
+local     nexus-failure-b768cfc9ba8d-primary-state
+local     nexus-failure-b768cfc9ba8d-root-state
+local     nexus-failure-b69672edf2f5-collision-state
+local     nexus-failure-b69672edf2f5-primary-state
+local     nexus-failure-b69672edf2f5-root-state
+local     nexus-failure-bd77e5e6c1ec-collision-state
+local     nexus-failure-bd77e5e6c1ec-primary-state
+local     nexus-failure-bd77e5e6c1ec-root-state
+local     nexus-failure-f4ce30e83f5b-collision-state
+local     nexus-failure-f4ce30e83f5b-primary-state
+local     nexus-failure-f4ce30e83f5b-root-state
+local     nexus-firstio-2d589f350117-state
+local     nexus-launch-44a6c40aab40-state
+local     nexus-mount-79f5e06b6697-wrong-state
+local     nexus-mount-846bf5733d23-wrong-state
+local     nexus-owned-74756427990a-state
+local     nexus-owned-subnet95-v1-state
+local     nexus-portlive-0c495fb5a91c-state
+local     nexus-portlive-3c140b82de60-state
+local     nexus-portlive-21f1964d8e3a-state
+local     nexus-portlive-bdae024fa922-state
+local     nexus-qual-0e29df35738f-state
+local     nexus-qual-6e3c1c30f797-state
+local     nexus-qual-6fa77aeb34ea-state
+local     nexus-qual-9ff96f287846-state
+local     nexus-qual-11ac659ed99d-state
+local     nexus-qual-72ffe0eab4fe-state
+local     nexus-qual-75a918348cad-state
+local     nexus-qual-bdf8b1cea1bb-state
+local     nexus-qual-c5a5a04375bc-state
+local     nexus-qual-c5bf579f7d99-state
+local     nexus-qual-e406a7f233ca-state
+local     nexus-qual-eade91abd9de-state
+local     nexus-qual-ff41cca3b7a2-state
+local     nexus-r23-baseline-state-e5aa0c55787e
+local     nexus-state
+local     nexus-state-imgbind-f9b82391dcee
+
+--- networks ---
+NETWORK ID     NAME                                             DRIVER    SCOPE
+d2bfa497be5b   bridge                                           bridge    local
+0437c32aec08   host                                             host      local
+4acfeadfe7aa   nexus-8eb189b70f0c4dd2a7db28fef6bbabab-network   bridge    local
+9e6e8fdecc2c   nexus-39491b25ac834439a2234e92d336fd96-network   bridge    local
+f4a87f36e343   nexus-a6cb517da03c4158b1c42a5f7feddfed-network   bridge    local
+00dd93ab6d5c   nexus-cc4d417f8d52480aa15260048ced2bfc-network   bridge    local
+e8a4119ce624   nexus-depb-1f6533330833-network                  bridge    local
+bd41480d5dbb   nexus-depb-f6d9123e1223-network                  bridge    local
+f213ada4a1da   nexus-fa95-issuance-v1-network                   bridge    local
+9fa6afa75679   nexus-failure-0c8a30dc9863-bridge-network        bridge    local
+b7c747f648db   nexus-failure-8f8336cb4858-bridge-network        bridge    local
+938f517e6cc0   nexus-failure-079b792ffddc-bridge-network        bridge    local
+cfb84ad5399d   nexus-failure-217448235bb8-network               bridge    local
+f3ffce7e5703   nexus-failure-b768cfc9ba8d-bridge-network        bridge    local
+d875c00d87a0   nexus-failure-b69672edf2f5-bridge-network        bridge    local
+2e9d55b8e0e2   nexus-failure-bd77e5e6c1ec-bridge-network        bridge    local
+0897f0a6bbb6   nexus-failure-f4ce30e83f5b-bridge-network        bridge    local
+0f3614f489fd   nexus-firstio-2d589f350117-network               bridge    local
+6a9c8777bce6   nexus-imgbind-f9b82391dcee-network               bridge    local
+9e15482516fc   nexus-launch-44a6c40aab40-network                bridge    local
+9987732d49bc   nexus-mount-79f5e06b6697-network                 bridge    local
+93f1a3ab4fca   nexus-mount-846bf5733d23-network                 bridge    local
+af314e8a4ed7   nexus-owned-74756427990a-network                 bridge    local
+4cafd11e9838   nexus-owned-subnet95-v1-network                  bridge    local
+5c196677da37   nexus-portlive-0c495fb5a91c-network              bridge    local
+7571d9dd4047   nexus-portlive-3c140b82de60-network              bridge    local
+a4ffec04cfee   nexus-portlive-bdae024fa922-network              bridge    local
+9ed03245d040   nexus-qual-0e29df35738f-network                  bridge    local
+7cf47013792d   nexus-qual-6e3c1c30f797-network                  bridge    local
+fe4cae4b5342   nexus-qual-6fa77aeb34ea-network                  bridge    local
+279dc3658a1c   nexus-qual-9ff96f287846-network                  bridge    local
+ec6fc3903b1f   nexus-qual-11ac659ed99d-network                  bridge    local
+6e58fa7a22b7   nexus-qual-72ffe0eab4fe-network                  bridge    local
+f5f31686ab50   nexus-qual-75a918348cad-network                  bridge    local
+3487b5516470   nexus-qual-bdf8b1cea1bb-network                  bridge    local
+f9f334977109   nexus-qual-c5a5a04375bc-network                  bridge    local
+d43562499615   nexus-qual-c5bf579f7d99-network                  bridge    local
+e3e9811e0445   nexus-qual-e406a7f233ca-network                  bridge    local
+fd90365a4ac7   nexus-qual-eade91abd9de-network                  bridge    local
+69834be43880   nexus-qual-ff41cca3b7a2-network                  bridge    local
+4e6a8bbed9e3   none                                             null      local
+
+--- git worktree list (before) ---
+H:/nexus-wcc-v01          39a2c1e0 [feature/web-control-centre-v01]
+H:/nexus-baseline-l41-wt  716aacb4 (detached HEAD)
+H:/nexus-campaign-wt      eb9e7fda (detached HEAD)
+H:/nexus-fullsuite-l44-wt bd7145e9 (detached HEAD)
+H:/nexus-fullsuite-wt     896b1c0c (detached HEAD)
+H:/nexus-l67-wt           d1fa5461 (detached HEAD)
+H:/nexus-l68-wt           3f4c643b (detached HEAD) locked

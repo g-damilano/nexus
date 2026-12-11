@@ -1,0 +1,52 @@
+=== L68 --no-cache recomputation vs L65 r1/r2 — RECORD ONLY (slice INVALIDATED) ===
+
+Slice status: INVALIDATED per the lane dispatch rule — the build log shows build step
+#5 [2/7] WORKDIR /build as CACHED despite --no-cache (02-build-log-nc.txt line 19-20).
+Any cached build step invalidates the slice; the verification flow stopped at that rule.
+The digests below are recorded for orchestrator context only. They are NOT a
+reproducibility verdict: no PASS/FAIL claim is made about --no-cache recomputation
+determinism from this slice.
+
+Source identity (verified in 01): build-context inputs at the lane-start pin
+3f4c643b81313735b494f647c27db13ede875c9f are byte-identical to L65's pin
+147923668f9ca32c94112780d7dec3f6349b0c1b — src/nexus tree 94f5be6d...,
+pyproject.toml ebf7829a..., README.md 9949060b..., Dockerfile bc0596c6...,
+dockerignore d6abeeb3.... The l68-nc build therefore targeted the same content
+L65 built; the cache hit on step #5 is the only deviation from full recomputation.
+
+L65 reference values from evidence/image-reproducibility-l65-20261211/
+04-reproducibility-comparison.txt (r1 and r2 agreed on platform manifest/config):
+
+  element                    | L65 r1/r2                                   | l68-nc (--no-cache attempt)               | match
+  ---------------------------|---------------------------------------------|-------------------------------------------|------
+  base image                 | python:3.12.10-slim-bookworm@sha256:fd95fa221297...1588db | same — resolved full digest fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db (log #4) | YES
+  platform manifest          | sha256:15b4c824838e29bdd63303ea56ed526284a22e5d3f2e492ca2a06be2b103f543 | sha256:52299d95ce38ec0cd96a1d3327af07b119c95a1a5d09005473f75a93c428559c | NO
+  config                     | sha256:29c42e9dc77950405e6efa60e0a5a13b8bd3469907fa53e7f405248968ce1076 | sha256:f284e4c0ade052fc1b4be7a587e531ae22cc3ae53701e45218f88975daebc16d | NO
+  attestation manifest       | r1 sha256:2d483059... / r2 sha256:fbfee5fd... | sha256:dd6f109eef9cfc5bedbc73902c8061ee3753e3e81f1c73c329fb9f4e22f2da5a | NO (per-build element; not a verdict input)
+  manifest list (= image id) | r1 sha256:64e70d7b... / r2 sha256:86558a9b... | sha256:13dd62d935eb053a3daeff01573570700ae29ba946daed88abfe7f784e1f5a4f | NO (per-build element; not a verdict input)
+  wheel (pip build)          | r1: e6c44e2e3479a187e3517e773f63e04278fed41d62c5730ef3df653fbf4a62fe, size 318786 | e466fefe1cfcff3da18f12e753338b6f6c3295cf2044950253fc29ee7b261c41, size 318786 | NO (same size, different bytes)
+
+Fresh steps in the l68-nc build (all re-executed, not cached): #6 COPY pyproject/README
+(DONE 1.3s), #7 COPY src/nexus (DONE 1.4s), #8 pip install (DONE 13.5s, fresh wheel
+e466fefe..., full dependency re-download), #9 useradd/groupadd (DONE 3.9s),
+#10 WORKDIR /var/lib/nexus (DONE 1.4s). Cached step: #5 WORKDIR /build only.
+
+Observations (honest, clearly labeled):
+
+1. Slice INVALIDATED (observed): at least one build step (#5 WORKDIR /build) resolved
+   from cache despite --no-cache, so this build is not a fully independent
+   recomputation. Per the dispatch rule, the reproducibility verdict flow stopped here.
+2. Record-only: the recomputed wheel differs byte-wise from L65 r1's wheel at
+   identical size (e466fefe... vs e6c44e2e...). This is consistent with the caveat
+   L65 disclosed (embedded wheel/zip timestamps not established deterministic), but
+   because step #5 was cache-reused and the slice stopped, no attribution claim is made.
+3. Record-only: platform manifest and config digests differ from L65's r1/r2 values.
+   A layer-by-layer rootFS diff was NOT performed (verdict flow stopped; and L65
+   documented that local-only tags refuse imagetools/manifest inspect, so raw
+   attestation/layer content retrieval is limited on this host).
+4. Base image digest identical to L65 (fd95fa22...1588db) — the FROM resolution
+   matched; the divergence (if any) is below the base layer.
+
+No PASS/FAIL reproducibility verdict is asserted in this file. The L65 items it
+left NOT_RUN remain open: (--no-cache) full independent recomputation reproducibility,
+raw attestation diff, cross-host/cross-daemon reproducibility.

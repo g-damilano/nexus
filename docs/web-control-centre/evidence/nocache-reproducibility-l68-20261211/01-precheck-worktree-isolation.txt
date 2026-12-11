@@ -1,0 +1,32 @@
+﻿=== L68 precheck — pin + worktree isolation ===
+lane start (2026-12-11). Branch: feature/web-control-centre-v01.
+
+HEAD pin at lane start (git rev-parse HEAD, main tree): 3f4c643b81313735b494f647c27db13ede875c9f
+Note: dispatch expected 5cea65a2 or later docs-only; actual HEAD is 3f4c643b (L64 ND-04 contract commit).
+Verified: diff 14792366..3f4c643b touches ONLY docs/, scripts/, tests/ — no build-context input changed.
+Build-context input identity between lane-start pin 3f4c643b and L65 pin 14792366 (git rev-parse, both refs):
+  src/nexus tree      94f5be6df99666ca26cc067ed27d74406162358e  (both)  == 
+  pyproject.toml      ebf7829ab9023eba257754ed3af471801482f5b2  (both)  == L65 record
+  README.md           9949060bb39d5871dcde687ac572a47a0fc842ca  (both)
+  docker/management.Dockerfile            bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  (both) == L65 record
+  docker/management.Dockerfile.dockerignore d6abeeb35e61263c440d3d069a00f4d49e17c412  (both) == L65 record
+=> building at the lane-start pin is an independent recomputation of the SAME content L65 built;
+   digest comparison against L65 r1/r2 values is valid.
+
+--- scratch worktree H:\nexus-l68-wt (detached, created for this lane only) ---
+worktree HEAD: 3f4c643b81313735b494f647c27db13ede875c9f
+worktree blob hashes (hash-object of checked-out files):
+  docker/management.Dockerfile             bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd
+  docker/management.Dockerfile.dockerignore d6abeeb35e61263c440d3d069a00f4d49e17c412
+  pyproject.toml                           ebf7829ab9023eba257754ed3af471801482f5b2
+  README.md                                9949060bb39d5871dcde687ac572a47a0fc842ca
+  HEAD:src/nexus tree                      94f5be6df99666ca26cc067ed27d74406162358e
+worktree git status --porcelain (empty = clean): []
+
+Pre-existing worktrees untouched: baseline-l41, campaign, fullsuite-l44, fullsuite, l67.
+Main tree dirty files (concurrent lanes L63/L64) NOT used: management_topology_preflight.py,
+test_management_topology_preflight.py modified; main-tree HEAD advanced to 39a2c1e0 during lane — irrelevant, builds use the detached worktree only.
+
+docker baseline BEFORE build: see 00-docker-baseline-before.txt
+  nexus-management:development c5796335857b (nexus-preview container 4e3fe5827e9c, Up, 127.0.0.1:8765->8766)
+  nexus-management:l60-v2 19d54e1969b1; zero dangling images; zero l68 tags/containers/volumes.

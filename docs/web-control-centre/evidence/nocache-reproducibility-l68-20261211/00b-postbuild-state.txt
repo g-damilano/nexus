@@ -1,0 +1,116 @@
+﻿=== L68 post-build state (read-only capture, BEFORE cleanup) ===
+captured 2026-12-11T07:47:54.2441035+01:00 local
+
+--- build result summary ---
+command: docker build --no-cache -f docker/management.Dockerfile -t nexus-management:l68-nc .
+workdir: H:\nexus-l68-wt (detached @ 3f4c643b81313735b494f647c27db13ede875c9f)
+window: 2026-12-11T07:43:21.8437527+01:00 -> 07:44:05.9942805+01:00 (~44.2s), exit=0
+NO-CACHE verification: FAILED — step #5 [2/7] WORKDIR /build shows CACHED despite --no-cache.
+All other build steps fresh: #6 COPY pyproject/README DONE 1.3s, #7 COPY src/nexus DONE 1.4s,
+#8 pip install DONE 13.5s (wheel nexus_router-0.1.0 size=318786 sha256=e466fefe1cfcff3da18f12e753338b6f6c3295cf2044950253fc29ee7b261c41),
+#9 useradd DONE 3.9s, #10 WORKDIR /var/lib/nexus DONE 1.4s.
+Exported (record-only; slice invalidated, NOT compared): manifest sha256:52299d95ce38ec0cd96a1d3327af07b119c95a1a5d09005473f75a93c428559c,
+config sha256:f284e4c0ade052fc1b4be7a587e531ae22cc3ae53701e45218f88975daebc16d,
+attestation sha256:dd6f109eef9cfc5bedbc73902c8061ee3753e3e81f1c73c329fb9f4e22f2da5a,
+manifest-list sha256:13dd62d935eb053a3daeff01573570700ae29ba946daed88abfe7f784e1f5a4f.
+Wheel sha256 differs from L65 r1 (e466fefe... vs e6c44e2e...) at identical size 318786 — recomputation byte-nondeterminism signal;
+consistent with L65 NOT_RUN item "true rebuild determinism (e.g. wheel timestamps)". Record-only, not a verdict (slice invalidated).
+
+--- nexus-management images (post-build) ---
+IMAGE                          ID             DISK USAGE   CONTENT SIZE   EXTRA
+nexus-management:development   c5796335857b        240MB         57.3MB   U    
+nexus-management:l60-v2        19d54e1969b1        240MB         57.3MB        
+nexus-management:l68-nc        13dd62d935eb        240MB         57.3MB
+
+--- l68 tag id ---
+id=sha256:13dd62d935eb053a3daeff01573570700ae29ba946daed88abfe7f784e1f5a4f created=2026-12-11T06:43:47.536550586Z
+
+--- dangling images (post-build) ---
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+
+--- containers (post-build; only pre-existing expected) ---
+4e3fe5827e9c nexus-management:development Up 5 hours 127.0.0.1:8765->8766/tcp
+df0b8673bd87 3a7c1ad69eb9 Exited (1) 4 days ago 
+b976ce051cad 9c24a361aa53 Exited (137) 4 days ago 
+4b9b83b9bfdf 9c24a361aa53 Exited (255) 4 days ago 127.0.0.1:18915->8766/tcp
+a05c3cc38471 9c24a361aa53 Exited (137) 5 days ago
+
+--- volumes (post-build) ---
+DRIVER    VOLUME NAME
+local     1b7488088b997353ca40baf9135216ee1c5f58b194ca17625c93d9f1145f8ff8
+local     3bc68a343d1906b48fe481e5778abfa191baf4865a0e545b373705e72b4cdc48
+local     5a5b480847fd90f14c48673600b5e4ad905f23328f0cfe2021962ef3b6aafbf8
+local     8c70d45bc33bddf523e2884c51b2e4dc6bdc5fd1f6fdac034f458f4a91ebc8e8
+local     26b75086072d0f96d580f915f70b90e0d0b17bf1eac61c74761e5f7f67b773a6
+local     27c04aa52d05c8dc8351addcbbd5f845c35068fec73986cb640c5a0d199d927b
+local     46efcd920dedf84f3187bf3a8d9181e915ef59d3b7f61bcf18a67f39aba63619
+local     0442cc8a83889ec48f6afea1f32cb745a8cb22ad05a3c548fd13f435098db5b6
+local     0937b18a5f55770942ae11ead44c5e232d6d75317efa8a187f50ed2fee3555e9
+local     3166fe0e87652f8029d48262840fc752ea56ccb16e955b3fd2e90fad8ddcb13c
+local     27997f467007ecf77cafe00228b00969c7d43a818375d086a96547e7c5f8337a
+local     75851a04eb354394a0756360dd0171afaeb96708e77b4b4ac1e25ce0442c3ea5
+local     996477d4c137360827b86161aa75b8ba3edb77d875aee9fb4d04fb24d1b119f2
+local     7709922c716cecd22ea52fa226069ff70b800b151cbf577667e0827a1c30d990
+local     23325727b6ab9d978968762596bcd73bea9d6ebb324c8381313964d4daf36288
+local     a4b4acb97d8a7e4349908f517690ab6e0717dbeda3d330b9e224ea1299ee9c63
+local     a43b07c486a6722a35b2a990dafdd40ecfdb0ee5135bfb6f8d76b3c26af521b5
+local     bbf3ab854c514a34ef3b47cb3e67c57ce33c33d3897e5a8774abc813c6380291
+local     ce283a1431fdfb67b645d5f050b69fe4504cbbe46f4da2011db547c893184e6a
+local     docker_nexus-state
+local     nexus-8eb189b70f0c4dd2a7db28fef6bbabab-state
+local     nexus-39491b25ac834439a2234e92d336fd96-state
+local     nexus-a6cb517da03c4158b1c42a5f7feddfed-state
+local     nexus-cc4d417f8d52480aa15260048ced2bfc-state
+local     nexus-depb-1f6533330833-state
+local     nexus-depb-f6d9123e1223-state
+local     nexus-fa95-issuance-v1-state
+local     nexus-failure-0c8a30dc9863-collision-state
+local     nexus-failure-0c8a30dc9863-primary-state
+local     nexus-failure-0c8a30dc9863-root-state
+local     nexus-failure-8f8336cb4858-collision-state
+local     nexus-failure-8f8336cb4858-primary-state
+local     nexus-failure-8f8336cb4858-root-state
+local     nexus-failure-079b792ffddc-collision-state
+local     nexus-failure-079b792ffddc-primary-state
+local     nexus-failure-079b792ffddc-root-state
+local     nexus-failure-217448235bb8-collision
+local     nexus-failure-217448235bb8-primary
+local     nexus-failure-217448235bb8-root
+local     nexus-failure-b768cfc9ba8d-collision-state
+local     nexus-failure-b768cfc9ba8d-primary-state
+local     nexus-failure-b768cfc9ba8d-root-state
+local     nexus-failure-b69672edf2f5-collision-state
+local     nexus-failure-b69672edf2f5-primary-state
+local     nexus-failure-b69672edf2f5-root-state
+local     nexus-failure-bd77e5e6c1ec-collision-state
+local     nexus-failure-bd77e5e6c1ec-primary-state
+local     nexus-failure-bd77e5e6c1ec-root-state
+local     nexus-failure-f4ce30e83f5b-collision-state
+local     nexus-failure-f4ce30e83f5b-primary-state
+local     nexus-failure-f4ce30e83f5b-root-state
+local     nexus-firstio-2d589f350117-state
+local     nexus-launch-44a6c40aab40-state
+local     nexus-mount-79f5e06b6697-wrong-state
+local     nexus-mount-846bf5733d23-wrong-state
+local     nexus-owned-74756427990a-state
+local     nexus-owned-subnet95-v1-state
+local     nexus-portlive-0c495fb5a91c-state
+local     nexus-portlive-3c140b82de60-state
+local     nexus-portlive-21f1964d8e3a-state
+local     nexus-portlive-bdae024fa922-state
+local     nexus-qual-0e29df35738f-state
+local     nexus-qual-6e3c1c30f797-state
+local     nexus-qual-6fa77aeb34ea-state
+local     nexus-qual-9ff96f287846-state
+local     nexus-qual-11ac659ed99d-state
+local     nexus-qual-72ffe0eab4fe-state
+local     nexus-qual-75a918348cad-state
+local     nexus-qual-bdf8b1cea1bb-state
+local     nexus-qual-c5a5a04375bc-state
+local     nexus-qual-c5bf579f7d99-state
+local     nexus-qual-e406a7f233ca-state
+local     nexus-qual-eade91abd9de-state
+local     nexus-qual-ff41cca3b7a2-state
+local     nexus-r23-baseline-state-e5aa0c55787e
+local     nexus-state
+local     nexus-state-imgbind-f9b82391dcee

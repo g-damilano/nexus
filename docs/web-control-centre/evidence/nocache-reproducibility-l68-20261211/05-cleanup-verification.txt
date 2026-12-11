@@ -1,0 +1,44 @@
+﻿=== L68 cleanup verification ===
+verified 2026-12-11T07:56:33.2112697+01:00 local
+
+--- worktree removal ---
+git worktree remove --force H:\nexus-l68-wt -> exit 0; Test-Path H:\nexus-l68-wt = False
+git worktree list (no nexus-l68 entry; pre-existing untouched):
+H:/nexus-wcc-v01          4b50f056 [feature/web-control-centre-v01]
+H:/nexus-baseline-l41-wt  716aacb4 (detached HEAD)
+H:/nexus-campaign-wt      eb9e7fda (detached HEAD)
+H:/nexus-fullsuite-l44-wt bd7145e9 (detached HEAD)
+H:/nexus-fullsuite-wt     896b1c0c (detached HEAD)
+
+--- tag removal ---
+docker rmi nexus-management:l68-nc -> exit 0
+  Untagged: nexus-management:l68-nc
+  Deleted: sha256:13dd62d935eb053a3daeff01573570700ae29ba946daed88abfe7f784e1f5a4f
+  (transcribed verbatim from the rmi output; equals the manifest-list id recorded in 02-build-log-nc.txt line 118)
+
+--- protected images unchanged (post-cleanup) ---
+IMAGE                          ID             DISK USAGE   CONTENT SIZE   EXTRA
+nexus-management:development   c5796335857b        240MB         57.3MB   U    
+nexus-management:l60-v2        19d54e1969b1        240MB         57.3MB
+development c5796335857b and l60-v2 19d54e1969b1 verified unchanged vs 00-docker-baseline-before.txt
+
+--- dangling images ---
+baseline (before build): zero; post-build: zero; post-rmi: zero
+-> no dangling image was created by the l68 build; nothing to remove; no prune run.
+
+--- l68 residue scan (images / containers / volumes / networks) ---
+docker images *l68*: 0 matches
+docker ps -a *l68*: 0 matches (builds only, no containers created)
+docker volume ls *l68*: 0 matches
+docker network ls *l68*: 0 matches
+
+--- nexus-preview continuity (read-only, one GET, no login) ---
+container 4e3fe5827e9c (nexus-management:development, Up, 127.0.0.1:8765->8766/tcp)
+GET http://127.0.0.1:8765/health at 2026-12-11T07:56:33.8032616+01:00
+  -> HTTP 200, body {"management": "available"} (one GET, read-only, no login)
+Post-check docker ps (filter id=4e3fe5827e9c): 4e3fe5827e9c nexus-management:development Up 6 hours 127.0.0.1:8765->8766/tcp
+
+Note: nexus-l67-wt appeared in `git worktree list` at lane start but was absent at cleanup time;
+the main-tree HEAD also advanced repeatedly during the lane (3f4c643b -> 39a2c1e0 -> 6a174d2e ->
+4b50f056) from concurrent lanes. The l67 worktree removal was performed by that lane, not by L68;
+L68 created and removed exactly one worktree (H:\nexus-l68-wt) and exactly one tag.

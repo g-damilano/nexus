@@ -1,0 +1,32 @@
+=== L68 provenance binding — nexus-management:l68-nc (record-only; slice invalidated) ===
+
+Binding is to the local daemon's records only; nothing was pushed to a registry, so no
+externally verifiable attestation exists for this tag. The tag has since been removed
+during cleanup (05); the recorded digests identify what the build produced.
+
+| Binding field            | Value |
+|--------------------------|-------|
+| Worktree                 | H:\nexus-l68-wt (detached, created by L68 only; removed in cleanup) |
+| Worktree HEAD verified   | 3f4c643b81313735b494f647c27db13ede875c9f (equals lane-start pin; git status --porcelain empty) |
+| docker/management.Dockerfile blob | bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd (== L65 record == pin 14792366 blob) |
+| docker/management.Dockerfile.dockerignore blob | d6abeeb35e61263c440d3d069a00f4d49e17c412 (== L65 record == pin 14792366 blob) |
+| pyproject.toml blob      | ebf7829ab9023eba257754ed3af471801482f5b2 (== pin 14792366 blob) |
+| README.md blob           | 9949060bb39d5871dcde687ac572a47a0fc842ca (== pin 14792366 blob) |
+| src/nexus tree           | 94f5be6df99666ca26cc067ed27d74406162358e (== pin 14792366 tree) |
+| Build args               | none (L65 recipe, no --build-arg, no secrets) |
+| Base image               | docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db (== L65 r1/r2 base) |
+| Exact build command      | docker build --no-cache -f docker/management.Dockerfile -t nexus-management:l68-nc . (run from H:\nexus-l68-wt; output redirected via cmd /c to 02-build-log-nc.txt) |
+| Build window (+01:00)    | 2026-12-11T07:43:21.8437527 -> 07:44:05.9942805, exit 0 (~44.2s) |
+| Platform manifest        | sha256:52299d95ce38ec0cd96a1d3327af07b119c95a1a5d09005473f75a93c428559c |
+| Config                   | sha256:f284e4c0ade052fc1b4be7a587e531ae22cc3ae53701e45218f88975daebc16d |
+| Attestation manifest     | sha256:dd6f109eef9cfc5bedbc73902c8061ee3753e3e81f1c73c329fb9f4e22f2da5a |
+| Manifest list (image id) | sha256:13dd62d935eb053a3daeff01573570700ae29ba946daed88abfe7f784e1f5a4f |
+| Wheel built in-container | nexus_router-0.1.0-py3-none-any.whl size=318786 sha256=e466fefe1cfcff3da18f12e753338b6f6c3295cf2044950253fc29ee7b261c41 |
+| Client/Server            | docker 29.10.1 / 29.10.1, driver desktop-linux (Windows, Docker Desktop — approximation disclosed) |
+
+Caveat carried into any future use of this record: step #5 (WORKDIR /build) was CACHED
+despite --no-cache (02 log line 20), so the image is not a fully independent
+recomputation of the pinned content. The pin->content binding above is verified at the
+source level (worktree HEAD + blob hashes at build time), but the platform digest lineage
+includes one cache-reused step. Do not treat this record as closing the L65
+--no-cache NOT_RUN item.
