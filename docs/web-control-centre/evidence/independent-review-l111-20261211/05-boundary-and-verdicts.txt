@@ -1,0 +1,32 @@
+== L111 boundary confirmation (Q4) 2026-12-11 ==
+
+L111 write boundary (exactly two paths, per dispatch):
+  1. docs/web-control-centre/independent-review-l111-receipt-20261211.md
+  2. docs/web-control-centre/evidence/independent-review-l111-20261211/ (this directory:
+     01-custody-and-git-verification.txt, 02-claim-backing-table.txt, 03-h14-chain-coherence.txt,
+     04-credential-scan.txt, 05-boundary-and-verdicts.txt)
+
+Actions taken: read-only git queries (log, diff --stat, rev-list, merge-base, cat-file,
+rev-parse, hash-object), file reads, Get-FileHash on docker/run-runtime.sh (read), PowerShell
+regex scans (read). NO commits, NO pushes, NO test runs, NO docker commands, NO worktrees,
+NO register/ledger/CURRENT-STATUS edits, NO source/test/doc edits outside the two boundary
+paths. Zero modifications elsewhere by L111.
+
+Pre-existing untracked state observed at review start (NOT L111's; untouched):
+  ?? docs/web-control-centre/evidence/independent-review-l107-20261211/
+  ?? docs/web-control-centre/evidence/independent-review-l108-20261211/
+  ?? docs/web-control-centre/evidence/independent-review-l110-20261211/
+  ?? docs/web-control-centre/independent-review-l108-receipt-20261211.md
+During the review window the untracked set changed (parallel lanes landing/writing):
+  L108 receipt + dirs disappeared from untracked (landed via orchestrator; L108 receipt appears
+  at CURRENT-STATUS line 3130-3146 as landed f980dade), and
+  ?? docs/web-control-centre/evidence/independent-review-l109-20261211/
+  ?? docs/web-control-centre/independent-review-l109-receipt-20261211.md
+appeared. L111 did not create, read-modify, or delete any L107/L108/L109/L110 artifact.
+(Note: an earlier L111 shell attempt to write a temp file under %TEMP% failed on a PowerShell
+5.1 encoding argument and created nothing; no stray files were produced.)
+
+Subject-integrity confirmation:
+  git status shows NO modification to the L47 receipt or its evidence dir; git diff
+  4fa73187..HEAD over both subject paths is empty (evidence 01). The subject under review is
+  byte-identical from landing to HEAD.

@@ -1,0 +1,72 @@
+== L111 custody + git verification (read-only) 2026-12-11 ==
+Lane: L111 (VALIDATE) — independent soundness review of the L47 H14 image-qualification receipt.
+Method: read-only git + file audit only. NO test runs, NO docker commands, NO commits/pushes.
+
+-- HEAD pin (git log -1 at review start) --
+55764d7e6928bf98eee362abf0ec38d49e2312d4 (2026-12-11 14:11:49 +0100, docs(L106) review receipt)
+Branch: feature/web-control-centre-v01
+
+-- Subject under review --
+Receipt: docs/web-control-centre/h14-image-qualification-l47-receipt-20261211.md (90 lines)
+Evidence dir: docs/web-control-centre/evidence/h14-image-qualification-l47-20261210/ (8 files:
+01-precheck-host-state.txt, 02-isolated-run.txt, 03-isolated-probe.txt, 04-d02-preview-probe.txt,
+05-run-runtime-execution.txt, 06-cleanup-and-continuity.txt, 07-l47c-verification-recheck.txt,
+scoped-runtime-config.json)
+
+-- Landing commit --
+git log --oneline -- <receipt path> -> single commit 4fa73187
+git log --oneline -- <evidence dir> -> single commit 4fa73187
+4fa73187f2ac07b98755a0b72746fc481b41be61 "docs(L47c): H14 image qualification receipt — 6 scoped
+PASS observed (image/run/HTTP/runtime/D02 probe), build+native remainder NOT_RUN honest, register untouched"
+git merge-base --is-ancestor 4fa73187 HEAD -> exit 0 (true); 96 commits between landing and HEAD.
+
+-- Byte-identity landing..HEAD --
+git diff --stat 4fa73187..HEAD -- <receipt> <evidence dir> -> EMPTY (exit 0).
+All 8 evidence files + receipt byte-identical from landing commit to HEAD.
+
+-- Receipt's own pin/ancestry claims (receipt lines 5, 12; evidence 07 lines 5-11) --
+Receipt pin f5ddc4f784544bcc1c8a5b7d12d97abb83ac98b2: REAL commit (2026-12-11 01:29:28 +0100,
+docs(L45)); verified ancestor of HEAD.
+Evidence-era pin 62b8b9fbfc785438cd3b8659d434108c813ffab1: REAL commit;
+git merge-base --is-ancestor 62b8b9fb f5ddc4f7 -> exit 0 (true).
+FINDING F-1 (advisory, non-verdict-bearing): evidence 07 line 11 claims "intervening commits: 5,
+all docs-only (6bddbd4a, f5ddc4f7, 5a46ed34, 1dce9509, 8df48353)".
+  git rev-list --count 62b8b9fb..f5ddc4f7 = 4 (f5ddc4f7, 5a46ed34, 1dce9509, 8df48353).
+  6bddbd4a is NOT an ancestor of f5ddc4f7 (merge-base --is-ancestor exit 1); it committed at
+  01:38:32 +0100, ~9 min AFTER the pinned f5ddc4f7 (01:29:28), and IS an ancestor of HEAD.
+  The enumerated 5-set equals rev-list 62b8b9fb..6bddbd4a (count 5) — i.e. the list matches a
+  range ending at 6bddbd4a, not at the stated HEAD pin f5ddc4f7. Internal enumeration
+  inconsistency in evidence 07; the substance is unaffected (see F-2).
+FINDING F-2 (verification of the substance of the ancestry claim):
+  git diff --stat 62b8b9fb..4fa73187 -- src nexus tests -> EMPTY. Zero source/test changes
+  intervened between the evidence-era pin and the L47c landing.
+  git log --format="%h|%s" 62b8b9fb..4fa73187 -> 7 commits, every subject docs(...)-prefixed;
+  git diff --name-only 62b8b9fb..4fa73187 -> paths under docs/web-control-centre only.
+  "All docs-only, no source/test changes" CONFIRMED.
+
+-- run-runtime.sh integrity cross-check (receipt line 27/37; evidence 05 lines 4/71/73/75; 07 lines 32-34) --
+Current tree: docker/run-runtime.sh = 676 bytes, SHA256 17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3
+  (matches HOST_SHA256 recorded in evidence 05 lines 4 and 75, and evidence 07 line 33).
+Blob identity: git rev-parse 4fa73187:docker/run-runtime.sh == HEAD:docker/run-runtime.sh ==
+  git hash-object working-tree file == cc3a0e2ea5129fc6610c2aae175d565a74a1c02c. Byte-identical
+  at landing commit, at HEAD, and in the working tree. No commit touched it 4fa73187..HEAD.
+Independent re-derivation of evidence 05's hexdump (line 71, the 1352-hex-char string after
+"SHA="): decoded -> exactly 676 bytes; SHA256 of decoded bytes =
+  17786ceba46fbc1ef3f189a37c9799f57e28c0d0c2fd59b3b282a18c3d1736c3 (EXACT match);
+  first bytes decode to "#!/usr/bin/env b..." (script shebang). The hexdump is genuinely the
+  run-runtime.sh source and is internally consistent with the recorded host hash.
+
+-- Append-only claim retro-verifiability (receipt line 90; evidence 07 header) --
+FINDING F-3 (advisory, same class as L106 A-4): all 8 evidence files + the receipt landed in the
+SINGLE commit 4fa73187, so git alone cannot retroactively prove files 01-06 were byte-unmodified
+between L47's original writes and L47c's landing. Corroborating (non-git) records exist:
+CURRENT-STATUS line 1821-1823 states files 01-06 byte-unchanged at landing, and evidence 07's
+content is consistent with 01-06 as committed. Unverifiable-from-git-only; recorded as advisory.
+
+-- Timestamp coherence spot-checks --
+Evidence 01 image CREATED=2026-12-10T10:15:43Z vs evidence 07 line 21 "(2026-12-10 11:15:43 +0100)"
+-> same instant (UTC+1). Coherent.
+Evidence 01 preview "Up 2 hours" at 13:22:56+01:00 (=12:22:56Z) vs evidence 06 baseline started
+2026-12-10T10:29:37Z -> elapsed ~1h53m, rounds to "Up 2 hours" in docker display. Coherent.
+Evidence 07 L47c re-check TS 2026-12-11T01:01:59Z / 02:01:59+01:00 -> internally consistent;
+preview "Up 14 hours" at that time vs started 2026-12-10T10:29:37Z -> elapsed ~14.5h. Coherent.

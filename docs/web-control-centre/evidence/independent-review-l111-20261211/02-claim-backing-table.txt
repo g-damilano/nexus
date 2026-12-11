@@ -1,0 +1,151 @@
+== L111 claim-backing audit (Q1): every substantive receipt claim vs cited evidence ==
+All 8 evidence files read in full by L111. Table: claim -> cited evidence -> verification result.
+
+C1  Receipt line 5: lane-start HEAD pin f5ddc4f7... verified with git rev-parse HEAD.
+    -> 07 lines 5-7 records the pin. L111 verified f5ddc4f7 is a real commit and ancestor of
+    current HEAD. SUPPORTED (pin existence/ancestry independently confirmed; the act of pinning
+    at lane start is recorded-only, era evidence).
+
+C2  Receipt line 10: L47 cancelled mid-flight, left 7 evidence files, no receipt.
+    -> Directory contains exactly 7 L47-era files (01-06 + scoped-runtime-config.json); file 07
+    is the L47c addition. CURRENT-STATUS lines 1784-1787 record L47 cancellation and L47c
+    redispatch. SUPPORTED (corroborated by CURRENT-STATUS; cancellation event itself is
+    era-record only).
+
+C3  Receipt line 12: evidence pin 62b8b9fb; verified ancestor; 5 docs-only commits intervened;
+    no source/test changes; image built 2026-12-10, not rebuilt.
+    -> 01 line 3 records the pin; 07 lines 9-11 record the ancestor check + commit list.
+    L111 re-derived: 62b8b9fb IS an ancestor of f5ddc4f7 and HEAD (exit 0); diff 62b8b9fb..4fa73187
+    over src/nexus/tests EMPTY; all 7 commits docs-only. BUT the "5" count/enumeration is
+    internally inconsistent with the stated pin (see evidence 01, F-1: range to f5ddc4f7 is 4;
+    6bddbd4a postdates the pin by ~9 min). Image build date 2026-12-10T10:15:43Z matches 01
+    line 12. PARTIALLY SUPPORTED — substance supported, enumeration advisory (F-1).
+
+C4  Receipt line 13: no commits/pushes by L47c; register/status/ledger/src/nexus/tests untouched.
+    -> 4fa73187 touched ONLY the receipt + evidence dir (git log path-filtered; commit subject
+    matches). Register/ledger/status byte-state at landing not directly diffable per-file from
+    the commit alone without the parent diff; L111 verified the landing commit's changed paths
+    are confined to docs/web-control-centre receipt+evidence. SUPPORTED for the landing commit;
+    the "no pushes" claim is not verifiable read-only from inside the repo (era-record class).
+
+C5  Receipt line 17: all 7 files read in full; none truncated/corrupted; "[truncated]" markers in
+    03/04 are intentional body-prefix elisions; file 06 nexus-l46-case1 section has empty output;
+    no probes re-run; zero docker resources created by L47c; port 18769 reserved never bound.
+    -> L111 re-read all files: 03 line 15 and 04 line 4 carry "...[truncated]" mid-body-prefix
+    consistent with elision design (sizes recorded, prefix shown). 06 line 11 is the final line —
+    the nexus-l46-case1 section header exists with NO output beneath it: AMBIGUITY CONFIRMED as
+    the receipt describes it. 07 lines 14-18, 36-40 record the re-run decision and port checks.
+    SUPPORTED (the "never bound" negative is era-record only; 07 records port free at re-check).
+
+C6  Receipt line 23 (file 01 proves): pin, preview running 4e3fe5827e9c @127.0.0.1:8765, no
+    pre-existing nexus-l47 volume, port 18766 free, full image record sha256:c5796335857b...
+    entrypoint nexus-management --container-gateway, USER 10001:10001, NEXUS_STATE_DIR=/var/lib/nexus,
+    created 2026-12-10T10:15:43Z.
+    -> 01 lines 1-12: every element present verbatim (NO_L47_VOLUME line 8, PORT_18766_TCP_OPEN=False
+    line 10, image record line 12 incl. entrypoint/CMD split, USER, STATE_DIR env, CREATED).
+    FULLY SUPPORTED.
+
+C7  Receipt line 24 (file 02 proves): hardened isolated run (--read-only, --cap-drop ALL,
+    no-new-privileges, non-root 10001:10001, tmpfs /tmp, loopback 18766->8766); container ran;
+    app logged readiness without printing token values; inspect STATUS=running RESTARTS=0.
+    -> 02 lines 2 (CMD with all hardening flags), 5-7 (log lines: readiness, token file PATH only,
+    "Token values are never printed"), 9 (STATUS=running, RESTARTS=0, USER, READONLY=true,
+    CAPDROP=["ALL"]). FULLY SUPPORTED.
+
+C8  Receipt line 25 (file 03 proves): pass 1 default-Host -> 403 "Use the configured management
+    address." on all 7 paths; pass 2 Host 127.0.0.1:8765 -> / 200, /health 200, /api/auth 200
+    bootstrap, session-gated APIs 401, POST without CSRF 401, static assets all 200.
+    -> 03 lines 3-9 (7 paths, all 403, identical body), 14-21 (pass 2: / 200, /health 200,
+    /api/auth 200 {"mode":"bootstrap",...}, /api/status + 3 log/event APIs 401), 25 (POST no CSRF
+    -> 401), 27-32 (components.css 7731, style.css 2399, app.js 147476, nexus-mark.svg 596,
+    icons.svg#nx-settings 5114, icons.svg#nx-lock 5114 — all 200). FULLY SUPPORTED.
+    Minor note A-1: 03 line 23 contains the marker "NO_ASSET_REF_FOUND" under the first-pass
+    "-- static asset sample (login-free surface) --" header (line 22); the receipt does not
+    mention this marker. The receipt's asset claim rests on the explicit second-pass GETs
+    (lines 26-32), which are all 200 — the unmentioned marker is a probe-internal artifact of
+    the first pass (asset-ref extraction before the explicit samples), not a contradiction.
+    Advisory-level omission only.
+
+C9  Receipt line 26 (file 04 proves): D02 probe vs preview, read-only unauthenticated, H11 hold
+    respected; finding: no log endpoints on login-free surface; /api/runtime-logs,
+    /api/runtime-logs/export, /api/events all 401; full D02 qualification behind H11.
+    -> 04 lines 1-3 (scope statement incl. H11), 7-10 (401s), 11-12 (FINDING verbatim).
+    FULLY SUPPORTED.
+
+C10 Receipt line 27 (file 05 proves): guard-failure demo (exit 1); scoped dry-run lifecycle
+    (ProxyListener/controller start-stop); EXIT=130 via KeyboardInterrupt; log files produced +
+    hashed; fidelity issue 678 vs 676 bytes resolved by byte-exact base64 transfer (container SHA
+    = host SHA 17786ceb..., 676 bytes); byte-exact re-run reproduces lifecycle.
+    -> 05: lines 6-8 (guard, EXIT=1); 10-13 (dry_run config), 17-20 (lifecycle), 51-52
+    (KeyboardInterrupt, EXIT=130); 53-58 + 122-123 (log files + sha256 b31b358a...); 3-5 (678-byte
+    re-encoded copy, mismatched container SHA 73dd43cc...), 71 (FIDELITY_NOTE, hexdump of host
+    file), 72-75 (base64 transfer: 17786ceb... container = host, 676 bytes), 76-84 (byte-exact
+    re-run lifecycle), 115 (EXIT=130). FULLY SUPPORTED. L111 independently re-derived the hexdump:
+    decodes to exactly 676 bytes with SHA256 17786ceb... (evidence 01 of this review) — the
+    internal hash chain is sound.
+
+C11 Receipt line 28 (file 06 proves): cleanup (container + volume removed, no nexus-l47
+    resources, port free) + preview continuity re-check.
+    -> 06 lines 2-8 (rm commands echoed, empty remaining-resources section, port free), 9-10
+    (continuity: full ID 4e3fe5827e9c..., started=2026-12-10T10:29:37.456416726Z, restarts=0,
+    status=running, port mapping). FULLY SUPPORTED.
+
+C12 Receipt line 29 (scoped-runtime-config.json): exact dry-run config, dry_run true, single
+    scoped port_map entry; no real routing config.
+    -> File: {"dry_run": true, "port_map": {"18080": "L47 Scoped Dry Run"}} — matches 05 lines
+    10-13 verbatim. FULLY SUPPORTED.
+
+C13 Receipt lines 33-37 (L47c verification): docker filters empty for nexus-l47/nexus-l47c;
+    ports 18766/18769 free; image c5796335857b retained (short ID matches file 01 prefix);
+    preview continuity + GET /health 200 at 2026-12-11T00:39:49Z; run-runtime.sh 676 bytes
+    SHA 17786ceb... matches file 05.
+    -> 07 lines 13-34 record each. L111 cross-checks: short-ID/prefix match between 01 line 12
+    and 07 lines 21-22 CONFIRMED (c5796335857b = prefix of sha256:c5796335857b5c7a...); preview
+    ID in 07 line 25-26 matches 06 line 9-10 baseline EXACTLY; run-runtime.sh hash claim
+    independently verified against the current repo blob (evidence 01, above). Docker-state
+    negatives are era-record (L111 ran no docker per boundary); internally consistent.
+    SUPPORTED (live-docker re-verification out of L111 scope).
+
+C14 Receipt lines 43-49 (scope-item dispositions: items 1-4 PASS observed, 5 NOT_RUN build,
+    6 PASS probe complete, 7 NOT_RUN HOLD H11).
+    -> Each PASS traces to C6-C12 above; item 5 NOT_RUN is consistent with 07 lines 20-22
+    ("no rebuild performed"); item 7 HOLD consistent with register D02 disposition "hold"
+    (UX-ACCEPTANCE-REGISTER-v1.json line 50) and 04 line 12. SUPPORTED.
+
+C15 Receipt lines 56-60 (observed-vs-inferred notes): EXIT=130 attribution inferred; host-pinning
+    root-cause note is source-reading; image not hash-bound to a commit (era assumption);
+    authenticated-session log exposure not observed; 06 empty section ambiguity.
+    -> 05 lines 21-52 (traceback surfaces as unhandled; no expected-exit-code statement in
+    evidence — the inference flag is CORRECT and appropriately conservative); 03 line 13 (the
+    container_transport.py claim IS in the evidence as a note — receipt correctly labels it
+    source-reading, not observed); 58: no image-to-commit binding anywhere in evidence — CORRECT;
+    59: no login in 03/04 — CORRECT; 60: confirmed by L111 re-read. FULLY SUPPORTED — this
+    section is the receipt's honesty core and every flag checks out against the evidence.
+
+C16 Receipt lines 62-69 (no-closure section): does NOT close H14; build-side/native/real-routing
+    remain; register not modified; D02 stays HOLD; no HOLD gate closes by inference.
+    -> See Q3 analysis in evidence 03. Register D02 = "hold" verified at HEAD. SUPPORTED.
+
+C17 Receipt line 82 (credential-scan status): no credential literals; long-string hits are
+    container IDs, SHA256 hashes, hexdump; bootstrap token referenced only as file path.
+    -> L111 independent scan (evidence 04 of this review): ZERO assignment-pattern, JWT-shaped,
+    private-key, URL-credential, or token-value hits across all 9 files. All 19 long-string hits
+    classified: git pins (receipt 5,12; 01:3; 07:6,10), container IDs (02:3,9; 06:9,10), image
+    sha256 digest (01:12), public build-env hashes GPG_KEY/PYTHON_SHA256 (01:12 — base-image
+    metadata, not credentials), script/log SHA256 hashes (05:4,5,73,75,122,123; 07:33),
+    preview container ID (07:26), hexdump of run-runtime.sh source (05:71 — verified to decode
+    to the 676-byte script, evidence 01 of this review). Token appears only as the PATH
+    /var/lib/nexus/bootstrap-token (02:6; receipt 82). SUPPORTED — receipt's scan claim
+    reproduces exactly.
+
+C18 Receipt line 86 (cleanup verification at 2026-12-11T02:01:59+01:00).
+    -> 07 lines 2-3 timestamps match. SUPPORTED (era-record for the docker state itself).
+
+C19 Receipt line 90 (boundary confirmation).
+    -> Consistent with 4fa73187's actual changed paths (receipt + evidence dir only).
+    "No docker resource creation" is era-record; 07 lines 14-18 corroborate. SUPPORTED.
+
+UNSUPPORTED CLAIMS: NONE found. All substantive claims are backed by the cited evidence files,
+with three advisories: F-1 (evidence 07 commit-count enumeration vs pin inconsistency —
+receipt line 12 inherits it), A-1 (03's NO_ASSET_REF_FOUND marker unmentioned — not a
+contradiction), F-3 (append-only claim retroactively unverifiable from git alone).
