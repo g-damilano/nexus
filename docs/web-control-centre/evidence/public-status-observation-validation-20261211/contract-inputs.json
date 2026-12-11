@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-11",
+  "phase": "CONTRACT_ONLY",
+  "baseline_commit": "a1f17bcd8e4840e2e763f7277eeaabc06fd43b5e",
+  "governing_contract": {
+    "path": "docs/web-control-centre/public-status-observation-contract-20261211.md",
+    "blob": "b6072dd60e67863036ba24ed7f30e6babcfd46d8"
+  },
+  "baseline_blobs": {
+    "src/nexus/management/diagnostics.py": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+    "nexus/management/diagnostics.py": "958bc357d1899b5fe5d5f35f9e51e712b7402e21",
+    "src/nexus/management/status_projection.py": "6f3160884d3791df05b3ce29bd2aefb53251c251",
+    "nexus/management/status_projection.py": "6f3160884d3791df05b3ce29bd2aefb53251c251",
+    "scripts/management_status_projection.py": "6f3160884d3791df05b3ce29bd2aefb53251c251",
+    "src/nexus/management/server.py": "024101d7c1b05f430b08a658e1869470c12f9038",
+    "src/nexus/management/configuration.py": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+    "src/nexus/management/runtime_adapter.py": "03e61f87116150016c548ca42c0406098cbdba12",
+    "src/nexus/management/diagnostic_history.py": "f9b0416dcb2ceda6f9efabe3a9c572dd72cec8e0",
+    "tests/test_management_status_route.py": "014971eb097003e35be680cdf7deb0d54c9a0b92",
+    "tests/test_management_status_projection.py": "9328f823be30f810a28ae43316071230e4232bf5",
+    "tests/test_service_diagnostics.py": "882b611e83db58667096067af60e64414c774543",
+    "tests/test_service_diagnostics_review.py": "5f3d1ee25f97c5372832d59fe982d54d6337ef03",
+    "tests/test_diagnostic_history.py": "e1f5adc0045dc0191d7cbd81f825a8061000cb73",
+    "tests/test_diagnostic_history_review.py": "8769f5c3d0998e1fc824ea2feaae519836125037"
+  },
+  "critical_oracles": [
+    "PSO-01", "PSO-02", "PSO-03", "PSO-04", "PSO-05", "PSO-06", "PSO-07",
+    "PSO-08", "PSO-09", "PSO-10", "PSO-11", "PSO-12", "PSO-13", "PSO-14"
+  ],
+  "all_oracle_execution": "NOT_RUN",
+  "source_observed_acceptance_blocker": {
+    "location": "server.py:312; Management.session:139-150",
+    "finding": "public middleware unconditionally resolves session; expired session removal mutates memory, admin session lookup loads private auth file",
+    "impact": "helper purity alone cannot prove complete public-route purity",
+    "required": "whole-route no-effects proof including nonempty/expired synthetic session headers; preserve protected API/auth semantics",
+    "executed_reproduction": false
+  },
+  "public_policy": {
+    "contract": "nexus.status-projection/2",
+    "currentness_facts": null,
+    "server_dns_configured": null,
+    "health": "unknown except serving process management",
+    "time": "actual eligible event minute anchor only",
+    "TTL_seconds": 60,
+    "retention_seconds": 604800,
+    "canonical_numeric_bound": "0..10**12, exact int/float not bool",
+    "tie_precedence": ["unknown", "historical", "stale", "unverified"]
+  },
+  "v1_and_authenticated_behavior": "unchanged exact outputs, invalid inputs and effects",
+  "candidate_inspection": "NOT_RUN_AWAIT_EXPLICIT_SOURCE_COMMIT",
+  "inflight_source_inspection": false,
+  "test_collection_requests_clocks_or_execution": "NOT_RUN",
+  "source_old_tests_sealed_status_register_commits_push": "NOT_EDITED_OR_PERFORMED",
+  "real_network_credentials_UI_Docker_workers_occupancy": "NOT_USED_OR_CHANGED",
+  "new_product_obligations_closed": 0,
+  "cost_time_and_comparative_savings": "UNKNOWN",
+  "custody": "LOCAL_ONLY immutable Git inputs; no fresh remote readback",
+  "publication_readback": "NOT_RUN_INTEGRATOR_OWNED"
+}

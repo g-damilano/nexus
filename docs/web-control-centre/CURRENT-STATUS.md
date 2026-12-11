@@ -4067,6 +4067,22 @@ README-only discovery links, not application merges.
   current public health, not silently waived or blanket host-held.
   No source/test execution credited to this design, push or terminal claim.
 
+## 2026-12-11: independent public-status contract finds middleware effect
+
+- PSO-01–14 frozen at `a1f17bcd`, execution NOT_RUN. Source-observed blocker:
+  baseline middleware calls manager.session on public GET/HEAD, which may
+  expire memory sessions or read private admin authentication storage.
+  Whole-route purity includes this effect; pure observation helper alone fails.
+- Same BUILD received blocker within authorized server boundary: session/private
+  lookup must not run for already-public status read, including nonempty/expired
+  cookies; Host/origin/query/method/security headers and protected API authority
+  remain unchanged. No broader authentication redesign or purity exemption.
+- Poison dependency tests/full state parity must include session map/authfile
+  access, null currentness, bounded copies, exact v2/privacy/time and AUTH
+  effects/results. No in-flight inspection/tests by independent validator.
+- One BUILD active, validator gated until exact commit. No source acceptance,
+  native/public-health/UI/live/product qualification or push inferred.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
