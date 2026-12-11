@@ -2727,6 +2727,49 @@ README-only discovery links, not application merges.
   version caveat) + L91 (chain intact); frontier section waits on L90 + L92;
   H14 wording waits on L86.
 
+## 2026-12-11: L86 landed at `1e29bba5`; L88 landed at `1dd88250`; L94/L95 dispatched
+
+- **L86 landed at `1e29bba5`** — SOURCE_DATE_EPOCH rebuild-stability probe:
+  **STILL-DIVERGENT**, but nuanced and load-bearing for H14. Epoch-injected
+  `--no-cache --load` rebuilds still diverge (layers 5–8 of 10 differ). The
+  wheel-build component IS reproducible: two epoch-fixed `pip wheel` builds
+  byte-identical (`b63b002b…`, 0/109 zip entries differ vs L73's 5/109; all
+  stamped 2023-11-14T22:13:20Z). Divergence originates downstream in four
+  carriers the epoch never reaches: **R1** BuildKit COPY directory mtimes,
+  **R2** pip install-time mtimes (L73 finding reproduced), **R3** config
+  Created/History stamps (config alone guarantees divergence), **R4**
+  useradd/mkdir mtimes. **Orchestrator disposition: H14 row wording for the
+  reframe** — epoch lever tested and insufficient; H14 stays OPEN; the
+  stabilizer question is now precisely scoped to R1–R4 neutralization, not
+  epoch injection. Disclosed limitations: cross-host untested; images cleaned
+  before layer-content extraction (in-image stamping inferred); L65/L68
+  middle-layer comparison impossible (images gone).
+- **L88 landed at `1dd88250`** — N3 interrupted-lifecycle probe:
+  **OBSERVED-CLEAN**. SIGKILL landed deterministically mid-`initialise` via
+  drip-body technique (48/114 body bytes, 1576 ms after first chunk; kill
+  delivery ~1.1 s vs in-image scrypt ~60 ms makes send-then-kill land
+  post-commit). Post-kill state: no marker, no admin-auth.json, no pending
+  files — nothing committed, no violation state. `docker restart` resumed per
+  spec lines 29/110: flock re-acquired, identity preserved exactly
+  (instance-id + credential.key), fresh bootstrap token, `setup_required`
+  re-presented (not a blind rerun); retry → initialise 200 → `mode: password`
+  (ND-03 idempotent). **W2 mid-commit window** disclosed as ms-wide and not
+  deterministically reachable with this harness — source-level observation
+  only. Credential hygiene: one scrub disclosed in evidence 07 (session/csrf
+  REDACTED); integrator scan of all 8 files confirms the single pattern hit is
+  the scan record's own narrative text, not a literal. **H02 stays NOT_RUN**
+  (one observation class, not the register gate); W2 remains open as an L46
+  N3 advisory for orchestrator disposition.
+- **L94 dispatched (VALIDATE):** independent review of the L86 receipt —
+  R1–R4 classification soundness, byte-identity claim verification, vs-L73
+  consistency, cleanup/preview-continuity claims, no-H14-closure check.
+- **L95 dispatched (VALIDATE):** independent review of the L88 receipt —
+  timing-basis soundness, W1/W2 window classification vs spec lines 29/110,
+  resume-identity claims, evidence-07 scrub adequacy, cleanup claims.
+- **Lane count: 5 confirmed** (L90, L92, L93, L94, L95). Blocker reframe:
+  H14 wording now fully fed (L86 verdict); frontier section still waits on
+  L90 + L92; H02 picture fed (L88) — stays NOT_RUN.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
