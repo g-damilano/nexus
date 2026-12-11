@@ -2382,6 +2382,53 @@ README-only discovery links, not application merges.
   in progress. Blocker-report reframe remains sequenced behind the L45c
   outcome; L69's receipt/evidence remain UNCOMMITTED until its report lands.
 
+## 2026-12-11: L78 landed at `d115cb6d`; L80 dispatched — lane count 5 + L45c evidence phase
+
+- **L78 landed at `d115cb6d`** — independent review of `56c80890` (topology
+  oracle-hardening): **all five questions SOUND**. Q1 proven empirically —
+  mutation replay shows the new contradiction case is a genuine second
+  discriminator (rule deletion OR reordering both fail it; the pre-existing
+  case survives reordering, so the new case adds precedence coverage). Q2:
+  the import oracle is STRONGER than the review assumed — whole-tree AST scan
+  catches function-level imports (verified by mutation). Q3: 348/−1 diff clean,
+  single disclosed in-function change. Q4: counts exact, non-claims hold.
+  Replay: **76 passed** + adjacent **49 passed**, exit 0, guards verbatim.
+  Two disclosure advisories (dynamic `__import__` evasion; wording) — advisory
+  A converted into dispatched work (**L80**); B stays as fold-recorded wording
+  note (sealed receipt not edited). Credential scan clean; worktree removed;
+  register untouched.
+- **L80 dispatched (BUILD):** extend the import oracle to dynamic-import
+  vectors (`__import__`/`importlib.import_module`, exec/eval only if justified)
+  — tests-only on tests/test_management_topology_preflight.py; STOP if the
+  module already contains any such vector. Module byte-unmodified required.
+  Disjoint from L79 (transaction files), L69, L73, L45c.
+- **Lane count: 5 confirmed** (L69, L73, L79, L80, + L45c evidence phase).
+  Blocker-report reframe remains sequenced behind the L45c outcome; L69's
+  receipt/evidence remain UNCOMMITTED until its report lands.
+
+## 2026-12-11: L69 landed at `195ef60d`; L81 dispatched — lane count 5 + L45c evidence phase
+
+- **L69 landed at `195ef60d`** — goal-state reconciliation memo: per-requirement
+  delta table for all 41 register requirements since L59; NOW-clause staleness
+  flags (L45/L54-era byte-match fixtures historic; preview does NOT serve
+  `/status` — image predates L61; H12 floor pinned to `4fa73187`/`3922ed75`;
+  **suite totals 3850 stale — +71/+42/+28 landed without a full replay**);
+  frontier **NEAR-EMPTY, not empty** — only candidate is L59 §3 item 5
+  (L46 persistence/retry on owner-authorized preview), conditional on L45c;
+  items 2–3 owned by dispatched lanes; Q01 freeze and H14 record are
+  orchestrator scheduling calls. Recommendations only — no closures; H02's
+  L60 all-7-steps-PASS observation offered as PASS_SCOPED-at-named-scope for
+  orchestrator weighing. Register/ledger blob-identical verified (`6b812c13…`/
+  `b853cf1b…`); byte-count convention resolved (checkout vs LF-normalized
+  blobs; 30020 B at HEAD both mirrors — file fact). Credential scan clean.
+- **L81 dispatched (VALIDATE):** canonical full-suite replay at current HEAD
+  in an isolated worktree — the staleness L69 flagged is real (four
+  test-bearing commits since L58's `3922ed75` floor); record exact new counts
+  + failure-name comparison vs the 7-name floor. H12 stays OPEN regardless.
+- **Lane count: 5 confirmed** (L73, L79, L80, L81, + L45c evidence phase).
+  Blocker-report reframe remains sequenced behind the L45c outcome; L69's
+  frontier ranking + L45c-dependency map now available to feed it.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
