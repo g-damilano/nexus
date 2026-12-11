@@ -240,3 +240,148 @@ This is contract agreement only, not source permission, implementation approval
 or executed acceptance. Explicit integrator BUILD authority remains required;
 reviewer candidate review/replay awaits an exact committed source handoff.
 No tests, collection, requests, source changes, commits or push performed.
+
+## Exact candidate validation — 2026-12-11
+
+**PASS_SCOPED_SAVED_SAMPLE_ACCOUNT_REUSE** at explicit committed handoff
+`e255d004fbba1faee206924330772a8afd64a3cc`, clean at recovery.
+Earlier contract-only/gap/agreement statements above are historical, not replaced
+by this execution record. Authority is original882d35f1 plus clarificationf2e111c2.
+
+### Reviewed production and custody
+
+Before tests, inspected the committed accounts/setup/server diff, all641 lines
+of the new90-case tests, producer receipt/failure history, in-process HTTP fixture,
+affected original test safety seams and canonical safe harness. Only six source
+mirror files plus the new test changed from the agreed source baseline.
+Existing configuration/Reader/acquisition/runtime credentials/key helpers,
+harness/config and eight original test files are unchanged.
+
+Account lookup uses canonical `_read`/CAS/section/key/decrypt under its shared
+RLock, requires exactly one casefold-unambiguous **exact** sample entry and
+complete matching binding, and selects a fresh exact map entry without runtime
+prefix/wildcard lookup. Result fields hide secrets from repr. The handler
+consumes this real lookup, not a fixture-only provider.
+
+Saved staging is synchronous under control lock→canonical RLock, carries the
+original lookup CAS into the existing encrypted draft, does not call manual
+stage or await under the RLock, and compares descriptor/config/key/auth/current
+row/revision/expiry/holds before installing. Delivery cleanup receives captured
+row identity; it cannot select a newer row's proof marker for deletion.
+All19 pre-existing setup method ASTs other than `_complete_binding` are exact
+baseline matches, including ordinary manual stage and verification/lifecycle.
+The only existing completion delta is the shared endpoint mapping expression.
+No source defect requiring BUILD correction was found in this bounded review.
+
+All three source mirror pairs are raw-byte equal. Actual checkout bytes differ
+from committed raw source bytes by newline representation only; recorded both
+SHA256 values and verified full AST equality for all six files. New test raw
+identity/full-AST evidence is separate. No source normalization occurred:
+this is canonical clean-checkout replay with exact raw-byte identities recorded,
+**not a claim that CRLF checkout bytes equal LF Git-blob bytes or that a separate
+LF-byte installation was executed**. Python source semantics match the reviewed
+committed source. Final HEAD remained e255d004.
+
+Before/after **5554 paths** unchanged: dispatch-tracked source/tests/harness/
+dependencies/all prior sealed records, excluding this reviewer's own writable
+receipt/evidence, plus the new held-out test. This includes the producer's failed
+reproduction and earlier integration/contract records. No unrelated work edited.
+
+### Fresh coherent execution
+
+Supported Python `J:\GitHub\nexus\.venv\Scripts\python.exe`, Python3.12.10,
+pytest9.2.0/pytest-asyncio1.5.0; `PYTHONIOENCODING=utf-8`.
+One command using:
+
+```text
+-B -P scripts/safe_pytest.py -v -s --tb=short -o addopts= -p pytest_asyncio.plugin
+```
+
+Targets are the nine production test files below plus evidence-local
+`test_independent_sar.py`. No separate baseline/PAB/acquisition/full-suite run.
+The266 original cases are freshly exercised as the affected dependency closure,
+not claimed new functionality or an additional full PAB campaign.
+
+| File / population | Passed |
+| --- | ---: |
+| test_management_accounts.py |97 |
+| test_management_accounts_review.py |19 |
+| test_management_accounts_http.py |44 |
+| test_management_accounts_integration.py |1 |
+| test_provider_setup.py |32 |
+| test_provider_setup_obligations.py |23 |
+| test_provider_setup_http_integration.py |6 |
+| test_provider_durable_completion.py |44 |
+| test_provider_saved_account_reuse.py |90 |
+| Four independent discriminating held-outs |4 |
+| **Collected/passed** |**360** |
+
+**360 passed,1 warning in23.51s; native exit0; wall25.179537s.**
+No skips/deselections/failures; packaged imports `<repo>/src/nexus`;
+offline guard blocked events `[]`. One existing aiohttp warning was reported
+in pytest's summary; pre-session asyncio loop-scope deprecation output is
+retained privately. The guard is defensive auditing, not an OS sandbox.
+No reviewer fixture correction or test retry. An output population parser
+initially counted a warning-context node twice; excluding warning context
+reconciles the actual360 execution nodes, without rerunning any tests.
+
+Producer history remains separate and sealed:266-pass baseline; first353-pass
+candidate; targeted verified-predecessor/key-read cleanup-phase reproduction
+**1 FAIL**; source correction; final356-pass producer replay22.26s/native0/guard[].
+These overlapping runs are not additional independent populations. This review
+freshly qualifies the final committed implementation and includes that regression.
+
+### Per-oracle reached facts
+
+All reviewer SAR-01–12 are **PASS_SCOPED**, with these evidence-backed ceilings:
+
+| Oracle | Reached facts in this fresh replay |
+| --- | --- |
+| SAR-01 | Canonical encrypted fixture saves→reconstructed management/account objects→actual protected saved_credentials→encrypted draft→separate explicit-consent typed synthetic verifier receives exact sample pair/profile/original revision. No secret HTTP input for reuse, no save during reuse/sample. |
+| SAR-02 | Real filesystem Reader, valid noncanonical raw digest distinct from normalized JSON, manifest version/exact first sample mapping. Wrong release/digest/foreign identity and changed descriptor/sample order refuse. No HTTP identity-selector authority. |
+| SAR-03 | Missing/unbound/foreign/version/digest/case-alias/duplicate/corrupt/legacy/malformed samples refuse. Valid heterogeneous non-sample alpha and beta accounts coexist. Runtime fallback method poisoned in the consumed positive path and never called. |
+| SAR-04 | Original whole-file CAS asserted at lookup/draft/verifier/separate completion. Unrelated config, same-plaintext new ciphertext and binding changes before/after read/after stage refuse, no recapture/retry. Separate stale completion makes no save. |
+| SAR-05 | Loader asserts both actual locks owned; stage is synchronous. Post-read descriptor/key/cancel/row/holds/inflight/expiry/auth changes refuse. Held-out actual control-lock wait then row replacement returns409 with secret reads0 and newer row preserved. Existing expired-auth wait control returns401 before lookup. |
+| SAR-06 | First/second encryption failure, wrong/missing/malformed/corrupt accounts and linked-key held-out503 clear captured matching state without new proof or durable write. Linked-key bytes/accounts/library remain unchanged, no new cleanup hold. |
+| SAR-07 | Existing canonical instance key/helpers, encrypted transient fields, hidden repr/detached frozen result and closed sanitized response. Poisoned save/_transact/_replace/manual stage/control/complete/acquire remain uncalled in reused-stage/sample boundary. Synthetic config/key/library ciphertext hashes unchanged outside deliberate fault injections. No new namespace/schema/authority. |
+| SAR-08 | Actual strict protected explicit operation with64-lowercase-hex config revision; extra secret/selector/consent/proof fields, duplicate/nested-duplicate/nonfinite JSON, queries, duplicate Host and session/origin/Host/CSRF/fetch-site negatives reject before trusted lookup. GET does not stage/read secrets. Existing account metadata/security population unchanged. |
+| SAR-09 | Stage sample_required, verified_until0, no verifier/proof; False/1/None consent rejected, separate True produces typed same-attempt proof with confirmed cleanup. No staging-triggered completion/download/activation. |
+| SAR-10 | Saved override clears old proof/fields/cancellation; held-out successful replacement of an actual manual predecessor gives distinct no-proof draft, original CAS, verifier calls0 and durable hashes unchanged. Ordinary manual replacement keeps original old-object behavior. Existing expiry/cancel/logout/revoke/result/proof fences pass unchanged. |
+| SAR-11 | Default unavailable503 and acquisition/duck/non-durable409 before lookup/activity; no typed-acquisition bridge, invented manifest or transport. Existing default catalogue/verifier and durable/acquisition503 UI/source boundaries unchanged. No acquisition lifecycle suite repeated. |
+| SAR-12 | Original266 account/setup/durable controls pass; all19 unchanged setup method ASTs confirm manual/verification preservation. No runtime fallback, key/schema/default/membership/UI changes. Held-out response-construction failure after newer row installation returns503, clears only captured candidate, preserves newer encrypted row and its marker, no durable changes/cleanup hold. |
+
+Held-outs log only safe phase facts: manual replacement200, captured-delivery
+failure503, post-wait stale-draft409, linked-key503. Their exact booleans/counts
+are in `safe-replay-result.json`; no secret kwargs/private DTO dumps are needed.
+Representative adverse seams plus source review are not exhaustive arbitrary
+interleavings, external-process/ABA/key-rotation/crash proof or Python memory
+zeroization. Mocked requests qualify the application boundary, not actual wire,
+installed browser, UI usability or live login.
+
+### Disposition, privacy and next frontier
+
+Writes remain only this receipt and its evidence directory. Raw merged capture
+stays in approved private temp storage; publication contains reviewed synthetic
+held-out source and scanned structured identities/summaries, not generated
+keys/accounts/raw logs. No source/original-test/oracle fixes, commits/push,
+network/live/real credentials/UI/Docker/workers/occupancy actions.
+
+No all-PAB/provider-global consistency, downgrade compatibility, acquisition
+reuse/adoption, UI/installed/human/live/full-integration acceptance. Existing
+7H12 integration failures/Q01/G17 holds and native-method limits remain.
+This is independent producer review in the same reviewer session/model, not
+model diversity. Publication/readback remains integrator-owned, NOT_RUN here.
+
+Evidence: `source-identities.json`, `new-test-identity.json`,
+`candidate-and-sealed-before.json`/`candidate-and-sealed-after.json`,
+`preservation-result.json`, `replay-exit.json`, `safe-replay-result.json`,
+`test_independent_sar.py`, `credential-scan.json`, `hash-manifest.json`.
+Original contract-phase manifest fields and both agreement records are retained.
+
+Approach: one coherent356-case affected closure plus four immediate critical
+seam controls, not a permutation campaign or full regression repetition.
+Actual test/wall cost recorded; active/token/provider cost/savings UNKNOWN.
+Twelve scoped validator oracles reached, not twelve whole-product acceptances.
+Next frontier: integrator exact-source/evidence publication and versioned product
+handoff; remaining UI/provider-global/acquisition/deployment/H12 decisions stay
+separate. No source defect is pending from this scoped review.

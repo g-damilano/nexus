@@ -76,5 +76,32 @@
     "source_permission": "REQUIRES_EXPLICIT_INTEGRATOR_BUILD_AUTHORITY",
     "candidate_review_execution": "AWAIT_EXACT_COMMITTED_SOURCE_HANDOFF",
     "tests_collection_requests_source_changes_commits_push": "NOT_PERFORMED"
+  },
+  "exact_candidate_validation_v3": {
+    "candidate": "e255d004fbba1faee206924330772a8afd64a3cc",
+    "outcome": "PASS_SCOPED_SAVED_SAMPLE_ACCOUNT_REUSE",
+    "reviewer_oracles": "SAR-01..SAR-12 PASS_SCOPED",
+    "collected": 360,
+    "passed": 360,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 0,
+    "original_affected_cases": 266,
+    "new_producer_cases": 90,
+    "independent_heldouts": 4,
+    "native_exit": 0,
+    "pytest_seconds": 23.51,
+    "wall_seconds": 25.179537,
+    "guard_events": [],
+    "packaged_import_owner": "src/nexus",
+    "source_mirror_pairs": 3,
+    "mirror_raw_bytes_equal": true,
+    "committed_raw_vs_checkout": "newline representation differs; exact SHA256 values and full AST equivalence retained; no normalization or separate LF-byte installation",
+    "before_after_unchanged_paths": 5554,
+    "existing_setup_method_ASTs_unchanged": 19,
+    "reviewer_fixture_corrections": 0,
+    "source_original_tests_oracles_commits_push": "NOT_EDITED_OR_PERFORMED",
+    "earlier_phase_statements": "RETAINED_HISTORICAL",
+    "limits": "no provider-global, downgrade, acquisition, UI, live or fullintegration acceptance; existing7H12 retained"
   }
 }

@@ -4253,6 +4253,31 @@ README-only discovery links, not application merges.
   reuse/UI/deployed/live and H12/Q01/G17 remain undelivered/held. No push or
   operational action.
 
+## 2026-12-11: saved-sample account reuse independently accepted
+
+- Exact source `e255d004`: **360 passed/23.51s/native exit0/guard[]**:
+  affected356 plus four independent critical seam controls. SAR01–12 reached;
+  PASS_SCOPED_SAVED_SAMPLE_ACCOUNT_REUSE, not provider-global account policy.
+- Real encrypted save/reconstruction, exact Reader-derived release/sample
+  lookup, protected saved staging, original whole-config CAS and separate
+  explicit consented verification consumed. Manual behavior retained; held-outs
+  cover manual predecessor cleanup, captured delivery failure/newer row safety,
+  stale draft after control-lock wait and linked-key refusal.
+- All5554 snapshotted paths unchanged, source mirrors equal. Checkout versus
+  Git newline identities explicitly distinguished; no separate LF installation
+  claimed. Producer failure retained; no reviewer fixture correction/source fix.
+  Integrator scanned13 validator files: zero credential-pattern matches.
+- Current-status pure-capture contract and adoption commit-model design proceed
+  independently, without source writes. Assessment-only adoption helper deferred:
+  it does not deliver adoption. Missing transaction architecture is design work,
+  not automatically a beyond-authority HOLD.
+- Authority recovery reports no material change: v0.3 source custody retained;
+  v0.7 authenticated pin/adoption and broader native applicability unresolved.
+  Existing four-repository guidance retained without installation/execution.
+- No new whole-head regression, UI/installed/live/downgrade/acquisition acceptance
+  or register promotion. Existing H12/Q01/G17 and publication holds remain.
+  No push, deployment, runtime operation or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

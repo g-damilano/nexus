@@ -1,0 +1,65 @@
+{
+  "summary": [
+    "======================= 360 passed, 1 warning in 23.51s ======================="
+  ],
+  "guard_lines": [
+    "Packaged imports: <repo>/src/nexus; offline guard active",
+    "Offline guard blocked events: []"
+  ],
+  "heldout_facts": [
+    {
+      "control": "SAR-MANUAL-PREDECESSOR",
+      "durable_unchanged": true,
+      "new_distinct": true,
+      "new_proof_deadline": 0,
+      "old_cleared": true,
+      "original_revision": true,
+      "status": 200,
+      "verifier_calls": 0
+    },
+    {
+      "control": "SAR-DELIVERY-CAPTURED-ONLY",
+      "durable_unchanged": true,
+      "new_cleanup_hold": false,
+      "newer_and_its_marker_preserved": true,
+      "old_cleared": true,
+      "status": 503
+    },
+    {
+      "control": "SAR-POST-WAIT-DRAFT-CAS",
+      "newer_preserved": true,
+      "predecessor_not_selected_for_cleanup": true,
+      "secret_reads": 0,
+      "status": 409
+    },
+    {
+      "affected_cleared": true,
+      "control": "SAR-LINKED-KEY",
+      "durable_unchanged": true,
+      "new_cleanup_hold": false,
+      "status": 503
+    }
+  ],
+  "node_lines": 360,
+  "population_by_file": {
+    "tests/test_management_accounts.py": 97,
+    "tests/test_management_accounts_review.py": 19,
+    "tests/test_management_accounts_http.py": 44,
+    "tests/test_management_accounts_integration.py": 1,
+    "tests/test_provider_setup.py": 32,
+    "tests/test_provider_setup_obligations.py": 23,
+    "tests/test_provider_setup_http_integration.py": 6,
+    "tests/test_provider_durable_completion.py": 44,
+    "tests/test_provider_saved_account_reuse.py": 90,
+    "docs/web-control-centre/evidence/provider-saved-account-reuse-validation-20261211/test_independent_sar.py": 4
+  },
+  "failed_summary_lines": 0,
+  "raw_private_sha256": "d264d0649458a920699a6046a400dca683ad8f5fb2568a5267871ef89625ca95",
+  "raw_capture_published": false,
+  "population_observer_note": "Count execution-phase test node lines only; warning context repeats one node and is excluded. No test rerun.",
+  "collected": 360,
+  "passed": 360,
+  "failed": 0,
+  "skipped": 0,
+  "deselected": 0
+}
