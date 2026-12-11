@@ -3509,6 +3509,22 @@ README-only discovery links, not application merges.
 - Five lanes running with GPT-6.1 Sol as requested; no terminal predicate,
   product change, fresh tests, push or gate closure claimed.
 
+## 2026-12-11: procedure lane completed — integrity is not authority
+
+- [Procedure reconciliation](evidence/terminal-reconciliation-20261211/procedure-authority.md)
+  preserves the returned lane findings and public-safe identities.
+  Raw export and LF-normalized v0.7 bytes have different hashes.
+- Candidate commit came from archive metadata, with no local Git membership
+  verification. Authenticated repository pin and authoritative Nexus
+  applicability remain UNKNOWN; v0.3 textual linkage is not adoption proof.
+  No native-method compliance or certification claimed.
+- Clause/NOW mapping and useful-work exhaustion remain incomplete; condition
+  (b) is not established. G00/G17 and all product gates unchanged.
+- Procedure lane finished; four requirement-reconciliation lanes active.
+  No filler replacement or repeated authority search without a new source.
+  Integrator persists report only; no application tests, deployment,
+  credentials, push, worker or occupancy changes.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
