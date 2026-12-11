@@ -3402,6 +3402,27 @@ README-only discovery links, not application merges.
   correction of inventory arithmetic and last-checked-pin wording.
   No fabricated refill, deployment, container contact, test run or push.
 
+## 2026-12-11: L122 delta review integrated locally; H17 unchanged
+
+- L122 reconciles prior L85 coverage, not a new installed replay. Claim
+  backing ADVISORY; coherence, no-closure framing and hygiene/custody SOUND.
+  Findings do not overturn recorded U01–U08 dispositions.
+- N-1: U01 quote describes later U06 inventory, not initial 0/0 state.
+  N-2: U07 quote uses another fence-message variant; zero-wire evidence
+  remains supported. N-3: baseline asset digest has invalid 61-character
+  length; independent blob identity supplies provenance, not that hash.
+  N-4: secret-sink qualification is in U07, not U06. N-5: server citations
+  mix source vintages without version labels. Prior L85 F-1–F-7 stand.
+- Sealed L45c receipt/evidence remain untouched. No register edit, U-case
+  replay, H17 closure or acceptance by inference.
+- Before landing, same reviewer corrected its own new receipt's file-count
+  arithmetic to 13 = 10 JSON + 3 PNG, and distinguished full custody checks
+  through `36b4a339` from subject-untouched history check at `998dce70`.
+  This bounded correction did not reopen or change source evidence.
+- Integrator final scan: three L122 files, zero credential-pattern matches.
+  One lane remains active: requirement-frontier EXPLORE. No unjustified
+  refill; terminal condition not yet declared. Local commit only; no push.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

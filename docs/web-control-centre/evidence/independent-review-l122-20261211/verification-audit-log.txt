@@ -1,0 +1,86 @@
+L122 independent review — verification audit log (read-only: git + file audit; no docker, no network, no test runs)
+Reviewer lane: L122 (VALIDATE), single agent. Orchestrator is sole committer; this lane made no git commits or pushes.
+Repo: H:\nexus-wcc-v01, branch feature/web-control-centre-v01.
+HEAD pinned at review start: fd08cfd4b00d46a4cb173a1bea129dc6a5ee9f82 (2026-12-11 15:02:59 +0100, docs L119 review of L72 receipt).
+HEAD moved DURING review (orchestrator commits, not this lane): 26bf149d (status fold L116/L117/L119 + dispatch L121/L122/L123) and 25a6a158 (docs L118 review). HEAD at review end: 25a6a15822b2b5b9075089ec4dd0c4ac88a37ae3.
+Neither new commit touches the subject paths: git log fd08cfd4..HEAD -- <receipt> <evidence dir> EMPTY. Byte-identity RE-VERIFIED against the new HEAD: git log -- <both paths> = single commit fd7838eb; git diff --name-only fd7838eb..HEAD -- <both paths> EMPTY; git status --porcelain -- <both paths> EMPTY.
+HEAD moved once more at final boundary check: fe9993e5 (docs L123 review), 128a7f7c (docs L120 review), 36b4a339 (docs status: reconcile L118/L120/L123 + lane restart), 998dce70 (docs L121: ND05 fixture integration + status fold) → last checked pin: 998dce70. Subject paths untouched at 36b4a339 (git log 25a6a158..HEAD -- subject paths EMPTY) and at 998dce70 (git log 36b4a339..HEAD -- subject paths EMPTY); full byte-identity (diff/log/status all EMPTY) verified at fd08cfd4, 25a6a158 and 36b4a339. Review artifacts final; no checks beyond 998dce70 claimed.
+Subject: docs/web-control-centre/installed-browser-replay-full-l45c-receipt-20261211.md (landed fd7838eb, 2026-12-11 10:27:05 +0100)
+        + docs/web-control-centre/evidence/installed-browser-replay-full-l45c-20261211/ (13 files: baseline.json, u01-empty-inventory.json, u01-u08-results.json, 3 PNGs).
+
+1. BYTE-IDENTITY landing..HEAD
+   - git log --oneline -- <receipt path>            => exactly one commit: fd7838eb (landing). No later edits.
+   - git log --oneline -- <evidence dir>            => exactly one commit: fd7838eb. No later edits.
+   - git diff --stat fd7838eb..HEAD -- <receipt> <evidence dir> => empty.
+   - git diff --name-only fd7838eb..HEAD -- <receipt> <evidence dir> => empty.
+   - git status --porcelain -- <receipt> <evidence dir> => empty (worktree clean, tracked, unmodified).
+   - fd7838eb..HEAD commit count: 66 at review end (64 at initial pin; +26bf149d, +25a6a158 landed during review; none touching the subject paths).
+   RESULT: byte-identical from landing to HEAD. Receipt text reviewed == text at landing (verified via git show fd7838eb for the two flagged quotations, §3 below).
+
+2. PIN / PROVENANCE CHECKS (git)
+   - Commits exist: f5ddc4f784544bcc1c8a5b7d12d97abb83ac98b2 (dispatch pin, 01:29:28 +0100),
+     3922ed754993b39695fe896718d60801af8dd759 (lane HEAD at first observation, 03:01:21 +0100 == 02:01Z, matches receipt "02:02Z"), e17721d8 — all resolve as commits.
+   - git merge-base --is-ancestor f5ddc4f7 3922ed75 => exit 0 (ancestor claim TRUE).
+   - git ls-tree f5ddc4f7 -- app.js => blob 18d99398096c3eceaa341682afb8be4c6249c63c (matches baseline served/dispatch/lane blob).
+   - git ls-tree 3922ed75 -- app.js => blob 18d99398... (unchanged) ; index.html => blob 45dbe51142714ef4c7c2c0f95f02b9c3e2343326 (matches baseline lane_head_blob_at_observation).
+   - git ls-tree f5ddc4f7 -- index.html => blob 3d53a3a0630b31ee8adf11a8c236267f16034ce4 (matches baseline served_blob). Known-delta claim CONFIRMED: served index.html == dispatch pin != lane HEAD.
+   - git show --stat 3922ed75: index.html + mirror +1 line each; diff adds tabindex="-1" on #main = +14 B (matches receipt). Tests +14 lines. Docs-only intervening commits per baseline list match commit subjects.
+   - app.js unchanged pin..landing..HEAD (git log empty for src and nexus mirror paths) => every app.js line citation in the receipt is valid against the CURRENT file (blob 18d99398 == served blob).
+   - profile_library.py / profile_inventory.py unchanged pin..HEAD => citations valid against current files.
+   - Served-asset hashes re-derived (working tree == landing, git status clean): style.css 2399 B B65DA081...D0892D; tokens.css 1450 B 773E50BD...40386; components.css 7731 B F60BC7F8...8A3C8; nexus-mark.svg 596 B 00CB3151...88C; icons.svg 5114 B 72CCCA08...15A — all 5 match baseline.json exactly (bytes + sha256).
+
+3. FLAGGED QUOTATION CHECKS (receipt vs evidence / source)
+   - U01 row: receipt quotes inventory summary "7 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified" "at that time".
+     u01-results.json (line 9) and u01-empty-inventory.json (line 7) record at U01 time: "0 existing profiles inspected · 0 blocked or missing · 0 account setup required · all connectivity unverified".
+     The "7 existing / 1 account setup" wording appears only in u06-results.json post_state (after synthetic-j import, ~06:49Z).
+     => MISQUOTE/misattribution in the receipt's U01 row. Disposition (Partial; empty-inventory captured; error variant NOT_RUN) unaffected. Finding N-1 (new; not in L85's list).
+   - U07 row: receipt quotes verbatim fence blocker "Previously accepted or unconfirmed targets are fenced. Do not resend."
+     u07-results.json records the observed verbatim as the single-file fence message (app.js:2311): "This target is fenced by a retained accepted or unconfirmed batch result. No file was read or request sent. Use existing library profiles where appropriate, or choose a different unfenced target. Inventory identity alone cannot reconcile an unconfirmed import."
+     The receipt's quoted string matches the BATCH blocker source text (app.js:1870/2040) but there it reads "...Do not resend them." (receipt drops "them"), and it does not appear anywhere in the evidence dir (grep: only in the receipt itself).
+     => Wrong message variant + truncated quote in the receipt's U07 row; substance (3 fence tests, 0 wire exchanges, files retained) fully backed by u07-results.json. Finding N-2 (new; not in L85's list).
+   - U06 attribution drift: the receipt's file table ("u06-results.json | Fresh single-file import contract + secret-sink check") and §4 U06 row attribute the secret-sink check to u06-results.json; the qualification block actually lives in u07-results.json `secret_sink_qualification` (L45-49: password inputs empty, localStorage empty, sessionStorage session key only, dom_results sweep across U02-U06). u06-results.json contains only descriptive "secret-free"/"secrets: none recorded" strings. Evidence exists; wrong file attributed. Finding N-4 (minor; no disposition impact).
+
+4. SOURCE-CITATION CHECKS (read-only)
+   - app.js:2534 (confirm=false returns before api() call) => VERBATIM confirmed at current file (revoke-sessions handler).
+   - app.js:2004-2009 (batchFiles=[] on limit hit) => confirmed. app.js:2072-2089 (valid=false -> uniform unconfirmed rows) => confirmed. app.js:2100-2109 (catch sent && !recorded -> unconfirmed + "Import response lost or unreadable...") => confirmed. app.js:2114-2118 (showImportResult does not move focus) => confirmed. app.js:1851-1857 (retainedImportTargetFenced fold match) => confirmed. app.js:92 (revoke-sessions unhide) => confirmed. app.js:300 (openLibrary) => confirmed. app.js:472 (clearDraft) => confirmed. app.js:1427 (refresh()) => confirmed. app.js:1803 (fenced ledger region) => confirmed. app.js:1993 (batch-files focus) => confirmed. app.js:215/274 (clearLibrarySecrets on view change) => confirmed. app.js:760 (draft.dirty=true) => confirmed ("760-class").
+   - profile_library.py:188 (os.link hard-link no-clobber) => confirmed. :221-222 (expected None -> profile_exists) => confirmed. :353-354 (conflict -> duplicate_existing) => confirmed. :174-175 (unchanged path) => confirmed. :324-325 (encoded_total -> batch_too_large 413) => confirmed.
+   - profile_inventory.py (src/nexus/utilities/) :274-275 (bare auth-user-pass managed rule) => confirmed.
+   - server.py CSP "script-src 'self'" => confirmed at server.py:364 (current == landing version).
+   - server.py:432 (zeroes login_failures on success) and server.py:38 (SESSION_SECONDS = 8 h): CONFIRMED against the dispatch-pin/lane-HEAD-era server.py (pin L432 = "manager.login_failures = 0" in the token-success path; pin L38 = SESSION_SECONDS = 8*60*60). NOTE: server.py changed after the lane's source reading (commit 14792366, 05:07Z, ND-08 /status route): in the current/landing version the success-branch zeroing sits at L445/L457 and SESSION_SECONDS at L39. The receipt's server.py line citations are therefore ERA-RELATIVE (valid at pin/lane-HEAD era, not simultaneously at current HEAD). All cited LOGIC exists in the current source (verified L435-464: token-success branch zeroes counter at L457). Finding N-5 (advisory, citation drift; no substance impact).
+   - u02 probe C citation "server.py:683-685" (client_max_size=MAX_BATCH_REQUEST -> batch_too_large before prepare): at pin-era the gate sits at L658-660; at the current/landing version it sits exactly at L683-685 (L683 _json(request.clone(client_max_size=MAX_BATCH_REQUEST)), L684 except HTTPRequestEntityTooLarge, L685 rejected("batch_too_large", 413)). So this citation matches the post-14792366 version. Combined with the 432/38 citations (pin-era), the receipt cites two different server.py vintages without noting the version. Substance fully supported. Folded into N-5.
+
+5. CREDENTIAL / HYGIENE SCAN (receipt + all 13 evidence files, incl. PNG binaries)
+   - Keyword sweep (password|token|secret|csrf|session|cookie|credential|bearer): every hit is descriptive ("none recorded", "<REBOOTED by design" wording in baseline, field names like password_inputs_empty / session_ttl, method descriptions). ZERO credential literals.
+   - Hex-run census: 40-char runs = git commit/blob SHAs (8 in baseline.json + 2 receipt-adjacent SHAs; all match real git objects); 64-char runs = SHA-256 digests (baseline asset hashes + u05/u06/u08 readback digests) — all valid length; 62-char runs (u02-results.json:41, u03-results.json:18, x2 each) = known L85 F-2 transcription error (62 chars, true 64-char digest carried in u05/u06/u08); 61-char run (baseline.json:27, working-tree app.js sha256) = NEW finding N-3: invalid SHA-256 length.
+     N-3 detail: recorded 61-char value vs recomputed true digest of src/nexus/management/static/app.js (file unchanged landing..HEAD, working tree clean): recorded drops 3 chars ("9E5") from the true 64-char digest; prefix/suffix identical => same digest, 3-char transcription loss. Disposition impact none (blob identity 18d99398 independently verified via git ls-tree; the 64-char served/working-tree claim is corroborated by the app.js blob match).
+   - PNG binary sweep (ASCII strings >=8 chars, credential keywords): 0 suspicious strings across u08-320.png, u08-1440.png, u08-1440-results.png.
+   - Receipt itself swept: keyword sweep — all hits descriptive ("<REDACTED>" for the bootstrap password, "CSRF values never reproduced", "secret-sink check", "none recorded"-class statements); hex runs — exactly two, both 40-char git commit SHAs (f5ddc4f7..., 3922ed75...), both resolve to real commits (git cat-file -t = commit). No credential literals in the receipt.
+   - Receipt sha256 at review: see artifact-inventory-sha256.txt (this dir, last line). Evidence-file sha256s: same file.
+   RESULT: hygiene CLEAN except the two digest-length transcription defects (N-3 new; F-2 carried) — no credential exposure.
+
+6. TIMESTAMP ANCHOR CROSS-CHECK (§5 of receipt vs result files)
+   All 9 anchors match to the second: probe dirs 04:31:08Z (u02); synthetic-a/b 04:56:56Z (u02); synthetic-c 05:12:45Z (u03); synthetic-d/e 05:44:39Z (u04); synthetic-g 06:14:53Z (u05); synthetic-j 06:49:15Z (u06); synthetic-k 08:31:32Z (u08); synthetic-l 08:38:13Z (u08). baseline written_utc 02:26:12Z flagged host-clock/unverified in receipt §5 and in baseline-adjacent result files (u01 executed_utc cites it as unverified anchor). All executed_utc windows marked approximate with bounding anchors. CONFIRMED.
+
+7. FINAL-STATE CONSISTENCY (§4 receipt vs evidence)
+   - 9 published profiles (synthetic-a,-b,-c,-d,-e,-g,-j,-k,-l): u02 (a,b) + u03 (c) + u04 V1 (d,e, real write) + u05 (g, Attempt 6) + u06 (j) + u08 (k,l) = 9; synthetic-f/h/i NOT created (u04 V2/V3 zero-wire). CONSISTENT.
+   - 8 batch attempts: U02=1, U03=2, V1=3, V2=4, V3=5, U05=6 (u05 "attempt": 6), U08-320=7 (inferred, labeled), U08-1440=8 (u08 "Attempt 8 (confirmed by section title)"). CONSISTENT.
+   - 3 empty probe dirs (probe-exact1, probe-exact2-0, probe-exact2-1, 0700): u02 side_effect_observation. CONSISTENT.
+   - Lane-end summary "9 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified": u08-results.json phase_b summary_line. CONSISTENT.
+   - Inventory-count progression across files: 0 (u01) -> 2 (u02) -> 3 (u03) -> 5 (u05 refresh) -> 6 (u05 Attempt 6) -> 7 (u06) -> 8 (u08 320) -> 9 (u08 1440). Monotone and consistent. (The receipt's U01 row quoting "7" contradicts this progression at U01 time — N-1.)
+
+8. REGISTER / STATUS COHERENCE (read-only)
+   - UX-ACCEPTANCE-REGISTER-v1.json L03: disposition "hold"; execution_history records "U01-U08 are installed-app/browser cases NOT_REPLAYABLE_AT_HEAD without an authorized running target" and HOLD pending requalification against current HEAD UI bytes. Receipt does not touch the register and does not claim to discharge that pending item (its replay ran on dispatch-pin-era bytes; index.html != HEAD — disclosed §2/§6 item 9). NO TENSION.
+   - Register H01/H02/Q01/Q02/Q03 fields: not_run — untouched by the receipt. NO TENSION.
+   - CURRENT-STATUS.md H17 entries: 1619-1625 (owner re-scope: H17 running target exists; L45 dispatch), 1774 (L45: register L03 HOLD unchanged, no H17 closure claim), 2441-2452 (L45c landing fold: U02-U08 executed with stated limits, U01 partial, U04 simulation, tabindex delta, timestamps, budget 0 inference-class, no register closure, container left running, session expiry ~09:30Z) — every element matches the receipt. 2632 (L85 review: disposition effect none on L03/H17). CONSISTENT.
+   - CURRENT-STATUS H10 (1617: partial — H01/H02/Q01/Q02 local, Q03 human-owner) and H7 (3253: PENDING AUTHORIZATION): receipt makes no H10/H7 claims; no conflict with the pending blocker-report reframe feeds.
+   - "Not re-runnable at HEAD" position: coherent — the receipt was executable only because an authorized running target existed during the lane; the injected session expired ~09:30Z with no recovery path authorized (receipt §1), and the served UI bytes were dispatch-pin-era, not HEAD. The receipt claims nothing beyond observed outcomes. NO TENSION.
+
+9. NO-CLOSURE CHECK (receipt text)
+   - §4 header: "No register closure is claimed; L03/H17 stand as the register says." §9: no closure of any register item; no skip-link claim; no real wire-loss/VPN/runtime claims; no full-AX qualification; no Boundary-17 full coverage; no method certification or human acceptance by inference; single-agent observations only.
+   - Disposition vocabulary is observation-level (OBSERVED_PASS / Executed / Partial / NOT_RUN / "recorded as-is" / "not qualified as pass or defect"). No PASS_SCOPED, no closure, no acceptance-by-inference language. u07 secret-sink verdict: "qualification retained as carried, not newly closed". PASS.
+
+10. BOUNDARY CONFIRMATION
+   - This lane's writes: docs/web-control-centre/independent-review-l122-receipt-20261211.md + docs/web-control-centre/evidence/independent-review-l122-20261211/ (this dir; files: verification-audit-log.txt, artifact-inventory-sha256.txt). Nothing else touched.
+   - Other-lane worktree state at review end (NOT created, modified or removed by this lane): untracked independent-review-l120-20261211/ + independent-review-l120-receipt-20261211.md; untracked independent-review-l123-20261211/ + independent-review-l123-receipt-20261211.md; modified docs/web-control-centre/CURRENT-STATUS.md (intervening orchestrator/other-lane work). The previously-untracked L117/L118 review artifacts were committed by the orchestrator during the review (a27df84f, 25a6a158) — not by this lane.
+   - No source/test/doc edits; no CURRENT-STATUS/ledger/register edits; no worktrees; no git commits/pushes; no container operations; no network access; no test runs. nexus-preview on 8765 untouched (verified only by NOT touching it — no docker/network calls made).
+   - Credential literals: none written by this lane (no session/CSRF/token/password values exist in any reviewed artifact; nothing to redact).
