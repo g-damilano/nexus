@@ -2504,6 +2504,44 @@ README-only discovery links, not application merges.
   still sequenced behind L73's `--no-cache` verdict (H14 row); the H12 row can
   now cite the L81 new floor.
 
+## 2026-12-11: L73 landed at `e582fcb7` — `--no-cache` cause established; L86 dispatched
+
+- **L73 landed at `e582fcb7`** — no-cache WORKDIR cause + independent
+  recomputation, verdict **DIFFERENCES RECORDED** (cause established at source
+  level). BuildKit v0.35.1 (Docker Desktop 29.10.1) applies `llb.IgnoreCache`
+  only to RUN and COPY/ADD ops (`convert.go:1500`, `convert_copy.go:334`); the
+  WORKDIR op is an `llb.Mkdir` that never receives it (`convert.go:1597-1654`),
+  so it matches a cache record when the parent digest is stable — explains L68's
+  "two WORKDIRs behaved differently" (the second WORKDIR's parent chain includes
+  forced re-runs; `edge.go:641-650` blocks key exposure through those deps).
+  Consistent with docker/buildx#2387, moby/buildkit#5644. The recomputation was
+  VALID (zero cached content steps — stricter isolation than L68): manifest/config/
+  wheel digests all differ from L65 AND L68, attributed to (1) per-build config
+  `Created` timestamp, (2) pip not preserving wheel zip timestamps (controlled
+  double-build probe: only 5 generated dist-info entries differ; site-packages
+  mtimes = install wall-clock), (3) first/last rootfs layers match L65 EXACTLY —
+  divergence sits only in timestamp-carrying middle layers. Conclusion: fresh
+  `--no-cache` rebuild is **NOT digest-stable** on this toolchain (no
+  SOURCE_DATE_EPOCH). Cleanup verified: only `l73-nc` removed, zero residue,
+  protected images intact, preview Up/`/health` 200.
+- **H14/L65 disposition (orchestrator):** L65's `--no-cache` gap is now
+  ANSWERED-AS-DIFFERENCES (L68 invalidated → L73 valid recomputation): the
+  platform-level PASS (L65, manifest+config identical across two worktree
+  builds at `14792366`) stands; the fresh-rebuild digest-stability question is
+  recorded NEGATIVE for this toolchain. **H14 stays OPEN** — remaining:
+  SOURCE_DATE_EPOCH stabilization (→ L86 in flight), cross-host reproducibility
+  (single host — permanently limited), middle-layer cross-build comparison
+  (L65/L68 images gone — retroactively impossible, recorded as permanent gap),
+  formal qualification record (after L86). No closure by inference.
+- **L86 dispatched (VALIDATE):** bounded SOURCE_DATE_EPOCH stabilization probe —
+  two isolated `--no-cache` builds with a fixed epoch ~10s apart via a
+  disclosed Dockerfile copy (repo Dockerfile untouched), comparing digests vs
+  each other and vs L73's recorded values; answers whether the pip/PEP-517 path
+  honors the epoch. Non-overlapping with L82/L83/L84/L85.
+- **Lane count: 5 confirmed** (L82, L83, L84, L85, L86). Blocker-report reframe:
+  H12 row now cites L81's new floor (7/4008/8/4 @ `195ef60d`); H14 row cites L73;
+  final wording waits on L86; frontier section waits on L84.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
