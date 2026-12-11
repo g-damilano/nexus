@@ -1,0 +1,36 @@
+L123 independent review — hygiene / credential scan (read-only)
+
+Scanned: receipt docs/web-control-centre/server-install-contract-receipt-20261210.md
+(all 119 lines) and all 4 evidence files under
+docs/web-control-centre/evidence/server-install-contract-20261210/.
+
+Patterns: high-entropy runs [A-Za-z0-9+/]{40,}, -----BEGIN, AKIA*, ghp_*, sk-*,
+password/secret/token/api-key keyword scan.
+
+Receipt hits (8 runs of >=40 chars), ALL classified as git object identifiers —
+known false-positive class, legitimate, not echoed as secrets:
+  - 2 commit SHAs (dispatch-start HEAD, lane-end HEAD) — both verified to exist
+    as real commits and ancestors of review HEAD.
+  - 6 git blob SHAs in the deliverables hash table — all 6 re-derived via
+    git hash-object and MATCHED the table exactly.
+No other high-entropy content. No credential literals, keys, private keys or
+bootstrap token VALUES anywhere in receipt or evidence (the bootstrap-token
+string in findings.json is a file PATH reference and a 15-minute-expiry message
+quote from the status helper source, not a token value).
+
+Evidence-dir hits: 3 keyword matches ("passwd", "token") — all are quoted
+install-script/helper lines (getent passwd guard; bootstrap-token path message).
+No high-entropy runs at all in the evidence directory.
+
+Verdict: hygiene CLEAN. No credential material reproduced; no uncategorized
+high-entropy strings; all hash-like content accounted for as verified git SHAs.
+
+Boundary confirmation (L123 writes):
+  Created: docs/web-control-centre/independent-review-l123-receipt-20261211.md
+  Created: docs/web-control-centre/evidence/independent-review-l123-20261211/
+           (head-pin-and-custody.txt, claim-backing-verification.txt,
+            hygiene-scan.txt)
+  Nothing else touched. Pre-existing untracked L118 artifacts and modified
+  CURRENT-STATUS.md in the working tree were NOT touched by this lane.
+  No commits, pushes, register edits, test runs, docker, network or container
+  contact performed. nexus-preview untouched.

@@ -1,0 +1,77 @@
+L123 independent review — claim-backing verification against cited evidence and HEAD source (read-only)
+
+Evidence files enumerated (exactly 4, all cited in receipt):
+  findings.json (3791 B), green-oracle.txt (1567 B), green-siblings.txt (5808 B), red-module-missing.txt (2426 B)
+
+Q1 claim-by-claim:
+
+[Scope] "pure static checker cross-checking scripts/server-install-v1 against
+ service-contract.json and scripts/package_linux_server.py; static/text only"
+  VERIFIED: checker imports limited to json, re, pathlib.Path (+ __future__ annotations);
+  banned-substring grep (subprocess|os.system|os.posix_spawn|socket|requests|urllib, case-sensitive)
+  returns ZERO matches at HEAD. Target files exist: scripts/server-install-v1/{preinst,postinst,
+  prerm,postrm,nexus-server-status,.gitattributes}, src/nexus/management/service_assets/ (6 files),
+  scripts/package_linux_server.py.
+
+[Oracle discipline / RED] red-module-missing.txt shows: ModuleNotFoundError for
+  scripts.management_server_install_contract_check, Exit code 2, guard line
+  "Packaged imports: <repo>/src/nexus; offline guard active" present, "Offline guard blocked events: []".
+  VERIFIED against the evidence file. Checker size claim 31516 bytes matches current file.
+
+[GREEN oracle] green-oracle.txt: "8 passed in 0.07s", exit 0, guard line present.
+  VERIFIED. Cross-check: tests/test_management_server_install_contract_check.py contains
+  exactly 8 top-level def test_* functions at HEAD. MATCH.
+
+[Sibling replay table] green-siblings.txt contains 4 command blocks:
+  test_linux_server_package.py       28 passed, exit 0  MATCH receipt row
+  test_management_packaging.py        3 passed, exit 0  MATCH receipt row
+  test_service_packaging_review.py    7 passed, exit 0  MATCH receipt row
+  test_service_packaging.py          30 passed, exit 0  MATCH receipt row
+  Guard line present in all 4 blocks; blocked events [] in all 4.
+  "Total sibling population: 68 tests" = 28+3+7+30 = 68. MATCH (68 excludes the 8 oracle tests;
+  receipt wording "sibling population" is precise).
+
+[Direct checker run / findings] "exit 0; all 11 named checks satisfied; findings dumped with cited needles"
+  VERIFIED statically: findings.json contains exactly 11 entries, all status "satisfied",
+  each with evidence needles. Checker source defines exactly the 11 check names
+  (lines 32-42): identity-and-home, unit-permissions, probe-cross-reference, helper-default-off,
+  packaging-layout, first-install-only, preservation-on-removal, idempotence-safe-commands,
+  status-helper-consistency, mirror-equality, contract-declaration. 1:1 with findings.json.
+  (Re-run not performed — L123 boundary forbids test execution; static needle verification below.)
+
+[Findings needles spot-checked against HEAD source files] — ALL MATCH:
+  identity-and-home:    preinst "if getent passwd nexus-management >/dev/null || getent group ..." PRESENT
+  unit-permissions:     nexus-management.service UMask=0077, StateDirectoryMode=0700 PRESENT;
+                        nexus-probe.socket SocketMode=0660, SocketGroup=nexus-management PRESENT
+  probe-cross-reference: unit declares Sockets=/Service= wiring (checker-verified vocabulary); PRESENT
+  helper-default-off:   service-contract.json default_helper_enabled:false PRESENT;
+                        probe-policy.disabled.json {"version":1,"enabled":false} PRESENT
+  packaging-layout:     package_linux_server.py builder keys "usr/lib/sysusers.d/nexus.conf":
+                        (rendered["nexus.sysusers"], 0o644) and "usr/lib/systemd/system/
+                        nexus-management.service" PRESENT; postinst systemd-sysusers call PRESENT;
+                        helper PORT = 8765  # @MANAGEMENT_PORT@ PRESENT
+  first-install-only:   root gate/platform gate/refusal strings — checker vocabulary, needles consistent
+  preservation-on-removal: prerm "env -i PATH=... systemctl stop nexus-management.service" and
+                        "systemctl disable ..." PRESENT; postrm daemon-reload PRESENT
+  idempotence-safe-commands: postinst pip "--isolated ... --no-index --no-deps --ignore-installed"
+                        PRESENT; postinst "systemctl enable --now nexus-management.service" PRESENT
+  status-helper-consistency: nexus-server-status UNIT = "nexus-management.service" PRESENT;
+                        bootstrap-token 15-minute message PRESENT
+  mirror-equality:      independently re-verified 6/6 byte-identical at HEAD (see custody file)
+  contract-declaration: service-contract.json = {"version":1,"protocol_version":1,"custody_schema":1,
+                        "activation_name":"nexus-probe","default_helper_enabled":false} PRESENT
+
+[Gate/limits claims]
+  "ND-06 live gate stays HOLD" — receipt claims NO gate closure; landing commit message likewise
+  says "ND-06 stays HOLD". CONSISTENT (no closure-by-inference anywhere in receipt).
+  "linux_server_package_replay.py NOT run, recorded as not-run" — recorded honestly, not claimed as pass.
+  "HEAD moved twice by orchestrator" — chain a494->d354->aa88 verified (custody file).
+
+Unsupported claims found: NONE.
+
+Q2 source-verification / drift classification:
+  Check-target files (service_assets, scripts/server-install-v1, package_linux_server.py) are
+  byte-unchanged a6009c08..HEAD, so every receipt finding remains valid at review HEAD.
+  Post-landing evolution (NOT contradiction, outside contract-check targets):
+  src/nexus/management/{provider_settings_integration.py, server.py, status_projection.py,
+  static/index.html} + nexus/management mirror — management-server work landed after the receipt.

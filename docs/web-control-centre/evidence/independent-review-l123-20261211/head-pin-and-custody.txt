@@ -1,0 +1,49 @@
+L123 independent review — HEAD pin and custody verification (read-only git/file audit, 2026-12-11)
+
+HEAD pinned at review start:
+  a27df84f48e848d8d344661fd0c685cf7279f913  (2026-12-11, docs(L117) receipt review commit)
+  branch: feature/web-control-centre-v01 (tracks origin/feature/web-control-centre-v01)
+
+Subject receipt:
+  docs/web-control-centre/server-install-contract-receipt-20261210.md (lane BUILD L33, slice S3)
+  Evidence dir: docs/web-control-centre/evidence/server-install-contract-20261210/ (4 files, enumerated)
+
+Landing commit (all 7 subject files entered history in exactly one commit):
+  a6009c086392bbf070fa488aa1a401670e03e634  Thu Dec 10 06:31:31 2026 +0100
+  "L33 (S3): server-install contract check - static checker, frozen 8-test oracle,
+   68 sibling passes; ND-06 stays HOLD"  (+1200 insertions, 7 files)
+
+Blob-hash verification (git hash-object at working tree HEAD state vs receipt table):
+  scripts/management_server_install_contract_check.py       1eded156519008a59104cccbccd0611698e6704d  MATCH
+  tests/test_management_server_install_contract_check.py    ac8198a6576ddc787c02f73049a6755eae443ef5  MATCH
+  evidence/.../red-module-missing.txt                       74091c7b0da87c00d5de0f43014a2db7975a03ef  MATCH
+  evidence/.../green-oracle.txt                             ecb4ba4701c7d6bc524fe851127b761eab515386  MATCH
+  evidence/.../green-siblings.txt                           6f0ac6636ecf40a9423745c352a1924a1ab54677  MATCH
+  evidence/.../findings.json                                c24e9379a76871af849137bf410f2d07e2281d61  MATCH
+
+Byte-identity landing..HEAD:
+  git diff --stat a6009c08..HEAD -- <receipt> <checker> <oracle test> <evidence dir>: EMPTY (no drift).
+  git log --oneline -- <each path>: single commit a6009c08 only.
+
+Receipt checker-file size claim (31516 bytes pre-capture): current file length 31516 bytes. MATCH.
+
+HEAD chain claims in receipt (verified as real commits, all ancestors of review HEAD):
+  a494b45a095311da43a0ceb10cfe382619660db2  dispatch start   ancestor=yes
+  d354dfe7...                                mid-lane         ancestor=yes (a494->d354: yes)
+  aa88638a65f88c79385805b81e95ee7a7b7986fa  lane end (receipt's "current HEAD")  ancestor=yes (d354->aa88: yes; 8 commits a494..aa88)
+  a6009c08...                                landing (aa88 -> a600: yes)
+  Chain ordering is fully consistent with the receipt's narrative.
+
+Check-target drift scan a6009c08..HEAD:
+  scripts/server-install-v1/          : unchanged
+  scripts/package_linux_server.py     : unchanged
+  src/nexus/management/service_assets/: unchanged
+  nexus/management/service_assets/    : unchanged
+  Changed since landing (post-landing evolution, outside contract-check target set):
+    src/nexus/management/{provider_settings_integration.py (+164, new), server.py (+28/-4),
+                          status_projection.py (+242, new), static/index.html (+3/-1)}
+    nexus/management/{same four files} (mirror)
+
+Mirror equality re-verified independently at HEAD:
+  6/6 service assets byte-identical src/nexus/management/service_assets vs nexus/management/service_assets
+  (git hash-object pairwise; Compare-Object empty; 6 names each side).
