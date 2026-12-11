@@ -2090,6 +2090,31 @@ README-only discovery links, not application merges.
   sequenced behind the L45c outcome. Preview `/health` re-checked at fold
   time: **200** `{"management": "available"}`.
 
+## 2026-12-11: L65 landed at `5cea65a2`; L68 dispatched — lane count 5 + L45c evidence phase
+
+- **L65 landed at `5cea65a2`** — image build reproducibility + provenance
+  binding at pin `14792366`: two independent worktree builds, same recipe.
+  **Platform manifest `15b4c824…` + config `29c42e9d…` + 10 rootFS layers
+  identical (PASS observed)**; manifest-list (= image id) differs solely via
+  the per-build attestation manifest (BuildKit provenance; field-level
+  attestation diff NOT_RUN — local never-pushed tags refuse manifest
+  inspect). Honest caveat preserved: r2 was fully cached, so platform
+  identity is cache-reuse of r1's content-addressed layers, not independent
+  recomputation — **`--no-cache` recomputation recorded NOT_RUN and now
+  dispatched as L68**. Provenance bound to commit + Dockerfile blob hashes +
+  pinned base `python:3.12.10-slim-bookworm@sha256:fd95fa22…`, zero build
+  args, local-daemon-only. Cleanup verified (both worktrees + both tags
+  removed; `l60-v2`/`development` untouched; preview Up, /health 200).
+  Non-claims: **no H14 closure** — local platform reproducibility does not
+  qualify the `c5796335857b` chain; register untouched.
+- **L68 dispatched (VALIDATE):** the `--no-cache` recomputation slice —
+  build at a pinned worktree with cache disabled, require zero CACHED build
+  steps, compare platform/config/layer digests against L65's recorded
+  values, own-tag-only cleanup. Disjoint from all in-flight lanes.
+- **Lane count: 5 confirmed** (L63, L64, L66, L67, L68) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
