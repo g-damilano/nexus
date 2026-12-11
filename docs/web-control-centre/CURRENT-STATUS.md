@@ -3792,6 +3792,29 @@ README-only discovery links, not application merges.
   declared blocked by PIA/live rights and not started as an unused ZIP helper.
   No operational action, push or terminal declaration.
 
+## 2026-12-11: independent completion acceptance STOP — PDC05
+
+- Exact candidate `ee762047`:143 collected,142 passed/1 failed,
+  native exit1/12.72s/guard[]. All34 captured hashes unchanged; production
+  mirrors match. Independent acceptance WITHHELD; passing cases cannot
+  compensate for critical PDC-05.
+- Failed retained node:
+  `test_cleanup_hold_arising_during_final_mapping_prevents_commit`.
+  Second trusted inventory call sets cleanup hold; final guard omits it and
+  invokes canonical save. Save count observed `[True]`, required empty.
+  Subsequent preservation/can_complete assertions NOT_RUN after failure.
+- This is a declared synthetic internal-transition counterexample, not a
+  demonstrated event-loop exploit, live incident or arbitrary HTTP injection.
+  Source contract explicitly requires final cleanup/authority revalidation.
+- Same BUILD session tasked with originating guard correction and discriminating
+  regression; source/test/correction receipt only, no weakened validator oracle.
+  Original fail and producer's earlier120/3 failure remain preserved.
+  Independent replay will follow a new exact commit; no unchanged retries.
+- PDC08/10/12 remain partial caller-key/UI/live-proof scopes. Backend UI503
+  gate is observed, not rendered delivery or compensation for PDC05.
+  Ten validator files integrator-scanned: zero credential-pattern matches.
+  One repair line active; validator gated. No push or product gate closure.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

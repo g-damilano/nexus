@@ -199,3 +199,200 @@ PDC-01–12 source review and affected independent replay; UI enabling and
 installed/rendered evidence retain their separate gates.
 
 Evidence: [immutable baseline manifest](evidence/provider-durable-completion-validation-20261211/contract-inputs.json).
+
+## Phase 2 — exact-candidate independent execution: critical FAIL
+
+Candidate `ee7620470e84c1835d2ca5e49f79f07eb1880f0b`, explicitly supplied by the
+integrator. Initial HEAD matched and worktree was clean. **Acceptance stopped:
+PDC-05 FAIL** on a held-out late cleanup-hold counterexample. No source fix,
+test-oracle relaxation or test retry was performed. The passed cases below are
+retained scoped evidence, not compensation for the critical failure.
+
+### Candidate custody, side effects and carried closure
+
+Read committed baseline-to-candidate library/setup/server diff and the current
+tests/producer receipt. The working source/test/harness tree matched the candidate
+before and after execution (`git diff --exit-code <candidate> -- src/nexus nexus
+tests scripts pyproject.toml`, native exit0 both). All34 captured source,
+dependency, consumer and test/evaluator SHA256 values matched before/after:
+[before](evidence/provider-durable-completion-validation-20261211/candidate-hashes-before.json),
+[after](evidence/provider-durable-completion-validation-20261211/candidate-hashes-after.json).
+
+Changed mirrors match both committed blobs and raw bytes:
+
+| Pair | Git blob, both copies | Raw SHA256, both copies |
+| --- | --- | --- |
+| `providers/library.py` | `5cb06fa7ce27606e67e7719083f914204fc15e7e` | `7cc1d04a0f6b4c971677b40dc36862cdefe4edbf904c6a0e22b652320828e505` |
+| `management/provider_setup.py` | `d9ec7a50045f1a0afa7a2fd28f0a8e7d887b31f0` | `8ad59c355965b4a2dd14c1912a80831cbe80ba3dea70987d182ac4716f58274f` |
+| `management/server.py` | `57afe9c9d6b0de24d8034b1f757b48472e91a7e5` | `18ebc924cf693e3ce65d48bb4ac203adb086ccb63294cd42db2f4d1a2a216a79` |
+
+Unchanged account/configuration/runtime credential helpers, safe harness and
+account/account-review tests match `847f5232` by immutable diff (exit0).
+AccountStore remains SHA256 `145bc29f...`; ConfigurationStore `0b776eb6...`.
+Their previous174-case evidence is **carried**, not freshly replayed or credited
+as completion coverage. No broad PAB-internals or full-suite repetition.
+
+Side-effect review: library cases generate owned certificates/CRLs/profiles,
+archives and output files in isolated temporary storage; they read the shipped
+empty catalogue but no provider source or installation. Setup/HTTP cases generate
+synthetic state and use mocked in-process aiohttp request dispatch. Durable cases
+create schema-valid owned collections and already-imported synthetic profile
+copies, inject typed synthetic verification, and exercise real AccountStore
+transactions. Held-out controls use those same fixtures and actual protected
+handler/store; monkeypatches model named failure/state transitions, not a parallel
+credential authority. No real credentials/key/state, application sockets, VPN,
+network, subprocess, Docker or installed/browser actions were used.
+
+Fresh supported environment: Windows AMD64, CPython3.12.10 at
+`J:\GitHub\nexus\.venv\Scripts\python.exe`; pytest9.2.0, pytest-asyncio1.5.0,
+cryptography51.0.0, aiohttp3.14.5. Existing safe harness freshly reported packaged
+`src/nexus` imports and enforced its collection import checks. Guard self-check
+native exit0; existing Windows stdlib asyncio-internal socketpair exception only.
+No guard changes or bypasses. The audit guard is not an OS sandbox.
+
+### Fresh exact replay and node population
+
+```powershell
+& 'J:\GitHub\nexus\.venv\Scripts\python.exe' -B -P scripts/safe_pytest.py --check-guard
+& 'J:\GitHub\nexus\.venv\Scripts\python.exe' -B -P scripts/safe_pytest.py -q -vv --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py
+```
+
+**143 collected:142 PASS /1 FAIL /12.72s /native exit1 /guard[]**.
+No skips, xfails or deselections. Existing pytest-asyncio loop-scope deprecation
+retained; PowerShell formats native stderr as `NativeCommandError`, but the
+captured pytest result/native exit1 is the actual product-test failure.
+
+| Exact file population | PASS | FAIL |
+| --- | ---: | ---: |
+| `tests/test_provider_library.py` | 55 | 0 |
+| `tests/test_provider_setup.py` | 32 | 0 |
+| `tests/test_provider_setup_http_integration.py` | 6 | 0 |
+| `tests/test_provider_durable_completion.py` | 40 | 0 |
+| Evidence-local `test_independent_pdc.py` | 9 | 1 |
+
+The10 held-out cases test consumed uncertainty/retry after real commit, actual
+AccountStore final readback failure and response serialization failure (3);
+ambiguity/region changes at the **second** mapping snapshot (3);
+authorization/proof/draft changes there (3); late cleanup hold there (1 FAIL).
+No extra framework, collection-only rerun or repeated test family was introduced.
+
+Evidence:
+[raw full node/result capture](evidence/provider-durable-completion-validation-20261211/exact-candidate-replay-1.txt),
+[guard](evidence/provider-durable-completion-validation-20261211/guard-preflight.txt),
+[exact node/result derivative](evidence/provider-durable-completion-validation-20261211/node-results-exact.json),
+[held-out controls](evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py).
+All generated PowerShell `Tee-Object` captures/manifests retain UTF-16LE BOM;
+read with `encoding="utf-16"`. Authored JSON/Python/receipt use UTF-8.
+Raw capture bytes/whitespace were not rewritten.
+
+One **observation-only derivative correction**: initial `node-results.json`
+replaced backslashes across whole nodeids, corrupting literal `\n`/ZIP fixture
+escapes. It is retained as superseded, not exact node authority.
+`node-results-exact.json` normalizes the path before `::` only, preserving the
+captured test/parameter suffix;143 nodes and a literal fixture escape were checked.
+This did not change any test, source, raw capture, population or outcome and
+required no application/test replay.
+
+### PDC-05 reproduction and earliest cause
+
+Failed node:
+`test_independent_pdc.py::test_cleanup_hold_arising_during_final_mapping_prevents_commit`.
+
+Minimal sequence implemented in that retained test:
+
+1. Use the real synthetic collection, protected credentials/sample requests and
+   typed verifier to obtain a current completion revision.
+2. Wrap trusted `Management.provider_inventory`, returning its real fresh records
+   unchanged but setting `setup._cleanup_hold = True` during its second invocation.
+   This models the separately critical hold changing during final mapping.
+3. Wrap `AccountStore.save` only to count invocations, delegating to its real save.
+   Send the real protected Continue request.
+4. Required: no save while cleanup is uncertain. Observed assertions reached:
+   handler status200, two inventory calls, cleanup hold true; save counter
+   **`[True]`**, not required `[]`. Test failed at line199.
+
+Source cause: `src/nexus/management/provider_setup.py:341–346` checks cleanup/
+setup/inflight/phase authority before a second full-library/inventory pass.
+After that pass, lines363–366 recheck row identity, raw binding, cancellation,
+authorization and proof deadline, **but omit cleanup hold**, then lines372–375
+invoke canonical save. That final guard is not equivalent to the earlier guard.
+Related late phase/provider-hold/inflight transitions were not executed and are
+not independently reported as failures.
+
+This is a **synthetic state-transition contract counterexample at a trusted
+internal seam**, not a demonstrated normal event-loop race, untrusted HTTP
+injection, live exploit or deployed incident. Completion is synchronous after
+the lock; ordinary asynchronous interleaving at that exact point has not been
+demonstrated. The frozen PDC-05 explicitly required late mapping revalidation
+of cleanup/setup/cancel holds; no reachability assumption is substituted for it.
+The source omission and observed forbidden save invocation are real for this
+declared test contract.
+
+Scope reached in the failed case is precise: the byte-preservation and final
+`can_complete` assertions **after** the failed save-count assertion were NOT_RUN.
+Do not claim independently captured post-failure durable bytes, success phase,
+rollback, restart or cleanup assertions for this case. Other positive/uncertain
+cases separately measured their own commit/reconciliation bytes. No further
+execution was made after diagnosis. Route the reproduction to BUILD/integrator;
+reviewer made no fixes.
+
+### Per-oracle actual disposition
+
+| ID | Observed result / remaining limitation |
+| --- | --- |
+| PDC-01 | **PASS_SCOPED**: real descriptor raw digest differs explicitly from canonical JSON; detached mutation, index mismatch and raw-only rewrite with updated index refuse old proof; actual saved digest matches raw bytes. |
+| PDC-02 | **PASS_SCOPED**: all collection bytes/static/hash identities checked; non-sample failures, wrong/missing/blocked/linked/library content and stale imported mapping refuse; extra profile not enrolled. Held-out final-snapshot case alias, duplicate and wrong region refuse before save. Privileged filesystem races remain outside atomicity guarantees. |
+| PDC-03 | **PASS_SCOPED**:1/2/128 exact positive boundaries,129 whole refusal/no save, schema-level empty/duplicate manifest refusal, explicit foreign ownership atomic refusal. No subset/chunk/namespace widening. |
+| PDC-04 | **PASS_SCOPED**: actual one save receives staged original whole-document revision; mutations during lock wait/initial mapping refuse without refreshing it. Unchanged account CAS internals carried. |
+| PDC-05 | **FAIL**: late cleanup hold does not prevent save after second mapping. Other queued cancellation/logout/task/transport/revocation/time/config/raw/profile tests and held-out final auth/proof/draft tests pass, but do not compensate. |
+| PDC-06 | **PASS_SCOPED positive consumed flow**: actual protected handler/canonical store saves once and reopens credentials/bindings for1/2/128, excludes extra endpoints; stale/current consumed requests do not repeat save. No acceptance of the whole precommit fence because PDC-05 failed. |
+| PDC-07 | **PASS_SCOPED**: real queued cancellation/logout/task refusal and late verifier fencing; postcommit HTTP cancel/owner cancellation/cleared drafts preserve separately measured durable bytes. No real wire disconnect or scheduler-precise mid-replacement experiment. |
+| PDC-08 | **PARTIAL**: mapping/ownership refusal and consumed encryption/replace failures preserve measured bytes/key; other internal account key/rollback controls carried unchanged. Missing/wrong-key through the new completion caller was not separately executed, so no full new-caller key-failure claim. |
+| PDC-09 | **PASS_SCOPED in-process**: postcommit save-return/projection/auth-delivery failures plus held-out real AccountStore final-readback and response-serialization failures become consumed/unconfirmed; one write, cleared secrets, no retry after cancel/other-owner attempt, and persisted GET/reconstructed snapshot independent of drafts. Actual network response loss/power failure NOT_RUN. |
+| PDC-10 | **PARTIAL**: backend draft/proof clearing and safe projections/errors observed for tested success/refusal/expiry/cancel/uncertainty; no raw secret/key/ciphertext/error reflection. DOM/expiry/dialog/render observations NOT_RUN; durable app intentionally refuses UI. |
+| PDC-11 | **PASS_SCOPED tested in-process handler**: shared actual lock, protected security legacy controls and forged endpoint/digest/version/proof/durable/mapping/verifier fields refused; unavailable default and legacy nonpersistent simulation pass. All malformed JSON variants were not freshly exhaustively replayed; strict parser/input source unchanged. |
+| PDC-12 | **PARTIAL, BACKEND_ONLY gate observed**: distinct binding saved/rejected/unconfirmed states and synthetic/runtime-unchanged metadata; durable document and `/app.js`503 in actual protected harness. Rendered Settings/consumer labels and actual service-control attempt using durable sample proof NOT_RUN, no live proof inferred. |
+
+### Backend-only enabling ceiling and retained earlier failures
+
+The503 document/static gate prevents this explicitly injected durable app from
+serving the known misleading Settings surface; it is a valid **scope boundary**
+for backend-only testing, not a waiver of PDC-12. Default and legacy simulation
+remain distinct/nonpersistent. Their ordinary document-delivery behavior is
+source-inspected, not freshly browser-qualified. Existing static copy and
+`provider_settings_integration` labels remain unchanged and unsuitable for
+durable enabling. Truthful UI/consumer work and actual rendered/installed/
+accessibility gates remain NOT_DELIVERED/NOT_RUN, not implicitly approved.
+The gate cannot compensate for the backend PDC-05 failure either.
+
+Producer's retained earlier evidence is preserved unchanged:
+[results](evidence/provider-durable-completion-20261211/results.json),
+[receipt](provider-durable-completion-receipt-20261211.md).
+Its first120PASS/3FAIL was a real consumed-revision cleanup defect, not a
+fixture problem; no later assertions are inferred for that failing prefix.
+The producer's final78PASS was not substituted for this143-case execution.
+Here all three corrected1/2/128 positive cases reached their later cancel/
+reconciliation/gating/restart assertions successfully. This newly found late-hold
+failure is separate; neither historical failure is deleted or relabelled.
+
+### Exit, economics and next bounded operation
+
+Decision: **FAIL_CRITICAL_PDC05; NO_INDEPENDENT_CANDIDATE_ACCEPTANCE**.
+PAB provider-keyed lookup and downgrade residuals remain unchanged, not blockers
+invented for this allowed endpoint-bound backend seam. Concrete missing UI/key/
+runtime-fence observations remain named gaps, not authority excuses.
+
+One guard preflight and one affected143-case replay; zero test retries, fixture/
+oracle corrections or production edits. One derivative-observer correction only.
+Measured pytest time12.72s; active/wait time, tokens/provider cost and comparative
+savings UNKNOWN. New full critical-oracle closures/clean convergence: none.
+No full suite, real credentials/network, live/installed/browser acceptance,
+deployment, workers/occupancy, commits/push or register/status changes.
+G06/G08 critical scope FAIL; G10 retains exact negative evidence; G00 native
+authority partial, broader delivery and G16/G17 remain separately unqualified.
+Next operation belongs to BUILD/integrator: diagnose/correct the final authority
+guard within owner scope and return an explicit exact committed candidate for
+smallest affected revalidation, retaining this test and original failure.
+
+Machine summary:
+[exact-candidate-results.json](evidence/provider-durable-completion-validation-20261211/exact-candidate-results.json).

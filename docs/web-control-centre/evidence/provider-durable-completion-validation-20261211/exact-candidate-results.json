@@ -1,0 +1,91 @@
+{
+  "candidate_commit": "ee7620470e84c1835d2ca5e49f79f07eb1880f0b",
+  "baseline_commit": "b4a6e47093117ee72ce93d2128bea3bbbaaf4a37",
+  "decision": "FAIL_CRITICAL_PDC05_NO_CANDIDATE_ACCEPTANCE",
+  "initial_head_matched": true,
+  "initial_worktree_clean": true,
+  "source_diff_against_candidate_native_exits": [0, 0],
+  "captured_before_after_hash_count": 34,
+  "all_captured_hashes_unchanged": true,
+  "changed_mirror_pairs_raw_byte_equal": [
+    "providers/library.py", "management/provider_setup.py", "management/server.py"
+  ],
+  "unchanged_account_dependency_diff_from_847f5232_native_exit": 0,
+  "account_internal_replay": "CARRIED_NOT_RERUN",
+  "python": "3.12.10",
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "versions": {
+    "pytest": "9.2.0", "pytest-asyncio": "1.5.0",
+    "cryptography": "51.0.0", "aiohttp": "3.14.5"
+  },
+  "packaged_imports": "src/nexus, existing safe harness check",
+  "guard_preflight_native_exit": 0,
+  "command": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py -q -vv --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py",
+  "result": {
+    "collected": 143, "passed": 142, "failed": 1,
+    "skipped": 0, "xfailed": 0, "deselected": 0,
+    "elapsed_pytest_seconds": 12.72, "native_exit": 1,
+    "blocked_guard_events": []
+  },
+  "populations": {
+    "tests/test_provider_library.py": {"passed": 55, "failed": 0},
+    "tests/test_provider_setup.py": {"passed": 32, "failed": 0},
+    "tests/test_provider_setup_http_integration.py": {"passed": 6, "failed": 0},
+    "tests/test_provider_durable_completion.py": {"passed": 40, "failed": 0},
+    "evidence_local_held_out": {"passed": 9, "failed": 1}
+  },
+  "failure": {
+    "nodeid": "docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py::test_cleanup_hold_arising_during_final_mapping_prevents_commit",
+    "oracle": "PDC-05",
+    "source": "src/nexus/management/provider_setup.py:363-375",
+    "injection": "trusted internal second provider_inventory returns real records and sets cleanup hold true",
+    "observed": {
+      "handler_status": 200,
+      "inventory_calls": 2,
+      "cleanup_hold_after_response": true,
+      "canonical_save_invocations": 1
+    },
+    "required_canonical_save_invocations": 0,
+    "failed_assertion_line": 199,
+    "earliest_cause": "final pre-save guard omits cleanup hold after second mapping pass",
+    "failed_case_post_assertion_byte_and_phase_checks": "NOT_RUN",
+    "ordinary_event_loop_race_or_deployed_incident": "NOT_DEMONSTRATED",
+    "scope": "synthetic frozen late-mapping authority transition counterexample"
+  },
+  "oracles": {
+    "PDC-01": "PASS_SCOPED",
+    "PDC-02": "PASS_SCOPED",
+    "PDC-03": "PASS_SCOPED",
+    "PDC-04": "PASS_SCOPED",
+    "PDC-05": "FAIL_LATE_CLEANUP_HOLD",
+    "PDC-06": "PASS_SCOPED_POSITIVE_CONSUMED_FLOW_NOT_FULL_FENCE_ACCEPTANCE",
+    "PDC-07": "PASS_SCOPED_IN_PROCESS",
+    "PDC-08": "PARTIAL_NEW_CALLER_KEY_FAILURE_NOT_RUN",
+    "PDC-09": "PASS_SCOPED_IN_PROCESS",
+    "PDC-10": "PARTIAL_DOM_NOT_RUN",
+    "PDC-11": "PASS_SCOPED_TESTED_HANDLER",
+    "PDC-12": "PARTIAL_BACKEND_ONLY_UI_GATE_OBSERVED"
+  },
+  "prior_producer_evidence": {
+    "first_candidate": "120 passed / 3 failed / native exit 1, retained real consumed-revision defect",
+    "final_affected": "78 passed / native exit 0, not substituted for fresh independent replay",
+    "reference": "../provider-durable-completion-20261211/results.json"
+  },
+  "evidence_encoding": {
+    "tee_captures_and_manifests": "UTF-16LE BOM; Python encoding=utf-16",
+    "authored_json_python_receipt": "UTF-8",
+    "exact_node_manifest": "node-results-exact.json",
+    "superseded_node_manifest": "node-results.json",
+    "derivative_correction": "preserve parameter backslash escapes; normalize file path only; no test rerun"
+  },
+  "test_retries": 0,
+  "test_fixture_or_oracle_corrections": 0,
+  "observation_derivative_corrections": 1,
+  "source_fixes": false,
+  "production_or_test_tree_edits": false,
+  "real_credentials_state_network_docker_workers_occupancy": "NOT_USED_OR_CHANGED",
+  "browser_installed_live_or_human_acceptance": "NOT_RUN",
+  "commits_push_register_or_status_edits": false,
+  "publication_and_remote_readback": "NOT_RUN_INTEGRATOR_OWNED",
+  "active_wait_tokens_provider_cost_comparative_savings": "UNKNOWN"
+}
