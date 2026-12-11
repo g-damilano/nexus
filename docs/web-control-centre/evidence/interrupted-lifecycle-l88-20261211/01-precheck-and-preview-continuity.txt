@@ -1,0 +1,28 @@
+﻿L88 precheck 2026-12-11T11:44:09.2589128+01:00
+Lane pin: eb49dfa96f6c98beec073c9a38b2f84d3747d30b (dispatch-expected HEAD)
+Current HEAD at precheck: bc1d5c9ad5259b7b0f4ecd2299cc3c64e0f85f51
+Pin is ancestor of current HEAD: exit 0 (0=yes)
+--- commits between pin and current HEAD:
+bc1d5c9a docs(status): fold L84 eb49dfa9 (subsumption=0, frontier item 1 UNCHANGED) + L82 b72ab800 (all SOUND, 2 minor advisories); dispatch L88 (N3 interrupted-lifecycle probe) + L89 (review of L73 receipt) ÔÇö lane count 5
+b72ab800 docs(L82): independent review of c81249e9 (L80 dynamic-import oracle) ÔÇö all SOUND; mutation probe confirms discrimination (incl. function-nested eval); replay 77 passed verbatim guards; module blob d2222714 byte-identical across custody chain; 2 minor advisories (F1 wording qualifier, F2 enumeration non-exhaustive ÔÇö combined guarantee probe-verified); no register change
+--- build-relevant paths touched in that range (expect none):
+none
+Branch: feature/web-control-centre-v01
+docker server: 29.10.1
+--- nexus-l88 containers (expect none):
+none
+--- nexus-l88 volumes (expect none):
+none
+--- protected images (expect development c5796335857b and l60-v2 19d54e1969b1 present):
+nexus-management:l86-epoch-b ecf4113ec10d 2026-12-11 11:19:14 +0100 CET
+nexus-management:l86-epoch-a c25fa1e089fc 2026-12-11 11:18:22 +0100 CET
+nexus-management:l60-v2 19d54e1969b1 2026-12-11 04:29:58 +0100 CET
+nexus-management:development c5796335857b 2026-12-10 11:15:43 +0100 CET
+--- port 18774 check (expect no listener):
+none listening
+--- preview continuity (read-only, before):
+id=4e3fe5827e9c9309d47c9b3c8164239ef43c55405e6d82a3cef45551bd7f8e9a
+image=nexus-management:development status=running started=2026-12-11T01:22:48.359897483Z
+ports={"8766/tcp":[{"HostIp":"127.0.0.1","HostPort":"8765"}]}
+mounts=[{"Type":"volume","Name":"nexus-state","Source":"/var/lib/docker/volumes/nexus-state/_data","Destination":"/var/lib/nexus","Driver":"local","Mode":"z","RW":true,"Propagation":""}]
+preview /health -> 200 {"management": "available"}

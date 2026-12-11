@@ -1,0 +1,31 @@
+﻿L88 teardown and final continuity verification 2026-12-11T12:27:15.4095472+01:00
+--- remove l88 container:
+nexus-l88-a
+--- remove l88 volume:
+nexus-l88-vol
+--- remove l88 image (lane-built; not protected):
+Untagged: nexus-management:l88-v1
+Deleted: sha256:eecd83436ebd7f46c69930d3478eb518ee819aed394e272e701f2da6ba8f9667
+--- residue check: nexus-l88 containers (expect none):
+none
+--- residue check: nexus-l88 volumes (expect none):
+none
+--- residue check: l88 images (expect none):
+none
+--- port 18774 (expect no listener):
+none listening
+--- protected images intact (expect development c5796335857b, l60-v2 19d54e1969b1):
+nexus-management:l60-v2 19d54e1969b1
+nexus-management:development c5796335857b
+--- preview continuity (expect same id 4e3fe5827e9c..., Up, original StartedAt, /health 200):
+id=4e3fe5827e9c9309d47c9b3c8164239ef43c55405e6d82a3cef45551bd7f8e9a status=running started=2026-12-11T01:22:48.359897483Z
+mounts=[{"Type":"volume","Name":"nexus-state","Source":"/var/lib/docker/volumes/nexus-state/_data","Destination":"/var/lib/nexus","Driver":"local","Mode":"z","RW":true,"Propagation":""}]
+preview /health -> 200 {"management": "available"}
+--- worktree removal:
+worktree path exists: True
+worktree list after removal:
+H:/nexus-wcc-v01          1c876482 [feature/web-control-centre-v01]
+H:/nexus-baseline-l41-wt  716aacb4 (detached HEAD)
+H:/nexus-campaign-wt      eb9e7fda (detached HEAD)
+H:/nexus-fullsuite-l44-wt bd7145e9 (detached HEAD)
+H:/nexus-fullsuite-wt     896b1c0c (detached HEAD)

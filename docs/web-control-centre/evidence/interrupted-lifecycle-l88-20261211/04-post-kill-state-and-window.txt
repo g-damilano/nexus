@@ -1,0 +1,20 @@
+﻿L88 post-kill state inspection and window classification. 2026-12-11T12:22:34.4884708+01:00
+2026-12-11T12:22:44.3505483+01:00 === Post-kill state inspection via read-only inspector containers ===
+2026-12-11T12:22:46.3773180+01:00   total 32
+2026-12-11T12:22:46.3798296+01:00   drwx------ 4 nexus nexus 4096 Dec 11 11:22 .
+2026-12-11T12:22:46.3828341+01:00   drwxr-xr-x 1 root  root  4096 Dec 11 08:53 ..
+2026-12-11T12:22:46.3838335+01:00   -rw------- 1 nexus nexus    1 Dec 11 11:22 .management.lock
+2026-12-11T12:22:46.3858355+01:00   -rw------- 1 nexus nexus   49 Dec 11 11:22 configuration.json
+2026-12-11T12:22:46.3873415+01:00   -rw------- 1 nexus nexus   45 Dec 11 11:22 credential.key
+2026-12-11T12:22:46.3894341+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 diagnostic-history
+2026-12-11T12:22:46.3914333+01:00   -rw------- 1 nexus nexus   37 Dec 11 11:22 instance-id
+2026-12-11T12:22:46.3919361+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_debug.log
+2026-12-11T12:22:46.3939410+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_info.log
+2026-12-11T12:22:46.3949407+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 profiles
+2026-12-11T12:23:05.6075801+01:00   MARKER_ABSENT
+2026-12-11T12:23:05.6110227+01:00   AUTHJSON_ABSENT
+2026-12-11T12:23:05.6131247+01:00   BOOTSTRAP_TOKEN_ABSENT
+2026-12-11T12:23:05.6146818+01:00   BOOTSTRAP_AUTH_ABSENT
+2026-12-11T12:23:05.6162193+01:00   pending-file count: 0
+2026-12-11T12:23:09.0110630+01:00 instance-id sha256 post-kill: ab45a8e5fd8b2e20c3f1f19b539712fa595fc4ab521b974c4f32ce2f3f815502  /var/lib/nexus/instance-id
+2026-12-11T12:23:09.0136987+01:00 instance-id sha256 pre-kill for comparison: ab45a8e5fd8b2e20c3f1f19b539712fa595fc4ab521b974c4f32ce2f3f815502  /var/lib/nexus/instance-id

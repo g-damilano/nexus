@@ -1,0 +1,70 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:1 char:1
++ docker build -f docker/management.Dockerfile -t nexus-management:l88- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from management.Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.80kB done
+#1 DONE 0.8s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#2 DONE 1.2s
+
+#3 [internal] load build context
+#3 DONE 0.0s
+
+#4 [1/7] FROM 
+docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve 
+docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve 
+docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 
+0.4s done
+#4 DONE 0.5s
+
+#3 [internal] load build context
+#3 transferring context:
+#3 transferring context: 1.14MB 0.1s done
+#3 DONE 1.0s
+
+#5 [6/7] RUN groupadd --gid 10001 nexus     && useradd --uid 10001 --gid 10001 --no-create-home nexus     && mkdir -p 
+/var/lib/nexus     && chown nexus:nexus /var/lib/nexus
+#5 CACHED
+
+#6 [2/7] WORKDIR /build
+#6 CACHED
+
+#7 [3/7] COPY pyproject.toml README.md ./
+#7 CACHED
+
+#8 [4/7] COPY src/nexus ./src/nexus
+#8 CACHED
+
+#9 [5/7] RUN python -m pip install --no-cache-dir .
+#9 CACHED
+
+#10 [7/7] WORKDIR /var/lib/nexus
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers done
+#11 exporting manifest sha256:be0f6506c2e924b30216ce13fe16ee124370824403194fe7f993f81202ef0b2e
+#11 exporting manifest sha256:be0f6506c2e924b30216ce13fe16ee124370824403194fe7f993f81202ef0b2e 0.2s done
+#11 exporting config sha256:a539e1509081d3bb15cd02d1e8b37dd612d3218f7663b72fcc108ade709bf04f
+#11 exporting config sha256:a539e1509081d3bb15cd02d1e8b37dd612d3218f7663b72fcc108ade709bf04f 0.2s done
+#11 exporting attestation manifest sha256:3488cefde8583338eb5e993190435d75323376b85411dc41d3fcbe08d20fe437
+#11 exporting attestation manifest sha256:3488cefde8583338eb5e993190435d75323376b85411dc41d3fcbe08d20fe437 0.4s done
+#11 exporting manifest list sha256:eecd83436ebd7f46c69930d3478eb518ee819aed394e272e701f2da6ba8f9667
+#11 exporting manifest list sha256:eecd83436ebd7f46c69930d3478eb518ee819aed394e272e701f2da6ba8f9667 0.4s done
+#11 naming to docker.io/library/nexus-management:l88-v1
+#11 naming to docker.io/library/nexus-management:l88-v1 0.1s done
+#11 unpacking to docker.io/library/nexus-management:l88-v1
+#11 unpacking to docker.io/library/nexus-management:l88-v1 2.7s done
+#11 DONE 4.5s
+build exit: 0
+imageID=sha256:eecd83436ebd7f46c69930d3478eb518ee819aed394e272e701f2da6ba8f9667 created=2026-12-11T08:53:48.833251711Z

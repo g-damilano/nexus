@@ -1,0 +1,57 @@
+﻿L88 Phase C: relaunch on same volume, resume observation, retry initialise completion. 2026-12-11T12:24:46.9751683+01:00
+2026-12-11T12:24:47.0128069+01:00 === Relaunch: docker restart nexus-l88-a (same container, same volume nexus-l88-vol) ===
+2026-12-11T12:24:48.1617883+01:00 docker restart exit 0; output: nexus-l88-a
+2026-12-11T12:24:48.8800611+01:00 readiness after restart: ready=True after 713 ms; /health -> 200 {"management": "available"}
+2026-12-11T12:24:48.8820645+01:00 === Post-restart state dir (names/modes; instance-id identity check) ===
+2026-12-11T12:24:49.0403248+01:00   total 40
+2026-12-11T12:24:49.0424727+01:00   drwx------ 4 nexus nexus 4096 Dec 11 11:24 .
+2026-12-11T12:24:49.0444813+01:00   drwxr-xr-x 1 root  root  4096 Dec 11 08:53 ..
+2026-12-11T12:24:49.0454803+01:00   -rw------- 1 nexus nexus    1 Dec 11 11:22 .management.lock
+2026-12-11T12:24:49.0464809+01:00   -rw------- 1 nexus nexus  114 Dec 11 11:24 bootstrap-auth.json
+2026-12-11T12:24:49.0474808+01:00   -rw------- 1 nexus nexus   44 Dec 11 11:24 bootstrap-token
+2026-12-11T12:24:49.0500364+01:00   -rw------- 1 nexus nexus   49 Dec 11 11:22 configuration.json
+2026-12-11T12:24:49.0512033+01:00   -rw------- 1 nexus nexus   45 Dec 11 11:22 credential.key
+2026-12-11T12:24:49.0522527+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:24 diagnostic-history
+2026-12-11T12:24:49.0538082+01:00   -rw------- 1 nexus nexus   37 Dec 11 11:22 instance-id
+2026-12-11T12:24:49.0548742+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_debug.log
+2026-12-11T12:24:49.0559090+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_info.log
+2026-12-11T12:24:49.0574857+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 profiles
+2026-12-11T12:24:49.1808492+01:00 instance-id sha256 post-restart: ab45a8e5fd8b2e20c3f1f19b539712fa595fc4ab521b974c4f32ce2f3f815502  /var/lib/nexus/instance-id
+2026-12-11T12:24:49.1829502+01:00 instance-id sha256 pre-kill (file 03/04): ab45a8e5fd8b2e20c3f1f19b539712fa595fc4ab521b974c4f32ce2f3f815502
+2026-12-11T12:24:49.1845099+01:00 === Resume surface checks ===
+2026-12-11T12:24:49.2036316+01:00 GET /api/auth -> 200 {"mode": "bootstrap", "remember_days": 0, "setup_required": true}
+2026-12-11T12:24:49.2133693+01:00 GET /api/inventory unauth -> 401
+2026-12-11T12:24:49.2155615+01:00 === Fresh bootstrap token after interrupted-initialise restart (regenerated per prepare_state) ===
+2026-12-11T12:24:52.6022751+01:00 NEW_BOOTSTRAP_TOKEN_PRESENT
+2026-12-11T12:24:52.7432626+01:00 fresh bootstrap-token read into memory, length 43; value NOT printed or persisted
+2026-12-11T12:24:52.7453567+01:00 === Retry: login with fresh token, then complete POST /api/admin/initialise ===
+2026-12-11T12:24:52.7777197+01:00 POST /api/login (fresh token) -> 200; session+csrf in memory only
+2026-12-11T12:24:52.7944089+01:00 login response: authenticated=True setup_required=True
+2026-12-11T12:24:52.8058597+01:00 retry admin password generated in memory, length 32; NOT printed or persisted
+2026-12-11T12:24:53.2069424+01:00 POST /api/admin/initialise (retry) -> 200 {"authenticated": true, "csrf": "[REDACTED-CREDENTIAL-LITERAL-SCRUBBED-BY-L88]", "session": "[REDACTED-CREDENTIAL-LITERAL-SCRUBBED-BY-L88]", "setup_required": false}
+2026-12-11T12:24:53.2089428+01:00 === Post-initialise state (commit confirmation) ===
+2026-12-11T12:24:53.8394263+01:00   total 40
+2026-12-11T12:24:53.8415287+01:00   drwx------ 4 nexus nexus 4096 Dec 11 11:24 .
+2026-12-11T12:24:53.8430942+01:00   drwxr-xr-x 1 root  root  4096 Dec 11 08:53 ..
+2026-12-11T12:24:53.8586593+01:00   -rw------- 1 nexus nexus    1 Dec 11 11:22 .management.lock
+2026-12-11T12:24:53.8607881+01:00   -rw------- 1 nexus nexus  351 Dec 11 11:24 admin-auth.json
+2026-12-11T12:24:53.8627885+01:00   -rw------- 1 nexus nexus   12 Dec 11 11:24 admin-password-required
+2026-12-11T12:24:53.8647896+01:00   -rw------- 1 nexus nexus   49 Dec 11 11:22 configuration.json
+2026-12-11T12:24:53.8667878+01:00   -rw------- 1 nexus nexus   45 Dec 11 11:22 credential.key
+2026-12-11T12:24:53.8677888+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:24 diagnostic-history
+2026-12-11T12:24:53.8697895+01:00   -rw------- 1 nexus nexus   37 Dec 11 11:22 instance-id
+2026-12-11T12:24:53.8714312+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_debug.log
+2026-12-11T12:24:53.8724363+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_info.log
+2026-12-11T12:24:53.8734357+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 profiles
+2026-12-11T12:25:01.0082990+01:00 MARKER_PRESENT
+2026-12-11T12:25:01.0113046+01:00 AUTHJSON_PRESENT
+2026-12-11T12:25:01.0331548+01:00 GET /api/auth post-setup -> 200 {"mode": "password", "remember_days": 30}
+2026-12-11T12:25:01.1149606+01:00 container state: running running=true
+2026-12-11T12:25:01.2104292+01:00 container logs tail 15:
+2026-12-11T12:25:01.2135688+01:00   Container listener ready; requires host publication 127.0.0.1:8765:8766.
+2026-12-11T12:25:01.2162799+01:00   One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+2026-12-11T12:25:01.2183469+01:00   Host reachability must be checked by the launcher. No VPN is started.
+2026-12-11T12:25:01.2199235+01:00   Container listener ready; requires host publication 127.0.0.1:8765:8766.
+2026-12-11T12:25:01.2215634+01:00   One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+2026-12-11T12:25:01.2231497+01:00   Host reachability must be checked by the launcher. No VPN is started.
+2026-12-11T12:25:01.2247310+01:00 === Phase C complete ===

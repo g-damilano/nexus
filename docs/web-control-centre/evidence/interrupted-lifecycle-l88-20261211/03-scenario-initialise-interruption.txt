@@ -1,0 +1,56 @@
+﻿L88 scenario: interrupted initialise - SIGKILL mid-flight - Phase A/B. 2026-12-11T12:22:34.4442531+01:00
+2026-12-11T12:22:34.4919810+01:00 === Phase A: resource creation ===
+2026-12-11T12:22:34.6318036+01:00 volume nexus-l88-vol created
+2026-12-11T12:22:36.8172174+01:00 docker run exit 0; container id prefix: 6a4ad2264590
+2026-12-11T12:22:37.8430259+01:00 readiness: ready=True after 1020 ms; /health -> 200 {"management": "available"}
+2026-12-11T12:22:37.8450260+01:00 === Phase A: bootstrap surface ===
+2026-12-11T12:22:37.8630829+01:00 GET /api/auth -> 200 {"mode": "bootstrap", "remember_days": 0, "setup_required": true}
+2026-12-11T12:22:37.8718155+01:00 GET /api/inventory unauth -> 401
+2026-12-11T12:22:37.8754306+01:00 GET /api/configuration unauth -> 401
+2026-12-11T12:22:37.9084624+01:00 GET / -> 200 html length 30020
+2026-12-11T12:22:37.9099726+01:00 state dir before login, names and modes only:
+2026-12-11T12:22:38.0355585+01:00   total 40
+2026-12-11T12:22:38.0375668+01:00   drwx------ 4 nexus nexus 4096 Dec 11 11:22 .
+2026-12-11T12:22:38.0390697+01:00   drwxr-xr-x 1 root  root  4096 Dec 11 08:53 ..
+2026-12-11T12:22:38.0410766+01:00   -rw------- 1 nexus nexus    1 Dec 11 11:22 .management.lock
+2026-12-11T12:22:38.0420759+01:00   -rw------- 1 nexus nexus  114 Dec 11 11:22 bootstrap-auth.json
+2026-12-11T12:22:38.0440754+01:00   -rw------- 1 nexus nexus   44 Dec 11 11:22 bootstrap-token
+2026-12-11T12:22:38.0450765+01:00   -rw------- 1 nexus nexus   49 Dec 11 11:22 configuration.json
+2026-12-11T12:22:38.0460758+01:00   -rw------- 1 nexus nexus   45 Dec 11 11:22 credential.key
+2026-12-11T12:22:38.0475788+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 diagnostic-history
+2026-12-11T12:22:38.0495879+01:00   -rw------- 1 nexus nexus   37 Dec 11 11:22 instance-id
+2026-12-11T12:22:38.0505858+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_debug.log
+2026-12-11T12:22:38.0525844+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_info.log
+2026-12-11T12:22:38.0540875+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 profiles
+2026-12-11T12:22:38.1789643+01:00 instance-id sha256 pre-kill: ab45a8e5fd8b2e20c3f1f19b539712fa595fc4ab521b974c4f32ce2f3f815502  /var/lib/nexus/instance-id
+2026-12-11T12:22:38.1816451+01:00 === Phase A: first access, bootstrap token consumed by login ===
+2026-12-11T12:22:38.2933820+01:00 bootstrap-token read into memory, length 43; value NOT printed or persisted
+2026-12-11T12:22:38.3244220+01:00 POST /api/login bootstrap-token -> 200; session+csrf held in memory only
+2026-12-11T12:22:38.3399484+01:00 login response: authenticated=True setup_required=True
+2026-12-11T12:22:38.3424851+01:00 state dir after login, names and modes only:
+2026-12-11T12:22:38.4765010+01:00   total 32
+2026-12-11T12:22:38.4785071+01:00   drwx------ 4 nexus nexus 4096 Dec 11 11:22 .
+2026-12-11T12:22:38.4800165+01:00   drwxr-xr-x 1 root  root  4096 Dec 11 08:53 ..
+2026-12-11T12:22:38.4820213+01:00   -rw------- 1 nexus nexus    1 Dec 11 11:22 .management.lock
+2026-12-11T12:22:38.4830199+01:00   -rw------- 1 nexus nexus   49 Dec 11 11:22 configuration.json
+2026-12-11T12:22:38.4845224+01:00   -rw------- 1 nexus nexus   45 Dec 11 11:22 credential.key
+2026-12-11T12:22:38.4855284+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 diagnostic-history
+2026-12-11T12:22:38.4875277+01:00   -rw------- 1 nexus nexus   37 Dec 11 11:22 instance-id
+2026-12-11T12:22:38.4885315+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_debug.log
+2026-12-11T12:22:38.4895351+01:00   -rw------- 1 nexus nexus    0 Dec 11 11:22 nexus_info.log
+2026-12-11T12:22:38.4915377+01:00   drwx------ 2 nexus nexus 4096 Dec 11 11:22 profiles
+2026-12-11T12:22:38.4925375+01:00 === Phase B: SIGKILL mid-flight during POST /api/admin/initialise ===
+2026-12-11T12:22:38.5050489+01:00 admin password generated in memory, length 32; value NOT printed or persisted
+2026-12-11T12:22:38.5085534+01:00 initialize body length 114 bytes; drip rate 8 bytes per 250 ms
+2026-12-11T12:22:38.5233608+01:00 initialize headers + first 8 body bytes sent at 2026-12-11T12:22:38.5177225+01:00
+2026-12-11T12:22:40.4151526+01:00 docker kill SIGKILL issued at 2026-12-11T12:22:40.0935837+01:00, 1576 ms after first chunk, mid-drip at step 6, 48 of 114 body bytes sent
+2026-12-11T12:22:41.6076916+01:00 docker kill command returned: nexus-l88-a exit=0
+2026-12-11T12:22:42.1452739+01:00 drip write failed at offset 64 of 114: Exception calling "Write" with "3" argument(s): "Unable to write data to the transport connection: An established connection was aborted by the software in your host machine."
+2026-12-11T12:22:42.1472724+01:00 drip ended early at offset 64 of 114; connection closed by the kill
+2026-12-11T12:22:42.1693492+01:00 response read attempt failed as expected: Exception calling "Read" with "3" argument(s): "Unable to read data from the transport connection: An established connection was aborted by the software in your host machine."
+2026-12-11T12:22:42.1723512+01:00 === Phase B: container state after kill ===
+2026-12-11T12:22:44.2491166+01:00 container state: exited exit=137 finished=2026-12-11T11:22:40.7228103Z oom=false
+2026-12-11T12:22:44.3430354+01:00 container logs tail 25:
+2026-12-11T12:22:44.3460354+01:00   Container listener ready; requires host publication 127.0.0.1:8765:8766.
+2026-12-11T12:22:44.3475388+01:00   One-time login token file: /var/lib/nexus/bootstrap-token. Token values are never printed.
+2026-12-11T12:22:44.3485435+01:00   Host reachability must be checked by the launcher. No VPN is started.
