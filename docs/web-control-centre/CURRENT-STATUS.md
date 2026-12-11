@@ -3918,6 +3918,30 @@ README-only discovery links, not application merges.
   original policy limits and next integrated-round correction decisions.
   UI/backend-only gate and all seven production UNKNOWNs unchanged.
 
+## 2026-12-11: inactive acquisition independent round red/partial retained
+
+- Exact `9f347460`:216 collected,215 passed/1 failed/25.53s/native exit1/
+  guard[]. Sole failed node remains unchanged exact-size verifier fixture.
+  Five valid independent controls pass: full128KiB equality/Reader membership,
+  original draft/proof cutoffs, foreign configured-provider refusal, and marker
+  without profile cannot prove ready. No confirmed source bug in this round.
+- All35 hashes stable; sealed producer record/results/test unchanged during
+  replay. Shared public gate AST identical and actual55 curator/reader cases
+  pass. No xfail/skip/deselection or hidden fixture repair.
+- IAC03–11/13/15/16 retain explicit unexecuted critical variants. Examples:
+  concurrent duplicate Continue, dynamic new-await session revocation, protected
+  workspace link/containment, close budget and marker/resource boundaries.
+  Five passing held-out controls are not all-critical acceptance.
+- Integrator now authorizes ONE test-only expected-bytes correction in the
+  next integrated correction round, based on independently verified diagnosis.
+  Original producer round stays closedred; no additional ad hoc retry there.
+  No source/limit/equality/cleanup oracle change or harness expansion permitted.
+  Original failed test version remains recoverable at immutable `9f347460`.
+- Same validator statically triages minimum immediate proof/filesystem/deadline
+  safety controls before the next coherent replay; not a permutation framework.
+  Prior red validation record is sealed. Twelve validator files scanned: zero
+  credential-pattern matches. Candidate acceptance withheld; no push/live action.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

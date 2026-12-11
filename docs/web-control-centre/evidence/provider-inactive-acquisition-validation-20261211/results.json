@@ -1,0 +1,97 @@
+{
+  "candidate_commit": "9f34746036b008ef9d14bde51b9b76ee4c6af585",
+  "baseline_commit": "52b352b3be8073b037cb548e1375b59269978d71",
+  "decision": "HOLD_RED_FIXTURE_AND_PARTIAL_CRITICAL_COVERAGE",
+  "all_critical_acceptance": false,
+  "confirmed_source_defects_this_round": [],
+  "initial_head_matched": true,
+  "initial_worktree_clean": true,
+  "source_candidate_diff_native_exits": [0, 0],
+  "unchanged_dependency_diff_native_exit": 0,
+  "captured_candidate_dependency_evaluator_hashes": 35,
+  "all_captured_hashes_unchanged": true,
+  "production_mirror_pairs_byte_equal": 4,
+  "sealed_producer_receipt_results_and_original_test": {
+    "files_checked": 3, "all_byte_identical": true,
+    "original_test_sha256": "0211c805452cb1fa6febb4acd7b81040d8f7c234871a42764ffdf4c60aca82af",
+    "producer_result_sha256": "c7fea263b3ac41eb5a45d7fb652f6d2667fa7d618cf43d06b3181f52487c4993"
+  },
+  "earlier_PDC_failure_and_fix_scopes_diff_native_exit": 0,
+  "shared_gate_ast_identity": true,
+  "shared_gate_same_callable_reexport": "observed in executed consumed acquisition positive",
+  "actual_curator_reader_cases_passed": 55,
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10",
+  "versions": {
+    "pytest": "9.2.0", "pytest-asyncio": "1.5.0",
+    "cryptography": "51.0.0", "aiohttp": "3.14.5"
+  },
+  "imports": "packaged src/nexus checked by existing safe harness",
+  "guard_preflight_native_exit": 0,
+  "command": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py -q -vv --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py tests/test_provider_inactive_acquisition.py docs/web-control-centre/evidence/provider-inactive-acquisition-validation-20261211/test_independent_iac.py",
+  "result": {
+    "collected": 216, "passed": 215, "failed": 1,
+    "skipped": 0, "xfailed": 0, "deselected": 0,
+    "elapsed_pytest_seconds": 25.53, "native_exit": 1,
+    "blocked_guard_events": [], "warnings_in_pytest_summary": 1
+  },
+  "populations": {
+    "tests/test_provider_library.py": {"passed": 55, "failed": 0},
+    "tests/test_provider_setup.py": {"passed": 32, "failed": 0},
+    "tests/test_provider_setup_http_integration.py": {"passed": 6, "failed": 0},
+    "tests/test_provider_durable_completion.py": {"passed": 44, "failed": 0},
+    "tests/test_provider_inactive_acquisition.py": {"passed": 73, "failed": 1},
+    "evidence_local_independent_controls": {"passed": 5, "failed": 0}
+  },
+  "known_fixture_failure": {
+    "nodeid": "tests/test_provider_inactive_acquisition.py::test_actual_positive_file_size_boundary[sample]",
+    "expected": "sample_verified",
+    "observed": "cleanup_unconfirmed",
+    "diagnosis": "fixture verifier closes over original shorter raw_sample while boundary overrides sample bytes/envelope to131072 bytes",
+    "source_response": "verifier exception safely refuses proof, clears credentials, sets cleanup hold, candidate absent",
+    "original_test_edited_or_deselected_or_xfailed": false,
+    "independent_positive_is_replacement_for_red_result": false
+  },
+  "held_out_results": {
+    "exact128KiB_independent_expected_bytes_and_full_membership": "PASS",
+    "typed_success_at_original_draft_deadline_no_proof": "PASS",
+    "original_proof_deadline_final_readiness_zero_publish": "PASS",
+    "configured_foreign_provider_zero_transport": "PASS",
+    "marker_without_profile_reconciles_unconfirmed_no_activation": "PASS"
+  },
+  "oracle_dispositions": {
+    "IAC-01": "PASS_SCOPED_TESTED_DEFAULT_MODE_HTTP_GATE",
+    "IAC-02": "PASS_SCOPED_CONSUMED_SAMPLE_FIRST",
+    "IAC-03": "PARTIAL_ACQUISITION_FOREIGN_OWNER_AND_PROOF_VARIANTS_NOT_RUN",
+    "IAC-04": "PARTIAL_PENDING_DUPLICATE_AND_REAL_STOP_ADMISSION_NOT_RUN",
+    "IAC-05": "PARTIAL_ORIGINAL_CUTOFFS_OBSERVED_OTHER_AWAIT_CLOSE_VARIANTS_NOT_RUN",
+    "IAC-06": "PARTIAL_SESSION_CSRF_TRANSPORT_TASK_NEW_AWAIT_VARIANTS_NOT_RUN",
+    "IAC-07": "PARTIAL_CANONICAL_METADATA_FAILURE_REMOVAL_VARIANTS_NOT_RUN",
+    "IAC-08": "PARTIAL_ORIGINAL_BOUNDARY_FIXTURE_RED_FULL_STREAM_VARIANTS_NOT_RUN",
+    "IAC-09": "PARTIAL_VALID_MULTI_PROVIDER_AND_DISTINCT_IDENTITY_VARIANTS_NOT_RUN",
+    "IAC-10": "PARTIAL_ZIP_PATH_TYPE_CASES_PASS_HEADER_ENCRYPTION_OTHER_VARIANTS_NOT_RUN",
+    "IAC-11": "PARTIAL_128KiB_64KiB_64MiB_OBSERVED_OTHER_ACTUAL_BOUNDARIES_NOT_RUN",
+    "IAC-12": "PASS_SCOPED_SHARED_AST_CALLABLE_AND_ACTUAL55",
+    "IAC-13": "PARTIAL_WORKSPACE_LINK_ALIAS_ALL_PROTECTED_ROOT_VARIANTS_NOT_RUN",
+    "IAC-14": "PASS_SCOPED_ACTUAL_CONSUMER_READER",
+    "IAC-15": "PARTIAL_MARKER_FAULT_AND_LATE_CANCEL_VARIANTS_NOT_RUN",
+    "IAC-16": "PARTIAL_NONEMPTY_PROTECTED_STATE_AND_EXHAUSTIVE_DISCLOSURE_NOT_RUN"
+  },
+  "producer_history_retained": [
+    "baseline137 passed",
+    "first new56:31 passed/25 failed, before-login snapshot mismatch",
+    "one permitted producer fixture phase correction",
+    "combined211:210 passed/1 failed, exact-size verifier-reference mismatch"
+  ],
+  "reviewer_fixture_or_oracle_corrections": 0,
+  "reviewer_source_fixes": 0,
+  "test_retries": 0,
+  "cleanup_incomplete_message_this_run": false,
+  "prior_PermissionError_cleanup_limit_preserved": true,
+  "raw_capture_and_generated_manifest_encoding": "UTF-16LE BOM",
+  "authored_receipt_json_python_encoding": "UTF-8",
+  "real_credentials_network_UI_browser_docker_workers_occupancy": "NOT_USED_OR_CHANGED",
+  "commits_push_status_register_edits": false,
+  "publication_readback": "NOT_RUN_INTEGRATOR_OWNED",
+  "cost_time_savings_except_pytest_elapsed": "UNKNOWN"
+}
