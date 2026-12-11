@@ -1,0 +1,14 @@
+Worktree lifecycle record (lane L81, 2026-12-11)
+
+1. Created: `git worktree add --detach H:\nexus-l81-wt 195ef60dbd601e7df58e46ab79941d297c00d561`
+   → success; HEAD inside worktree verified 195ef60dbd601e7df58e46ab79941d297c00d561.
+2. Plugin copied read-only source → H:\nexus-l81-wt\zt_real_loguru.py; copy hash verified equal
+   to source and to the L44 pin (plugin-hash-verification.txt).
+3. Full suite run with cwd = H:\nexus-l81-wt (canonical invocation, receipt §3). Outputs captured
+   to the evidence dir in the main repo.
+4. Removed: `git worktree remove --force H:\nexus-l81-wt` → REMOVE_EXIT=0.
+5. Verified absent: `git worktree list` no longer lists H:/nexus-l81-wt; `Test-Path
+   H:\nexus-l81-wt` → False.
+6. Residue: the plugin copy lived only inside the worktree and was removed with it. Main-repo
+   `git status --porcelain` at finalization shows no zt_real_loguru.py or test-run residue; the
+   only new paths from this lane are the receipt and this evidence dir.

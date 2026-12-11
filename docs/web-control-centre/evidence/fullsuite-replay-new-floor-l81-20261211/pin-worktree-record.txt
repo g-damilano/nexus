@@ -1,0 +1,34 @@
+Pin / isolation / concurrency record (lane L81, 2026-12-11)
+
+Replay pin: 195ef60dbd601e7df58e46ab79941d297c00d561
+  (pinned via `git rev-parse HEAD` in H:\nexus-wcc-v01 on branch feature/web-control-centre-v01;
+   `git merge-base --is-ancestor b7d01b27 HEAD` exit 0 — HEAD is at or beyond b7d01b27 as required.)
+
+Isolated worktree: H:\nexus-l81-wt, created detached at the pin
+  (`git worktree add --detach H:\nexus-l81-wt 195ef60dbd601e7df58e46ab79941d297c00d561`)
+  Worktree HEAD verified inside the worktree: 195ef60dbd601e7df58e46ab79941d297c00d561
+  Worktree state during the run: clean except untracked zt_real_loguru.py (copied from
+  H:\nexus-fullsuite-wt, hash-verified — see plugin-hash-verification.txt). Source untouched.
+
+Main-tree state at lane start (`git status --porcelain` in H:\nexus-wcc-v01), verbatim:
+   M docs/web-control-centre/CURRENT-STATUS.md
+   M scripts/management_deployment_transaction.py
+   M tests/test_management_deployment_transaction.py
+   M tests/test_management_topology_preflight.py
+   ?? docs/web-control-centre/evidence/installed-browser-replay-full-l45c-20261211/
+   ?? docs/web-control-centre/evidence/nocache-cause-l73-20261211/
+   ?? docs/web-control-centre/evidence/retry-semantics-declaration-l79-20261211/
+   ?? docs/web-control-centre/installed-browser-replay-full-l45c-receipt-20261211.md
+   ?? docs/web-control-centre/retry-semantics-declaration-l79-receipt-20261211.md
+  Concurrent-lane activity (L79 deployment-transaction edits, L80 topology-preflight edits,
+  L73/L45c evidence dirs) observed, NOT this lane's outputs, never touched by this lane.
+
+Isolation rule honored: NO tests were run in the main tree. Every run executed with cwd =
+H:\nexus-l81-wt. No docker, no nexus-preview, no nexus-state contact.
+
+Main HEAD drift during the session (recorded, replay population unaffected — detached worktree
+at the pin): lane start HEAD 195ef60d; at finalization HEAD fd7838eb (orchestrator landed
+eec97d6a, 846937d2, fd7838eb mid-session; 195ef60d is an ancestor of the finalization HEAD).
+At finalization the main tree also shows concurrent-lane L80 work in progress
+(` M tests/test_management_topology_preflight.py`, untracked L80 receipt/evidence dirs) —
+not this lane's outputs.
