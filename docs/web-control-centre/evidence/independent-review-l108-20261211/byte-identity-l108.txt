@@ -1,0 +1,41 @@
+# L108 byte-identity + custody check (landing c81249e9 -> HEAD 2e250b62)
+
+## Commit log touching the receipt / evidence dir since landing
+$ git log --oneline c81249e9..HEAD -- docs/web-control-centre/dynamic-import-oracle-l80-receipt-20261211.md docs/web-control-centre/evidence/dynamic-import-oracle-l80-20261211/
+(empty — no commit has touched these paths since c81249e9)
+
+## Diff stat over the same range
+$ git diff --stat c81249e9..HEAD -- docs/web-control-centre/dynamic-import-oracle-l80-receipt-20261211.md docs/web-control-centre/evidence/dynamic-import-oracle-l80-20261211/
+(empty — zero content change)
+
+## HEAD blob vs working-tree blob (verbatim loop output)
+docs/web-control-centre/dynamic-import-oracle-l80-receipt-20261211.md
+  HEAD=1afdc009e850f7835f1854d80afa05a3acb7b34a
+  WT  =1afdc009e850f7835f1854d80afa05a3acb7b34a
+  match=True
+docs/web-control-centre/evidence/dynamic-import-oracle-l80-20261211/scan-note-l80.md
+  HEAD=fd05b131c393dcc1c8d2a9c39afbd2633eccb13a
+  WT  =fd05b131c393dcc1c8d2a9c39afbd2633eccb13a
+  match=True
+docs/web-control-centre/evidence/dynamic-import-oracle-l80-20261211/test-diff-l80.txt
+  HEAD=476003c0a52947f65a86726f90d87454b635fad4
+  WT  =476003c0a52947f65a86726f90d87454b635fad4
+  match=True
+docs/web-control-centre/evidence/dynamic-import-oracle-l80-20261211/test-output-l80.txt
+  HEAD=d734f7f75d7dfcc558f20ceef2fe97bb030968e6
+  WT  =d734f7f75d7dfcc558f20ceef2fe97bb030968e6
+  match=True
+
+All four paths: byte-identical from landing commit c81249e9 to HEAD 2e250b62.
+
+## Working tree state
+$ git status --porcelain (at lane start)
+?? docs/web-control-centre/evidence/independent-review-l102-20261211/
+?? docs/web-control-centre/evidence/independent-review-l104-20261211/
+?? docs/web-control-centre/evidence/independent-review-l105-20261211/
+?? docs/web-control-centre/independent-review-l102-receipt-20261211.md
+?? docs/web-control-centre/independent-review-l104-receipt-20261211.md
+?? docs/web-control-centre/independent-review-l105-receipt-20261211.md
+(Pre-existing untracked artifacts of concurrent lanes L102/L104/L105 — NOT touched by L108.
+No tracked-file modifications existed at lane start and none were introduced by L108
+outside the two boundary paths.)

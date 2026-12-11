@@ -1,0 +1,68 @@
+# L108 git verification — verbatim command outputs (read-only; no test runs)
+# Date: 2026-12-11. Repo H:\nexus-wcc-v01, branch feature/web-control-centre-v01.
+
+## HEAD pin (lane start)
+$ git log -1 --format='%H %ci %s'
+2e250b62e86a15e952eac356805d512652447b78 2026-12-11 13:57:15 +0100 docs(status): fold L99 de3e01e1 (fresh replay 7F/4009P/8S/4D identical-set 7/7, +1 attributed c81249e9, guards held, H12 stays OPEN) + L101 dc7304ce (L85 audit review SOUND, F-1..F-7 confirmed, N1/N2 advisory) + dispatch L106 (L46 lifecycle review) and L107 (L99 replay re-derivation) - lane count 5
+
+## c81249e9 existence + subject
+$ git log -1 --format='%H %ci %s' c81249e9
+c81249e914bfd0f02d825c423b1090e8c341cde9 2026-12-11 10:27:57 +0100 test(topology): pin absence of dynamic-import and exec/eval vectors (L78 advisory A) — 4 vector classes AST-asserted absent, discrimination replay confirmed; 77 passed (76+1), integrator-replayed; module byte-unmodified; residual evasion disclosed; no H5/H14 closure
+
+## c81249e9 changed files
+$ git show --stat --format='%H %s' c81249e9
+.../dynamic-import-oracle-l80-receipt-20261211.md  | 132 +++++++++++++++++++++
+.../scan-note-l80.md                               |  41 +++++++
+.../test-diff-l80.txt                             |  Bin 0 -> 5987 bytes (shown as 5612 in stat header; bin)
+.../test-output-l80.txt                           |  Bin 0 -> 2630 bytes
+tests/test_management_topology_preflight.py        |  40 ++++++-
+5 files changed, 212 insertions(+), 1 deletion(-)
+
+## +1 test delta (def test_ counts, module-level)
+$ git show c81249e9^:tests/test_management_topology_preflight.py | grep -c '^def test_'
+23
+$ git show c81249e9:tests/test_management_topology_preflight.py | grep -c '^def test_'
+24
+Delta: +1. Added function name (from diff):
++def test_module_has_no_dynamic_import_or_code_execution_vectors():
+(matches the receipt's named test exactly)
+
+## numstat for the test file
+$ git diff --numstat c81249e9^ c81249e9 -- tests/test_management_topology_preflight.py
+39	1	tests/test_management_topology_preflight.py
+(matches receipt §5 "+39/−1"; single deletion = old EOF line, re-added verbatim)
+
+## Blob custody
+$ git rev-parse c81249e9^:tests/test_management_topology_preflight.py
+ecf410df29675612e71eecbeacfa3a8bae5b6ee6   (= receipt §1 pre-edit test blob)
+$ git rev-parse c81249e9:tests/test_management_topology_preflight.py
+144ceba41b0216ebebb45e9290bda1429dbb5d2a   (= index line in evidence test-diff-l80.txt)
+$ git rev-parse d115cb6de13f861c4cd3e74f54e9ded3f15b7b93:scripts/management_topology_preflight.py
+d222271499feb84f7ca225eed410a7a890816416   (= receipt §1 module blob at lane-start pin)
+$ git rev-parse c81249e9^:scripts/management_topology_preflight.py
+d222271499feb84f7ca225eed410a7a890816416
+$ git rev-parse c81249e9:scripts/management_topology_preflight.py
+d222271499feb84f7ca225eed410a7a890816416
+(module byte-identical across the commit — receipt §5 "module unmodified" CONFIRMED)
+
+## Parent / ancestry note
+$ git rev-parse c81249e9^
+fd7838ebcfa3534565b4953d6ef3572cd3291a76
+(Note: c81249e9^ != lane-start pin d115cb6d; d115cb6d IS an ancestor of c81249e9 —
+merge-base --is-ancestor exit 0. Intervening commits were made by the orchestrator
+between lane start and landing; consistent with sole-committer workflow, not a defect.)
+
+## Parametrize plausibility (for 77-passed figure; NOT re-run — test runs prohibited for this lane)
+$ git grep -n 'parametrize' c81249e9^ -- tests/test_management_topology_preflight.py
+9 parametrize sites (lines 54, 78, 93, 104, 159, 220, 271, 303; line 392 is a comment).
+23 module-level defs with parameter expansion => 76 pre-existing passes is arithmetically
+plausible; exact pass counts NOT independently re-derived (no test runs in this lane).
+
+## Module static re-check (receipt §2 claim, independently re-derived at d115cb6d)
+Vector grep over module source for word-boundary __import__|importlib|exec|eval: 0 hits.
+Import lines at d115cb6d: line 16 only — "import ipaddress". CONFIRMS scan-note-l80.md.
+
+## Evidence diff fidelity check
+Regenerated `git diff c81249e9^ c81249e9 -- tests/...` vs evidence test-diff-l80.txt:
+byte-compare failed only due to encoding (UTF-16 BOM + CRLF from PowerShell capture);
+after normalizing BOM/CRLF the content is EQUAL (normalized equal: True).
