@@ -3151,6 +3151,51 @@ README-only discovery links, not application merges.
   live-server contact.
 - **Lane count: 5 confirmed** (L107, L109, L110, L111, L112).
 
+## 2026-12-11: L107/L110 landed at `97baf0b7` / `c5b65118`; L113/L114/L115 dispatched
+
+- **L107 landed at `97baf0b7`** — independent re-derivation of the L99 fresh
+  replay: **SOUND all four questions**. Delta re-derived: 1457→1458
+  `def test_` over the 32-commit range `195ef60d..d27acafb`; +1 exactly
+  `c81249e9`'s `test_module_has_no_dynamic_import_or_code_execution_vectors`;
+  parametrize count unchanged (476); `846937d2` assertion-value-only. Failure
+  names byte-identical across three sources (L99, L81 worktree, committed
+  L81 — 694 B, SHA `e836cafb…f4f2b0`); L99 hash manifest recomputed 12/12.
+  Guards verbatim at stdout 15/257; EXITCODE=1 consistent with the 7 floor
+  failures. All three disclosed deviations audited honest: stray file never
+  tracked and gone; HEAD drift docs-only with detached-worktree immunity;
+  UTF-16LE→UTF-8 re-encoding lossless (258 lines, all positions verified).
+  Advisories fold-only: A-1 (one identical −/+ hunk pair is a CR-at-eol
+  artifact, content-neutral); A-2 (L99's own scan omitted the manifest — L107
+  scanned it clean); A-3 (byte-level losslessness vs the overwritten original
+  not re-derivable; the receipt doesn't claim it — accurately described).
+  Hygiene: 0 candidates over receipt + all 13 evidence files.
+- **L110 landed at `c5b65118`** — review of the L55 Q01 installed-regression
+  receipt (`e17721d8`): **SOUND** all four questions. Every claim traces to a
+  cited evidence file or independent re-derivation (run pin `4fa73187`
+  confirmed as L47c landing; stdout citations exact at lines 15/247–253/
+  254–256; 7 FAILED node IDs match the L44 floor modulo the disclosed
+  worktree prefix; plugin SHA `c56915f7…` re-computed and matched; worktree
+  `nexus-q01-l55-wt` gone from list and disk). Q01 coherence: register
+  `not_run` untouched; receipt is pure feed-framing (results attributed to
+  `4fa73187` only). No-closure banner explicit. Hygiene clean (all hex hits
+  classified as disclosed test-artifact digests). Advisories N-1…N-5 (exit
+  codes asserted not persisted; historical exit-4-vs-2 discrepancy in
+  CURRENT-STATUS L1006-era record; 4952-file count not re-derivable
+  post-teardown, honestly disclosed; title wording scoped by banner; temp
+  reframe not repo-verifiable — read-only grep incidentally surfaced L102
+  lines, disclosed, not used for any verdict). **Q01 remains NOT_RUN.**
+- **L113 dispatched (VALIDATE):** independent review of the **L73 nocache
+  -cause receipt** — H14/image-chain record; verifies L94's C2 "equivalent
+  isolation" characterization against what L73 actually recorded. Read-only.
+- **L114 dispatched (VALIDATE):** independent review of the **ND-08
+  status-route receipt** (`nd08-status-route-l61-receipt-20261211.md`) —
+  deployment-contract family; spot-checks the /status route against source at
+  HEAD. Read-only; preview container untouched.
+- **L115 dispatched (VALIDATE):** independent review of the **L75 topology
+  -oracle hardening receipt** — oracle family (cf. L74/L103, L80/L108).
+  Read-only.
+- **Lane count: 5 confirmed** (L109, L111, L112, L114, L115).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
