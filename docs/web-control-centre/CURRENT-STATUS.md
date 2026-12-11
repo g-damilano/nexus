@@ -4044,6 +4044,29 @@ README-only discovery links, not application merges.
   preserve read-only/privacy and unknown evidence rules. No push/live/terminal
   declaration or filler lanes.
 
+## 2026-12-11: conservative consumed public-status v2 contract frozen
+
+- [Public observation contract](public-status-observation-contract-20261211.md)
+  resolves six attribution/privacy questions for bounded retained/coarse request
+  evidence, not current routing/DNS health. Public currentness context is null;
+  overall/routing/request state stays unknown even on passive success.
+- New consumed v2 projection fixes source-free DNS false to explicit unknown,
+  adds minute-bounded last actual observation/freshness and fixed prior-incident
+  summary. No counts/IDs/raw chronology/outcome aggregation, request-time sample
+  fabrication or positive currentness from cached/private binding.
+- Shared canonical pure evaluator/view must preserve authenticated snapshot's
+  exact existing effects/results; public path calls no config/profile/runtime/
+  history persistence/retention or control/probe work. V1 fixture projector
+  behavior stays exact; route literal changes via explicit v2 oracle delta.
+- Acquisition source released after independent ASV22 acceptance at `e3819d4f`.
+  Integrator authorizes contract§7 exact paired diagnostics/projection/server,
+  script mirror, route-test/new-test and new receipt/evidence boundary.
+  No UI/history-storage/config/adapter/account/acquisition changes.
+- Same BUILD and independent validator proceed contract-bound. Missing qualified
+  pure intent/runtime/profile captures remain exact future prerequisites for
+  current public health, not silently waived or blanket host-held.
+  No source/test execution credited to this design, push or terminal claim.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
