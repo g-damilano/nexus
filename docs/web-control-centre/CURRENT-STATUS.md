@@ -4458,6 +4458,17 @@ README-only discovery links, not application merges.
   regression. No unchanged whole-suite repeat, push/live/installed/human/native
   acceptance or terminal claim. Viewer STOP remains absolute.
 
+## 2026-12-11: ACR scope-consumption ordering clarified
+
+- Independent ACR review finds one material wording conflict, no source defect:
+  scope-before-take versus consumed canonical-scope drift. Source BUILD gated.
+- [Versioned clarification](account-change-review-contract-clarification-20261211.md)
+  matches authorized owner/session/purpose/token first, takes matching slot once,
+  then checks canonical scope. Drift consumes with409 and zero saves; wrong
+  owner/session/token cannot consume another review. Original contract retained.
+- Independent reconciliation required before release. Integration replay complete
+  RED with same7H12; no source/test change, extra full run, push or acceptance.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
