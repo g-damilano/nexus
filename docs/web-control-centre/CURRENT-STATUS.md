@@ -2230,6 +2230,53 @@ README-only discovery links, not application merges.
   phase** (no report yet; not polled). Blocker-report reframe remains
   sequenced behind the L45c outcome.
 
+## 2026-12-11: L70 landed at `b7b52ecd`; L74 dispatched — lane count 5 + L45c evidence phase
+
+- **L70 landed at `b7b52ecd`** — independent review of `3f4c643b` (ND-04
+  no-login contract): **all five questions SOUND**. Oracle strength proven by
+  mutation probes (emit `GATE_NOT_REQUIRED` → 1 failed; flip a readiness flag
+  → 3 failed — the oracle genuinely catches permissive verdicts);
+  consumption discipline verified (resolver consumed read-only, frozen blobs
+  untouched by the commit); spec fidelity at lines 69/71/108/111 matches the
+  code vocabulary; all non-claims hold; 42-test replay exit 0 at the pin.
+  Minor disclosed gaps: the non-dict `observed` branch of
+  `project_disclosure_binding` is untested (→ dispatched as **L74**) and the
+  flag loop iterates the module's own FLAGS tuple (theoretical only).
+  Credential scan clean; worktree removed; register untouched.
+- **L74 dispatched (BUILD):** oracle-pin the L70-disclosed non-dict branch —
+  tests-only on tests/test_management_no_login_posture.py (disjoint from
+  L72's transaction file); STOP if the observed path is anything other than
+  fail-closed (that would be a contract defect for orchestrator decision,
+  not a test fix). Module must stay byte-unmodified.
+- **Lane count: 5 confirmed** (L69, L71, L72, L73, L74) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
+## 2026-12-11: L71 landed at `8c4176e5`; L75 dispatched — lane count 5 + L45c evidence phase
+
+- **L71 landed at `8c4176e5`** — independent review of `4b50f056` (ND-05
+  coexistence vocabulary): **all six questions SOUND**. Oracle strength proven
+  with discrimination detail — dropping/downgrading each CONFLICT rule fails
+  its exact-outcome tests; fail-closed proven via 17 mutation cases (incl.
+  int-`1` bool rejection); "nothing probed" verified structurally (imports
+  only `ipaddress`) + runtime guard. Contract id unchanged; all six authority
+  flags source-literal `False` — no H5 closure path exists. Receipt counts
+  independently re-counted (46 baseline + 28 new = 74 ✓); replay at the pin:
+  **74 passed / exit 0**, guard lines verbatim. Advisory items recorded:
+  (1) contradiction rule rests on a single mutation case; (2) import-set
+  I/O-freedom is review-verified, not oracle-enforced; (3) cosmetic
+  vocabulary-test omission — item (1) converted into dispatched work.
+  Credential scan clean; worktree removed; register untouched.
+- **L75 dispatched (BUILD):** oracle-harden L71 advisory items — tests-only
+  on tests/test_management_topology_preflight.py (disjoint from L72's
+  transaction file, L74's no-login file): a second mutation case for the
+  contradictory-declaration rule + a static source-scan test pinning the
+  module's import set (no I/O imports). STOP-and-report if the source scan
+  finds unexpected imports. Module byte-unmodified required.
+- **Lane count: 5 confirmed** (L69, L72, L73, L74, L75) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
