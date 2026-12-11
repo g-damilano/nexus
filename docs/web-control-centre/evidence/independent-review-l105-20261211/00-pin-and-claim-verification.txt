@@ -1,0 +1,45 @@
+L105 evidence 00 — pin + reviewed-through + claim-backing verification (read-only git/file audit)
+Date: 2026-12-11. Lane L105 (VALIDATE), single-reviewer.
+
+== HEAD pins (pinned by this lane; orchestrator may move HEAD under sole-commit authority) ==
+session start HEAD:  d3fceab5ebe0ef758a492ac0e184a8a7351d4f62  (Fri Dec 11 13:43:24 2026 +0100, "docs(L103): review of L74 oracle receipt ...")
+end-of-audit HEAD:   dc7304ce30625a22c4597de27a5bf09deecf6a26  (HEAD moved during audit; expected under orchestrator authority)
+branch: feature/web-control-centre-v01
+All working-tree reads below were taken at the end-of-audit HEAD; receipt and register paths verified byte-identical at both diff checks (see evidence 02).
+
+== Reviewed-through pin: 805d1bae (register currentness_record.reviewed_through full hash) ==
+git cat-file -t 805d1bae6426b358fe0b2c37fcb4637d690f1dc8 -> commit
+git log -1: 805d1bae6426b358fe0b2c37fcb4637d690f1dc8, Thu Dec 3 23:10:33 2026 +0100,
+  "docs: index unqualified creation modal repair and request-shadow blocker"
+git merge-base --is-ancestor 805d1bae HEAD -> exit 0 (valid ancestor of HEAD)
+commits after 805d1bae..HEAD: 354 (at session start)
+Receipt line 53 cites short form "805d1bae"; register line 7 carries the full hash; prefixes match exactly.
+
+Characterization accuracy of "reviewed through 805d1bae":
+- Receipt: "Stage07 canonical candidate2 independent replay pending" — TRUE at that pin: the qualifying landing f2e92cc6 ("test: qualify canonical stage07 core with recoverable independent replay and retained creation hold", 23:42:15) is AFTER 805d1bae (23:10:33); ancestry verified 805d1bae is-ancestor-of f2e92cc6 = exit 0.
+- Receipt: "graphical creation defects open" — corroborated by 805d1bae's own subject ("unqualified creation modal repair and request-shadow blocker").
+- Receipt committed at e5e09d74 (23:18:54, "docs: append per-case currentness and exact stage publication receipts without changing oracles"), also an ancestor of HEAD (exit 0), i.e. written after the reviewed-through pin and before the stage07 qualification landing — internally coherent ordering.
+
+== Publication commits cited in receipt table (all verified) ==
+a2bf7131b14e4ef0156f4db7af5561e517b4713f — commit, Dec 3 20:37:12, "docs: qualify stage05 recovery with exact full population and Docker zoom"; ancestor of HEAD (exit 0). Cited as Stage05 qualified_feature; matches register UX-05-INTEGRATED-20261203.current_publication.qualified_feature (line 189) and stage05-source-readback.json "feature" field (line 3).
+dcd88dcbd1aea589ec10693e4143f3557effbddb — commit, Dec 3 20:38:11, "docs: index qualified stage05 recovery and exact integrated validation"; NOT an ancestor of HEAD (exit 1) — correct: it is a README-only MAIN commit, contained in origin/main (git branch -a --contains lists remotes/origin/main). Matches stage05-main-readback.json commit + changed_paths ["README-only"] and register line 190.
+4681c5fb735d1074554402190245174887d58490 — commit, Dec 3 22:08:07, "docs: qualify stage06 single-file workflows with full population and Docker zoom"; ancestor of HEAD (exit 0). Matches register UX-06 current_publication (line 172) and stage06-source-readback.json commit fields.
+f6288a333279030789edc16d15409ba407036292 — commit, Dec 3 22:10:06, "docs: index qualified stage06 single-file workflows and exact integrated evidence"; NOT an ancestor of HEAD (exit 1) — correct: README-only MAIN commit in origin/main. Matches stage06-main-readback.json and register line 173.
+
+== Cited evidence files (all exist; hashes independently recomputed) ==
+docs/web-control-centre/evidence/acceptance-currentness-v1/ contains: .gitattributes, stage05-source-readback.json (10461 B), stage05-main-readback.json (340 B), stage06-source-readback.json (35952 B), stage06-main-readback.json (340 B), validation.json (1435 B). All four links in receipt lines 16-19 resolve relative to the receipt's directory.
+SHA-256 recomputed vs validation.json "copied_remote_readbacks" recorded hashes — exact match on all 4:
+  stage05-source-readback.json 90f90049094d16c7a28a654403376007dc16ce2542404bf9ed4a1b299a9eaf0e
+  stage05-main-readback.json  bad5c6f2a37eef41724c2a62762ce19bcd80e3ef5b39cf9a3e962e666611b17d
+  stage06-source-readback.json 92d1152528d916b8634fd69a89e0f157902b9c38a5de0a8ee183a0bbdbf8b1ba
+  stage06-main-readback.json  46900993e56a3168e2f02e35507a44dc30ae8061d1e9a99e1444add2074af57c
+Main readbacks carry changed_paths ["README-only"] and exact_bytes_equal true, matching the receipt's "README-only main" column framing.
+
+== Receipt-time register state (git show e5e09d74:...UX-ACCEPTANCE-REGISTER-v1.json, parsed) ==
+requirements array length: 41
+statuses: PASS_SCOPED=31, HOLD=5, NOT_RUN=5 (exact match with validation.json status_counts and receipt's "31 PASS_SCOPED" / "all41 original case IDs" claims)
+currentness_record.per_case entries: 41 (one per case ID)
+
+== Current register (HEAD dc7304ce) — for snapshot-vs-now framing ==
+statuses: PASS_SCOPED=34, HOLD=2, NOT_RUN=5 (D01/D03/D04 moved HOLD->PASS_SCOPED via later qualified records; L03/D02 remain HOLD)
+per_case still lists D01/D03/D04 as "hold" — frozen 20261203 snapshot behavior, explicitly declared by the register's own limits text ("Earlier currentness_record is a historical ... snapshot, not an override of these later explicit dispositions") and flagged identically by L100 advisory A-2. No new drift found by this lane.

@@ -1,0 +1,27 @@
+L105 evidence 01 — rule-vs-register alignment + disposition language audit
+
+== Rule text comparison ==
+Receipt (lines 26-34): "31 PASS_SCOPED statuses remain their named historical cohorts, not blanket qualification of current/future HEAD ... narrower real IO, suite or zoom evidence does not close [NOT_RUN obligations]."
+Register line 8 (currentness_record.rule): "Every PASS_SCOPED below belongs only to its linked historical execution cohort, never automatically to this or a future HEAD. Old observed/closure pending text is retained; append-only publication/current-disposition records qualify it."
+Assessment: same rule, same substance. The receipt states the operative consequence (historical-cohort-only, no blanket carry-forward, no closure by narrower evidence); the register states the rule plus the retention/append-only qualifier. The register's case_disposition_values (lines 10-14) formalize exactly the receipt's per-group dispositions:
+  receipt "S07/C01/C03 ... A01's expanded composition scope is reopened; no claim that prior controls failed"  <-> register reopened_composition ("Historical functional result retained; expanded A01 composition scope reopened, not a claim that prior safety tests failed") and per_case S07/C01/C03 audits ("retain Stop safety, do not hide distinct blockers") — MATCH.
+  receipt "E01/E04/P05/L02 ... A02's layout/task hypothesis separately flagged for paired evidence" <-> register usability_followup on exactly E01, E04, P05, L02 with audit A02 — MATCH (same four IDs, no others).
+  receipt "L03/D01-D04 remain held" <-> register hold on exactly L03, D01, D02, D03, D04 — MATCH.
+  receipt "H01/H02/Q01-Q03 remain NOT_RUN ... narrower evidence does not close" <-> register not_run on exactly H01, H02, Q01, Q02, Q03 — MATCH.
+
+== Case-identity claims vs register requirement scenarios ==
+D02 scenario: "Normal status/advanced toggle; log availability/filter/export where backend qualified" <-> receipt "D02 is Advanced/log disclosure" — consistent (and receipt's warning that D02 must not be interchanged with D03 is honored: D03 scenario is "Encrypted history repair, archive export/...").
+Q01 scenario: "Frozen full and installed regression plus all affected browser and negative controls" <-> receipt "Q01 is frozen full/installed/critical regression" — MATCH.
+Q02 scenario: "Real rendered app 320-1920 px, actual 200% zoom, full keyboard and accessibility checks" <-> receipt "Q02 rendered accessibility" — consistent summary.
+Q03 scenario: "Paired NO_CHANGE vs candidate on identical operator tasks; human review" <-> receipt "Q03 paired tasks/human review" — MATCH. Receipt's "not an invented substitute live-authority gate" is a non-overclaim, consistent with NOT_RUN disposition.
+
+== Downstream consumption check (L69 memo via L92, L100) ==
+L92 (independent-review-l92-receipt-20261211.md) Q2 item 1: consumes "reviewed_through 805d1bae" and line-8 rule verbatim; applies "stale as byte-claims, current as holds" — aligned with the receipt's framing; counts 302/11/23 measured from that pin.
+L100 (independent-review-l100-receipt-20261211.md) Q2: currentness block intact, rule text verbatim, reviewed_through valid ancestor; advisory A-2 flags the frozen per_case snapshot (D01/D03/D04 "hold" vs rows PASS_SCOPED) as snapshot behavior, instructing §2.1 readers to cite row status, not the snapshot — aligned with the receipt's own "historical cohort" framing; no conflict with anything the receipt claims.
+L100's asserted 34/2/5 is the CURRENT register state; the receipt's 31/5/5 is the 20261203 snapshot state. Both are true at their respective pins (verified independently in evidence 00). No drift: the receipt never claims its counts are current, and the register explicitly demotes the currentness_record to a historical snapshot.
+
+== Register hygiene observation (not a receipt defect) ==
+Register line 103 (UX-07-INTEGRATED-20261203.limits) reads "historical805d snapshot" — missing space; introduced by commit f2e92cc6 (Dec 3 23:42:15, after 805d1bae, verified via git log -S). L100 quotes the same clause with the space restored ("historical 805d"). Cosmetic typo in the register; orchestrator is sole register editor — advisory only.
+
+== Disposition language (no-closure audit) ==
+Searched the receipt for closure/acceptance language: the receipt contains NO gate-closure claim, NO register-change claim, NO acceptance by inference. Explicit non-closure statements: "not closed by this document" (line 55), "No runtime main merge, operator-state change, live operation or release" (line 57), "This is metadata integrity, not another application passing population" (line 45), "no unverified new recovery or whole-product G17 claim is invented" (line 51). All honored.

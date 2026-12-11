@@ -1,0 +1,23 @@
+L105 evidence 02 — hygiene scan + boundary confirmation (read-only git/file audit)
+
+== Credential scan ==
+Target: docs/web-control-centre/acceptance-currentness-20261203.md (subject receipt) and this lane's evidence dir.
+Patterns (Select-String, case-insensitive): password | secret | token | api[_-]?key | bearer | credential | BEGIN.*PRIVATE KEY | mysql:// | postgres:// | mongodb
+Receipt hits: 0.
+Evidence dir: this lane's own three files contain no credential literals; the only high-entropy strings written here are git commit SHAs (40-hex) and SHA-256 digests — documentation-grade, classified as known false-positive classes, not echoed as secrets. No fixture canaries, no connection strings, no key material anywhere in scope.
+
+== Boundary: git status ==
+At session start, git status --porcelain showed pre-existing untracked artifacts belonging to OTHER lanes (L99 evidence dir + receipt, L101 evidence dir, L102 evidence dir) — observed, never created, read, or modified by this lane.
+This lane added exactly two paths:
+  docs/web-control-centre/independent-review-l105-receipt-20261211.md
+  docs/web-control-centre/evidence/independent-review-l105-20261211/ (3 evidence files)
+No other-lane artifacts created or touched (L99/L101/L102 dirs untouched).
+
+== Zero-modification checks ==
+git diff --exit-code -- docs/web-control-centre/acceptance-currentness-20261203.md            -> exit 0 (receipt unmodified)
+git diff --exit-code -- docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json  -> exit 0 (register unmodified)
+Neither path ever appeared as modified in git status during this session.
+
+== Activity constraints honored ==
+No commits, no pushes, no worktrees, no test runs, no docker, no app runs. Read-only git (log/cat-file/merge-base/diff/status/branch --contains/show) and file reads only. Orchestrator remains sole committer and sole register editor.
+Note: HEAD moved d3fceab5 -> dc7304ce during the audit (orchestrator landings); both pins recorded in evidence 00. Receipt and register were byte-stable across the whole audit window per the two diff checks.
