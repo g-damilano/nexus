@@ -4377,6 +4377,27 @@ README-only discovery links, not application merges.
   all-ring/history completeness, raw messages, default/persistence changes,
   push/live actions and terminal declaration.
 
+## 2026-12-11: protected filtered-log query/export candidate integrated
+
+- BUILD consumes one qualified snapshot64 through actual protected POST; exact
+  UTC bounds, newest matching sequence tail, copied closed rows, distinct query
+  counts and unchanged upstream loss/coverage. Export changes fixed header only.
+- Fresh affected baseline30 passed/2.81s; candidate125 passed/7.70s,
+  native exit0/guard[] (30 existing+95 new). No failures, fixture correction,
+  source repair or oracle change. Canonical executor/Logger/real-Loguru seam
+  exercised; high-volume facade rows labelled separately, not fake provenance.
+- Only server mirrors add159 lines each plus new tests/receipt/evidence. Existing
+  source/logger/lifecycle, old GET handlers and middleware policy unchanged.
+  Fourteen captured identities stable; original real-Loguru plugin retained.
+  Integrator scan10 files zero credential-pattern matches; mirrors raw-byte
+  equal, three owned hashes match manifest; source whitespace checks pass.
+- Candidate manifest `ac864a58…15349` is content identity, not a commit.
+  Independent exact-commit LQ01–12 validation pending; no current whole-head
+  regression claimed or unchanged full-suite repetition.
+- VIEWER STOP unchanged; no installed/browser/full D02, all-history/service
+  attribution, source activation/default changes, H12/Q01/G17 closure, push or
+  live operations. Remaining product obligations and terminal state still open.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

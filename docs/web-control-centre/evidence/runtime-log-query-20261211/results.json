@@ -1,0 +1,16 @@
+{
+  "base": "ed9bbe48c24902401036b4598e087a339c09260d",
+  "guard_preflight_native_exit": 0,
+  "baseline": {"passed": 30, "failed": 0, "elapsed_seconds": 2.81, "native_exit": 0, "guard": []},
+  "candidate": {"passed": 125, "failed": 0, "elapsed_seconds": 7.70, "native_exit": 0, "guard": [], "original_cases": 30, "new_cases": 95},
+  "fixture_corrections": 0,
+  "source_repairs_after_failure": 0,
+  "before_after_hash_differences": 0,
+  "candidate_path_blob_sha256": "ac864a589a3f4d7e33ddb9df4487fbc477ea536fa192bdfb30da8634ee815349",
+  "identity_is_commit": false,
+  "independent_committed_replay": "PENDING",
+  "viewer_stop": "UNCHANGED",
+  "source_qualification": "CARRIED_UNCHANGED_NOT_REPLAYED",
+  "full_D02_installed_browser_human_live_acceptance": "NOT_CLAIMED",
+  "raw_captures": "APPROVED_OPENCODE_TEMP_ONLY"
+}

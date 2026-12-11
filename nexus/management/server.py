@@ -8,7 +8,9 @@ import hashlib
 import hmac
 import ipaddress
 import json
+from datetime import datetime
 from pathlib import Path
+import re
 import secrets
 import time
 
@@ -48,6 +50,112 @@ ASSETS = {
     "nexus-mark.svg": "image/svg+xml",
     "icons.svg": "image/svg+xml",
 }
+
+
+def _log_query_fields(value, fields):
+    return (type(value) is dict and len(value) == len(fields)
+            and all(type(key) is str for key in value) and set(value) == fields)
+
+
+def _log_query_stamp(value):
+    if (type(value) is not str or len(value) != 27
+            or re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}Z", value) is None):
+        raise ValueError
+    stamp = datetime.fromisoformat(value[:-1] + "+00:00")
+    if not 1970 <= stamp.year <= 9998:
+        raise ValueError
+    return stamp
+
+
+def _log_query_request(body):
+    if not _log_query_fields(body, {"from_utc", "to_utc", "severity", "limit", "export"}):
+        raise ValueError
+    if (type(body["severity"]) is not str or body["severity"] != "error"
+            or type(body["limit"]) is not int or not 1 <= body["limit"] <= 64
+            or type(body["export"]) is not bool):
+        raise ValueError
+    lower = None if body["from_utc"] is None else _log_query_stamp(body["from_utc"])
+    upper = None if body["to_utc"] is None else _log_query_stamp(body["to_utc"])
+    if lower is not None and upper is not None and lower > upper:
+        raise ValueError
+    return lower, upper
+
+
+def _log_query_result(snapshot, body, lower, upper):
+    """Validate/copy the one qualified capture; never inspect the source ring."""
+    from nexus.observability.runtime_logs import _MESSAGE
+    metadata = {
+        "coverage", "retention", "state", "attach_generation", "capacity", "snapshot_limit",
+        "truncated", "oldest_sequence", "latest_sequence", "evicted", "discarded_on_attach",
+        "rejected", "ignored", "observer_failures",
+    }
+    if not _log_query_fields(snapshot, metadata | {"rows"}):
+        raise ValueError
+    for name, expected in (
+        ("coverage", "connection_executor_attempt_failure_only"),
+        ("retention", "volatile_attach_window_not_continuous_or_durable_audit"),
+    ):
+        if type(snapshot[name]) is not str or snapshot[name] != expected:
+            raise ValueError
+    if type(snapshot["state"]) is not str or snapshot["state"] not in {"attached", "detached"}:
+        raise ValueError
+    for name, low, high in [
+        ("capacity", 256, 256), ("snapshot_limit", 64, 64), ("truncated", 0, 192),
+        *((name, 0, (1 << 63) - 1) for name in (
+            "attach_generation", "evicted", "discarded_on_attach", "rejected", "ignored", "observer_failures")),
+    ]:
+        if type(snapshot[name]) is not int or not low <= snapshot[name] <= high:
+            raise ValueError
+    rows = snapshot["rows"]
+    if type(rows) is not list or len(rows) > 64:
+        raise ValueError
+    oldest, latest = snapshot["oldest_sequence"], snapshot["latest_sequence"]
+    if not rows:
+        if oldest is not None or latest is not None or snapshot["truncated"] != 0:
+            raise ValueError
+    elif (type(oldest) is not int or type(latest) is not int
+          or not 1 <= oldest <= latest <= (1 << 63) - 1 or snapshot["attach_generation"] == 0):
+        raise ValueError
+    fields = {"timestamp", "attempt", "dry_run", "execution_context", "severity", "kind",
+              "message", "source", "scope", "sequence", "attach_generation"}
+    matched, previous = [], 0
+    for row in rows:
+        if not _log_query_fields(row, fields):
+            raise ValueError
+        for name, low, high in (
+            ("attempt", 1, 2147483647), ("sequence", 1, (1 << 63) - 1),
+            ("attach_generation", 1, (1 << 63) - 1),
+        ):
+            if type(row[name]) is not int or not low <= row[name] <= high:
+                raise ValueError
+        if (type(row["dry_run"]) is not bool or row["sequence"] <= previous
+                or row["attach_generation"] != snapshot["attach_generation"]):
+            raise ValueError
+        for name, expected in (
+            ("severity", "error"), ("kind", "executor_attempt_failure"), ("message", _MESSAGE),
+            ("source", "connection_executor"), ("scope", "runtime_retry_log_only_not_health"),
+            ("execution_context", "dry_run_test" if row["dry_run"] else "non_dry_run_not_live_proof"),
+        ):
+            if type(row[name]) is not str or row[name] != expected:
+                raise ValueError
+        stamp = _log_query_stamp(row["timestamp"])
+        previous = row["sequence"]
+        if (lower is None or lower <= stamp) and (upper is None or stamp <= upper):
+            matched.append(dict(row))
+    if rows and (
+        rows[-1]["sequence"] != latest or rows[0]["sequence"] < oldest
+        or (len(rows) < 64 and (snapshot["truncated"] != 0 or rows[0]["sequence"] != oldest))
+    ):
+        raise ValueError
+    selected = matched[-body["limit"]:]
+    return {
+        "contract": "nexus.runtime-log-query/1", "rows": selected,
+        "query": {key: body[key] for key in ("from_utc", "to_utc", "severity", "limit")},
+        "query_coverage": "retrieved_snapshot64_only_not_complete_window_or_history",
+        "retrieved_count": len(rows), "matched_count": len(matched), "returned_count": len(selected),
+        "query_truncated": len(matched) - len(selected),
+        "source_snapshot": {key: value for key, value in snapshot.items() if key != "rows"},
+    }
 
 
 class Management:
@@ -826,6 +934,56 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             "coverage": "connection_executor_attempt_failure_only",
         }, status=503)
 
+    async def runtime_log_query(request):
+        caller = asyncio.current_task()
+        try:
+            if request.headers.get("Content-Encoding", "identity") != "identity":
+                raise ValueError
+            body = await _json(request, strict_constants=True)
+            lower, upper = _log_query_request(body)
+        except (web.HTTPBadRequest, ValueError, TypeError, KeyError):
+            return web.json_response({"error": "Invalid runtime log query.",
+                                      "reason": "invalid_runtime_log_query"}, status=400)
+
+        def check_authority():
+            if caller is not None and caller.cancelling():
+                raise asyncio.CancelledError
+            fresh = manager.session(request)
+            transport = request.transport
+            if (caller is None or fresh is None
+                    or not hmac.compare_digest(request.headers.get("X-Nexus-CSRF", ""), fresh[1])
+                    or transport is None or transport.is_closing() is not False):
+                raise web.HTTPUnauthorized(text="Local login required.")
+
+        def unavailable():
+            return web.json_response({
+                "error": "Runtime log source unavailable.", "state": "unavailable",
+                "coverage": "connection_executor_attempt_failure_only",
+            }, status=503)
+
+        check_authority()
+        from nexus.observability.runtime_logs import RuntimeLogSource
+        source = manager.runtime_log_source
+        success = False
+        try:
+            if type(source) is not RuntimeLogSource:
+                response = unavailable()
+            else:
+                snapshot = source.snapshot(64)
+                response = web.json_response(_log_query_result(snapshot, body, lower, upper))
+                success = True
+        except Exception:
+            response = unavailable()
+        # No await since the single source capture. These checks protect delivery,
+        # not source lifecycle: same-source drift keeps the captured metadata.
+        check_authority()
+        if manager.runtime_log_source is not source:
+            return unavailable()
+        if success and body["export"]:
+            response.headers["Content-Disposition"] = (
+                'attachment; filename="nexus-runtime-retry-log-query.json"')
+        return response
+
     async def events(request):
         try:
             filters = {}
@@ -1032,6 +1190,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_get("/api/status", service_status)
     app.router.add_get("/api/runtime-logs", runtime_logs)
     app.router.add_get("/api/runtime-logs/export", runtime_logs)
+    app.router.add_post("/api/runtime-logs/query", runtime_log_query)
     app.router.add_get("/api/events", events)
     app.router.add_get("/api/events/export", events)
     app.router.add_post("/api/history/backup", history_backup)
