@@ -362,7 +362,10 @@ class ProviderSetup:
                     raise ValueError
             _, fresh_binding, current = self._check(owner, provider, revision)
             if (current is not row or fresh_binding != binding or row.cancelled.is_set()
-                    or not authorized() or self.clock() >= row.verified_until):
+                    or not authorized() or row.phase != "sample_verified"
+                    or self.clock() >= row.verified_until
+                    or self._cleanup_hold or provider in self._setup_holds
+                    or (owner, provider) in self._inflight):
                 raise ValueError
             identity = {"provider_id": provider, "library_version": manifest["version"],
                         "manifest_sha256": binding}

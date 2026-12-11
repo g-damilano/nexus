@@ -3815,6 +3815,24 @@ README-only discovery links, not application merges.
   Ten validator files integrator-scanned: zero credential-pattern matches.
   One repair line active; validator gated. No push or product gate closure.
 
+## 2026-12-11: final completion-fence correction candidate
+
+- Same BUILD repaired only packaged/root provider_setup final precommit guard:
+  phase, global cleanup, provider setup hold and owner/provider inflight are
+  rechecked after second mapping. Four discriminating regressions assert zero
+  saves/exact state preservation/cleared consumed proof for those transitions.
+- Fresh original held-out-node baseline reproduced1 failure/native exit1;
+  corrected affected population83 passed/11.03s/native exit0/guard[]:
+  durable44 + setup32 + HTTP6 + unchanged independent failing-node1.
+  Existing temporary-cleanup PermissionError retained; no permission or harness
+  workaround. Original critical failure/oracle evidence untouched.
+- Integrator raw hashes match source/mirror/test receipt; source pairs byte-equal
+  and scoped whitespace check passed. Five scanned files have five known
+  unchanged identifier/helper pattern matches, no literals or evidence hits.
+- New correction receipt/evidence, not an edit to sealed original producer or
+  validator records. Independent acceptance pending new exact committed replay.
+  No library/server/UI/account/default/schema expansion, push or live operation.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

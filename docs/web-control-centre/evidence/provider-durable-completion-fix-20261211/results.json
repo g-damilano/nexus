@@ -1,0 +1,102 @@
+{
+  "scope": "producer correction of final precommit completion authority guard",
+  "custody": "LOCAL_ONLY; integrator owns commit and independent-validator resume",
+  "recovery_head": "e1159c50171b976ab1794a42bfb8afaa787e9557",
+  "blocked_candidate": "ee7620470e84c1835d2ca5e49f79f07eb1880f0b",
+  "blocked_independent_observation": {
+    "source": "docs/web-control-centre/provider-durable-completion-validation-20261211.md",
+    "collected": 143, "passed": 142, "failed": 1, "seconds": 12.72, "exit": 1,
+    "guard_blocked_events": [],
+    "failed_node": "test_independent_pdc.py::test_cleanup_hold_arising_during_final_mapping_prevents_commit",
+    "reached": "two actual inventory snapshots; cleanup hold true; save calls [True] instead of []",
+    "not_reached": "byte preservation and final can_complete assertions after failed save-count assertion"
+  },
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "environment": "Existing supported CPython3.12.10 Windows AMD64 environment; unchanged canonical offline harness and plugins",
+  "command_prefix": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py",
+  "runs": [
+    {
+      "phase": "guard",
+      "arguments": "--check-guard",
+      "exit": 0,
+      "result": "asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution"
+    },
+    {
+      "phase": "fresh producer reproduction before edits",
+      "arguments": "-q --tb=short -o addopts= -p pytest_asyncio.plugin docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py::test_cleanup_hold_arising_during_final_mapping_prevents_commit",
+      "collected": 1, "passed": 0, "failed": 1, "seconds": 1.43, "exit": 1,
+      "guard_blocked_events": [],
+      "actual": "same unchanged held-out oracle, line199 saves == []; actual [True]",
+      "before_after_hashes_equal": true
+    },
+    {
+      "phase": "final affected replay",
+      "arguments": "-q --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_durable_completion.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py::test_cleanup_hold_arising_during_final_mapping_prevents_commit",
+      "collected": 83, "passed": 83, "failed": 0, "seconds": 11.03, "exit": 0,
+      "guard_blocked_events": [],
+      "population": "44 durable cases (40 original +4 regressions),32 unchanged setup,6 unchanged HTTP integration,1 unchanged held-out regression",
+      "before_after_hashes_equal": true,
+      "packaged_imports": "src/nexus"
+    }
+  ],
+  "warnings": [
+    "Existing pytest-asyncio unset loop scope deprecation in both test runs",
+    "Both test runs: isolated tempdir cleanup incomplete (PermissionError); harness preserves actual pytest exit code",
+    "No cleanup retry, harness change or directory deletion performed"
+  ],
+  "baseline_owned_sha256": {
+    "src/nexus/management/provider_setup.py": "8ad59c355965b4a2dd14c1912a80831cbe80ba3dea70987d182ac4716f58274f",
+    "nexus/management/provider_setup.py": "8ad59c355965b4a2dd14c1912a80831cbe80ba3dea70987d182ac4716f58274f",
+    "tests/test_provider_durable_completion.py": "bc84a66292b3d50d3c961ad29a66e98dc6901ca2d63d6799efaf25250aeb4e87"
+  },
+  "final_owned_sha256": {
+    "src/nexus/management/provider_setup.py": "d360ab929a75d86da7a0d27106fcc6a1975cfee5755fc3943fb02b02b8ee8d94",
+    "nexus/management/provider_setup.py": "d360ab929a75d86da7a0d27106fcc6a1975cfee5755fc3943fb02b02b8ee8d94",
+    "tests/test_provider_durable_completion.py": "40ae60002d5b2b14d8d044401e824a4943b9b2cad7ea1252fcbfc3f56c7e4070"
+  },
+  "unchanged_before_after_sha256": {
+    "src/nexus/management/server.py": "18ebc924cf693e3ce65d48bb4ac203adb086ccb63294cd42db2f4d1a2a216a79",
+    "src/nexus/providers/library.py": "7cc1d04a0f6b4c971677b40dc36862cdefe4edbf904c6a0e22b652320828e505",
+    "src/nexus/management/accounts.py": "145bc29fabec4c1ea0dcd3abe944202729809bac17801e853c60e072bbaeddc9",
+    "src/nexus/management/configuration.py": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+    "scripts/safe_pytest.py": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "docs/web-control-centre/provider-durable-completion-validation-20261211.md": "123170fe876aef60457453298d1b4ce16759bc3435d9242f9ece23449ce87ef2",
+    "docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py": "add29610fa185af33246d7b0bc942b767b24a6196b29f6f5a5b8952f5c42cac8",
+    "docs/web-control-centre/provider-durable-completion-receipt-20261211.md": "d1ec3aeecf5c82c588480033563efd190ff42a21e7dd4b63a2ff9af55649b603",
+    "docs/web-control-centre/evidence/provider-durable-completion-20261211/results.json": "13e8158fe261b8a55863480cd2246041cb2ef5a1f853e20b41cb6f4e1a54dd82"
+  },
+  "regressions": [
+    {
+      "fault": "cleanup_hold",
+      "injected_at": "second real internal inventory snapshot",
+      "save_count": 0, "configuration_unchanged": true, "key_unchanged": true,
+      "phase": "binding_rejected", "secrets_and_proof_cleared": true
+    },
+    {
+      "fault": "provider_hold",
+      "injected_at": "second real internal inventory snapshot",
+      "save_count": 0, "configuration_unchanged": true, "key_unchanged": true,
+      "phase": "binding_rejected", "secrets_and_proof_cleared": true
+    },
+    {
+      "fault": "inflight",
+      "injected_at": "second real internal inventory snapshot",
+      "save_count": 0, "configuration_unchanged": true, "key_unchanged": true,
+      "phase": "binding_rejected", "secrets_and_proof_cleared": true
+    },
+    {
+      "fault": "phase",
+      "injected_at": "second real internal inventory snapshot",
+      "save_count": 0, "configuration_unchanged": true, "key_unchanged": true,
+      "phase": "binding_rejected", "secrets_and_proof_cleared": true
+    }
+  ],
+  "mirror_raw_byte_equal": true,
+  "acceptance": "Producer PASS_SCOPED_CORRECTION only; independent acceptance NOT_CLAIMED",
+  "residuals": [
+    "Same independent validator must resume at exact integrator-committed correction",
+    "UI backend-only503 enabling gate unchanged; rendered Settings remains held",
+    "All prior namespace/downgrade/live/installed/native-method limits unchanged",
+    "No commits/push/network/live credentials/Docker/workers/occupancy or unrelated production edits"
+  ]
+}

@@ -365,6 +365,60 @@ def test_dependencies_changed_during_mapping_rechecked_before_save(tmp_path, mon
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize("fault", ["cleanup_hold", "provider_hold", "inflight", "phase"])
+def test_final_mapping_rechecks_all_mutable_completion_holds(tmp_path, monkeypatch, fault):
+    state, _, _, _, _, setup, browser = environment(tmp_path)
+    inspect = Management.provider_inventory
+    save = setup.accounts.save
+    inventory_calls, saves = [], []
+
+    def inventory(manager):
+        records = inspect(manager)
+        inventory_calls.append(True)
+        if len(inventory_calls) == 2:
+            (owner, provider), draft = next(iter(setup._drafts.items()))
+            if fault == "cleanup_hold":
+                setup._cleanup_hold = True
+            elif fault == "provider_hold":
+                setup._setup_holds.add(provider)
+            elif fault == "inflight":
+                setup._inflight[(owner, provider)] = draft
+            else:
+                draft.phase = "sample_required"
+        return records
+
+    def observed_save(**kwargs):
+        saves.append(True)  # Delegate to the actual canonical write if wrongly reached.
+        return save(**kwargs)
+
+    monkeypatch.setattr(Management, "provider_inventory", inventory)
+    monkeypatch.setattr(setup.accounts, "save", observed_save)
+
+    async def scenario():
+        try:
+            revision = await verified(browser, state)
+            before = state.config_path.read_bytes()
+            key_before = state.key_path.read_bytes()
+            response = await operation(browser, "complete", revision)
+            assert response.status == 200, response.text
+            assert len(inventory_calls) == 2
+            assert saves == []
+            assert state.config_path.read_bytes() == before
+            assert state.key_path.read_bytes() == key_before
+            value = json.loads(response.text)
+            assert row(value)["phase"] == "binding_rejected"
+            assert not row(value)["can_complete"] and not row(value)["credentials_staged"]
+            assert value["persisted_bindings"] == []
+            assert all(not draft.username and not draft.password and draft.verified_until == 0
+                       for draft in setup._drafts.values())
+            no_secrets(value, state)
+        finally:
+            setup._inflight.clear()  # Only the synthetic pending marker belongs to this test.
+            await browser.app.cleanup()
+
+    asyncio.run(scenario())
+
+
 def test_completion_foreign_endpoint_ownership_is_atomic(tmp_path):
     state, _, _, _, _, setup, browser = environment(tmp_path)
     setup.accounts.save(
