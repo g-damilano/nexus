@@ -1,0 +1,44 @@
+L78 independent-review test capture — 2026-12-11 — exact harness, never bare pytest.
+Executed in detached scratch worktree H:\nexus-l78-wt at 56c80890
+(HEAD verified 56c80890ab9603427f3183abc66ea610f5ee64fe; `git status --porcelain` empty at setup).
+
+Command (both runs):
+  $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin <file>
+
+=== RUN 1: tests/test_management_topology_preflight.py (primary suite) ===
+
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 0.11s
+Offline guard blocked events: []
+EXIT=0
+
+Guard lines verbatim: "Packaged imports: <repo>/src/nexus; offline guard active"
+and "Offline guard blocked events: []" — both present, exactly as claimed.
+Count matches the commit claim: 76 passed (74 pre-existing + 2 new). The 2 new
+tests are plain (non-parametrized) functions at committed test-file lines 398 and
+424, so 76 - 2 = 74 pre-existing is arithmetically exact given the run and the
+committed diff (which deletes no assertion content). The L75 receipt's historical
+split "46 baseline + 28 ND-05" is inherited from L71 and was not independently
+recounted here.
+(The pytest-asyncio deprecation warning is environmental and identical to the one
+recorded in the L75 evidence.)
+
+=== RUN 2: tests/test_management_deployment_preflight.py (adjacent regression) ===
+
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+.................................................                        [100%]
+49 passed in 0.06s
+Offline guard blocked events: []
+EXIT=0
+
+Count matches the commit claim: 49 passed, exit 0.

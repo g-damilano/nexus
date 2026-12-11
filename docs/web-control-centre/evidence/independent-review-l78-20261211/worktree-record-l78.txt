@@ -1,0 +1,30 @@
+L78 worktree lifecycle record — 2026-12-11.
+
+1) Creation (detached scratch, per lane isolation rule):
+   Command: git worktree add --detach H:\nexus-l78-wt 56c80890
+   Output:  "Preparing worktree (detached HEAD 56c80890)" ... checkout completed
+            (5132 files).
+   Verify:  git -C H:\nexus-l78-wt rev-parse HEAD
+            -> 56c80890ab9603427f3183abc66ea610f5ee64fe
+            git -C H:\nexus-l78-wt status --porcelain -> EMPTY (clean checkout).
+
+2) Use (read-only review):
+   - Both suite runs executed inside H:\nexus-l78-wt via the exact harness
+     (capture: test-output-l78.txt; 76 passed / 49 passed, exit 0 each).
+   - The mutation experiment script (approved temp dir) read only
+     H:\nexus-l78-wt\scripts\management_topology_preflight.py (blob d2222714...);
+     all mutants were in-memory (capture: mutation-experiment-l78.txt).
+   - No file inside the worktree was modified.
+
+3) Teardown:
+   Command: git worktree remove --force H:\nexus-l78-wt
+   Verify:  git worktree list -> H:/nexus-l78-wt ABSENT (remaining entries belong
+            to other lanes: nexus-wcc-v01 main, nexus-baseline-l41-wt,
+            nexus-campaign-wt, nexus-fullsuite-l44-wt, nexus-fullsuite-wt,
+            nexus-l73-wt — none entered or modified by L78).
+            Test-Path H:\nexus-l78-wt -> False (directory removed).
+
+   Note: at teardown the main worktree HEAD had moved to 98913cd9 on
+   feature/web-control-centre-v01 due to concurrent-lane commits. L78's review
+   remains pinned to 56c80890 throughout; nothing in this review depends on the
+   moved HEAD.

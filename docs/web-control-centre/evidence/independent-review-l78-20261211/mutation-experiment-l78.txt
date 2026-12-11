@@ -1,0 +1,189 @@
+L78 independent-review mutation experiment — 2026-12-11.
+Purpose: empirically settle review questions 1 (discrimination of the new
+contradiction-rule case) and 2 (coverage of the AST import-set oracle).
+Method: READ-ONLY w.r.t. the repository. The script lived in the approved temp
+dir (C:\Users\giaco\AppData\Local\Temp\opencode\l78-mutation-experiment.py),
+read the committed module from the detached scratch worktree H:\nexus-l78-wt
+(blob d222271499feb84f7ca225eed410a7a890816416), built throwaway IN-MEMORY
+mutants, and evaluated both oracle shapes against each. No repo file was
+modified; the worktree was removed after the run (see worktree-record-l78.txt).
+
+=== SCRIPT (verbatim) ===
+
+"""L78 independent-review mutation experiment (READ-ONLY w.r.t. the repo).
+
+Reads the committed module blob from the detached scratch worktree, builds
+throwaway in-memory mutants, and evaluates the new/old oracle shapes against
+each. No repo file is modified; this script lives in the approved temp dir.
+
+Shapes:
+  NEW = test_contradictory_dns_declaration_with_multiple_occupants_fails_closed
+        (test file lines 398-417): server_present=False, two occupants with
+        mixed dns_owner, nexus_publishes_dns=True.
+  OLD = the existing single mutation case, parametrize entry at test file
+        line 320 (dns_server_present: False only; base shape has ONE occupant
+        dnsmasq/dns_owner=True and nexus_publishes_dns=False).
+"""
+import ast
+
+MODULE_PATH = r"H:\nexus-l78-wt\scripts\management_topology_preflight.py"
+
+with open(MODULE_PATH, encoding="utf-8") as fh:
+    SRC = fh.read()
+
+LINES = SRC.splitlines(keepends=True)
+
+# Guard: verify the committed rule is exactly at lines 221-223 (1-based).
+assert LINES[220].strip() == "if not server_present and occupants:", LINES[220]
+assert LINES[221].strip().startswith("# Self-contradictory"), LINES[221]
+assert LINES[222].strip() == 'return "UNKNOWN", None', LINES[222]
+assert LINES[223].strip() == "if publishes:", LINES[223]
+
+CONTRADICTION_BLOCK = "".join(LINES[220:223])          # lines 221-223 exactly
+PUBLISHES_BLOCK = "".join(LINES[223:228])              # lines 224-228 (if publishes ... pihole)
+
+def load(source, name):
+    mod = {}
+    exec(compile(source, name, "exec"), mod)
+    return mod["evaluate_topology"]
+
+def clean_host(local=True):
+    return {
+        "interfaces_tunnels": [
+            {"name": "eth0", "vpn": False, "physical_device": "eth0", "subnet": "192.168.1.0/24"},
+        ],
+        "listening_ports": [{"port": 22, "process": "sshd"}],
+        "dns_topology": [
+            {"server": "192.168.1.1", "port": 53, "pihole_detected": False,
+             "shadowed_by_planned_routing": False},
+        ],
+        "dns_ownership": {
+            "dns_server_present": True,
+            "pihole_present": False,
+            "port53_occupants": [{"process": "router", "dns_owner": True}],
+            "nexus_publishes_dns": False,
+        },
+        "firewall_backends": {"backends": ["ufw"], "active_backend": "ufw"},
+        "default_route": {"routes": [{"interface": "eth0"}]},
+        "systemd_presence": {"present": True},
+        "docker_presence": {"present": True, "daemon_reachable": True},
+        "vpn_workloads": {"workloads": []},
+        "planned_docker_subnet": "172.21.0.0/16" if local else None,
+    }
+
+def new_shape():
+    o = clean_host()
+    o["dns_ownership"] = {
+        "dns_server_present": False,
+        "pihole_present": False,
+        "port53_occupants": [
+            {"process": "dnsmasq", "dns_owner": True},
+            {"process": "unbound", "dns_owner": False},
+        ],
+        "nexus_publishes_dns": True,
+    }
+    return o
+
+def old_shape():
+    o = clean_host()
+    o["dns_ownership"].update({"dns_server_present": False})
+    return o
+
+def summarize(ev, observed):
+    r = ev(observed, "LOCAL-DOCKER", "local")
+    return {
+        "outcome": r["outcome"],
+        "code": r["code"],
+        "dns_ownership": r.get("domains", {}).get("dns_ownership"),
+        "conflicts": r.get("conflicts"),
+        "has_conflicts_key": "conflicts" in r,
+    }
+
+# --- Mutants -------------------------------------------------------------
+# M0: committed, unmodified.
+M0 = SRC
+# M1: contradiction rule DELETED (lines 221-223 removed).
+M1 = "".join(LINES[:220]) + "".join(LINES[223:])
+# M2: contradiction rule MOVED after the publishes/conflict branch (same rule,
+#     reordered): tests whether the NEW case detects reordering.
+M2 = "".join(LINES[:220]) + PUBLISHES_BLOCK + CONTRADICTION_BLOCK + "".join(LINES[228:])
+
+assert CONTRADICTION_BLOCK in SRC and PUBLISHES_BLOCK in SRC
+
+for label, source in (("M0 committed", M0), ("M1 rule deleted", M1), ("M2 rule reordered", M2)):
+    ev = load(source, label)
+    print(f"== {label} ==")
+    print("  NEW shape:", summarize(ev, new_shape()))
+    print("  OLD shape:", summarize(ev, old_shape()))
+
+# --- AST import-set oracle simulation ---
+def scan_imports(source):
+    tree = ast.parse(source)
+    imported = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imported.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            assert node.level == 0 and node.module, "unexpected relative import"
+            imported.add(node.module.split(".")[0])
+    return imported
+
+print("== AST import-set oracle simulation ==")
+print("committed module source ->", sorted(scan_imports(SRC)), "(pins == {'ipaddress'}: PASS)")
+with_subprocess = SRC.replace("import ipaddress\n", "import ipaddress\nimport subprocess\n", 1)
+print("added top-level `import subprocess` ->", sorted(scan_imports(with_subprocess)), "(oracle FAILS: correct)")
+func_level = SRC.replace(
+    "def _is_bool(value):\n    return isinstance(value, bool)\n",
+    "def _is_bool(value):\n    from pathlib import Path  # function-level probe\n    return isinstance(value, bool)\n",
+)
+print("function-level `from pathlib import Path` ->", sorted(scan_imports(func_level)),
+      "(ast.walk covers nested scope: oracle FAILS: detected)")
+relative = SRC.replace("import ipaddress\n", "import ipaddress\nfrom . import sibling\n", 1)
+try:
+    scan_imports(relative)
+    print("relative import -> NOT detected (weakness)")
+except AssertionError:
+    print("relative import -> AssertionError 'unexpected relative import' (oracle FAILS: rejected)")
+dynamic = SRC.replace("import ipaddress\n", "import ipaddress\nsubprocess = __import__('subprocess')\n", 1)
+print("dynamic __import__('subprocess'), no import statement ->", sorted(scan_imports(dynamic)),
+      "(NOT detected - advisory only)")
+
+=== CAPTURED OUTPUT (verbatim, exit 0) ===
+
+== M0 committed ==
+  NEW shape: {'outcome': 'UNKNOWN', 'code': 'insufficient_observation', 'dns_ownership': 'UNKNOWN', 'conflicts': None, 'has_conflicts_key': False}
+  OLD shape: {'outcome': 'UNKNOWN', 'code': 'insufficient_observation', 'dns_ownership': 'UNKNOWN', 'conflicts': None, 'has_conflicts_key': False}
+== M1 rule deleted ==
+  NEW shape: {'outcome': 'CONFLICT', 'code': 'coexistence_conflicts_found', 'dns_ownership': 'CONFLICT', 'conflicts': ['port_53_occupied_by_existing_listener'], 'has_conflicts_key': True}
+  OLD shape: {'outcome': 'PASS_SCOPED', 'code': 'topology_preflight_passed_scoped', 'dns_ownership': 'OK', 'conflicts': None, 'has_conflicts_key': False}
+== M2 rule reordered ==
+  NEW shape: {'outcome': 'CONFLICT', 'code': 'coexistence_conflicts_found', 'dns_ownership': 'CONFLICT', 'conflicts': ['port_53_occupied_by_existing_listener'], 'has_conflicts_key': True}
+  OLD shape: {'outcome': 'UNKNOWN', 'code': 'insufficient_observation', 'dns_ownership': 'UNKNOWN', 'conflicts': None, 'has_conflicts_key': False}
+== AST import-set oracle simulation ==
+committed module source -> ['ipaddress'] (pins == {'ipaddress'}: PASS)
+added top-level `import subprocess` -> ['ipaddress', 'subprocess'] (oracle FAILS: correct)
+function-level `from pathlib import Path` -> ['ipaddress', 'pathlib'] (ast.walk covers nested scope: oracle FAILS: detected)
+relative import -> AssertionError 'unexpected relative import' (oracle FAILS: rejected)
+dynamic __import__('subprocess'), no import statement -> ['ipaddress'] (NOT detected - advisory only)
+
+=== INTERPRETATION ===
+
+Q1 (contradiction-rule case):
+- M0: the new test's shape evaluates to UNKNOWN/insufficient_observation with no
+  conflicts key — the test's assertions hold against the committed module.
+- M1 (rule deleted): the new shape yields CONFLICT port_53_occupied_by_existing_listener
+  — the new test would FAIL. (The old line-320 case also fails under M1, but as
+  PASS_SCOPED — it only proves the rule fires in the no-publication shape.)
+- M2 (rule reordered after the publishes branch): the new shape yields CONFLICT —
+  the new test FAILS; the old shape still yields UNKNOWN — the old test PASSES.
+  The new case is therefore the ONLY one that pins the PRECEDENCE of the
+  fail-closed rule over conflict detection. Genuine second discriminator, not a
+  duplicate. It additionally pins shape-independence: two occupants, mixed
+  dns_owner values, publication declared.
+
+Q2 (AST oracle):
+- The scan is over the WHOLE tree (ast.walk), not top-level scope only: a
+  function-level `from pathlib import Path` IS detected and fails the pin.
+- A top-level `import subprocess` fails the pin. A relative import trips the
+  explicit assertion. The undisclosed gap is dynamic import (`__import__(...)`
+  with no import statement) — advisory only for this pure, single-import module.
