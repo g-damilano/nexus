@@ -1,0 +1,115 @@
+{
+  "scope": "backend-only explicitly injected synthetic durable completion through protected in-process handler",
+  "custody": "LOCAL_ONLY, uncommitted; integrator owns acceptance/publication",
+  "input_head": "b4a6e47093117ee72ce93d2128bea3bbbaaf4a37",
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10 MSC v.1943 AMD64",
+  "versions": {"pytest": "9.2.0", "pytest-asyncio": "1.5.0", "cryptography": "51.0.0", "aiohttp": "3.14.5"},
+  "command_prefix": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py",
+  "working_directory": "repository root",
+  "runs": [
+    {
+      "arguments": "--check-guard",
+      "exit": 0,
+      "result": "asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution"
+    },
+    {
+      "phase": "fresh baseline",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py",
+      "passed": 93, "failed": 0, "seconds": 3.70, "exit": 0,
+      "guard_blocked_events": [],
+      "before_after_hashes_equal": true
+    },
+    {
+      "phase": "first candidate",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py",
+      "passed": 120, "failed": 3, "seconds": 8.89, "exit": 1,
+      "guard_blocked_events": [],
+      "before_after_hashes_equal": true,
+      "failed_nodeids": [
+        "tests/test_provider_durable_completion.py::test_protected_continue_single_canonical_raw_binding_restart_and_reconcile[1]",
+        "tests/test_provider_durable_completion.py::test_protected_continue_single_canonical_raw_binding_restart_and_reconcile[2]",
+        "tests/test_provider_durable_completion.py::test_protected_continue_single_canonical_raw_binding_restart_and_reconcile[128]"
+      ],
+      "failure_oracle": "line151: assert response.status == 200 for cancel after consumed completion and rejected stale/current retry; actual409 in all three",
+      "reached": "one canonical save; exact staged revision/endpoints/raw digest; binding_saved; cleared draft/proof; duplicate completion409",
+      "not_reached_in_failed_cases": "postcommit cancel, cleared-draft GET reconciliation, UI gate, external restart assertions",
+      "earliest_cause": "production refusal cleanup mutated already-consumed saved draft revision on stale retry",
+      "correction": "do not invalidate consumed rows or a newer draft merely because an old revision was submitted; no fixture or oracle relaxation",
+      "setup_sha256": "1ef0794dc92dd44253a40c0093c1e4bb35550d8f1b6423a1c5b3fd70afba9ab6",
+      "test_sha256": "994701ba02d0ad38216386e2fbb236fd16ed13f1b54febbd71be928e3103cdfe"
+    },
+    {
+      "phase": "final affected replay",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py",
+      "passed": 78, "failed": 0, "seconds": 10.35, "exit": 0,
+      "guard_blocked_events": [],
+      "population": "32 existing provider setup cases + 6 existing HTTP integration cases + 40 new durable cases",
+      "before_after_hashes_equal": true,
+      "explicit_before_after_paths": [
+        "src/nexus/management/accounts.py", "src/nexus/management/configuration.py",
+        "src/nexus/management/server.py", "src/nexus/management/provider_setup.py",
+        "src/nexus/providers/library.py", "tests/test_provider_durable_completion.py"
+      ],
+      "carried_not_replayed": "55 unchanged reader/curator tests passed in first candidate; library source remains byte-identical. Previous exact-version PAB account internals carried, not rerun."
+    }
+  ],
+  "baseline_sha256": {
+    "src/nexus/management/accounts.py": "145bc29fabec4c1ea0dcd3abe944202729809bac17801e853c60e072bbaeddc9",
+    "src/nexus/management/configuration.py": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+    "src/nexus/management/server.py": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+    "src/nexus/management/provider_setup.py": "5fa50fa6808d16e2ef61a55b34f3f0ac2807c874d3644529ec546efeea9c6f1e",
+    "src/nexus/providers/library.py": "d36041c23cfb92f9c2766a2dd873c756b112086c9d5722f2671526c7481caab8"
+  },
+  "final_sha256": {
+    "src/nexus/providers/library.py": "7cc1d04a0f6b4c971677b40dc36862cdefe4edbf904c6a0e22b652320828e505",
+    "nexus/providers/library.py": "7cc1d04a0f6b4c971677b40dc36862cdefe4edbf904c6a0e22b652320828e505",
+    "src/nexus/management/provider_setup.py": "8ad59c355965b4a2dd14c1912a80831cbe80ba3dea70987d182ac4716f58274f",
+    "nexus/management/provider_setup.py": "8ad59c355965b4a2dd14c1912a80831cbe80ba3dea70987d182ac4716f58274f",
+    "src/nexus/management/server.py": "18ebc924cf693e3ce65d48bb4ac203adb086ccb63294cd42db2f4d1a2a216a79",
+    "nexus/management/server.py": "18ebc924cf693e3ce65d48bb4ac203adb086ccb63294cd42db2f4d1a2a216a79",
+    "src/nexus/management/accounts.py": "145bc29fabec4c1ea0dcd3abe944202729809bac17801e853c60e072bbaeddc9",
+    "src/nexus/management/configuration.py": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+    "src/nexus/runtime_config.py": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+    "src/nexus/utilities/credentials_store.py": "070eaaf0404b87a59162db540e85bfb7e538828fbe5c5c887a9ce671d760c56f",
+    "src/nexus/utilities/secrets.py": "cf521a34a295c336441199c9c4997ee033e2d1557542e14bb78cd78ec40b8737",
+    "src/nexus/utilities/profile_inventory.py": "ef84ae118e8aae8f2051e3c15b2fcf38a82e0b127f3ed4302456df6ceb1c5b60",
+    "src/nexus/utilities/vpn_registry.py": "c2dc99622176e4bacb35ab4c8601c9feea5488bd8c4e984ebc53824b3397dd86",
+    "src/nexus/management/profile_library.py": "a8580a0f43c7890f2d3475f57c779458bb617ae4ac090d17f176d31baf6c722d",
+    "tests/test_provider_durable_completion.py": "bc84a66292b3d50d3c961ad29a66e98dc6901ca2d63d6799efaf25250aeb4e87",
+    "tests/test_provider_setup.py": "2d83ddd3e4011b3ef5fbcfe15ef56a0f33d220977f304a39e055419c3e966749",
+    "tests/test_provider_setup_http_integration.py": "d153b0f11995f0232b78cf59de26a561e8484a15bffbabd58ed7db96cf0ee64d",
+    "tests/provider_setup_fixtures.py": "a2cddcbb9f12c2c0ae5bb06c29efa8b1f95aeea62bfb5c919dd6bd9c5be1a1b9",
+    "tests/test_provider_library.py": "c8a1bb158bf2c1f1973b33129ecd407644df07fcec1d482224775c121884c5fd",
+    "tests/test_management_service_control_http.py": "1a1ef6e2bb142f84224f6c3b793e14daa2572cda001ac79297f95f922576ac8b",
+    "scripts/safe_pytest.py": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "pyproject.toml": "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c",
+    "src/nexus/management/static/app.js": "36d077ef1ab4e67a7c030435229eedd0d8efe45e5eee39e55936c8eafbe31585",
+    "src/nexus/management/static/index.html": "b344d225c013a2eb0492ab50d3b8b624647539a73312dadc4cb84102acfc24c8"
+  },
+  "mirror_pairs_raw_byte_equal": true,
+  "warnings": ["Existing pytest-asyncio unset loop scope deprecation", "Git LF/CRLF advisories; diff --check exit0"],
+  "test_oracle_disposition": {
+    "PDC-01": "Raw-vs-canonical independent digest; descriptor detachment/mismatch; raw-only change after actual lock and during mapping refuses",
+    "PDC-02": "Whole internal fresh mapping, extra profile exclusion; missing/wrong/blocked/linked/library-byte and imported-profile changes refuse",
+    "PDC-03": "1,2,128 positive;129 whole refusal;empty/duplicate manifest refusal;foreign ownership atomic refusal",
+    "PDC-04": "Actual single save receives staged exact CAS; configuration mutation after queue and during mapping prevents write",
+    "PDC-05": "Actual shared-lock wait controls cancel/logout/task/transport/revoke/proof/draft/config/raw/profile; second internal snapshot and authority checks after mapping",
+    "PDC-06": "Actual protected handler and canonical save once; restart credentials/bindings; duplicate stale/current proof refused",
+    "PDC-07": "Before-lock release cancellation prevents persistence; postcommit cancel clears draft without deleting persistence",
+    "PDC-08": "Mapping/refusal, encryption and os.replace failures preserve bytes/key; carried unchanged AccountStore internals for other key and rollback controls",
+    "PDC-09": "Actual commit followed by save-return/projection/auth-delivery failure becomes unconfirmed/consumed, not rollback; independent-of-draft and reconstructed GET-style snapshot reconciliation",
+    "PDC-10": "Staged encrypted fields/proof cleared on consumed outcome/cancel/expiry; allowlisted projections/errors exclude synthetic cleartext/ciphertext/key/path. DOM/render gates not run",
+    "PDC-11": "Protected in-process route unchanged admission/security legacy cases; client mapping/digest/version/proof/durable/verifier refused; defaults unchanged",
+    "PDC-12": "Backend-only consumed scope, explicit saved/uncertain metadata and UI-serving503 gate. Rendered Settings delivery/UX enabling HOLD"
+  },
+  "independent_review": "Separate validator assigned; producer does not claim independent acceptance",
+  "residuals": [
+    "Truthful Settings/static/integration-consumer changes and actual rendered baseline/acceptance required before UI enabling",
+    "Full provider namespace and old-application downgrade remain PAB residuals",
+    "No real verifier, download/import, credentialed network, live routing, release, installed app or human acceptance",
+    "Conservative consumed save errors hold that provider until external reconciliation/restart; no automatic retry or hold-release workflow",
+    "Inventory/descriptor checks retain existing privileged concurrent filesystem actor limitations; no cross-process atomic profile/config transaction",
+    "G00 native authority partial; G16 integrator publication pending; integrated G17 and full product delivery held"
+  ]
+}

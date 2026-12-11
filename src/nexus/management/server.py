@@ -149,6 +149,13 @@ class Management:
         self.sessions.pop(digest, None)
         return None
 
+    def provider_inventory(self):
+        """Fresh INTERNAL static/hash records; never supplied by HTTP clients."""
+        return ProfileInventory(
+            VPNRegistry(regions_dir=self.state.profiles_path, dry_run=True),
+            allow_managed_auth=True,
+        ).snapshot()
+
     def inventory(self) -> list[dict]:
         # Fresh registry and fresh static evidence; never trusts cached live state.
         inventory = ProfileInventory(
@@ -371,9 +378,13 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app = web.Application(middlewares=[protect], client_max_size=16 * 1024)
 
     async def document(request):
+        if manager.provider_setup.durable:
+            raise web.HTTPServiceUnavailable(text="Durable binding is backend-only; truthful Settings presentation is not yet qualified.")
         return web.Response(body=(STATIC / "index.html").read_bytes(), content_type="text/html")
 
     async def asset(request):
+        if manager.provider_setup.durable:
+            raise web.HTTPServiceUnavailable(text="Durable binding is backend-only; Settings assets are unavailable.")
         name = request.path.removeprefix("/")
         if name not in ASSETS:
             raise web.HTTPNotFound()
@@ -592,12 +603,31 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         elif operation == "sample":
             result = await manager.provider_setup.verify(*args, consent=body["consent"], authorized=authorized)
         elif operation == "complete":
-            result = manager.provider_setup.complete(*args, authorized=authorized)
+            if manager.provider_setup.durable:
+                try:
+                    async with manager.control.lock:
+                        # All draft/session/proof checks happen after the await.
+                        result = manager.provider_setup.complete(
+                            *args, authorized=authorized, inventory=manager.provider_inventory)
+                except asyncio.CancelledError:
+                    manager.provider_setup.cancel_owner(owner)
+                    raise
+            else:
+                result = manager.provider_setup.complete(*args, authorized=authorized)
         else:
             result = manager.provider_setup.cancel(*args)
         if not authorized():
+            if operation == "complete" and manager.provider_setup.durable:
+                manager.provider_setup.completion_delivery_failed(owner, body["provider_id"])
+                raise ProviderSetupError("provider_completion_unconfirmed", 503)
             raise ProviderSetupError("provider_authorization_ended", 401)
-        return web.json_response(result)
+        try:
+            return web.json_response(result)
+        except Exception:
+            if operation == "complete" and manager.provider_setup.durable:
+                manager.provider_setup.completion_delivery_failed(owner, body["provider_id"])
+                raise ProviderSetupError("provider_completion_unconfirmed", 503) from None
+            raise
 
     async def provider_library(request):
         """Authenticated read seam: safe catalogue rows plus the library version."""

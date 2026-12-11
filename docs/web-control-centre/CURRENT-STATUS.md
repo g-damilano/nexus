@@ -3753,6 +3753,30 @@ README-only discovery links, not application merges.
   Validator gated until exact candidate; one BUILD active. No filler teams,
   tests, publication or acceptance inferred from this contract checkpoint.
 
+## 2026-12-11: protected provider completion backend candidate integrated
+
+- BUILD at input `b4a6e470` extends actual library descriptor, setup transition
+  and protected Continue handler. Explicit synthetic durable injection only:
+  exact raw manifest identity, full imported-profile/hash mapping, original
+  staged CAS, post-lock/post-mapping rechecks and one canonical account save.
+  GET reconciliation derives bindings from persistence, not surviving draft.
+- Producer baseline93 passed; first123 execution had120 passes/3 failures
+  after real saves. Defect: rejected stale retry mutated consumed row revision
+  and broke later cancel. Source correction retains consumed revision;
+  unchanged oracles then final78 affected tests passed/guard[]. Reader55
+  carried from earlier candidate, not silently rerun/added as unique coverage.
+- Backend-only durable apps refuse document/assets503; protected APIs remain
+  usable for injected qualification. Default unavailable and old simulation
+  unchanged; no UI/static edits. Rendered Settings delivery NOT_DELIVERED,
+  not equivalently proved by backend tests or refusal gate.
+- Integrator reviewed scope/diff, verified all three mirror pairs and source
+  whitespace checks. Nine BUILD files scanned: five matches are identifier/
+  encryption-helper expressions and fixture variable names, not literals.
+- Candidate source/test/receipt committed before independent replay. PDC12
+  UI enabling, live verification, provider namespace/downgrade, acquisition/
+  update and installed/human/product acceptance remain unresolved.
+  No push, deployment, worker/occupancy or actual credential operation.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

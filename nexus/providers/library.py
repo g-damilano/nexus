@@ -74,7 +74,7 @@ class ProviderLibrary:
         except (OSError, ValueError):
             raise ProviderLibraryError("library_file_unavailable") from None
 
-    def _manifest(self, provider):
+    def _manifest(self, provider, *, with_identity=False):
         if not _match(_PROVIDER, provider):
             raise ProviderLibraryError("invalid_provider")
         try:
@@ -98,7 +98,8 @@ class ProviderLibrary:
                 raise ValueError
             key = (provider, entry["manifest_sha256"])
             if key in self._cache:
-                return self._cache[key]
+                value = self._cache[key]
+                return (value, key[1]) if with_identity else value
             value = _json(raw)
             fields = {"schema", "provider_id", "name", "version", "format", "profile_count",
                       "source", "redistribution_terms", "compatibility", "live_verification", "profiles"}
@@ -132,12 +133,20 @@ class ProviderLibrary:
                     raise ValueError
                 aliases.add(row["path"].casefold())
             self._cache[key] = value
-            return value
+            return (value, key[1]) if with_identity else value
         except (OSError, ValueError, KeyError, TypeError, StopIteration, ProviderLibraryError):
             raise ProviderLibraryError("collection_unavailable_or_changed") from None
 
     def manifest(self, provider):
         return copy.deepcopy(self._manifest(provider))
+
+    def descriptor(self, provider):
+        """Detached validated metadata and index-verified RAW manifest digest.
+
+        This is content identity, not authenticated provenance or live evidence.
+        """
+        manifest, digest = self._manifest(provider, with_identity=True)
+        return {"manifest": copy.deepcopy(manifest), "manifest_sha256": digest}
 
     def catalogue(self):
         """Safe provider summaries; no profile bytes or implicit availability."""
