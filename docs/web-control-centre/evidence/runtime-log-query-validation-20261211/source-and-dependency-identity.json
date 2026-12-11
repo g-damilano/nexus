@@ -1,0 +1,52 @@
+{
+  "candidate": "d5d2552f0652e4a36084e76eeaf0ac225c9f3105",
+  "source_identities": [
+    {
+      "path": "src/nexus/management/server.py",
+      "committed_raw_sha256": "24c259a8e4a884d6f44782d7bc87a2149058199b6e3f878b9487769e45b51908",
+      "workspace_raw_sha256": "da21185fb8beb76ef61db816faa5515d8387d9b9663450798b7bc15d65ed11fb",
+      "raw_equal": false,
+      "normalized_equal": true,
+      "AST_equal": true
+    },
+    {
+      "path": "nexus/management/server.py",
+      "committed_raw_sha256": "24c259a8e4a884d6f44782d7bc87a2149058199b6e3f878b9487769e45b51908",
+      "workspace_raw_sha256": "da21185fb8beb76ef61db816faa5515d8387d9b9663450798b7bc15d65ed11fb",
+      "raw_equal": false,
+      "normalized_equal": true,
+      "AST_equal": true
+    },
+    {
+      "path": "tests/test_runtime_log_query.py",
+      "committed_raw_sha256": "73442bcfd24773bc78fbe876fe8048f32717e1461559f17f9a2f54dbea1f16e3",
+      "workspace_raw_sha256": "73442bcfd24773bc78fbe876fe8048f32717e1461559f17f9a2f54dbea1f16e3",
+      "raw_equal": true,
+      "normalized_equal": true,
+      "AST_equal": true
+    }
+  ],
+  "raw_server_mirrors_equal": true,
+  "existing_function_ASTs_unchanged": [
+    "protect",
+    "runtime_logs",
+    "_json",
+    "runtime_log_lifecycle",
+    "cleanup"
+  ],
+  "changed_source_tests": [
+    "nexus/management/server.py",
+    "src/nexus/management/server.py",
+    "tests/test_runtime_log_query.py"
+  ],
+  "plugin_path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+  "plugin_sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+  "loguru_module": "J:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\__init__.py",
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-asyncio": "1.5.0",
+    "loguru": "0.8.0",
+    "aiohttp": "3.14.5"
+  },
+  "prior_sealed_authority": "unchanged LOG-R/A/E qualification and source contract blobs, plus producer receipt/evidence hashes; no copied historical ledger"
+}

@@ -1,0 +1,57 @@
+{
+  "summary": [
+    "============================= 129 passed in 9.91s ============================="
+  ],
+  "guard_lines": [
+    "Packaged imports: <repo>/src/nexus; offline guard active",
+    "Offline guard blocked events: []"
+  ],
+  "heldout_facts": [
+    {
+      "calls": 1,
+      "control": "LQ-NO-OLDER-REFILL",
+      "matched": 0,
+      "retrieved": 64,
+      "returned": 0,
+      "status": 200,
+      "upstream_evicted": 14,
+      "upstream_truncated": 192
+    },
+    {
+      "attachment": false,
+      "captured_calls": 1,
+      "control": "LQ-SERIALIZATION-SOURCE-DRIFT",
+      "replacement_calls": 0,
+      "status": 503
+    },
+    {
+      "calls": 1,
+      "control": "LQ-VALID-YEAR-BOUNDARY",
+      "matched": 1,
+      "retrieved": 1,
+      "returned": 1,
+      "status": 200,
+      "year": "1970"
+    },
+    {
+      "calls": 1,
+      "control": "LQ-VALID-YEAR-BOUNDARY",
+      "matched": 1,
+      "retrieved": 1,
+      "returned": 1,
+      "status": 200,
+      "year": "9998"
+    }
+  ],
+  "execution_node_count": 129,
+  "population_by_file": {
+    "tests/test_runtime_log_api.py": 20,
+    "tests/test_runtime_log_export.py": 9,
+    "tests/test_management_server.py": 1,
+    "tests/test_runtime_log_query.py": 95,
+    "docs/web-control-centre/evidence/runtime-log-query-validation-20261211/test_independent_lq.py": 4
+  },
+  "failure_lines": 0,
+  "raw_private_sha256": "b7ae573dbc2d711c14c56312112387ab728eef85354652d41c989d5e8b14cf58",
+  "raw_capture_published": false
+}

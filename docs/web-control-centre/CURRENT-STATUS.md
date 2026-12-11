@@ -4398,6 +4398,29 @@ README-only discovery links, not application merges.
   attribution, source activation/default changes, H12/Q01/G17 closure, push or
   live operations. Remaining product obligations and terminal state still open.
 
+## 2026-12-11: filtered-log backend accepted; next integration source freeze
+
+- Independent exact `d5d2552f`: **129 passed/9.91s/native exit0/guard[]**,
+  affected125 plus four held-outs. LQ01–12 PASS_SCOPED_RUNTIME_LOG_QUERY.
+  Canonical producer seam, snapshot64-only coverage, year boundaries,
+  serialization-time source replacement, strict access/privacy and old GET
+  preservation reached. No failure, correction, source repair or retry.
+- All31 scoped hashes unchanged; server raw mirrors equal, checkout/Git newline
+  custody explicit. Integrator scanned11 validation files: zero credential-pattern
+  matches. No copied full historical ledger or source requalification campaign.
+- Source frozen for one meaningful integrated round after saved-reuse90 and
+  log-query95 additions across accounts/setup/server. Previous7F/4281P result
+  at `23c6a619` is comparator only; do not assume new population/failure equality.
+- Next functional candidate from bounded EXPLORE: desired-only credential-change
+  preview then confirmed canonical save, actual protected caller. Requirements
+  v0.2 lines18,22; existing direct PUT lacks consumed affected-service review.
+  Preserve direct PUT, provider metadata/ciphertext and original config CAS.
+  Explicit saved memberships support desired impact; legacy/runtime unknown.
+  Contract-only lane active; no source writes until integration/review release.
+- Capture/adoption deferrals remain source sequencing, not exhaustive all-blocked
+  proof. Viewer STOP/full D02/installed/live/native/H12/Q01/G17 remain separate.
+  No push, operation, register promotion or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

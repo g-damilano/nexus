@@ -1,0 +1,157 @@
+[
+  {
+    "path": "src/nexus/management/server.py",
+    "sha256": "da21185fb8beb76ef61db816faa5515d8387d9b9663450798b7bc15d65ed11fb",
+    "unchanged": true
+  },
+  {
+    "path": "nexus/management/server.py",
+    "sha256": "da21185fb8beb76ef61db816faa5515d8387d9b9663450798b7bc15d65ed11fb",
+    "unchanged": true
+  },
+  {
+    "path": "tests/test_runtime_log_query.py",
+    "sha256": "73442bcfd24773bc78fbe876fe8048f32717e1461559f17f9a2f54dbea1f16e3",
+    "unchanged": true
+  },
+  {
+    "path": "src/nexus/observability/runtime_logs.py",
+    "sha256": "6749e25d499bcb169a1e47bd0b0698862f6e4d0dee2e6e479e5cee078ef8dc03",
+    "unchanged": true
+  },
+  {
+    "path": "nexus/observability/runtime_logs.py",
+    "sha256": "6749e25d499bcb169a1e47bd0b0698862f6e4d0dee2e6e479e5cee078ef8dc03",
+    "unchanged": true
+  },
+  {
+    "path": "src/nexus/logger.py",
+    "sha256": "b5ba53b8a8df1d16c913907ebc674931683a881d5d80cc9a56981ac8faaad3d5",
+    "unchanged": true
+  },
+  {
+    "path": "src/nexus/utilities/logger.py",
+    "sha256": "0f3464cadeba594c004e067fd2a07aee048a5963626e5f912c324a5b5e12cc14",
+    "unchanged": true
+  },
+  {
+    "path": "src/nexus/executors/base_executor.py",
+    "sha256": "963ae15ef0a8fe1032cbc6731fa948ab621a382319bea33269e4a6a24326b918",
+    "unchanged": true
+  },
+  {
+    "path": "src/nexus/executors/connection_executor.py",
+    "sha256": "7b316eb04d5c2dd829eced8d4e09837e754e45493201e692e10fb514deb8fa57",
+    "unchanged": true
+  },
+  {
+    "path": "tests/test_runtime_log_api.py",
+    "sha256": "7385ccb3381f2bcff7d41eaa68643c74455b3a2da7da9214a9ee7d9659dbc7bf",
+    "unchanged": true
+  },
+  {
+    "path": "tests/test_runtime_log_export.py",
+    "sha256": "72dce96b4f17d7640b196b451a5d0f5356b66f255c49a0fe86116609a4ddb249",
+    "unchanged": true
+  },
+  {
+    "path": "tests/test_management_server.py",
+    "sha256": "8924245bb096af8f75a44ed402f12b2a5195ee1670039c216d0b5fb040bb7683",
+    "unchanged": true
+  },
+  {
+    "path": "tests/test_management_service_control_http.py",
+    "sha256": "1a1ef6e2bb142f84224f6c3b793e14daa2572cda001ac79297f95f922576ac8b",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/safe_pytest.py",
+    "sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "unchanged": true
+  },
+  {
+    "path": "scripts/egress_diagnostic_test_cleanup.py",
+    "sha256": "5e9e93c120716aef14cdedb4d4c8a4005b1dc3a9bb397d1616647ed4a063be92",
+    "unchanged": true
+  },
+  {
+    "path": "pyproject.toml",
+    "sha256": "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c",
+    "unchanged": true
+  },
+  {
+    "path": "tests/__init__.py",
+    "sha256": "e09a3d53baed2d63b2a688be1632f74c791ab073e8e69b6bdda4bfd33d39c10a",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/runtime-log-query-contract-20261211.md",
+    "sha256": "e254a21ddeea241673b0da02e55d3d9ab4756d0c1572423be2ab7d76b29161aa",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/runtime-log-query-receipt-20261211.md",
+    "sha256": "a3e974ba69deb16fc7edb45e10d981795cb1f1c536f4e359910fdbf0247f6d26",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/runtime-log-source-contract-v1.md",
+    "sha256": "96a1590ced04a9acecade9a0bab69d27a6339f2f1941b304fc7e2d3d10daf73e",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/runtime-log-api-contract-v1.md",
+    "sha256": "892e8e8c5c2fc4c6021392ea19c85934695f1210fd18703b146f712388c92354",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/runtime-log-export-contract-v1.md",
+    "sha256": "39867ffdaac3967f73e5704302a78e235b4147d6728a90c7ae591c9669f1e0c4",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/events-ui-review-blocked-20261204.md",
+    "sha256": "0b098f98af9c25b9c43daa4e69635153ceaa9c89ca4c27a8b3a32ffe27fa69d2",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/evidence/runtime-log-query-20261211/README.md",
+    "sha256": "ff870cb096168ba8b528bf333e120e174c49c38a57aba6ad1da3f2bdaf92a5a8",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/evidence/runtime-log-query-20261211/candidate-identity.json",
+    "sha256": "3178db7d115eaacac238657341e140c110bcd53c507d7facd183afa4d858d5a4",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/evidence/runtime-log-query-20261211/dependency-custody.json",
+    "sha256": "cd1dc7d7bee84f567e7a5d47cabda9d5e00b77927fe10fad7f16d3b2d083b4fa",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/evidence/runtime-log-query-20261211/hashes-after.json",
+    "sha256": "034e8217ac7b7752c89e29d8c51c2243ece9675546314b4dd113d4447002f462",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/evidence/runtime-log-query-20261211/hashes-before.json",
+    "sha256": "034e8217ac7b7752c89e29d8c51c2243ece9675546314b4dd113d4447002f462",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/evidence/runtime-log-query-20261211/results.json",
+    "sha256": "a0e4c1587f0ab89091c8f7dc5dff49424f8843b2f087552c26854ae17e585d97",
+    "unchanged": true
+  },
+  {
+    "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+    "sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+    "unchanged": true
+  },
+  {
+    "path": "docs/web-control-centre/evidence/runtime-log-query-validation-20261211/test_independent_lq.py",
+    "sha256": "f7ccee87714a7833e85220a6a7da46bed5b6cd2279ddfa3b4f519b29d6205fc4",
+    "unchanged": true
+  }
+]

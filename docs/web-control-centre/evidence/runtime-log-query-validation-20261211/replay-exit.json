@@ -1,0 +1,9 @@
+{
+    "candidate":  "d5d2552f0652e4a36084e76eeaf0ac225c9f3105",
+    "native_exit":  0,
+    "wall_seconds":  10.8546739,
+    "python":  "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "command_flags":  "-B -P scripts/safe_pytest.py -v -s --tb=short -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru -p scripts.egress_diagnostic_test_cleanup",
+    "scope":  "original30 +new95 +heldout4",
+    "raw_capture_private":  true
+}
