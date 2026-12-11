@@ -1,0 +1,137 @@
+# L92 evidence 00 — read-only git/file verification log (independent review of L69 memo @ 195ef60d)
+
+Reviewer pin: HEAD = 914a6667230c70a449841aaac303e9ed02f86a21, branch feature/web-control-centre-v01
+(lane dispatched expecting "914a6667 or later" — met exactly). Memo commit 195ef60d
+("docs(L69): goal-state reconciliation memo …", 2026-12-11 10:17:13 +0100) adds exactly 7 files:
+the memo + 6 evidence files under evidence/goal-state-reconciliation-l69-20261211/.
+No l92-named evidence dir existed at 195ef60d (pre-existing count 0). No test/docker/app runs.
+
+## 1. Blob identity (Q3)
+
+git rev-parse <commit>:<path> — register docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json:
+  43cee469 = 6b812c13489d1c89b3548cbafd7c47d0bcaa5189
+  0fefb182 = 6b812c13489d1c89b3548cbafd7c47d0bcaa5189
+  195ef60d = 6b812c13489d1c89b3548cbafd7c47d0bcaa5189
+  HEAD     = 6b812c13489d1c89b3548cbafd7c47d0bcaa5189
+ledger docs/web-control-centre/remaining-slice-ledger-20261209.md:
+  43cee469 = b853cf1beb23741bfd537df625bba681f3b6577c
+  0fefb182 = b853cf1beb23741bfd537df625bba681f3b6577c
+  195ef60d = b853cf1beb23741bfd537df625bba681f3b6577c
+  HEAD     = b853cf1beb23741bfd537df625bba681f3b6577c
+Hashes match L69 evidence 04 exactly.
+
+git log --oneline 43cee469..195ef60d -- <register> <ledger>: EMPTY (exit 0)
+git diff --stat 43cee469 195ef60d -- <register> <ledger>: EMPTY
+git diff --stat 0fefb182 195ef60d -- <register> <ledger>: EMPTY
+=> both paths unmodified across the memo's cited range AND through the memo commit itself;
+memo's "zero diff across 43cee469..0fefb182" claim is true and strictly stronger at 195ef60d.
+
+git diff --name-only 195ef60d HEAD -- <register>: EMPTY (register also unchanged through HEAD).
+
+## 2. Byte identity of memo artifacts (Q5 hygiene)
+
+git diff --stat 195ef60d HEAD -- docs/web-control-centre/goal-state-reconciliation-l69-20261211.md
+  docs/web-control-centre/evidence/goal-state-reconciliation-l69-20261211/ : EMPTY
+git log --oneline 195ef60d..HEAD -- <memo + evidence dir>: 0 commits
+=> memo + all 6 evidence files byte-identical between 195ef60d and HEAD 914a6667.
+
+## 3. Commit counts and ancestry (Q2/Q1)
+
+git rev-list --count 805d1bae..0fefb182 = 302   (memo §5.1 "302 commits past 805d1bae" — exact)
+git rev-list --count 3f4c643b..0fefb182 = 11    (memo §1 "advanced 11 commits" — exact)
+git rev-list --count 43cee469..0fefb182 = 23    (evidence 01 lists 23 entries — exact)
+git merge-base --is-ancestor 3922ed75 d1fa5461 -> 0  (L62 after L58 run pin)
+git merge-base --is-ancestor 3922ed75 3f4c643b -> 0  (L64 after L58 run pin)
+git merge-base --is-ancestor 3922ed75 4b50f056 -> 0  (L63 after L58 run pin)
+git merge-base --is-ancestor e17721d8 838163b8 -> 0  (838163b8 is LATER than the L60 v2 pin,
+                                                     supporting "v2 excludes later 838163b8")
+git merge-base --is-ancestor 14792366 3f4c643b -> 0  (L68 range 14792366..3f4c643b valid)
+evidence 02 note "e17721d8 ancestor of 43cee469 and 838163b8": 43cee469 check -> 0 ✓
+
+## 4. Served-UI byte arithmetic (Q2; evidence 03 §0 convention verified)
+
+Path src/nexus/management/static/index.html (git blob sizes; checkout size = blob + CRLF/line):
+  4fa73187: blob 29694  -> checkout 29962 (29694+268)  — matches L45/L52c 29962 B claims
+  3922ed75: blob 29708  -> checkout 29976 (29708+268)  — matches memo "29962→29976" and L54
+  838163b8: blob 29751  -> checkout 30020 (29751+269)  — matches memo "again at 838163b8"
+  14792366: blob 29751  -> checkout 30020              — matches L66 "root render 200/30020 B"
+  0fefb182: blob 29751  -> checkout 30020              — matches "unchanged since 838163b8"
+git diff --stat 14792366 0fefb182 -- src nexus: EMPTY (memo §5.2 "zero diff" — exact)
+Working-tree files at HEAD: src/nexus/... = 30020 B, nexus/... = 30020 B (memo §5.2 — exact)
+git ls-tree 0fefb182: docker/management.Dockerfile blob bc0596c6… ; dockerignore blob d6abeeb3…
+  (memo §5.7 prefixes — exact)
+git diff --stat 14792366 3f4c643b -- docker: EMPTY (L68 build-context claim reproducible)
+
+## 5. Register facts read at HEAD (== blob at 195ef60d, §1 above)
+
+Convert-JSON tally of requirements[].status: count=41; PASS_SCOPED=34; HOLD=2 (L03, D02);
+NOT_RUN=5 (H01, H02, Q01, Q02, Q03) — matches memo §3 header AND orchestrator-verified state.
+Select-String occurrence counts: '"status": "PASS_SCOPED"' = 54; NOT_RUN = 5; HOLD = 27
+— exact match with evidence 04 tally lines.
+Register line 3 baseline feca1d7fc4af062230985352da5a5e91cdf94431 ✓ (memo/evidence 03/04).
+Register line 7 currentness_record.reviewed_through 805d1bae… ✓; line 8 rule text verbatim
+("Every PASS_SCOPED … never automatically to this or a future HEAD") ✓ as quoted in memo §5.1.
+per_case rows verified verbatim against memo §3:
+  L48 L03 hold, audit ends "requalification against current HEAD UI bytes pending" ✓
+  L49 D01 hold; L50 D02 hold A03/A07 "honest log absence does not deliver logs" ✓
+  L53 H01 not_run A06; L54 H02 not_run A06; L55 Q01 not_run A09 "frozen final full/installed/
+  critical-case qualification pending"; L56 Q02 not_run A10 "full human/assistive/end-to-end
+  acceptance pending"; L57 Q03 not_run A10 "paired task outcomes and human review" ✓
+  L25/26/28 S07/C01/C03 carry-forward audits ("carry-forward to current HEAD UI bytes pending
+  affected-source evidence") ✓ as memo §5.1 quotes them.
+Register scan for 'current HEAD|future HEAD' clauses: hits only at lines 8, 25, 26, 28, 48 —
+all five are covered by memo §5 item 1 / §3 L03 row. No missed currentness clause.
+(P05 exists, per_case usability_followup, audit "A02" — no byte claim; memo's "E01/P05-class"
+inclusion is harmless.)
+
+## 6. Ledger §2/§2a gate rows (blob-identical, verified above)
+
+H4 (line 52) PENDING AUTHORIZATION + §2a (line 77) partially runnable via preview ✓ memo row
+H7 (line 55) PENDING AUTHORIZATION; fixture-only seam landed ✓ memo row
+H10 (line 58) register NOT_RUN H01/H02/Q01–Q03 + §2a (line 78) incl. "Q03 remains human-owner
+review" ✓ memo rows (Q03 row cites this verbatim)
+H11 (line 59) D01–D04 incl. D02 + L53r axis note (status axis D01/D03/D04 PASS_SCOPED vs
+per_case hold; 34/2/5 unaffected) ✓ memo row verbatim-consistent
+H12 (line 60) sealed-evidence re-freeze (a02-integration-v2, ui-i-composition-v2,
+inventory-extension-v3); never refreshed in place ✓ memo row verbatim-consistent
+H14 (line 62 + §2a line 79 "Not yet an H14 closure claim") ✓ memo row
+H17 (line 65 + §2a line 80 "authorized running target now exists … no longer
+NOT_REPLAYABLE_AT_HEAD") ✓ memo row "runnable now that an authorized target exists"
+
+## 7. Landing subject lines (all 18 commits cited by the memo verified via git show -s)
+
+4ff95bae L58 (7F/3850P/8S/4D, floor 7/7 verbatim, run at 3922ed75) ✓
+2514237e L60 (all 7 steps PASS; v2 pinned e17721d8, excludes later 838163b8; register untouched) ✓
+14792366 L61 ND-08 /status (8 new tests; server-fixed observations) ✓
+d1fa5461 L62 ND-03 (idempotent retry + resumable-by-phase spec line 29; 71 tests; FLAGS false) ✓
+5cea65a2 L65 (platform manifest+config identical; attestation-only manifest-list diff;
+--no-cache NOT_RUN; no H14 closure) ✓
+3f4c643b L64 ND-04 (42 tests; transition_authorized false posture; live auth untouched) ✓
+6a174d2e L66 (5 checks PASS Chrome 158; skip-link closes L48 check-6; zero favicon probes;
+/status 200; register untouched) ✓
+4b50f056 L63 ND-05 (74 tests = 46 baseline + 28 new; fixtures only; no H5 closure) ✓
+1eec46b7 L67 (both CLEAN; advisories retry_step CONFLICT-overwrite + hardcoded observation) ✓
+bd0ec57b L68 (INVALIDATED by stop-rule, cached WORKDIR; no verdict; L65 NOT_RUN open) ✓
+b7b52ecd L70 (SOUND; 42-test replay exit 0) ✓ ; 8c4176e5 L71 (SOUND; 46+28=74 reproduced) ✓
+e17721d8 L55 (suite at 4fa73187, H12 floor exact, P1–P4 MATCH) ✓
+6a298389 L52c (Windows-approximation; no H01 closure — memo H01 row "qualified nothing"
+consistent with "no H01 closure") ✓
+43cee469 L59 baseline ✓ ; 3922ed75 (L54 fix(ui) skip-link) ✓ ; 4fa73187 (L47c) ✓ ; 838163b8
+(L57 fix(ui) icon link) ✓
+L61 receipt spot-check: fixture_only: true / overall: "unknown" strings present verbatim ✓
+
+## 8. CURRENT-STATUS citations (read at 195ef60d blob)
+
+Lines 2136–2145: L69 dispatch text + "six landings intervened: L58, L60, L61, L62, L65, L64" +
+lane count + "Blocker-report reframe remains sequenced behind the L45c outcome" ✓ (memo §1, §7)
+Lines 2229–2231: same blocker-report sentence ✓ (memo §7 citation exact)
+
+## 9. Test-population observation (advisory, not a memo defect)
+
+`def test_` counts at 0fefb182: deployment_transaction 48, no_login_posture 42,
+topology_preflight 21. These do NOT map 1:1 to the claimed pass counts (+71/+42/+28) — pytest
+counts include parameterization and the 46-baseline spans a broader population. The memo and
+evidence 03 inherit the receipt numbers (they do not re-derive), which is consistent with the
+memo's own "nothing re-run" rule. The no-login 42 matches exactly. Noted as ADV-1 in the
+receipt; no contradiction (memo only claims the population is "larger", which holds — later
+L81 floor 7/4008/8/4 confirms growth beyond 3850).
