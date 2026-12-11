@@ -1,0 +1,62 @@
+=== L117 independent review — claim-backing trace (receipt -> cited evidence) ===
+Method: every substantive claim in nocache-reproducibility-l68-receipt-20261211.md (129 lines)
+traced to the cited evidence file(s) in evidence/nocache-reproducibility-l68-20261211/ and, where
+independently re-derivable, re-derived from git at review HEAD (see 00-git-custody-checks.txt).
+
+C1  Headline: slice INVALIDATED; build exit 0; step #5 [2/7] WORKDIR /build CACHED despite
+    --no-cache (receipt L12-16, cites evidence 02 lines 19-20).
+    VERIFIED: 02-build-log-nc.txt lines 19-20 literally show "#5 [2/7] WORKDIR /build" / "#5 CACHED".
+    Stop-rule framing ("no PASS/FAIL verdict asserted") matches 03 lines 3-8. SOUND.
+
+C2  Pin + isolation (receipt L21-36, cites 00/00b/01):
+    - lane-start pin 3f4c643b; dispatch expected 5cea65a2+; actual HEAD 3f4c643b (L64 ND-04) —
+      re-derived: git ancestry 5cea65a2 -> 3f4c643b true; commit subject matches (ev 00). SOUND.
+    - diff 14792366..3f4c643b touches only docs/, scripts/, tests/ — re-derived independently (ev 00). SOUND.
+    - build-context identities (src tree 94f5be6d, pyproject ebf7829a, README 9949060b,
+      Dockerfile bc0596c6, dockerignore d6abeeb3) identical at both pins and == L65 record —
+      re-derived via git ls-tree at both pins (ev 00). SOUND.
+    - worktree isolated/clean; blob hashes match; main-tree dirt (L63/L64) not used; HEAD advance
+      chain 3f4c643b -> 39a2c1e0 -> 6a174d2e -> 4b50f056 — ancestry chain re-derived (ev 00). SOUND.
+    - "nexus-l67-wt removed by its own lane mid-campaign": 00 line 298 shows l67-wt present at
+      lane start (d1fa5461); 05 lines 41-44 show it absent at cleanup and attribute removal to L67.
+      Consistent (attribution is a narrative claim, not independently checkable from repo — noted, harmless). SOUND.
+
+C3  Build command + no-CACHED verification (receipt L40-52, cites 02):
+    - exact command, cmd-redirection technique, docker 29.10.1/desktop-linux — 00 lines 4-5, 04 line 25. SOUND.
+    - window 07:43:21.844 -> 07:44:05.994 (+01:00), ~44.2s, exit 0 — 04 line 19 (full precision
+      .8437527 -> .9942805), 00b line 7. Wall-clock itself not independently re-runnable (images gone;
+      read-only review) — internally consistent across 00b/04. SOUND as recorded.
+    - context 1.14MB — 02 lines 23-24; "== same size as L65's builds" — L65 r1/r2 logs line 22 (ev 00). SOUND.
+    - fresh steps #6 1.3s, #7 1.4s, #8 13.5s full re-download, #9 3.9s, #10 1.4s — 02 lines 27-107. SOUND.
+    - cause "not investigated here" — honest scoping; later resolved by L73 (see chain checks). SOUND.
+
+C4  Comparison table vs L65 r1/r2 (receipt L60-67, cites 03):
+    Every row (base YES; platform/config/attestation/manifest-list NO; wheel e6c44e2e vs e466fefe
+    same size 318786, different bytes) matches 03 lines 20-27 and the L65 evidence file values
+    re-checked in ev 00. Wheel values match 02 line 92 (size=318786 sha256=e466fefe...).
+    Exported digests (manifest 52299d95, config f284e4c0, attestation dd6f109e, list 13dd62d9)
+    match 02 lines 112-119. SOUND.
+    "Honest reading ... consistent with L65's disclosed timestamp concern, NOT attributed" (receipt
+    L69-75) — properly labeled as inference-labeled-record, no verdict. L73 later established pip
+    does not preserve wheel zip timestamps; no contradiction. SOUND.
+
+C5  Provenance binding (receipt L79-86, cites 04): all binding fields match 04 lines 9-25; caveat
+    about the cache-reused step present in both (04 lines 27-32). SOUND.
+
+C6  Cleanup verification (receipt L90-101, cites 05): worktree removed (no l68 entry in list),
+    tag removed (rmi output verbatim, id == 02 line 118), development/l60-v2 unchanged vs 00,
+    zero dangling at all three points (00 L41-43, 00b L28-30, 05 L25-27), zero l68 residue in
+    images/ps/volumes/networks (05 L29-33), preview continuity single read-only GET /health 200
+    (05 L35-39). Docker state not re-checkable now (images/tags gone; read-only review) — evidence
+    internally consistent and mutually corroborating. SOUND as recorded.
+
+C7  Non-claims (receipt L105-114): no H14 closure, no verdict, register/status/ledger untouched,
+    no registry publication. Verified: receipt text asserts none of these; bd0ec57b touched only
+    docs paths (9 files, all receipt+evidence); register JSON not in the commit. SOUND.
+
+C8  Credential-scan status (receipt L118-122, cites 06): see 02-credential-scan-l117.txt.
+    Receipt's own numbers (40 unique runs = 28 sha256 + 7 git SHAs + 4 docker name ids + 1 pip
+    cache hash; 1 "secret" word-match = negative statement) reproduce under independent scan, with
+    one classification nuance (ADVISORY A-1 below). SOUND.
+
+UNSUPPORTED CLAIMS FOUND: none. All substantive claims trace to cited evidence or re-derive from git.

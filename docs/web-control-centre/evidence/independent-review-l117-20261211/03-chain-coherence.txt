@@ -1,0 +1,42 @@
+=== L117 independent review — H14 chain-coherence checks (read-only) ===
+Chain under review: L47 (original image qualification, reviewed SOUND by L111) -> L65 (platform
+reproducibility; --no-cache NOT_RUN) -> L68 (nocache attempt, THIS receipt) -> L73 (cause + valid
+recomputation, under review by L113) -> L86 (epoch lever) -> L94 (C2 review of L86).
+
+1. L68 vs CURRENT-STATUS landing note (lines 2197-2220):
+   "L68 landed at bd0ec57b — INVALIDATED by its own stop-rule ... step 5 WORKDIR /build CACHED;
+   no verdict recorded (base identical fd95fa22...; platform/config differ from L65; wheel
+   nondeterminism signal at identical size, unattributable due to the cache hit). Cleanup verified
+   (zero residue, development/l60-v2 untouched, preview 200). Cache-hit cause dispatched as L73.
+   Credential-scan single word-match cleared. No H14 closure; L65's NOT_RUN stands."
+   Every element matches the receipt and evidence. COHERENT.
+
+2. L68 vs L73 (lines 2507-2526): L73 establishes BuildKit applies llb.IgnoreCache only to RUN and
+   COPY/ADD; WORKDIR is llb.Mkdir and never receives it — "explains L68's two WORKDIRs behaved
+   differently" (#5 cached, #10 fresh because its parent chain includes forced re-runs). The receipt
+   observed exactly this pattern and explicitly declined to investigate the cause ("not investigated
+   here"). L73's account is consistent with, and completes, the receipt's observation. No
+   contradiction: the receipt asserts nothing about cause. COHERENT.
+
+3. L68 vs L86/L94 (lines 2730-2746, 2906-2921): L86 epoch probe STILL-DIVERGENT; its disclosed
+   limitations include "L65/L68 middle-layer comparison impossible (images gone)". Consistent with
+   the receipt's cleanup record (tag nexus-management:l68-nc removed; 05 lines 13-17). L94's C2
+   correction concerns L86's own "stronger isolation than L73" claim (isolation was equal) — it does
+   not touch the L68 receipt. NOTE (informational): the dispatch prompt attributes the "images gone"
+   note to "L94 C2"; in CURRENT-STATUS the images-gone statement is L86's disclosed limitation
+   (line 2746), reviewed within L94's SOUND verdict. No bearing on this receipt's soundness.
+
+4. H14 status: stays OPEN at every later entry (lines 2531, 2692, 2742: "H14 stays OPEN"). The L68
+   receipt itself claims NO closure (L105-107: "No H14 closure ... qualified image not rebuilt or
+   re-bound here") and explicitly leaves L65's NOT_RUN items open (L108-110). Nothing in later
+   work retroactively contradicts the receipt: L73's NEGATIVE digest-stability conclusion is
+   downstream of, not in tension with, the invalidated slice; the receipt never claimed PASS/FAIL.
+   COHERENT; no closure-by-inference anywhere in the receipt.
+
+5. Register/status custody: bd0ec57b touched only 9 docs paths (receipt + 8 evidence files);
+   UX-ACCEPTANCE-REGISTER-v1.json, CURRENT-STATUS.md (at landing time), ledger files not in the
+   commit. CURRENT-STATUS's L68 entry was written by the orchestrator (sole committer) — matches
+   the receipt's "no commits by L68" framing (orchestrator committed on the lane's behalf). COHERENT.
+
+VERDICT: chain-coherent; no claim in the L68 receipt is contradicted by L73/L86/L94 or by later
+CURRENT-STATUS entries; H14 remains OPEN as the receipt frames it.

@@ -1,0 +1,58 @@
+=== L117 independent review — git custody checks (read-only) ===
+Review date: 2026-12-11. Branch: feature/web-control-centre-v01.
+HEAD pinned at review start (git log -1): 96961442437ac36ffc73e023b51622e560a3a3ec
+  ("docs(L115): review of L75 topology-oracle receipt ...") — sole recent commit;
+  working tree carried only untracked other-lane artifacts (L113/L114 receipt + evidence dirs),
+  untouched by this review.
+
+--- Landing of the reviewed artifacts ---
+Receipt docs/web-control-centre/nocache-reproducibility-l68-receipt-20261211.md:
+  single touching commit bd0ec57b (2026-12-11 08:15:45 +0100, "docs(L68): --no-cache
+  recomputation slice INVALIDATED by stop-rule ..."). git log --oneline -- <receipt> shows ONLY bd0ec57b.
+Evidence dir docs/web-control-centre/evidence/nocache-reproducibility-l68-20261211/
+  (8 files: 00, 00b, 01, 02, 03, 04, 05, 06 — all git-tracked, all in bd0ec57b, 9 files / 861 insertions
+  total incl. receipt). git log --oneline -- <dir> shows ONLY bd0ec57b.
+Byte-identity landing..HEAD: git diff --stat bd0ec57b..HEAD -- <receipt> <evidence dir> = EMPTY (0 lines).
+  => receipt + all 8 evidence files byte-identical from landing commit to review HEAD. CONFIRMED.
+
+--- Build-context identity re-derivation (receipt claim: pins 3f4c643b == 14792366 on build inputs) ---
+git ls-tree 3f4c643b81313735b494f647c27db13ede875c9f and git ls-tree 147923668f9ca32c94112780d7dec3f6349b0c1b:
+  pyproject.toml                         ebf7829ab9023eba257754ed3af471801482f5b2  (both) == receipt == evidence 01/04
+  README.md                              9949060bb39d5871dcde687ac572a47a0fc842ca  (both) == receipt == evidence
+  docker/management.Dockerfile           bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  (both) == receipt == evidence
+  docker/management.Dockerfile.dockerignore d6abeeb35e61263c440d3d069a00f4d49e17c412 (both) == receipt == evidence
+  src/nexus (tree)                       94f5be6df99666ca26cc067ed27d74406162358e  (both) == receipt == evidence
+  => all five build-context identities re-derived independently. CONFIRMED.
+git diff --name-only 14792366..3f4c643b top-level dirs = {docs, scripts, tests} only — matches receipt
+  "touches ONLY docs/, scripts/, tests/ — no build-context input changed". CONFIRMED.
+Commit identity: 3f4c643b = "feat(contract): ND-04 no-login-posture contract ..." (L64) — matches receipt.
+  14792366 = "feat(status): ND-08 login-free /status route ..." — matches L65's build pin (L65 receipt line 13).
+
+--- Ancestry / HEAD-advance claims (receipt lines 33-34, evidence 05 lines 41-44) ---
+git merge-base --is-ancestor checks (exit 0 = true):
+  5cea65a2 (L65 landing) is ancestor of 3f4c643b  -> "dispatch expected 5cea65a2 or later; actual HEAD is 3f4c643b" coherent.
+  3f4c643b -> 39a2c1e0 -> 6a174d2e -> 4b50f056 -> HEAD: all ancestor chains true.
+  39a2c1e0 = "docs(status): fold L64 3f4c643b ..."; 6a174d2e = "docs(L66): rendered-UI browser recheck at 14792366";
+  4b50f056 = "feat(topology): ND-05 ...". Consistent with concurrent lanes L64/L66 advancing main HEAD during the lane.
+  (evidence 05 worktree list shows main tree at 4b50f056 at cleanup time — matches.)
+
+--- L65 reference-value cross-check (receipt comparison table) ---
+evidence/image-reproducibility-l65-20261211/04-reproducibility-comparison.txt:
+  r1 wheel e6c44e2e3479a187e3517e773f63e04278fed41d62c5730ef3df653fbf4a62fe size 318786 (lines 12-13) == receipt table.
+  platform manifest 15b4c824... / config 29c42e9d... "same" across r1/r2 (lines 22-23) == receipt table.
+  attestation r1 2d483059... / r2 fbfee5fd... (line 24); manifest list r1 64e70d7b... / r2 86558a9b... (line 25)
+  == receipt table. Base fd95fa22...1588db (line 21) == receipt table.
+  Context 1.14MB appears in L65 build logs (r1/r2 lines 22) == receipt "same size as L65's builds". CONFIRMED.
+
+--- l65 receipt NOT_RUN item ---
+image-reproducibility-l65-receipt-20261211.md line 64: "--no-cache recomputation build was not run in this
+slice, so byte-level determinism of ..."; line 111: NOT_RUN list includes "--no-cache recomputation build
+(true rebuild determinism, e.g., wheel timestamps) - not run." == receipt's "L65's --no-cache NOT_RUN item
+remains open". CONFIRMED.
+
+--- Docker baseline evidence spot-checks (evidence 00/00b) ---
+00 lines 4-5: client=29.10.1 server=29.10.1 == receipt/evidence 04 version claim.
+00 lines 41-42: dangling-images section header with empty listing == "zero dangling images (baseline)".
+00 line 45: container 4e3fe5827e9c nexus-management:development Up, 127.0.0.1:8765->8766 == receipt preview claim.
+00b lines 28-29: post-build dangling section empty == "zero post-build".
+00b line 26 / 05 line 16: rmi "Deleted: sha256:13dd62d9...1f5a4f" == manifest-list id in 02 log line 118. CONSISTENT.
