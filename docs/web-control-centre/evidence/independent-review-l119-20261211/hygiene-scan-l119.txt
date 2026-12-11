@@ -1,0 +1,38 @@
+L119 (VALIDATE) — independent credential hygiene scan of the L72 receipt and its evidence dir.
+Patterns (same set as the lane's own scan): 'password\s*=', 'token\s*=', 'secret',
+'BEGIN [A-Z ]*PRIVATE KEY', 'eyJ', 'AKIA', 'api[_-]?key' (case-insensitive).
+Scope: the lane receipt + all five evidence files under
+docs/web-control-centre/evidence/retry-semantics-oracle-l72-20261211/ + the committed
+test-file diff hunk (via the evidence diff capture). NO credential literals are echoed below;
+hits are described by location and class only.
+
+HITS FOUND (8 total, all classified false positives):
+
+1. retry-semantics-oracle-l72-receipt-20261211.md line 109 — five pattern hits.
+   Class: SELF-REFERENTIAL PATTERN ENUMERATION. The line is the receipt's prose describing the
+   scan patterns it ran ("patterns `password=`, `token=`, `secret`, ... `eyJ`, `AKIA`, ...").
+   The pattern NAMES appear in prose; no credential-shaped VALUE is present. NOT a credential.
+
+2. credential-scan-l72.txt lines 12-13 — three pattern hits ('secret', 'eyJ', 'AKIA').
+   Class: SELF-REFERENTIAL PATTERN ENUMERATION. Same: the scan record lists its own pattern set.
+
+Zero hits in: semantics-note.md, test-file-diff.txt, test-results-post.txt,
+test-results-baseline-and-midflight.txt.
+
+ADDITIONAL CLASSIFICATIONS (non-hits, noted for completeness):
+
+- The scan record mentions a pre-existing declared-fake canary NAME in the test file's
+  invalid-evaluation params ("PRIVATE_TOKEN"-style identifier). It is a fixture identifier name,
+  not a credential value; it sits OUTSIDE the L72 diff hunk (pre-existing, landed with d1fa5461)
+  and was already classified as a declared fake canary by the L67 review. Consistent.
+- Test-code identifiers introduced by the L72 hunk are pattern-bounded snake_case fixture codes
+  (host_probe_failed, host_discovered, still_blocked, plan_ready) — verified present in the
+  diff capture; none match any credential pattern.
+- All hex digests/SHAs in the evidence (blob IDs, SHA-256 values) do not match 'eyJ'/'AKIA'
+  shapes (hex charset) — known false-positive class, no hits.
+- The semantics-note's quoted L67 finding text and the producer docstring/code quoted in the
+  notes contain no credential-shaped literals.
+
+VERDICT: The lane's claim "ZERO credential literals in any file written or changed by this
+lane" is CONFIRMED by independent scan. Every hit is a self-referential pattern enumeration
+(false-positive class); no credential value was written, generated, or recorded by L72.
