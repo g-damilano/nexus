@@ -3024,6 +3024,37 @@ README-only discovery links, not application merges.
   cohort-framing depends on. Read-only; no register edits.
 - **Lane count: 5 confirmed** (L99, L101, L102, L104, L105).
 
+## 2026-12-11: L99 + L101 landed at `de3e01e1` / `dc7304ce`; L106/L107 dispatched
+
+- **L99 landed at `de3e01e1`** — fresh full-suite replay at replay pin
+  `d27acafb`: **7 failed / 4009 passed / 8 skipped / 4 deselected**. Failure
+  set **IDENTICAL-SET 7/7** to the L81 floor (normalized names byte-identical,
+  SHA `e836cafb…f2b0`); Δ+1 fully attributed to `c81249e9`'s
+  `test_module_has_no_dynamic_import_or_code_execution_vectors` (residual 0);
+  both guards held (blocked events `[]`); plugin hash `c56915f7…279934`
+  verified; lane worktree removed. Stray-file incident self-disclosed
+  (deleted immediately; no tracked file touched). **H12 stays OPEN — the 7
+  failures stay AMBIGUOUS/HOLD regardless of totals.**
+- **L101 landed at `dc7304ce`** — review of the L85 audit receipt
+  (`18b7d2da`): **SOUND**; F-1…F-7 all CONFIRMED against the L45c evidence
+  files; fold fidelity FAITHFUL (lines 2608–2633 match clause-by-clause);
+  pin custody INTACT (all 14 L45c blobs + provenance blobs verified); hygiene
+  CLEAN. New advisories: N1 (L45c's U01 row quotes "7 profiles / 1 account"
+  but u01 records 0/0 at baseline — enumeration incomplete by one item) and
+  N2 (`baseline.json:27` records a 61-char invalid SHA-256 length) — neither
+  overturns any L85 verdict.
+- **L106 dispatched (VALIDATE):** independent review of the **L46
+  container-lifecycle qualification receipt** — the original qualification
+  that L51r (L97-reviewed) and L88 (L95-reviewed) follow up; backs the
+  reframe's N1–N4 journey references. Read-only; no docker mutations.
+- **L107 dispatched (VALIDATE):** independent re-derivation of the **L99
+  fresh replay** — delta attribution (`195ef60d`→`d27acafb` counts),
+  identical-set failure comparison, guards/harness/deviation audit (incl. the
+  stray-file and re-encoding disclosures). Dispatch initially cited wrong
+  filenames (`fullsuite-replay-l99-*`); corrected to
+  `fullsuite-replay-head-l99-*` mid-flight.
+- **Lane count: 5 confirmed** (L102, L104, L105, L106, L107).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
