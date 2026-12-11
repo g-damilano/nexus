@@ -1,0 +1,31 @@
+Lane L70 mutation probes — oracle-strength verification in the detached scratch
+worktree at 3f4c643b (H:\nexus-l70-wt). Probes applied to the scratch copy only;
+each restored with `git checkout --` before the next; worktree removed at teardown.
+Purpose: empirically confirm the committed test suite catches (a) a permissive
+verdict from the denial-only evaluator and (b) a flipped authority flag.
+
+Probe 1 — permissive outcome emission:
+  Change: scripts/management_no_login_posture.py, in evaluate_access_attempt,
+    return dict(result, outcome="NOT_NEGATIVE_CASE", ...)
+    -> return dict(result, outcome="GATE_NOT_REQUIRED", ...)
+  Result: FAILED tests/test_management_no_login_posture.py::test_qualified_loopback_attempt_is_not_a_negative_case
+    1 failed, 41 passed in 0.11s — EXIT=1; guard list still [].
+  Interpretation: the suite catches the evaluator emitting a gate-granting
+  verdict (caught by the exact-outcome assertion and/or the serialized
+  "gate_not_required" absence assertion in tests at committed lines 284-303).
+  Restored.
+
+Probe 2 — authority flag flip:
+  Change: scripts/management_no_login_posture.py, in evaluate_preconditions,
+    inserted  result["flags"]["no_login_ready"] = True  immediately before the
+    PRECONDITIONS_PROJECTED return (fully-satisfied declaration path).
+  Result: FAILED ::test_projection_is_never_readiness_or_realization
+          FAILED ::test_every_result_carries_pending_authority
+    3 failed, 39 passed in 0.12s — EXIT=1; guard list still [].
+    (Tail capture showed the two FAILED lines above; total failed count 3.)
+  Interpretation: the all-False FLAGS invariant is asserted with identity
+    (`is False`) across every projection, and a flipped readiness flag is caught.
+  Restored; `git status --short` in the worktree empty before teardown.
+
+Conclusion: both oracle-strength claims (denial-only never grants; FLAGS
+all-false) are test-enforced, not merely documented.

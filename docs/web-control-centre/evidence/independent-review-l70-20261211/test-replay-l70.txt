@@ -1,0 +1,19 @@
+Lane L70 test replay — detached scratch worktree at H:\nexus-l70-wt, HEAD 3f4c643b (detached).
+
+Harness (exact, PowerShell, worktree root):
+  $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_no_login_posture.py
+
+Verbatim output (stderr warning elided from capture; warning is the known pytest-asyncio fixture-scope deprecation, same as landed receipt):
+
+Packaged imports: <repo>/src/nexus; offline guard active
+..........................................                               [100%]
+42 passed in 0.09s
+Offline guard blocked events: []
+EXIT=0
+
+Result: 42 passed, exit 0. Guard lines present exactly as required:
+  "Packaged imports: <repo>/src/nexus; offline guard active"
+  "Offline guard blocked events: []"
+Matches the landed L64 receipt claim (42 passed, exit 0, guard list empty).
+Test-function count at pin: 42 `def test_` in tests/test_management_no_login_posture.py
+(section split 14/3/8/6/4/4/3 matches receipt line 39).

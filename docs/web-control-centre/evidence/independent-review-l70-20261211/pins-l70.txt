@@ -1,0 +1,41 @@
+Lane L70 (VALIDATE) — independent review pins
+Date: 2026-12-11. Reviewer: single independent agent (orchestrator is sole committer; nothing committed by this lane).
+
+Commit under review:
+  3f4c643b81313735b494f647c27db13ede875c9f
+  "feat(contract): ND-04 no-login-posture contract nexus.no-login-posture/1 ..."
+  Parent: d8cafba72aa63b1d7b6795ce8619828c9787949e
+
+HEAD pin at review start:
+  6a174d2e752df97249a91700d0faaf15dcc2e784 (feature/web-control-centre-v01, in sync with origin)
+  Commit under review was 2 commits behind the branch head at start.
+
+HEAD at teardown (concurrent lanes advanced the branch during review; expected, not reviewed here):
+  bd0ec57b63c5ed28603c48639291ae65638b228d
+
+Blob hashes at commit (git rev-parse 3f4c643b:<path>):
+  scripts/management_no_login_posture.py            bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b
+  tests/test_management_no_login_posture.py         01cb0ce1b09df5a0ada9ad5e7b89f348d1a06e01
+  docs/web-control-centre/nd04-no-login-contract-l64-receipt-20261211.md  d99c9dfae9b8550e249e59e98992118ecb584a50
+
+Blob identity across 3f4c643b^ -> 3f4c643b (unmodified by the commit):
+  scripts/management_deployment_preflight.py        c51168e33e12427648ee26f9ded95146340a0201 (both sides identical)
+  scripts/management_deployment_lifecycle.py        035a567c3bdd7f58f1bb8966cceee68bbb24ea07 (both sides identical)
+  docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json  6b812c13489d1c89b3548cbafd7c47d0bcaa5189 (both sides identical)
+
+Commit file scope (git diff 3f4c643b^ 3f4c643b --name-only): 10 files, all NEW additions:
+  docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/design-notes.md
+  docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/module.diff.txt
+  docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/test-no-login-posture.txt
+  docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/test-regression-nd01-profiles.txt
+  docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/test-regression-nd04-local-journey.txt
+  docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/test.diff.txt
+  docs/web-control-centre/nd04-no-login-contract-l64-receipt-20261211.md
+  scripts/management_no_login_posture.py
+  tests/test_management_no_login_posture.py
+  (+ mirror-parity-check.txt in the evidence dir; 10 entries total per --stat)
+No modification of any pre-existing file by this commit.
+
+Isolation: working-tree edits to scripts/management_topology_preflight.py and
+tests/test_management_topology_preflight.py (lane L63) were NOT read for this
+review; all review reads used `git show 3f4c643b:<path>` committed blobs.

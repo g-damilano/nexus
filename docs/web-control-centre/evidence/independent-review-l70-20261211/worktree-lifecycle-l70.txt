@@ -1,0 +1,19 @@
+Lane L70 worktree lifecycle and teardown record.
+
+1. Created: `git worktree add --detach H:\nexus-l70-wt 3f4c643b`
+   -> "HEAD is now at 3f4c643b feat(contract): ND-04 no-login-posture contract ..."
+2. Used for: test replay (42 passed, exit 0) and two mutation probes (each applied,
+   run, then restored with `git checkout -- scripts/management_no_login_posture.py`).
+   Worktree status verified empty (`git status --short` -> nothing) before teardown.
+3. Removed: `git worktree remove --force H:\nexus-l70-wt`
+   -> success. Verified: `Test-Path H:\nexus-l70-wt` -> False; `git worktree list`
+   no longer contains H:\nexus-l70-wt.
+4. Main working tree untouched throughout: no source/test/doc file modified by this
+   lane outside the write boundary (receipt + this evidence dir); L63 concurrent
+   working-tree edits (scripts/management_topology_preflight.py,
+   tests/test_management_topology_preflight.py) and L45c evidence dirs were never
+   read or altered; all review reads used committed blobs at 3f4c643b via `git show`.
+5. No commits, no pushes by this lane (orchestrator is sole committer).
+6. Observation: the branch advanced during the review (6a174d2e at start ->
+   bd0ec57b at teardown) from concurrent lanes; the review target remained the
+   committed 3f4c643b blobs regardless.
