@@ -1,0 +1,24 @@
+L83 (VALIDATE) worktree teardown record — 2026-12-11
+
+Worktree: H:\nexus-l83-wt, created detached at 846937d2
+  Command: git worktree add --detach H:\nexus-l83-wt 846937d2  (exit 0, "HEAD is now at 846937d2")
+Purpose: isolated replay of tests/test_management_deployment_transaction.py at the pin.
+Writes inside the worktree: NONE (all L83 artifacts written to the main working tree;
+the read-only literal probe used -B so no __pycache__ was produced; safe_pytest.py
+isolates its own tempdir under %LOCALAPPDATA%\Temp\opencode).
+
+Teardown:
+  Command: git worktree remove H:\nexus-l83-wt   (exit 0)
+  git worktree list after removal: H:\nexus-l83-wt NOT present
+  Test-Path H:\nexus-l83-wt: False
+  Removal succeeded without --force, i.e. the worktree was clean at teardown.
+
+Isolation: concurrent lanes untouched —
+  H:\nexus-l73-wt (L73 docker diagnosis): not created/removed/touched by L83
+  H:\nexus-l82-wt (L82 review of c81249e9): listed after teardown, untouched by L83
+  L81 full-suite replay worktree: untouched by L83
+  Main repo untracked files from other lanes (L73, L81, L82, L84 evidence/receipts)
+  were never read or modified by L83.
+
+No commits, no pushes by L83 (orchestrator is sole committer). No docker. nexus-preview
+and nexus-state never touched.

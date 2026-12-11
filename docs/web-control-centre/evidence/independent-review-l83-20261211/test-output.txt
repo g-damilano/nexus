@@ -1,0 +1,50 @@
+L83 (VALIDATE) replay capture — tests/test_management_deployment_transaction.py at pin 846937d2
+Worktree: H:\nexus-l83-wt (detached at 846937d2)
+Harness (exact, verbatim):
+$env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_deployment_transaction.py
+
+=== RUN 1 ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 97%]
+..                                                                       [100%]
+74 passed in 0.11s
+Offline guard blocked events: []
+EXIT=0
+
+=== RUN 2 ===
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 97%]
+..                                                                       [100%]
+74 passed in 0.11s
+Offline guard blocked events: []
+EXIT=0
+
+=== DISCRIMINATION PROBE (read-only, separate invocation) ===
+Command: PYTHONIOENCODING=utf-8; PYTHONPATH=H:\nexus-l83-wt; python.exe -B -P -c
+  "from scripts.management_deployment_transaction import install_transaction_contract;
+   r = install_transaction_contract('LOCAL-DOCKER','local'); ..."
+Output:
+actual == new literal: True
+actual == old literal: False
+old != new: True
+actual: 'idempotent_replay_of_completed_steps plus re-evaluation_of_recorded_non_ok_entries'
+
+Interpretation: the updated assertion is a strict equality against the new literal.
+Under the OLD declaration the assertion would fail (actual == old -> the new literal
+comparison is False); under the NEW declaration the OLD assertion form would fail
+(equality is exact, the two literals differ). The assertion discriminates in both
+directions. No mutation of any repo file was performed for this probe.
+
+Summary: 74 passed, exit 0, both runs; guard lines verbatim:
+  Packaged imports: <repo>/src/nexus; offline guard active
+  Offline guard blocked events: []
+Pre-existing pytest-asyncio deprecation warning present in both runs (not a failure;
+matches the L79 capture's environment note).
