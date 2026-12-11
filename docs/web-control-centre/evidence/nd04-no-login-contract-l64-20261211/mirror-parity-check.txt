@@ -1,0 +1,47 @@
+Mirror-parity check — lane L64 (ND-04 no-login-posture contract), 2026-12-11
+HEAD at check time: 147923668f9ca32c94112780d7dec3f6349b0c1b
+
+Decision: the new module was placed under scripts/ (campaign seam pattern for
+pure fixture-only contract modules), NOT under src/nexus. Therefore no
+nexus/ mirror counterpart is required, and none exists.
+
+Verified facts (commands run at repo root):
+
+1. Test-Path nexus/scripts -> False
+   (nexus/ contains only the src/nexus package mirror: controllers, database,
+   debug, executors, management, observability, providers, proxy, tracers,
+   utilities, utils, wrappers — no scripts mirror.)
+
+2. Get-ChildItem nexus -Recurse -Filter "*no_login*" -> 0 matches
+   Get-ChildItem src/nexus -Recurse -Filter "*no_login*" -> 0 matches
+   (no mirrored or packaged copy of the new module exists; nothing to keep
+   equal.)
+
+3. Precedent: the sibling pure contract seams scripts/management_deployment_
+   preflight.py, scripts/management_local_journey.py,
+   scripts/management_deployment_lifecycle.py and
+   scripts/management_bootstrap_journey.py have no nexus/ counterparts either;
+   nexus/management/status_projection.py exists only because it mirrors
+   src/nexus/management/status_projection.py (packaged-source mirror rule).
+
+4. SHA-256 of the delivered files (single canonical copies, no parity pair;
+   captured after the single post-first-run module fix, re-verified at receipt
+   time):
+   scripts/management_no_login_posture.py
+     385135D47EF3BAA7F29E1DD35244DB767C2BC56A26DA107FE1F7A19FDDF8B5D7
+   tests/test_management_no_login_posture.py
+     6C6E063F27D8D6D6DCEFA81924ADD50F248A5C18E457D6D42E4DB6681275086E
+   (The test hash differs from the pre-rename capture
+   5D01F8F08F58DF0DB101D3BE26B831563B7D97044B1D5C2699A73DC1B08F7F6F
+   because a duplicate test-function name — `test_non_loopback_binding_denied`
+   defined in both the precondition and negative sections — was renamed to
+   `test_declared_non_loopback_binding_denied` after the first run silently
+   collected 41 of 42 defined tests. The rename changed no assertions; the
+   suite now collects and passes 42.)
+
+5. git status --short shows no modification under src/nexus/ or nexus/
+   attributable to this lane; only the two new untracked files above.
+
+Conclusion: mirror parity is not applicable (no src/nexus addition); the
+scripts/ seam module has exactly one canonical copy, consistent with all
+sibling fixture-contract seams.
