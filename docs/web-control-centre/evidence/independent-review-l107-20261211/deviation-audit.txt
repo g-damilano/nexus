@@ -1,0 +1,57 @@
+Guards, harness, and deviation audit (lane L107 / VALIDATE, read-only)
+
+A. Guard lines (full-suite-stdout.txt):
+   Line 15: "Packaged imports: <repo>/src/nexus; offline guard active"
+     - Matches safe_pytest.py at d27acafb line 171 verbatim (git show ... | Select-String).
+     - The literal <repo> placeholder is the harness's ROOT-relative print; expected form.
+   Line 257: "Offline guard blocked events: []"
+     - Matches safe_pytest.py line 178 (f-string over blocked list); list EMPTY.
+   Both guards held; no STOP condition. CONFIRMED.
+
+B. Harness invocation:
+   Receipt §3 records: & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts\safe_pytest.py
+   -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests
+   Corroboration inside the capture itself: stdout lines 3-7 (PowerShell NativeCommandError
+   record wrapping the pytest_asyncio deprecation warning) show the executed command prefix
+   "& $py -B -P scripts/safe_pytest.py -q -o addopts= -p pyte..." — same flags, same order.
+   L81's own stdout capture carries the identical canonical form. CONFIRMED canonical.
+
+C. Summary/exit consistency:
+   Line 256: "7 failed, 4009 passed, 8 skipped, 4 deselected, 6 warnings in 96.22s (0:01:36)"
+   full-suite-exit.txt: EXITCODE=1 WALL_SECONDS=100.02 — exit 1 = pytest failure signal from
+   the 7 floor failures; wall > pytest time = harness overhead, plausible. CONFIRMED.
+
+D. Deviation audit (receipt §9):
+   (a) Stray-file incident — CONFIRMED benign:
+       docs/web-control-centre/docs-placeholder-check.md: Test-Path = False;
+       git log --all -- <path> = empty (never in any commit);
+       git ls-files <path> = empty (never tracked);
+       git cat-file -t HEAD:<path> exit 128 (absent from HEAD tree).
+       No tracked file modification is observable now or in history; the incident was
+       process-only, fully reverted, and disclosed. The receipt's wording is accurate,
+       not understated.
+   (b) Mid-session HEAD drift — CONFIRMED:
+       d448a04f is an ancestor of d27acafb (exit 0); d27acafb is docs-only
+       (git show --stat: CURRENT-STATUS.md +29 only); d27acafb/cfd7d105/1a377907/
+       d448a04f are all ancestors of the current HEAD 22c276f6 (exit 0 each).
+       The replay ran in a detached worktree pinned at d27acafb, so later drift cannot
+       alter the replay population; the 195ef60d..d27acafb code/test surface was
+       independently re-derived (delta-rederivation.txt). Accurately described.
+   (c) UTF-16LE -> UTF-8 re-encoding — CONFIRMED lossless-consistent, with one caveat:
+       full-suite-stdout.txt is UTF-8 with BOM (first bytes EF BB BF), same format as the
+       L81 capture (also EF BB BF). Line count = 258 (as claimed); guard lines at 15 and
+       257 (as claimed); summary at 256 (as claimed); the 7 FAILED lines at 249-255 intact;
+       summary text verbatim-matches the receipt. All internal consistency claims hold.
+       CAVEAT (advisory A-3): the raw pre-conversion file was overwritten in place, so
+       byte-level losslessness cannot be re-derived against the original by this reviewer.
+       The receipt does not claim such re-derivation ("Text content verified unchanged"),
+       and the conversion direction via a PowerShell text pipeline is lossless for captured
+       text, so the description is accurate, not mis-described.
+   (d) Tempdir cleanup PermissionError note — present at stdout line 258, matching the
+       disclosed best-effort handling and the L41/L44/L58/L81 precedent. Consistent.
+
+E. Hash manifest re-verification (hash_manifest_sha256.txt):
+   All 12 entries recomputed with Get-FileHash SHA256 against the actual files:
+   12/12 match, 0 mismatches. Manifest custody INTACT.
+
+VERDICT: guards held, harness canonical, all three disclosed deviations accurately described.

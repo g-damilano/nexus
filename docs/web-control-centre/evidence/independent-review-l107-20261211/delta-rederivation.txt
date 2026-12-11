@@ -1,0 +1,51 @@
+Delta re-derivation — independent git verification (lane L107 / VALIDATE, read-only)
+Reviewed receipt: docs/web-control-centre/fullsuite-replay-head-l99-receipt-20261211.md (committed de3e01e1)
+Audit pins: L81 floor 195ef60dbd601e7df58e46ab79941d297c00d561; L99 replay pin d27acafb0140dbdea6d2d90715acbe872ec34c70.
+
+1. Ancestry checks (git merge-base --is-ancestor, exit codes):
+   195ef60d -> d27acafb : exit 0 (replay pin is at/beyond the floor pin)
+   195ef60d -> dc7304ce : exit 0 (dispatch's expected HEAD)
+   d27acafb -> HEAD(22c276f6 at audit time) : exit 0
+   195ef60d -> HEAD(22c276f6) : exit 0
+   d448a04f -> d27acafb : exit 0; d448a04f -> HEAD : exit 0
+   cfd7d105 -> HEAD : exit 0; 1a377907 -> HEAD : exit 0 (drift-chain claims hold)
+   Note: HEAD moved dc7304ce -> 22c276f6 mid-audit (orchestrator folds L102/L104/L105);
+   all checks above are commit-pinned, so drift does not invalidate them.
+
+2. Commit range 195ef60d..d27acafb:
+   git rev-list --count : 32 commits (matches delta-reconciliation.md "32 commits total")
+   git log --oneline 195ef60d..d27acafb -- tests scripts src : EXACTLY two commits:
+     c81249e9 test(topology): pin absence of dynamic-import and exec/eval vectors
+     846937d2 fix(ND-03): declare retry_semantics ... (all others docs-only)
+   git diff --stat 195ef60d..d27acafb -- tests src scripts pyproject.toml conftest.py tests/conftest.py:
+     exactly 3 files:
+       scripts/management_deployment_transaction.py      | 3 +-
+       tests/test_management_deployment_transaction.py   | 5 +++-
+       tests/test_management_topology_preflight.py      | 40 ++++++++++++++++++++++++-
+   pyproject.toml / conftest.py / tests/conftest.py diff over the range: EMPTY (verified).
+
+3. Added-test identity (c81249e9 diff of tests/test_management_topology_preflight.py):
+   Adds exactly ONE def test_ line, named exactly:
+     test_module_has_no_dynamic_import_or_code_execution_vectors
+   (matches the receipt's claimed name; the function takes no parameters — not parametrized.)
+   Commit message records "77 passed (76+1)" for that file's population.
+
+4. 846937d2 diff (tests/test_management_deployment_transaction.py):
+   Changes only the asserted retry_semantics VALUE inside the pre-existing
+   test_install_transaction_contract_declares_steps_matrix_and_semantics; zero def test_
+   delta, zero parametrize delta. Matching scripts/management_deployment_transaction.py
+   declaration-only change (3 +-). No test count change. CONFIRMED.
+
+5. Aggregate population counts (git grep over tests/ at each pin):
+   def test_ occurrences:  195ef60d = 1457 ; d27acafb = 1458 ; delta = +1
+   parametrize occurrences: 195ef60d = 476  ; d27acafb = 476  ; delta = 0
+   The single added function is non-parametrized and appears in no FAILED line.
+   => pytest passed delta 4008 -> 4009 (+1) is FULLY attributed to c81249e9; residual 0.
+   No unexplained count drift found. (Raw def counts do not equal pytest totals because
+   parametrize expands; the delta-level equality is the load-bearing check and it holds.)
+
+6. Cosmetic observation (no count impact): within the c81249e9 hunk one -/+ pair
+   ("assert imported == {\"ipaddress\"}") is textually identical; it vanishes under
+   git diff --ignore-cr-at-eol, i.e. a pure CR-at-eol artifact, content-neutral.
+
+VERDICT: delta +1 fully explained, residual 0 — receipt claim CONFIRMED.

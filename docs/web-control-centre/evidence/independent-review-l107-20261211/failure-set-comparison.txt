@@ -1,0 +1,34 @@
+Failure-set comparison — independent verification (lane L107 / VALIDATE, read-only)
+
+1. Byte-level equality of the three name files (all 694 bytes):
+   docs/web-control-centre/evidence/fullsuite-replay-head-l99-20261211/failure-names-l99.txt
+   docs/web-control-centre/evidence/fullsuite-replay-head-l99-20261211/floor-reference-l81.txt
+   docs/web-control-centre/evidence/fullsuite-replay-new-floor-l81-20261211/failure-names-l81.txt (committed)
+   SHA-256 of all three: e836cafb19f0a984f59e7157739be47d9d70995f4a7ff911ce899c1210f4f2b0
+   (matches the value quoted in the L99 receipt §4 and in L99's hash_manifest_sha256.txt)
+   System.Linq SequenceEqual: l81-vs-l99 = True; floor-vs-l99 = True. BYTE-IDENTICAL.
+
+2. stdout FAILED-line normalization:
+   full-suite-stdout.txt contains exactly 7 lines matching '^FAILED ' (lines 249-255).
+   Stripping the worktree-absolute prefix 'FAILED H:\nexus-l99-wt\' yields 7 names that
+   match failure-names-l99.txt byte-for-byte, same order, case-sensitive comparison: True.
+
+3. Set composition (as claimed: A02 projection x2, batch composition x4, 94-file inventory x1):
+   tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]
+   tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]
+   tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]
+   tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]
+   tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]
+   tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]
+   tests\test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed
+   Composition CONFIRMED: 2 + 4 + 1 = 7.
+
+4. Cross-check vs the L81 receipt §4 (lines 70-76): the 7 names listed there are the same
+   7 strings, same order. L81 floor totals (receipt lines 53/64): 7 failed / 4008 passed /
+   8 skipped / 4 deselected, 6 warnings — matches the L99 delta table's L81 row.
+
+5. Comparison verdict files: failure-name-comparison.txt reports empty Compare-Object output,
+   "IDENTICAL-SET". Consistent with the byte-level and normalized results above.
+
+Result: IDENTICAL-SET 7/7, zero new failures, zero disappeared names, no name drift.
+VERDICT: receipt claim CONFIRMED.
