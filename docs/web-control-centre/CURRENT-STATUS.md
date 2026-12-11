@@ -2277,6 +2277,59 @@ README-only discovery links, not application merges.
   phase** (no report yet; not polled). Blocker-report reframe remains
   sequenced behind the L45c outcome.
 
+## 2026-12-11: L72 landed at `4568e8e2`; L76 dispatched — lane count 5 + L45c evidence phase
+
+- **L72 landed at `4568e8e2`** — retry/CONFLICT semantics oracle-pin (L67
+  finding #1 converted): 3 appended tests pin the observed behavior in both
+  directions — overwrite sequence (failed→in_progress, CONFLICT→OK recovery),
+  overwrite-window closes permanently at OK (replayed:True, zero ledger
+  change), open-guard negative companion. Integrator replayed: **74 passed /
+  exit 0** (71 baseline + 3, zero regressions), guard lines clean. Lane's
+  verdict: **deliberate fixture-level tolerance, not a defect** vs spec lines
+  29/110 (line 29 governs resume, matrix gate at open time; module docstring
+  documents recovery). A preserved FAILING midflight capture proves the oracle
+  was corrected to real behavior, not weakened. Module byte-unmodified;
+  mirror N/A; seam still fixture-only; L67's re-qualification advice stands;
+  no H2/H3/H6 closure; register untouched.
+- **L76 dispatched (VALIDATE):** independent review of `4568e8e2` — oracle
+  strength vs the preserved failing capture, semantics veracity against the
+  producer code at lines ~330–346, strict check of the tolerance verdict vs
+  spec lines 29/110, receipt accuracy, optional 74-test replay at the pin.
+  Committed blobs only; disjoint from L69/L73/L74/L75.
+- **Lane count: 5 confirmed** (L69, L73, L74, L75, L76) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome. Note: L69's receipt + evidence are
+  present in the tree but its report has not arrived — do not commit its
+  files or act on them until the report lands.
+
+## 2026-12-11: L74 `cd02c16d` + L75 `56c80890` landed; L77/L78 dispatched — lane count 5 + L45c evidence phase
+
+- **L74 landed at `cd02c16d`** — no-login oracle-pin (L70 finding converted):
+  the non-dict `observed` branch of `project_disclosure_binding` was observed
+  empirically over 8 input shapes (None/str/int/float/list/bool/bytes/set) —
+  **uniform fail-closed, no exception** — and pinned by 3 append-only tests
+  (fail-closed uniformity, denied authority carried, never-raises/never-echo).
+  Integrator replayed: **45 passed / exit 0** (42+3, zero regressions), guard
+  lines clean; module byte-unmodified (blob `bb2d0747` at both pins); mirror
+  N/A; no H4 closure; register untouched.
+- **L75 landed at `56c80890`** — topology oracle-hardening (L71 advisories
+  converted): second mutation case for the contradiction rule (two occupants,
+  mixed `dns_owner`, `nexus_publishes_dns=True` → UNKNOWN before the conflict
+  branch — discriminates rule deletion) + AST import-set oracle pinning the
+  module's imports to exactly `{ipaddress}` + disclosed one-line vocabulary
+  addition. Integrator replayed: **76 passed / exit 0** (74+2) and adjacent
+  **49 passed**; module byte-unmodified (blob `d2222714`); no H5/H14 closure;
+  register untouched.
+- **L77/L78 dispatched (VALIDATE):** independent reviews of `cd02c16d` and
+  `56c80890` respectively — observation veracity (would the new shapes hit a
+  different module path?), oracle strength, commit discipline, receipt
+  accuracy, pinned-count replay. Committed blobs only; disjoint from each
+  other and from L69/L73/L45c.
+- **Lane count: 5 confirmed** (L69, L73, L76, L77, L78) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome. L69's receipt/evidence remain in the
+  tree UNCOMMITTED until its report lands — do not act on them before then.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
