@@ -4173,6 +4173,27 @@ README-only discovery links, not application merges.
   remains the next source frontier; no full product/installed/human/live/terminal
   acceptance, push, merge or operational action.
 
+## 2026-12-11: exact saved-provider sample reuse contract admitted
+
+- [Frozen contract](provider-saved-account-reuse-contract-20261211.md) selects
+  exact provider/manifest-version/raw-digest/Reader-derived sample endpoint lookup
+  and actual protected encrypted-draft staging. No provider-global credential
+  policy, persistence/schema/namespace or runtime wildcard changes.
+- Explicit saved_credentials operation also requires caller's original whole-
+  config revision. Under control/store lock, lookup returns that same revision;
+  staging must not delegate to manual stage and silently recapture a newer CAS.
+  Missing/foreign/release-mismatched/case-ambiguous sample refuses without fallback.
+- Default verifier unavailable; supported only explicitly synthetic durable
+  actual-Reader mode. Acquisition/non-durable fake library reuse unsupported,
+  preserving old manual modes. No automatic sample test, consent or completion.
+- Full source integration completed RED with retained7/H12; source owner now
+  released for independent safe implementation, not sealed re-freeze. Integrator
+  authorizes contract§6 accounts/setup/server mirrors/new tests/receipt boundary.
+  UI/reader/config/runtime/acquisition and old tests remain read-only.
+- Same BUILD/independent validator continue bounded source and frozen-oracle
+  phases; no new full replay merely for this contract. No push, installed/UI/
+  operational/provider-global acceptance or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
