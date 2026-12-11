@@ -1,0 +1,48 @@
+L75 test capture — 2026-12-11 — exact harness, never bare pytest.
+Command (both runs):
+  $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin <file>
+
+=== RUN 1: tests/test_management_topology_preflight.py (primary suite) ===
+
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 0.08s
+Offline guard blocked events: []
+
+Count reconciliation: 74 pre-existing (46 baseline + 28 ND-05 per L71 receipt
+question 5) + 2 new L75 tests = 76. Zero failures, zero regressions.
+Guard lines verbatim: "Packaged imports: <repo>/src/nexus; offline guard active"
+and "Offline guard blocked events: []".
+(The pytest-asyncio deprecation warning is environmental, pre-existing, and
+not guard-related.)
+
+=== RUN 2: tests/test_management_deployment_preflight.py (adjacent regression) ===
+
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+.................................................                        [100%]
+49 passed in 0.06s
+Offline guard blocked events: []
+
+Count reconciliation: 49 as expected. No collection noise: L72's in-flight file is
+tests/test_management_deployment_transaction.py (untouched by this lane and NOT
+the adjacent file run here); tests/test_management_deployment_preflight.py is
+committed-state and ran clean.
+
+=== MODULE UNMODIFIED VERIFICATION ===
+
+git status --porcelain: scripts/management_topology_preflight.py absent from
+the modified list (working tree changes present: tests/test_management_deployment_transaction.py [L72],
+tests/test_management_no_login_posture.py [L74], tests/test_management_topology_preflight.py [this lane]).
+git hash-object scripts/management_topology_preflight.py =
+d222271499feb84f7ca225eed410a7a890816416 — byte-identical to the committed blob
+at pin 8c4176e5 and to the blob id L71 recorded at 4b50f056.
+git diff --stat -- scripts/management_topology_preflight.py: empty.

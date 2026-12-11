@@ -1,0 +1,68 @@
+diff --git a/tests/test_management_topology_preflight.py b/tests/test_management_topology_preflight.py
+index f8b2edce..ecf410df 100644
+--- a/tests/test_management_topology_preflight.py
++++ b/tests/test_management_topology_preflight.py
+@@ -379,4 +379,60 @@ def test_diagnostic_vocabulary_is_closed_and_covers_every_conflict_code():
+     result = evaluate_topology(observed, "LOCAL-DOCKER", "local")
+     assert result["outcome"] == "CONFLICT"
+     assert set(result["conflicts"]) <= set(DIAGNOSTICS)
+-    assert result["diagnostics"] == [DIAGNOSTICS[c] for c in result["conflicts"]]
+\ No newline at end of file
++    assert result["diagnostics"] == [DIAGNOSTICS[c] for c in result["conflicts"]]
++    read_only_flags(result)
++
++
++# --- L75 oracle hardening (2026-12-11): converting L71 advisory findings into
++# permanent oracles. Source: docs/web-control-centre/independent-review-l71-receipt-20261211.md
++# findings at pin 4b50f056. Tests-only; module must remain byte-unmodified.
++
++# L71 finding 1: the contradictory-declaration fail-closed rule
++# (dns_server_present=False with non-empty port53_occupants -> UNKNOWN) was proven
++# by exactly one mutation case (the last parametrize entry of
++# test_dns_ownership_unknown_or_contradictory_fails_closed). This second case uses a
++# DIFFERENT declaration shape — two occupants with mixed dns_owner and a planned
++# publication declared — proving the rule is not single-case-specific. It also
++# discriminates rule deletion: without the contradiction check, nexus_publishes_dns=True
++# with occupants would yield CONFLICT port_53_occupied_by_existing_listener.
++def test_contradictory_dns_declaration_with_multiple_occupants_fails_closed():
++    observed = clean_host()
++    observed["dns_ownership"] = {
++        "dns_server_present": False,
++        "pihole_present": False,
++        "port53_occupants": [
++            {"process": "dnsmasq", "dns_owner": True},
++            {"process": "unbound", "dns_owner": False},
++        ],
++        "nexus_publishes_dns": True,
++    }
++    result = evaluate_topology(observed, "LOCAL-DOCKER", "local")
++    assert result["outcome"] == "UNKNOWN"
++    assert result["code"] == "insufficient_observation"
++    assert result["domains"]["dns_ownership"] == "UNKNOWN"
++    assert "dns_ownership" in result["unknown_domains"]
++    # Fail-closed precedes conflict detection: no conflict code or diagnostic
++    # vocabulary is emitted even though nexus_publishes_dns=True with occupants.
++    assert "conflicts" not in result
++    read_only_flags(result)
++
++
++# L71 finding 2: the module's import set (ipaddress-only, I/O-freedom) was
++# review-verified but NOT oracle-enforced. This static source-scan test pins the
++# exact current import set (observed at pin 8c4176e5: sole import is `ipaddress`),
++# so any added import in a future edit is deliberate and fails this test.
++def test_module_imports_are_pinned_to_the_approved_stdlib_set():
++    import ast
++    from pathlib import Path
++
++    import scripts.management_topology_preflight as module
++
++    tree = ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
++    imported = set()
++    for node in ast.walk(tree):
++        if isinstance(node, ast.Import):
++            imported.update(alias.name.split(".")[0] for alias in node.names)
++        elif isinstance(node, ast.ImportFrom):
++            assert node.level == 0 and node.module, "unexpected relative import"
++            imported.add(node.module.split(".")[0])
++    assert imported == {"ipaddress"}
+\ No newline at end of file
