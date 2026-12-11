@@ -3270,6 +3270,54 @@ README-only discovery links, not application merges.
   preview container untouched.
 - **Lane count: 5 confirmed** (L116, L117, L118, L119, L120).
 
+## 2026-12-11: L116/L117/L119 landed at `1e28e199` / `a27df84f` / `fd08cfd4`; L121/L122/L123 dispatched
+
+- **L116 landed at `1e28e199`** — review of the L65 image-reproducibility
+  receipt (`5cea65a2`): **SOUND** all four questions. Build pin `14792366`
+  independently re-derived (all three build-context blobs match; Dockerfile
+  identical at L60's `e17721d8`); verdict-table digests raw-preserved in
+  build logs #11 export lines; wheel-divergence explanation supported by the
+  re-derived src/nexus diff. **H14-chain coherence SOUND**: L73's disposition
+  preserves L65's platform PASS as scoped; L73's not-digest-stable verdict
+  does not contradict L65 because L65 withheld recomputation determinism in
+  writing; the "images gone" middle-layer gap is exactly L65's verified-
+  cleanup consequence. Explicit not-H14-closure; register untouched (last
+  register commit `b6b18a92` pre-dates landing). Advisories A-1 (receipt
+  scan count 53 vs 68 re-derived — stale count, classification and
+  "no literals" conclusion reproduce), A-2 (inspection transcriptions
+  without preserved raw output — mitigated by raw-preserved digests), A-3
+  (cache-agreement wording; cache-reuse identity, disclosed).
+- **L117 landed at `a27df84f`** — review of the L68 nocache-reproducibility
+  receipt (`bd0ec57b`): **SOUND** all four questions. Headline INVALIDATED
+  finding literally evidence-backed (evidence 02 lines 19–20 show `#5
+  CACHED` despite `--no-cache`; exit 0; all content steps fresh). Build
+  identities re-derived (`git ls-tree` identical at `3f4c643b` and
+  `14792366`; ancestry `5cea65a2 → 3f4c643b → … → HEAD` true); comparison
+  table matches evidence and L65's evidence; **zero unsupported claims**.
+  Chain coherence SOUND — L73's cause analysis explains the observed split
+  without contradicting it (the receipt correctly declined cause
+  investigation). Hygiene clean (40 hex runs all classified; evidence 06
+  self-exclusion disclosed). Advisories A-1 ("all 40-hex" mislabels a 50-hex
+  pip cache run — totals correct), A-2 (attribution nuance).
+- **L119 landed at `fd08cfd4`** — review of the L72 retry-semantics oracle
+  receipt (`4568e8e2`): **SOUND** all four questions; 25/25 claims verified.
+  All three oracle tests and every producer line ref verbatim at landing and
+  HEAD; producer SHA-256 `26B72A89…` re-derived byte-exact; test-count delta
+  exactly +3 (48→51 defs, 71→74 collected), corroborated by L67/L79/L112
+  recorded counts. Drift classification: sole post-landing drift is
+  `846937d2` (assertion-only) with hunks **above** the L72 section — section
+  byte-intact. **Dispatch correction A-5: L80 (`c81249e9`) appended to
+  `tests/test_management_topology_preflight.py`, NOT this file — drift must
+  not be mis-attributed to L80.** Hygiene clean (8 hits self-referential
+  pattern enumerations). Advisories A-1…A-6 fold-only.
+- **L121 dispatched (VALIDATE):** review of the **L63 ND-05 coexistence-
+  fixtures receipt** (ND family; H5 picture). Read-only; preview untouched.
+- **L122 dispatched (VALIDATE):** review of the **L45c installed-browser
+  full-replay receipt** (H17/H10 coherence). Read-only; no docker/network.
+- **L123 dispatched (VALIDATE):** review of the **server-install-contract
+  receipt** (deployment family). Read-only; preview untouched.
+- **Lane count: 5 confirmed** (L118, L120, L121, L122, L123).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
