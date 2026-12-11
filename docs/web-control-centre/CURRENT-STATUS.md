@@ -2355,6 +2355,33 @@ README-only discovery links, not application merges.
   sequenced behind the L45c outcome. L69's receipt/evidence remain UNCOMMITTED
   in the tree until its report lands.
 
+## 2026-12-11: L77 landed at `b7d01b27` — lane count 5 (no refill; L78/L79/L69/L73 + L45c in flight)
+
+- **L77 landed at `b7d01b27`** — independent review of `cd02c16d` (no-login
+  oracle-pin): **all five questions SOUND**. Observation veracity traced: the
+  non-dict branch is uniform-fail-closed for all 8 shapes (dict subclass is a
+  different path, disclosed as out-of-scope; `project_no_login_transition`
+  guards downstream). Oracle strength: fixed-literal assertions fail on raise,
+  echo, or permissive verdicts; the two hostile-string canary checks are
+  genuine (the `object()` echo arm is shape-only, anchored in-suite). Commit
+  discipline: 256 insertions / 0 deletions, append-only, module/resolver/
+  register untouched. Replay at the pin: **45 passed / exit 0**, guards
+  verbatim. Credential scan clean; worktree removed; register untouched.
+- **Advisory correction recorded (sealed receipts NOT edited):** L74's receipt,
+  its observed-behavior note, and the committed test section-8 comment record
+  "HEAD at lane start: `bb2d0747…`" — `git cat-file -t` shows that value is a
+  **blob hash**, not a commit pin (the actual lane-start HEAD was
+  `bb2d0747…`'s containing commit; the conflation is cosmetic, substance of
+  the module-unmodified claim is unaffected because blob identity was what
+  mattered). Correction lives here per no-in-place-edit rule; no source churn
+  dispatched for the comment label.
+- **Lane count: 5 confirmed** (L69, L73, L78, L79, + L45c evidence phase) —
+  L77's termination needs NO refill: spawning a sixth lane would be work
+  manufactured to occupy an agent. L78's receipt/evidence are present but its
+  report has not arrived; L79 is mid-edit on the transaction files; L69/L73/L45c
+  in progress. Blocker-report reframe remains sequenced behind the L45c
+  outcome; L69's receipt/evidence remain UNCOMMITTED until its report lands.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
