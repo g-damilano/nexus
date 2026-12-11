@@ -3196,6 +3196,80 @@ README-only discovery links, not application merges.
   Read-only.
 - **Lane count: 5 confirmed** (L109, L111, L112, L114, L115).
 
+## 2026-12-11: L109/L111/L112/L113/L114/L115 landed at `87e783ba` / `cbf3327a` / `4eafd474` / `9509d3a1` / `ad5be648` / `96961442`; L116–L120 dispatched
+
+- **L109 landed at `87e783ba`** — review of the L52c H01 native-journey
+  receipt: **SOUND** Q2/Q3/Q4; Q1 with one unsupported sub-claim **F-1**
+  (step-7 `/app.js` 147729 B byte size recorded in no evidence file; no
+  plausible tree state matches — LF blob 144907, CRLF working tree 147476;
+  both CSS figures match the working tree; all load-bearing claims verified:
+  root markup markers, `/api/auth`, health/CL arithmetic exact, lockout
+  threshold 5 corroborated, loopback-only bind corroborated). H01 coherence
+  SOUND — register `not_run` untouched; A06 excludes source-tree Windows
+  runs; steps 8–15 explicit NOT_RUN; no closure. Hygiene clean over 18
+  evidence files; custody empty `6a298389..HEAD`. Advisories F-1/F-2/N-1
+  fold-only. **H01 remains NOT_RUN.**
+- **L111 landed at `cbf3327a`** — review of the L47 H14 image-qualification
+  receipt (`4fa73187`): **SOUND** all four questions. 19 claim groups traced;
+  hexdump decodes to exactly 676 B matching the recorded host hash and the
+  current repo blob; ancestry substance verified (all 7 commits docs-only,
+  no src/test drift). H14-chain coherence SOUND — item-5 NOT_RUN is exactly
+  the gap L65→L73→L86→L94 later addresses; same protected image
+  `c5796335857b`; explicit does-NOT-close H14. Hygiene clean (19 long-string
+  hits all hashes/IDs). Advisories F-1 (5-intervening-commits enumeration
+  internally inconsistent — range-to-pin is 4; substance unaffected), A-1
+  (unmentioned first-pass marker; asset claim rests on second-pass GETs),
+  F-3 (append-only retroactively unverifiable). **H14 stays OPEN.**
+- **L112 landed at `4eafd474`** — review of the L62 ND-03 installer-
+  transaction receipt (`d1fa5461`): **SOUND** all four questions; 20 claims
+  all backed; scope discipline SOUND (no-host/no-live/no-docker framing, zero
+  deployment over-reach); blob pins exact at landing; frozen custody matches
+  `deployment-lifecycle-v1.md` lines 22/77/78; spec citations verbatim;
+  mirror parity diffs=0 independently re-derived (105 pairs). **Advisory
+  A-4 (custody drift): HEAD module blobs drifted via `4568e8e2` (+3 tests)
+  and `846937d2` (assertion-only) to a 74-test population — the deployment
+  picture must cite current HEAD pins, not L62 capture pins.** Advisories
+  A-1…A-7 fold-only (pairs=97 count not re-derivable; HEAD-range
+  imprecision re `838163b8`).
+- **L113 landed at `9509d3a1`** — review of the L73 nocache-cause receipt:
+  **SOUND** all four questions; 20 claims verified digit-for-digit.
+  **L94-C2 confirmed accurate**: L73 recorded exactly one cached step and
+  zero cached content steps, so L86's isolation was equivalent, not stronger;
+  chain L65→L68→L73→L86→L94 coheres with H14 OPEN. Hygiene reproduces (0
+  literals; GPG_KEY classified public build-env). Advisories A-1 (L73's scan
+  meta stale — ran on earlier draft; clean conclusion holds on re-scan),
+  A-2 (pin labels transposed in ev 01, inert — all 5 build-input blobs
+  byte-identical at all 4 pins), A-3 (narrative-record classes, raw captures
+  not preserved), A-4 (route-level "stronger isolation" framing,
+  non-load-bearing).
+- **L114 landed at `ad5be648`** — review of the L61 ND-08 status-route
+  receipt (`14792366`): **SOUND** all four questions; zero source drift
+  (/status exactly as described; all 10+ line refs exact at HEAD); hash
+  projections recomputed (triple byte-equal, mirror pair matched); 7 test
+  population totals re-read; all 7 probe statuses corroborated;
+  `status-body.json` matches the frozen payload (7 flags false,
+  `fixture_only: true`, `overall: unknown`). No-closure explicit (H7/D02
+  held open). Scan hits classified (pattern prose + fixture-canary name; no
+  literal). **H7 stays PENDING AUTHORIZATION.** Advisories A-1/A-2/A-3
+  fold-only.
+- **L115 landed at `96961442`** — review of the L75 topology-oracle receipt
+  (`56c80890`): **SOUND** all four questions; 14 claims traced; blob chain
+  re-derived (`d2222714` identical at pin/landing/HEAD; pre/post-edit test
+  blobs match); **discrimination statically proven** (deleting module lines
+  221–223 makes the new test yield CONFLICT `port_53_occupied_by_existing_
+  listener` — oracle is discriminating, not tautological); the
+  `read_only_flags` omission is the sole one (8 of 9 new functions call it);
+  drift A-2 = additive L80 append, L75 section byte-intact. Hygiene clean.
+  Advisories A-1…A-4 fold-only.
+- **L116–L120 dispatched (VALIDATE):** L116 reviews the **L65 image-
+  reproducibility receipt** and L117 the **L68 nocache-reproducibility
+  receipt** (H14 chain, middle layers); L118 reviews the **L64 ND-04
+  no-login-contract receipt** (deployment family; H4 picture); L119 reviews
+  the **L72 retry-semantics oracle receipt** (oracle family); L120 reviews
+  the **L66 rendered-UI recheck receipt** (H9 picture). All read-only;
+  preview container untouched.
+- **Lane count: 5 confirmed** (L116, L117, L118, L119, L120).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
