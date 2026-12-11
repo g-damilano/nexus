@@ -1,0 +1,36 @@
+L77 worktree creation & teardown record
+=======================================
+Date: 2026-12-11.
+
+Creation:
+  git worktree add --detach H:\nexus-l77-wt cd02c16d
+  -> "HEAD is now at cd02c16d test(ND-04): pin project_disclosure_binding
+     non-dict branch per L70 finding …" (exit 0; confirmed via git worktree list:
+     H:/nexus-l77-wt  cd02c16d (detached HEAD)).
+Purpose: isolated test replay at the exact commit under review, per the lane
+isolation rule (concurrent lanes' uncommitted work untouched).
+
+Use: single test-suite run only (see test-run-l77.txt): 45 passed, exit 0,
+guard lines verbatim. No source/test/doc file inside the worktree was modified.
+
+Teardown:
+  git worktree remove --force H:\nexus-l77-wt   -> exit 0
+  git worktree list -> H:/nexus-l77-wt absent; Test-Path H:\nexus-l77-wt -> False
+  Directory fully removed. Other lanes' worktrees (l41, l44, l73, l78, campaign,
+  fullsuite) untouched.
+
+HEAD movement during review (orchestrator-only commits; branch
+feature/web-control-centre-v01):
+  review start pin : 56c80890ab9603427f3183abc66ea610f5ee64fe
+  at teardown      : ec1c24a4a9f0812891e4f9b7b8556c7fd108a65b
+  cd02c16d still an ancestor (git merge-base --is-ancestor exit 0, re-checked
+  at teardown). None of the intervening commits (210aac99, 98913cd9, ec1c24a4)
+  modify tests/test_management_no_login_posture.py, the posture module, the
+  resolver or the acceptance register.
+
+Lane write boundary (untracked at review end, for the orchestrator to commit):
+  docs/web-control-centre/independent-review-l77-receipt-20261211.md
+  docs/web-control-centre/evidence/independent-review-l77-20261211/
+    (test-run-l77.txt, pins-and-blobs-l77.txt, worktree-teardown-l77.txt)
+Confirmed via git status --porcelain: only these two L77 paths added by this
+lane; no other file modified. No commits, no pushes by this lane.

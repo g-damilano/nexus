@@ -1,0 +1,50 @@
+L77 independent-review pin & blob verification record
+=====================================================
+Date: 2026-12-11. Main repo: H:\nexus-wcc-v01, branch feature/web-control-centre-v01.
+All committed blobs reviewed via `git show cd02c16d:<path>` (read-only).
+
+Pins:
+- HEAD at review start: 56c80890ab9603427f3183abc66ea610f5ee64fe
+- Commit under review:  cd02c16df08e238c8cac2e71365d20a8b77c8982
+- `git merge-base --is-ancestor cd02c16d HEAD` exit 0 (landed; commits after:
+  210aac99, 56c80890).
+
+Blob checks (git rev-parse):
+- scripts/management_no_login_posture.py:
+    cd02c16d^ : bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b
+    cd02c16d  : bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b
+    HEAD      : bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b   (unmodified through present)
+- `git cat-file -t bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b` -> blob
+  (NOT a commit; the L74 receipt/observed-behavior note/test comment label this
+  value as "HEAD at lane start" — mislabel recorded as Q4 WEAK advisory).
+- tests/test_management_no_login_posture.py:
+    cd02c16d^ : 01cb0ce1b09df5a0ada9ad5e7b89f348d1a06e01  (42 test functions)
+    cd02c16d  : d2acab4188c4cb4315f3dd6e69186f79148cf912  (45 test functions)
+
+Commit shape (git diff cd02c16d^..cd02c16d --stat):
+  6 files changed, 256 insertions(+), 0 deletions(-)
+  - tests/test_management_no_login_posture.py            | 44 +  (single hunk
+      @@ -476,3 +476,47 @@ — append-only section 8 at EOF; existing 42 tests preserved)
+  - docs/web-control-centre/no-login-oracle-pin-l74-receipt-20261211.md | 99 +
+  - docs/web-control-centre/evidence/no-login-oracle-pin-l74-20261211/
+      module-unmodified-l74.txt (4 +), observed-behavior-l74.txt (38 +),
+      test-diff-l74.txt (52 +), test-output-l74.txt (19 +)
+  NOT changed: module, resolver (scripts/management_deployment_preflight.py),
+  acceptance register, any other suite.
+
+Key module trace (blob bb2d0747, git show cd02c16d:scripts/management_no_login_posture.py):
+- line 318:  result = dict(_base_result())
+- lines 319-322: non-dict branch -> mode="simple", posture="fail_closed_default",
+  expert_disclosure_eligible=False, privileges_granted=False, code="fail_closed_default"
+- lines 119-133: _base_result() static literal (contract, PENDING_AUTHORIZATION,
+  gates G06/G07/G09/G13/G14, live_posture_changed False, transition_authorized
+  False, REMAINING_OBLIGATIONS, all 9 FLAGS False) — no input dependence.
+- lines 325-328: dict path with disclosure None -> posture "simple_default"
+  (dict-subclass inputs would take this path; outside the 8-shape claim scope).
+- lines 370-371: project_no_login_transition guards declared with isinstance dict.
+
+Isolation: concurrent lanes' untracked paths (docs/web-control-centre/evidence/
+goal-state-reconciliation-l69-20261211/, .../installed-browser-replay-full-l45c-20261211/,
+docs/web-control-centre/goal-state-reconciliation-l69-20261211.md, modified
+CURRENT-STATUS.md) were NOT read or acted on. Working tree of the main repo was
+not modified by this lane except the two L77 write-boundary paths.

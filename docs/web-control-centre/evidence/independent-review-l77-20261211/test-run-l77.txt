@@ -1,0 +1,33 @@
+L77 independent-review test replay capture — cd02c16df08e238c8cac2e71365d20a8b77c8982
+=====================================================================================
+Worktree: H:\nexus-l77-wt (detached at cd02c16d; created via
+`git worktree add --detach H:\nexus-l77-wt cd02c16d`).
+Date: 2026-12-11.
+
+Command (exact harness, never bare pytest):
+  $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_no_login_posture.py
+
+Verbatim output (stderr/stdout combined):
+
+  J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The
+  configuration option "asyncio_default_fixture_loop_scope" is unset.
+  The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio
+  will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope
+  explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class",
+  "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+    warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+  Packaged imports: <repo>/src/nexus; offline guard active
+  .............................................                            [100%]
+  45 passed in 0.10s
+  Offline guard blocked events: []
+  exit code: 0
+
+Notes:
+- 45 passed = 42 existing + 3 new (L70 oracle-pin section 8); 0 failed, 0 regressions.
+- Guard lines present verbatim: "Packaged imports: <repo>/src/nexus; offline guard active"
+  and "Offline guard blocked events: []".
+- The pytest-asyncio deprecation warning is pre-existing and identical to the
+  lane's recorded output (evidence/no-login-oracle-pin-l74-20261211/test-output-l74.txt);
+  not a regression introduced by cd02c16d.
+- Test-function counts verified independently: 42 at cd02c16d^, 45 at cd02c16d
+  (count of '^def test_' in tests/test_management_no_login_posture.py blob).
