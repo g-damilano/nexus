@@ -13,6 +13,8 @@ import secrets
 from dataclasses import asdict
 
 from .service_control import ServiceIntent
+from .diagnostic_history import DiagnosticHistoryStore, _number
+from .status_projection import empty_public_observation
 
 
 class ServiceDiagnostics:
@@ -238,24 +240,19 @@ class ServiceDiagnostics:
         age = tick - record["tick"] if record["tick"] is not None else None
         event = record["history"][-1] if record["history"] else None
         binding = record["binding"]
-        valid = False
-        generation_current = False
+        wall, context = None, None
         try:
             wall = self.clock()
             intent = ServiceIntent(row["service_id"], configuration_revision,
                                    row["desired_revision"], row["port"],
                                    tuple(row["endpoint_ids"] or ()), row["region"])
-            generation_current = (not historical_only and binding is not None
-                                  and intent == binding[0][0]
-                                  and self._binding(binding[2], binding[0][1].port) == binding)
-            valid = (generation_current and event is not None
-                     and not record.get("invalidated", False)
-                     and type(age) in (int, float) and math.isfinite(age)
-                     and 0 <= age < self.TTL
-                     and type(wall) in (int, float) and math.isfinite(wall)
-                     and wall >= event["observed_at"])
+            current_binding = (self._binding(binding[2], binding[0][1].port)
+                               if not historical_only and binding is not None and intent == binding[0][0]
+                               else None)
+            context = (intent, current_binding, historical_only)
         except Exception:
             pass
+        generation_current, valid, _ = self._evaluate_currentness(record, event, age, wall, context=context)
         result.update(last_observation=deepcopy(event), history=deepcopy(list(record["history"])),
                       incidents=deepcopy(list(record["incidents"])),
                       observation_coverage="bounded_retained_request_samples",
@@ -279,3 +276,94 @@ class ServiceDiagnostics:
         for item in result["history"] + result["incidents"]:
             item["before_restart"] = item["epoch"] != self._epoch
         return result
+
+    @classmethod
+    def _evaluate_currentness(cls, record, event, age, wall, *, context):
+        """Pure facts only. Null context cannot establish current attribution."""
+        generation_current = valid = timely = False
+        try:
+            binding = record["binding"]
+            generation_current = (
+                context is not None and not context[2] and binding is not None
+                and context[0] == binding[0][0] and context[1] == binding)
+            timely = (event is not None
+                      and type(age) in (int, float) and math.isfinite(age) and 0 <= age < cls.TTL
+                      and type(wall) in (int, float) and math.isfinite(wall)
+                      and wall >= event["observed_at"])
+            valid = generation_current and not record.get("invalidated", False) and timely
+        except Exception:
+            pass
+        return generation_current, valid, timely
+
+    def observation_view(self, *, wall, monotonic):
+        """Bounded memory-only public evidence, never a currentness producer.
+
+        Read eligibility on copies/references without touching retention, identity,
+        binding callbacks or history storage. All returned containers are new.
+        """
+        unknown = empty_public_observation(unknown=True)
+        try:
+            if not _number(wall) or type(self._records) not in (dict, OrderedDict):
+                return unknown
+            if len(self._records) > self.MAX_SERVICES:
+                return unknown
+            cutoff = wall - DiagnosticHistoryStore.RETENTION_SECONDS
+            candidates = []
+            previous = "unknown"
+            for record in tuple(self._records.values()):
+                if type(record) is not dict or not {"history", "incidents", "binding", "tick"} <= set(record):
+                    return unknown
+                history, incidents = record["history"], record["incidents"]
+                if (type(history) not in (deque, list, tuple) or len(history) > self.MAX_HISTORY
+                        or type(incidents) not in (deque, list, tuple) or len(incidents) > self.MAX_INCIDENTS):
+                    return unknown
+                events = tuple(history)
+                for event in events:
+                    if (type(event) is not dict or not _number(event.get("observed_at"))
+                            or event.get("evidence") != "passive_runtime_request"
+                            or event.get("availability") not in ("available", "degraded")
+                            or type(event.get("epoch")) is not str or len(event["epoch"]) != 32):
+                        return unknown
+                    stamp = event["observed_at"]
+                    if stamp > wall:
+                        return unknown  # Never hide clock rollback by selecting an older sample.
+                    if stamp < cutoff:
+                        continue
+                    historical = (self.adapter is None or record["binding"] is None
+                                  or record.get("invalidated", False) or event["epoch"] != self._epoch)
+                    age = None
+                    if (event is events[-1] and type(monotonic) in (int, float)
+                            and type(record["tick"]) in (int, float)):
+                        age = monotonic - record["tick"]
+                    # Intentionally no public saved-intent/current-binding hook.
+                    _, _, timely = self._evaluate_currentness(record, event, age, wall, context=None)
+                    if historical:
+                        freshness = "historical"
+                    elif type(age) not in (int, float) or not math.isfinite(age) or age < 0:
+                        freshness = "unknown"
+                    else:
+                        freshness = "unverified" if timely else "stale"
+                    candidates.append((stamp, freshness, "historical" if historical else "unknown"))
+                for incident in tuple(incidents):
+                    if (type(incident) is not dict or not _number(incident.get("last_observed_at"))
+                            or incident.get("state") not in ("open", "resolved", "coverage_lost")
+                            or incident.get("reason") != "request_failed_or_upstream_error"):
+                        return unknown
+                    if incident["last_observed_at"] > wall:
+                        return unknown
+                    if incident["last_observed_at"] >= cutoff:
+                        previous = "request_issue_observed"
+            result = empty_public_observation()
+            result["incidents"]["previous"] = previous
+            if candidates:
+                latest = max(item[0] for item in candidates)
+                tied = [item for item in candidates if item[0] == latest]
+                precedence = {"unverified": 0, "stale": 1, "historical": 2, "unknown": 3}
+                result.update(
+                    evidence_kind="passive_runtime_request", last_observed_minute=int(latest // 60) * 60,
+                    freshness=max((item[1] for item in tied), key=precedence.__getitem__),
+                    binding="historical" if all(item[2] == "historical" for item in tied) else "unknown",
+                )
+            return result
+        except Exception:
+            return unknown

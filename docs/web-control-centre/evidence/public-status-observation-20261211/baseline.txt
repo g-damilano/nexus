@@ -1,0 +1,12 @@
+Input: a1f17bcd8e4840e2e763f7277eeaabc06fd43b5e, clean before BUILD.
+Command:
+& 'J:\GitHub\nexus\.venv\Scripts\python.exe' -B -P scripts/safe_pytest.py -q --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_management_status_projection.py tests/test_management_status_route.py tests/test_service_diagnostics.py tests/test_service_diagnostics_review.py tests/test_diagnostic_history.py tests/test_diagnostic_history_review.py
+Output (preserved from baseline execution):
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [ 52%]
+.................................................................        [100%]
+137 passed in 10.40s
+Offline guard blocked events: []
+PYTEST_NATIVE_EXIT=0
+Warning: pytest_asyncio asyncio_default_fixture_loop_scope unset (existing).
+No acquisition/full-suite/network/live replay.

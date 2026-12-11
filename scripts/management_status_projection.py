@@ -240,3 +240,71 @@ def compare_delivery_designs() -> dict:
         "fixture_only": True,
         "flags": {flag: False for flag in FLAGS},
     }
+
+
+# The v1 fixture API above stays unchanged. V2 accepts only the closed summary
+# from the canonical memory-only view, not service DTOs or health assertions.
+PUBLIC_CONTRACT = "nexus.status-projection/2"
+PUBLIC_SCOPE = "passive_request_history_only"
+
+
+def empty_public_observation(*, unknown=False) -> dict:
+    return {
+        "state": "unknown", "evidence_kind": "unavailable", "last_observed_minute": None,
+        "freshness": "unknown" if unknown else "unavailable", "binding": "unknown",
+        "incidents": {"current": "unknown", "previous": "unknown"},
+    }
+
+
+def project_public_status(observation=None, *, dns_configured=None) -> dict:
+    """Closed public v2 projection; passive evidence never establishes health."""
+    if dns_configured is not None and type(dns_configured) is not bool:
+        raise StatusProjectionRefusal("invalid_observation")
+    summary = empty_public_observation(unknown=True)
+    try:
+        valid = (
+            type(observation) is dict and set(observation) == set(summary)
+            and observation["state"] == "unknown"
+            and type(observation["evidence_kind"]) is str
+            and observation["evidence_kind"] in {"unavailable", "passive_runtime_request"}
+            and type(observation["freshness"]) is str
+            and observation["freshness"] in {"unavailable", "unknown", "unverified", "stale", "historical"}
+            and type(observation["binding"]) is str and observation["binding"] in {"unknown", "historical"}
+            and type(observation["incidents"]) is dict
+            and set(observation["incidents"]) == {"current", "previous"}
+            and observation["incidents"]["current"] == "unknown"
+            and type(observation["incidents"]["previous"]) is str
+            and observation["incidents"]["previous"] in {"unknown", "request_issue_observed"}
+        )
+        if valid:
+            stamp = observation["last_observed_minute"]
+            valid = (
+                (stamp is None or (type(stamp) is int and 0 <= stamp <= 10**12 and stamp % 60 == 0))
+                and (observation["evidence_kind"] != "unavailable" or (
+                    stamp is None and observation["freshness"] in {"unavailable", "unknown"}
+                    and observation["binding"] == "unknown"))
+                and (observation["evidence_kind"] != "passive_runtime_request" or stamp is not None)
+                and (observation["binding"] != "historical" or observation["freshness"] == "historical")
+            )
+        if valid:
+            summary = {
+                "state": "unknown", "evidence_kind": observation["evidence_kind"],
+                "last_observed_minute": stamp, "freshness": observation["freshness"],
+                "binding": observation["binding"],
+                "incidents": {"current": "unknown", "previous": observation["incidents"]["previous"]},
+            }
+    except Exception:
+        pass  # Hostile/malformed metadata never enters the public response.
+    return {
+        "contract": PUBLIC_CONTRACT, "overall": "unknown",
+        "design": DESIGN_SAME_PROCESS, "answerable": True,
+        "components": [
+            {"component": "management", "state": "operational", "evidence": "observed"},
+            {"component": "routing_ingress", "state": "unknown", "evidence": "unavailable"},
+            {"component": "routing_egress", "state": "unknown", "evidence": "unavailable"},
+            {"component": "dns", "state": "unconfigured" if dns_configured is False else "unknown",
+             "evidence": "unavailable"},
+        ],
+        "observation_scope": PUBLIC_SCOPE, "request_path": summary,
+        "flags": {flag: False for flag in FLAGS},
+    }

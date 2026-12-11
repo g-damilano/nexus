@@ -5,8 +5,8 @@ listening socket and no live VPN. Source requirements:
 
 - DEPLOYMENT-SPECIFICATION.md Sec. 0.6 (lines 79-85): login-free sanitized
   status surface; Sec. 0.8 ND-08 (line 115) route mandate.
-- nexus.status-projection/1 seam (scripts/management_status_projection.py,
-  fixture-only contract); packaged copy under nexus.management.
+- Explicit public-status-observation-contract-20261211 v2 route delta; v1
+  fixture API remains unchanged in the same mirrored projection module.
 - Same public posture as /health: GET-only registration, no session, no
   caller input reaches the projection, sanitization by fixed vocabulary.
 - Fail-closed: this surface collects no routing observations, so routing
@@ -31,7 +31,7 @@ import pytest
 from nexus.management.bootstrap import prepare_state
 from nexus.management.server import SESSION_HEADER, create_app
 from nexus.management.status_projection import (
-    CONTRACT, CORE_COMPONENTS, DNS_COMPONENT, DESIGN_SAME_PROCESS, EVIDENCE_STATES,
+    PUBLIC_CONTRACT, CORE_COMPONENTS, DNS_COMPONENT, DESIGN_SAME_PROCESS, EVIDENCE_STATES,
     FLAGS, STATES, project_status,
 )
 
@@ -51,7 +51,7 @@ HOSTILE_CANARIES = (
 # Frozen expected payload for the server-fixed observations. Written literally
 # as the oracle, not recomputed from the handler.
 EXPECTED_STATUS = {
-    "contract": "nexus.status-projection/1",
+    "contract": "nexus.status-projection/2",
     "overall": "unknown",
     "design": "same_process_status_endpoint",
     "answerable": True,
@@ -59,9 +59,14 @@ EXPECTED_STATUS = {
         {"component": "management", "state": "operational", "evidence": "observed"},
         {"component": "routing_ingress", "state": "unknown", "evidence": "unavailable"},
         {"component": "routing_egress", "state": "unknown", "evidence": "unavailable"},
-        {"component": "dns", "state": "unconfigured", "evidence": "unavailable"},
+        {"component": "dns", "state": "unknown", "evidence": "unavailable"},
     ],
-    "fixture_only": True,
+    "observation_scope": "passive_request_history_only",
+    "request_path": {
+        "state": "unknown", "evidence_kind": "unavailable", "last_observed_minute": None,
+        "freshness": "unavailable", "binding": "unknown",
+        "incidents": {"current": "unknown", "previous": "unknown"},
+    },
     "flags": {flag: False for flag in (
         "qualified_live_status_page", "logged_out_browser_qualified",
         "seeded_fault_qualified", "configured_reachability_qualified",
@@ -129,10 +134,11 @@ def test_status_route_is_fail_closed_and_never_green(tmp_path):
     async def scenario():
         payload = json.loads((await browser.request("GET", "/status", origin=None)).text)
         # Overall stays unknown: routing evidence is absent on this surface.
-        assert payload["contract"] == CONTRACT
+        assert payload["contract"] == PUBLIC_CONTRACT
         assert payload["overall"] == "unknown"
         assert payload["answerable"] is True
-        assert payload["fixture_only"] is True
+        assert payload["observation_scope"] == "passive_request_history_only"
+        assert "fixture_only" not in payload
         assert payload["flags"] == {flag: False for flag in FLAGS}
         by_name = {entry["component"]: entry for entry in payload["components"]}
         assert set(by_name) == set(CORE_COMPONENTS) | {DNS_COMPONENT}
@@ -141,7 +147,7 @@ def test_status_route_is_fail_closed_and_never_green(tmp_path):
             assert by_name[name]["state"] == "unknown"
             assert by_name[name]["evidence"] == "unavailable"
         assert by_name[DNS_COMPONENT] == {
-            "component": DNS_COMPONENT, "state": "unconfigured", "evidence": "unavailable"}
+            "component": DNS_COMPONENT, "state": "unknown", "evidence": "unavailable"}
         # The management component is only the serving process's own observed
         # state; it cannot make the overall result green on this surface.
         assert by_name["management"] == {
@@ -168,9 +174,12 @@ def test_status_route_response_contains_no_hostile_canaries(tmp_path):
         payload = json.loads(text)
         assert set(payload) == {
             "contract", "overall", "design", "answerable", "components",
-            "fixture_only", "flags"}
+            "observation_scope", "request_path", "flags"}
         for entry in payload["components"]:
             assert set(entry) == {"component", "state", "evidence"}
+        assert set(payload["request_path"]) == {
+            "state", "evidence_kind", "last_observed_minute", "freshness", "binding", "incidents"}
+        assert set(payload["request_path"]["incidents"]) == {"current", "previous"}
 
     run(scenario())
 

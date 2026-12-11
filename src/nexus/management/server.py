@@ -25,7 +25,7 @@ from .profile_library import (
 )
 from .service_control import ControlError, ManagedServiceControl
 from .qualification_fence import ATTESTATION_HEADER, check_operation
-from .status_projection import project_status
+from .status_projection import project_public_status
 from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
 from .history_recovery import HistoryRecovery
@@ -309,7 +309,10 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 request.path in {"/", "/health", "/status", "/api/login", "/api/auth"}
                 or request.path.removeprefix("/") in ASSETS
             )
-            session = manager.session(request)
+            # Already-public status reads must not load private auth or retire
+            # sessions. All shared admission above and non-GET gates stay intact.
+            status_read = request.path == "/status" and request.method in {"GET", "HEAD"}
+            session = None if status_read else manager.session(request)
             if not public and session is None:
                 raise web.HTTPUnauthorized(text="Local login required.")
             if request.method not in {"GET", "HEAD"}:
@@ -402,25 +405,15 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         return web.json_response({"management": "available"})
 
     async def status(request):
-        """ND-08 login-free sanitized status projection (spec Sec. 0.6).
-
-        Read-only GET served through the nexus.status-projection/1 seam;
-        sanitization is by construction (fixed vocabulary only, no caller
-        input). This surface collects no routing observations, so those
-        components project unavailable evidence and can never be green; the
-        management component reports only this serving process's own observed
-        state, and the overall state stays unknown while evidence is absent.
-        Independent-responder and independent-monitor designs remain deferred
-        (separate deployment authority). Spec-mandated route addition; no
-        state change, no authentication bypass, no private identifiers.
-        """
-        observations = {
-            "management": {"evidence": "observed", "observed_state": "operational"},
-            "routing_ingress": {"evidence": "unavailable"},
-            "routing_egress": {"evidence": "unavailable"},
-            "dns_configured": False,
-        }
-        return web.json_response(project_status(observations))
+        """Login-free memory-only passive metadata; current health stays unknown."""
+        observation = None
+        try:
+            diagnostics = manager.diagnostics
+            observation = diagnostics.observation_view(
+                wall=diagnostics.clock(), monotonic=diagnostics.monotonic())
+        except Exception:
+            pass  # No config/binding/history fallback, probes or private errors.
+        return web.json_response(project_public_status(observation, dns_configured=None))
 
     async def login(request):
         if time.time() < manager.login_blocked_until:

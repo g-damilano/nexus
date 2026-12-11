@@ -4083,6 +4083,30 @@ README-only discovery links, not application merges.
 - One BUILD active, validator gated until exact commit. No source acceptance,
   native/public-health/UI/live/product qualification or push inferred.
 
+## 2026-12-11: canonical public-status v2 candidate integrated, review pending
+
+- BUILD implements consumed memory-only observation view/shared pure evaluator,
+  explicit public null currentness, coarse actual-event minute/previous issue,
+  v2 unknown DNS and always-unknown routing/request/overall health.
+  V1 fixture API and authenticated effects/results remain separately constrained.
+- Public GET/HEAD skips session resolution only after unchanged shared admission;
+  no private auth-file/expired-session mutation dependency. Other APIs/methods
+  retain their existing auth gates. No config/profile/runtime/history/probe work
+  requested by public reads.
+- Fresh original137 baseline passed. First217 execution215P/2F before GET:
+  new redistribution fixture omitted destination intent. One bounded fixture
+  correction added the canonical permitted route; assertions/private code
+  unchanged. Final217 passed/8.35s/native exit0/guard[] (137 existing+80 new).
+  Both failures retained; correction budget1/1, not silently reset.
+- Integrator scanned15 files: two hostile fixture-canary patterns, not credentials.
+  Diagnostics/server pairs and projection three-way mirror bytes equal; scoped
+  source whitespace checks pass. Diagnostics raw newline normalization after
+  producer replay changed no normalized Git blob; exact independent replay
+  must qualify final committed bytes, not pretend prior raw hashes identical.
+- Source/tests/new receipt/evidence committed as candidate. No independent PSO,
+  all-ND08, current pure intent/binding producer, DNS/ingress/egress monitoring,
+  UI/installed/live/human or product acceptance. No push or runtime operation.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
