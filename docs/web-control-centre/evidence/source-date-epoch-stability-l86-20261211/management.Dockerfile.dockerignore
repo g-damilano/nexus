@@ -1,0 +1,25 @@
+# Release-specific allowlist. Legacy developer Dockerfiles remain unchanged.
+**
+!pyproject.toml
+!README.md
+!src/
+!src/nexus/
+!src/nexus/**/
+!src/nexus/**/*.py
+!src/nexus/nexus_config.sample.json
+!src/nexus/management/
+!src/nexus/management/static/
+!src/nexus/management/static/index.html
+!src/nexus/management/static/app.js
+!src/nexus/management/static/style.css
+!src/nexus/management/static/tokens.css
+!src/nexus/management/static/components.css
+!src/nexus/management/static/nexus-mark.svg
+!src/nexus/management/static/icons.svg
+!src/nexus/management/service_assets/
+!src/nexus/management/service_assets/nexus-management.service
+!src/nexus/management/service_assets/nexus-probe.service
+!src/nexus/management/service_assets/nexus-probe.socket
+!src/nexus/management/service_assets/nexus.sysusers
+!src/nexus/management/service_assets/probe-policy.disabled.json
+!src/nexus/management/service_assets/service-contract.json

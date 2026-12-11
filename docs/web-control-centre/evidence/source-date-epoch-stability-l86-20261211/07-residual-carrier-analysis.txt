@@ -1,0 +1,65 @@
+L86 evidence 07 — residual-carrier decomposition: what still diverges with the epoch set
+
+Method: docker save both images to docker-archive tars, extract per-layer blobs,
+decompress (gzip), compare tar entry headers (name/mode/uid/gid/size/mtime/type)
+and per-entry content SHA-256 field-by-field (probe script cmp_layers.py, run
+in-session; script and extracted blobs removed at teardown — results captured
+here and in 04/05).
+
+Epoch reference values:
+  SOURCE_DATE_EPOCH = 1700000000 = 2023-11-14T22:13:20Z
+  Observed divergent mtimes (build A -> build B), all wall-clock:
+    1796984281 = 2026-12-11T10:18:01Z  ->  1796984333 = 2026-12-11T10:18:53Z
+    1796984292 = 2026-12-11T10:18:12Z  ->  1796984344 = 2026-12-11T10:19:04Z
+  None equals the epoch. The 52-second separation matches the build cadence.
+
+Per-layer findings (diff_ids differ on layers 5-8; layers 0-4, 9 identical):
+
+layer[5]  COPY pyproject.toml README.md ./   (differs)
+  uncompressed size: a=61440  b=61440 (identical)
+  entries: 3 / 3; differing entries: 1; field tally: {'mtime': 1}
+  -> ONLY carrier: 'build' directory entry mtime (wall clock).
+     File contents (pyproject.toml, README.md) hash-identical.
+
+layer[6]  COPY src/nexus ./src/nexus          (differs)
+  uncompressed size: a=1169408  b=1169408 (identical)
+  entries: 122 / 122; differing entries: 2; field tally: {'mtime': 2}
+  -> ONLY carriers: 'build' and 'build/src' directory mtimes (wall clock).
+     All 120 file entries content-hash-identical AND mtime-identical
+     (source-file mtimes come from the git checkout, stable across builds).
+
+layer[7]  RUN pip install --no-cache-dir .    (differs)
+  uncompressed size: a=38217728  b=38217728 (identical)
+  entries: 1140 / 1140; differing entries: 1032
+  -> All sampled differing entries are DIRECTORY mtimes at wall clock
+     (11:18 vs 11:19 local). site-packages dist-info entries observed at
+     wall-clock mtimes — reproduces L73's finding that pip INSTALL stamps
+     install-time mtimes and does NOT preserve wheel zip timestamps, even
+     when the wheel itself was epoch-stamped (06).
+  Capture limitation (disclosed): the full per-entry field tally for layer 7
+  was truncated in console output before teardown; identical uncompressed size
+  and identical entry count bound any content divergence, and every sampled
+  field was mtime. The verdict does not depend on the unsampled tail: mtime
+  divergence alone is sufficient for digest divergence.
+
+layer[8]  RUN groupadd/useradd/mkdir          (differs)
+  entries: 16 / 16; Compare-Object over tar listings: 18 differing lines
+  (9 entries x 2 sides), directory-entry mtime diffs at wall clock.
+  Same capture-limitation note as layer 7 applies to the unsampled tail.
+
+Config-level carriers (independent of layers, from 05):
+  - config .created: wall clock, differs (10:18:22 vs 10:19:14)
+  - History created stamps: wall clock, differ for every non-cached step
+  => even if all layer bytes were normalized, the image digest would still
+     diverge via the config blob.
+
+CONCLUSION — residual carriers under SOURCE_DATE_EPOCH=1700000000:
+  R1  COPY-created directory mtimes (BuildKit does not apply the epoch to
+      tarball directory entries)                      [layers 5, 6]
+  R2  pip install-time mtimes on installed files/dirs (pip does not preserve
+      wheel zip timestamps; epoch honored only inside the wheel build)
+                                                     [layer 7]
+  R3  config Created + per-step History stamps (wall clock)   [config blob]
+  R4  useradd/mkdir step directory mtimes              [layer 8]
+None of R1-R4 is neutralized by SOURCE_DATE_EPOCH on Docker 29.10.1 /
+BuildKit (buildx v0.39.0) / containerd image store.

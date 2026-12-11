@@ -1,0 +1,54 @@
+L86 evidence 09 — cleanup verification (zero residue)
+
+1. Tag removal:
+   docker rmi nexus-management:l86-epoch-a nexus-management:l86-epoch-b  -> exit 0
+     Untagged: nexus-management:l86-epoch-a
+     Deleted: sha256:c25fa1e089fceb748a180084d208ff238efd92acc6ff9a3336af9d651e5fecbe
+     Untagged: nexus-management:l86-epoch-b
+     Deleted: sha256:ecf4113ec10d6a20664c0421a5bffc657180191ab2dc5afdc5e183a428f1abfe
+   No manifest lists were created by these builds (plain docker build, single
+   platform); nothing else to remove.
+
+2. Image inventory before/after (files 11-images-after-build.txt,
+   12-images-after-cleanup.txt; pre-build snapshot was taken to %TEMP% before
+   any build and compared in-session with Compare-Object):
+   - after-build capture: 34 lines = pre-build population + l86-epoch-a +
+     l86-epoch-b + nexus-management:l88-v1 (see item 3)
+   - after-cleanup capture: 32 lines
+   - Compare-Object(pre-build, after-cleanup): ONLY delta =
+     "nexus-management:l88-v1 eecd83436ebd 240MB" present after, absent before.
+   - l86 tags: absent from both post-cleanup capture and live inventory.
+   - dangling images: 0 (docker images -f dangling=true -q -> empty).
+   => ZERO L86 residue. No broad prune was run.
+
+3. Foreign image during lane window (disclosed, untouched):
+   nexus-management:l88-v1 (eecd83436ebd) appeared between the pre-build and
+   after-build captures. It is NOT an L86 artifact (L86 created exactly the two
+   l86-epoch-* tags). Corroboration: a parallel-lane worktree H:/nexus-l88-wt
+   exists in `git worktree list` at teardown. Left in place; not removed, not
+   inspected beyond the inventory listing.
+
+4. Protected images intact (verified after cleanup):
+   nexus-management:development  sha256:c5796335857b5c7a288515eb587c7787687361477d2ec8987b48c1462c2c2ad3  (matches pre-lane record c5796335857b)
+   nexus-management:l60-v2       sha256:19d54e1969b1200c7778af661a703c926c4eb8cef2ff6fe283675a3036ca35ca  (matches pre-lane record 19d54e1969b1)
+
+5. Live service untouched:
+   nexus-preview container 4e3fe5827e9c  "Up 10 hours"  (running on
+   nexus-management:development throughout; no restart/recreate performed)
+   health endpoint http://127.0.0.1:8765/health -> 200 {"management": "available"}
+
+6. Worktree removal:
+   git -C H:\nexus-l86-wt status --porcelain -> clean (no output) before removal
+   git worktree remove H:\nexus-l86-wt -> exit 0
+   Test-Path H:\nexus-l86-wt -> False
+   git worktree list -> H:\nexus-l86-wt ABSENT (remaining entries belong to
+   other lanes/main checkout and were not touched)
+
+7. Temp artifacts removed: %TEMP%\l86-save (archives, extracted blobs, probe
+   script), %TEMP%\l86-wheelprobe, and all individual l86-* temp files; post-removal
+   Get-ChildItem $env:TEMP -Filter 'l86*' -> no matches retained beyond the
+   evidence directory contents.
+
+8. Repository state: no commits, no pushes made by this lane. docker/management.Dockerfile
+   and all repo source untouched (only untracked additions under
+   docs/web-control-centre/). Other lanes' untracked files (L82/L84 evidence) not touched.

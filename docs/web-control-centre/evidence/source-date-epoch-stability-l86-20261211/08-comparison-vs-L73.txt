@@ -1,0 +1,51 @@
+L86 evidence 08 — comparison vs L73 records (nocache-cause lane) and inputs
+
+Input identity at pin e582fcb7ba8823716cf40078efa19c86c50b2a2a (verified in-session
+before builds; all byte-identical to L73's recorded input hashes):
+  docker/management.Dockerfile        blob bc0596c6...   (24 lines, pip install line 13)
+  pyproject.toml                      blob ebf7829a...
+  README.md                           blob 9949060b...
+  src/nexus tree                      tree 94f5be6d...
+  docker/management.Dockerfile.dockerignore  blob d6abeeb3...
+  => comparability basis with L73 holds: identical source inputs; the ONLY
+     difference is the single injected ENV line (evidence 01, blob 7211e2cf).
+
+Comparison table:
+
+  item                     | L73 (no epoch)            | L86-A (epoch)              | L86-B (epoch)
+  -------------------------+---------------------------+----------------------------+----------------------------
+  image id                 | 211e38c3...               | c25fa1e089fceb748a1800...  | ecf4113ec10d6a20664...
+  Created (config)         | wall-clock (build day)    | 2026-12-11T10:18:22.210Z   | 2026-12-11T10:19:14.214Z
+  manifest blob            | be0f6506c2e9...           | (archive manifest; config  | (archive manifest; config
+                           |                           | blob 96975dbd0aae6d66...)  | blob 391d7e6829e8ee27...)
+  first rootfs layer       | ace34d1d784c...           | ace34d1d784c... MATCH      | ace34d1d784c... MATCH
+  last rootfs layer        | 5f70bf18a086...           | 5f70bf18a086... MATCH      | 5f70bf18a086... MATCH
+  base image               | python:3.12.10-slim-      | same                       | same
+                           | bookworm@sha256:fd95fa22 | (layers 0-4 identical      | (layers 0-4 identical
+                           | ...1588db                | to L73 first-layer chain)  | to L73 first-layer chain)
+  cached steps in log      | 1 (WORKDIR #5)            | 1 (WORKDIR #5)             | 1 (WORKDIR #5)
+  wheel probe              | 109 entries, 5 differ     | 109 entries, 0 differ      | 109 entries, 0 differ
+                           | (dist-info wall-clock)    | (epoch-stamped 2023-11-14  | (identical to L86-A:
+                           |                           | T22:13:20Z = 1700000000)   | b63b002be873... byte-eq)
+  wheel file (probe)       | 9d3111c563ae... size      | b63b002be873... size       | b63b002be873... size
+                           | 318786 (in-image, no epoch)| 318983 (host py3-none-any) | 318983 (host py3-none-any)
+  site-packages mtimes     | pip-install wall clock    | pip-install wall clock     | pip-install wall clock
+                           | (pip does not preserve    | 11:18 local (10:18 UTC)    | 11:19 local (10:19 UTC)
+                           |  wheel zip timestamps)    | NOT epoch value            | NOT epoch value
+  A-vs-B reproducibility   | n/a (single build)        | —                          | layers 5-8 DIFFER (mtime
+                           |                           |                            | only), config differs
+
+Interpretation vs L73:
+1. L73's attribution stands and is REFINED, not contradicted: L73 attributed
+   divergence to wall-clock mtimes in the pip layer + config stamps. L86 shows
+   SOURCE_DATE_EPOCH neutralizes the WALL-CLOCK component at the WHEEL level
+   (0/109 entries differ vs L73's 5/109) but does NOT reach: (a) BuildKit COPY
+   directory mtimes, (b) pip install-time stamping of extracted files, (c)
+   config Created / History stamps.
+2. Middle-layer diff vs L65/L68 remains impossible (those images are gone, per
+   L73 receipt); vs L73 only first/last layer digests were recorded, and both
+   MATCH — consistent with identical base + identical final step.
+3. The no-epoch control wheel (7e274ea1..., 2026-12-11 stamps) differs from
+   L73's in-image wheel (9d3111c5...) — expected: host vs in-image build env
+   and different wall-clock stamps; the CONTROL comparison that matters is
+   epoch-vs-noepoch on the SAME host toolchain (0 vs 109 differing entries).

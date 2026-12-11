@@ -1,0 +1,55 @@
+L86 evidence 04 — per-layer diff_id comparison, build A (epoch-a) vs build B (epoch-b)
+Method: docker image inspect on both tags (RootFS.Layers exposed on Docker 29.10.1
+containerd store), cross-checked against RootFS.diff_ids extracted from the
+docker-archive configs (docker save -> manifest.json + config blob).
+
+Layer index -> Dockerfile step mapping (both builds identical step order):
+  [0] base python:3.12.10-slim-bookworm layer
+  [1] base layer
+  [2] base layer
+  [3] base layer
+  [4] base layer
+  [5] RUN-ish/COPY layer 'build' dir (COPY pyproject.toml README.md ./)
+  [6] COPY src/nexus ./src/nexus
+  [7] RUN python -m pip install --no-cache-dir .   (site-packages + build/ tree)
+  [8] RUN groupadd/useradd/mkdir layer
+  [9] final layer (WORKDIR /var/lib/nexus + metadata)
+
+diff_ids (full, from docker image inspect, identical set in both config blobs):
+
+layer[0] MATCH    a=sha256:ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bdbbf337d6d28b3783
+                  b=sha256:ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bdbbf337d6d28b3783
+layer[1] MATCH    a=sha256:edf2e8d9a6f19eeb93e6adb712ccda0d8e687effd6a79400f258d957f40321a1
+                  b=sha256:edf2e8d9a6f19eeb93e6adb712ccda0d8e687effd6a79400f258d957f40321a1
+layer[2] MATCH    a=sha256:4a0992abe543a127be2561cc40cd50315516bfbf9d6169f06f3f8d30166fa6ab
+                  b=sha256:4a0992abe543a127be2561cc40cd50315516bfbf9d6169f06f3f8d30166fa6ab
+layer[3] MATCH    a=sha256:de0b11a690a6e81271e41db48dea18fc39104f7ba2034e2ecf6971586f66021b
+                  b=sha256:de0b11a690a6e81271e41db48dea18fc39104f7ba2034e2ecf6971586f66021b
+layer[4] MATCH    a=sha256:5d146c05f939f784da7eb9f611a114a7ba7e30be358f166647bff47cff15a133
+                  b=sha256:5d146c05f939f784da7eb9f611a114a7ba7e30be358f166647bff47cff15a133
+layer[5] DIFFER   a=sha256:c224785c9a85f0c501d5d2072e1584e1461d058739bfa99d01530e02ffd6c347
+                  b=sha256:9f724c27f2d8fa63a1e05eaf0ee1eefe2899c0f665f45bcf7a289d5d147579cd
+layer[6] DIFFER   a=sha256:70ada032f0405c7a873cf55c8bef47457dfe4b290f7b13f4d6c947f9555dfd7f
+                  b=sha256:f185cbe85399c254... (console truncation; 16-hex prefix captured)
+layer[7] DIFFER   a=sha256:d445109dc7acc0b2b071c6871609b4d253f1796887c1666bc6b6551b3d4d3882
+                  b=sha256:c799a5f212cd18ea... (console truncation; 16-hex prefix captured)
+layer[8] DIFFER   a=sha256:dd5d19e582b617c4b0e542ab3a0c0912e0cbc5ef3462099a9959844f8fb897a4
+                  b=sha256:fddb8458210aacbd... (console truncation; 16-hex prefix captured)
+layer[9] MATCH    a=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef
+                  b=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef
+
+Result: 6 of 10 layers MATCH; layers 5-8 (the four content layers produced by
+COPY/COPY/RUN-pip/RUN-useradd) DIFFER despite SOURCE_DATE_EPOCH=1700000000 being
+set in the image Env for both builds.
+
+First/last layer cross-check vs L73 records (04-comparison-vs-L65-L68.txt):
+  first rootfs layer ace34d1d784c...  MATCH (L73 first layer ace34d1d784c...)
+  last  rootfs layer 5f70bf18a086...  MATCH (L73 last layer 5f70bf18a086...)
+  => base-image and final-layer continuity with L73 holds; divergence is confined
+     to the middle content layers, same locus as L73 found.
+
+Note on layer[6]b/layer[7]b/layer[8]b full digests: the console listing of
+config-b diff_ids was truncated by the harness output limit for entries 6-8.
+The MATCH/DIFFER determinations above come from the direct element-wise string
+comparison of the two inspect outputs (exact equality test), which is
+authoritative for the verdict; the truncated tail values are not needed for it.

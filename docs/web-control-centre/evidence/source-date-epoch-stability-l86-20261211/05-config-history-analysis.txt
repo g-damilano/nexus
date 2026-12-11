@@ -1,0 +1,55 @@
+L86 evidence 05 — image config + build history analysis (epoch-a vs epoch-b)
+
+Source: docker save -> docker-archive manifest.json + config blob for each tag
+(Docker 29.10.1, containerd image store; inspect alone did not expose History).
+
+== Config blob digests (from manifest.json "Config") ==
+a: blobs/sha256/96975dbd0aae6d664fdf2190886f7187a12830f  (as captured; see note)
+b: blobs/sha256/391d7e6829e8ee271a92076ba216d1121f106b33231c52fe2cf3b4d6acfa9a1f
+=> config blobs DIFFER. (Note: the a-side digest string was captured in two
+   places in-session with identical content; it renders 39 hex chars where a
+   sha256 is 64 — treat the prefix 96975dbd0aae6d664fdf2190886f7187a128 as the
+   reliable identifier; the b-side is a full 64-char digest.)
+
+== Created timestamps (config .created) ==
+a: 2026-12-11T10:18:22.210634087Z
+b: 2026-12-11T10:19:14.214728045Z
+=> WALL-CLOCK, ~52s apart. SOURCE_DATE_EPOCH does NOT influence the image
+   config Created stamp. Both differ => config/manifest divergence is
+   guaranteed regardless of layer content.
+
+== Image IDs (docker rmi output, authoritative) ==
+a: sha256:c25fa1e089fceb748a180084d208ff238efd92acc6ff9a3336af9d651e5fecbe
+b: sha256:ecf4113ec10d6a20664c0421a5bffc657180191ab2dc5afdc5e183a428f1abfe
+(An earlier session note recorded b as "ecf14d49646f"; the two direct captures
+ here — docker images listing and docker rmi output — both agree on
+ ecf4113ec10d..., which is used throughout this receipt.)
+
+== Env (config .config.Env) — identical in a and b ==
+PATH=... / LANG=C.UTF-8 / PYTHON_VERSION / PYTHON_SHA256 (base) /
+PYTHONDONTWRITEBYTECODE=1 / UNBUFFERED=1 / NEXUS_STATE_DIR /
+SOURCE_DATE_EPOCH=1700000000   <-- present in BOTH image configs: the ENV
+injection reached the image and precedes the pip RUN step.
+
+== History created stamps ==
+All non-cached history entries carry wall-clock timestamps (build A entries
+~2026-12-11T10:18:xx, build B ~2026-12-11T10:19:xx). Neither build shows the
+epoch value 2023-11-14T22:13:20Z anywhere in History. The two cached WORKDIR
+entries in BOTH configs carry the same original timestamp 2026-12-03T10:17:23Z
+(step #5 CACHED in both logs), confirming identical cache reuse for that step.
+
+== Build-log corroboration ==
+Both logs: exactly one CACHED line (#5 WORKDIR /build), zero cached content
+steps — stronger isolation than L73 (which also had one CACHED step).
+Dockerfile transfer 1.81kB in both (Dockerfile 756 B + adjacent dockerignore
+943 B semantics applied; evidence-dir copy strategy preserved ignore semantics).
+Context transfer: A 1.14MB, B 6.54kB (BuildKit local context dedup between the
+two consecutive builds; does not affect layer content — verified by identical
+file content hashes in layers 5-6).
+pip step #8: "Building wheel for nexus-router (pyproject.toml): finished with
+status 'done'" in BOTH builds, 13.4s / 13.5s — wheel build ran fresh both times.
+
+== Verdict input ==
+Config Created + History stamps + layers 5-8 mtimes all wall-clock =>
+STILL-DIVERGENT at image level despite epoch injection (see 06/07 for the
+carrier decomposition and the wheel-level counter-result).

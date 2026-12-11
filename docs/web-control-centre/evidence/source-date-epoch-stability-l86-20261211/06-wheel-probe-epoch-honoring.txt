@@ -1,0 +1,52 @@
+L86 evidence 06 — wheel-level probe: does pip/PEP-517 honor SOURCE_DATE_EPOCH?
+
+Question from L73 receipt open item: "SOURCE_DATE_EPOCH behavior ... not tested".
+Method mirrors L73: two fresh wheel builds ~10s apart with SOURCE_DATE_EPOCH set,
+plus a no-epoch control, on the host toolchain.
+
+Toolchain: Python 3.12.10, pip 25.0.1 (host) — same Python/pip generation as the
+image base (python:3.12.10-slim-bookworm). PEP-517 build backend: setuptools
+(via pyproject.toml in the worktree source at pin e582fcb7).
+
+Probe layout: %TEMP%\l86-wheelprobe\proj\ = pyproject.toml + README.md +
+src\nexus (copied from detached worktree H:\nexus-l86-wt at e582fcb7).
+NOTE: a first attempt with a flattened layout failed ("error in 'egg_base'
+option: 'src' does not exist") — corrected to the src-layout the project
+expects; all reported results are from the corrected layout.
+
+Command (all three): python -m pip wheel --no-cache-dir --no-deps -w <dir> <proj>
+Env for runs 1-2: SOURCE_DATE_EPOCH=1700000000 (fixed epoch = 2023-11-14T22:13:20Z).
+Run 3 (control): epoch var removed.
+
+Timings / exit codes:
+  W1 (epoch):     12:01:36 -> 12:01:43  exit 0
+  W2 (epoch):     12:01:53 -> 12:01:58  exit 0   (~10s after W1 finished)
+  W3 (no epoch):  control, exit 0
+
+Wheel digests (nexus_router-0.1.0-py3-none-any.whl, all size 318983):
+  w1: sha256 b63b002be87301cbccc3e2626bfb4bb79a11793ce5fcca5d653676308f58ff4f
+  w2: sha256 b63b002be87301cbccc3e2626bfb4bb79a11793ce5fcca5d653676308f58ff4f
+  w3: sha256 7e274ea106aca8ac069bbd41796dbbf93fef0c096034aab5dd70730ece85eb15
+
+=> W1 == W2 byte-for-byte (epoch honored at wheel-BUILD level).
+=> W3 differs (no-epoch wheel carries wall-clock dist-info stamps).
+
+Zip-entry timestamp analysis (109 entries total):
+  w1 vs w2 differing entries (timestamp OR content): 0  -> fully reproducible
+  w1 vs w3 differing entries: 109 (all — epoch overwrites every stamp)
+  w1 dist-info sample (nexus_router-0.1.0.dist-info/METADATA): 2023-11-14T22:13:20Z
+      == SOURCE_DATE_EPOCH exactly
+  w1 source-file sample (.py): 2023-11-14T22:13:20Z (epoch applied to all)
+  w3 dist-info sample: 2026-12-11T11:10:30Z (wall clock at build)
+  w3 source-file sample: 2026-12-11T10:10:48Z (source file mtimes preserved)
+
+ANSWER: YES — on this toolchain (pip 25.0.1 + setuptools PEP-517), the wheel
+BUILD honors SOURCE_DATE_EPOCH: with the epoch set, every zip entry is stamped
+1700000000 and two builds 10s apart are byte-identical. Without it, generated
+(dist-info) entries carry wall-clock stamps and builds diverge.
+
+Contrast with L73: L73's no-epoch wheel probe found 5 of 109 entries differing
+(dist-info build-time stamps); here the epoch neutralizes ALL stamp divergence
+at the wheel level. The image-level divergence therefore does NOT originate in
+the wheel build — it originates downstream, in pip INSTALL and Docker metadata
+(see 07).

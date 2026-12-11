@@ -1,0 +1,156 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:4 char:15
++ ... 2=Get-Date; docker buildx build --no-cache --load --progress=plain -f ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from management.Dockerfile
+#1 transferring dockerfile: 1.81kB done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#2 DONE 0.9s
+
+#3 [internal] load build context
+#3 DONE 0.0s
+
+#4 [1/7] FROM 
+docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve 
+docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve 
+docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 
+0.4s done
+#4 DONE 0.5s
+
+#5 [2/7] WORKDIR /build
+#5 CACHED
+
+#3 [internal] load build context
+#3 transferring context: 6.54kB done
+#3 DONE 0.3s
+
+#6 [3/7] COPY pyproject.toml README.md ./
+#6 DONE 1.9s
+
+#7 [4/7] COPY src/nexus ./src/nexus
+#7 DONE 1.4s
+
+#8 [5/7] RUN python -m pip install --no-cache-dir .
+#8 2.388 Processing /build
+#8 2.391   Installing build dependencies: started
+#8 4.586   Installing build dependencies: finished with status 'done'
+#8 4.588   Getting requirements to build wheel: started
+#8 4.980   Getting requirements to build wheel: finished with status 'done'
+#8 4.982   Preparing metadata (pyproject.toml): started
+#8 5.365   Preparing metadata (pyproject.toml): finished with status 'done'
+#8 5.425 Collecting loguru (from nexus-router==0.1.0)
+#8 5.478   Downloading loguru-0.8.0-py3-none-any.whl.metadata (23 kB)
+#8 5.924 Collecting aiohttp (from nexus-router==0.1.0)
+#8 5.939   Downloading 
+aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#8 5.992 Collecting httptools (from nexus-router==0.1.0)
+#8 6.004   Downloading 
+httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#8 6.147 Collecting cryptography (from nexus-router==0.1.0)
+#8 6.157   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#8 6.177 Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->nexus-router==0.1.0)
+#8 6.191   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+#8 6.205 Collecting aiosignal>=1.4.0 (from aiohttp->nexus-router==0.1.0)
+#8 6.216   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+#8 6.240 Collecting attrs>=17.3.0 (from aiohttp->nexus-router==0.1.0)
+#8 6.251   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#8 6.312 Collecting frozenlist>=1.1.1 (from aiohttp->nexus-router==0.1.0)
+#8 6.332   Downloading 
+frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+#8 6.587 Collecting multidict<8.0,>=4.5 (from aiohttp->nexus-router==0.1.0)
+#8 6.597   Downloading 
+multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+#8 6.665 Collecting propcache>=0.2.0 (from aiohttp->nexus-router==0.1.0)
+#8 6.678   Downloading 
+propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+#8 6.702 Collecting typing_extensions>=4.4 (from aiohttp->nexus-router==0.1.0)
+#8 6.716   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 6.925 Collecting yarl<2.0,>=1.25.1 (from aiohttp->nexus-router==0.1.0)
+#8 6.938   Downloading 
+yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+#8 7.051 Collecting cffi>=2.0.0 (from cryptography->nexus-router==0.1.0)
+#8 7.061   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#8 7.081 Collecting pycparser (from cffi>=2.0.0->cryptography->nexus-router==0.1.0)
+#8 7.093   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#8 7.113 Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp->nexus-router==0.1.0)
+#8 7.124   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 7.147 Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl 
+(1.9 MB)
+#8 7.421    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔö
+üÔöüÔöüÔöüÔöü 1.9/1.9 MB 7.1 MB/s eta 0:00:00
+#8 7.435 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#8 7.964    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔö
+üÔöüÔöüÔöüÔöü 4.9/4.9 MB 9.4 MB/s eta 0:00:00
+#8 7.973 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 
+kB)
+#8 8.043    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔö
+üÔöüÔöüÔöüÔöü 552.8/552.8 kB 11.1 MB/s eta 0:00:00
+#8 8.051 Downloading loguru-0.8.0-py3-none-any.whl (69 kB)
+#8 8.074 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#8 8.088 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#8 8.106 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#8 8.125 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#8 8.167 Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl 
+(242 kB)
+#8 8.210 Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl 
+(516 kB)
+#8 8.277 Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl 
+(250 kB)
+#8 8.327 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 8.337 Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 
+kB)
+#8 8.364 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 8.382 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#8 8.407 Building wheels for collected packages: nexus-router
+#8 8.411   Building wheel for nexus-router (pyproject.toml): started
+#8 8.949   Building wheel for nexus-router (pyproject.toml): finished with status 'done'
+#8 8.950   Created wheel for nexus-router: filename=nexus_router-0.1.0-py3-none-any.whl size=318786 
+sha256=9f9c48ac75838acab9f5ab4fa934b2d3694621cff0cce9842a6af90ae4f90baa
+#8 8.950   Stored in directory: 
+/tmp/pip-ephem-wheel-cache-0fi39iy7/wheels/7f/5c/67/61a4ca28ccbc7df61f55a044560f100aa81c66ef20585de495
+#8 8.953 Successfully built nexus-router
+#8 8.977 Installing collected packages: typing_extensions, pycparser, propcache, multidict, loguru, idna, httptools, 
+frozenlist, attrs, aiohappyeyeballs, yarl, cffi, aiosignal, cryptography, aiohttp, nexus-router
+#8 11.95 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 cffi-2.1.1 
+cryptography-51.0.1 frozenlist-1.8.0 httptools-0.9.0 idna-3.22 loguru-0.8.0 multidict-7.2.1 nexus-router-0.1.0 
+propcache-0.5.4 pycparser-3.12 typing_extensions-4.16.0 yarl-1.25.1
+#8 11.95 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the 
+system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment 
+instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want 
+to suppress this warning.
+#8 12.04 
+#8 12.04 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 12.04 [notice] To update, run: pip install --upgrade pip
+#8 DONE 13.5s
+
+#9 [6/7] RUN groupadd --gid 10001 nexus     && useradd --uid 10001 --gid 10001 --no-create-home nexus     && mkdir -p 
+/var/lib/nexus     && chown nexus:nexus /var/lib/nexus
+#9 DONE 4.0s
+
+#10 [7/7] WORKDIR /var/lib/nexus
+#10 DONE 1.5s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 8.5s done
+#11 exporting manifest sha256:7bd1b29899e9ce60dca7392cbb5832790389372912666bea5a3d9196ca91cde0
+#11 exporting manifest sha256:7bd1b29899e9ce60dca7392cbb5832790389372912666bea5a3d9196ca91cde0 0.4s done
+#11 exporting config sha256:391d7e6829e8ee271a92076ba216d1121f106b33231c52fe2cf3b4d6acfa9a1f
+#11 exporting config sha256:391d7e6829e8ee271a92076ba216d1121f106b33231c52fe2cf3b4d6acfa9a1f 0.4s done
+#11 exporting attestation manifest sha256:89a5f9587802511ec5fed638fa2212f96d230832cd16e42bbd0e348bb6320db9
+#11 exporting attestation manifest sha256:89a5f9587802511ec5fed638fa2212f96d230832cd16e42bbd0e348bb6320db9 0.5s done
+#11 exporting manifest list sha256:ecf4113ec10d6a20664c0421a5bffc657180191ab2dc5afdc5e183a428f1abfe
+#11 exporting manifest list sha256:ecf4113ec10d6a20664c0421a5bffc657180191ab2dc5afdc5e183a428f1abfe 0.4s done
+#11 naming to docker.io/library/nexus-management:l86-epoch-b
+#11 naming to docker.io/library/nexus-management:l86-epoch-b 0.1s done
+#11 unpacking to docker.io/library/nexus-management:l86-epoch-b
+#11 unpacking to docker.io/library/nexus-management:l86-epoch-b 2.4s done
+#11 DONE 13.1s

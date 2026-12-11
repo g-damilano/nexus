@@ -1,0 +1,12 @@
+﻿diff --git "a/H:\\nexus-l86-wt\\docker\\management.Dockerfile" "b/H:\\nexus-wcc-v01\\docs\\web-control-centre\\evidence\\source-date-epoch-stability-l86-20261211\\management.Dockerfile"
+index bc0596c6..7211e2cf 100644
+--- "a/H:\\nexus-l86-wt\\docker\\management.Dockerfile"
++++ "b/H:\\nexus-wcc-v01\\docs\\web-control-centre\\evidence\\source-date-epoch-stability-l86-20261211\\management.Dockerfile"
+@@ -10,6 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
+ WORKDIR /build
+ COPY pyproject.toml README.md ./
+ COPY src/nexus ./src/nexus
++ENV SOURCE_DATE_EPOCH=1700000000
+ RUN python -m pip install --no-cache-dir .
+ 
+ RUN groupadd --gid 10001 nexus \
