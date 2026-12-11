@@ -3318,6 +3318,50 @@ README-only discovery links, not application merges.
   receipt** (deployment family). Read-only; preview untouched.
 - **Lane count: 5 confirmed** (L118, L120, L121, L122, L123).
 
+## 2026-12-11: L118 landed at `25a6a158`; L124 dispatched
+
+- **L118 landed at `25a6a158`** — review of the L64 ND-04 no-login-contract
+  receipt (`3f4c643b`): **SOUND** all four questions. 17 substantive claims
+  traced; zero unsupported (advisories A-1…A-4: unpersisted first-run event,
+  unpersisted exit-0 records, unpersisted 49+28 split, canary-set nuance —
+  all fold-only). Source verification: module byte-identical landing→HEAD
+  (recorded SHA-256 `385135D4…` matches); all invariants hold (9 all-False
+  flags; `transition_authorized`/`live_posture_changed` False in every
+  `_base_result`; no `gate_not_required` in OUTCOMES; resolver consumed
+  read-only). Only post-landing change is L74's **additive** test section
+  (42→45, module untouched) — evolution, not weakening. Positioning vs L70's
+  earlier SOUND review recorded without contradiction. Custody: evidence
+  index hashes match landing blobs; both recorded SHA-256s verify; empty diff
+  `3f4c643b..HEAD`. **H4 stays PENDING AUTHORIZATION.**
+- **L124 dispatched (VALIDATE):** review of the **deployment-bootstrap
+  native-path receipt** (`deployment-bootstrap-native-receipt-20261210.md`)
+  — deployment family (bootstrap path separation vs legacy). Read-only;
+  preview untouched.
+- **Lane count: 5 confirmed** (L120, L121, L122, L123, L124).
+
+## 2026-12-11: L120/L123 landed; interrupted lanes resumed
+
+- **L120 landed at `128a7f7c`**: L66 rendered-UI record SOUND with
+  advisories. Served-root byte count and asset sizes corroborated; screenshot
+  dimensions corroborated. Root-body transcription, missing HTTP status
+  lines and summarized browser captures remain evidence limitations.
+  Directional UI evidence only; no H9 or acceptance closure.
+- **L123 landed at `fe9993e5`**: server-install-contract record SOUND in
+  static scope. Six recorded blobs and eleven source needles corroborated.
+  No test replay in this audit; ND-06 remains HOLD.
+- Recovery HEAD is `128a7f7c`; the earlier pending L118 fold above is
+  preserved. L121, L122 and L124 were cancelled and resumed in their
+  original sessions. L122 is explicitly reconciling existing L85 coverage,
+  not treating a second review as new product qualification.
+- Two disjoint EXPLORE lines examine the actual runnable requirement
+  frontier and the four user-requested public skill sources. No installation
+  or execution of remote code is authorized. Five lanes running at restart.
+- Current no-push restriction is retained. Earlier remote-verified commits
+  remain historical evidence; this restart does not authorize publication,
+  default-branch edits, deployment, live operations or gate closure.
+- No application tests run for this documentation-only recovery. Historical
+  replay results remain pin-relative, not a fresh qualification of HEAD.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
