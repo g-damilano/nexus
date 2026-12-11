@@ -1,0 +1,68 @@
+=== L89 INDEPENDENT REVIEW — read-only Docker state + artifact custody checks ===
+Date: 2026-12-11. Commands: docker images/ps/volume/network ls (names+tags+IDs only, never
+env/secret values), git read-only queries. NO builds, NO container interactions.
+
+== CLEANUP CLAIMS (receipt lines 93-101; file 06) vs current Docker state ==
+- l73 residue: `docker images` — NO nexus-management:l73-nc, no l73-* entries anywhere.
+  `docker volume ls` / `docker network ls` filtered on "l73" — no hits. `docker ps` — only
+  the pre-existing nexus-preview container. VERIFIED: zero l73 residue (matches file 06).
+- Protected images intact: nexus-management:development = c5796335857b (PRESENT, Id
+  unchanged vs file 06/09/10); nexus-management:l60-v2 = 19d54e1969b1 (PRESENT, unchanged).
+  VERIFIED.
+- Preview container: 4e3fe5827e9c, image nexus-management:development, state Up,
+  ports 127.0.0.1:8765->8766/tcp. VERIFIED Up (matches file 06 claim).
+- Image inventory otherwise matches file 10's post-cleanup list (qualification/native-proof/
+  entry-base/depb-local-base families unchanged), PLUS two NEW images not present in file 10:
+    nexus-management:l86-epoch-a (c25fa1e089fc)
+    nexus-management:l86-epoch-b (ecf4113ec10d)
+  These are L86's SOURCE_DATE_EPOCH probe images (L86 lane in flight per dispatch dda9ad91).
+  NOT L73 residue; L89 did not touch them. Their presence is consistent with the campaign
+  state and does not contradict any L73 claim.
+- Scratch worktree: `git worktree list` shows NO l73 entry (current worktrees: nexus-wcc-v01,
+  nexus-baseline-l41-wt, nexus-campaign-wt, nexus-fullsuite-l44-wt, nexus-fullsuite-wt,
+  nexus-l86-wt). VERIFIED consistent with file 06's removal claim. (H:\nexus-l86-wt belongs
+  to L86 — L89 never entered it.)
+- NOT re-verifiable read-only: the health endpoint 200 claim (file 06 line 35) — L89 did not
+  re-probe the endpoint (out of scope; container Up state is the read-only proxy). The wheel
+  probe temp dir removal (file 06 item 3) — not re-checked (no need; zero-impact claim).
+
+== ARTIFACT CUSTODY (receipt + evidence dir vs commit e582fcb7) ==
+- Commit e582fcb7 (full: e582fcb7ba8823716cf40078efa19c86c50b2a2a) exists on the feature
+  branch; `git show --stat` confirms it added EXACTLY the receipt + 11 evidence files
+  (779 insertions, no other paths).
+- `git diff --stat e582fcb7 HEAD -- docs/web-control-centre/nocache-cause-l73-receipt-20261211.md
+  docs/web-control-centre/evidence/nocache-cause-l73-20261211/` -> EMPTY (no differences).
+- Working-tree receipt blob hash == e582fcb7 receipt blob hash (78eb26aa44ef62d0a25c2f4a38c8d5bc805d6381).
+  VERIFIED byte-identical between HEAD and e582fcb7 for both paths, and identical to the
+  working tree.
+- Note: the branch head MOVED during this audit (initially b72ab800, later bc1d5c9a per
+  git worktree list) — intervening orchestrator landings of other lanes. The L73 paths were
+  unaffected (empty diff). This does not weaken any L73 claim.
+
+== PIN CLAIMS (file 01) ==
+- 210aac99 exists; commit subject matches file 01's quote ("docs(status): fold L72 4568e8e2
+  + L74 cd02c16d + L75 56c80890 landings ..."); commit time 2026-12-11 09:22:49 +0100,
+  i.e. BEFORE the recorded build start 09:53:22 +01:00. Timeline consistent.
+- Lane-start pin bd0ec57b (full: bd0ec57b63c5ed28603c48639291ae65638b228d, per file 01
+  line 6), L65 pin 3f4c643b and L68 pin 14792366 all resolve as commits. The pin string is
+  spelled consistently across receipt and all evidence files (no variant spellings).
+  `git merge-base --is-ancestor bd0ec57b 210aac99` -> exit 0: bd0ec57b IS an ancestor of
+  210aac99, confirming file 01 line 14's ancestry claim and the receipt's supersession
+  narrative (receipt lines 5-7). VERIFIED.
+
+== VERSION ATTRIBUTION CHECK (review question 3) ==
+- File 01 line 50 records `docker buildx version: v0.39.0 360040a78d6113...` — this is the
+  buildx CLIENT PLUGIN version. It does NOT establish the daemon's BuildKit version.
+- File 01 line 52 asserts "BuildKit version: v0.35.1 (bundled with Docker Desktop;
+  containerd snapshotter worker)" and file 05 lines 33-34 repeat it — but NO evidence file
+  captures the command output or source that establishes "v0.35.1" (no `docker buildx
+  inspect`, no `docker version` server-components excerpt, no Docker Desktop release-notes
+  reference is preserved).
+- Therefore the chain "bundled BuildKit == v0.35.1" is an UNSOURCED ASSERTION in the
+  evidence, while the source-level mechanism analysis is verified AT the v0.35.1 tag.
+  The receipt's own open item 4 ("bundled binary's exact patch level beyond the version
+  string is not independently verified") partially acknowledges this, but its wording
+  presumes the version string itself is established. WEAK on the attribution chain; the
+  mechanism conclusion remains valid conditional on the bundled BuildKit being v0.35.1 (or
+  any version whose dispatchWorkdir/probeCache behavior matches — verified identical on
+  master, which broadens the conditional).

@@ -1,0 +1,102 @@
+=== L89 INDEPENDENT REVIEW — internal consistency cross-checks (L73 receipt vs its evidence) ===
+Date: 2026-12-11. All checks read-only.
+
+== BUILD LOG CLAIMS (receipt lines 13-15, 43-44) vs file 03 ==
+- File 03 shows exactly ONE cached step: "#5 [2/7] WORKDIR /build / #5 CACHED" (lines 19-20).
+  All content steps fresh: #6 COPY DONE 1.2s, #7 COPY DONE 1.5s, #8 RUN pip full fresh
+  download DONE 13.5s, #9 RUN useradd DONE 3.9s, #10 WORKDIR DONE 1.4s (no CACHED). VERIFIED.
+- Base image resolve in log #4: sha256:fd95fa22...1588db — matches receipt line 36 and
+  file 04's L65/L68 base reference. VERIFIED.
+- Wheel in log #8 line 92: sha256:9d3111c563aeb7372d1e47b6f8faa8ccc8a01bcf8865456e8c3642a11a6dcb38
+  size 318786 — matches receipt table (file 04) and file 05. VERIFIED.
+- Platform manifest log #11: be0f6506c2e924b30216ce13fe16ee124370824403194fe7f993f81202ef0b2e;
+  config a539e1509081d3bb15cd02d1e8b37dd612d3218f7663b72fcc108ade709bf04f; attestation
+  77d6eba6...; manifest list 211e38c3... — all match files 04/05/07. VERIFIED.
+- NOTE: the raw build log (file 03) contains no timestamps and no exit code; the
+  "09:53:22 -> 09:54:06 +01:00 (~43.8 s), Exit 0" claims rest solely on file 05's
+  provenance record. The receipt cites "(files 03, 05)" for these, which is honest, but
+  the timing/exit facts are single-sourced (no second independent capture in evidence).
+  ADVISORY (minor): single-source timing/exit claim.
+
+== DIGEST COMPARISON TABLE (receipt lines 50-57) vs file 04 ==
+Receipt table rows match file 04's DIGEST COMPARISON section row-for-row (base MATCH;
+platform manifest/config/wheel DIFFERS; attestation/manifest-list per-build; rootfs
+first/last MATCH, middle unverifiable). VERIFIED.
+
+== L65/L68 REFERENCE DIGESTS (file 04 lines 24-41) vs the SOURCE receipts ==
+Cross-checked against image-reproducibility-l65-receipt-20261211.md and
+nocache-reproducibility-l68-receipt-20261211.md (read-only grep):
+- L65 platform manifest 15b4c824...103f543 — MATCH (L65 receipt line 40).
+- L65 config 29c42e9d...e1076 — MATCH (line 41).
+- L65 manifest list 64e70d7b... / 86558a9b... — MATCH (line 43).
+- L65 RootFS "10 layers, ace34d1d... -> 5f70bf18..." — MATCH (line 44); confirms the
+  receipt's claim that L65 recorded ONLY count + first/last (middle layers unrecorded).
+- L65 config Created 2026-12-11T05:25:58.998340184Z — MATCH (line 45).
+- L65 wheel e6c44e2e... size 318786 — MATCH (line 62).
+- L68 platform manifest 52299d95...428559c — MATCH (L68 receipt line 63).
+- L68 config f284e4c0...daebc16d — MATCH (line 64).
+- L68 attestation dd6f109e... — MATCH (line 65). L65 attestations 2d483059.../fbfee5fd...
+  — MATCH (L68 receipt line 65 records both).
+- L68 manifest list 13dd62d9... — MATCH (line 66).
+- L68 wheel e466fefe... size 318786 — MATCH (lines 67, 83).
+=> File 04's L65/L68 reference values are faithful transcriptions. VERIFIED.
+
+== ROOTFS LAYERS (receipt lines 57, 69-71) vs file 07 ==
+File 07 Layers[0] = ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bdbbf337d6d28b3783
+(== file 04's L65 first value, full 64 hex); Layers[9] =
+5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef (== L65 last value).
+10 layers total. VERIFIED. Config Created 2026-12-11T08:53:48.833251711Z matches receipt
+line 61 ("08:53:48Z"). VERIFIED.
+
+== CONTROLLED DOUBLE-BUILD PROBE (receipt lines 62-68; file 04 A2; file 05) ==
+- File 04 A2 and file 05 agree on all probe facts: two local `pip wheel` builds 10 s apart,
+  identical size 318983, different digests (2a449e8c... vs bba2de28...), 109 zip entries,
+  exactly 5 dist-info entries timestamp-divergent with identical content, 104 source entries
+  stable. Internally consistent between the two files. VERIFIED (consistency).
+- File 05 explicitly caveats that the probe wheel size (318983) differs from the in-image
+  wheel (318786) due to a different build environment, and that the probe establishes the
+  MECHANISM, not byte-parity. The receipt's Q2 wording ("two different wheel digests at
+  identical size") is consistent with this. VERIFIED.
+- The in-image mtime probe ("ALL site-packages files carry mtime 08:53:41 UTC") is recorded
+  in file 04 A2 only, as narrative from a `docker run --rm` probe; no raw probe output file
+  exists in the evidence dir. Same for the host wheel probe (probe dir removed per file 06).
+  ADVISORY (minor): both probes are single-source narrative records without preserved raw
+  output. The mechanism claim is plausible and source-consistent, but not independently
+  re-derivable from the evidence as-committed.
+
+== FILE 07 vs FILE 08 ==
+File 08 is the Config-section subset of file 07 (User/Env/Entrypoint/Cmd/Volumes/WorkingDir/
+ArgsEscaped identical; no Created/RootFS — consistent with "Config section as exposed by
+inspect"). File 08 confirms NO History/diff_ids field is present, supporting open item 5.
+VERIFIED consistent.
+
+== TIMELINE SANITY ==
+File 07 Created 08:53:48Z vs LastTagTime 08:54:00Z vs Identity Build Ref CreatedAt
+08:54:03Z — monotonic, consistent with a single build+tag sequence. File 05 build window
+09:53:22-09:54:06 +01:00 = 08:53:22-08:54:06 UTC — CONTAINS both timestamps. VERIFIED
+internally consistent (08:53:48Z config Created falls inside the recorded build window).
+
+== CLAIMS IN RECEIPT WITHOUT EVIDENCE-BACKING (checked exhaustively) ==
+- "BuildKit v0.35.1 bundled with Docker Desktop 29.10.1": NO raw command output in any
+  evidence file establishes the daemon's BuildKit version. File 01 line 50 records
+  `docker buildx version: v0.39.0 ...` — that is the BUILDX CLIENT PLUGIN version, which
+  does NOT determine the daemon-side BuildKit version (docker driver runs BuildKit inside
+  dockerd; buildx version reports the plugin, not the daemon component). File 01 line 52
+  and file 05 state "BuildKit version: v0.35.1" with no captured command output and no
+  cited Docker Desktop release-notes source. See review question 3 — WEAK chain.
+- Everything else checked maps to an evidence file (see above).
+
+== CONTRADICTIONS (evidence vs receipt) ==
+None found. No evidence file contradicts any receipt claim.
+
+== FILE 11 SCAN-DESCRIPTION DISCREPANCY (advisory) ==
+File 11 states "1 raw hit" at receipt "line 124" and "Total scanned bytes: 51642".
+Independent re-scan of the same 11 files finds THREE pattern-word lines in the committed
+receipt (lines 110 "## Credential scan status", 113 "**0 credential literals**...", 130
+the evidence-index line) and total bytes 51926 (evidence 01-10 = 43122 + receipt 8804).
+The 284-byte / 6-line delta and the line-124-vs-130 pointer indicate file 11's scan ran
+against a slightly SHORTER DRAFT of the receipt that predates the committed final version
+(~6 lines added before the evidence index; file 06 itself notes the receipt was written
+after file 06). Substantive conclusion unaffected: all hits are the pattern word
+"credential"; zero credential literals. ADVISORY: the scan record is stale relative to
+the committed receipt (hit count, line pointer, byte total).

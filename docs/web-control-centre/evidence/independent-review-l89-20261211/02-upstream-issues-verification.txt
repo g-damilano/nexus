@@ -1,0 +1,45 @@
+=== L89 INDEPENDENT REVIEW — upstream issue verification ===
+Method: read-only GitHub REST API fetches (issue metadata + comments). Date: 2026-12-11.
+
+Cited issues (receipt line 45-46; file 02 section "CONSISTENCY WITH UPSTREAM DISCUSSIONS"):
+
+1. docker/buildx#2387 — REAL, ON-TOPIC.
+   Title: "docker build --no-cache uses cache anyway :'(" — state: closed, locked.
+   Created 2023-02-20. File 02 claims: locked (VERIFIED — thaJeztah 2025-12-17: "I'm
+   locking the conversation on this ticket"); thaJeztah 2023-07-31 comment (VERIFIED,
+   full text fetched): "When using --no-cache, BuildKit will skip the cache for certain
+   steps (such as RUN), but for other steps (such as COPY), it may still use the cache
+   after re-verifying the cache. BuildKit validates the checksum of the files used, and
+   if nothing changed, it will use the cache for those steps (as there would be no need
+   to re-do the step)." — file 02's paraphrase is accurate.
+   ADVISORY: file 02 appends "`DOCKER_BUILDKIT=0` suggested as workaround" to the
+   thaJeztah attribution. That workaround appears in the thread from a different user
+   (777dimas, 2024-12-11), not from thaJeztah's 2023-07-31 comment. The sentence structure
+   could be read as attributing it to thaJeztah; the workaround itself is real and on-topic
+   within the thread. Minor attribution imprecision only.
+
+2. docker/buildx#2525 — REAL, ON-TOPIC.
+   Title: "build log for failed build says 'CACHED' even when what it means is SKIPPED" —
+   state: closed. Created 2024-01-25. File 02 claim "main tracking issue referenced by
+   #2387" VERIFIED: tonistiigi closed #2387 (2025-01-10) "in favor of
+   https://github.com/docker/buildx/issues/2525".
+
+3. moby/buildkit#5644 — REAL, ON-TOPIC.
+   Title: "build log for failed build says 'CACHED' even when what it means is SKIPPED" —
+   state: open. Created 2025-01-10. File 02 claim: tonistiigi — "CACHED" can mean "this
+   step did not need to run" — VERIFIED VERBATIM: tonistiigi 2025-01-13: "This issue is
+   not about --no-cache behavior. It is purely language thing where 'CACHED' in BuildKit
+   really means 'This step did not need to run'."
+
+4. moby/buildkit#4437 — REAL, ON-TOPIC.
+   Title: "build with `--no-cache` always invalidates `COPY` and `ADD`" — state: open.
+   Created 2023-11-23. File 02 description ("different angle; consistent with
+   convert_copy.go") is accurate.
+
+NOTE (context): the review task mentioned docker/buildx#2378; the receipt itself cites
+#2387, which is the correct number for the "no-cache uses cache anyway" issue and matches
+the cited content. No mis-citation of issue numbers in the receipt.
+
+SUMMARY: all four cited issues exist, are on-topic, and the specific claims made about
+them (lock state, the CACHED-semantics statement, tracking-issue relationship) are
+verified. One minor attribution imprecision (DOCKER_BUILDKIT=0 workaround) flagged.

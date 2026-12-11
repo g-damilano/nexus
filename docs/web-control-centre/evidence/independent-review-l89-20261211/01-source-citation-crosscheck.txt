@@ -1,0 +1,71 @@
+=== L89 INDEPENDENT REVIEW — upstream source cross-check of L73 receipt citations ===
+Method: read-only HTTP fetch of raw.githubusercontent.com (no repo writes, no builds).
+Date: 2026-12-11. Reviewer: lane L89 (VALIDATE), single-reviewer audit.
+
+== TAG EXISTENCE ==
+raw.githubusercontent.com/moby/buildkit/v0.35.1/... -> HTTP 200 for all fetched files.
+The v0.35.1 tag exists upstream. (The receipt's claim that source was fetched from this
+tag on 2026-12-11 is consistent with the tag being fetchable.)
+
+== convert.go @ v0.35.1 (frontend/dockerfile/dockerfile2llb/convert.go, 2328 lines) ==
+- Lines 512-514 (file 02 citation): VERIFIED EXACT.
+    512: if dctx.opt.Client != nil {
+    513:     ds.ignoreCache = dctx.opt.Client.IsNoCache(st.Name)
+    514: }
+- Lines 1500-1501 (receipt Q1 citation, inside dispatchRun): VERIFIED EXACT.
+    1500: if d.ignoreCache {
+    1501:     opt = append(opt, llb.IgnoreCache)
+  File-wide check: "llb.IgnoreCache" appears EXACTLY ONCE in convert.go (line 1501),
+  i.e. RUN is the only op in convert.go that can receive IgnoreCache. CONFIRMS the
+  receipt's "IgnoreCache only to RUN and COPY/ADD" claim together with convert_copy.go.
+- Lines 1597-1654 (dispatchWorkdir): VERIFIED EXACT. Function spans 1597-1654.
+  For wd != "/" and commit=true it emits:
+    d.state.File(llb.Mkdir(wd, 0755, mkdirOpt...), ...)
+  with mkdirOpt = [llb.WithParents(true)] + optional llb.WithUser + llb.WithCreatedTime(epoch).
+  NO llb.IgnoreCache anywhere in dispatchWorkdir. VERIFIED — the receipt's central
+  mechanism claim (WORKDIR Mkdir never receives IgnoreCache) is exactly correct at v0.35.1.
+
+== convert_copy.go @ v0.35.1 (frontend/dockerfile/dockerfile2llb/convert_copy.go, 401 lines) ==
+- Cited "lines 334-336": the actual statement is at 335-337:
+    335: if d.ignoreCache {
+    336:     fileOpt = append(fileOpt, llb.IgnoreCache)
+    337: }
+  OFF BY ONE LINE (cited 334-336 vs actual 335-337); the quoted logic is verbatim correct.
+  Minor citation imprecision — advisory only.
+
+== solver/edge.go @ v0.35.1 (1087 lines) ==
+- Lines 199-205 (probeCache): VERIFIED. Function signature at 199; the refusal is at
+  203-205: if e.op.IgnoreCache() { return false }. An IgnoreCache op never queries cache
+  records. Claim correct.
+- Line 588 (file 02 citation, root edges): VERIFIED. In the root-edge branch
+  (len(e.deps)==0), the cache query is guarded by "if !e.op.IgnoreCache()" at line 588.
+- Lines 641-650: VERIFIED. Comment at 641-647 reads (verbatim, modulo line wrapping):
+  "The keys committed by the execution have so far only existed on the result. Add them to
+   e.keys so that a consumer subscribing after this edge has completed ... still receives
+   them and can probe the cache. Skipped on cache load where the loaded record's key is in
+   e.keys already, and for ignore-cache so that consumers cannot match cache records through
+   a dependency that was itself forced to re-run."
+  Guard at 648-650: if !e.execCacheLoad && !e.op.IgnoreCache() { e.keys = append(...) }.
+  The receipt's quoted comment matches. Claim correct.
+
+== frontend/dockerui/config.go @ v0.35.1 (file 02 semantics citation) ==
+- Line 223: ignoreCache = []string{}  (comment in source: "means all stages") — VERIFIED.
+- Lines 503-512: func (bc *Client) IsNoCache(name string) bool —
+    if len(bc.ignoreCache) == 0 { return bc.ignoreCache != nil } ... name match loop.
+  File 02's semantics ("empty value => ignoreCache=[] means ALL stages; IsNoCache returns
+  true when ignoreCache != nil and empty") is VERIFIED. (File 02 cites convert.go:512-514
+  for the call site, which is exact; the config.go semantics claim carries no line numbers
+  and is accurate.)
+
+== MASTER BRANCH CLAIM (file 02: "master dispatchWorkdir behaves the same") ==
+- master convert.go: HTTP 200; dispatchWorkdir present (also at line 1597); body contains
+  llb.Mkdir and does NOT contain llb.IgnoreCache. VERIFIED — the behavior is not
+  version-specific, as claimed.
+
+== SUMMARY ==
+All line-range citations in the receipt (convert.go:1500-1501, convert.go:1597-1654,
+edge.go:199-205, edge.go:641-650) and in file 02 (convert.go:512-514, convert_copy.go:334-336,
+edge.go:588) contain the claimed logic at tag v0.35.1. One off-by-one line citation
+(convert_copy.go). The core mechanism claim (WORKDIR Mkdir op never receives IgnoreCache;
+IgnoreCache ops never match cache records; forced-rerun deps do not expose keys) is
+accurately represented.
