@@ -99,6 +99,10 @@ def test_static_form_and_navigation_accessibility_structure_not_browser_claim():
     assert "name" not in doc.ids["token"][1]  # Native fallback cannot put token in URL.
     assert doc.ids["message"][1]["role"] == "status"
     assert doc.ids["endpoint-search"][1]["type"] == "search"
+    # L48 check-6 deviation: skip link must land keyboard focus on the main region.
+    skip = [attrs for tag, attrs in doc.tags if tag == "a" and attrs.get("class") == "nx-skip"]
+    assert len(skip) == 1 and skip[0]["href"] == "#main"
+    assert doc.ids["main"][0] == "main" and doc.ids["main"][1].get("tabindex") == "-1"
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert html.index("1 · Choose endpoints") < html.index("2 · Local listener") < html.index("3 · Review and save")
 

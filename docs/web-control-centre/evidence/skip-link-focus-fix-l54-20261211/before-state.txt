@@ -1,0 +1,32 @@
+﻿HEAD: 4fdb39ef37a6745eea1fe7300553ad5d4a524fc7
+?? docs/web-control-centre/evidence/container-lifecycle-followup-l51r-20261211/
+?? docs/web-control-centre/evidence/native-journey-h01-l52-20261210/
+?? docs/web-control-centre/evidence/native-journey-h01-l52c-20261211/
+?? docs/web-control-centre/evidence/skip-link-focus-fix-l54-20261211/
+
+
+Algorithm : SHA256
+Hash      : A27759480068D2363C09C8A54C9571AFFBDDFCF15F2526EB27A5DA5C3564C118
+Path      : H:\nexus-wcc-v01\src\nexus\management\static\index.html
+
+Algorithm : SHA256
+Hash      : A27759480068D2363C09C8A54C9571AFFBDDFCF15F2526EB27A5DA5C3564C118
+Path      : H:\nexus-wcc-v01\nexus\management\static\index.html
+
+
+
+
+  <a class="nx-skip" href="#main">Skip to content</a>
+  <header class="nx-top">
+    <div class="nx-brand"><img src="/nexus-mark.svg" alt="" width="40" height="40">Nexus</div>
+    <nav id="mode-nav" class="nx-mode" aria-label="Management views" hidden>
+      <a href="#control" id="control-tab" aria-current="page">Control</a>
+      <a href="#status" id="status-tab">Service status</a>
+    </nav>
+    <div class="nx-grow"></div>
+    <button id="settings-open" class="nx-btn nx-btn-quiet" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" hidden><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-settings"></use></svg>Settings</button>
+    <label id="advanced-toggle" class="nx-check" hidden><input id="advanced" type="checkbox">Advanced</label>
+    <span class="nx-muted">Local management</span>
+  </header>
+  <main id="main" class="nx-shell nx-stack">
+NOTE: lane-start rev-parse returned aac83d2292f3507922516282080b00764cf5e37b; HEAD advanced to 4fdb39ef37a6745eea1fe7300553ad5d4a524fc7 (orchestrator docs commit 'fold L53r + dispatch L54/L55') before any L54 edits. Effective pre-edit pin: 4fdb39ef37a6745eea1fe7300553ad5d4a524fc7, tracked tree clean (only untracked other-lane evidence dirs).
