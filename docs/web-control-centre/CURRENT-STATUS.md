@@ -3099,6 +3099,34 @@ README-only discovery links, not application merges.
   Read-only; no register edits.
 - **Lane count: 5 confirmed** (L106, L107, L108, L109, L110).
 
+## 2026-12-11: L106 landed at `55764d7e`; L111 dispatched
+
+- **L106 landed at `55764d7e`** — review of the L46 container-lifecycle
+  receipt (`62b8b9fb`): **SOUND** all four questions. All 6 case dispositions
+  backed line-for-line by the cited case log; zero mis-transcriptions
+  (statuses, counts, byte sizes, exit codes, image id, instance-id hash all
+  match); explicit "does NOT close H01/H02" with register-matching reasons;
+  register untouched; custody INTACT (pin chain `ae2fb7c3..90f56d3f` exact,
+  landing→HEAD diff empty). **Framing correction: the receipt qualifies six
+  cases (1–6), not "N1–N4"** — N1–N4 are downstream labels for follow-ups on
+  its four explicit NOT_RUN gaps (N1/N2→L51r SOUND per L97; N2b tight-boundary
+  open authority-gated; N3→L88 SOUND per L95, H02 NOT_RUN; N4 clean-host open
+  authority-gated). **"H03" does not exist** anywhere in
+  docs/web-control-centre — earlier dispatch wording "H02/H03" was a mislabel
+  of the H01/H02 pair; fold-only correction recorded. Advisories: A-1 (Docker
+  29.10.1 version corroborated only by other lanes' preflight files, not the
+  cited evidence); A-2 (transcript-style evidence, approximate UTC window —
+  timing sub-claims internally consistent but not re-verifiable); A-4
+  ("ledger left alone" not retroactively verifiable; ledger clean at HEAD and
+  landing commit provably contains no ledger change); N-3 (case-log
+  sequencing nit around token-file state in the expiry simulation — outcome
+  unaffected).
+- **L111 dispatched (VALIDATE):** independent review of the **L47 H14
+  image-qualification receipt** — original image qualification behind the H14
+  OPEN gate (L86/L94 are the later epoch follow-ups). H14-chain coherence vs
+  CURRENT-STATUS + L86/L94; no-closure framing; hygiene/custody. Read-only.
+- **Lane count: 5 confirmed** (L107, L108, L109, L110, L111).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
