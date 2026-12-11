@@ -1,0 +1,59 @@
+﻿# L69 evidence 03 - NOW-clause facts behind memo section 5 (read-only git inspection; no app/test/docker runs)
+
+## 0. Byte-count convention (resolves an apparent discrepancy this lane hit)
+
+Receipts quote SERVED/checkout file sizes; git blob sizes are LF-normalized and differ
+because core.autocrlf=true on this Windows checkout (verified: git check-attr text=eol auto).
+The arithmetic is exact and internally consistent:
+
+| commit | git blob size (git cat-file -s) | checkout/served size (blob + CRLF bytes) | receipt cross-check |
+|---|---|---|---|
+| 4fa73187 | 29694 | 29962 | L45 replay byte-match 29962; L52c Content-Length 29962 |
+| 3922ed75 (L54) | 29708 | 29976 | L54 mirror-parity lengths=29976/29976 |
+| 838163b8 (L57) | 29751 | 30020 | L57 receipt post-edit 30020 B (b344d225...) |
+| 14792366 (L61) | 29751 | 30020 | L66 served root 200 / 30020 B |
+| HEAD 0fefb182 | 29751 | 30020 | working-tree file measured 30020 B this lane (src and nexus both) |
+
+Served UI source is byte-unchanged 838163b8..0fefb182 (blob hashes identical; working-tree
+file measured 30020 B this lane). The L66 30020-B observation therefore equals the served
+size at HEAD via a direct file measurement - a file fact, not an inference.
+
+## 1. Served-UI source diffs
+
+- git diff --stat 14792366..0fefb182 -- src nexus : EMPTY (zero diff verified this lane).
+- index.html blob unchanged 838163b8..HEAD; the only post-L54 byte change is 838163b8 itself
+  (icon link, 29976 -> 30020 checkout bytes).
+
+## 2. Mirror parity at HEAD (git ls-tree HEAD, verified this lane)
+
+- src/nexus/management/static/index.html : blob 18811bb9964c255ef088fc9e8a1630b872c29c45
+- nexus/management/static/index.html     : blob 18811bb9964c255ef088fc9e8a1630b872c29c45 (identical)
+- docker/management.Dockerfile           : blob bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd
+- docker/management.Dockerfile.dockerignore : blob d6abeeb35e61263c440d3d069a00f4d49e17c412
+
+Mirror parity held at HEAD for the served UI path (blob identity). L61 receipt: parity held
+at 14792366. Build-context blobs match the L65/L68 records; L68 verified the whole build
+context byte-identical 14792366..3f4c643b (inherited). These pin clauses are CURRENT.
+
+## 3. Suite population (memo section 5 item 6)
+
+- Q01-relevant totals 7F/3850P/8S/4D observed at 4fa73187 (L55) and 3922ed75 (L58).
+- New test files landed after 3922ed75: tests/test_management_deployment_transaction.py (+71, L62),
+  tests/test_management_no_login_posture.py (+42, L64), tests/test_management_topology_preflight.py
+  (+28 new on top of 46 baseline, L63). Population at HEAD is larger; any "current total = 3850"
+  claim is stale.
+
+## 4. Public surface facts
+
+- HEAD source (L61, at 14792366): public set {"/", "/health", "/status", "/api/login", "/api/auth"} + assets.
+- Running preview image predates 14792366: live preview does NOT serve /status (inherited from L61).
+  L68 verified preview /health 200 at its pin (container 4e3fe5827e9c, development image unchanged).
+- L66 proved /status 200 from source run at 14792366 in-browser (frozen-oracle match).
+
+## 5. Register currentness anchor
+
+- baseline: feca1d7fc4af062230985352da5a5e91cdf94431 (register line 3)
+- currentness_record.reviewed_through: 805d1bae6426b358fe0b2c37fcb4637d690f1dc8 (line 7)
+- rule (line 8): PASS_SCOPED belongs only to its linked historical execution cohort, never
+  automatically to this or a future HEAD. HEAD 0fefb182 is far past 805d1bae; the rule remains
+  load-bearing and its staleness flags stand.

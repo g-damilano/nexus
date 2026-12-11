@@ -1,0 +1,24 @@
+﻿# L69 evidence 00 — HEAD pin + branch-movement record (lane L69, 2026-12-11)
+
+git rev-parse HEAD (at memo writing):
+0fefb1823694ca5d74cc99fa8a7a7a04634b5cdc
+
+git branch --show-current:
+feature/web-control-centre-v01
+
+lane-start pin recorded at dispatch (L69 dispatched at 39a2c1e0 fold; dispatch named lane-start HEAD 3f4c643b):
+3f4c643b feat(contract): ND-04 no-login-posture contract nexus.no-login-posture/1 - protected loopback no-login transition, fail-closed, denial-only negatives, FLAGS false, frozen resolver read-only; 42 new tests passed, integrator-replayed; live auth posture untouched
+
+git status --porcelain (dirty/untracked files from concurrent in-flight lanes at pin - NOT read as authoritative by L69):
+ M tests/test_management_deployment_transaction.py
+ M tests/test_management_no_login_posture.py
+ M tests/test_management_topology_preflight.py
+?? docs/web-control-centre/evidence/installed-browser-replay-full-l45c-20261211/
+?? docs/web-control-centre/evidence/no-login-oracle-pin-l74-20261211/
+?? docs/web-control-centre/evidence/retry-semantics-oracle-l72-20261211/
+?? docs/web-control-centre/goal-state-reconciliation-l69-20261211.md
+
+Branch advanced 11 commits between lane-start pin 3f4c643b and memo-writing pin 0fefb182
+(post-dispatch landings: L66 6a174d2e, L63 4b50f056, L67 1eec46b7, L68 bd0ec57b,
+L70 b7b52ecd, L71 8c4176e5 + docs folds). In flight at writing: L72, L73, L74, L75, L45c.
+If the branch moved again, re-verify with: git rev-parse HEAD

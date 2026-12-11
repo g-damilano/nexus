@@ -1,0 +1,38 @@
+﻿# L69 evidence 04 - register/ledger unchanged check + status tally (read-only)
+
+Correct-path verification (this lane; earlier draft used wrong pathspecs - corrected here):
+
+git diff --stat 43cee469..0fefb182 -- docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json:
+(EMPTY - no output)
+
+git diff --stat 43cee469..0fefb182 -- docs/web-control-centre/remaining-slice-ledger-20261209.md:
+(EMPTY - no output)
+
+Blob identity at both pins (git rev-parse <commit>:<path>):
+- UX-ACCEPTANCE-REGISTER-v1.json : 6b812c13489d1c89b3548cbafd7c47d0bcaa5189 at BOTH 43cee469 and 0fefb182
+- remaining-slice-ledger-20261209.md : b853cf1beb23741bfd537df625bba681f3b6577c at BOTH 43cee469 and 0fefb182
+
+Conclusion: the register and the ledger are byte-unchanged (blob-identical) between the L59
+baseline memo landing and the memo-writing pin. Orchestrator is sole register editor;
+L69 wrote nothing to either.
+
+Register (UX-ACCEPTANCE-REGISTER-v1.json) facts read at pin:
+- baseline: feca1d7fc4af062230985352da5a5e91cdf94431 (line 3)
+- currentness_record.reviewed_through: 805d1bae6426b358fe0b2c37fcb4637d690f1dc8 (line 7)
+- currentness_record rule (line 8): every PASS_SCOPED belongs only to its linked historical
+  execution cohort, never automatically to this or a future HEAD.
+
+Status-field tally (Select-String counts over the whole file, including nested
+execution_history entries):
+- all '"status": "PASS_SCOPED"' occurrences (incl. nested history): 54
+- all '"status": "NOT_RUN"' occurrences: 5
+- all '"status": "HOLD"' occurrences: 27
+Top-level requirement status-field reading (verified by full read): 34 PASS_SCOPED / 2 HOLD
+(L03, D02) / 5 NOT_RUN (H01, H02, Q01, Q02, Q03) = 41 requirements - matches the L53r
+"register tally consistent (34/2/5)" baseline. No change since L59.
+
+per_case dispositions (currentness_record): L03 hold (requalification against current HEAD
+UI bytes pending), D01-D04 hold, H01/H02 not_run (A06), Q01 not_run (A09 frozen final
+qualification pending), Q02/Q03 not_run (A10). Two-axis nuance (ledger H11, L53r note):
+status-field axis shows D01/D03/D04 PASS_SCOPED while per_case axis shows hold for D01-D04;
+the axes are not in divergence and the 34/2/5 tally is unaffected.
