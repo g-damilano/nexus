@@ -1743,6 +1743,64 @@ README-only discovery links, not application merges.
   failing while those lanes run); reframe will use L49 memo §4 wording.
   Preview health: `nexus-preview` up, HTTP 200.
 
+## 2026-12-11: session interruption cancelled all five lanes; L45 receipt landed at `f5ddc4f7`; orphan cleanup; five lanes redispatched
+
+- **All five dispatched lanes were cancelled** by a session interruption
+  (2026-12-10 → 2026-12-11): L45, L47, L51, L52, L53. Procedure restarted on
+  HEAD `5a46ed34` (remote-matched) with full reconciliation before restart.
+- **Orphan cleanup (orchestrator hygiene, recorded):** the cancelled L51 left
+  three running containers (`nexus-l51-expiry-post`, `nexus-l51-expiry-pre`,
+  `nexus-l51-lockout`, up ~11 h) and three volumes (`nexus-l51-*-state`);
+  removed, zero `nexus-l51-*` remain. The cancelled L52's source launch left
+  two 0-byte runtime logs in the source tree (`src/nexus_debug.log`,
+  `src/nexus_info.log`, 0 B each, no content); deleted, not committed.
+  `nexus-preview` untouched throughout (HTTP 200 verified before and after).
+- **L45 landed at `f5ddc4f7`** (`f5ddc4f784544bcc1c8a5b7d12d97abb83ac98b2`,
+  installed browser replay receipt + 6 evidence files), pushed and
+  remote-verified. The lane completed its receipt before cancellation;
+  integrator verification: credential scan zero hits across receipt + 6
+  text files (PNG noted as binary screenshot, scan limitation applies as at
+  L48), evidence file sizes match the receipt's declared bytes verbatim,
+  boundary exactly the receipt + its evidence dir, honest observation/inference
+  separation, register untouched. Substance: all eight U01–U08 **NOT_RUN**
+  with one exact evidenced blocker — bootstrap admin token expired
+  `2026-12-10T10:44:41Z`, re-issue requires a preview restart (forbidden to
+  that read-only lane); no `admin-auth.json` password path; initialise
+  forbidden. Scoped evidence executed: 29/29 unauthenticated HTTP probes,
+  5/5 fetch-site gate probes (allowlist pinned exactly), full provenance
+  87/87 `.py` + 7/7 served blobs byte-match at `5a46ed34`, browser render of
+  the initialise screen with zero console entries. Receipt §6 records the
+  exact actions full replay requires; §8 non-claims: no U-case qualified,
+  register L03 HOLD unchanged, no H17 closure claim.
+- **Five lanes redispatched (fresh sessions, disjoint write boundaries):**
+  - **L45c** (VALIDATE, `ses_d9d7d356affe0stwdxtUuqi3co`): FULL U01–U08
+    replay — orchestrator explicitly authorizes, local-test scope only:
+    restart/recreate `nexus-preview` (fresh token), one in-memory token use,
+    ONE `/api/admin/initialise` (durable preview-volume change authorized for
+    this lane), then the eight cases via same-origin in-page navigation. No
+    register closure claims. Boundary: new receipt
+    `installed-browser-replay-full-l45c-receipt-20261211.md` + evidence dir;
+    landed L45 receipt untouched.
+  - **L47c** (VALIDATE, `ses_d9d7d356affd7v8NIdxsA6gg3c`): complete the
+    cancelled L47 — assess its 7 evidence files, verify cleanup claim,
+    re-run only missing probes (isolated `nexus-l47c-*`, port 18769, existing
+    qualified image only, no rebuild), write the H14 receipt + D02 probe
+    disposition. Boundary: receipt + existing evidence dir (append-only).
+  - **L51r** (VALIDATE, `ses_d9d7d3568ffeCKUM8XafJoYEzy`): rerun the two L46
+    NOT_RUN cases fresh — 5-failure lockout + genuine ~900s expiry, isolated
+    `nexus-l51r-*`, ports 18767/18770, existing image only.
+  - **L52c** (VALIDATE, `ses_d9d7d3565ffePKSkUQZdP6OL1O`): complete the H01
+    non-Docker journey receipt from the 9 existing evidence files + finish
+    missing steps; isolated `nexus-l52c-state`, port 18768; no source-tree
+    residue; Windows-approximation caveat mandatory.
+  - **L53r** (EXPLORE, `ses_d9d7d3564ffePrn4xlyrlGklAu`): mirror-parity audit
+    (`src/nexus` vs `nexus/` tracked files) + register/status consistency
+    cross-check + landing-commit verification; one memo, read-only otherwise.
+- **Lane count: 5 of 5.** The Q01 execution lane stays preflighted behind
+  L45c/L47c outcomes; the blocker-report reframe stays sequenced behind the
+  same results (condition-(b) premise still failing while lanes run), using
+  L49 memo §4 wording.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
