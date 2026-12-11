@@ -1,0 +1,42 @@
+L55 pin and worktree isolation record (2026-12-11)
+====================================================
+
+Run pin (main tree HEAD at dispatch):
+  git rev-parse HEAD -> 4fa73187f2ac07b98755a0b72746fc481b41be61
+  Branch: feature/web-control-centre-v01
+  Matches the dispatched expectation (L47c landing 4fa73187...).
+
+Scratch worktree (isolation from concurrent L54 uncommitted edits in the
+main working tree — src/nexus/, nexus/, tests/):
+  Command: git worktree add --detach H:\nexus-q01-l55-wt 4fa73187f2ac07b98755a0b72746fc481b41be61
+  Result: detached HEAD; checkout of 4952 files completed.
+  git -C H:\nexus-q01-l55-wt rev-parse HEAD -> 4fa73187f2ac07b98755a0b72746fc481b41be61
+  All suite runs executed with cwd = H:\nexus-q01-l55-wt. The suite imported
+  from the worktree's src/nexus only (safe_pytest.py:170 assertion plus the
+  ImportCheck collection hook); run stdout warning paths observed as
+  H:\nexus-q01-l55-wt\src\nexus\... confirming packaged-source isolation.
+
+Worktree state at run time:
+  Clean at the pin except one untracked campaign plugin copied read-only,
+  mirroring the L44 precedent (fullsuite-replay-post-l43-receipt-20261210.md
+  §1: "clean except untracked campaign plugin zt_real_loguru.py"):
+    H:\nexus-q01-l55-wt\zt_real_loguru.py
+    SHA-256 (observed, lowercase): c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934
+    Source: H:\nexus-fullsuite-wt\zt_real_loguru.py (read-only copy; source
+    hash recomputed and identical: c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934)
+  LOGR_FACTS provisioned per run via scripts/management_replay_preformat_provision.py::provision_logr_facts():
+    C:\Users\giaco\AppData\Local\Temp\nexus-logr-facts-6dk5xu_m\logr-facts.json (fresh temp path, not a secret)
+
+Main working tree status BEFORE lane writes (verbatim at capture):
+   M docs/web-control-centre/CURRENT-STATUS.md
+   M docs/web-control-centre/remaining-slice-ledger-20261209.md
+  ?? docs/web-control-centre/evidence/container-lifecycle-followup-l51r-20261211/
+  ?? docs/web-control-centre/evidence/native-journey-h01-l52-20261210/
+  ?? docs/web-control-centre/evidence/native-journey-h01-l52c-20261211/
+  (Concurrent-lane state at capture; no src/ or tests/ modifications were
+  present at that moment. L54 isolation was enforced structurally via the
+  detached worktree regardless of observed state.)
+
+Interpreter / environment (observed at run time):
+  J:\GitHub\nexus\.venv\Scripts\python.exe — Python 3.12.10, pytest 9.2.0
+  PYTHONIOENCODING=utf-8 set for all harness invocations.

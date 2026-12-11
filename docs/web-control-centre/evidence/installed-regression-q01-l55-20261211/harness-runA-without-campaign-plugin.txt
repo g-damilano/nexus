@@ -1,0 +1,79 @@
+﻿python.exe : J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:32
++ ... NG='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+
+=================================== ERRORS ====================================
+____________ ERROR collecting tests/test_independent_preformat.py _____________
+ImportError while importing test module 'H:\nexus-q01-l55-wt\tests\test_independent_preformat.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-q01-l55-wt\tests\test_independent_preformat.py:7: in <module>
+    from nexus.observability.runtime_logs import RuntimeLogSource
+H:\nexus-q01-l55-wt\src\nexus\observability\runtime_logs.py:13: in <module>
+    from loguru._datetime import datetime as LoguruDatetime
+E   ModuleNotFoundError: No module named 'loguru._datetime'; 'loguru' is not a package
+_______________ ERROR collecting tests/test_runtime_log_api.py ________________
+ImportError while importing test module 'H:\nexus-q01-l55-wt\tests\test_runtime_log_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-q01-l55-wt\tests\test_runtime_log_api.py:13: in <module>
+    from nexus.observability.runtime_logs import RuntimeLogSource
+H:\nexus-q01-l55-wt\src\nexus\observability\runtime_logs.py:13: in <module>
+    from loguru._datetime import datetime as LoguruDatetime
+E   ModuleNotFoundError: No module named 'loguru._datetime'; 'loguru' is not a package
+______________ ERROR collecting tests/test_runtime_log_export.py ______________
+ImportError while importing test module 'H:\nexus-q01-l55-wt\tests\test_runtime_log_export.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-q01-l55-wt\tests\test_runtime_log_export.py:8: in <module>
+    from nexus.observability.runtime_logs import RuntimeLogSource
+H:\nexus-q01-l55-wt\src\nexus\observability\runtime_logs.py:13: in <module>
+    from loguru._datetime import datetime as LoguruDatetime
+E   ModuleNotFoundError: No module named 'loguru._datetime'; 'loguru' is not a package
+______________ ERROR collecting tests/test_runtime_log_owner.py _______________
+ImportError while importing test module 'H:\nexus-q01-l55-wt\tests\test_runtime_log_owner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-q01-l55-wt\tests\test_runtime_log_owner.py:11: in <module>
+    from nexus.observability.runtime_logs import RuntimeLogSource
+H:\nexus-q01-l55-wt\src\nexus\observability\runtime_logs.py:13: in <module>
+    from loguru._datetime import datetime as LoguruDatetime
+E   ModuleNotFoundError: No module named 'loguru._datetime'; 'loguru' is not a package
+____________ ERROR collecting tests/test_runtime_log_prefilter.py _____________
+ImportError while importing test module 'H:\nexus-q01-l55-wt\tests\test_runtime_log_prefilter.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-q01-l55-wt\tests\test_runtime_log_prefilter.py:9: in <module>
+    from nexus.observability import runtime_logs as module
+H:\nexus-q01-l55-wt\src\nexus\observability\runtime_logs.py:13: in <module>
+    from loguru._datetime import datetime as LoguruDatetime
+E   ModuleNotFoundError: No module named 'loguru._datetime'; 'loguru' is not a package
+______________ ERROR collecting tests/test_runtime_log_source.py ______________
+ImportError while importing test module 'H:\nexus-q01-l55-wt\tests\test_runtime_log_source.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+H:\nexus-q01-l55-wt\tests\test_runtime_log_source.py:8: in <module>
+    from loguru._handler import Message
+E   ModuleNotFoundError: No module named 'loguru._handler'; 'loguru' is not a package
+=========================== short test summary info ===========================
+ERROR H:\nexus-q01-l55-wt\tests\test_independent_preformat.py
+ERROR H:\nexus-q01-l55-wt\tests\test_runtime_log_api.py
+ERROR H:\nexus-q01-l55-wt\tests\test_runtime_log_export.py
+ERROR H:\nexus-q01-l55-wt\tests\test_runtime_log_owner.py
+ERROR H:\nexus-q01-l55-wt\tests\test_runtime_log_prefilter.py
+ERROR H:\nexus-q01-l55-wt\tests\test_runtime_log_source.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!
+4 deselected, 6 errors in 5.31s
+Offline guard blocked events: []
