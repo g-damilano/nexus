@@ -1,0 +1,200 @@
+Pins and custody record — lane L118 (VALIDATE), independent review of the ND-04
+no-login-contract receipt (landing 3f4c643b). Date 2026-12-11.
+Branch feature/web-control-centre-v01. Read-only audit; no commits.
+
+== HEAD pin (review start) ==
+git log -1 --format="%H %ci %s"
+96961442437ac36ffc73e023b51622e560a3a3ec 2026-12-11 14:42:36 +0100 docs(L115): review of L75 topology-oracle receipt 56c80890 - ...
+git branch --show-current -> feature/web-control-centre-v01
+
+Branch advanced DURING review (concurrent orchestrator landings; this lane committed
+nothing): 96961442 -> fd08cfd4b00d46a4cb173a1bea129dc6a5ee9f82 (5 commits: L113/L114
+receipts, status fold 47dc4558 — which lists the L64 ND-04 dispatch — L116, L119).
+Re-verified at fd08cfd4: git diff --stat 3f4c643b..HEAD -- (receipt + evidence dir) EMPTY;
+git log 3f4c643b..HEAD -- (same paths) EMPTY; module path log EMPTY. All custody
+conclusions hold at the final observed HEAD.
+Final observed HEAD at boundary confirmation: 26bf149d9531b254001e1762575c952cec25fe64
+(orchestrator status fold, CURRENT-STATUS.md +48 only). Re-verified at 26bf149d:
+git diff --stat 3f4c643b..26bf149d -- (receipt + evidence dir + module) EMPTY.
+
+== Review target / landing ==
+Landing commit: 3f4c643b81313735b494f647c27db13ede875c9f (2026-12-11 07:26:04 +0100)
+git show --stat 3f4c643b -> exactly 10 files, 2013 insertions(+), 0 deletions:
+  docs/web-control-centre/nd04-no-login-contract-l64-receipt-20261211.md (111 lines)
+  docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/ (7 files)
+  scripts/management_no_login_posture.py (372 lines, new)
+  tests/test_management_no_login_posture.py (478 lines, new)
+No protected file (server.py, index.html, register, CURRENT-STATUS, ledger,
+resolver, lifecycle/topology modules) in the commit scope.
+
+git merge-base --is-ancestor 3f4c643b HEAD -> exit 0 (landing is ancestor of HEAD)
+git merge-base --is-ancestor 147923668f9ca32c94112780d7dec3f6349b0c1b 3f4c643b -> exit 0
+Both dispatch pins exist as commit objects:
+  838163b8acb202c1c3b419b25ae88315a0ee015c (original dispatch expectation)
+  147923668f9ca32c94112780d7dec3f6349b0c1b (re-pin)
+git diff --stat 838163b8..147923668 -- scripts/management_deployment_preflight.py scripts/management_local_journey.py -> EMPTY
+(resolver + ND-04 fixture seam unmodified between the receipt's two pins: claim verified)
+
+== Post-landing lineage (preserved; not drift weakening the receipt) ==
+cd02c16df08e238c8cac2e71365d20a8b77c8982 (2026-12-11 09:09:44 +0100, lane L74):
+  +44 lines to tests/test_management_no_login_posture.py (section 8 "L70 oracle pin";
+  42 -> 45 test functions). Module NOT touched by this commit.
+git log --oneline 3f4c643b..HEAD -- scripts/management_no_login_posture.py -> EMPTY
+  (module byte-unmodified since landing; corroborates L74's module-unmodified-l74.txt)
+git log --oneline 3f4c643b..HEAD -- tests/test_management_local_journey.py -> EMPTY
+  (ND-04 fixture suite unchanged; 30 test functions at HEAD)
+git log --oneline 3f4c643b..HEAD -- docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json -> EMPTY
+  (register untouched since landing)
+
+== Byte-identity landing -> HEAD (receipt + evidence dir) ==
+git diff --stat 3f4c643b..HEAD -- docs/web-control-centre/nd04-no-login-contract-l64-receipt-20261211.md docs/web-control-centre/evidence/nd04-no-login-contract-l64-20261211/ -> EMPTY
+git log --oneline 3f4c643b..HEAD -- (same paths) -> EMPTY
+Conclusion: receipt and all 7 cited evidence files are byte-identical landing -> HEAD.
+
+== Authoritative SHA-256 table (Get-FileHash at HEAD; working tree == landing bytes) ==
+  receipt (nd04-no-login-contract-l64-receipt-20261211.md)
+    1628C81E30B981819F905D12176F76266664760A8FF1B26A66400EE46726CDE0
+  evidence/design-notes.md (8576 B)
+    FFA914149A9E4A1ED8C5E20BA6F27F184265678B601E29F1A0E8B62039BD6743
+  evidence/mirror-parity-check.txt (2449 B)
+    3E74734D60AFA8086DFF8DEDFEC3DF96E3CEB9B1AD1A2C135E92310B4DB0BA7D
+  evidence/module.diff.txt (17953 B)
+    6659181102741BDBBCE6F01256A3C8DD4A7708017401A147725B45B07A940939
+  evidence/test-no-login-posture.txt (2466 B)
+    B546FE03999AC3B091A8B6E3D544255AD636F6F933DC6B5841DCFDCCF20DECCE
+  evidence/test-regression-nd01-profiles.txt (2630 B)
+    4D18B3835B7C8478786A523D0514CA3099BFE47353686FBA28F08EB2334AA390
+  evidence/test-regression-nd04-local-journey.txt (2466 B)
+    202B5617AEB76BDCFB698D398CF435D0892EACD891F81C4603936BB518AD928C
+  evidence/test.diff.txt (21412 B)
+    FA3F684B4D0BA9225B246512ADFEA3472B44E835C1F70296C8271E61DE6A3B6D
+
+== Git blob ids ==
+HEAD:docs/web-control-centre/nd04-no-login-contract-l64-receipt-20261211.md
+  -> d99c9dfae9b8550e249e59e98992118ecb584a50
+HEAD evidence blobs (git ls-tree):
+  design-notes.md   9b95d6344c541e7a04a6944ab71998bc56842487
+  mirror-parity-check.txt 587fb44284161d11341c5dd468f19f97345ec091
+  module.diff.txt   55bc5b0c52049bfd315a2f9a1fd5e4b48f547770
+  test-no-login-posture.txt c6cb7eb67d3d2a73f9973ac5e8ac3ffe8819306b
+  test-regression-nd01-profiles.txt 1746d585cc81a06ca4fbaa556b69729d3e2d6a5a
+  test-regression-nd04-local-journey.txt 144289a43751afd920a24f8429e9cd66da27a6db
+  test.diff.txt     acfa390e5772672647cedc12d21713a665429acc
+Landing blobs (git rev-parse 3f4c643b:<path>):
+  scripts/management_no_login_posture.py    bb2d0747f542fe18bb73ae20d09b0eb5d1cc552b
+  tests/test_management_no_login_posture.py 01cb0ce1b09df5a0ada9ad5e7b89f348d1a06e01
+
+== Evidence diff headers tie to landing blobs (custody chain) ==
+module.diff.txt header: "diff --git a/scripts/management_no_login_posture.py ...
+  new file mode 100644 / index 00000000..bb2d0747 / @@ -0,0 +1,372 @@"
+  -> post-image blob bb2d0747 == landing blob bb2d0747f542... VERIFIED
+test.diff.txt header: "index 00000000..01cb0ce1"
+  -> post-image blob 01cb0ce1 == landing blob 01cb0ce1b09d... VERIFIED
+module.diff.txt tail carries "\ No newline at end of file" (module has no trailing
+  newline — consistent with the committed blob).
+
+== Recorded hashes inside mirror-parity-check.txt — verified ==
+  scripts/management_no_login_posture.py recorded:
+    385135D47EF3BAA7F29E1DD35244DB767C2BC56A26DA107FE1F7A19FDDF8B5D7
+    Get-FileHash at HEAD: 385135D47EF3BAA7F29E1DD35244DB767C2BC56A26DA107FE1F7A19FDDF8B5D7
+    -> EXACT MATCH (module byte-identical landing -> HEAD)
+  tests/test_management_no_login_posture.py recorded:
+    6C6E063F27D8D6D6DCEFA81924ADD50F248A5C18E457D6D42E4DB6681275086E
+    Landing blob extracted binary-safe (cmd redirect of `git cat-file blob
+    3f4c643b:tests/test_management_no_login_posture.py` into the approved temp dir,
+    since deleted) and hashed:
+    6C6E063F27D8D6D6DCEFA81924ADD50F248A5C18E457D6D42E4DB6681275086E
+    -> EXACT MATCH (recorded hash == landing-commit blob bytes)
+    (Current working-tree test file differs only by the additive L74 section 8 — expected.)
+  Pre-rename hash 5D01F8F0... noted in mirror-parity-check.txt is historical; the
+    rename story is independently corroborated by the landing blob (both distinct
+    function names present, in the sections the receipt describes).
+
+== Test-population verification (landing blob bytes) ==
+tests/test_management_no_login_posture.py @3f4c643b: 42 `def test_` functions.
+Section ranges and counts (line numbers from the landed file):
+  sec1 precondition matrix      111-219 -> 14
+  sec2 protected server path    220-241 -> 3
+  sec3 negative remote/origin   242-304 -> 8
+  sec4 Simple/Expert binding    305-351 -> 6
+  sec5 combined transition      352-385 -> 4
+  sec6 adversarial sanitization 386-430 -> 4
+  sec7 vocabulary/authority/determinism 431-478 -> 3
+  Total 14+3+8+6+4+4+3 = 42 — matches the receipt's stated split exactly.
+Renamed function present in landing blob:
+  line 134 def test_declared_non_loopback_binding_denied  (precondition section)
+  line 257 def test_non_loopback_binding_denied           (negative section)
+tests/test_management_local_journey.py @HEAD: 30 `def test_` functions (unchanged
+  since landing) — regression claim (30 passed) consistent with current file.
+
+== Evidence test-output contents (read from UTF-16 LE files) ==
+test-no-login-posture.txt: guard line "Packaged imports: <repo>/src/nexus; offline
+  guard active"; 42 dots [100%]; "42 passed in 0.08s"; "Offline guard blocked
+  events: []"; pytest-asyncio fixture-scope deprecation warning present.
+test-regression-nd04-local-journey.txt: guard line; 30 dots; "30 passed in 0.05s";
+  empty blocked events; deprecation warning present.
+test-regression-nd01-profiles.txt: guard line; 77 dots (93%+100% wrap);
+  "77 passed in 0.66s"; empty blocked events; deprecation warning present; echoed
+  command shows a truncated "TEXITCODE" fragment (exit-code capture attempted but
+  value not present in the file — see receipt advisory A-2).
+All three match the receipt's stated counts, guard lines and warning disclosure.
+Exit codes: "exit 0" is not explicitly recorded in any of the three files; a clean
+  "N passed" summary with no failures is pytest's standard exit-0 condition, and
+  L70's independent replay recorded exit 0 explicitly for the new suite.
+
+== Spec/cross-reference verifications ==
+DEPLOYMENT-SPECIFICATION.md line 69: qualified single-owner loopback mode, no
+  routine account selection/password/bootstrap-token, host ownership +
+  loopback/origin/CSRF boundary, unauthorized LAN/remote + cross-origin denial
+  incl. malicious websites, no login-free remote admin — VERBATIM PRESENT.
+Line 70-71 (Simple/Expert paragraph): "An Expert toggle alone grants neither
+  system privileges nor permission for destructive operations" — VERBATIM PRESENT.
+Line 108: ND-01 row incl. "no unintended login removal" — PRESENT.
+Line 111: ND-04 row (loopback page no routine account gate, Simple/Expert guarded,
+  stable launch; G06/G07/G09/G13/G14; negative remote/origin tests; unchanged
+  protected server path) — PRESENT.
+Line 118: "For ND-04/07 compare actual task flows, not only static screenshots" — PRESENT.
+CURRENT-STATUS.md lines 21-22: "Target local no-login is not a current auth switch;
+  launch/migration/auth change/readiness/verified routing remain denied" — PRESENT
+  (text spans lines 21-23 due to fold wrapping).
+nd-compliance-reconciliation-l59-20261211.md: §1 ND-04 row (line 19, PARTIAL),
+  §2 first row (line 32, "Simple/Expert loopback no-login local route ... GAP-WORK
+  (design/test slice runnable; live switch gated)"), §3 item 3 (line 44, "ND-04
+  no-login-mode contract slice (BUILD/EXPLORE) ... without changing live auth")
+  — ALL PRESENT and match the receipt's scope framing.
+deployment-profiles-v1.md line 74: "not consume `target_access` as a runtime auth
+  switch" — PRESENT. Line 86: "Fresh baseline60 PASS/19.69s; after77 PASS/19.56s;
+  native process exit0" — corroborates the receipt's 60-baseline->77-after claim.
+
+== Resolver consumption verification ==
+Identical import line "from scripts.management_deployment_preflight import
+  deployment_profile_contract" at:
+  scripts/management_deployment_lifecycle.py:18
+  scripts/management_bootstrap_journey.py:16
+  scripts/management_no_login_posture.py:39
+Resolver vocabulary in scripts/management_deployment_preflight.py:
+  line 35 pairs ("LOCAL-DOCKER","local"), ("DIRECT-SERVER","direct"), ("DIRECT-SERVER","ssh")
+  line 40 outcome CONTRACT_ONLY; lines 24/65/68 BLOCKED outcomes
+  line 47 target_access="qualified_single_owner_loopback" (local) else authenticated_admin_user
+  line 56 required_gates incl. "local_no_login"
+-> module PAIRS/TRUSTED_LOCAL_PAIR mirror and the read-only consumption claim VERIFIED.
+
+== Mirror-parity claims verification ==
+Test-Path nexus/scripts -> False
+Get-ChildItem nexus -Recurse -Filter "*no_login*" -> 0 matches
+Get-ChildItem src/nexus -Recurse -Filter "*no_login*" -> 0 matches
+No nexus/ counterparts for the four sibling pure seams -> all False
+-> mirror-parity-check.txt claims 1-3 VERIFIED at HEAD.
+
+== Boundary ==
+Writes by this lane (exactly):
+  docs/web-control-centre/independent-review-l118-receipt-20261211.md
+  docs/web-control-centre/evidence/independent-review-l118-20261211/ (this file,
+  findings-l118.md, credential-scan-l118.txt)
+No repository file outside these paths created/modified/deleted; no commits/pushes;
+no docker; no network; no test runs; no worktrees; no contact with the
+nexus-preview container (port 8765). One transient blob-extraction file in the
+approved temp dir (C:\Users\giaco\AppData\Local\Temp\opencode) was created for
+hashing and deleted; the repository was never written outside the boundary.
+Pre-existing untracked artifacts of lanes L113/L114 were observed via git status
+only and not touched.
