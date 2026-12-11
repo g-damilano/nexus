@@ -3853,6 +3853,27 @@ README-only discovery links, not application merges.
   phase continues. New source BUILD awaits contract completeness and owner
   handoff. No filler workers, push, live operations or terminal declaration.
 
+## 2026-12-11: inactive acquisition interface frozen; next bounded BUILD admitted
+
+- [Frozen candidate-only contract](provider-inactive-acquisition-contract-20261211.md)
+  defines explicit trusted sample/release transport, sample-before-full
+  owner/release proof, bounded singleton curated ZIP, disjoint incomplete/
+  ready markers and actual setup→reader consumption. All observations NOT_RUN.
+- Accepted previous source is `57582cfa`; validation integration `8ad79b1c`
+  changes evidence only. Shared source owner released after exact replay.
+  Integrator authorizes proposed contract§8 write boundary for this inactive
+  synthetic outcome, not production activation or distribution policy.
+- Required shared packaged public-data safety gate extraction must preserve
+  existing curator/exporter semantics and tests; no copied divergent validator,
+  scripts import into runtime, parser relaxation or new dependency.
+- Defaults acquire nothing. No HTTP path/transport/hash/proof/eligibility
+  authority; no real downloads/verifier, account write/profile import, runtime
+  activation or rendered UI enabling. Last-good protected state untouched.
+- Seven production ownership/selection/atomicity/membership/rollback/catalogue/
+  eligibility decisions remain UNKNOWN. This contract does not supply them.
+  Same BUILD and independent validation sessions continue the next complete
+  backend outcome; no filler or implied product acceptance/push.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
