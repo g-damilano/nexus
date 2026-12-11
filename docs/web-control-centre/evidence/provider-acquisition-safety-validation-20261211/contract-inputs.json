@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "phase": "CONTRACT_ONLY_AWAIT_EXPLICIT_SOURCE_COMMIT",
+  "fixture_commit": "5e97be21442c0fe20be71030edfbf171b903833b",
+  "production_commit_still": "9f34746036b008ef9d14bde51b9b76ee4c6af585",
+  "production_scripts_dependency_diff_native_exit": 0,
+  "fixture_test": {
+    "path": "tests/test_provider_inactive_acquisition.py",
+    "git_blob": "988bf2ad2f0fd4e59e0648540e45f43c2109a772",
+    "committed_bytes_sha256": "7a1a614676dab9d5162abfc03a799dc404dda29c20d005abbcb1025eabad4ab9",
+    "change": "sample boundary branch adds local exact padded-bytes verifier; equality/redaction/order/typed result preserved",
+    "shared_fixture_helpers_changed": false
+  },
+  "production_input_blobs": {
+    "src/nexus/providers/acquisition.py": "f5aa76bb3e119e733f033cbaf0573c0daf821dcc",
+    "src/nexus/management/provider_setup.py": "82f77215c2fcde29b140131690e32bc968721d22",
+    "src/nexus/management/server.py": "024101d7c1b05f430b08a658e1869470c12f9038"
+  },
+  "sealed_prior_IAC": {
+    "result": "215 passed /1 failed /216 collected /native exit1 /guard[]",
+    "receipt_blob_at_fixture_commit": "3d46a406c9c180c1d0d6e2d15017e9c84e8b7ae5",
+    "existing_five_controls_blob": "58e958b5b061a65eb4fcf40b252918e6a1bc4be7",
+    "edited": false
+  },
+  "controls": [
+    "ASV-B1 remaining close budget",
+    "ASV-B2 expired close boundary",
+    "ASV-B3 unconfirmed close",
+    "ASV-P1 concurrent Continue and exact attempt/control lock",
+    "ASV-A1 actual logout during paused stream",
+    "ASV-A2 actual request-task cancellation",
+    "ASV-F1 mandatory isolated protected roots",
+    "ASV-F2 native linked parent, NOT_RUN if privilege unavailable"
+  ],
+  "provisional_joint_population": {
+    "close_conditions_times_two_consumers": 6,
+    "duplicate_continue_lock": 1,
+    "logout_task_times_two_consumers": 4,
+    "isolated_protected_root_containment": 4,
+    "native_linked_parent": 1,
+    "original_corrected_sample_node": 1,
+    "existing_independent_IAC_controls": 5,
+    "total": 22
+  },
+  "carry_policy": "reuse exact unchanged137/73 acquisition observations; source close change requires caller dependency review and fresh affected controls, not all-IAC credit",
+  "all_planned_control_execution": "NOT_RUN",
+  "inflight_source_inspection": false,
+  "new_source_candidate_review": "NOT_RUN",
+  "test_collection_or_execution": "NOT_RUN",
+  "original_tests_source_or_sealed_evidence_edits": false,
+  "source_commits_push_UI_live_network_real_credentials_Docker_workers_occupancy": "NOT_USED_OR_CHANGED",
+  "new_product_obligations_closed": 0,
+  "cost_time_savings": "UNKNOWN",
+  "publication_readback": "NOT_RUN_INTEGRATOR_OWNED"
+}

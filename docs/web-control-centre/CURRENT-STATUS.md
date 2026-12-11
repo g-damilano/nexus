@@ -3964,6 +3964,24 @@ README-only discovery links, not application merges.
   remains exact. Source acceptance and independent fixture verification pending;
   no source-policy weakening, new harness, push or live operation.
 
+## 2026-12-11: compact acquisition-safety replay contract frozen
+
+- Independent ASV contract at `5e97be21` separates versioned fixture reference
+  correction from pending original-lifetime close source correction.
+  No candidate review or test execution against moving BUILD files.
+- Planned22 cases: six sample/full close-budget/expiry/uncertainty, duplicate
+  Continue/lock, four real logout/task revocation, four isolated-root admission,
+  native linked parent, corrected original node and five sealed held-out anchors.
+  Actual collection/capability must be reported, not assumed.
+- Native linked-parent capability unavailable means NOT_RUN; no permission/
+  environment workaround or mocked substitution as native proof. Mandatory
+  packaged root binding is inspected, never written as a test target.
+- BUILD received originaldeadline/nofreshgrace semantics; fixes remain confined
+  to sharedclose policy mismatch. Remaining IAC resource/header/marker/UI/live
+  scopes are not silently closed by this compact safety cohort.
+- One source repair active, validator gated until exact commit. No all-IAC
+  acceptance, new framework, broad216 repeat, push or live operations.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
