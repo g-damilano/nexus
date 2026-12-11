@@ -1,0 +1,9 @@
+{
+    "pin":  "0eade7520072022c143e9360bd7f9a721356838a",
+    "native_exit":  1,
+    "wall_seconds":  125.51231849999999,
+    "python":  "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "command":  "-B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests",
+    "raw_capture_private":  true,
+    "full_run_count":  1
+}

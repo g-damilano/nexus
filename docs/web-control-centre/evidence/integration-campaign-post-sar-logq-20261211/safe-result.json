@@ -1,0 +1,26 @@
+{
+  "summary": [
+    "7 failed, 4466 passed, 8 skipped, 4 deselected, 7 warnings in 120.36s (0:02:00)"
+  ],
+  "guard_lines": [
+    "Packaged imports: <repo>/src/nexus; offline guard active",
+    "Offline guard blocked events: []",
+    "Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result"
+  ],
+  "failed_nodes": [
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]",
+    "tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed"
+  ],
+  "failed_set_identical_to_both_comparators": true,
+  "new_failed_nodes": [],
+  "disappeared_failed_nodes": [],
+  "error_summary_lines": [],
+  "raw_private_sha256": "de678de8bbc6896bcd5c7dbea15bfdfb9136b0fbb13c3c7b8f27eb1838c51aa6",
+  "normalization": "slashes and exact current checkout absolute prefix only",
+  "raw_capture_published": false
+}

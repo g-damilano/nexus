@@ -4437,6 +4437,27 @@ README-only discovery links, not application merges.
   freeze. No source/test execution or implementation acceptance from this design,
   no push/live operation, register promotion or terminal declaration.
 
+## 2026-12-11: post-SAR/LOG-Q integrated replay — RED, same seven
+
+- Exact dispatch `0eade752`: **7 failed/4466 passed/8 skipped/4 deselected**,
+  120.36s/native exit1/guard[]. Failed-node set exactly equals both `23c6a619`
+  and L99 comparators: zero new/disappeared failures, not a full-suite PASS.
+- Actual population4485/selected4481; increase185 exactly SAR90+LOGQ95,
+  residual0. Equal skip counts are not uncaptured skip-node-set equality.
+  Seven frozen projection/inventory failures remain AMBIGUOUS7/H12; no sealed
+  refresh, source-intent adjudication or Q01/G17 closure inferred.
+- All557 scoped custody paths unchanged; all107 tracked mirror pairs equal
+  path/mode/blob/raw bytes. Supported imports/harness/original real-Loguru plugin
+  retained; private full custody/raw capture stays approved-temp. Public concise
+  evidence scanned15 files: zero credential-pattern matches.
+- One guard preflight, collection check and full run; no retry, correction,
+  source edits or skip/oracle changes. Temp PermissionError cleanup note retained.
+  Concurrent `a20e4193` moves docs only; replay remains bound to its dispatch.
+- Replay ownership released. Next ACR source BUILD still requires independent
+  contract agreement and explicit handoff; no automatic permission from RED
+  regression. No unchanged whole-suite repeat, push/live/installed/human/native
+  acceptance or terminal claim. Viewer STOP remains absolute.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

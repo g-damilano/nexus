@@ -1,0 +1,29 @@
+{
+  "previous_integration_pin": "23c6a619515e21b0a4b6d84ef89ea1d08899b41d",
+  "previous_outcomes": {
+    "collected": 4300,
+    "failed": 7,
+    "passed": 4281,
+    "skipped": 8,
+    "deselected": 4
+  },
+  "L99_pin": "d27acafb0140dbdea6d2d90715acbe872ec34c70",
+  "L99_outcomes": {
+    "collected": 4028,
+    "failed": 7,
+    "passed": 4009,
+    "skipped": 8,
+    "deselected": 4
+  },
+  "frozen_failed_set": [
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]",
+    "tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed"
+  ],
+  "comparators_identical": true,
+  "classification": "AMBIGUOUS7/H12 retained only if fresh failed set matches; no pin/oracle repair"
+}

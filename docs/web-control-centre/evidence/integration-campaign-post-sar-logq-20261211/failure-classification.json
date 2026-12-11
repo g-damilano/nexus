@@ -1,0 +1,15 @@
+{
+  "frames": [
+    "tests/test_management_a02_projection.py:58: AssertionError",
+    "tests/test_management_a02_projection.py:58: AssertionError",
+    "tests/test_management_batch_composition.py:45: AssertionError",
+    "tests/test_management_batch_composition.py:45: AssertionError",
+    "tests/test_management_batch_composition.py:45: AssertionError",
+    "tests/test_management_batch_composition.py:45: AssertionError",
+    "tests/test_management_batch_composition.py:117: AssertionError"
+  ],
+  "new_failed_nodes": [],
+  "classification": "retained AMBIGUOUS7/H12:2 frozen A02 projection assertions;4 frozen batch merged-hash assertions;1 frozen94 inventory assertion",
+  "current_tracked_package_files": 107,
+  "limits": "same node set does not authorize intended-byte acceptance, oracle weakening, sealed proof refresh or product dismissal; full suite RED"
+}

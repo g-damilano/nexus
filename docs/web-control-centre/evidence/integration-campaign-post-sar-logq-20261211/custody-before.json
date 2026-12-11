@@ -1,0 +1,48 @@
+{
+  "pin": "0eade7520072022c143e9360bd7f9a721356838a",
+  "scopes": {
+    "src/": {
+      "paths": 113,
+      "raw_manifest_sha256": "5d2deb25923717cccf10d3d8fd8d0dc42dae0c415d0badf55e6bfa67c8304d10"
+    },
+    "nexus/": {
+      "paths": 107,
+      "raw_manifest_sha256": "ec25128df9f545268d5744232b1debfb2b3e95e3a5e78794eea64a3d36d6e60e"
+    },
+    "tests/": {
+      "paths": 232,
+      "raw_manifest_sha256": "4f1566ca88c31dd973746216bffcb136c1155d70fb206d89a6205603ab98cc58"
+    },
+    "scripts/": {
+      "paths": 94,
+      "raw_manifest_sha256": "fd50d9b86b1bcaff8d36f342f4ad678a2f5f7bc6fc5131517e688c8ea0d5bbfd"
+    },
+    "other": {
+      "paths": 11,
+      "raw_manifest_sha256": "f679508b9b2d9daed92936a15a4a06142d893d3c407d5647995bf7728ea82762"
+    }
+  },
+  "checked_paths": 557,
+  "plugin_sha256": "c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934",
+  "plugin_import_owner": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+  "loguru_import_owner": "J:\\GitHub\\nexus\\.venv\\Lib\\site-packages\\loguru\\__init__.py",
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-asyncio": "1.5.0",
+    "loguru": "0.8.0",
+    "aiohttp": "3.14.5",
+    "cryptography": "51.0.0"
+  },
+  "mirror_population": 107,
+  "new_test_safety": "exact accepted SAR/LQ test blobs unchanged; generated isolated state, in-process handlers and controlled retry/fa\u00e7ade only; no new socket/VPN/process source",
+  "sealed_references": [
+    "docs/web-control-centre/integration-campaign-current-head-20261211.md",
+    "docs/web-control-centre/fullsuite-replay-head-l99-receipt-20261211.md",
+    "docs/web-control-centre/evidence/integration-campaign-current-head-20261211/safe-result.json",
+    "docs/web-control-centre/evidence/fullsuite-replay-head-l99-20261211/failure-names-l99.txt",
+    "docs/web-control-centre/provider-saved-account-reuse-validation-20261211.md",
+    "docs/web-control-centre/runtime-log-query-validation-20261211.md",
+    "docs/web-control-centre/evidence/provider-saved-account-reuse-validation-20261211/hash-manifest.json",
+    "docs/web-control-centre/evidence/runtime-log-query-validation-20261211/hash-manifest.json"
+  ]
+}
