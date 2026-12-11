@@ -1,0 +1,7 @@
+﻿GET /status (no cookie, no origin) -> 200
+GET /health -> 200
+GET /api/status (no cookie, internal API) -> 401
+GET / (shell) -> 200
+POST /status (no origin) -> 403
+HEAD /status -> 200
+GET /status?probe=1 -> 400

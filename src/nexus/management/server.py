@@ -25,6 +25,7 @@ from .profile_library import (
 )
 from .service_control import ControlError, ManagedServiceControl
 from .qualification_fence import ATTESTATION_HEADER, check_operation
+from .status_projection import project_status
 from .diagnostics import ServiceDiagnostics
 from .diagnostic_history import DiagnosticHistoryStore
 from .history_recovery import HistoryRecovery
@@ -289,8 +290,11 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 raise web.HTTPForbidden(text="Cross-origin access is not permitted.")
             if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
                 raise web.HTTPForbidden(text="Cross-site access is not permitted.")
+            # ND-08 (spec Sec. 0.6, lines 79-85): /status is the mandated
+            # login-free sanitized surface; explicit route addition with the
+            # same posture as /health, never a silent surface change.
             public = (
-                request.path in {"/", "/health", "/api/login", "/api/auth"}
+                request.path in {"/", "/health", "/status", "/api/login", "/api/auth"}
                 or request.path.removeprefix("/") in ASSETS
             )
             session = manager.session(request)
@@ -380,6 +384,27 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
 
     async def health(request):
         return web.json_response({"management": "available"})
+
+    async def status(request):
+        """ND-08 login-free sanitized status projection (spec Sec. 0.6).
+
+        Read-only GET served through the nexus.status-projection/1 seam;
+        sanitization is by construction (fixed vocabulary only, no caller
+        input). This surface collects no routing observations, so those
+        components project unavailable evidence and can never be green; the
+        management component reports only this serving process's own observed
+        state, and the overall state stays unknown while evidence is absent.
+        Independent-responder and independent-monitor designs remain deferred
+        (separate deployment authority). Spec-mandated route addition; no
+        state change, no authentication bypass, no private identifiers.
+        """
+        observations = {
+            "management": {"evidence": "observed", "observed_state": "operational"},
+            "routing_ingress": {"evidence": "unavailable"},
+            "routing_egress": {"evidence": "unavailable"},
+            "dns_configured": False,
+        }
+        return web.json_response(project_status(observations))
 
     async def login(request):
         if time.time() < manager.login_blocked_until:
@@ -918,6 +943,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     for name in ASSETS:
         app.router.add_get(f"/{name}", asset)
     app.router.add_get("/health", health)
+    app.router.add_get("/status", status)
     app.router.add_post("/api/login", login)
     app.router.add_post("/api/admin/initialise", initialise_admin)
     app.router.add_get("/api/auth", auth_mode)
