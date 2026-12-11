@@ -2903,6 +2903,47 @@ README-only discovery links, not application merges.
   finalization waits on L94/L97/L98 confirming cited receipts + L99's fresh
   floor + L100's custody pass.
 
+## 2026-12-11: L94 landed at `406b5f89`; L97 landed at `72109a9e`; L101 + L102 dispatched
+
+- **L94 landed at `406b5f89`** — review of the L86 epoch receipt
+  (`1e29bba5`): **SOUND for H14-reframe consumption**. Layers 5–8 divergence
+  confirmable from committed evidence; wheel W1==W2 byte-identical (0/109);
+  all epoch/mtime conversions recomputed exact; R1–R4 carriers rest on
+  checkable observations with mechanisms labeled as attribution (daemon
+  BuildKit version inherits L89's "asserted, method not preserved" qualifier
+  via buildx client v0.39.0). **Fold-only corrections:** C1 — receipt §7/ev-09
+  claims "no manifest lists were produced" but the lane's own logs show
+  `exporting manifest list` + attestation manifests in both builds (factual
+  correction; artifact-shape only, verdict unaffected); C2 — "stronger
+  isolation than L73" is wrong, isolation was *equivalent*. Six advisories
+  (under-claim on identical in-image wheel digests `9f9c48ac…` recorded
+  directly in logs; sampling tension undisclosed; L73 pip-timestamp probes
+  are narrative-recorded). Nothing licenses H14 closure.
+- **L97 landed at `72109a9e`** — review of the L51r lifecycle receipt
+  (`f0f52fa7`): **SOUND**. N1 lockout/recovery arithmetic backed by raw
+  wall-clock evidence (recovery 71.72 s recomputed ✓); N2 expiry arithmetic
+  independently recomputed (expires_at−T0 = 901.524 s, expires_at−T1 =
+  901.306 s exact; 227.3 s pre-expiry margin load-bearing and correct);
+  probe-timing disclosure honest and correctly scoped (late-wait bug costs
+  only the tight-boundary sub-item, which stays NOT_RUN); no H02/N2b
+  coverage claim. **Advisories A-1…A-8 fold-only**, notably A-2 — the
+  receipt's derived "714 s after issuance" is wrong; correct is 674.2 s from
+  T0 / 672.7 s from prepare_state (~40 s off); display number only, PASS
+  conclusions unaffected.
+- **L101 dispatched (VALIDATE):** independent review of the **L85 audit
+  receipt** (`18b7d2da`, the L45c installed-browser replay audit) — nobody
+  has reviewed the audit itself; verifies F-1…F-7 soundness against the L45c
+  evidence, Q3-PARTIAL coherence, fold-only correction fidelity, pin custody.
+  Feeds the blocker report's evidence-quality register row.
+- **L102 dispatched (VALIDATE):** independent verification of the phase-plan
+  stage table (stages 00–09, 34/2/5 derivation) against
+  UX-IMPLEMENTATION-PLAN-v1.md + the register JSON — re-derives each stage's
+  status independently, checks §10/§11 exit criteria and stage 08/09
+  NOT_RUN framing. Feeds the blocker report's §2.2.
+- **Lane count: 5 confirmed** (L98, L99, L100, L101, L102). Blocker reframe
+  landing waits on L98 (L58 origin) + L99 (fresh floor) + L100 (custody) +
+  L101 (L85 audit) + L102 (stage table).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
