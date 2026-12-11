@@ -3777,6 +3777,21 @@ README-only discovery links, not application merges.
   update and installed/human/product acceptance remain unresolved.
   No push, deployment, worker/occupancy or actual credential operation.
 
+## 2026-12-11: inactive acquisition contract frontier returned
+
+- [Acquisition frontier](evidence/terminal-reconciliation-20261211/acquisition-contract-frontier.md)
+  distinguishes complete candidate-only transport/sample/proof/reader outcome
+  from production activation/update. Existing reader/exporter is not acquisition.
+- Before candidate BUILD, freeze independently retrievable sample/release identity
+  and marked disjoint workspace interfaces; sample-from-existing-full-library
+  cannot satisfy sample-before-full download. No unchecked proof flags.
+- Seven production activation/ownership/membership/rollback/eligibility decisions
+  remain UNKNOWN; source primitives do not approve their composition.
+- Candidate validation at `ee762047` remains sole active line; no shared-source
+  acquisition edits during exact replay. Next source scope queued, not falsely
+  declared blocked by PIA/live rights and not started as an unused ZIP helper.
+  No operational action, push or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
