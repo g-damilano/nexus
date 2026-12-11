@@ -3874,6 +3874,24 @@ README-only discovery links, not application merges.
   Same BUILD and independent validation sessions continue the next complete
   backend outcome; no filler or implied product acceptance/push.
 
+## 2026-12-11: independent inactive-acquisition contract frozen
+
+- IAC-01–16 frozen in independent validation receipt at `52b352b3`;
+  all new observations NOT_RUN. No blocking contract contradiction found.
+  No in-flight source inspection or test execution by reviewer.
+- BUILD received full-library-presumption prohibition, retained original
+  proof/draft deadlines and exact attempt reservation, dynamic final holds,
+  mandatory backend disjoint roots and actual reader/data readiness constraints.
+- Shared public_profile applies to each profile; metadata has separate exact
+  schema/text/bounds checks. Stream cancellation/close is not verified cleanup
+  or OS-enforced malicious-adapter isolation. Archive10000 and account128
+  limits remain separate. Post-ready delivery uncertainty cannot become no-write.
+- Carried92 completion evidence only within unchanged dependencies; extraction/
+  asynchronous acquisition callers reopen the affected safety/setup seams.
+  Independent candidate replay gated until exact source commit.
+- One BUILD active, reviewer gated. No new product acceptance, source changes
+  by integrator, push, live operations or fabricated filler lanes.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

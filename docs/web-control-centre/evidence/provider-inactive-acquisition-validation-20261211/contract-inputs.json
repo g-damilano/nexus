@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "phase": "CONTRACT_ONLY",
+  "baseline_commit": "52b352b3be8073b037cb548e1375b59269978d71",
+  "governing_contract": {
+    "path": "docs/web-control-centre/provider-inactive-acquisition-contract-20261211.md",
+    "blob": "2b8426b9b3a3e8bd61c3f6d94679a473f726273a"
+  },
+  "committed_baseline_blobs": {
+    "src/nexus/management/provider_setup.py": "ad5a41c7018ee290861b22d68dd07b92c16737e5",
+    "nexus/management/provider_setup.py": "ad5a41c7018ee290861b22d68dd07b92c16737e5",
+    "src/nexus/management/server.py": "57afe9c9d6b0de24d8034b1f757b48472e91a7e5",
+    "src/nexus/providers/library.py": "5cb06fa7ce27606e67e7719083f914204fc15e7e",
+    "src/nexus/management/accounts.py": "c7b4f1d6ac71e0b6382c3b9409014f6f3eeddd5f",
+    "src/nexus/management/configuration.py": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+    "scripts/curate_provider_library.py": "6dff1dc63ac2ba97e0590f8971e5085d888806be",
+    "scripts/safe_pytest.py": "dbce382ad769fb62eca143facdd841704f7a0452"
+  },
+  "carried_evidence": {
+    "completion_candidate": "57582cfa9be017ab9edce4461d4540cc5d9f54ec",
+    "result": "92 passed / 11.38s / native exit0 / guard[]",
+    "result_blob_at_baseline": "23ef0eca53ec2147e80bffe70583876fe5180315",
+    "immutable_runtime_test_harness_diff_to_baseline": "empty, native exit0",
+    "fresh_acquisition_credit": false,
+    "PAB_account_reader_limits": "carried within exact unchanged closure, not full new review",
+    "sealed_earlier_receipts": "read-only, not modified"
+  },
+  "oracles": [
+    "IAC-01", "IAC-02", "IAC-03", "IAC-04", "IAC-05", "IAC-06",
+    "IAC-07", "IAC-08", "IAC-09", "IAC-10", "IAC-11", "IAC-12",
+    "IAC-13", "IAC-14", "IAC-15", "IAC-16"
+  ],
+  "all_new_oracle_execution": "NOT_RUN",
+  "candidate_inspection": "NOT_RUN_AWAIT_EXPLICIT_EXACT_COMMITTED_CANDIDATE",
+  "inflight_source_inspection": false,
+  "test_collection_or_execution": "NOT_RUN",
+  "blocking_contract_contradiction_found": false,
+  "source_bound_pitfalls": [
+    "old snapshot/descriptor/context assumes already-present full library",
+    "public_profile applies to every profile; metadata needs its own frozen schema/text checks",
+    "retain original absolute300/600 deadlines after proof consumption and all awaits",
+    "same reserved attempt identity, not presence of an inflight slot",
+    "backend-derived protected roots, not arbitrary supplied roots or marker authority",
+    "inactive readiness is not adoption/installation/provenance/live qualification"
+  ],
+  "write_boundary": [
+    "docs/web-control-centre/provider-inactive-acquisition-validation-20261211.md",
+    "docs/web-control-centre/evidence/provider-inactive-acquisition-validation-20261211/"
+  ],
+  "source_commits_push_real_credentials_network_docker_workers_occupancy": "NOT_USED_OR_CHANGED",
+  "new_product_obligations_closed": 0,
+  "publication_readback": "NOT_RUN_INTEGRATOR_OWNED",
+  "cost_time_and_comparative_savings": "UNKNOWN",
+  "custody": "LOCAL_ONLY committed Git input; no fresh remote readback"
+}
