@@ -1,0 +1,21 @@
+cmd: "J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_deployment_transaction.py
+exit=0
+Packaged imports: <repo>/src/nexus; offline guard active
+.......................................................................  [100%]
+71 passed in 0.10s
+Offline guard blocked events: []
+--- baseline re-run: lifecycle fixture suite (frozen 50-test population)
+cmd: safe_pytest tests/test_management_deployment_lifecycle.py
+exit=0
+Packaged imports: <repo>/src/nexus; offline guard active
+50 passed in 0.06s
+Offline guard blocked events: []
+--- adjacent consumer/seam regressions
+exit=0
+Packaged imports: <repo>/src/nexus; offline guard active
+93 passed in 0.09s
+Offline guard blocked events: []
+exit=0
+Packaged imports: <repo>/src/nexus; offline guard active
+87 passed in 0.11s
+Offline guard blocked events: []

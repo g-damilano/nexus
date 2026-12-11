@@ -1,0 +1,21 @@
+# Pins — lane L62 (ND-03 installer-transaction producer)
+
+- Lane-start HEAD pin (per dispatch, expected): f0f52fa77fc86ce221b8e9e597864bc6d6f2fb48
+  (verified by `git rev-parse HEAD` at lane start; branch feature/web-control-centre-v01).
+- HEAD moved during the lane by orchestrator documentation-fold commits only:
+  f0f52fa7 -> 61a952f9 -> 4ff95bae -> 2514237ed7be78c6d604349523d2d74d890316cb
+  (HEAD at receipt capture). `git diff --name-only f0f52fa7 HEAD` touched only
+  docs/receipts and the concurrent L61 file tests/test_management_visual_contract.py;
+  no file this lane depends on changed between the lane-start pin and capture.
+- Frozen custody (unchanged, verified at capture):
+  - scripts/management_deployment_lifecycle.py blob 035a567c3bdd7f58f1bb8966cceee68bbb24ea07
+  - tests/test_management_deployment_lifecycle.py blob 09224f00454c1436901765995310525852ceb295
+- New files (untracked at capture; orchestrator is sole committer):
+  - scripts/management_deployment_transaction.py blob 6c8fea8b5419b219569727adc58010c29a2c619b
+  - tests/test_management_deployment_transaction.py blob b78e9c1de5caa19db5ffb5c6979543596adb4cff
+- Pre-existing concurrent-lane worktree changes observed and left untouched:
+  nexus/management/server.py, src/nexus/management/server.py,
+  scripts/management_topology_preflight.py, tests/test_management_topology_preflight.py,
+  nexus/management/status_projection.py, src/nexus/management/status_projection.py,
+  tests/test_management_no_login_posture.py, tests/test_management_status_route.py,
+  docs/web-control-centre/nd08-status-route-l61-*, evidence dirs from L45c/L57/L60/L61.

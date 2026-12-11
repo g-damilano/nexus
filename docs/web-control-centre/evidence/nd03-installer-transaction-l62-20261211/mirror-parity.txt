@@ -1,0 +1,39 @@
+# Mirror-parity verification — lane L62 (ND-03 installer-transaction producer)
+
+Date: 2026-12-11. HEAD at capture: 2514237ed7be78c6d604349523d2d74d890316cb.
+
+## Files changed by this lane and their mirror counterparts
+
+| Changed file | nexus/ counterpart | src/nexus counterpart |
+|---|---|---|
+| `scripts/management_deployment_transaction.py` (new) | none | none |
+| `tests/test_management_deployment_transaction.py` (new) | none (tests are not mirrored) | none |
+
+The `scripts/` seam layer is deliberately outside both packaged `src/nexus` and
+the historical `nexus/` mirror (see `tests/test_log_access_seam.py` line 458:
+"scripts/ is deliberately outside src/nexus (packaged) and nexus/ (mirror)").
+The frozen lifecycle producer (`scripts/management_deployment_lifecycle.py`)
+and its consumers (`scripts/management_deployment_native_transaction.py`,
+`scripts/management_deployment_preflight.py`) likewise have no nexus/
+counterparts (`git ls-files | grep deployment` confirms). No src/nexus file
+was changed by this lane, so no mirror pair required editing.
+
+## Whole-tree mirror scan (record)
+
+SHA-256 comparison of every `src/nexus` file against its `nexus/` counterpart:
+
+    pairs=97 diffs=0
+
+All 97 packaged/mirror pairs are byte-equal at capture (includes the
+concurrent L61 `status_projection.py` pair present in both trees). This lane
+introduced zero mirror divergence.
+
+## Frozen-contract custody
+
+- `scripts/management_deployment_lifecycle.py` blob: `035a567c3bdd7f58f1bb8966cceee68bbb24ea07`
+  (unchanged; matches the blob frozen in deployment-lifecycle-v1.md).
+- `tests/test_management_deployment_lifecycle.py` blob: `09224f00454c1436901765995310525852ceb295`
+  (unchanged; matches the frozen receipt).
+- New module blobs:
+  - `scripts/management_deployment_transaction.py`: `6c8fea8b5419b219569727adc58010c29a2c619b`
+  - `tests/test_management_deployment_transaction.py`: `b78e9c1de5caa19db5ffb5c6979543596adb4cff`
