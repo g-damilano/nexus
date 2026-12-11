@@ -2971,6 +2971,34 @@ README-only discovery links, not application merges.
   framing, hygiene + byte-identity. Feeds the evidence-quality register row.
 - **Lane count: 5 confirmed** (L99, L100, L101, L102, L103).
 
+## 2026-12-11: L100 landed at `107b69e0`; L104 dispatched
+
+- **L100 landed at `107b69e0`** — register custody audit: **SOUND overall**.
+  Full custody pass: **41/41 link resolution, zero dangling references** (12
+  execution_record keys defined; every evidence/receipt path resolves at
+  HEAD; content probes confirm status↔evidence consistency). Independent
+  recount from raw JSON: **34 PASS_SCOPED / 2 HOLD {D02, L03} / 5 NOT_RUN
+  {H01, H02, Q01, Q02, Q03} / 41** — exact match. Currentness block intact
+  (A09-CURRENTNESS-20261203; reviewed-through `805d1bae` valid ancestor;
+  rule text at line 8; case_disposition vocabulary respected). All 21 cited
+  40-hex hashes valid — the 8 non-ancestors are legitimately reachable
+  (README-only main publication indexes `3b2ee3ac/73d28293/dcd88dcb/
+  f6288a33/d30603d3`, stage05/07 candidate checkpoints, `24f271ea` which
+  the register itself discloses). Register untouched (`git diff --exit-code`
+  = 0, blob `6b812c13…` identical). Hygiene clean. **5 fold-only advisories
+  A-1…A-5:** D01/D03/D04 dual record fields (producer-final "HOLD pending"
+  vs integrated PASS_SCOPED — only D02 has a reconciling current_disposition);
+  stale `hold` per_case entries for D01/D03/D04 (resolved by the register's
+  own recency rule); UX-00-01-LOCAL HOLD closure is S01/S02-scoped; E04's
+  open A02 requalification consistent with usability_followup; several
+  receipts lack literal case-ID strings (traceability by cohort/scope).
+- **L104 dispatched (VALIDATE):** independent review of the **L57 favicon
+  401-resolution receipt** (`838163b8`) — backs L96's nit B (the L48→L57
+  attribution correction) and L92's "v2 excludes later 838163b8" staleness
+  flag: claim-backing audit, attribution verification, build-context blob
+  checks (`bc0596c6…`/`d6abeeb3…`), no-closure framing, hygiene.
+- **Lane count: 5 confirmed** (L99, L101, L102, L103, L104).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
