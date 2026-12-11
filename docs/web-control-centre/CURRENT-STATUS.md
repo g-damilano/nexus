@@ -4001,6 +4001,24 @@ README-only discovery links, not application merges.
   from producer160. No all-IAC, UI/installed/live/update/namespace/downgrade
   or product acceptance. No push or operational state change.
 
+## 2026-12-11: sanitized-status source boundary recovered
+
+- [Status boundary](evidence/terminal-reconciliation-20261211/status-source-boundary.md)
+  identifies actual passive canonical records but no safe side-effect-free
+  public accessor. Existing authenticated snapshot may prune/persist/invalidate;
+  do not wire it unchanged into login-free `/status`.
+- Canonical defensive read-only currentness view is missing implementation,
+  not a blanket host-acceptance HOLD. It must reuse validation semantics,
+  preserve authenticated effects, avoid disk/probe/control work and remain
+  unknown when exact attribution cannot be established without effects.
+- Six public contract questions remain: component attribution, multi-service
+  aggregation, request/outage vocabulary, unknown DNS, incident privacy, and
+  pure exact saved-intent input. No latest/any-success green or chronology
+  disclosure inferred. Observation time is not persistence/request time.
+- Source work queued behind exact acquisition safety replay; no simultaneous
+  server/diagnostics mutations or new responder/control plane. One validator
+  active; no filler actors, live operations, push or terminal claim.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
