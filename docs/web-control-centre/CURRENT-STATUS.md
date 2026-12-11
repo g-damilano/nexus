@@ -4323,6 +4323,24 @@ README-only discovery links, not application merges.
 - Original contract and architecture addendum retained with their differing
   historical decisions. No source/tests/execution/acceptance/push/live change.
 
+## 2026-12-11: adoption proposal deferred after delivery-value review
+
+- [Independent review](provider-candidate-adoption-review-20261211.md) recommends
+  DEFER Addendum A; integrator accepts. Atomic selection is coherent, but broad
+  v2 refusal closure disables account continuation/control construction/recovery
+  for a read-only data island. No BUILD/assessment helper authorized.
+- Retain inactive candidates and existing supported state. Future complete offline
+  transition needs truthful predecessor/B/catalogue identity, usable coherent
+  consumers, separate exact-release binding continuation and supported recreation.
+  Runtime construction is distinct from live-operation authority; no blanket
+  external-authority HOLD or all-blocked conclusion.
+- Nearest selected functional frontier: protected time-filtered runtime-log
+  read/export actual consumer. Existing log-query-boundary permits this backend
+  source direction after explicit additive API contract; viewer safety STOP
+  remains untouched. Contract-only BUILD lane active; source unchanged.
+- No test run or compatibility/product acceptance from architecture review;
+  no source/storage changes, push, live operation or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
