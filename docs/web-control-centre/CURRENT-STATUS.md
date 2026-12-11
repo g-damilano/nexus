@@ -3618,6 +3618,50 @@ README-only discovery links, not application merges.
   recovery and two source BUILDs. Independent binding validator is gated
   pending candidate commit. Shortfall is explicit, not fabricated work.
 
+## 2026-12-11: durable account-binding candidate integrated, validation pending
+
+- BUILD adds optional provider/version/manifest identity to canonical encrypted
+  endpoint records, strict validation, atomic cross-provider collision refusal,
+  detached projection and old-caller binding preservation. No parallel store,
+  provider namespace, library provenance proof or runtime activation.
+- Producer fresh baseline 70 passed; final 102-case scoped replay passed,
+  guard events empty. Accounts/mirror/test hashes match recorded final values;
+  source mirrors byte-equal. Four credential-pattern matches are identifier
+  expressions (decrypt helper in mirrors; kwargs helper calls in tests), not
+  literals. Receipt/evidence scan has no matches.
+- Crucial attribution limit: final producer replay used unchanged-during-run
+  concurrent advanced-settings configuration/server dependency bytes, not the
+  pristine input commit. This is not fresh exact-HEAD independent acceptance.
+  Independent validator resumes candidate review at the integrated pin;
+  replay must use a committed dependency composition, not mixed dirty files.
+- Settings durable completion and verified provider-to-endpoint mapping remain
+  undelivered; existing setup completion still reports durable accounts false.
+  Old application versions reject new optional metadata; downgrade/migration
+  is not qualified. No register/gate changes, remote publication or live action.
+
+## 2026-12-11: advanced-pool candidate joins committed validation composition
+
+- Advanced BUILD supplies protected GET/PUT `/api/advanced/pool-settings`,
+  canonical whole-document CAS, shared-region impact and desired-only writes.
+  Existing explicit regional main/rotation fields only; inherited/default-only
+  writes refused to avoid choosing a new materialization policy.
+- Producer reports unchanged configuration cohort 56 passed, initial
+  42+56=98 passed and final affected 43 passed, guard events empty.
+  Initial baseline shell exit1 from stderr/warning adapter is retained;
+  unchanged56 subsequently passed in confirmed-exit0 composition.
+- Integrator scanned ten advanced files: zero credential-pattern matches;
+  source pairs byte-equal. Final configuration SHA differs from binding
+  producer's earlier dependency hash, so binding independent replay must use
+  the final jointly committed composition, not inherit its producer result.
+- Both source/test/receipt sets integrated together as candidates pending
+  independent validation. No rendered editor, default-only write permission,
+  operational provider setup or current full regression acceptance claimed.
+  No push or live operation; register unchanged.
+- Full staged whitespace check returned exit2 on captured pytest warning
+  wrapping/trailing spaces in three raw advanced-settings transcripts.
+  Source checks passed. Captures are preserved verbatim; no test/oracle or
+  log content is changed to manufacture a clean all-file whitespace claim.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

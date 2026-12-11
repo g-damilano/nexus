@@ -701,6 +701,18 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         return web.json_response(manager.store.management_snapshot()
             if identity_protocol(request) else manager.store.snapshot())
 
+    async def advanced_pool_settings(request):
+        if request.method == "GET":
+            return web.json_response(manager.store.advanced_pool_snapshot())
+        body = await _json(request, strict_constants=True)
+        if (not {"expected_revision", "region"} <= set(body)
+                or set(body) - {"expected_revision", "region", "main", "rotation_interval"}):
+            raise ValueError
+        async with manager.control.lock:
+            result = manager.store.edit_advanced_pool_settings(**body)
+        # Saving is desired-only; no store-local rollback capability on HTTP.
+        return web.json_response(result["snapshot"])
+
     def account_metadata(snapshot):
         # Explicit projection: trusted credential loading is never an HTTP API.
         return {
@@ -954,6 +966,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_post("/api/profiles", upload_profile)
     app.router.add_post("/api/profiles/batch", upload_profile_batch)
     app.router.add_get("/api/configuration", configuration)
+    app.router.add_get("/api/advanced/pool-settings", advanced_pool_settings)
+    app.router.add_put("/api/advanced/pool-settings", advanced_pool_settings)
     app.router.add_get("/api/accounts", accounts)
     app.router.add_put("/api/accounts", save_accounts)
     app.router.add_get("/api/provider-setup", provider_setup)

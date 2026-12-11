@@ -1,0 +1,69 @@
+python.exe : <supported-venv>\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:1
++ & '<supported-python>' -B -P scripts/safe_pytes ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <supported-python>
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pyproject.toml
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 43 items
+
+<repo>\tests\test_management_advanced_pool_settings.py::test_allowlisted_projection_shows_shared_scope_and_canonical_defaults PASSED [  2%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_edit_preserves_credentials_unknowns_membership_applied_and_untouched_regions PASSED [  4%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_wildcard_change_only_revises_fallback_services_including_empty_selection PASSED [  6%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[0] PASSED [  9%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[-1] PASSED [ 11%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[0.25] PASSED [ 13%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_numeric_region_main_stays_numeric_and_rotation_expands_equivalently PASSED [ 16%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_noop_preserves_exact_bytes_revision_and_prior_rollback PASSED [ 18%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes0] PASSED [ 20%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes1] PASSED [ 23%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes2] PASSED [ 25%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes3] PASSED [ 27%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes4] PASSED [ 30%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes5] PASSED [ 32%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes6] PASSED [ 34%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes7] PASSED [ 37%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes8] PASSED [ 39%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes9] PASSED [ 41%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes10] PASSED [ 44%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes11] PASSED [ 46%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles0] PASSED [ 48%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles1] PASSED [ 51%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles2] PASSED [ 53%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles3] PASSED [ 55%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles4] PASSED [ 58%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles5] PASSED [ 60%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles6] PASSED [ 62%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles7] PASSED [ 65%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles8] PASSED [ 67%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data0] PASSED [ 69%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data1] PASSED [ 72%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data2] PASSED [ 74%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_whole_document_cas_and_atomic_failure_preserve_bytes PASSED [ 76%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_final_cas_recheck_prevents_external_clobber PASSED [ 79%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_success_projection_is_committed_candidate_not_later_external_writer PASSED [ 81%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_real_parser_save_reload_cas_no_runtime_actions_or_rollback_leak PASSED [ 83%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers0-401-GET] PASSED [ 86%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers0-401-PUT] PASSED [ 88%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers1-403-GET] PASSED [ 90%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers1-403-PUT] PASSED [ 93%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers2-403-GET] PASSED [ 95%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers2-403-PUT] PASSED [ 97%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_csrf_required_and_request_fields_strict PASSED [100%]
+
+============================= 43 passed in 0.90s ==============================
+Offline guard blocked events: []

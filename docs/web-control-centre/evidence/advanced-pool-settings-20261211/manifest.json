@@ -1,0 +1,116 @@
+{
+  "base": "c8b3a5494d83ea55d5ad001337d8d44eee5be29e",
+  "head_at_capture": "ea8e1047e311d6b5490a552569c5638c5faebfc1",
+  "files": [
+    {
+      "path": "src/nexus/management/configuration.py",
+      "sha256": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+      "base_sha256": "cbc762af46bc574e64fcb6b3789b85225738e739daa7fd0e4936949b7cb528e2",
+      "lf_normalized_matches_base": false
+    },
+    {
+      "path": "nexus/management/configuration.py",
+      "sha256": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+      "base_sha256": "cbc762af46bc574e64fcb6b3789b85225738e739daa7fd0e4936949b7cb528e2",
+      "lf_normalized_matches_base": false
+    },
+    {
+      "path": "src/nexus/management/server.py",
+      "sha256": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+      "base_sha256": "2741861d89f9879084dacb2ad1c8962d395da9a43b488c68fefabf3d1361e5fa",
+      "lf_normalized_matches_base": false
+    },
+    {
+      "path": "nexus/management/server.py",
+      "sha256": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+      "base_sha256": "2741861d89f9879084dacb2ad1c8962d395da9a43b488c68fefabf3d1361e5fa",
+      "lf_normalized_matches_base": false
+    },
+    {
+      "path": "tests/test_management_advanced_pool_settings.py",
+      "sha256": "c92ef713ab8d70442c2f2d0fd9bb941dfd0855e5f0eb506ed3047e3ffb918d70",
+      "base_sha256": null,
+      "lf_normalized_matches_base": null
+    },
+    {
+      "path": "tests/test_management_configuration.py",
+      "sha256": "7d036384c8fc00d7f4e5d33045ad65490b18a417757c2ba8dae95ad87a5db96c",
+      "base_sha256": "02202a0a3b7a90df4b30baaf48b5d2cf562ce05753e6ccc6d67de2cf039fff30",
+      "lf_normalized_matches_base": true
+    },
+    {
+      "path": "tests/test_management_configuration_review.py",
+      "sha256": "ff2663903abd1c4a319433611882b45d75cbea56ce3f9bcc34fa6393976b8505",
+      "base_sha256": "38304ffd9a65dc70e5f82ab7ea1e3e4ab9e00b5ca38891f590d65c1e9adc88d3",
+      "lf_normalized_matches_base": true
+    },
+    {
+      "path": "tests/test_management_service_control_http.py",
+      "sha256": "1a1ef6e2bb142f84224f6c3b793e14daa2572cda001ac79297f95f922576ac8b",
+      "base_sha256": "5ba4dce931363a6e8fc336382b16687d579557dd5bd347efabbe5b2f5bc62ed7",
+      "lf_normalized_matches_base": true
+    },
+    {
+      "path": "scripts/safe_pytest.py",
+      "sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+      "base_sha256": "db75b716cb4a2d4b3c5e14c1fee8edacd2b3653806f3d936dbe430a3cb2613c4",
+      "lf_normalized_matches_base": true
+    },
+    {
+      "path": "src/nexus/runtime_config.py",
+      "sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+      "base_sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "lf_normalized_matches_base": true
+    },
+    {
+      "path": "src/nexus/config.py",
+      "sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+      "base_sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "lf_normalized_matches_base": true
+    },
+    {
+      "path": "src/nexus/management/qualification_fence.py",
+      "sha256": "4ad79d778d16c3a0ffe1eb3372b747f5ae5e3ad4ae4ddb60842050f4947ab3c5",
+      "base_sha256": "4ad79d778d16c3a0ffe1eb3372b747f5ae5e3ad4ae4ddb60842050f4947ab3c5",
+      "lf_normalized_matches_base": true
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c",
+      "base_sha256": "f31317e6278e4f2ced1d50dd966e7e07c088cf55732d37cd9896ec662910de85",
+      "lf_normalized_matches_base": true
+    }
+  ],
+  "mirrors": {
+    "configuration.py": true,
+    "server.py": true
+  },
+  "runs": [
+    {
+      "log": "baseline.txt",
+      "collected": 56,
+      "passed": 56,
+      "pytest_exit": null,
+      "shell_exit": 1,
+      "blocked_events": [],
+      "log_sha256": "b900da63c983e61b7811c7b24a049e76a2d4c15c1a2bdeed930e0afffb3cbd83"
+    },
+    {
+      "log": "after-initial.txt",
+      "collected": 98,
+      "passed": 98,
+      "shell_exit": 0,
+      "blocked_events": [],
+      "log_sha256": "555d1475d802620005eafa0ffc10150dc84e580800a2dc71147d348ad135634e"
+    },
+    {
+      "log": "after-final.txt",
+      "collected": 43,
+      "passed": 43,
+      "shell_exit": 0,
+      "blocked_events": [],
+      "log_sha256": "fcfef39c6227d034a07ffa7632650379deadcb06e731ec87bc91f11e8c1a0386"
+    }
+  ],
+  "custody": "LOCAL_ONLY; coordinator publication and independent validation pending"
+}

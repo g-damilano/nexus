@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import stat
 from typing import Any
 
@@ -32,6 +33,22 @@ def _secret(value: Any) -> bool:
     return (
         isinstance(value, str) and 0 < len(value) <= 1024
         and not any(char in value for char in "\r\n\0")
+    )
+
+
+def _provider_binding(value: Any) -> bool:
+    return (
+        isinstance(value, dict)
+        and set(value) == {"provider_id", "library_version", "manifest_sha256"}
+        and all(
+            isinstance(value[field], str) and len(value[field]) <= limit
+            and re.fullmatch(pattern, value[field]) is not None
+            for field, pattern, limit in (
+                ("provider_id", r"[a-z][a-z0-9-]{0,39}", 40),
+                ("library_version", r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[1-9][0-9]*", 64),
+                ("manifest_sha256", r"[0-9a-f]{64}", 64),
+            )
+        )
     )
 
 
@@ -99,7 +116,11 @@ class AccountStore:
         seen = set()
         for entry in entries:
             if (
-                set(entry) != {"endpoint", "username_encrypted", "password_encrypted"}
+                set(entry) not in (
+                    {"endpoint", "username_encrypted", "password_encrypted"},
+                    {"endpoint", "username_encrypted", "password_encrypted", "provider_binding"},
+                )
+                or ("provider_binding" in entry and not _provider_binding(entry["provider_binding"]))
                 or not _endpoint(entry.get("endpoint"))
                 or entry["endpoint"] in seen
                 or not all(
@@ -147,7 +168,9 @@ class AccountStore:
                 else "legacy_unmanaged" if state == "legacy_unmanaged" else "unset"
             ),
             "accounts": (
-                [{"endpoint_id": entry["endpoint"], "configured": True}
+                [{"endpoint_id": entry["endpoint"], "configured": True,
+                  **({"provider_binding": dict(entry["provider_binding"])}
+                     if "provider_binding" in entry else {})}
                  for entry in sorted(section["entries"], key=lambda entry: entry["endpoint"])]
                 if state == "managed" else []
             ),
@@ -165,7 +188,13 @@ class AccountStore:
 
     def save(
         self, *, expected_revision: str, endpoint_ids: Any, username: str, password: str,
+        provider_binding: Any = None,
     ) -> dict:
+        """Persist exact endpoints; optional nonsecret library identity is not verification.
+
+        Omitted identity preserves existing bindings. Explicit identity cannot
+        take an endpoint from another provider. No library or runtime is activated.
+        """
         if (
             not isinstance(endpoint_ids, (list, tuple)) or not 1 <= len(endpoint_ids) <= 128
             or not all(_endpoint(endpoint) for endpoint in endpoint_ids)
@@ -174,6 +203,12 @@ class AccountStore:
             raise AccountError("Choose one to 128 unique explicit endpoint IDs.")
         if not _secret(username) or not _secret(password):
             raise AccountError("Enter non-empty account fields of at most 1024 characters without line breaks.")
+        if provider_binding is not None:
+            if not isinstance(provider_binding, dict):
+                raise AccountError("Provider account binding is invalid.")
+            provider_binding = dict(provider_binding)
+            if not _provider_binding(provider_binding):
+                raise AccountError("Provider account binding is invalid.")
 
         def mutation(document: dict, _config: Any) -> None:
             state, section = self._section(document)
@@ -184,12 +219,24 @@ class AccountStore:
                 self._decrypt(section, key)
             entries = list((section or {}).get("entries", []))
             selected = set(endpoint_ids)
+            bindings = {
+                entry["endpoint"]: entry["provider_binding"]
+                for entry in entries if "provider_binding" in entry and entry["endpoint"] in selected
+            }
+            if provider_binding is not None and any(
+                binding["provider_id"] != provider_binding["provider_id"]
+                for binding in bindings.values()
+            ):
+                raise AccountError("Selected endpoint belongs to another provider account.")
             entries = [entry for entry in entries if entry["endpoint"] not in selected]
             try:
                 entries.extend({
                     "endpoint": endpoint,
                     "username_encrypted": encrypt_secret(username, key),
                     "password_encrypted": encrypt_secret(password, key),
+                    **({"provider_binding": dict(provider_binding)}
+                       if provider_binding is not None else
+                       {"provider_binding": dict(bindings[endpoint])} if endpoint in bindings else {}),
                 } for endpoint in endpoint_ids)
             except Exception:
                 raise AccountError("Account encryption failed.") from None

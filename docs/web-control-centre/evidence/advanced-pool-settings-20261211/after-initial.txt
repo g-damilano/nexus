@@ -1,0 +1,124 @@
+python.exe : <supported-venv>\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:1
++ & '<supported-python>' -B -P scripts/safe_pytes ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (J:\GitHub\nexus...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <supported-python>
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pyproject.toml
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 98 items
+
+<repo>\tests\test_management_advanced_pool_settings.py::test_allowlisted_projection_shows_shared_scope_and_canonical_defaults PASSED [  1%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_edit_preserves_credentials_unknowns_membership_applied_and_untouched_regions PASSED [  2%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_wildcard_change_only_revises_fallback_services_including_empty_selection PASSED [  3%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[0] PASSED [  4%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[-1] PASSED [  5%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[0.25] PASSED [  6%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_numeric_region_main_stays_numeric_and_rotation_expands_equivalently PASSED [  7%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_noop_preserves_exact_bytes_revision_and_prior_rollback PASSED [  8%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes0] PASSED [  9%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes1] PASSED [ 10%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes2] PASSED [ 11%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes3] PASSED [ 12%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes4] PASSED [ 13%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes5] PASSED [ 14%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes6] PASSED [ 15%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes7] PASSED [ 16%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes8] PASSED [ 17%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes9] PASSED [ 18%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes10] PASSED [ 19%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes11] PASSED [ 20%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles0] PASSED [ 21%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles1] PASSED [ 22%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles2] PASSED [ 23%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles3] PASSED [ 24%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles4] PASSED [ 25%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles5] PASSED [ 26%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles6] PASSED [ 27%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles7] PASSED [ 28%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles8] PASSED [ 29%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data0] PASSED [ 30%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data1] PASSED [ 31%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data2] PASSED [ 32%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_whole_document_cas_and_atomic_failure_preserve_bytes PASSED [ 33%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_final_cas_recheck_prevents_external_clobber PASSED [ 34%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_real_parser_save_reload_cas_no_runtime_actions_or_rollback_leak PASSED [ 35%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers0-401-GET] PASSED [ 36%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers0-401-PUT] PASSED [ 37%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers1-403-GET] PASSED [ 38%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers1-403-PUT] PASSED [ 39%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers2-403-GET] PASSED [ 40%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers2-403-PUT] PASSED [ 41%]
+<repo>\tests\test_management_advanced_pool_settings.py::test_http_csrf_required_and_request_fields_strict PASSED [ 42%]
+<repo>\tests\test_management_configuration.py::test_empty_state_never_infers_runtime_defaults PASSED [ 43%]
+<repo>\tests\test_management_configuration.py::test_explicit_empty_legacy_mapping_remains_empty[document0] PASSED [ 44%]
+<repo>\tests\test_management_configuration.py::test_explicit_empty_legacy_mapping_remains_empty[document1] PASSED [ 45%]
+<repo>\tests\test_management_configuration.py::test_preserves_unreadable_encrypted_envelopes_unknown_fields_and_advanced_settings PASSED [ 46%]
+<repo>\tests\test_management_configuration.py::test_plain_credentials_never_enter_safe_projection PASSED [ 47%]
+<repo>\tests\test_management_configuration.py::test_edit_preserves_stable_identity_and_recorded_applied_revision PASSED [ 48%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[127.0.0.1-http://127.0.0.1:9010] PASSED [ 50%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[0.0.0.0-http://127.0.0.1:9010] PASSED [ 51%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[::-http://[::1]:9010] PASSED [ 52%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[::1-http://[::1]:9010] PASSED [ 53%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[192.0.2.5-http://192.0.2.5:9010] PASSED [ 54%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[localhost-http://localhost:9010] PASSED [ 55%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[unverified.example-None] PASSED [ 56%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[https://private-user:secret@example.invalid-None] PASSED [ 57%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[None-None] PASSED [ 58%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[1-None] PASSED [ 59%]
+<repo>\tests\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[True-None] PASSED [ 60%]
+<repo>\tests\test_management_configuration.py::test_snapshot_is_a_defensive_projection PASSED [ 61%]
+<repo>\tests\test_management_configuration.py::test_revision_covers_unknown_fields_and_raw_formatting PASSED [ 62%]
+<repo>\tests\test_management_configuration.py::test_stale_edit_does_not_write PASSED [ 63%]
+<repo>\tests\test_management_configuration.py::test_rollback_restores_exact_bytes_and_is_single_use PASSED [ 64%]
+<repo>\tests\test_management_configuration.py::test_rollback_never_clobbers_later_or_external_edit PASSED [ 65%]
+<repo>\tests\test_management_configuration.py::test_latest_mutation_invalidates_older_rollback_token PASSED [ 66%]
+<repo>\tests\test_management_configuration.py::test_two_instances_share_lock_and_only_one_same_revision_writer_wins PASSED [ 67%]
+<repo>\tests\test_management_configuration.py::test_atomic_replace_failure_leaves_original_and_no_temp_file PASSED [ 68%]
+<repo>\tests\test_management_configuration.py::test_content_rechecked_after_temp_write_before_replace PASSED [ 69%]
+<repo>\tests\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[None] PASSED [ 70%]
+<repo>\tests\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[endpoint_ids1] PASSED [ 71%]
+<repo>\tests\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[] PASSED [ 72%]
+<repo>\tests\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[endpoint_ids3] PASSED [ 73%]
+<repo>\tests\test_management_configuration.py::test_invalid_ports_are_safe_errors[True] PASSED [ 74%]
+<repo>\tests\test_management_configuration.py::test_invalid_ports_are_safe_errors[0] PASSED [ 75%]
+<repo>\tests\test_management_configuration.py::test_invalid_ports_are_safe_errors[65536] PASSED [ 76%]
+<repo>\tests\test_management_configuration.py::test_invalid_ports_are_safe_errors[18080.5] PASSED [ 77%]
+<repo>\tests\test_management_configuration.py::test_invalid_ports_are_safe_errors[invalid] PASSED [ 78%]
+<repo>\tests\test_management_configuration.py::test_duplicate_identity_or_port_is_rejected PASSED [ 79%]
+<repo>\tests\test_management_configuration.py::test_public_editor_cannot_patch_arbitrary_host_or_credentials PASSED [ 80%]
+<repo>\tests\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[0.0.0.0] PASSED [ 81%]
+<repo>\tests\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[::] PASSED [ 82%]
+<repo>\tests\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[192.0.2.1] PASSED [ 83%]
+<repo>\tests\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[unknown.example] PASSED [ 84%]
+<repo>\tests\test_management_configuration.py::test_incompatible_redistribution_edit_and_referenced_removal_are_rejected PASSED [ 85%]
+<repo>\tests\test_management_configuration.py::test_port_move_preserves_safe_redistribution_references PASSED [ 86%]
+<repo>\tests\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{"port_map": {}, "port_map": {"18080": "east"}}] PASSED [ 87%]
+<repo>\tests\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{"services": null}] PASSED [ 88%]
+<repo>\tests\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{"port_map": {}, "ports": {}}] PASSED [ 89%]
+<repo>\tests\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{"port_map": {"18080":"east", "018080":"west"}}] PASSED [ 90%]
+<repo>\tests\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{"port_map": {"18080":"east"}, "port_redistribution":{"18080":[18081]}}] PASSED [ 91%]
+<repo>\tests\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[["private-secret"]] PASSED [ 92%]
+<repo>\tests\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[not-json-private-secret] PASSED [ 93%]
+<repo>\tests\test_management_configuration.py::test_missing_file_requires_bootstrap_not_silent_creation PASSED [ 94%]
+<repo>\tests\test_management_configuration_review.py::test_json_rollback_token_types_have_safe_errors_and_preserve_state[token0] PASSED [ 95%]
+<repo>\tests\test_management_configuration_review.py::test_json_rollback_token_types_have_safe_errors_and_preserve_state[token1] PASSED [ 96%]
+<repo>\tests\test_management_configuration_review.py::test_json_rollback_token_types_have_safe_errors_and_preserve_state[token2] PASSED [ 97%]
+<repo>\tests\test_management_configuration_review.py::test_noncanonical_ports_credentials_and_envelopes_survive_edit_and_exact_rollback PASSED [ 98%]
+<repo>\tests\test_management_configuration_review.py::test_failed_rollback_replace_keeps_current_bytes_and_retry_capability PASSED [100%]
+
+============================= 98 passed in 1.38s ==============================
+Offline guard blocked events: []

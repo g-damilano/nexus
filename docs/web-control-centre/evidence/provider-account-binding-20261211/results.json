@@ -1,0 +1,103 @@
+{
+  "scope": "synthetic offline canonical AccountStore binding; producer execution",
+  "custody": "LOCAL_ONLY, uncommitted; integrator owns publication",
+  "input_head": "c8b3a5494d83ea55d5ad001337d8d44eee5be29e",
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10 MSC v.1943 64 bit AMD64",
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-asyncio": "1.5.0",
+    "cryptography": "51.0.0",
+    "aiohttp": "3.14.5"
+  },
+  "command_prefix": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py",
+  "runs": [
+    {
+      "arguments": "--check-guard",
+      "exit": 0,
+      "result": "asyncio internal socketpair allowed; application bind/connect/DNS/process blocked before execution"
+    },
+    {
+      "phase": "baseline",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_management_accounts.py",
+      "passed": 70,
+      "failed": 0,
+      "seconds": 1.54,
+      "exit": 0,
+      "guard_blocked_events": []
+    },
+    {
+      "phase": "first implementation, before final setup seam test",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_management_accounts.py",
+      "passed": 96,
+      "failed": 0,
+      "seconds": 1.33,
+      "exit": 0,
+      "guard_blocked_events": [],
+      "test_identity": "Intermediate test-file hash not captured; superseded by exact final replay. Production hash unchanged."
+    },
+    {
+      "phase": "initial seam replay, before validator-contract fixture strengthening",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_management_accounts.py tests/test_provider_setup.py::test_no_full_setup_before_matching_success_and_no_persistent_credentials tests/test_provider_setup.py::test_changed_inputs_expire_sample_proof",
+      "passed": 102,
+      "failed": 0,
+      "seconds": 2.51,
+      "exit": 0,
+      "guard_blocked_events": [],
+      "population": "97 account cases (70 existing + 27 new), 1 unchanged synthetic setup completion case, 4 unchanged changed-input proof-expiry cases"
+    },
+    {
+      "phase": "final after PAB01-10 contract reconciliation",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_management_accounts.py tests/test_provider_setup.py::test_no_full_setup_before_matching_success_and_no_persistent_credentials tests/test_provider_setup.py::test_changed_inputs_expire_sample_proof",
+      "passed": 102,
+      "failed": 0,
+      "seconds": 1.83,
+      "exit": 0,
+      "guard_blocked_events": [],
+      "population": "same 102-case population; stronger existing tests, no weakened oracles",
+      "before_after_hashes_equal": [
+        "src/nexus/management/configuration.py",
+        "src/nexus/management/server.py",
+        "src/nexus/management/accounts.py",
+        "tests/test_management_accounts.py"
+      ]
+    }
+  ],
+  "warnings": [
+    "Existing pytest-asyncio asyncio_default_fixture_loop_scope unset deprecation",
+    "git diff --check: LF will be replaced by CRLF advisory; no whitespace errors"
+  ],
+  "final_sha256": {
+    "src/nexus/management/accounts.py": "145bc29fabec4c1ea0dcd3abe944202729809bac17801e853c60e072bbaeddc9",
+    "nexus/management/accounts.py": "145bc29fabec4c1ea0dcd3abe944202729809bac17801e853c60e072bbaeddc9",
+    "tests/test_management_accounts.py": "3fe4aab0c4fcaa01bd6d1693f7631efe5c9a1bf5caa1d9cc5bc90119e44e2ec8",
+    "scripts/safe_pytest.py": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "src/nexus/management/configuration.py": "6c46f7f88893860c239a084601e95e351e2cf1b2fb4375ac4a1752a4afd02702",
+    "src/nexus/management/server.py": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+    "src/nexus/runtime_config.py": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+    "src/nexus/utilities/credentials_store.py": "070eaaf0404b87a59162db540e85bfb7e538828fbe5c5c887a9ce671d760c56f",
+    "src/nexus/utilities/secrets.py": "cf521a34a295c336441199c9c4997ee033e2d1557542e14bb78cd78ec40b8737",
+    "src/nexus/management/provider_setup.py": "5fa50fa6808d16e2ef61a55b34f3f0ac2807c874d3644529ec546efeea9c6f1e",
+    "src/nexus/providers/library.py": "d36041c23cfb92f9c2766a2dd873c756b112086c9d5722f2671526c7481caab8",
+    "tests/provider_setup_fixtures.py": "a2cddcbb9f12c2c0ae5bb06c29efa8b1f95aeea62bfb5c919dd6bd9c5be1a1b9",
+    "tests/test_provider_setup.py": "2d83ddd3e4011b3ef5fbcfe15ef56a0f33d220977f304a39e055419c3e966749",
+    "tests/test_management_service_control_http.py": "1a1ef6e2bb142f84224f6c3b793e14daa2572cda001ac79297f95f922576ac8b",
+    "pyproject.toml": "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c"
+  },
+  "baseline_owned_git_blobs": {
+    "src/nexus/management/accounts.py": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+    "nexus/management/accounts.py": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+    "tests/test_management_accounts.py": "6950fc10c8216b9f124cad4a5d66c2ea60cf5dc3"
+  },
+  "root_mirror_raw_byte_equal": true,
+  "prior_seam_test_sha256": "8b51b260784176c6b798506747154748d7a2d0177b505c585b1e116baec61c1b",
+  "concurrent_work": "Other worker configuration.py/server.py changes and advanced-pool/validator receipts appeared during execution; untouched. Both dependency hashes matched explicit before/after final replay. Final replay is against these working-copy dependency identities, not pristine input HEAD.",
+  "independent_review": "Separate read-only validator assigned by integrator; not claimed by producer",
+  "residuals": [
+    "Settings durable completion wiring not implemented; durable_provider_accounts remains false",
+    "Caller-supplied identity is not library membership, provenance or sample proof validation",
+    "No installed app, live VPN, downloader/update or release qualification",
+    "G00 native-method and integrated G17 HOLD; G16 integrator publication pending",
+    "No atomic multi-process locking beyond canonical ConfigurationStore limitations"
+  ]
+}

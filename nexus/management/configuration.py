@@ -12,6 +12,7 @@ import copy
 import hashlib
 import ipaddress
 import json
+import math
 import os
 from pathlib import Path
 import stat
@@ -20,7 +21,10 @@ import threading
 from typing import Any
 import uuid
 
-from nexus.runtime_config import LISTENER_HOST, RuntimeConfig, ServiceConfig
+from nexus.runtime_config import (
+    LISTENER_HOST, RuntimeConfig, ServiceConfig,
+    _parse_vpn_pool_roles, default_vpn_pool_roles,
+)
 
 
 class ConfigurationError(ValueError):
@@ -198,6 +202,121 @@ class ConfigurationStore:
         """Return only allowlisted service intent and an opaque content revision."""
         with self._lock:
             return self._snapshot(*self._read())
+
+    @staticmethod
+    def _pool_settings(document: dict) -> dict:
+        """Reuse legacy parsing without loading/decrypting any credentials."""
+        raw = document.get("vpn_pool_roles")
+        try:
+            settings = default_vpn_pool_roles()
+            if raw is not None:
+                if not isinstance(raw, dict):
+                    raise ValueError
+                # Legacy normalization is retained by the runtime. Editing an
+                # alias/collision would obscure which saved region is affected.
+                if any(not key or key != key.strip() for key in raw):
+                    raise ValueError
+                settings.update(_parse_vpn_pool_roles(raw))
+            if any(not math.isfinite(row.rotation_interval) for row in settings.values()):
+                raise ValueError
+            return settings
+        except (ValueError, TypeError, OverflowError):
+            raise ConfigurationError("Regional pool settings require repair before editing.") from None
+
+    @classmethod
+    def _pool_snapshot(cls, content: bytes, document: dict) -> dict:
+        snapshot = cls._snapshot(content, document)
+        settings = cls._pool_settings(document)
+        raw = document.get("vpn_pool_roles") or {}
+        regions = []
+        for region, row in sorted(settings.items()):
+            affected = [
+                {"port": service["port"], "service_id": service["service_id"]}
+                for service in snapshot["services"]
+                if (service["region"] if service["region"] in settings else "*") == region
+            ]
+            regions.append({
+                "region": region, "main": row.default.main,
+                "backup": row.default.backup, "discovery": row.default.discovery,
+                "rotation_interval": row.rotation_interval,
+                "editable": region in raw,
+                "affected_services": affected,
+            })
+        return {
+            "revision": snapshot["revision"], "regions": regions,
+            "state": "persisted_desired", "runtime_applied": False,
+        }
+
+    def advanced_pool_snapshot(self) -> dict:
+        """Allowlisted effective regional intent; defaults are never persisted."""
+        with self._lock:
+            return self._pool_snapshot(*self._read())
+
+    def edit_advanced_pool_settings(
+        self, *, expected_revision: str, region: str,
+        main: Any = _UNSET, rotation_interval: Any = _UNSET,
+    ) -> dict:
+        """Save existing shared regional settings only, never activate them."""
+        if not isinstance(region, str) or not region or region != region.strip():
+            raise ConfigurationError("Choose an explicitly saved region.")
+        if main is _UNSET and rotation_interval is _UNSET:
+            raise ConfigurationError("Choose a regional setting to edit.")
+        if main is not _UNSET and (type(main) is not int or main <= 0):
+            raise ConfigurationError("Main count must be a positive integer.")
+        if rotation_interval is not _UNSET:
+            try:
+                valid_rotation = (
+                    type(rotation_interval) in (int, float)
+                    and math.isfinite(rotation_interval)
+                )
+            except OverflowError:
+                valid_rotation = False
+            if not valid_rotation:
+                raise ConfigurationError("Rotation interval must be a finite number.")
+
+        with self._lock:
+            previous, original = self._read()
+            self._check_revision(previous, expected_revision)
+            before = self._pool_snapshot(previous, original)
+            raw = original.get("vpn_pool_roles")
+            if not isinstance(raw, dict) or region not in raw:
+                raise ConfigurationError("Inherited regional settings are read-only.")
+            settings = self._pool_settings(original)[region]
+            new_main = settings.default.main if main is _UNSET else main
+            new_rotation = settings.rotation_interval if rotation_interval is _UNSET else rotation_interval
+            if new_main == settings.default.main and new_rotation == settings.rotation_interval:
+                return {"snapshot": before, "rollback_token": None}
+            affected = next(row["affected_services"] for row in before["regions"] if row["region"] == region)
+            projected = {}
+
+            def mutation(document: dict, config: RuntimeConfig) -> None:
+                saved = document["vpn_pool_roles"][region]
+                if isinstance(saved, dict):
+                    if main is not _UNSET:
+                        saved["main"] = main
+                    if rotation_interval is not _UNSET:
+                        saved["rotation_interval"] = rotation_interval
+                elif rotation_interval is _UNSET:
+                    document["vpn_pool_roles"][region] = new_main
+                else:
+                    document["vpn_pool_roles"][region] = {
+                        "main": new_main, "rotation_interval": new_rotation,
+                    }
+                self._pool_settings(document)
+                affected_ports = {row["port"] for row in affected}
+                for key, service in document.get("services", {}).items():
+                    if int(key) in affected_ports:
+                        # Preserve absent fields, exact membership and applied
+                        # claims rather than reserializing a ServiceConfig.
+                        service["desired_revision"] = config.services[int(key)].desired_revision + 1
+                projected.update(self._pool_snapshot(b"", document))
+
+            result = self._transact(expected_revision, mutation)
+            # Project the committed candidate, not a potentially later external
+            # writer's document after the atomic replacement boundary.
+            projected["revision"] = result["snapshot"]["revision"]
+            result["snapshot"] = projected
+            return result
 
     def _record_identity(self, snapshot: dict, *, retain: bool) -> None:
         """Record only a successful commit or an explicit management observation."""
