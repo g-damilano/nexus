@@ -2872,6 +2872,37 @@ README-only discovery links, not application merges.
   finalization waits on L94/L96/L97/L98 confirming the cited receipts plus
   L99's fresh floor.
 
+## 2026-12-11: L96 landed at `24abb205`; L100 dispatched
+
+- **L96 landed at `24abb205`** — review of the L60 upgrade/rollback receipt
+  (`2514237e`): **SOUND overall**. All 7 step verdicts backed by recorded
+  observations (build blob hashes re-hashed at pin; step-4 ordering genuinely
+  supports continuity; instance-id corroboration). §5 interruption disclosure
+  complete and honest — the word "interrupt" appears nowhere in the receipt,
+  no rollback-under-interruption claim exists, the four inferences are
+  quarantined in §4. **H02 non-closure confirmed at three explicit statements**
+  (register lines 941–954 verified: scenario names "interrupted
+  upgrade/rollback/uninstall", status NOT_RUN; uninstall path open). Docker
+  continuity verified live: preview `4e3fe5827e9c` RestartCount=0, StartedAt
+  unchanged, protected images intact, zero l60 residue; the "Up 2h vs 3h"
+  question resolved as nearest-hour rounding (file 07 accurate). Hygiene
+  clean. **Nits (advisory, none overturning):** worktree creation is
+  lane-record not file-captured (indirectly corroborated); line 16 attributes
+  `838163b8` to "L48" — actually the **L57** landing (CURRENT-STATUS already
+  fold-corrected this; substance holds — postdates the pin, v2 excludes it);
+  §5's "removed and verified gone BEFORE the final run" is prose-only
+  (no evidence file captures the intermediate docker state).
+- **L100 dispatched (VALIDATE):** register custody audit — verify ALL 41
+  requirements' `execution_record` links resolve to existing files/pins at
+  HEAD, status fields internally consistent (status vs execution_history vs
+  currentness_record), no dangling references, the 34/2/5 breakdown holds at
+  byte level. Complements L92's 9-row spot-check with a full custody pass;
+  load-bearing for the reframe's §2.1 register-state claims and the Q01/Q02
+  picture. Read-only; no register edits (orchestrator sole editor).
+- **Lane count: 5 confirmed** (L94, L97, L98, L99, L100). Blocker reframe
+  finalization waits on L94/L97/L98 confirming cited receipts + L99's fresh
+  floor + L100's custody pass.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
