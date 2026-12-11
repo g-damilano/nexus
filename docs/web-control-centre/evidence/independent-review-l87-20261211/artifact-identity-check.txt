@@ -1,0 +1,23 @@
+Artifact identity check — lane L87 independent review of L81 receipt (2026-12-11)
+
+Target receipt commit: 6d88b0b9 (docs(L81): canonical full-suite replay at 195ef60d — NEW floor ...)
+Review HEAD at audit time: b4e57172f766689fa8b200c4e0ff23f085cacf17 (branch feature/web-control-centre-v01)
+
+Method: git diff --stat 6d88b0b9 HEAD -- <receipt path> <evidence dir>
+
+Result: EMPTY output, exit 0 — the receipt file and all 13 evidence-dir files are
+byte-identical between 6d88b0b9 and review HEAD. No intervening commit touched them.
+(The 4 commits between 6d88b0b9 and HEAD — e4e046d4, e582fcb7, dda9ad91, b4e57172,
+8cdff42a, eb49dfa9 per rev-list — are docs/status/other-lane paths only.)
+
+Inventory check (receipt §2 vs actual directory):
+- Receipt §2 enumerates 12 role files + hash_manifest_sha256.txt (self-excluded from manifest) = 13 files.
+- Actual directory docs/web-control-centre/evidence/fullsuite-replay-new-floor-l81-20261211/ contains
+  exactly 13 files; names match the §2 table one-for-one (12 roles + manifest).
+- Receipt total review population: 1 receipt + 13 evidence = 14 files.
+
+Hash manifest re-computation (independent, at review HEAD):
+- All 12 manifest entries re-hashed with Get-FileHash -Algorithm SHA256 (lowercase compare).
+- 12/12 MATCH, 0 mismatches. Manifest format `hash␠␠filename`, excludes itself, as stated in §2.
+
+Verdict: artifacts reviewed are exactly the committed artifacts at 6d88b0b9. Audit sound.

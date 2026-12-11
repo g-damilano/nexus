@@ -1,0 +1,30 @@
+Failure-name list comparison — lane L87 (2026-12-11)
+
+Three-way comparison performed at review HEAD on the committed evidence files:
+
+A) failure-names-l81.txt (7 lines) vs floor-reference-l58.txt (7 lines):
+- Raw bytes: lenA=694, lenB=688 (delta 6 bytes).
+- Byte scan: line endings differ — file A uses CRLF on all 7 lines; file B has 1 CRLF + 6 LF.
+  The 6-byte delta is fully explained by the 6 extra CR bytes in A. No content byte differs
+  outside line endings.
+- After stripping CR (normalized text): byte-identical, TRUE. All 7 names equal, same order.
+- Note: the receipt does NOT claim raw-byte file identity; it claims set equality + same order
+  (Compare-Object empty), and discloses floor-reference-l58.txt as "transcribed from the
+  committed L58 receipt §4". The line-ending delta is immaterial to those claims.
+
+B) full-suite-stdout.txt FAILED lines vs failure-names-l81.txt:
+- 7 'FAILED ' lines extracted; prefix 'H:\nexus-l81-wt\' stripped (worktree-absolute ->
+  worktree-relative, as receipt §4 states).
+- Sequence comparison (case-sensitive): identical, 7/7, same order. TRUE.
+
+C) floor-reference-l58.txt vs committed L58 receipt §4
+(docs/web-control-centre/fullsuite-replay-post-l54-l58-receipt-20261211.md, lines 77-83):
+- All 7 names match one-for-one, same order. The transcription is faithful.
+- L58 receipt §4 itself claims 7/7 verbatim vs the L44 floor — consistent chain.
+
+Renames/reorders: NONE detected in any comparison. No flagged-and-unflagged discrepancy:
+nothing renamed, nothing reordered, nothing added, nothing removed.
+
+Verdict: SOUND. Normalized-text identity confirmed; stdout corroboration confirmed; L58
+transcription faithful to the committed L58 receipt. Raw-byte difference is line-endings only
+(advisory, immaterial — noted for completeness).

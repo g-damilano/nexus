@@ -1,0 +1,44 @@
+Totals internal-consistency corroboration — lane L87 (2026-12-11), no test execution
+
+Claimed floor (receipt §3/§4): 7 failed / 4008 passed / 8 skipped / 4 deselected, 6 warnings,
+exit 1, in 88.41s; WALL_SECONDS=91.91.
+
+1) Summary line (full-suite-stdout.txt line 256, verbatim):
+   "7 failed, 4008 passed, 8 skipped, 4 deselected, 6 warnings in 88.41s (0:01:28)"
+   Matches receipt §3 verbatim. ✓
+
+2) Exit file (full-suite-exit.txt, verbatim): "EXITCODE=1 WALL_SECONDS=91.91"
+   Matches receipt §3 verbatim. Exit 1 is consistent with 7 failed tests (pytest failure signal).
+   Wall (91.91s) >= pytest duration (88.41s) — consistent ordering. ✓
+
+3) Independent progress-marker histogram (stdout lines 16-71, character count, no execution):
+   '.' (passed) = 4008, 'F' (failed) = 7, 's' (skipped) = 8; total 4023 = 4008+7+8 collected.
+   The 4 deselected are correctly absent from progress markers (deselection happens at collection).
+   Independently corroborates 4008P / 7F / 8S exactly. ✓
+
+4) Guard lines verbatim:
+   - stdout line 15: "Packaged imports: <repo>/src/nexus; offline guard active" — matches §3.
+   - stdout line 257: "Offline guard blocked events: []" — empty, matches §3.
+   - stdout line 258: cleanup PermissionError note — matches §3 and §9.3.
+   - Receipt §3 claim "literal <repo> placeholder is expected safe_pytest.py behavior (line 171)":
+     VERIFIED — git show 195ef60d:scripts/safe_pytest.py line 171 is literally
+     print("Packaged imports: <repo>/src/nexus; offline guard active"). ✓
+
+5) Plugin hash claim (receipt §1 / plugin-hash-verification.txt):
+   - Full 64-char SHA-256 present: c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934
+   - Verification method stated: Get-FileHash -Algorithm SHA256, case-insensitive compare vs
+     lowercase L44 pin; source AND copy hashed; expected pin transcribed.
+   - INDEPENDENT RE-HASH at audit time: H:\nexus-fullsuite-wt\zt_real_loguru.py (read-only)
+     hashes to c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934 — exact match.
+   - Cross-receipt consistency: L58 receipt §1 records the same pin (grep-verified).
+   ✓
+
+6) L58 reference row (delta-reconciliation.md / receipt §5): L58 = 7F/3850P/8S/4D @ 3922ed75.
+   Corroborated by committed L58 receipt: summary line "7 failed, 3850 passed, 8 skipped,
+   4 deselected, 6 warnings in 92.00s", pin 3922ed754993... ✓
+
+7) Environment pins (environment-pins.txt): python 3.12.10, pytest 9.2.0, loguru 0.8.0,
+   aiohttp 3.14.5 — stated as matching L44/L58 pins; consistent with L58 receipt §1. ✓
+
+Verdict: SOUND on every numeric and guard claim checked; all corroborations independent
+of the receipt's own statements.

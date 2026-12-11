@@ -1,0 +1,65 @@
+Boundary / limitations honesty review — lane L87 (2026-12-11)
+
+Q4 checks against the receipt text and git topology:
+
+1) H12 handling — CONSISTENT, no overclaim:
+- Header (lines 13-14): "No gate closure is claimed; the H12 gate stays OPEN — a replay
+  establishing a floor does not close it."
+- §4 (lines 80-81): "The 7 failures remain the known AMBIGUOUS-H12 pin-drift floor. They stay
+  OPEN / known-HOLD; this receipt claims no resolution and closes no gate."
+- §8 (lines 125-128): "H12 gate closure still requires its own qualified disposition."
+- No H12-closure language anywhere in the receipt or evidence. ✓
+
+2) Floor-as-PASS claim — ABSENT (correct):
+- Exit code 1 is recorded and explained as the pytest failure signal from the 7 floor
+  failures (§3). The receipt never presents the floor as a passing state. ✓
+
+3) "Zero regressions" scope — SUPPORTED, body wording careful:
+- Body §4: "ZERO new failures, zero disappeared names" — this is exactly what failure-set
+  identity + unchanged failed count support. With the failed set byte-identical (7/7, same
+  order) and passed rising 3850 -> 4008, no previously-passing test can have moved to fail.
+  The claim does not exceed name-identity evidence.
+- Commit title 6d88b0b9 says "(zero regressions)" — fair in the pass->fail sense given the
+  evidence; the receipt body uses the narrower, evidence-bound phrasing. No overreach found. ✓
+
+4) Floor-pin staleness disclosure — PARTIAL; ADVISORY:
+- Disclosed: receipt §1/§9.2 and pin-worktree-record.txt record main-HEAD drift at lane
+  finalization: 195ef60d -> fd7838eb (orchestrator landings eec97d6a, 846937d2, fd7838eb),
+  with "195ef60d is an ancestor" and "post-pin commits do not enter the run population"
+  semantics. The floor is consistently framed as pin-relative ("NEW floor at pin 195ef60d";
+  delta reconciliation range 3922ed75..195ef60d). ✓ as of finalization.
+- NOT disclosed: c81249e9 — a TEST-bearing commit ("77 passed (76+1)", +1 test, touches
+  tests/test_management_topology_preflight.py) — landed AFTER fd7838eb but BEFORE the receipt
+  commit 6d88b0b9. Verified topology (git merge-base, oldest->newest):
+    195ef60d -> eec97d6a -> 846937d2 -> fd7838eb -> c81249e9 -> 1a6e9d7a -> 6d88b0b9
+  So at the moment the receipt ENTERED the branch, HEAD already carried one more passing test
+  than the floor's 4008 (main population 4009 passed per c81249e9's own replay claim, L82
+  review b72ab800 confirms 77-passed replay). The receipt's drift record stops at fd7838eb
+  and never mentions c81249e9.
+- Assessment: chronologically explicable — at lane finalization (HEAD=fd7838eb, as recorded)
+  c81249e9 had not landed, so the receipt could not have known it. The receipt makes no false
+  statement; the omission is of later-arriving context. The floor remains internally sound as
+  a PIN-RELATIVE floor and delta-reconciliation against 3922ed75..195ef60d is unaffected.
+- Advisory to orchestrator: future replays delta-reconcile against 4008@195ef60d, but the
+  current canonical population is 4009 (+1 from c81249e9); the ledger/status should note the
+  floor pin is stale by one test-bearing commit so the next replay's +delta is not mistaken
+  for a regression or an unattributed gain. Related: 846937d2 (between the pin and c81249e9)
+  touched test paths but is net-zero on count ("one pre-existing assertion updated
+  deliberately", 74 passed unchanged) — consistent with path-scoped count 3922ed75..c81249e9
+  = 10 (receipt's 8 + 846937d2 + c81249e9).
+
+5) Other boundary claims — CHECKED, consistent:
+- Write boundary: receipt §7 claims exactly two new repo paths (receipt + evidence dir);
+  git shows the L81 commit 6d88b0b9 added only those paths (receipt + 13 evidence files). ✓
+- No-commit/no-push/no-deploy claims: consistent with orchestrator-as-committer pattern;
+  this audit performed no mutations. ✓
+- Worktree removal claim (worktree-lifecycle.txt): H:\nexus-l81-wt removed, Test-Path False —
+  consistent with §7; not re-verifiable after the fact beyond the record itself (accepted).
+- Deviations §9 (dispatch-named vs observed commit set; HEAD drift; tempdir PermissionError):
+  all three honestly recorded; deviation 1 matches this audit's independent range analysis
+  (36 commits, 8 code/test). ✓
+
+Verdict: SOUND on H12/closure/pass/overclaim checks; ADVISORY (non-blocking) on the
+c81249e9 staleness omission — the receipt's own statements are accurate as of its finalization
+time, but the committed receipt does not disclose that its floor pin was already overtaken by
+one test-bearing commit at commit time.

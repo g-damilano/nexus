@@ -1,0 +1,48 @@
+Δpassed arithmetic re-add — lane L87 (2026-12-11), read-only git audit
+
+Pin resolution:
+- 3922ed75 -> 3922ed754993b39695fe896718d60801af8dd759 (L58 floor pin)
+- 195ef60d -> 195ef60dbd601e7df58e46ab79941d297c00d561 (L81 replay pin)
+- git merge-base --is-ancestor 3922ed75 195ef60d -> exit 0 (range valid)
+
+Commit-range counts (receipt §5 / delta-reconciliation.md claims):
+- git rev-list --count 3922ed75..195ef60d = 36  ✓ (claim: 36)
+- git log --format=%H 3922ed75..195ef60d -- src/ nexus/ scripts/ tests/ = exactly 8 commits,
+  and they are exactly the 8 named: 838163b8, 14792366, d1fa5461, 3f4c643b, 4b50f056,
+  4568e8e2, cd02c16d, 56c80890.  ✓ (claim: 8 code/test, 28 docs-only; 36-8 = 28 ✓)
+- b7d01b27 (dispatch-named, docs-only) is inside the range ✓ (merge-base exit 0; appears in log)
+
+Re-add of per-commit attribution (receipt §5 / delta-reconciliation.md):
+  838163b8 +1
+  14792366 +8
+  d1fa5461 +71
+  3f4c643b +42
+  4b50f056 +28
+  4568e8e2 +3
+  cd02c16d +3
+  56c80890 +2
+  Sum = 1+8+71+42+28+3+3+2 = 158
+Observed Δpassed = 4008 - 3850 = 158.  Sum equals Δpassed EXACTLY. Residual = 0. ✓
+
+Independent static corroboration of per-commit test additions
+(git show <c> -- tests/, added lines matching '^+\s*def test_'; no test execution):
+  838163b8: 1 added test def  = claimed +1  ✓ (diff shows test_explicit_icon_link_targets_existing_public_static_asset)
+  14792366: 8 added test defs = claimed +8  ✓
+  d1fa5461: 48 added defs + 9 added @pytest.mark.parametrize decorators; claimed +71 collected.
+            Collected >= defs is expected with parametrization; commit subject itself states
+            "71 new tests passed, integrator-replayed" — consistent, exact collected count not
+            statically re-derivable without a collection run (barred for this audit).
+  3f4c643b: 42 added test defs = claimed +42 ✓ (subject: "42 new tests passed")
+  4b50f056: 9 added defs + 3 added parametrize decorators; claimed +28. Subject states
+            "46 baseline + 28 new" — consistent; exact collected count not statically re-derivable.
+  4568e8e2: 3 added test defs = claimed +3  ✓ (subject: "+3 tests, 74 passed")
+  cd02c16d: 3 added test defs = claimed +3  ✓ (subject: "45 passed (42+3)")
+  56c80890: 2 added test defs = claimed +2  ✓ (subject: "76 passed (74+2)")
+6 of 8 commits match exactly on static def-count; the 2 feat commits are directionally
+consistent (defs + parametrize expansion can reach claimed collected counts) and their own
+commit subjects state the same numbers. Receipt attributes counts to "per commit subject /
+integrator-replayed" — provenance honestly stated.
+
+Verdict: SOUND. Range count 36 verified; 8-vs-28 split verified; sum = 158 = Δpassed exactly;
+no unattributed residual; per-commit counts corroborated (2 commits only directionally, via
+parametrize-aware reasoning + commit-subject statements, not independently re-collected).

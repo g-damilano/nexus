@@ -1,0 +1,37 @@
+Credential hygiene scan — lane L87 (2026-12-11), independent of L81's own credential-scan.txt
+
+Population: 14 files = receipt fullsuite-replay-new-floor-l81-receipt-20261211.md +
+13 files in evidence/fullsuite-replay-new-floor-l81-20261211/ (12 role files + manifest).
+
+Patterns applied (case-insensitive where marked):
+- STANDARD (L41 §10 / receipt §6 pattern): \b(password|passwd|token|secret|credential|passphrase|api[_-]?key)\b\s*[:=]\s*\S
+- BROADER: (bearer|authorization)\s*[:=]\s*[A-Za-z0-9] ; sk-[A-Za-z0-9]{8,} ; AKIA[0-9A-Z]{16} ;
+  -----BEGIN [A-Z ]*PRIVATE KEY----- ; eyJ[A-Za-z0-9_-]{10,} ; \b(pwd|pass)\s*[:=]\s*\S ;
+  [a-f0-9]{40,} (long-hex sweep)
+
+RESULTS:
+- STANDARD pattern: 0 candidates in all 14 files. (Confirms L81 credential-scan.txt "TOTAL 0"
+  independently — same pattern, same population, independent run.)
+- bearer/authorization assignment: 0. sk- keys: 0. AWS keys: 0. PEM private keys: 0. JWTs: 0.
+  pwd/pass assignments: 0.
+- long-hex-40plus hits (all classified BENIGN):
+  * receipt (4 hits): git commit pins 195ef60dbd60... (x3) + plugin SHA-256 c56915f7... —
+    commit pins and content hashes, not credentials.
+  * full-suite-stdout.txt (16 hits): pytest failure-output SHA-256 digests — static asset
+    merged_sha256 values (a08039bb..., 07264d24..., a3450cb9..., 7048c234...) and inventory
+    evidence hashes (ebf0999a..., 6bc96d67..., ece0f185..., 0353059a..., 1160a6f4...,
+    3b1b3c46..., 2097c34d..., cb6066b9...) — integrity digests printed by the failing tests
+    themselves, not secrets.
+  * hash_manifest_sha256.txt (12 hits): the manifest's own file digests — expected.
+  * pin-worktree-record.txt (3) / worktree-lifecycle.txt (2): commit pin 195ef60d... — expected.
+  * plugin-hash-verification.txt (3): plugin SHA-256 (upper+lowercase) — expected.
+- f2-logr-facts-path.txt: temp path C:\Users\giaco\AppData\Local\Temp\nexus-logr-facts-pk77wm33\
+  \logr-facts.json — a path, no secret material; matches receipt §2/§6 classification.
+- Receipt §6 contains the scan pattern text itself; it does not self-match the standard
+  pattern (verified by the 0-hit result).
+- Note: local username path segments (C:\Users\giaco\...) appear in temp-path evidence; not a
+  credential literal, consistent with prior campaign receipts.
+
+Verdict: CLEAN. Zero real credential literals in all 14 files; every long-hex hit classified
+as commit pin or SHA-256 integrity digest. L81's own scan verdict (0 candidates) confirmed
+by independent re-run.
