@@ -2564,6 +2564,47 @@ README-only discovery links, not application merges.
 - **Lane count: 5 confirmed** (L82, L84, L85, L86, L87). Blocker-report reframe
   unchanged: H14 final wording waits on L86; frontier section waits on L84.
 
+## 2026-12-11: L84 `eb49dfa9` + L82 `b72ab800` landed; L88/L89 dispatched
+
+- **L84 landed at `eb49dfa9`** — L46 coverage reconciliation. Verified against
+  the actual u01–u08 JSONs (not receipt prose): L45c is a pure browser replay
+  against the installed preview — **subsumption = 0**. Disposition map: N1/N2
+  covered by L51r (`f0f52fa7`, real 900 s expiry + lockout); N3 partially
+  covered (L60 adjacent only — its 7 steps never interrupted mid-flight, step 6
+  was residual observation); N2b (tight-boundary probe) and N4 (clean-host
+  journey) not covered anywhere — authority-gated. **L69 frontier item 1
+  UNCHANGED** (condition "L45c covers the same cases" verified false); its
+  blocker shifted from "wait for L45c" to execution authority. Case-list
+  provenance located: L46 receipt (`62b8b9fb`) + L51r sub-item; the ledger has
+  zero L46 references. **Orchestrator action:** L88 dispatched for N3's
+  interrupted-variant lifecycle (the only uncovered item with a precedent
+  non-preview execution path — L60-style isolated local-Docker, own
+  names/volume/ports, preview untouched).
+- **L82 landed at `b72ab800`** — independent review of `c81249e9` (L80
+  dynamic-import oracle): all SOUND. Whole-tree AST oracle genuinely pins all
+  four classes; independent mutation probe detected every class including a
+  function-nested `eval`; module blob `d2222714…` byte-identical at
+  `fd7838eb`/`c81249e9`/`d115cb6d` (custody unbroken); replay 77 passed twice,
+  guards verbatim. Two minor advisories: F1 (wording — "zero matches" omits the
+  word-boundary qualifier; substance accurate), F2 (enumeration non-exhaustive:
+  `builtins.__import__`/`from importlib import …` evade the new oracle but are
+  caught by the pre-existing ipaddress-only pin — combined guarantee
+  probe-verified; `__builtins__.__import__` evades both, covered by the blanket
+  "no oracle is complete" statement). No register change.
+- **L88 dispatched (VALIDATE):** N3 interrupted-lifecycle probe — isolated
+  local-Docker journey with an operation interrupted mid-flight; post-
+  interruption state + relaunch behavior vs DEPLOYMENT-SPECIFICATION lines
+  29/110 retry/resume semantics; honest verdict classes; preview untouched;
+  ~45-min timebox with partial-outcome honesty.
+- **L89 dispatched (VALIDATE):** independent soundness review of the L73
+  receipt (`e582fcb7`) — BuildKit source-citation cross-check against upstream
+  v0.35.1, internal consistency, version-attribution chain, open-items
+  honesty, hygiene. Feeds the H14 row of the blocker reframe. No docker builds
+  (L86 owns the build surface meanwhile).
+- **Lane count: 5 confirmed** (L85, L86, L87, L88, L89). Blocker-report reframe:
+  frontier section now unblocked (L84: item 1 UNCHANGED); H14 final wording
+  still waits on L86's epoch verdict.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
