@@ -3982,6 +3982,25 @@ README-only discovery links, not application merges.
 - One source repair active, validator gated until exact commit. No all-IAC
   acceptance, new framework, broad216 repeat, push or live operations.
 
+## 2026-12-11: original-lifetime close correction candidate integrated
+
+- Same BUILD reproduced4 source-budget failures: sample/full with0.25 remaining
+  got1s, and expired cutoff still initiated close. No readiness bypass claim.
+  Source now recomputes remaining original lifetime immediately before close,
+  grants no positive expired wait, preserves cancellation and reports unconfirmed
+  transport failure on close error/timeout. No new cleanup-grace policy.
+- New appended four-case regression observes actual timeout/call facts and
+  no-proof/no-ready/state preservation. Prior fixture correction prefix intact.
+  Producer affected160 passed/24.76s/native exit0/guard[]:78 acquisition,
+  setup32,HTTP6,durable44; unchanged reader55 carried, not newly executed.
+- Integrator source/mirror/test raw hashes match receipt; mirror bytes equal;
+  source whitespace checks pass. Five scanned files: two known fixture-variable
+  pattern matches only, no credential literals. Sealed failure/fixture records
+  remain unchanged; source-policy correction has separate receipt/evidence.
+- Independent ASV22 replay now eligible at exact committed source; not accepted
+  from producer160. No all-IAC, UI/installed/live/update/namespace/downgrade
+  or product acceptance. No push or operational state change.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

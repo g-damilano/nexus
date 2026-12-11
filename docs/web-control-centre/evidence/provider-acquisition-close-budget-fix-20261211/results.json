@@ -1,0 +1,76 @@
+{
+  "scope": "separate bounded SOURCE correction: original-lifetime iterator-close budget",
+  "status": "PASS_SCOPED_PRODUCER; independent acceptance pending",
+  "recovery_head": "933b0457a147c40f03207a9e61eb802a702095ae",
+  "fixture_integration_head_before_reproduction": "5e97be21442c0fe20be71030edfbf171b903833b",
+  "prior_fixture_cut": {
+    "result": "1 PASS/1.60s/native0/guard[] at unchanged frozen9f347460 production hashes",
+    "receipt": "docs/web-control-centre/provider-inactive-acquisition-fixture-fix-receipt-20261211.md",
+    "test_prefix_bytes": 28987,
+    "test_prefix_sha256": "7a1a614676dab9d5162abfc03a799dc404dda29c20d005abbcb1025eabad4ab9",
+    "source_phase_preserves_prefix_and_sealed_evidence": true,
+    "no_second_standalone_fixture_replay": true
+  },
+  "source_mismatch": "Old close timeout1 exceeded remaining0.25 and began at remaining0. Subsequent guard already prevented readiness after expiry. No exploit or readiness bypass claimed.",
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "harness": "scripts/safe_pytest.py; packaged src/nexus; unchanged offline guard",
+  "runs": [
+    {
+      "phase": "pre-fix discriminating reproduction",
+      "arguments": "-q --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_inactive_acquisition.py::test_close_budget_uses_original_remaining_lifetime",
+      "collected": 4, "passed": 0, "failed": 4, "seconds": 1.87, "native_exit": 1,
+      "guard_blocked_events": [],
+      "source_before_after_equal": true,
+      "test_before_after_equal": true,
+      "observations": [
+        {"kind": "sample", "expired": false, "remaining": 0.25, "actual_timeout": 1, "required_timeout": 0.25},
+        {"kind": "full", "expired": false, "remaining": 0.25, "actual_timeout": 1, "required_timeout": 0.25},
+        {"kind": "sample", "expired": true, "remaining": 0, "actual_timeout": 1, "required": "no explicit close invocation/await"},
+        {"kind": "full", "expired": true, "remaining": 0, "actual_timeout": 1, "required": "no explicit close invocation/await"}
+      ],
+      "failure_point": "supplied-timeout oracle line648; later no-ready/secret/preservation/marker assertions not reached in failed baseline cases"
+    },
+    {
+      "phase": "one final coherent changed-source dependency replay",
+      "arguments": "-q --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_inactive_acquisition.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py",
+      "collected": 160, "passed": 160, "failed": 0, "seconds": 24.76, "native_exit": 0,
+      "guard_blocked_events": [],
+      "population": "78 acquisition (74 prior +4 close-budget),32 setup,6 HTTP integration,44 durable",
+      "before_after_13_hashes_equal": true,
+      "fixture_prefix_equal": true
+    }
+  ],
+  "final_regression_observations": [
+    {"kind": "sample", "remaining": 0.25, "actual_timeout": 0.25, "close_invocations": 1, "deadline_event": "cooperative observer cancellation/TimeoutError", "proof": "absent", "ready": false},
+    {"kind": "full", "remaining": 0.25, "actual_timeout": 0.25, "close_invocations": 1, "deadline_event": "cooperative observer cancellation/TimeoutError", "failure_reason": "transport_failed", "ready": false},
+    {"kind": "sample", "remaining": 0, "close_invocations": 0, "wait_for_close_invocations": 0, "cleanup_hold": true, "proof": "absent", "ready": false},
+    {"kind": "full", "remaining": 0, "close_invocations": 0, "wait_for_close_invocations": 0, "failure_reason": "transport_failed", "ready": false}
+  ],
+  "source_sha256_before_both_mirrors": "bff55ac886ae0b57e2039da5d23f558842e387e44c3daff69deeb5550a5bb669",
+  "source_sha256_after_both_mirrors": "4109ca308050d868e09357c8401ff596a9121b74290a3814512ecf60069eaa85",
+  "regression_test_sha256": "3b262b26769343c9cc0ac119d188b4980d096fd5a48582b082cbe1e12a486e6f",
+  "unchanged_before_after_sha256": {
+    "src/nexus/management/provider_setup.py": "7c1a19179a17591c39b25266167e199ac52ae3a19c67457c0ab012dc0e02f0f7",
+    "src/nexus/management/server.py": "4170929e2787231d16f7de4a11874c1f62d0afdcca4506a83f3d61868a9afdc8",
+    "src/nexus/providers/public_data.py": "ff1ff5a06f9bbf816975a8d137c27deb6a0d057d9167664902b05184ef93bbb1",
+    "scripts/curate_provider_library.py": "fd62a3a7a3bffdebc3d0ff92042202add7cb1d344edb72be93425ff1bf636cea",
+    "scripts/safe_pytest.py": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "docs/web-control-centre/provider-inactive-acquisition-fixture-fix-receipt-20261211.md": "f4ffa77e32eb753ffe5a39682bfaf71a185bc534bb2d111f1c1da58db98bb9a7",
+    "docs/web-control-centre/evidence/provider-inactive-acquisition-fixture-fix-20261211/results.json": "e11701cd0a684aab638b9927dca7ce567f3042cfba0e67883827212c5003e314",
+    "docs/web-control-centre/provider-inactive-acquisition-receipt-20261211.md": "3d44ad0a74da2442a7dd549ca6833d415e183b861bbdce3c24354a4cc3261dc5",
+    "docs/web-control-centre/evidence/provider-inactive-acquisition-20261211/results.json": "c7fea263b3ac41eb5a45d7fb652f6d2667fa7d618cf43d06b3181f52487c4993",
+    "docs/web-control-centre/provider-inactive-acquisition-validation-20261211.md": "8a0213b1aaba70518596858104553e53045b20b67f7e8c6c2e6beee595931c3f"
+  },
+  "warnings": [
+    "Existing pytest-asyncio unset-loop-scope deprecation",
+    "Intentional duplicate ZIP name warning in final acquisition cohort"
+  ],
+  "limits": [
+    "Timeout arguments and no-late-close behavior are deterministic observations, not wall-clock performance/hard-timeout guarantees",
+    "Trusted cooperative Python adapter; no OS isolation or general hostile cleanup confirmation",
+    "Same subsequent readiness guard; no new grace policy, setup/UI/default/activation changes",
+    "Sealed independent215P/1F and producer210P/1F histories unchanged; no all-critical IAC/installed/product acceptance",
+    "Curator/reader55 carried at unchanged source, not replayed; no full216/PAB/recovery repeat",
+    "Independent validator gated until exact integrator commit; no commits/push/live/network/real credentials/Docker/workers/occupancy"
+  ]
+}

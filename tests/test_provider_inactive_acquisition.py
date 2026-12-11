@@ -585,3 +585,78 @@ def test_actual_expansion_budget_refuses_before_excess_profile_write(tmp_path):
         assert sum(path.stat().st_size for path in paths) <= 64 * 1024 * 1024
         assert (acq.plan.destination / FAILURE).exists()
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("kind", ["sample", "full"])
+@pytest.mark.parametrize("expired", [False, True])
+def test_close_budget_uses_original_remaining_lifetime(tmp_path, monkeypatch, kind, expired):
+    state, _, acq, transport, now, setup, browser = fixture(tmp_path)
+    cutoff, close_calls, supplied = [], [], []
+    close_entered = asyncio.Event()
+    real_wait_for = asyncio.wait_for
+    stream_factory = transport.sample_chunks if kind == "sample" else transport.release_chunks
+
+    async def blocked_close():
+        close_entered.set()
+        await asyncio.Event().wait()
+
+    class ClosingIterator:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __aiter__(self):
+            return self
+
+        async def __anext__(self):
+            try:
+                return await anext(self.stream)
+            except StopAsyncIteration:
+                now[0] = cutoff[0] if expired else cutoff[0] - 0.25
+                raise
+
+        def aclose(self):
+            close_calls.append(cutoff[0] - now[0])
+            return blocked_close()
+
+    def wrapped(*args, **kwargs):
+        return ClosingIterator(stream_factory(*args, **kwargs))
+
+    async def observed_wait_for(awaitable, timeout):
+        if getattr(awaitable, "cr_code", None) is blocked_close.__code__:
+            supplied.append((cutoff[0] - now[0], timeout))
+            # Deterministic cooperative deadline event, not a wall-clock benchmark.
+            task = asyncio.create_task(awaitable)
+            await asyncio.sleep(0)
+            assert close_entered.is_set()
+            now[0] = cutoff[0]
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+            raise TimeoutError
+        return await real_wait_for(awaitable, timeout=timeout)
+
+    async def scenario():
+        revision = await verify(browser, state) if kind == "full" else await stage(browser, state)
+        draft = next(iter(setup._drafts.values()))
+        cutoff.append(draft.verified_until if kind == "full" else draft.created + setup.DRAFT_SECONDS)
+        before = files(state.directory)
+        monkeypatch.setattr(transport, "sample_chunks" if kind == "sample" else "release_chunks", wrapped)
+        monkeypatch.setattr(module.asyncio, "wait_for", observed_wait_for)
+        response = await operation(browser, "complete" if kind == "full" else "sample", revision,
+                                   **({} if kind == "full" else {"consent": True}))
+        assert response.status == 200, response.text
+        assert supplied == ([] if expired else [(0.25, 0.25)])
+        assert close_calls == ([] if expired else [0.25])
+        assert not (acq.plan.destination / READY).exists()
+        assert setup._acquisition_proofs == {}
+        assert all(not d.username and not d.password for d in setup._drafts.values())
+        assert files(state.directory) == before
+        if kind == "sample":
+            assert setup._cleanup_hold and not row(json.loads(response.text))["can_complete"]
+            assert [call[0] for call in transport.calls] == ["sample"]
+        else:
+            assert json.loads((acq.plan.destination / FAILURE).read_bytes())["reason"] == "transport_failed"
+            assert row(json.loads(response.text))["phase"] == "candidate_rejected"
+        await browser.app.cleanup()
+
+    asyncio.run(scenario())

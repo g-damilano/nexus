@@ -274,7 +274,17 @@ async def _stream(iterator, size, digest, guard, remaining, sink):
         if total != size or actual.hexdigest() != digest:
             raise AcquisitionError("release_invalid")
     finally:
-        await asyncio.wait_for(iterator.aclose(), timeout=1)
+        close_budget = remaining()
+        if close_budget <= 0:
+            if asyncio.current_task().cancelling():
+                raise asyncio.CancelledError
+            raise AcquisitionError("transport_failed")
+        try:
+            await asyncio.wait_for(iterator.aclose(), timeout=close_budget)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            raise AcquisitionError("transport_failed") from None
     guard()
 
 
