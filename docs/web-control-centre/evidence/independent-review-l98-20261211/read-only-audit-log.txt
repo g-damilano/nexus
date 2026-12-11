@@ -1,0 +1,113 @@
+L98 (VALIDATE) independent soundness review — read-only audit log
+Subject: docs/web-control-centre/fullsuite-replay-post-l54-l58-receipt-20261211.md (lane L58)
+Date: 2026-12-11
+Method: read-only git + file audit only. NO test runs, NO suite replay, NO docker, NO commits/pushes.
+Orchestrator is sole committer.
+
+== Lane-start pin ==
+git rev-parse HEAD -> 5cb28d263c180c85b6e8ac027d3673a3a2acf6fd (matches expectation "5cb28d26 or later")
+git branch --show-current -> feature/web-control-centre-v01
+git status --porcelain at lane start (pre-existing, NOT L98 work):
+  M docs/web-control-centre/CURRENT-STATUS.md
+  ?? docs/web-control-centre/evidence/independent-review-l95-20261211/
+
+== Q1 failure-set evidence (docs/web-control-centre/evidence/fullsuite-replay-post-l54-l58-20261211/full-suite-stdout.txt) ==
+Line 5:   "Packaged imports: <repo>/src/nexus; offline guard active"
+Lines 237-243: FAILED lines (worktree-absolute, H:\nexus-l58-wt\ prefix), exactly the 7 names in receipt §4:
+  237 tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]
+  238 tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]
+  239 tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]
+  240 tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]
+  241 tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]
+  242 tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]
+  243 tests\test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed
+Line 244: "7 failed, 3850 passed, 8 skipped, 4 deselected, 6 warnings in 92.00s (0:01:32)"
+Line 245: "Offline guard blocked events: []"
+Line 246: tempdir-cleanup PermissionError note (best-effort path)
+Failure bodies (lines 60-220): assertion failures with concrete hash/set mismatches vs sealed proof
+records (matches_projection False; sha256 != merged_sha256; inventory set mismatch with extra
+src/nexus files not covered by the proof). Consistent with pin-drift AMBIGUOUS; receipt resolves none.
+AMBIGUOUS classification chain: L58 §4 cites "L44 §3.3, L41 §4". L41 receipt =
+docs/web-control-centre/integration-baseline-receipt-20261210.md (Lane L41) §4 table lines 94-100
+classifies all 7 "in-set AMBIGUOUS". Chain intact.
+
+== Q2 population/counts ==
+Summary line arithmetic: 7 failed + 3850 passed + 8 skipped = 3865 executed; +4 deselected = 3869
+collected. Internally consistent; exit 1 consistent with failures; WALL_SECONDS=96.25 (full-suite-exit.txt)
+>= summary 92.00s (startup/shutdown overhead), consistent.
+full-suite-exit.txt: "EXITCODE=1 WALL_SECONDS=96.25" — matches receipt §3.
+Delta claims re-verified:
+  git rev-list --count bd7145e9..3922ed75 -> 17 (matches receipt §5 "17 commits")
+  git log --name-only bd7145e9..3922ed75: only 3922ed75 touches non-docs paths, exactly
+    nexus/management/static/index.html, src/nexus/management/static/index.html,
+    tests/test_management_visual_contract.py -> "16 docs-only + 1 source" holds.
+  git diff --stat bd7145e9..3922ed75 -- <both index.html>: 2 files changed, 2 insertions, 2 deletions
+    (one line each in src + mirror) — matches "one HTML attribute" claim.
+  git diff bd7145e9..3922ed75 -- tests/test_management_visual_contract.py: 5 added lines minus the
+    +++ header = +4 lines; the only 'def test_' match is the @@ hunk-header context line (existing
+    function name), NOT an added test function; no parametrize additions — matches delta-reconciliation.md §1.
+  git rev-parse 3922ed75:src/nexus/management/static/index.html = 45dbe51142714ef4c7c2c0f95f02b9c3e2343326
+  git rev-parse 3922ed75:nexus/management/static/index.html   = 45dbe51142714ef4c7c2c0f95f02b9c3e2343326 (mirror parity at pin)
+  git rev-parse 3922ed75:tests/test_management_visual_contract.py = f2da3065765e1ca05a31c49d3ecb99df4d352863
+L58 -> L81 transcription:
+  L81 scope line 9 cites L58 as "7 failed / 3850 passed / 8 skipped / 4 deselected" — matches L58 stdout line 244.
+  L81 evidence floor-reference-l58.txt: 7 names, byte-for-byte identical to L58 §4 items 1-7
+  (same order, backslash paths, same parametrization). No name drift, no count drift.
+  L81 failure-names-l81.txt identical set; failure-name-comparison.txt: "7; 7 ... IDENTICAL-SET".
+  L87's +1 staleness advisory on c81249e9 is a separate finding; NOT double-counted here.
+
+== Q4 pin custody ==
+git cat-file -t (all -> commit):
+  3922ed754993b39695fe896718d60801af8dd759  commit  (replay pin / lane start)
+  bd7145e9                                  commit  (L44 baseline)
+  4fa73187                                  commit  (L55 Run B pre-change pin)
+  f0f52fa77fc86ce221b8e9e597864bc6d6f2fb48  commit  (§1 finalization HEAD)
+  61a952f9032ef4d76db8f4928d6a1caddc5d3edd  commit  (§7 finalization HEAD)
+  e17721d8                                  commit  (L55 receipt landing)
+  195ef60dbd601e7df58e46ab79941d297c00d561  commit  (L81 pin, cross-check)
+  fd7838eb                                  commit  (L81 finalization, cross-check)
+  4ff95bae                                  commit  (L58 receipt landing commit)
+  b7d01b27                                  commit  (L81 required-ancestor, cross-check)
+git merge-base --is-ancestor exits (all 0):
+  3922ed75 -> f0f52fa7 ; 3922ed75 -> 61a952f9 ; 3922ed75 -> HEAD(5cb28d26) ;
+  b7d01b27 -> 195ef60d ; 3922ed75 -> 195ef60d ; e17721d8 -> f0f52fa7
+Landing-commit byte-identity:
+  git log --oneline -- <receipt path> -> single landing 4ff95bae
+  git diff --stat 4ff95bae..HEAD -- <receipt> <evidence dir> -> EMPTY (exit 0)
+  git status --porcelain -- <receipt> <evidence dir> -> EMPTY
+  => receipt + all 8 evidence files byte-identical between landing commit and HEAD.
+hash_manifest_sha256.txt independently recomputed (Get-FileHash SHA256, all 8 files):
+  delta-reconciliation.md            eff045fb350b61ad0a38f770862e65ada2c9700b46ba9dbc07335ae76f885bde  MATCH
+  deviation-...-exitcode.txt         c57eab22b1b2146ed0033182f6bf6632866943db05ad7e2148fe41728a500119  MATCH
+  deviation-...-stdout.txt           9d07e9f4e95c2ec6e10aab3de6fcb0428e212d841025d8180801a840e5b5e082  MATCH
+  environment-pins.txt               eb2e88ebbceb1e9df2a8acb74ffa373e58ad83075dc6def4eb2f8b5618ca9ab6  MATCH
+  f2-logr-facts-path.txt             d0878831b737f4baf6b4c5674bf0be6c7350fd729caece8c98b08cd7e74cbd62  MATCH
+  full-suite-exit.txt                0cd375f3976c5116657b2fb6df87fc6bb1ac2d662e339a1e3ee9b549cd64ebb6  MATCH
+  full-suite-stdout.txt              e5391f8b1b305fdd566e0cd51bb8a7e762d9b06cdfcef63e6f62d615d40d6d5f  MATCH
+  pin-worktree-record.txt            bfd7a9045c7033205195007c07308a5147e1fb7229bfcfe72fd9a7f00380526d  MATCH
+Harness source check at the replay pin (git show 3922ed75:scripts/safe_pytest.py):
+  line 170: assert Path(nexus.__file__).resolve().is_relative_to(SRC)
+  line 171: print("Packaged imports: <repo>/src/nexus; offline guard active")  <- literal placeholder confirmed
+  line 172: args = list(sys.argv[1:]) or ["tests"]  <- confirms the deviation's stated root cause
+  NETWORK_TESTS / deselected filter present — supports "4 deselected = NETWORK_TESTS".
+
+== Q5 credential scan (independent) ==
+Pattern (receipt §6 / L41 criteria): (?i)\b(password|passwd|token|secret|credential|passphrase|api[_-]?key)\b\s*[:=]\s*\S
+Scope: all 8 L58 evidence files + the receipt itself (10 files).
+Result: 0 hits. Receipt's "0 candidates" claim reproduced. (Note: stdout contains
+`let csrf = "";` in a failure-body echo — 'csrf' is outside the pattern's word list; no credential
+value is present, only an empty literal in truncated JS echo. No real-looking secrets in scope.)
+
+== Observations (advisory, non-blocking) ==
+1. Receipt §5 prose lists elapsed times "(89.12s / 91.38s / 92.00s)" while its §5 table row order is
+   L44 / L55 / L58; delta-reconciliation.md §2 records L44=91.38s, L55=89.12s, L58=92.00s. All values
+   correct; the prose ordering does not follow the table order. Cosmetic.
+2. Receipt §6 records the credential-scan result in prose but preserves no scan artifact file inside
+   the evidence dir (L81 later added credential-scan.txt). Claim independently reproduced by L98 (0 hits).
+3. Receipt records commit pins + evidence SHA-256 manifest + plugin SHA-256, but no git blob hashes for
+   cited files. L98 verified the relevant blobs at 3922ed75 (see above); mirror parity holds at the pin.
+All 7 FAILED lines above were re-quoted verbatim from direct reads of full-suite-stdout.txt lines
+237-243; no drift between the evidence file and receipt §4 / delta-reconciliation.md §3.
+
+No writes outside: docs/web-control-centre/independent-review-l98-receipt-20261211.md and
+docs/web-control-centre/evidence/independent-review-l98-20261211/ (this file + receipt).
