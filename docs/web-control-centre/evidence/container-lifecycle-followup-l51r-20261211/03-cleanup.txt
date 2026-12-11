@@ -1,0 +1,24 @@
+﻿=== Cleanup — 2026-12-11T02:41:01.7774722Z UTC ===
+--- docker rm -f ---
+nexus-l51r-lockout
+nexus-l51r-expiry
+--- docker volume rm ---
+nexus-l51r-lockout-state
+nexus-l51r-expiry-state
+--- post-check: docker ps -a --filter name=nexus-l51r (expect empty) ---
+(empty — zero nexus-l51r-* containers remain)
+--- post-check: docker volume ls --filter name=nexus-l51r (expect empty) ---
+(empty — zero nexus-l51r-* volumes remain)
+--- owner preview untouched check ---
+nexus-preview Up About an hour
+nexus-preview GET /health -> 200
+--- image retained ---
+sha256:c5796335857b5c7a288515eb587c7787687361477d2ec8987b48c1462c2c2ad3
+--- preview restart anomaly (observed, external to this lane) ---
+docker inspect nexus-preview (read-only, 02:4x UTC):
+StartedAt=2026-12-11T01:22:48.359Z RestartCount=0 RestartPolicy=no ExitCode=0 FinishedAt=2026-12-11T01:22:47.129Z
+At lane start (00:49 UTC) preview showed "Up 14 hours"; it now shows Up ~1 hour: it stopped
+(00) and restarted at 01:22:47-48 UTC, during this lane's idle wait window. This lane issued
+NO docker stop/rm/restart/run against nexus-preview (all lane commands targeted nexus-l51r-*
+or read-only inspect/curl). Attribution: external actor (other lane/orchestrator) — inferred,
+not proven. Preview healthy (HTTP 200) at lane end; volume nexus-state untouched by this lane.

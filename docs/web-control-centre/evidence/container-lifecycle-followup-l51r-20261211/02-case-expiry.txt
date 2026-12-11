@@ -1,0 +1,19 @@
+﻿=== CASE B (expiry) phase 1 — 2026-12-11T01:54:33.9052342+01:00 local / 2026-12-11T00:54:33.9072356Z UTC ===
+GET /health -> 200
+GET /api/auth -> {"mode": "bootstrap", "remember_days": 0, "setup_required": true}
+bootstrap-auth.json expires_at: expires_at 1796951246.2663562 2026-12-11T01:07:26.266356Z
+container StartedAt (T0): 2026-12-11T00:52:24.742106442Z
+POST /api/login (valid token, pre-expiry) -> HTTP 400; response keys: ; authenticated=; setup_required=; csrf/session values REDACTED
+after consumption: bootstrap-token present: True | bootstrap-auth.json present: True
+--- retry pre-expiry login (file-based JSON body; earlier 400 was a probe quoting fault, token NOT consumed per file-presence check above) — 2026-12-11T02:03:38.9579382+01:00 local / 2026-12-11T01:03:38.9594425Z UTC ---
+POST /api/login (valid token, pre-expiry) -> HTTP 200; authenticated=True; setup_required=True; keys: authenticated,csrf,session,setup_required; csrf/session REDACTED
+after consumption: bootstrap-token present: False | bootstrap-auth.json present: False
+--- Case B phase 2: restart to reissue token2, then wait out natural expiry ---
+restart done; new StartedAt (T1): 2026-12-11T01:04:55.45112215Z
+token2 expires_at: 1796951996.7571628  (expected T1 + ~900 s)
+GET /health after restart -> 200
+--- Case B phase 3: post-expiry refusal (real wall-clock wait completed) ---
+token2 file present: True | expires_at 1796951996.7571628 | now 1796955610.125 | expired: True | margin_s 3613.4
+POST /api/login with token2 at 2026-12-11T02:20:10.3576764Z -> HTTP 401  body: Invalid, used or expired token. Restart management for a new local token.
+after refusal: bootstrap-token present: True | bootstrap-auth.json present: True (token NOT consumed by a refused login)
+token2 issued at T1 01:04:55.45Z, expired 01:19:56.757Z; waited real elapsed time (no fabrication/shortening)

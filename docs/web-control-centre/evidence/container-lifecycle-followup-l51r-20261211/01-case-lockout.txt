@@ -1,0 +1,11 @@
+﻿=== CASE A (lockout) — 2026-12-11T02:05:40.2787669+01:00 local / 2026-12-11T01:05:40.2807635Z UTC ===
+Probe shape: POST /api/login, Host: 127.0.0.1:8765, Origin: http://127.0.0.1:8765, JSON body via file (avoids shell quoting).
+attempt 1 [01:05:40 UTC] -> HTTP 401  body: Invalid, used or expired token. Restart management for a new local token.
+attempt 2 [01:05:40 UTC] -> HTTP 401  body: Invalid, used or expired token. Restart management for a new local token.
+attempt 3 [01:05:40 UTC] -> HTTP 401  body: Invalid, used or expired token. Restart management for a new local token.
+attempt 4 [01:05:40 UTC] -> HTTP 401  body: Invalid, used or expired token. Restart management for a new local token.
+attempt 5 [01:05:40 UTC] -> HTTP 401  body: Invalid, used or expired token. Restart management for a new local token.
+attempt 6 [01:05:40 UTC] -> HTTP 429  body: Wait one minute before trying local login again.
+valid-token attempt during block [01:05:40 UTC] -> HTTP 429  body: Wait one minute before trying local login again.
+bootstrap-token still present: True
+post-cooldown valid-token attempt [01:06:52 UTC] -> HTTP 200; authenticated=True; setup_required=True; csrf/session REDACTED
