@@ -3055,6 +3055,50 @@ README-only discovery links, not application merges.
   `fullsuite-replay-head-l99-*` mid-flight.
 - **Lane count: 5 confirmed** (L102, L104, L105, L106, L107).
 
+## 2026-12-11: L102/L104/L105 landed at `cc508d21` / `d082f96a` / `6a71b79a`; L108/L109/L110 dispatched
+
+- **L102 landed at `cc508d21`** — phase-plan stage-table verification:
+  **SOUND, zero discrepancies**. All 10 stages (00–09) present; ID membership
+  matches plan exit lines and register stage fields; independent derivation
+  from all 41 requirements reproduces **34 PASS_SCOPED / 2 HOLD {L03, D02} /
+  5 NOT_RUN {H01, H02, Q01, Q02, Q03}** exactly; stage 08/09 genuinely
+  NOT_RUN (platform-authority + recorded human-owner, not inferred).
+  Fold-only advisories A-2/A-3/A-4/A-4b/N-1: L03 is "requalification pending
+  at current HEAD" (not unimplemented — batch UI selectively integrated at
+  `f6bf7577`, bounded U01–U08 PASS_SCOPED at owner `24f271ea`); D01/D03/D04
+  PASS_SCOPED text retains "independent/parent … qualification remains HOLD"
+  (resolved by the line-8 append-only rule; trio not independent/parent-
+  qualified at current HEAD); §13 has no explicit "Exit: Q01–Q03" line (Q
+  membership rests on register stage field).
+- **L104 landed at `d082f96a`** — review of the L57 favicon receipt
+  (`838163b8`): **SOUND**; 8/8 claims independently re-verified. Attribution:
+  `838163b8` **is** the L57 landing; **the "L48" mislabel lives in the L60
+  receipt line 16 (§1)** — the L57 receipt itself self-labels correctly; the
+  CURRENT-STATUS fold correction is accurate (CURRENT-STATUS's "§16" wording
+  means line 16 of §1, as L96 itself flagged). Build-context blobs
+  `bc0596c6…`/`d6abeeb3…` resolve; "v2 excludes later 838163b8" coherent.
+  Hygiene clean; byte-identical to HEAD. Advisories A-1…A-4 (code-page
+  artifact in diff context lines; baseline transcript disclosed verbatim;
+  scan-section self-referential hits under-described; dispatch file-list
+  mismatch — receipt internally consistent).
+- **L105 landed at `6a71b79a`** — review of the currentness receipt:
+  **SOUND**; 17/18 claims backed (one assertion-only G16 sentence,
+  non-load-bearing); `805d1bae` valid ancestor, characterization accurate
+  (stage07 landing `f2e92cc6` postdates the pin — "replay pending" was true);
+  rule-vs-register alignment no drift; snapshot counts re-derived 31/5/5 exact
+  at the receipt commit. Advisories: **A-1 register line 103 typo
+  "historical805d snapshot" (missing space, from `f2e92cc6`) — fold-fix at
+  the next register edit**; A-2 receipt's 31 PASS_SCOPED is the verified
+  20261203 snapshot (current 34/2/5 by design — cite row status); A-3 receipt
+  cosmetics noted without action (append-only custody).
+- **L108/L109/L110 dispatched (VALIDATE):** L108 reviews the **L80
+  dynamic-import oracle receipt** (backs `c81249e9`'s +1-test attribution
+  underpinning L99's delta); L109 reviews the **L52c H01 native-journey
+  receipt** (H01 NOT_RUN coherence); L110 reviews the **L55 Q01
+  installed-regression receipt** (Q01 feed-without-closure coherence).
+  Read-only; no register edits.
+- **Lane count: 5 confirmed** (L106, L107, L108, L109, L110).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
