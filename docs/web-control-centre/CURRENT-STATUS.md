@@ -3423,6 +3423,31 @@ README-only discovery links, not application merges.
   One lane remains active: requirement-frontier EXPLORE. No unjustified
   refill; terminal condition not yet declared. Local commit only; no push.
 
+## 2026-12-11: goal restart at `9c75a709` — terminal predicate unverified
+
+- Reparsed acceptance register: 41 rows = 34 PASS_SCOPED, 2 HOLD
+  (L03/D02), 5 NOT_RUN (H01/H02/Q01/Q02/Q03). Register has no changes
+  since remote checkpoint `128a7f7c`. Historical PASS_SCOPED remains
+  cohort-relative; these counts do not establish HEAD acceptance.
+- Worktree clean at restart; four local-only commits. Recovery-range
+  whitespace check passed and `git diff --name-only 128a7f7c..HEAD --
+  src nexus tests scripts` was empty. No application test result claimed.
+- Requirement-frontier EXPLORE was cancelled twice after resumption without
+  a report. Same session resumed with bounded partial-report instructions,
+  not a replacement reviewer or duplicated integrator investigation.
+  Exact cancellation cause and usable partial assessment are UNKNOWN.
+- Condition (a) is not met: required HOLD/NOT_RUN entries remain.
+  Condition (b) is not yet established: absence of independent runnable
+  work has no completed current assessment. Draft blocker report must not
+  be treated as a terminal proof while that question is unresolved.
+- No repetition of historical audits to fill five slots; one justified
+  lane active at this checkpoint. No push, deployment, live operations,
+  credential action, worker or occupancy-branch changes.
+- Bounded process choice: obtain the pending frontier decision rather than
+  expand another receipt-review chain. New product obligations closed: 0.
+  Active time, tokens and comparative cost NOT_AVAILABLE; no efficiency
+  or native-method certification claimed.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
