@@ -2944,6 +2944,33 @@ README-only discovery links, not application merges.
   landing waits on L98 (L58 origin) + L99 (fresh floor) + L100 (custody) +
   L101 (L85 audit) + L102 (stage table).
 
+## 2026-12-11: L98 landed at `b5817369`; L103 dispatched
+
+- **L98 landed at `b5817369`** — review of the L58 replay receipt: **all five
+  questions SOUND**. The 7-failure set is verbatim-backed (stdout L237–243,
+  failure texts per test); the AMBIGUOUS pin-drift characterization is
+  coherent (real assertion failures showing assets/inventory diverging from
+  sealed proof hashes, no re-pin or root-cause resolution — neither a
+  definite regression nor a definite pass); L58→L81 transcription faithful
+  with zero name/count drift (delta `bd7145e9..3922ed75` = 17 commits,
+  exactly 1 non-docs, no test additions → Δpassed=0 explained); harness
+  compliant with all 3 deviations disclosed and preserved (the `<repo>`
+  placeholder confirmed as expected behavior at the pin's blob); pin custody
+  verified — all 10 cited pins valid, ancestry checks pass, hash manifest
+  8/8 MATCH, receipt byte-identical `4ff95bae`→HEAD. Hygiene: 0 hits,
+  claim reproduced. **3 non-blocking advisories:** elapsed-time list ordering
+  cosmetic; §6 credential-scan artifact not preserved (claim independently
+  reproduced); L58 recorded no git blob hashes (L98 verified them). **The
+  H12 row may rely on this receipt** — origin and transcription verified.
+- **L103 dispatched (VALIDATE):** independent review of the **L74 receipt**
+  (`no-login-oracle-pin-l74-receipt-20261211.md`) — the receipt where the
+  `bb2d0747…` mislabel lives. L91 verified chain integrity and non-
+  propagation; L103 audits the receipt's INTERNAL claims: oracle-pin
+  backing, every `bb2d0747` occurrence classified (blob vs commit reference),
+  module-unmodified/test-diff evidence-vs-prose consistency, no-closure
+  framing, hygiene + byte-identity. Feeds the evidence-quality register row.
+- **Lane count: 5 confirmed** (L99, L100, L101, L102, L103).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
