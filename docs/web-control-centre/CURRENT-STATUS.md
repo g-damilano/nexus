@@ -3602,6 +3602,22 @@ README-only discovery links, not application merges.
   D02 schema reconciliation, provider binding BUILD and advanced-pool BUILD.
   Validator is gated/idle, not counted running. No push or terminal claim.
 
+## 2026-12-11: D02 schema question resolved; consumer contract queued
+
+- [Log query boundary](evidence/terminal-reconciliation-20261211/log-query-boundary.md):
+  production closed retry projection and fixture injected/redacted LogWindow
+  are incompatible. Never substitute fixture ingestion or invented service/
+  correlation attribution for qualified LOG-R source authority.
+- Snapshot severity/time/limit filtering is technically feasible, but current
+  LOG-A/E forbids filters/query/changed bodies. Queue a compatible consumer
+  contract before integration; server.py remains another BUILD's owner scope.
+- No detached helper-only BUILD to fill a slot. This prioritizes complete
+  provider binding/advanced settings over another unconsumed contract module.
+  Viewer safety STOP unchanged; no retry/tool/model bypass.
+- Four useful lines remain active: acceptance mapping, deployment contract
+  recovery and two source BUILDs. Independent binding validator is gated
+  pending candidate commit. Shortfall is explicit, not fabricated work.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
