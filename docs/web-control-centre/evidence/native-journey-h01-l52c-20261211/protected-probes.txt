@@ -1,0 +1,9 @@
+﻿GET /api/inventory -> 401 body: 
+GET /api/configuration -> 401 body: 
+GET /api/session -> 401 body: 
+GET /api/status -> 401 body: 
+GET /api/service-control -> 401 body: 
+GET /api/accounts -> 401 body: 
+POST /api/login, invalid token, NO Origin header -> 403 body: 
+POST /api/login, invalid token, same-origin Origin header -> 401 body: 
+POST /api/login, invalid token, cross-origin Origin -> 403 body: 

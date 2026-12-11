@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nexus Â· Local management</title>
+  <link rel="stylesheet" href="/components.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body class="nx">
+  <a class="nx-skip" href="#main">Skip to content</a>
+  <header class="nx-top">
+    <div class="nx-brand"><img src="/nexus-mark.svg" alt="" width="40" height="40">Nexus</div>
+    <nav id="mode-nav" class="nx-mode" aria-label="Management views" hidden>
+      <a href="#control" id="control-tab" aria-current="page">Control</a>
+      <a href="#status" id="status-tab">Service status</a>
+    </nav>
+    <div class="nx-grow"></div>
+    <button id="settings-open" class="nx-btn nx-btn-quiet" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" hidden><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-settings"></use></svg>Settings</button>
+    <label id="advanced-toggle" class="nx-check" hidden><input id="advanced" type="checkbox">Advanced</label>
+    <span class="nx-muted">Local management</span>
+  </header>
+  <main id="main" class="nx-shell nx-stack">
+    <p id="message" class="nx-note" role="status" aria-live="polite" hidden></p>
+    <section id="login" class="nx-panel nx-form nx-stack" aria-labelledby="login-title">
+      <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-lock"></use></svg><h1 id="login-title">Sign in to Nexus</h1></div>
+      <p>Configure your services without starting VPN routing.</p>
+      <p id="login-guidance" class="nx-muted">Loading sign-in optionsâ¦</p>
+      <form id="login-form" class="nx-stack">
+        <div class="nx-field"><label id="login-secret-label" for="token">Password or access code</label><input class="nx-input" id="token" type="password" autocomplete="off" required maxlength="256" aria-describedby="login-help"></div>
+        <div id="initialise-confirm" class="nx-field" hidden><label for="confirm-password">Confirm administrator password</label><input class="nx-input" id="confirm-password" type="password" autocomplete="new-password" maxlength="256"></div>
+        <label id="remember-choice" class="nx-check" hidden><input id="remember-device" type="checkbox">Remember this device for 30 days</label>
+        <div class="nx-row"><button class="nx-btn nx-btn-primary" id="sign-in" type="submit" disabled>Sign in</button><button class="nx-btn nx-btn-quiet" id="initialise-cancel" type="button" hidden>Cancel</button></div>
+      </form>
+      <p id="login-help" class="nx-muted">Wait for sign-in options to load.</p>
+    </section>
+    <div id="workspace" class="nx-stack" hidden>
+      <div class="nx-row nx-between">
+        <div class="nx-row"><button class="nx-btn nx-btn-quiet" id="refresh" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-refresh"></use></svg>Refresh evidence</button><button class="nx-btn nx-btn-quiet" id="logout" type="button">Sign out</button><button class="nx-btn nx-btn-quiet" id="revoke-sessions" type="button" hidden>Sign out other devices</button></div>
+      </div>
+      <div id="draft-context" class="nx-note nx-row nx-between" hidden>
+        <p id="draft-summary" aria-live="polite"></p>
+        <button id="resume-edit" class="nx-btn" type="button">Resume editing</button>
+      </div>
+      <section id="control" class="nx-stack" aria-labelledby="control-title">
+        <div id="control-overview" class="nx-stack">
+        <div class="nx-row nx-between">
+          <div class="nx-tight"><h1 id="control-title" tabindex="-1">Control</h1><p class="nx-muted">Your services, with explicit endpoint membership</p></div>
+           <span class="nx-state nx-unknown"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-unknown"></use></svg><span id="runtime-label">Runtime control unavailable</span></span>
+        </div>
+        <div id="runtime-summary" class="nx-note">Saved configuration is desired intent only. Loading runtime binding evidence; service availability is unknown.</div>
+        <div class="nx-row nx-between"><h2>Your services</h2><div class="nx-row"><button id="library-open" class="nx-btn nx-btn-quiet" type="button">VPN library</button><button id="add-service" class="nx-btn nx-btn-primary" type="button"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-plus"></use></svg>Add service</button></div></div>
+        <div id="services" class="nx-columns"></div>
+        </div>
+        <section id="editor" class="nx-panel nx-form nx-stack" aria-labelledby="editor-title" hidden>
+          <div><button id="editor-back" class="nx-btn nx-btn-quiet" type="button">Back to Control</button></div>
+          <div class="nx-tight"><h2 id="editor-title" tabindex="-1">Add a service</h2><p class="nx-muted">Choose endpoints first, then review the local listener. No automatic selection or activation.</p></div>
+          <form id="service-form" class="nx-stack">
+            <fieldset class="nx-stack">
+              <legend>1 Â· Choose endpoints</legend>
+              <div class="nx-field"><label for="endpoint-search">Search locations or endpoints</label><input id="endpoint-search" class="nx-input" type="search" autocomplete="off" aria-describedby="selection-help"></div>
+              <details><summary>Selection scope and eligibility</summary><p id="selection-help" class="nx-muted">Location selection affects all currently statically valid members of that location, including search-hidden rows. Whole-location deselection removes eligible members only; selected problems require explicit removal. Connectivity is unverified. Refresh never adds members to your draft.</p></details>
+              <p id="selection-evidence" class="nx-muted" role="status"></p>
+              <div class="nx-row"><button id="editor-import" class="nx-btn" type="button">Import a VPN profile</button><button id="editor-library" class="nx-btn nx-btn-quiet" type="button">VPN library &amp; accounts</button></div>
+              <div id="endpoints" class="nx-tight nx-endpoint-list" role="region" aria-label="Available endpoint profiles" tabindex="0"></div>
+              <section id="selection-problems" class="nx-note nx-tight" aria-labelledby="selection-problems-title" hidden>
+                <h3 id="selection-problems-title">Selected profiles needing review</h3>
+                <p>These remain selected regardless of search or collapsed locations. Remove explicitly to change this draft; no replacement is automatic.</p>
+                <ul id="selection-problem-list" class="nx-review nx-tight"></ul>
+              </section>
+              <div class="nx-selected nx-tight">
+                <h3 id="selected-count" aria-live="polite">0 endpoints selected</h3>
+                <details><summary>Review exact selection</summary><ul id="selection-review" class="nx-review"></ul></details>
+                <button id="editor-review-open" class="nx-btn" type="button">Review and save</button>
+              </div>
+            </fieldset>
+            <fieldset class="nx-stack">
+              <legend>2 Â· Local listener</legend>
+              <div class="nx-field"><label for="service-id">Service name / stable identity</label><input id="service-id" class="nx-input" required maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9_.:\-]*" aria-describedby="identity-help"><p id="identity-help" class="nx-muted">Unique among saved services. Use letters, digits, dots, underscores, colons or hyphens. An existing identity is preserved when editing.</p></div>
+              <div class="nx-field"><label for="port">Local proxy port</label><input class="nx-input" id="port" type="number" min="1" max="65535" required aria-describedby="port-help"><p id="port-help" class="nx-muted">Suggested from saved configuration only, not an operating-system availability check. The management port is excluded.</p></div>
+            </fieldset>
+            <div id="editor-review" class="nx-tight" tabindex="-1"><h3>3 Â· Review and save</h3><p id="save-review" class="nx-muted"></p><p id="save-blocker" class="nx-muted"></p><p id="save-observation" class="nx-note" role="status" hidden></p><div><button id="review-updated" class="nx-btn" type="button" hidden>Review updated settings</button></div></div>
+            <div class="nx-row"><button type="submit" class="nx-btn nx-btn-primary" id="save">Save configuration</button><button type="button" class="nx-btn" id="cancel-edit">Cancel</button></div>
+          </form>
+          <section id="conflict-review" class="nx-note nx-stack" aria-labelledby="conflict-title" hidden>
+            <h3 id="conflict-title" tabindex="-1">Review updated settings</h3>
+            <p>Compare your original base, current draft and latest saved settings. Choose each conflicting field explicitly. Endpoint sets are never combined automatically. Accepting updates this draft only; it does not save or activate.</p>
+            <div id="conflict-fields" class="nx-stack"></div>
+            <p id="conflict-blocker" class="nx-muted" role="status"></p>
+            <div class="nx-row"><button id="conflict-accept" class="nx-btn nx-btn-primary" type="button">Accept reviewed settings</button><button id="conflict-cancel" class="nx-btn" type="button">Cancel comparison</button></div>
+          </section>
+        </section>
+        <section id="library" class="nx-panel nx-tight" aria-labelledby="library-title">
+          <div class="nx-row"><svg class="nx-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#nx-folder"></use></svg><h2 id="library-title">VPN library &amp; account setup</h2></div>
+          <p id="library-summary" class="nx-muted">Loading profile inventoryâ¦</p>
+          <details id="library-tasks">
+          <summary>Manage accounts &amp; import profiles</summary>
+          <div class="nx-stack">
+          <h3 id="library-task-title" tabindex="-1">VPN library tasks</h3>
+          <div><button id="library-close" class="nx-btn nx-btn-quiet" type="button">Close library</button></div>
+          <div id="library-actions" class="nx-row"><button id="library-import" class="nx-btn" type="button">Import a VPN profile</button><button id="library-accounts" class="nx-btn" type="button">Manage endpoint accounts</button></div>
+          <div><button id="library-overview" class="nx-btn nx-btn-quiet" type="button" hidden>Back to library overview</button></div>
+          <p id="library-import-help" class="nx-muted" hidden>Check the existing profile inventory in endpoint selection first: discovered profiles need no reimport. Import only additional .ovpn files. Profiles are inspected without running scripts or VPNs. Account setup does not verify connectivity or make blocked profiles ready.</p>
+          <form id="account-form" class="nx-form nx-stack" autocomplete="off">
+            <section id="account-context" class="nx-note nx-tight" aria-labelledby="account-context-title" hidden>
+              <h4 id="account-context-title">Review requested account target</h4><p id="account-context-targets"></p>
+              <p>This changes account assignment only, not service membership. Existing account selections are not merged automatically.</p>
+              <button id="account-use-context" class="nx-btn" type="button">Use only the reviewed endpoint</button>
+            </section>
+            <fieldset id="account-fields" class="nx-stack" disabled>
+              <legend>Configure endpoint accounts</legend>
+              <p id="account-summary" class="nx-muted">Loading account metadataâ¦</p>
+              <p id="account-help" class="nx-muted">Account editing saves desired credentials only. Choose individual existing endpoints, including blocked profiles. Both blank fields must be replaced for every save; old usernames and passwords are never displayed. Accounts are encrypted with this installation's key.</p>
+              <div id="account-endpoints" class="nx-tight" role="group" aria-label="Account endpoint selection" aria-describedby="account-help"></div>
+              <p id="account-scope" class="nx-muted" aria-live="polite"></p>
+              <div class="nx-field"><label for="account-username">New VPN account username</label><input id="account-username" class="nx-input" type="text" autocomplete="off" maxlength="1024" required></div>
+              <div class="nx-field"><label for="account-password">New VPN account password</label><input id="account-password" class="nx-input" type="password" autocomplete="new-password" maxlength="1024" required></div>
+              <p class="nx-muted">Save desired accounts only. An active runtime retains its old credentials until stopped, rebound through trusted integration and freshly qualified. No automatic start or live verification.</p>
+              <div><button id="account-save" class="nx-btn nx-btn-primary" type="submit">Save desired accounts</button></div>
+            </fieldset>
+            <p id="account-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          </form>
+          <details id="profile-import">
+            <summary id="import-toggle">Import a VPN profile</summary>
+            <form id="import-form" class="nx-form nx-stack">
+              <div class="nx-row"><button id="import-single-mode" class="nx-btn" type="button" aria-pressed="true">One file</button><button id="import-batch-mode" class="nx-btn" type="button" aria-pressed="false">Several files</button></div>
+              <fieldset id="import-fields" class="nx-stack">
+                <legend>Add to the profile library</legend>
+                <div class="nx-field"><label for="import-region">Location label</label><input id="import-region" class="nx-input" required maxlength="80" autocomplete="off" aria-describedby="import-help"></div>
+                <div class="nx-field"><label for="import-file">VPN profile (.ovpn)</label><input id="import-file" class="nx-input" type="file" accept=".ovpn" required aria-describedby="import-help"></div>
+                <p id="import-help" class="nx-muted">Choose a location label to group this profile. One file, up to 1 MiB. No archives, scripts or automatic selection. Existing files are never overwritten. Profiles needing separate credentials remain blocked unless you explicitly choose managed account setup below. Missing dependencies remain blocked and are not retained.</p>
+                <label class="nx-check"><input id="import-managed-account" type="checkbox" aria-describedby="import-managed-help">Import for managed account setup</label>
+                <p id="import-managed-help" class="nx-muted">Allows only a bare auth-user-pass directive, without a filename or arguments. No credential files, key passphrases or scripts. After import, choose the endpoint in Configure endpoint accounts above and save its account. Import does not assign an account, select service members, start routing or verify authentication or connectivity.</p>
+                <div><button id="import-submit" class="nx-btn nx-btn-primary" type="submit">Inspect and import profile</button></div>
+              </fieldset>
+              <section id="batch-import" class="nx-stack" aria-labelledby="batch-title" hidden>
+                <h4 id="batch-title" tabindex="-1">Review several profiles</h4>
+                <p id="batch-help" class="nx-muted">Choose 1â32 .ovpn files, up to 1 MiB each and 2 MiB total (3 MiB request). Assign every location explicitly and review the original filenames. Managed setup is opt-in per file, not an account assignment. No archives, directories, companion files, overwrite or automatic service selection.</p>
+                <fieldset id="batch-fields" class="nx-stack">
+                  <legend>Files and explicit locations</legend>
+                  <div class="nx-field"><label for="batch-files">VPN profiles (.ovpn)</label><input id="batch-files" class="nx-input" type="file" accept=".ovpn" multiple aria-describedby="batch-help"></div>
+                  <div id="batch-review" class="nx-stack"></div>
+                  <p id="batch-notice" class="nx-note" role="status">No files chosen.</p>
+                  <p id="batch-blocker" class="nx-muted" role="status"></p>
+                  <div><button id="batch-submit" class="nx-btn nx-btn-primary" type="button" disabled>Import reviewed files once</button></div>
+                </fieldset>
+                <p class="nx-muted">One ordered request, not an atomic transaction. Accepted files stay imported. Unconfirmed files may have been written and are fenced against retry; refresh cannot prove which request created a profile. Import does not verify connections, select service members, assign accounts, start or apply routing.</p>
+                <div><button id="batch-refresh" class="nx-btn" type="button">Refresh evidence â never reimport</button></div>
+                <section aria-labelledby="batch-results-title" class="nx-stack">
+                  <h4 id="batch-results-title" tabindex="-1">Per-file results</h4>
+                  <p id="batch-empty" class="nx-muted">No batch submitted.</p>
+                  <div id="batch-results" class="nx-stack" aria-live="polite"></div>
+                  <div><button id="batch-remaining" class="nx-btn" type="button" disabled>Review explicitly selected remaining files</button></div>
+                </section>
+              </section>
+              <p id="import-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+              <div><button id="import-account-action" class="nx-btn" type="button" hidden>Set up imported endpoint account</button></div>
+              <div><button id="return-to-selection" class="nx-btn" type="button" hidden>Return to endpoint selection</button></div>
+            </form>
+          </details>
+          </div>
+          </details>
+        </section>
+      </section>
+      <section id="status" class="nx-stack" aria-labelledby="status-title" hidden>
+        <div class="nx-tight"><h1 id="status-title" tabindex="-1">Service status</h1><p id="status-summary" class="nx-state nx-unknown">Runtime observations unavailable</p></div>
+        <p class="nx-note">Management availability is not service availability. Missing observations are unknown, not healthy or stopped.</p>
+        <div id="status-services" class="nx-columns"></div>
+        <section class="nx-panel nx-tight"><h2>History &amp; incidents</h2><p id="history-summary">No runtime history or incident observations are available. No uptime or outage duration can be inferred.</p><p class="nx-muted">Review controls from the affected service. History recovery changes diagnostic history only, never service configuration or live routing.</p></section>
+        <details id="history-tools" class="nx-panel nx-stack">
+          <summary>Back up or repair diagnostic history</summary>
+          <h3 id="history-task-title" tabindex="-1">Diagnostic history tasks</h3>
+          <p id="history-context" class="nx-muted">Installation-wide diagnostic history. Backups and repairs include retained services, not only the originating service. Current availability and VPN runtime are never restored.</p>
+          <div class="nx-row"><button id="history-close" class="nx-btn nx-btn-quiet" type="button">Back to service status</button><button id="history-task-back" class="nx-btn nx-btn-quiet" type="button" hidden>Back to history tasks</button></div>
+          <p class="nx-muted">History only, not a configuration or credential backup. Encrypted backups work with this installation's identity and key. Restoring replaces diagnostic history, never starts a VPN, and never restores current availability. Existing bytes are preserved privately before replacement; up to three recovery archives are retained.</p>
+          <div><button id="history-export" class="nx-btn" type="button">Download encrypted history backup</button></div>
+          <div id="history-actions" class="nx-row"><button id="history-repair-open" class="nx-btn" type="button">Repair from a history backup</button><button id="history-archives-open" class="nx-btn" type="button">Manage preserved archives</button></div>
+          <p id="history-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          <section id="history-repair-task" class="nx-stack" aria-label="History backup repair" hidden>
+          <form id="history-form" class="nx-form nx-stack">
+            <fieldset id="history-fields" class="nx-stack">
+              <legend>Repair from a saved history backup</legend>
+              <div class="nx-field"><label for="history-file">Encrypted history backup (.nxbak)</label><input id="history-file" class="nx-input" type="file" accept=".nxbak" required aria-describedby="history-file-help"></div>
+              <p id="history-file-help" class="nx-muted">Choose a backup from this installation, up to 6 MiB. First validate and review; no repair occurs until you confirm the server preview. Invalid or foreign backups are rejected. Corrupt evidence is not downloaded or automatically erased.</p>
+              <div><button id="history-preview" class="nx-btn nx-btn-primary" type="submit">Validate and preview repair</button></div>
+            </fieldset>
+          </form>
+          <div><button id="history-capacity-action" class="nx-btn" type="button" hidden>Review archives to free capacity</button></div>
+          </section>
+          <section id="history-archive-task" class="nx-stack" aria-labelledby="archive-title" hidden>
+            <h3 id="archive-title">Preserved recovery archives</h3>
+            <div><button id="history-return-repair" class="nx-btn" type="button" hidden>Return to repair and validate again</button></div>
+            <p class="nx-muted">Nothing is automatically deleted. To free one of the three local slots, download its encrypted evidence, save a copy, then explicitly review removal of that local archive. This evidence is not a history restore backup. Keep this installation's matching identity and key separately; the server cannot verify that your downloaded copy was saved.</p>
+            <button id="archive-list" class="nx-btn" type="button">Review preserved archives</button>
+            <div id="archive-items" class="nx-stack"></div>
+            <form id="archive-form" class="nx-form nx-stack" hidden>
+              <fieldset id="archive-fields" class="nx-stack">
+                <legend>Keep evidence before freeing capacity</legend>
+                <p id="archive-selected" class="nx-muted"></p>
+                <label class="nx-row"><input id="archive-saved" type="checkbox" required> I saved the encrypted evidence download and will retain it with the matching installation identity/key.</label>
+                <button id="archive-preview" class="nx-btn" type="submit">Review removal of this local archive</button>
+              </fieldset>
+            </form>
+            <p id="archive-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+          </section>
+        </details>
+      </section>
+      <section id="advanced-panel" class="nx-panel nx-stack" aria-labelledby="advanced-title" hidden>
+        <h2 id="advanced-title">Advanced Â· saved revisions</h2>
+        <p class="nx-muted">Saved intent, runtime lifecycle and service availability are separate evidence.</p>
+        <p class="nx-muted">Explicit local display preference, not an additional privilege level. Recorded applied revisions are saved claims, not runtime observations.</p>
+        <div id="advanced-services" class="nx-tight"></div>
+        <p class="nx-muted">Logs unavailable in this installation</p>
+        <p class="nx-muted">Live log filters, pause/resume and redacted log export are not delivered. Applied records are process-local history, not continuous health evidence.</p>
+      </section>
+    </div>
+  </main>
+  <dialog id="settings-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="settings-title" aria-describedby="settings-help">
+    <h2 id="settings-title">Settings</h2>
+    <p id="settings-help" class="nx-muted">Manage VPN provider connection files and saved service credentials. These are separate from your Nexus administrator password.</p>
+    <section class="nx-stack" aria-labelledby="settings-provider-title">
+      <h3 id="settings-provider-title">VPN provider setup</h3>
+      <p id="provider-scope" class="nx-note" role="status">Loading provider setup availabilityâ¦</p>
+      <div class="nx-field"><label for="provider-select">Provider</label><select id="provider-select" class="nx-input" disabled><option value="">No provider selected</option></select></div>
+      <div class="nx-row"><button id="provider-refresh" class="nx-btn nx-btn-quiet" type="button">Refresh provider setup</button></div>
+      <section id="provider-setup-panel" class="nx-stack" hidden aria-labelledby="provider-setup-title">
+        <h4 id="provider-setup-title">Provider setup</h4>
+        <p id="provider-library-version" class="nx-muted"></p>
+        <p id="provider-phase" class="nx-note" role="status" aria-live="polite"></p>
+        <form id="provider-credentials-form" class="nx-stack">
+          <fieldset id="provider-credential-fields" class="nx-stack" disabled>
+            <legend>1 Â· Provider service credentials</legend>
+            <div class="nx-field"><label for="provider-username">Service username</label><input id="provider-username" class="nx-input" autocomplete="off" maxlength="1024" required></div>
+            <div class="nx-field"><label for="provider-password">Service password</label><input id="provider-password" class="nx-input" type="password" autocomplete="off" maxlength="1024" required></div>
+            <button id="provider-stage" class="nx-btn" type="submit">Stage credentials for the sample test</button>
+          </fieldset>
+        </form>
+        <p class="nx-muted">Draft credentials are encrypted for this setup session only. Persistent provider accounts and downloads are not connected in this build. HTTP does not encrypt credentials in transit.</p>
+        <div class="nx-row"><button id="provider-test" class="nx-btn nx-btn-primary" type="button" disabled>2 Â· Test one sample connection</button><button id="provider-complete" class="nx-btn" type="button" disabled>3 Â· Continue setup</button><button id="provider-cancel" class="nx-btn nx-btn-quiet" type="button" disabled>Cancel provider setup</button></div>
+      </section>
+      <p id="provider-result" class="nx-note" role="status" aria-live="polite" hidden></p>
+      <p>Use your provider's VPN/service credentials, which may differ from its website login. Saved credentials are encrypted for this installation and reused for the profiles you select.</p>
+      <div class="nx-row"><button id="settings-import" class="nx-btn nx-btn-primary" type="button">Import provider files</button><button id="settings-accounts" class="nx-btn" type="button">Manage service credentials</button></div>
+      <p class="nx-muted">Current setup uses provider-supplied files. Automatic provider-specific retrieval is not available yet. Importing or saving credentials does not start or verify a VPN.</p>
+    </section>
+    <div class="nx-row"><button id="settings-sessions" class="nx-btn" type="button" hidden>Sign out other devices</button><button id="settings-close" class="nx-btn nx-btn-quiet" type="button">Close settings</button></div>
+  </dialog>
+  <dialog id="control-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="control-review-title" aria-describedby="control-review-help">
+    <h2 id="control-review-title">Review runtime action</h2>
+    <p id="control-review-help" class="nx-muted">Review the exact server target and peer impact. Cancel or Escape sends no action.</p>
+    <div id="control-review" class="nx-stack"></div>
+    <div class="nx-row"><button id="control-cancel" class="nx-btn" type="button">Cancel</button><button id="control-confirm" class="nx-btn nx-btn-danger" type="button">Confirm action</button></div>
+  </dialog>
+  <dialog id="history-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="history-review-title" aria-describedby="history-review-help">
+    <h2 id="history-review-title">Review diagnostic history repair</h2>
+    <p id="history-review-help" class="nx-muted">This replaces diagnostic history only and preserves displaced bytes privately. Imported samples remain historical. Review expires after 60 seconds; new observations or configuration changes invalidate it. No VPN action is sent.</p>
+    <div id="history-review" class="nx-stack"></div>
+    <div class="nx-row"><button id="history-cancel" class="nx-btn" type="button">Cancel repair</button><button id="history-confirm" class="nx-btn nx-btn-danger" type="button">Preserve evidence and restore history</button></div>
+  </dialog>
+  <dialog id="archive-dialog" class="nx-panel nx-stack nx-control-review" aria-labelledby="archive-review-title" aria-describedby="archive-review-help">
+    <h2 id="archive-review-title">Remove one local evidence archive?</h2>
+    <p id="archive-review-help">This permanently removes only the selected local encrypted archive. Your download is not verified by the server. Cancel if you have not saved it. Current diagnostic history, configuration and VPN runtime are not changed. Review expires after 60 seconds; there is no automatic retry.</p>
+    <div id="archive-review" class="nx-stack"></div>
+    <div class="nx-row"><button id="archive-cancel" class="nx-btn" type="button">Keep local archive</button><button id="archive-confirm" class="nx-btn nx-btn-danger" type="button">Remove this local archive</button></div>
+  </dialog>
+</body>
+</html>

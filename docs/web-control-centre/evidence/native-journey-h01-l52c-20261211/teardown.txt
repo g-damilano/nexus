@@ -1,0 +1,19 @@
+Teardown verification — L52c, 2026-12-11 (~01:36 UTC)
+
+1. Launch process stopped
+   - Listener on 127.0.0.1:18768 was python PID 26212 (child of harness shell sh_262aca1b7001VdMh1qfOTXnoIy).
+   - Stop-Process -Force issued; background command completed with exit code 1 (expected consequence of the forced kill; stderr file was 0 bytes, so no error text was lost to the log).
+2. Port 18768 free
+   - Get-NetTCPConnection -LocalPort 18768 after kill: 0 listeners. Ports 8765/8766 were never bound by this lane.
+3. Isolated dirs removed
+   - C:\Users\giaco\AppData\Local\Temp\opencode\nexus-l52c-state  -> Test-Path False (removed)
+   - C:\Users\giaco\AppData\Local\Temp\opencode\nexus-l52c-logs   -> Test-Path False (removed, incl. the two 0-byte redirected sinks nexus_debug.log / nexus_info.log)
+4. Source tree residue
+   - No src\*.log created during the run (checked before and after: none in src/).
+   - Repo-root pre-existing logs byte-identical to baseline (nexus.log 0 B; nexus_debug.log 9475515 B; nexus_info.log 29521957 B; two 2025 rotated logs unchanged). Not touched.
+   - -B (no bytecode writes) used; no new __pycache__ attributed to this run.
+5. Containers untouched
+   - nexus-preview: /health 200 before AND after this lane ({"management": "available"}). No container/volume operation performed by this lane.
+   - Parallel lanes' containers (nexus-l51r-expiry, nexus-l51r-lockout) observed running; not touched.
+   - Observation (not caused by this lane): nexus-preview uptime read "Up 14 hours" at first check (~01:15 UTC) and "Up 14 minutes" at teardown (~01:36 UTC) — consistent with the separately authorized L45c preview restart recorded in CURRENT-STATUS.md; recorded here only for honesty.
+   - Observation (not caused by this lane): working tree showed ' M src/nexus/management/static/index.html' and ' M nexus/management/static/index.html' at teardown; the parallel L54 skip-link-focus-fix evidence dir (untracked) is present. This lane wrote no files under src/ or nexus/.

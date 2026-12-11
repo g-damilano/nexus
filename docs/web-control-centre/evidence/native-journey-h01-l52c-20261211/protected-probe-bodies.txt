@@ -1,0 +1,8 @@
+﻿GET /api/inventory (curl, unauthenticated):
+Local login required. HTTP_STATUS:401
+
+
+POST /api/login (curl, invalid token, same-origin):
+Invalid, used or expired token. Restart management for a new local token. HTTP_STATUS:401
+
+NOTE: PowerShell stream reader returned empty bodies for 401/403; curl captured exact bodies. Total deliberate invalid-token attempts so far: 2 (lockout threshold is 5; no lockout observed).

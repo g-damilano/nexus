@@ -1,0 +1,16 @@
+﻿State dir listing (name, bytes) — contents of credential.key and bootstrap-token NEVER read:
+\diagnostic-history <dir>
+\profiles <dir>
+\.management.lock 1
+\bootstrap-auth.json 113
+\bootstrap-token 44
+\configuration.json 49
+\credential.key 45
+\instance-id 37
+\diagnostic-history\.management.lock 1
+\diagnostic-history\history.json 105
+
+bootstrap-auth.json: verifier hash present (value NOT recorded), expires_at=1796952711.436954 UTC (2026-12-11T01:31:51.4370000Z). lifetime ~900s from launch.
+bootstrap-token file present: True (value NOT read, NOT recorded).
+instance-id present: True; credential.key present: True (values NOT read).
+admin-auth.json present (should be False pre-initialise): False
