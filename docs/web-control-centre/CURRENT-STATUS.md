@@ -3487,6 +3487,28 @@ README-only discovery links, not application merges.
   Five lanes active. Await actual coverage reports, not another inferred
   all-blocked conclusion.
 
+## 2026-12-11: acceptance reconciliation inventory — mapping still open
+
+- Acceptance/NOW lane returned bounded PARTIAL: 41 register rows plus 95
+  operative plan source-line units inventoried = 136 reconciliation units.
+  These are line units, not a claim of 136 atomic requirements.
+  Full evidence/current-source/action mapping completed: 0/136.
+- All 129 row evidence references resolve to tracked objects at `efdb84f8`.
+  This establishes reference existence only, not execution applicability,
+  observations or acceptance. Both assigned source documents are unchanged
+  through `8ff4ae67`; status/report-only movement does not close mappings.
+- Earlier terminal recommendation is unsupported by this inventory.
+  Unmapped dispositions remain UNKNOWN, not implicitly HOLD.
+- Same session continues with thirteen prioritized row mappings:
+  L03/D02/H01/H02/Q01/Q02/Q03 and S07/C01/C03/D01/D03/D04.
+  Remaining rows/plan clauses stay queued within the existing scope.
+- Execution correction: EXPLORE agents are search-only and cannot write
+  their requested evidence files. All five lanes now return mappings in
+  reports for sole-writer integrator persistence. No attempted permission
+  bypass, replacement session, duplicated review or extra environment.
+- Five lanes running with GPT-6.1 Sol as requested; no terminal predicate,
+  product change, fresh tests, push or gate closure claimed.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
