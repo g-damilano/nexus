@@ -89,7 +89,8 @@ def install_transaction_contract(profile, invocation):
                   lifecycle_contract=LIFECYCLE_CONTRACT,
                   install_steps=INSTALL_STEPS,
                   matrix_kinds=MATRIX_KINDS,
-                  retry_semantics="idempotent_replay_of_completed_steps",
+                  retry_semantics=("idempotent_replay_of_completed_steps plus "
+                                   "re-evaluation_of_recorded_non_ok_entries"),
                   resume_semantics="exact_identity_and_first_incomplete_step")
     return result
 

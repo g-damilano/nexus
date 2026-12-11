@@ -79,7 +79,10 @@ def test_install_transaction_contract_declares_steps_matrix_and_semantics(
     assert result["install_steps"] == INSTALL_STEPS
     assert result["matrix_kinds"] == MATRIX_KINDS
     assert MATRIX_KINDS == ("fresh", "existing", "conflict", "failed")
-    assert result["retry_semantics"] == "idempotent_replay_of_completed_steps"
+    # L76 finding #2: the declaration must name BOTH retry behaviors — replay
+    # of completed steps AND re-evaluation (recovery) of recorded non-OK entries.
+    assert result["retry_semantics"] == ("idempotent_replay_of_completed_steps "
+                                         "plus re-evaluation_of_recorded_non_ok_entries")
     assert result["resume_semantics"] == "exact_identity_and_first_incomplete_step"
     read_only_flags(result)
 
