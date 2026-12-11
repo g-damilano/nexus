@@ -1,0 +1,120 @@
+L85 (VALIDATE) — independent soundness review of L45c receipt fd7838eb
+Auditor lane: L85. Single-agent advisory review; no register change; no closure claims.
+Date: 2026-12-11 (local ~11:07 +01:00 / ~10:07Z onward).
+
+A. PIN IDENTITY CHECK (fd7838eb vs HEAD; HEAD was 6d88b0b9 at first check, bc1d5c9a at re-check)
+   git diff --stat fd7838eb HEAD -- <receipt> <evidence dir>  -> empty (exit 0).
+   Blob comparison, all 14 artifacts IDENTICAL at fd7838eb and HEAD:
+     baseline.json                                  1c3f3bedaf97d5af08dc8836277f04f3f1f248d3
+     u01-empty-inventory.json                       36c7501a51e422d1c46bdab6aaf8b2ac1ec7af68
+     u01-results.json                               23794b96a8dbcf8d1c57c513747b4d21c57905bb
+     u02-results.json                               61157e4f4c669da9fcdbbfedce199358ba464455
+     u03-results.json                               c723ccf04abaca9be33676bbc8ebe42c7a766648
+     u04-results.json                               d04e02d9f3b7d0219e55e5a6f9ec73b26e429fd2
+     u05-results.json                               5bcb9c10eeee4f9f1c7d156f44dfee13760599d2
+     u06-results.json                               a075ad8a262c8fe15d8bd4aacb8d3885a461ae72
+     u07-results.json                               d8e253fa71930f4323acb6a633ac1702603cf792
+     u08-1440-results.png                           426616a4ba638c62de33ee7ad9cc8dbcee8a86aa
+     u08-1440.png                                   81858138853a06028b53296e7ff6ae303dbf24fe
+     u08-320.png                                    facd8b9594dcf4019404db0e20e094ad48c62c2b
+     u08-results.json                               444aad4a9837f88b55bda859bfe613329d02ef78
+     installed-browser-replay-full-l45c-receipt-20261211.md  7eb9d0e34524c657064c7fef7db88dd552aa5d5a
+   Note: HEAD moved past fd7838eb via concurrent lanes' commits (L73/L80/L81/L82/L83/L84 receipts and
+   status folds, plus test commit c81249e9 modifying tests/test_management_topology_preflight.py);
+   none touch the L45c artifacts. Blob comparison re-run at HEAD bc1d5c9a: 0 of 14 differing.
+   Byte-identity confirmed at both check times.
+
+B. ARTIFACTS READ (all 14, from working tree == fd7838eb bytes)
+   receipt (97 lines); baseline.json (92); u01-results (48); u01-empty-inventory (38);
+   u02-results (53); u03-results (33); u04-results (58); u05-results (45);
+   u06-results (32); u07-results (57); u08-results (106); 3 PNGs (binary).
+
+C. SHA-256 STRING CONSISTENCY (local read-only reconstruction; no app run)
+   Reconstructed 79-byte synthetic profile (matches tests/test_managed_service_control.py:55 shape):
+     "client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHETIC CA\n</ca>\n" (LF, 79 B)
+   sha256 = 9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92 (64 chars)
+     -> EQUALS the value recorded in u05-results.json:32-33, u06-results.json:17-18,
+        u08-results.json:57 and :92.
+   Reconstructed 94-byte variant (same + "auth-user-pass\n"):
+     sha256 = f84e7a0e34de62c540b84acfa48944923566e165d4082b853aecd58e33a936a9 (64 chars)
+     -> EQUALS u02-results.json:42 (u02b.ovpn).
+   u02-results.json:41 (u02a.ovpn) and u03-results.json:18 (u03a.ovpn) record
+     "9b9ff09cf6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92" — 62 chars.
+   A SHA-256 cannot be 62 hex chars; all eight 79-B files are the same content, so the u02/u03
+   recorded string is a transcription error (drops 2 chars relative to the true digest).
+   Within u02/u03 both sides of each "match": true pair carry the same 62-char string, so the
+   files are internally self-consistent but externally inconsistent with u05/u06/u08 and with the
+   true digest. Receipt truncates to "9b9ff09c…1d92" everywhere — consistent with the true 64-char
+   digest; the receipt text itself is unaffected. Classification: cosmetic evidence typo, not a
+   substance issue; flagged as internal inconsistency (advisory).
+
+D. READ-ONLY CONTAINER CHECKS (docker ps / inspect --format / exec ls only — no env echoed,
+   no writes, no restart, no HTTP to the app, no login/token/initialise/browser action)
+   docker ps: 4e3fe5827e9c nexus-management:development Up 9 hours 127.0.0.1:8765->8766/tcp (running).
+   docker inspect --format: status=running startedAt=2026-12-11T01:22:48.359897483Z
+     image=nexus-management:development user=10001:10001 readonlyRootfs=true
+     ports={"8766/tcp":[{"HostIp":"127.0.0.1","HostPort":"8765"}]}
+     mounts=volume:nexus-state->/var/lib/nexus
+     -> matches receipt §1 and baseline.json container block exactly (incl. ns-precision StartedAt).
+   docker exec ls -la --time-style=full-iso /var/lib/nexus/profiles (and -R):
+     Top level: probe-exact1, probe-exact2-0, probe-exact2-1, synthetic-a, synthetic-b, synthetic-c,
+       synthetic-d, synthetic-e, synthetic-g, synthetic-j, synthetic-k, synthetic-l. 12 dirs total.
+     synthetic-f / synthetic-h / synthetic-i ABSENT (backs U04 V2/V3 zero-wire claims for their window).
+     probe dirs EMPTY (0 files each) — matches u02 side_effect_observation and §4 last-paragraph claim.
+     Files: synthetic-a/u02a.ovpn 79 B; synthetic-b/u02b.ovpn 94 B; synthetic-c/u03a.ovpn 79 B
+     (ONLY file in synthetic-c — backs u03c-never-published); synthetic-d/u04a.ovpn 79 B;
+     synthetic-e/u04b.ovpn 79 B; synthetic-g/u04d.ovpn 79 B; synthetic-j/u06a.ovpn 79 B;
+     synthetic-k/u08a.ovpn 79 B; synthetic-l/u08b.ovpn 79 B. All -rw------- (0600), owner nexus.
+     Dir mtimes (Z): probe-exact1 04:31:08.156; probe-exact2-0 04:31:08.312; probe-exact2-1 04:31:08.372;
+       synthetic-a 04:56:56.256; synthetic-b 04:56:56.376; synthetic-c 05:12:45.464;
+       synthetic-d 05:44:39.360; synthetic-e 05:44:39.496; synthetic-g 06:14:53.592;
+       synthetic-j 06:49:15.280; synthetic-k 08:31:32.876; synthetic-l 08:38:13.668.
+     File mtimes (Z): u02a 04:56:56.118; u02b 04:56:56.261; u03a 05:12:45.269; u04a 05:44:39.223;
+       u04b 05:44:39.366; u04d 06:14:53.467; u06a 06:49:15.147; u08a 08:31:32.727; u08b 08:38:13.527.
+     -> All nine §5 corrected anchors (04:31:08 / 04:56:56 / 05:12:45 / 05:44:39 / 06:14:53 /
+        06:49:15 / 08:31:32 / 08:38:13) confirmed; u08 recorded mtimes 08:31:32Z and 08:38:13Z exact.
+     -> NO DRIFT observed since the lane's ~08:45Z read; state matches the receipt exactly.
+   docker exec ls -la /var/lib/nexus:
+     admin-auth.json 351 B (Dec 11 01:30) — matches baseline "351 B mode 600, created 01:30 UTC";
+     admin-password-required 12 B (Dec 11 01:30) — matches baseline "12 B 'password-v1'";
+     configuration.json 49 B (Dec 10 10:29) — matches baseline "untouched";
+     credential.key 45 B (Dec 10 10:29) — matches baseline "untouched";
+     instance-id 37 B (Dec 10 10:29) — matches baseline "untouched";
+     bootstrap-token ABSENT; bootstrap-auth.json ABSENT — matches baseline "deleted by initialise".
+     Also present (not claimed either way, no inconsistency): .management.lock 1 B (Dec 10 10:29),
+     diagnostic-history/ (Dec 11 01:22), nexus_debug.log / nexus_info.log (Dec 11 08:38).
+   docker exec date -u: 2026-12-11T10:13:52Z (container clock observed; consistent with host clock).
+
+E. CREDENTIAL-SHAPE SCAN (all 14 artifacts; PNGs scanned as binary)
+   Patterns: bearer/basic auth headers, JWT (eyJ...), password/passwd/passcode/secret/api-key/token
+   key-value assignments, cookie assignments, PRIVATE KEY blocks, hex runs >=32, base64-like runs >=40.
+   Text hits: ONLY (a) 40-hex git blob IDs of public static assets (app.js/index.html/css/svg pins),
+   (b) sha256 digests of the 79-B/94-B synthetic profiles and of working-tree bytes, (c) sha256 values
+   in baseline.json provenance block. NONE are credentials. baseline.json token/password mentions are
+   descriptive ("43 chars + newline = 44 B", "18-char password", "<REDACTED>") — no literals.
+   Receipt §1 uses "<REDACTED>" ✓.
+   PNG binary scan: sizes u08-320.png 23499 B, u08-1440.png 50295 B, u08-1440-results.png 50280 B —
+   equal to the byte counts recorded in u08-results.json:58 and :93 exactly. No keyword hits
+   (password/token/secret/cookie/authorization/bearer/api_key/session), no printable ASCII runs
+   >=40 chars. CLEAN.
+   -> Receipt §8 "credential scan clean" claim INDEPENDENTLY CONFIRMED (advisory note: the receipt's
+      gloss "all matches are descriptive 'none recorded' statements" slightly undersells that hash-
+      shaped strings also match generic patterns; they are content hashes, not credentials).
+
+F. INTERNAL CROSS-CHECKS (no re-execution)
+   Summary-line progression across files: 0 (U01 empty) -> 2 (U02) -> 3 (U03) -> 5 (U05 refresh,
+   counting V1's actually-written d/e) -> 6 (U05 Attempt 6) -> 7 (U06) -> 8 (U08 320) -> 9 (U08 1440).
+   Consistent with container: 9 published profiles (a,b,c,d,e,g,j,k,l) ✓.
+   u05 refresh row accounting: 3 accepted + 1 duplicate_existing + 1 not_attempted + 5 unconfirmed +
+   1 unsupported = 11 rows / 5 attempts ✓ matches "11 rows retained, 5 attempts".
+   8 batch attempts (U02,U03,V1,V2,V3,Attempt6,Attempt7,Attempt8) + U06 single import (not a batch
+   attempt) = 9 published files ✓.
+   u04 result_rows_total "5 attempts (U02, U03, V1, V2, V3)" ✓ consistent with u05 "attempts: 5" at refresh.
+   "Attempt 8" section-title claim: browser-side only; not verifiable read-only now; internally consistent.
+
+G. METHOD / BOUNDARY LOG
+   Scan script written to C:\Users\giaco\AppData\Local\Temp\opencode\l85-scan.ps1 (approved temp dir,
+   outside the repo). Repo writes limited to this evidence dir + the L85 receipt. No git commits or
+   pushes (orchestrator is sole committer). No test-suite re-execution (documentation/evidence audit
+   only). No app HTTP calls, no browser re-execution, no login/token/initialise attempts. No lane
+   worktrees entered. Container touched read-only only; left running and unchanged.
