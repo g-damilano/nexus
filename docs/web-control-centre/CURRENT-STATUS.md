@@ -2542,6 +2542,28 @@ README-only discovery links, not application merges.
   H12 row now cites L81's new floor (7/4008/8/4 @ `195ef60d`); H14 row cites L73;
   final wording waits on L86; frontier section waits on L84.
 
+## 2026-12-11: L83 landed at `b4e57172`; L87 dispatched
+
+- **L83 landed at `b4e57172`** — independent review of `846937d2` (L79
+  retry_semantics declaration): all five questions SOUND. Declaration
+  correctness traced through `retry_step` (recorded-OK replays, recorded-non-OK
+  overwrites, unrecorded records); assertion update is a single discriminating
+  test citing L76 finding #2; commit discipline exact (+2/−1 producer, +4/−1
+  test, no gated files touched); receipt accuracy verified with one cosmetic
+  advisory (the review brief's "lane-end `a9f08128`" string is not a valid
+  object — it is only a substring of `ec1c24a4…` in the L77 teardown record;
+  the receipt's own pin `195ef60d` is valid; substance unaffected); replay 74
+  passed / EXIT=0 twice at the detached pin with verbatim guards. No register
+  change; worktree removed cleanly.
+- **L87 dispatched (VALIDATE):** independent soundness review of the L81 floor
+  receipt (`6d88b0b9`) — Δpassed +158 arithmetic re-add, failure-list
+  byte-identity vs L58 reference, totals/guard/plugin-hash corroboration,
+  honesty of non-claims (H12 OPEN, floor-pin staleness disclosure), credential
+  hygiene. The new floor is the comparison basis for all future replays, so an
+  independent check is load-bearing. Non-overlapping with L82, L84, L85, L86.
+- **Lane count: 5 confirmed** (L82, L84, L85, L86, L87). Blocker-report reframe
+  unchanged: H14 final wording waits on L86; frontier section waits on L84.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
