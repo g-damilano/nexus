@@ -2666,6 +2666,41 @@ README-only discovery links, not application merges.
   frontier section carries L90 dependency; H14 wording waits on L86; the
   evidence-quality row now cites L85 (F-1..F-7) + L87 (staleness advisory).
 
+## 2026-12-11: L89 landed at `914a6667`; L92 dispatched
+
+- **L89 landed at `914a6667`** — independent review of the L73 receipt
+  (`e582fcb7`): **SOUND for H14-reframe consumption**. All BuildKit v0.35.1
+  source citations verified against the upstream tag (convert.go:1500-1501,
+  1597-1654; edge.go:199-205, 641-650 — spans exact; `llb.IgnoreCache` appears
+  exactly once in convert.go); all four upstream issues real and on-topic
+  (buildx#2387, buildx#2525, buildkit#5644, buildkit#4437); internal
+  consistency sound (every claim traces to evidence; L65/L68 reference values
+  faithful transcriptions). **6 advisories**, none blocking. Key ones:
+  - **A5 (load-bearing for the reframe):** the "BuildKit v0.35.1 bundled with
+    Docker Desktop 29.10.1" attribution has **no preserved evidence** — file 01
+    records `docker buildx version: v0.39.0` (client plugin, does NOT establish
+    the daemon's BuildKit). The H14 row must carry the version as
+    **"asserted, method not preserved"**, not "verified". Mitigation: mechanism
+    verified at v0.35.1 AND master (identical behavior), verdict empirical.
+  - A1: convert_copy.go citation off by one line (logic verbatim correct).
+  - A4: both pip-timestamp probes are narrative records without preserved raw
+    output — not independently re-derivable.
+  - A6: L73's own scan record (file 11) is stale vs the committed receipt
+    (ran against a ~6-line-shorter draft); substance unaffected.
+- **Orchestrator disposition (H14 row wording):** L73's cause analysis stands
+  as the H14 input with the version-attribution caveat carried explicitly;
+  L86's epoch probe remains the pending stabilizer question. H14 stays OPEN.
+- **L92 dispatched (VALIDATE):** independent review of the L69 goal-state memo
+  (`195ef60d`) — register spot-checks vs the 41-requirement register, NOW-clause
+  staleness flags, blob-identity claim, §3/§6 retro-consistency against later
+  landings (L84 subsumption=0, L81 floor, L85 advisories), hygiene. Last major
+  landed artifact without an independent review; feeds the reframe frontier
+  section. Read-only; no overlap with L90 (L90 audits L84's receipt).
+- **Lane count: 5 confirmed** (L86, L88, L90, L91, L92). Blocker reframe:
+  evidence-quality row now cites L85 (F-1..F-7) + L87 (staleness) + L89 (A5
+  version caveat); frontier section waits on L90 + L92; H14 wording waits on
+  L86.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
