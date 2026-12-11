@@ -2605,6 +2605,42 @@ README-only discovery links, not application merges.
   frontier section now unblocked (L84: item 1 UNCHANGED); H14 final wording
   still waits on L86's epoch verdict.
 
+## 2026-12-11: L85 landed at `18b7d2da`; L90 dispatched
+
+- **L85 landed at `18b7d2da`** — independent soundness review of the L45c
+  receipt (`fd7838eb`): Q1/Q2/Q4/Q5 **SOUND**, Q3 **PARTIAL**. All §4
+  dispositions backed by result files except U04's sha readback; final-state
+  claims match the live container exactly — **no drift** since 08:45Z; all nine
+  timestamp anchors re-verified against container mtimes to the second;
+  hygiene independently confirmed across all 14 artifacts (incl. 3 PNGs).
+- **Fold-only correction record (sealed L45c receipt NOT edited in place)** —
+  7 advisories, none falsifying a disposition:
+  - **F-2 (sharpest):** `u02-results.json:41` / `u03-results.json:18` record a
+    **62-char** digest — not a valid SHA-256 length. L85 independently
+    reconstructed the true **64-char** digest `9b9ff09cf0f6105c7b…1d92` (as
+    carried in u05/u06/u08; the 94-B u02b reconstruction matches u02's u02b
+    digest exactly). 2-char transcription error — cosmetic, no disposition
+    impact.
+  - **F-1:** U04's claimed sha readback is absent from `u04-results.json`
+    (records only existence/size/mode) — plausible but outruns its named
+    evidence file.
+  - **F-3/F-4:** deviation list (§6, "complete") omits 4 file-recorded
+    anomalies — the completeness claim should be scoped, not relied on.
+  - **F-5:** "synthetic-f/g/h/i NOT created" is window-true; synthetic-g was
+    later created by U05's Attempt 6. F-6 timing note; F-7 estimate slack in
+    U01/U02 window overlap.
+  - Disposition effect: none on L03/H17 (unchanged, orchestrator-only);
+  - recorded for the blocker reframe's evidence-quality row.
+- **L90 dispatched (VALIDATE):** independent review of the L84 reconciliation
+  receipt (`eb49dfa9`) — re-verify subsumption=0 against the u01–u08 JSONs
+  directly (treating L85's findings critically), check N1/N2 L51r coverage,
+  N3/Frontier characterization, provenance note. Retrospective on L84's
+  soundness; L88 already dispatched for N3 by orchestrator decision — L90 may
+  flag unsoundness honestly but does not redirect L88.
+- **Lane count: 5 confirmed** (L86, L87, L88, L89, L90). Blocker reframe:
+  frontier section unblocked (L84) but now carries an independent-review
+  dependency (L90); H14 wording waits on L86.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
