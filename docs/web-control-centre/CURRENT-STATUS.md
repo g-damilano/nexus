@@ -2194,6 +2194,42 @@ README-only discovery links, not application merges.
   phase** (no report yet; not polled). Blocker-report reframe remains
   sequenced behind the L45c outcome.
 
+## 2026-12-11: L67 `1eec46b7` + L68 `bd0ec57b` landed; L72/L73 dispatched — lane count 5 + L45c evidence phase
+
+- **L67 landed at `1eec46b7`** — independent review of `14792366` (ND-08
+  status route) and `d1fa5461` (ND-03 transaction producer): **both CLEAN**.
+  Oracle strength verified (frozen-literal payload fails on membership/field
+  drift; at-most-once, strict replay, resume-never-zero, conflict-BLOCKED all
+  bound by failing-if-removed oracles); public set exactly the five members +
+  ASSETS; handler reads no request attributes; all flags False; mirror
+  blob-identity proven (three-copy `6f316088`, server `1f46d30f`; the CRLF
+  vs LF digest distinction explained, not a discrepancy); receipts' numbers
+  reproduce at the pin (8/71 new, 31/16/28/45/41 regressions, batch-composition
+  5F/37P identical). Three advisory findings recorded: (1) ND-03 `retry_step`
+  can overwrite a recorded CONFLICT → now dispatched as **L72** (oracle-pin);
+  (2) ND-08 management observation hardcoded `observed/operational` — track
+  so it isn't mistaken for wired evidence; (3) cosmetic. Register untouched.
+- **L68 landed at `bd0ec57b`** — `--no-cache` recomputation slice
+  **INVALIDATED by its own stop-rule**: `docker build --no-cache` exit 0 but
+  step 5 `WORKDIR /build` showed CACHED; no verdict recorded (base digest
+  identical `fd95fa22…`; platform/config differ from L65; wheel nondeterminism
+  signal at identical size, unattributable due to the cache hit). Cleanup
+  verified (zero residue, development/l60-v2 untouched, preview 200). The
+  cache-hit cause was not investigated per rule — now dispatched as **L73**.
+  Credential-scan's single hit was the lane's own pattern-name description —
+  integrator inspected and cleared. No H14 closure; L65's NOT_RUN stands.
+- **L72 dispatched (BUILD):** oracle-pin L67 finding #1 — tests-only, pin the
+  current retry/CONFLICT semantics in both directions so any future change is
+  deliberate; module untouched unless the lane concludes a genuine spec defect
+  (then STOP and report).
+- **L73 dispatched (VALIDATE):** diagnose the WORKDIR cache-hit cause under
+  `--no-cache` and attempt one stronger isolation (buildx classic path) for a
+  true independent-recomputation comparison against L65/L68 digests; honest
+  NOT_RUN if still cached. Own tags only; preview untouched.
+- **Lane count: 5 confirmed** (L69, L70, L71, L72, L73) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
