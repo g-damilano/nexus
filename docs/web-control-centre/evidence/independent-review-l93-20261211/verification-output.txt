@@ -1,0 +1,92 @@
+L93 independent review of the L76 receipt — raw verification output (read-only; no test
+runs, no worktrees, no docker). Executed at HEAD 520c13a74822102ced06e1e2ce587acf582d9857
+(branch feature/web-control-centre-v01).
+
+=== 1. Pins and chain objects (git cat-file -t / git log -1) ===
+520c13a7 -> HEAD (docs(L91): blob-chain verification closing L77/L79/L83 loop ... L76
+            finding #2 linkage faithful)
+98913cd9 -> commit (docs(L76): independent review of 4568e8e2 ... 3 advisory findings)
+  stat: 7 files, +418/-0 (receipt + q1/q2/q3/q4 + test-capture.txt + worktree-record.txt)
+4568e8e2 -> commit (test(ND-03): pin retry/CONFLICT semantics per L67 finding #1)
+  stat: 7 files, +505/-0 (test file +96, L72 receipt +127, 5 evidence files)
+cd02c16d, 56c80890, 210aac99, 8c4166e5, ec1c24a4, b7d01b27, 846937d2, b4e57172,
+195ef60d, 85576202 -> all "commit" (valid objects)
+git merge-base --is-ancestor 4568e8e2 HEAD -> exit 0
+
+=== 2. Producer history cross-check (finding #2) ===
+git rev-parse 4568e8e2:scripts/management_deployment_transaction.py
+  -> 6c8fea8b5419b219569727adc58010c29a2c619b
+git rev-parse 4568e8e2^:scripts/management_deployment_transaction.py
+  -> 6c8fea8b5419b219569727adc58010c29a2c619b   (identical: unchanged by the commit)
+git show 4568e8e2:...  line 92:
+  retry_semantics="idempotent_replay_of_completed_steps",
+git show 4568e8e2:...  lines 314-322 (retry_step docstring), line 319 verbatim:
+  "A step recorded non-OK is re-evaluated (recovery); its effect is"
+git rev-parse 846937d2:scripts/management_deployment_transaction.py
+  -> 94f70e9da09cab82ad0cbdd8dc242e22de59fe48
+git show 846937d2:...  declaration (reconciled):
+  retry_semantics=("idempotent_replay_of_completed_steps plus "
+                   "re-evaluation_of_recorded_non_ok_entries"),
+  -> finding #2's characterization matches the pre-reconciliation text exactly.
+
+=== 3. Blob/pin custody (git rev-parse <pin>:<path>) ===
+tests/test_management_deployment_transaction.py @ 4568e8e2^ -> b78e9c1de5caa19db5ffb5c6979543596adb4cff
+tests/test_management_deployment_transaction.py @ 4568e8e2 -> 061e99f20f8e765e78fe4bfe7bf7e7b9aa664842
+scripts/management_deployment_lifecycle.py @ 4568e8e2 -> 035a567c3bdd7f58f1bb8966cceee68bbb24ea07
+HEAD:scripts/management_deployment_transaction.py -> 94f70e9da09cab82ad0cbdd8dc242e22de59fe48
+HEAD:tests/test_management_deployment_transaction.py -> eaa018c40ff1768b9255929a763c8c60ee0aa0c9
+(both match L91's chain table at 520c13a7; no later edits)
+
+=== 4. Diff/evidence consistency for 4568e8e2 ===
+git diff 4568e8e2^..4568e8e2 -- tests/... -> 1 hunk: @@ -575,3 +575,99 @@
+test-file-diff.txt (evidence dir of 4568e8e2) vs actual diff: both 5240 chars trimmed,
+exact match after trim = True
+test file stats @ 061e99f2: 673 lines, 51 test funcs, 9 parametrize decorators
+  (matches q4-receipt-accuracy.md; 48->71 baseline, 51->74 post arithmetic consistent)
+
+=== 5. Test (c) duplication (advisory #1) ===
+@ 061e99f2 lines 659-673: test_open_guard_still_refuses_conflict_entries_despite_retry_overwrite
+  loops 3 observations, asserts BLOCKED / install_entry_conflict / "steps" not in result
+  / read_only_flags
+old blob (4568e8e2^) lines 220-230: parametrized test_conflict_entries_never_open_a_transaction
+  identical 3 observations + identical assertions -> duplication confirmed
+Both tests still present at HEAD blob eaa018c4 (grep confirmed).
+
+=== 6. Spec citations (q3) ===
+DEPLOYMENT-SPECIFICATION.md @ 4568e8e2: 355 lines
+line 29 verbatim contains: "Resume by exact installation identity and phase, not by blind
+  rerun."
+line 110 = ND-03 roadmap row (fresh and existing/conflict/failed install, idempotent retry,
+  restart and reboot; prior workloads unchanged) — matches q3-spec-fidelity.md quotes.
+
+=== 7. Harness pattern (test-capture.txt) ===
+Recorded command: & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q
+  -o addopts= -p pytest_asyncio.plugin tests/test_management_deployment_transaction.py
+Matches canonical pattern (safe_pytest.py, -o addopts=, -p pytest_asyncio.plugin).
+Captured results: 74 passed exit=0 (at 4568e8e2); 71 passed exit=0 (baseline swap);
+both guard lines verbatim in each run.
+
+=== 8. Credential scan (L93, independent) ===
+Patterns: password\s*=, token\s*=, secret, BEGIN [A-Z ]*PRIVATE KEY, eyJ, AKIA,
+api[_-]?key, PRIVATE_TOKEN
+- evidence/independent-review-l76-20261211/ (6 files): ZERO hits.
+- receipt: 2 hits — line 106 (self-referential pattern list) and line 109 (the
+  PRIVATE_TOKEN fixture-canary NAME only, no value). Both benign; no credential literal.
+
+=== 9. Byte-identity 98913cd9 -> HEAD ===
+git diff 98913cd9..HEAD -- docs/web-control-centre/independent-review-l76-receipt-20261211.md
+  docs/web-control-centre/evidence/independent-review-l76-20261211/
+-> EMPTY (receipt blob d2e8f43d... identical at both pins; all 6 evidence blobs unchanged)
+
+=== 10. Working tree at lane start (not touched) ===
+git status --porcelain: only untracked
+  docs/web-control-centre/evidence/interrupted-lifecycle-l88-20261211/  (L88)
+  docs/web-control-centre/evidence/source-date-epoch-stability-l86-20261211/  (L86)
+Neither read nor touched by L93.
+
+=== L93 write boundary ===
+Written by L93 only (uncommitted for the orchestrator):
+- docs/web-control-centre/independent-review-l93-receipt-20261211.md
+- docs/web-control-centre/evidence/independent-review-l93-20261211/verification-output.txt
+Nothing else. No commits, no pushes, no test runs, no worktrees, no docker, no source/
+test/doc/CURRENT-STATUS/ledger/register edits, no L86/L88/L90/L92 artifacts.
