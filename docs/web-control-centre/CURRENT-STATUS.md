@@ -2641,6 +2641,31 @@ README-only discovery links, not application merges.
   frontier section unblocked (L84) but now carries an independent-review
   dependency (L90); H14 wording waits on L86.
 
+## 2026-12-11: L87 landed at `08ea74a0`; L91 dispatched
+
+- **L87 landed at `08ea74a0`** — independent review of the L81 floor receipt
+  (`6d88b0b9`): **internally sound as the new canonical floor**. Δpassed +158
+  re-add exact (residual 0); 36-commit range verified via git; path-scoped log
+  = exactly the 8 named code commits (28 docs-only); failure lists
+  byte-identical normalized (6-byte line-endings delta immaterial); independent
+  progress-marker histogram corroborates 4008/7/8; plugin hash independently
+  re-hashed exact (`c56915f7…279934`); manifest 12/12 re-hashed; hygiene clean
+  (broader sweeps too). **Advisory:** the `c81249e9` +1-test staleness was not
+  disclosed at receipt-commit time (topology: `fd7838eb` → `c81249e9` →
+  `1a6e9d7a` → `6d88b0b9`) — the receipt can't be faulted for not knowing at
+  finalization, and the floor remains sound **as a pin-relative floor**.
+  **Reinforced carry-forward:** next full-suite replay expects **4009 passed**
+  (4008 + the +1 topology test) — known, disclosed, not a regression.
+- **L91 dispatched (VALIDATE):** bounded verification closing the L77→L79→L83
+  loop at HEAD — blob-pin chain identity at `846937d2` vs HEAD; the L77
+  mislabeled blob `bb2d0747…` (fold-only correction) NOT propagated into any
+  newer artifact; L83's `a9f08128`/`195ef60d` advisory consistency; L76
+  finding #2 linkage verified against the actual L76 receipt. Read-only, no
+  tests, no worktrees.
+- **Lane count: 5 confirmed** (L86, L88, L89, L90, L91). Blocker reframe:
+  frontier section carries L90 dependency; H14 wording waits on L86; the
+  evidence-quality row now cites L85 (F-1..F-7) + L87 (staleness advisory).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
