@@ -1,0 +1,20 @@
+== new-oracle detection (logic identical to committed test) ==
+clean -> CLEAN
+class1_dunder_import_name_call -> ['call to __import__ (line 2)']
+class2_importlib_import_module_attr_call -> ['import importlib (line 2)', 'importlib.import_module call (line 3)']
+class2b_importlib_dunder_attr_call -> ['import importlib (line 2)', 'importlib.__import__ call (line 3)']
+class3_import_importlib_stmt -> ['import importlib.util (line 2)']
+class4_exec_name_call -> ['call to exec (line 2)']
+class4b_eval_name_call -> ['call to eval (line 2)']
+class4c_nested_function_eval -> ['call to eval (line 3)']
+disclosed_getattr_indirection -> CLEAN
+disclosed_injected_compiled_code -> CLEAN
+unenumerated_builtins_attr_call -> CLEAN
+unenumerated_dunder_builtins_attr_call -> CLEAN
+unenumerated_from_importlib -> CLEAN
+
+== combined-coverage check: existing statement oracle (unmodified) ==
+unenumerated_builtins_attr_call: imported set ['builtins', 'ipaddress'] -> CAUGHT by existing oracle
+unenumerated_dunder_builtins_attr_call: imported set ['ipaddress'] -> MISSED by both oracles
+unenumerated_from_importlib: imported set ['importlib', 'ipaddress'] -> CAUGHT by existing oracle
+EXIT=0 
