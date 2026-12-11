@@ -4194,6 +4194,19 @@ README-only discovery links, not application merges.
   phases; no new full replay merely for this contract. No push, installed/UI/
   operational/provider-global acceptance or terminal declaration.
 
+## 2026-12-11: saved-reuse replacement-scope clarification
+
+- Independent reviewer resolves prior mode/CAS/failure questions but finds one
+  contract wording conflict: ordinary manual stage preservation versus new
+  manual-or-saved replacement cleanup. No source defect or execution inferred.
+- [Versioned clarification](provider-saved-account-reuse-contract-clarification-20261211.md)
+  selects narrow scope: new saved stage cleans its captured matching predecessor;
+  ordinary manual stage remains unchanged. Original frozen contract untouched.
+  No unrelated auth/cancellation/persistence policy change.
+- Reviewer agreement is required before source handoff. No new tests, automatic
+  contract approval, source changes, full-suite repetition, push or user-unblocking
+  solicitation. This is explicit interface reconciliation, not product acceptance.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
