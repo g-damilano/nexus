@@ -436,3 +436,41 @@ def test_module_imports_are_pinned_to_the_approved_stdlib_set():
             assert node.level == 0 and node.module, "unexpected relative import"
             imported.add(node.module.split(".")[0])
     assert imported == {"ipaddress"}
+
+
+# --- L80 oracle extension (2026-12-11): converting L78 Q2 advisory A into a
+# permanent oracle. Source: docs/web-control-centre/independent-review-l78-receipt-20261211.md
+# (advisory A): the import-statement oracle above pins only static import statements;
+# a dynamic `__import__("...")` or `importlib.import_module("...")` call would evade
+# it. This test AST-scans the module for dynamic-import / code-execution call vectors
+# and asserts their ABSENCE at this pin, so any future use is a deliberate,
+# test-visible change. exec/eval are included because arbitrary code execution is the
+# strongest route to I/O or imports that bypass both static review and the
+# import-set oracle, directly reinforcing the module's docstring claim that it never
+# inspects a host or runs a process. Residual evasion remains possible (computed
+# attribute names, getattr-based indirection, injected compiled code); no
+# source-level oracle is complete. Tests-only; module must remain byte-unmodified.
+def test_module_has_no_dynamic_import_or_code_execution_vectors():
+    import ast
+    from pathlib import Path
+
+    import scripts.management_topology_preflight as module
+
+    tree = ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
+    offenders = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.split(".")[0] == "importlib":
+                    offenders.append(f"import {alias.name} (line {node.lineno})")
+        elif isinstance(node, ast.Call):
+            func = node.func
+            if isinstance(func, ast.Name) and func.id in {"__import__", "exec", "eval"}:
+                offenders.append(f"call to {func.id} (line {node.lineno})")
+            elif (isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name)
+                    and func.value.id == "importlib"
+                    and func.attr in {"import_module", "__import__"}):
+                offenders.append(f"importlib.{func.attr} call (line {node.lineno})")
+    assert not offenders, (
+        "dynamic import/code-execution vectors present: " + "; ".join(offenders)
+    )
