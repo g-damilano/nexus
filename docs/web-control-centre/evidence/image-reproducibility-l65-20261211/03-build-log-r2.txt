@@ -1,0 +1,56 @@
+﻿[CAPTURE NOTE: log captured via cmd /c output redirection (avoids the PowerShell 5.1 NativeCommandError stderr wrapper L60 documented in its file 02). Build command: docker build -f docker/management.Dockerfile -t nexus-management:l65-r2 . (context = detached worktree H:\nexus-l65-wt-b at pinned commit 147923668f9ca32c94112780d7dec3f6349b0c1b). No build args.]
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from management.Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.80kB done
+#1 DONE 0.8s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#2 DONE 1.1s
+
+#3 [internal] load build context
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#4 resolve docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.4s done
+#4 DONE 0.5s
+
+#3 [internal] load build context
+#3 transferring context:
+#3 transferring context: 1.14MB 0.1s done
+#3 DONE 1.0s
+
+#5 [2/7] WORKDIR /build
+#5 CACHED
+
+#6 [3/7] COPY pyproject.toml README.md ./
+#6 CACHED
+
+#7 [4/7] COPY src/nexus ./src/nexus
+#7 CACHED
+
+#8 [5/7] RUN python -m pip install --no-cache-dir .
+#8 CACHED
+
+#9 [6/7] RUN groupadd --gid 10001 nexus     && useradd --uid 10001 --gid 10001 --no-create-home nexus     && mkdir -p /var/lib/nexus     && chown nexus:nexus /var/lib/nexus
+#9 CACHED
+
+#10 [7/7] WORKDIR /var/lib/nexus
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers done
+#11 exporting manifest sha256:15b4c824838e29bdd63303ea56ed526284a22e5d3f2e492ca2a06be2b103f543 0.1s done
+#11 exporting config sha256:29c42e9dc77950405e6efa60e0a5a13b8bd3469907fa53e7f405248968ce1076 0.1s done
+#11 exporting attestation manifest sha256:fbfee5fd6d860372d46f4f8aa66c32aa5e780475f95d24b8f44587d802032761
+#11 exporting attestation manifest sha256:fbfee5fd6d860372d46f4f8aa66c32aa5e780475f95d24b8f44587d802032761 0.5s done
+#11 exporting manifest list sha256:86558a9beaa095e25f5651b7075b79a5002affabd73d17b5eb776c1385a9e86b
+#11 exporting manifest list sha256:86558a9beaa095e25f5651b7075b79a5002affabd73d17b5eb776c1385a9e86b 0.4s done
+#11 naming to docker.io/library/nexus-management:l65-r2
+#11 naming to docker.io/library/nexus-management:l65-r2 0.1s done
+#11 unpacking to docker.io/library/nexus-management:l65-r2 0.1s done
+#11 DONE 1.7s
+[CAPTURE: exit=0 start=2026-12-11T06:32:21.479+01:00 end=2026-12-11T06:32:29.736+01:00 duration=8.3s]

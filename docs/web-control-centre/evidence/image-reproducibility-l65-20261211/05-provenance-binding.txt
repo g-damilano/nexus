@@ -1,0 +1,55 @@
+﻿=== L65 provenance binding â€” image â†’ source commit (2026-12-11, lane L65 VALIDATE) ===
+
+Binding method: each build ran in a detached worktree whose HEAD was verified equal to the pinned
+commit BEFORE the build (evidence 01); Dockerfile/dockerignore/pyproject blob hashes verified
+identical across both worktrees and the repo HEAD blobs (git hash-object / git rev-parse HEAD:blob);
+all image digests recorded from build-log #11 export lines and docker image inspect. No build args
+were passed; no credentials or secrets involved.
+
+Common binding facts (r1 and r2):
+  commit pin:             147923668f9ca32c94112780d7dec3f6349b0c1b
+                         (branch feature/web-control-centre-v01 at lane start; worktree HEADs verified)
+  docker/management.Dockerfile blob:            bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd
+                         (== HEAD blob == L60 receipt line 170 â€” Dockerfile unchanged since e17721d8)
+  docker/management.Dockerfile.dockerignore blob: d6abeeb35e61263c440d3d069a00f4d49e17c412
+                         (== HEAD blob == L60 receipt line 171)
+  pyproject.toml blob:   ebf7829ab9023eba257754ed3af471801482f5b2
+                         (== HEAD blob == L60 receipt line 172)
+  base image:            docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+  build recipe:          docker build -f docker/management.Dockerfile -t nexus-management:<tag> .
+                         (identical to L60 recipe; no --build-arg, no secrets)
+  wheel (r1, fresh):     nexus_router-0.1.0-py3-none-any.whl size=318786
+                         sha256=e6c44e2e3479a187e3517e773f63e04278fed41d62c5730ef3df653fbf4a62fe
+
+Per-build binding table:
+
+  field                   | r1 (nexus-management:l65-r1)              | r2 (nexus-management:l65-r2)
+  ------------------------|--------------------------------------------|--------------------------------------------
+  worktree                | H:\nexus-l65-wt-a (detached)               | H:\nexus-l65-wt-b (detached)
+  worktree HEAD verified  | 147923668f9ca32c94112780d7dec3f6349b0c1b   | 147923668f9ca32c94112780d7dec3f6349b0c1b
+  build start/end (+01)   | 06:25:34.094 â†’ 06:26:12, exit 0            | 06:32:21.479 â†’ 06:32:29, exit 0
+  cache state             | steps 5,6 CACHED (from L60 build); 7-10 fresh | all steps 5-10 CACHED (from r1)
+  platform manifest       | sha256:15b4c824838e29bdd63303ea56ed526284a22e5d3f2e492ca2a06be2b103f543 | same
+  config                  | sha256:29c42e9dc77950405e6efa60e0a5a13b8bd3469907fa53e7f405248968ce1076 | same
+  attestation manifest    | sha256:2d483059a6d89e64bdabbb037f2148f2d4f00678368d6afb971f3d06efb81167 | sha256:fbfee5fd6d860372d46f4f8aa66c32aa5e780475f95d24b8f44587d802032761
+  manifest list (=image ID)| sha256:64e70d7ba7c366399c3d52d8be8953342eea81aebca1ed2b654e0b373b9bf576 | sha256:86558a9beaa095e25f5651b7075b79a5002affabd73d17b5eb776c1385a9e86b
+  config Created          | 2026-12-11T05:25:58.998340184Z             | same (reused via cache)
+  local build record ref  | y3asz9e0fuys0n8wr0pucb4jm @ 2026-12-11T05:26:09.757132118Z | wvyjxq9e9qr13b7r1uyr5eol7 @ 2026-12-11T05:32:27.202285666Z
+  Runtime config (inspect)| USER 10001:10001, ENTRYPOINT [nexus-management], CMD [--container-gateway], VOLUME /var/lib/nexus, WORKDIR /var/lib/nexus, NEXUS_STATE_DIR=/var/lib/nexus â€” identical both
+
+Binding statement (observed): both images bind to commit 147923668f9ca32c94112780d7dec3f6349b0c1b
+via verified worktree HEADs at build time, identical Dockerfile/dockerignore/pyproject blob hashes,
+and the same pinned base image digest. The platform-level binding is identical across r1/r2; the
+manifest-list-level digests differ only through the per-build attestation manifest (see file 04).
+
+Contrast with L60 (not touched by this lane): nexus-management:l60-v2 manifest-list
+sha256:19d54e1969b1200c7778af661a703c926c4eb8cef2ff6fe283675a3036ca35ca, config
+sha256:cf0441a379a744a4a6abdf07467fcbaa5ef9d99cc559c391350adc88bebea84a, built 2026-12-11 from
+pin e17721d8 (per L60 receipt). Different commit â†’ different platform manifest/config/wheel
+(e6c44e2e... vs 1327341f...) â€” consistent, not a reproducibility failure.
+
+Limitations: attestation payload contents not retrievable locally (registry-only inspection tools
+refuse never-pushed tags); binding is to the local daemon's records, not to a registry-published
+attestation; Docker Desktop (Windows) host â€” qualified-chain binding requires the deployment
+target's toolchain.
+

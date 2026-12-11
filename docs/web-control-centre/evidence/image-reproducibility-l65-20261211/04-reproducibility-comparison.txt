@@ -1,0 +1,65 @@
+=== L65 reproducibility comparison — r1 vs r2 (2026-12-11, lane L65 VALIDATE) ===
+
+Both builds: same pinned commit 147923668f9ca32c94112780d7dec3f6349b0c1b, two independent
+detached worktrees (A: H:\nexus-l65-wt-a, B: H:\nexus-l65-wt-b), same recipe as the L60 build
+(evidence upgrade-rollback-h02-l60-20261211/02-build-v2.txt): docker build -f
+docker/management.Dockerfile -t nexus-management:<tag> . — no build args, no secrets.
+
+Build executions:
+  r1: exit=0, start=2026-12-11T06:25:34.094+01:00, end=06:26:12 (~38s), context 1.14MB transferred.
+      Steps #5 (WORKDIR /build) and #6 (COPY pyproject.toml README.md) CACHED — unchanged content
+      from the earlier L60 build; #7 COPY src/nexus, #8 pip install, #9 useradd, #10 WORKDIR ran fresh.
+      Wheel built: nexus_router-0.1.0-py3-none-any.whl size=318786
+      sha256=e6c44e2e3479a187e3517e773f63e04278fed41d62c5730ef3df653fbf4a62fe
+  r2: exit=0, start=2026-12-11T06:32:21.479+01:00, end=06:32:29 (~8s), context 1.14MB transferred.
+      ALL six Dockerfile steps (#5–#10) CACHED — platform image fully reused from r1's cached layers.
+
+Digest comparison (sources: build-log #11 export lines + docker image inspect):
+
+  element                 | r1                                                        | r2                                                        | match
+  ------------------------|-------------------------------------------------------------|-------------------------------------------------------------|------
+  base image              | python:3.12.10-slim-bookworm@sha256:fd95fa221297...1588db  | same                                                        | YES
+  platform manifest       | sha256:15b4c824838e29bdd63303ea56ed526284a22e5d3f2e492ca2a06be2b103f543 | same | YES
+  config                  | sha256:29c42e9dc77950405e6efa60e0a5a13b8bd3469907fa53e7f405248968ce1076 | same | YES
+  attestation manifest    | sha256:2d483059a6d89e64bdabbb037f2148f2d4f00678368d6afb971f3d06efb81167 | sha256:fbfee5fd6d860372d46f4f8aa66c32aa5e780475f95d24b8f44587d802032761 | NO
+  manifest list (=image ID)| sha256:64e70d7ba7c366399c3d52d8be8953342eea81aebca1ed2b654e0b373b9bf576 | sha256:86558a9beaa095e25f5651b7075b79a5002affabd73d17b5eb776c1385a9e86b | NO
+  RootFS layers (inspect) | 10 layers, identical list both (ace34d1d... through 5f70bf18) | same | YES
+  config fields (inspect) | User 10001:10001, Env, Entrypoint [nexus-management], Cmd [--container-gateway], Volumes, WorkingDir | same | YES
+  Created (config)        | 2026-12-11T05:25:58.998340184Z                             | same (r2 reused r1's config object via cache)              | YES
+  local build record      | Ref=y3asz9e0fuys0n8wr0pucb4jm @ 2026-12-11T05:26:09.757132118Z | Ref=wvyjxq9e9qr13b7r1uyr5eol7 @ 2026-12-11T05:32:27.202285666Z | NO (distinct build invocations)
+
+NOTE on the build-record line above (verbatim from docker image inspect Identity.Build): the two
+Refs differ — the two builds were distinct daemon-side invocations even though r2's platform
+layers were cache-reused. RootFS layer lists verified identical: 10 layers in both; first
+sha256:ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bdbbf337d6d28b3783, last
+sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef in both.
+
+Observations (honest, no papering over):
+
+1. Platform content equivalence: PASS (observed). Two independent worktree builds of the same
+   commit produced identical platform manifest digest and identical config digest (content
+   equivalence confirmed by config match), identical RootFS layer list, and identical config
+   fields.
+2. Manifest-list reproducibility: NOT observed. The manifest-list digests differ (r1 64e70d7b...
+   vs r2 86558a9b...). The only differing exported element is the per-build attestation manifest;
+   the platform-manifest entry inside the list is identical. Inference (NOT field-verified):
+   BuildKit's default provenance attestation embeds per-build invocation metadata, so the
+   manifest-list digest varies per build even for identical content. A field-level attestation
+   diff was NOT performed: `docker buildx imagetools inspect --raw` and `docker manifest inspect`
+   both refuse local-only (never-pushed) tags with "pull access denied / insufficient_scope" —
+   recorded as a limitation of this environment.
+3. Cache disclosure: r2 was a FULLY CACHED build; its platform identity derives from r1's cached
+   layers (content-addressed cache keys), not from independent recomputation. A --no-cache
+   recomputation build was NOT performed in this slice (NOT_RUN), so byte-level determinism of
+   recomputation (e.g., pip wheel/embedded timestamps inside layers) is NOT established here.
+   What IS established: two build invocations from two independent worktrees at the same pin
+   resolve to the same platform content, and the cache keying is content-stable.
+4. Wheel sha256 differs from the L60 build (e6c44e2e... vs L60's 1327341f...): expected —
+   source content changed between e17721d8 (L60 pin) and 14792366 (L65 pin, ND-08 status-route
+   work landed in between). Both L65 builds are mutually consistent; the L60 image is a different
+   commit's build and was not touched.
+
+Verdict: platform-level reproducibility PASS (observed, with cache-reuse caveat disclosed);
+manifest-list level NOT fully reproducible under default provenance (digests differ solely via the
+attestation manifest). Local Docker Desktop observation only — not a qualified build-chain
+attestation and not an H14 closure claim.

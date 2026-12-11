@@ -1,0 +1,45 @@
+=== L65 cleanup verification (2026-12-11, lane L65 VALIDATE) ===
+
+Removal commands run at ~07:00+01:00; verification scans at 2026-12-11T07:04:24+01:00.
+
+1. Worktrees: `git worktree remove --force H:\nexus-l65-wt-a` and
+   `git worktree remove --force H:\nexus-l65-wt-b` — both exit 0.
+   Test-Path H:\nexus-l65-wt-a = False; Test-Path H:\nexus-l65-wt-b = False.
+   `git worktree list` after removal contains NO nexus-l65 entries: H:/nexus-wcc-v01 (main),
+   H:/nexus-baseline-l41-wt, H:/nexus-campaign-wt, H:/nexus-fullsuite-l44-wt,
+   H:/nexus-fullsuite-wt, H:/nexus-l66-wt — all pre-existing/other-lane, untouched.
+   Note: the main tree HEAD advanced from 14792366 to 2b687921 during the lane (concurrent
+   orchestrator/lane commits). L65 builds ran exclusively in detached worktrees pinned at
+   147923668f9ca32c94112780d7dec3f6349b0c1b, so they were unaffected.
+
+2. Tags: `docker rmi nexus-management:l65-r1 nexus-management:l65-r2` — exit 0:
+     Untagged: nexus-management:l65-r1
+     Deleted: sha256:64e70d7ba7c366399c3d52d8be8953342eea81aebca1ed2b654e0b373b9bf576
+     Untagged: nexus-management:l65-r2
+     Deleted: sha256:86558a9beaa095e25f5651b7075b79a5002affabd73d17b5eb776c1385a9e86b
+   Remaining nexus-management images after removal (verified):
+     nexus-management:l60-v2 19d54e1969b1  (UNCHANGED — L60 image, untouched)
+     nexus-management:development c5796335857b  (UNCHANGED — qualified image, untouched)
+   `docker images --format ... | Select-String l65` → 0 matches.
+   Dangling-image scan → empty (no prune was run; nothing L65-owned left dangling).
+
+3. Residue scan (all empty/False):
+   `docker ps -a --filter name=nexus-l65` → empty
+   `docker volume ls --filter name=nexus-l65` → empty
+   `docker network ls --filter name=nexus-l65` → empty
+   No nexus-l65-* directories on disk. (This lane created no containers, volumes, networks,
+   or ports — builds only, per dispatch.)
+
+4. Preview continuity (read-only): container 4e3fe5827e9c, image nexus-management:development,
+   "Up 5 hours", 127.0.0.1:8765->8766/tcp — ID/status continuity vs lane-start baseline
+   (file 01). GET http://127.0.0.1:8765/health → 200 {"management": "available"} at
+   2026-12-11T07:04:24+01:00. Preview touched only via GET; no login, no state writes.
+
+5. Credential-pattern scan over this evidence directory (files 01–06):
+   - assignment patterns (password/passwd/secret/bearer/api-key/token/credential = value): 0 hits
+   - JWT-shaped strings (eyJ...): 0 hits
+   - long alphanumeric runs >=40 chars: 53 total — 52 are hex digests (git/image/wheel sha256
+     values), 1 is a pip ephemeral wheel-cache path from inside the build container
+     (/tmp/pip-ephem-wheel-cache-*/wheels/... in build-log 02) — not a credential.
+   Result: no credential literals in any L65 artifact. Bootstrap tokens were never printed,
+   persisted, or referenced by value in any build or probe output.

@@ -1,0 +1,18 @@
+﻿=== L65 precheck / worktree isolation record (2026-12-11T06:23:17+01:00) ===
+lane=L65 (VALIDATE) scope=image build reproducibility + provenance binding
+branch=feature/web-control-centre-v01  HEAD pin (git rev-parse HEAD at lane start)=147923668f9ca32c94112780d7dec3f6349b0c1b
+main-tree dirty files (concurrent lanes, NOT used for builds): 6
+docker client=29.10.1 server=29.10.1
+pre-existing images (untouched by L65):
+nexus-management:l60-v2 19d54e1969b1 2026-12-11 04:29:58 +0100 CET
+nexus-management:development c5796335857b 2026-12-10 11:15:43 +0100 CET
+pre-existing worktrees (untouched by L65): H:\nexus-baseline-l41-wt, H:\nexus-campaign-wt, H:\nexus-fullsuite-l44-wt, H:\nexus-fullsuite-wt
+L65 worktree A: 147923668f9ca32c94112780d7dec3f6349b0c1b (detached) path=H:\nexus-l65-wt-a
+L65 worktree B: 147923668f9ca32c94112780d7dec3f6349b0c1b (detached) path=H:\nexus-l65-wt-b
+pin match A/B: True
+build-context identity (git hash-object in worktree A vs B vs main-tree HEAD):
+  docker/management.Dockerfile  A=bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  B=bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  HEAD-blob=bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  equal=True
+  docker/management.Dockerfile.dockerignore  A=d6abeeb35e61263c440d3d069a00f4d49e17c412  B=d6abeeb35e61263c440d3d069a00f4d49e17c412  HEAD-blob=d6abeeb35e61263c440d3d069a00f4d49e17c412  equal=True
+  pyproject.toml  A=ebf7829ab9023eba257754ed3af471801482f5b2  B=ebf7829ab9023eba257754ed3af471801482f5b2  HEAD-blob=ebf7829ab9023eba257754ed3af471801482f5b2  equal=True
+L60 receipt cross-check: management.Dockerfile bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd (L60 file 02 line 170); dockerignore d6abeeb35e61263c440d3d069a00f4d49e17c412 (line 171)
+preview baseline (read-only): container 4e3fe5827e9c image=nexus-management:development Up 4 hours 127.0.0.1:8765->8766/tcp; GET /health -> 200 {"management": "available"}
