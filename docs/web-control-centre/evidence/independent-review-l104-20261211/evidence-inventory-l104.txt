@@ -1,0 +1,29 @@
+L104 independent review — custody inventory of the L57 receipt + evidence dir at HEAD (2026-12-11).
+Computed read-only at audit-time HEAD d3fceab5ebe0ef758a492ac0e184a8a7351d4f62.
+Byte-identity from landing commit 838163b8 to HEAD verified separately
+(git diff --stat 838163b8..HEAD -- <receipt> <evidence dir> = EMPTY, exit 0;
+git log 838163b8..HEAD -- <paths> = EMPTY) — see git-attribution-verification-l104.txt.
+
+File | lines | sha256 (at HEAD)
+docs/web-control-centre/favicon-401-resolution-l57-receipt-20261211.md | 163 | 3AF6470721D5B1EEA8D634A71CE26497ABA279960FA3D82DA73E4FB88A5F5CB4
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/before-state.txt | 29 | DF1CDB805EC41D32819E275CBF46310801B1BF98AD77CF687D6725054E9E43FF
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/diff-l57.patch | 51 | 5A56AC2E6CCE74D0CCCC09CE15E70518395F2D324749A6B9CEADE89AD49F36A7
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/investigation.md | 136 | 1AF8D42B1FA9B1619FEA2D8B69CB87E0D8D7F944EC6BE2C85B862E23DD2AAA87
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/mirror-parity-l57.txt | 12 | 5F73626A7244F5CB30BFAFCF435CDCDE85AA44D9133184B838916CE479D749AE
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/test-baseline-preedit-l57.txt | 52 | 497606970535690FA8FCFA2DC0885255FF893182B5B48D8CF7ABC697E48395AC
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/test-mirror-parity-nodeids-l57.txt | 5 | FC98876EFCE4A5B4769853AEEB78D015DD5482116F80EBDF13E9518F2D9CE11D
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/test-pinned-hash-suites-after-l57.txt | 174 | 254FB0D80F04ACE45156B0F82043079AD062149401B3C05D00A4DFFDBB137861
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/test-visual-contract-l57.txt | 11 | 7AEAB42D8962951A5DEFE5348B9A565AD2F6728BBF00A4B25117855F050FD249
+docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/verify-mirror-parity-l57.py | 46 | 3615D3F938AD6A0971E902166186E8B658B8437BB7D198BC0A5FA77A5EF452
+
+Note: the 9-file evidence dir matches the L57 receipt's own boundary statement
+(receipt line 132: "9 files"). The task brief's 7-file list is an approximation
+(see receipt advisory A-4); the two names in the brief that differ
+(test-pinned-hash-suites-l57.txt, diff-l57.txt) do not exist under those names —
+the actual files are test-pinned-hash-suites-after-l57.txt and diff-l57.patch,
+both correctly referenced by the receipt itself (lines 99, 79).
+
+Working-tree index.html files at HEAD (for parity cross-check):
+src/nexus/management/static/index.html: sha256 B344D225C013A2EB0492AB50D3B8B624647539A73312DADC4CB84102ACFC24C8, 30020 bytes
+nexus/management/static/index.html:     sha256 B344D225C013A2EB0492AB50D3B8B624647539A73312DADC4CB84102ACFC24C8, 30020 bytes
+(rel="icon" link count: 1 in each; matches receipt line 67 after-value and mirror-parity-l57.txt.)

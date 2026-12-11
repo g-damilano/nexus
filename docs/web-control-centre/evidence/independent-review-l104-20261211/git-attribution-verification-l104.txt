@@ -1,0 +1,136 @@
+L104 independent review — git attribution & custody verification (read-only audit captures).
+No commits, no pushes, no test runs, no docker, no worktrees by this lane.
+Audit date: 2026-12-11. Branch: feature/web-control-centre-v01.
+
+== HEAD pins observed during the audit (orchestrator active; drift recorded) ==
+First pin:           107b69e09f5700005c5eb04c76686d8d00e28032
+Mid-audit:           1a377907 (docs(status): fold L100 ... + dispatch L104)
+Audit-time re-pin:   d3fceab5ebe0ef758a492ac0e184a8a7351d4f62 (git rev-parse HEAD at audit close;
+                     orchestrator active — HEAD drifted twice during the audit, all three pins
+                     verified ancestors-chain to 838163b8).
+Task expectation "d192fcc0 or later": merge-base --is-ancestor d192fcc0 HEAD -> exit 0 (VERIFIED).
+
+== Q2 — 838163b8 attribution ==
+git show 838163b8 --stat:
+  commit 838163b8acb202c1c3b419b25ae88315a0ee015c
+  author Giacomo Damilano
+  subject: fix(ui): explicit icon link to existing public asset — favicon 401
+           root-cause resolved (L48 check-9), zero new public surface, mirror
+           parity held, visual contract 16 passed
+  13 files changed, 697 insertions(+):
+    evidence/favicon-401-resolution-l57-20261211/ (9 files: before-state.txt 29,
+      diff-l57.patch 51, investigation.md 136, mirror-parity-l57.txt 12,
+      test-baseline-preedit-l57.txt 52, test-mirror-parity-nodeids-l57.txt 5,
+      test-pinned-hash-suites-after-l57.txt 174, test-visual-contract-l57.txt 11,
+      verify-mirror-parity-l57.py 46)
+    docs/web-control-centre/favicon-401-resolution-l57-receipt-20261211.md (163)
+    nexus/management/static/index.html (+1)
+    src/nexus/management/static/index.html (+1)
+    tests/test_management_visual_contract.py (+16)
+  -> VALID commit; IS the L57 landing (all evidence files *-l57*; receipt included).
+
+git log --oneline -4 838163b8:
+  838163b8 (L57 landing) <- parent 4ff95bae (L58 receipt = receipt's "HEAD at lane
+  close") <- 61a952f9 (status fold) <- f0f52fa7 (L51r receipt). Consistent with the
+  receipt's lane-window description (post-edit orchestrator commits f0f52fa7,
+  61a952f9, 4ff95bae, then the orchestrator landed the L57 receipt as 838163b8).
+
+git rev-list --count 838163b8..HEAD (at 1a377907): 70 commits after the landing.
+merge-base --is-ancestor 838163b8 HEAD: exit 0 (VERIFIED at both 1a377907 and d3fceab5).
+
+Timestamps (git show -s --format="%H|%ci|%s"):
+  3922ed75 | 2026-12-11 03:01:21 +0100 | fix(ui): skip-link focus target (L48 check-6)
+  e17721d8 | 2026-12-11 03:40:52 +0100 | docs(L55): Q01 installed-regression receipt
+  43cee469 | 2026-12-11 04:01:24 +0100 | docs(L59): ND-compliance reconciliation
+  4ff95bae | 2026-12-11 04:40:59 +0100 | docs(L58): full-suite replay at 3922ed75
+  838163b8 | 2026-12-11 05:10:55 +0100 | fix(ui): favicon icon link (L57 landing)
+  55a84c24 | 2026-12-11 05:22:09 +0100 | docs(status): fold L58 4ff95bae + L57 838163b8 landings
+  -> Matches L96's cited times exactly (05:10:55 / 03:40:52) and the fold subject L96 cited.
+
+Mislabel location (verified by direct read):
+  upgrade-rollback-h02-l60-receipt-20261211.md line 16 (within section 1 "HEAD pin and
+  worktree isolation record"): "...exactly one commit touches a build-relevant path:
+  `838163b8` (fix(ui): favicon/icon link, concurrent lane L48) touches
+  `src/nexus/management/static/index.html`."
+  -> The "L48" mislabel lives HERE (L60 receipt §1 line 16), NOT in the L57 receipt.
+  The L57 receipt (163 lines, read in full) contains no "L48" mislabel of its own lane:
+  line 3 "Lane: L57 (BUILD)"; line 4 correctly attributes the FINDING origin to
+  "L48 rendered-browser-checks receipt (check 9)"; commit subject "(L48 check-9)" likewise
+  attributes the finding, not the lane.
+  CURRENT-STATUS.md "receipt §16" reference (lines 2045-2047): the L60 receipt has no
+  section 16 (section 1 spans lines 10-16; section 2 starts line 18) — the attribution is
+  at line 16 OF section 1. L96 already flagged this as a minor reference quirk; the
+  substantive correction ("it is in fact the L57 favicon landing; substance unaffected")
+  is factually accurate per the captures above.
+
+== Q3 — build-context blobs and "v2 excludes later 838163b8" ==
+git cat-file -t bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd -> blob (RESOLVES)
+git cat-file -t d6abeeb35e61263c440d3d069a00f4d49e17c412 -> blob (RESOLVES)
+git rev-parse <pin>:docker/management.Dockerfile:
+  0fefb182 (L92's verification pin) -> bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  MATCH
+  e17721d8 (v2 build pin)           -> bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  MATCH
+  838163b8                          -> bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  MATCH
+  HEAD (d3fceab5)                   -> bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  MATCH
+git rev-parse <pin>:docker/management.Dockerfile.dockerignore:
+  0fefb182 -> d6abeeb35e61263c440d3d069a00f4d49e17c412  MATCH
+  e17721d8 -> d6abeeb35e61263c440d3d069a00f4d49e17c412  MATCH
+  838163b8 -> d6abeeb35e61263c440d3d069a00f4d49e17c412  MATCH
+  HEAD     -> d6abeeb35e61263c440d3d069a00f4d49e17c412  MATCH
+git diff --name-only e17721d8..838163b8 -- docker/ -> EMPTY (docker/ untouched in range).
+Coherence: v2 image pinned at e17721d8 (03:40:52); 838163b8 postdates it (05:10:55) and is
+a descendant (merge-base e17721d8 -> 838163b8 exit 0); the only build-relevant drift in the
+range is the index.html icon-link line; Dockerfile/dockerignore blobs identical across all
+pins. "v2 excludes later 838163b8" is COHERENT. No build was re-run by this lane.
+
+== Q4 — receipt/evidence byte-identity from landing to HEAD ==
+git diff --stat 838163b8..HEAD -- docs/web-control-centre/favicon-401-resolution-l57-receipt-20261211.md
+  docs/web-control-centre/evidence/favicon-401-resolution-l57-20261211/
+  -> EMPTY output, exit 0, verified at 1a377907 AND at d3fceab5.
+git log --oneline 838163b8..HEAD -- <same paths> -> EMPTY (no later commit touched them).
+-> Receipt + evidence dir are byte-identical from the landing commit to HEAD.
+
+== Lane-window docs-only claims (receipt lines 10-17, 18-20) ==
+git diff --name-only 3922ed75..43cee469 -> 10 files, ALL under docs/web-control-centre/
+  (CURRENT-STATUS.md, installed-regression-q01-l55 evidence x6 + receipt,
+   nd-compliance-reconciliation-l59). VERIFIED: matches receipt "10 files, all under
+   docs/web-control-centre/"; no src/nexus, nexus/ or tests/ changes.
+git diff --name-only 43cee469..4ff95bae -> 17 files, ALL under docs/web-control-centre/
+  (CURRENT-STATUS.md, container-lifecycle-followup-l51r receipt + evidence x5,
+   fullsuite-replay-post-l54-l58 evidence x7 + receipt). VERIFIED: matches receipt
+   "17 files, all under docs/web-control-centre/".
+-> Receipt claim "no intervening commit touched src/nexus, nexus/ or tests/" HOLDS.
+
+== Blob transition verification (receipt line 70, diff-l57.patch lines 2/14/26) ==
+git rev-parse 838163b8^:src/nexus/management/static/index.html -> 45dbe51142714ef4c7c2c0f95f02b9c3e2343326
+git rev-parse 838163b8:src/nexus/management/static/index.html  -> 18811bb9964c255ef088fc9e8a1630b872c29c45
+git rev-parse 838163b8^:nexus/management/static/index.html     -> 45dbe51142714ef4c7c2c0f95f02b9c3e2343326
+git rev-parse 838163b8:nexus/management/static/index.html      -> 18811bb9964c255ef088fc9e8a1630b872c29c45
+git rev-parse 838163b8^:tests/test_management_visual_contract.py -> f2da3065765e1ca05a31c49d3ecb99df4d352863
+git rev-parse 838163b8:tests/test_management_visual_contract.py  -> f45d3b67bad83097cb1f3565cad9bbc784661d8c
+-> Both index.html files transition 45dbe511 -> 18811bb9 (same blob for src AND mirror),
+   exactly as diff-l57.patch and the receipt state. Test file f2da3065 -> f45d3b67 (+16 lines).
+
+== Current working-tree file state at HEAD (read-only hash, no test run) ==
+Get-FileHash src/nexus/management/static/index.html -> B344D225C013A2EB0492AB50D3B8B624647539A73312DADC4CB84102ACFC24C8, length 30020
+Get-FileHash nexus/management/static/index.html     -> B344D225C013A2EB0492AB50D3B8B624647539A73312DADC4CB84102ACFC24C8, length 30020
+-> Matches receipt line 67 after-value (b344d225..., 30020 bytes) and mirror-parity-l57.txt.
+Select-String 'rel="icon"' count: src = 1, mirror = 1 (exactly one icon link in each).
+tests/test_management_visual_contract.py line 86 contains
+  test_explicit_icon_link_targets_existing_public_static_asset (new test present at HEAD).
+
+== Root-cause file:line refs re-verified at 838163b8^ (pre-edit server.py) ==
+L42-49:  ASSETS = {app.js, style.css, tokens.css, components.css, nexus-mark.svg,
+         icons.svg}  (nexus-mark.svg -> image/svg+xml)          MATCHES receipt ref
+L290-291: Sec-Fetch-Site check (same-origin/none/absent pass)   MATCHES investigation ref
+L292-295: public = request.path in {"/","/health","/api/login","/api/auth"}
+           OR request.path.removeprefix("/") in ASSETS           MATCHES receipt ref
+L296-298: session = manager.session(request); if not public and
+           session is None: raise HTTPUnauthorized               MATCHES receipt ref
+L360:     CSP header includes img-src 'self'                     MATCHES receipt ref
+L372-379: asset() handler serves ASSETS with their content_type  MATCHES receipt ref
+-> /favicon.ico is in neither the public set nor ASSETS -> 401. Root cause CONFIRMED.
+
+== Harness guard-line format claim (receipt lines 112-113, investigation addendum) ==
+scripts/safe_pytest.py:171:  print("Packaged imports: <repo>/src/nexus; offline guard active")
+scripts/safe_pytest.py:178:  print(f"Offline guard blocked events: {blocked}")
+-> "<repo>" is the harness's own literal format, not a redaction. VERIFIED.
