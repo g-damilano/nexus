@@ -2479,6 +2479,31 @@ README-only discovery links, not application merges.
   numbers (both feed the H14/H12 rows); L69 frontier + L45c dependency map are
   already in hand.
 
+## 2026-12-11: L81 landed at `6d88b0b9` — NEW full-suite floor; L85 dispatched
+
+- **L81 landed at `6d88b0b9`** — canonical full-suite replay at `195ef60d`
+  (isolated worktree; main tree never used): **NEW floor 7 failed / 4008 passed /
+  8 skipped / 4 deselected** (exit 1, 91.91s). Failure set **IDENTICAL** to L58's
+  7-name AMBIGUOUS-H12 floor (Compare-Object empty, same order) — zero
+  regressions, zero names disappeared. Δpassed **+158 exactly attributed**
+  across 8 code/test commits in the 36-commit range (838163b8 +1, 14792366 +8,
+  d1fa5461 +71, 3f4c643b +42, 4b50f056 +28, 4568e8e2 +3, cd02c16d +3,
+  56c80890 +2) — no residual; L69's staleness flag fully resolved. Plugin hash
+  `c56915f7…279934` verified before/after; guards verbatim; worktree removed.
+  **H12 stays OPEN** — a stable floor is carry-forward evidence for the
+  re-freeze decision, not a closure. Future floors delta-reconcile against
+  7/4008/8/4 @ `195ef60d`.
+- **L85 dispatched (VALIDATE):** independent soundness review of the L45c
+  receipt (`fd7838eb`) — receipt↔evidence consistency, deviation-list
+  completeness, timestamp-correction plausibility against read-only container
+  checks, credential hygiene. Read-only container checks only (session expired,
+  no recovery path; no browser/login/initialise attempts). Non-overlapping with
+  L73 (docker diagnosis), L82 (review c81249e9), L83 (review 846937d2),
+  L84 (L46 coverage reconciliation).
+- **Lane count: 5 confirmed** (L73, L82, L83, L84, L85). Blocker-report reframe
+  still sequenced behind L73's `--no-cache` verdict (H14 row); the H12 row can
+  now cite the L81 new floor.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
