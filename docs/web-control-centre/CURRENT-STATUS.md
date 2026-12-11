@@ -2701,6 +2701,32 @@ README-only discovery links, not application merges.
   version caveat); frontier section waits on L90 + L92; H14 wording waits on
   L86.
 
+## 2026-12-11: L91 landed at `520c13a7`; L93 dispatched
+
+- **L91 landed at `520c13a7`** — blob-chain verification closing the
+  L77/L79/L83 loop at HEAD: all SOUND. Blob chain intact —
+  `management_deployment_transaction.py` `6c8fea8b→94f70e9d`, test
+  `061e99f2→eaa018c4`, identical at `846937d2` and HEAD (empty path log);
+  custody from L76's independently verified parent blobs unbroken. The
+  mislabeled `bb2d0747…` is confirmed a **blob, not a commit**, and is **NOT
+  propagated** — the error lives only in sealed L74-era artifacts (kept per the
+  fold-only rule); every mention from L77 onward characterizes it correctly.
+  L83's advisory verified: `195ef60d` is a valid commit, `a9f08128` alone is
+  not (substring of `ec1c24a4a9f08128…` only). L76 finding #2 linkage quoted
+  and faithful in both directions. **Framing correction (fold-only):** the
+  mislabel lives in the **L74** receipt; L77 flagged it — the L91 dispatch
+  brief's attribution to L77 was imprecise; substance unaffected.
+- **L93 dispatched (VALIDATE):** independent review of the L76 receipt
+  (`98913cd9`) — finding #2 verbatim + cross-check against the actual
+  pre-reconciliation producer text, all-findings internal soundness, replay
+  consistency, pin/blob custody validity, hygiene. Last citation-source
+  receipt in the retry_semantics chain without independent review. Read-only,
+  no tests, no worktrees.
+- **Lane count: 5 confirmed** (L86, L88, L90, L92, L93). Blocker reframe:
+  evidence-quality row cites L85 (F-1..F-7) + L87 (staleness) + L89 (A5
+  version caveat) + L91 (chain intact); frontier section waits on L90 + L92;
+  H14 wording waits on L86.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
