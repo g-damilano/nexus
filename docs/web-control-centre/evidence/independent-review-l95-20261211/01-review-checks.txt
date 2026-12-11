@@ -1,0 +1,65 @@
+L95 independent review of L88 receipt (1dd88250) — verification outputs. 2026-12-11. Read-only audit; no mutations performed by this lane.
+
+=== 1. HEAD pin and byte-identity ===
+Session-start HEAD: 1dd88250a4ff35bcd687afba28742ad72a4401fa (matches expected landed commit).
+During review HEAD drifted to f184ca28 (concurrent L90/L93 lane commits by orchestrator — not L95 work).
+git diff --name-only 1dd88250 HEAD -> 8 files, ALL under other lanes' paths
+  (CURRENT-STATUS.md, independent-review-l90-*, independent-review-l93-*).
+NO interrupted-lifecycle-l88-* path in the diff => L88 receipt + evidence dir byte-identical between 1dd88250 and HEAD. CONFIRMED.
+
+=== 2. Timing arithmetic (evidence 03) ===
+First body chunk sent at 12:22:38.5177225+01:00 (file 03 line 45).
+docker kill issued at 12:22:40.0935837+01:00 (file 03 line 46).
+Delta = 40.0935837 - 38.5177225 = 1.5758612 s = 1575.86 ms ~ 1576 ms. MATCHES receipt claim exactly.
+Body 114 bytes, drip 8 bytes/250 ms; kill logged "mid-drip at step 6, 48 of 114 bytes sent".
+6 chunks x 250 ms = 1500 ms + ~76 ms overhead = ~1576 ms. Arithmetic coherent.
+Container exit=137, oom=false, finished 2026-12-11T11:22:40.7228103Z (= 12:22:40.72 local) — ~629 ms after kill issue.
+NOTE (advisory): observed SIGKILL delivery here (~629 ms) is faster than the receipt's cited 1.1 s dummy-probe calibration; the 1.1 s probe and the 5-run scrypt calibration (58-61 ms) are disclosed as lane measurements but their raw outputs are NOT preserved in evidence 01-07. Conclusion unaffected: at 1.1 s delivery the kill would still land ~2.7 s into a ~3.3 s drip, still mid-body, pre-scrypt (scrypt starts only after all 114 body bytes arrive).
+NOTE (advisory): file 03 line 48 records the drip write failing at offset 64 (not 48): between kill ISSUE and DELIVERY (~630 ms) two more 8-byte chunks went out (48->64). Consistent, not a contradiction; W1 classification rests on delivery-time state (<114 bytes read => scrypt never ran => pre-commit), which holds.
+
+=== 3. Post-kill state (evidence 04) ===
+Header records method: "via read-only inspector containers" (docker exec into an exited container is impossible; read-only volume mount is the sound approach).
+Full directory listing recorded (names/owners/modes/sizes): .management.lock, configuration.json, credential.key, diagnostic-history/, instance-id, logs, profiles/ — no admin-password-required, no admin-auth.json, no bootstrap files.
+Explicit markers: MARKER_ABSENT, AUTHJSON_ABSENT, BOOTSTRAP_TOKEN_ABSENT, BOOTSTRAP_AUTH_ABSENT, pending-file count: 0.
+Absence claims rest on a recorded listing + explicit checks, NOT bare absence-of-output. SATISFIED.
+Volume linkage: instance-id sha256 post-kill ab45a8e5... identical to pre-kill (file 03 line 25 and file 04 line 19) — corroborates inspection ran against the killed container's volume.
+Minor gap (advisory): the inspector container invocation (docker run/mount flags) is not preserved verbatim in 04; only its output is.
+
+=== 4. Resume/retry (evidence 05) vs spec lines 29/110 ===
+Spec line 29 actual text contains: "Resume by exact installation identity and phase, not by blind rerun." (verified by direct read).
+Spec line 110 (ND-03 row) gate oracle actual text: "fresh and existing/conflict/failed install, idempotent retry, restart and reboot; prior workloads unchanged." (verified by direct read).
+Evidence 05: restart exit 0; readiness 713 ms; /health 200; instance-id sha256 post-restart identical (ab45a8e5...); fresh bootstrap-token + bootstrap-auth.json present (114/44 bytes, 12:24); /api/auth -> mode:bootstrap setup_required:true; fresh-token login 200; retry initialise 200 (authenticated:true, setup_required:false); post-commit listing MARKER admin-password-required (12 B) + admin-auth.json (351 B, 0600); /api/auth -> mode:password remember_days:30; container running.
+Receipt characterization "Consistent with line 29 for the W1 window" — scoped correctly, matches evidence. NOT an overclaim.
+Receipt characterization "Consistent with ND-03 for this window" — ND-03's full oracle includes reboot and launcher/systemd paths; receipt explicitly discloses only `docker restart` on an existing container was exercised and that launcher/systemd paths are untouched. Scoped and honest. NOT an overclaim.
+Fresh-bootstrap-token regeneration: receipt labels it as observed behavior ("regenerated per prepare_state", evidence 05 line 24) and does NOT claim spec sanction. Correct handling. (Spec line 31 "credentials and preferences must survive restart" concerns configured credentials; none existed pre-commit — no tension, receipt does not need to address it.)
+
+=== 5. W2 disclosure ===
+Receipt section 3 bullet 3 + section 6 bullet 3 + section 9: W2 described as ms-wide, NOT deterministically reachable with this harness, source-level observation only, NOT executed. No W2 result claimed anywhere in receipt or evidence. Bounding is honest.
+
+=== 6. Independent credential scan (files 01-07, re-run by L95) ===
+Regex [A-Za-z0-9_-]{32,} over all seven files. Unique matches:
+  01: preview container ID 4e3fe5827e9c..., 2 git SHAs (bc1d5c9a..., eb49dfa9...) — identifiers, not credentials.
+  02: 5 sha256 digests (build manifest/config/attestation/image/base) — digests, not credentials.
+  03: instance-id sha256 ab45a8e5... — recorded hash, not a credential.
+  04: same instance-id sha256.
+  05: instance-id sha256 + 2x REDACTED-CREDENTIAL-LITERAL-SCRUBBED-BY-L88 markers (csrf + session scrubbed in place).
+  06: preview container ID + deleted image digest eecd8343...
+  07: filenames + REDACTED marker (disclosure text).
+NO credential-shaped literal (session, csrf, bootstrap token, admin password) remains in any file. Scrub marker present in 05 (2x, matching the disclosed two-value scrub) and disclosed in 07. Disclosure complete; no undisclosed secret found. CLEAN — independent confirmation.
+
+=== 7. Cleanup + continuity (read-only docker inspection by L95, current state) ===
+docker ps: only 4e3fe5827e9c nexus-management:development Up 11 hours nexus-preview. No l88 container.
+docker inspect nexus-preview: id 4e3fe5827e9c9309d47c9b3c8164239ef43c55405e6d82a3cef45551bd7f8e9a, running, StartedAt 2026-12-11T01:22:48.359897483Z (identical to evidence 01/06), ports 127.0.0.1:8765->8766.
+GET http://127.0.0.1:8765/health -> 200. Preview untouched. CONFIRMED.
+docker ps -a --filter name=nexus-l88 -> none. docker volume ls --filter name=nexus-l88 -> none. docker images filter l88* -> none. Zero l88 residue. CONFIRMED.
+Protected images present: nexus-management:development c5796335857b; nexus-management:l60-v2 19d54e1969b1. INTACT. CONFIRMED.
+Port 18774: no listener. CONFIRMED.
+git worktree list: no H:/nexus-l88-wt; Test-Path H:\nexus-l88-wt -> False. Worktree removal CONFIRMED.
+
+=== 7b. Receipt-vs-evidence transcription discrepancies (advisory) ===
+Receipt section 5 bullets 1-2 (lines 39-40): "12:20:54 volume created; 12:20:56 container started ... readiness after 1005 ms" and "12:20:57 bootstrap surface ... token read ... login".
+Evidence 03: volume created 12:22:34.6318, container run 12:22:36.8172, readiness after 1020 ms, bootstrap surface 12:22:37.84-37.90, token read/login 12:22:38.29-38.39.
+=> Receipt Phase A timestamps are uniformly mis-transcribed ~101 s early (12:20:5x vs 12:22:3x) and readiness 1005 vs 1020 ms. All Phase B/C times in the receipt (12:22:38.51 first chunk, 12:22:40.09 kill, 1576 ms, 48/114, 137, 12:22:46 post-kill, 12:24:47 restart, 713 ms) match evidence exactly. No substantive claim depends on the Phase A block times; transcription hygiene advisory only — evidence 03 remains authoritative.
+
+=== 8. Boundary ===
+L95 wrote exactly two paths: this receipt + this evidence dir. git status pre-write showed only other-lane entries (M CURRENT-STATUS.md; ?? L90 receipt+dir) — untouched by L95. No commits, no pushes, no source/test/doc/register/ledger edits, no docker mutations (only ps/inspect/images/volume ls/Get-NetTCPConnection/Test-Path/Invoke-WebRequest GET /health).
