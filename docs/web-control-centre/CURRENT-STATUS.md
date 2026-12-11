@@ -3714,6 +3714,27 @@ README-only discovery links, not application merges.
   installer/update composition, rendered settings, safe downgrade and provider
   authority remain separate gaps. No product/terminal/full-suite pass or push.
 
+## 2026-12-11: restart after independent validation integration `b4a6e470`
+
+- Reloaded next dependency from completed clause/provider mappings; no terminal
+  predicate is met. Accounts/advanced source remains `847f5232`; validation
+  integration adds evidence only, with source hashes unchanged.
+- Same provider BUILD session begins protected durable completion backend:
+  verified raw manifest descriptor, exact already-imported whole-collection
+  mapping and one staged-CAS canonical account save through existing Continue.
+  Source boundary library/provider_setup/server mirrors and provider tests.
+  No accounts or UI edits, download/import/live driver/default activation.
+- Same independent validator first freezes completion-transition oracles from
+  committed baseline; replay remains gated until explicit candidate integration.
+  Existing PAB results carried only within unchanged account dependency scope.
+- Any false existing UI completion wording holds enabling the new mode pending
+  separately governed presentation work; no implied installed/browser waiver.
+  Provider namespace, downgrade, downloader/update and operational onboarding
+  remain separate implementation/acceptance gaps.
+- Two genuinely active lines; no filler validation/review to manufacture five.
+  Other enumerated source frontiers remain queued. No push, live operations,
+  real credentials, deployment, workers or occupancy changes.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
