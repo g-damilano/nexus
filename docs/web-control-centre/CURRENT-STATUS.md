@@ -3362,6 +3362,28 @@ README-only discovery links, not application merges.
 - No application tests run for this documentation-only recovery. Historical
   replay results remain pin-relative, not a fresh qualification of HEAD.
 
+## 2026-12-11: L121 integrated locally; H5 unchanged
+
+- L121 reviewed the L63 ND-05 coexistence fixture record: SOUND on four
+  questions, eighteen substantive claims traced. Source identity and
+  historical test-output accounting corroborated; no fresh test execution.
+- Fold-only advisories: A-1 quote punctuation differs from specification;
+  A-2 "+98/+191 lines" counts total changed lines, not insertions
+  (91/188 inserted, 7/3 deleted). Sealed artifacts remain untouched.
+- The test-file evolution is pinned to `56c80890` and `c81249e9`.
+  Their subjects refer to L71/L78 advisory origins; those labels must not
+  replace the implementing L75/L80 receipt identities in downstream text.
+  Module unchanged; no runtime/source/test changes since recovery pin.
+- Integrator credential scan: two L121 files, zero pattern matches.
+  Only L121 paths and this central fold are included in the local commit.
+  H5 remains PENDING AUTHORIZATION; no live coexistence claim.
+- Three lanes remain active: L122, L124 and requirement-frontier EXPLORE.
+  Skill-source EXPLORE finished with no writes or remote-code execution.
+  Its applicable guidance is explicit uncertainty, minimal complete scope,
+  evidence-linked handoff and disclosure of unchecked risks. Nexus design
+  authority remains controlling. Lane shortfall is recorded, not filled
+  with repetitive historical audits. No push performed.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

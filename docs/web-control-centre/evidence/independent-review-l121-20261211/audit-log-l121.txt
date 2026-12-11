@@ -1,0 +1,69 @@
+L121 (VALIDATE) independent soundness audit of the L63 ND-05 coexistence-fixtures receipt.
+Read-only file/git audit. No tests, no network, no docker, no commits/pushes, no register edits.
+
+== PINS ==
+Audit start HEAD : fd08cfd4b00d46a4cb173a1bea129dc6a5ee9f82 (docs(L119) review)
+Audit end HEAD   : 128a7f7c79c69981f6bc9debd4345071f71b62d7 (docs(L120) review) — HEAD moved once mid-audit by an unrelated lane landing; L63 slice files untouched by it.
+Receipt-under-review: docs/web-control-centre/nd05-coexistence-fixtures-l63-receipt-20261211.md (107 lines)
+Landing commit   : 4b50f056f01a9e1b319e650401fca0ab51432269 (parent 7bb2ceae); numstat: 9 files, 923 insertions, 10 deletions — module, tests, receipt, 6 evidence files. No register/CURRENT-STATUS/ledger/other-lane files in the landing commit.
+
+== BLOB / HASH IDENTITY (re-derived, read-only) ==
+git ls-tree 4b50f056:
+  scripts/management_topology_preflight.py  = d222271499feb84f7ca225eed410a7a890816416  (matches receipt post-edit blob)
+  tests/test_management_topology_preflight.py = f8b2edced95f4739d474164412a1b1dd43c9047b (matches receipt post-edit blob)
+Landed test blob re-hashed via git cat-file (temp-dir pipe, removed): SHA-256 F2AB8938135B1193CD1156CC712AD78AC6C06FEA700DDE5E636BFB7BFF03BFF9, size 17652 — exact match to receipt §1.
+Module at HEAD (working tree, clean): SHA-256 4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435, 17766 bytes — exact match to receipt §1.
+Line endings: 0 CR bytes in both working-tree files at HEAD — pure LF confirmed.
+Lane-start pin 4ff95bae blobs: cd59892a488594713102186e6b811af462ade953 (module), a3e2a0abb0eac99f2f9ba33f763c262c23c31d24 (tests) — exact match to receipt §1. Same blobs at 39a2c1e0 (receipt-time HEAD) — exact match.
+All five intervening commits named in receipt §1 exist (2b687921, 5cea65a2, d8cafba7, 3f4c643b, 39a2c1e0 — git cat-file -t = commit).
+
+== PATCH FIDELITY ==
+evidence diff-l63.patch (390 lines) compared line-by-line against git diff 4ff95bae..4b50f056 for the two slice files: IDENTICAL.
+Patch numstat for sources: module 91 insertions / 7 deletions; tests 188 insertions / 3 deletions.
+Receipt §4 "+98 lines" (module) / "+191 lines" (tests) equals diff-stat total changed lines (98/191), not pure insertions (91/188) — advisory A-2 (wording, not substance; verbatim patch preserved).
+Deletion audit: the only deleted non-import lines are (a) the CONFLICT return line replaced by the diagnostics-carrying replacement, (b) the two-line import rewrite, (c) "assert direct == ssh" re-added verbatim with a trailing-newline fix ("\ No newline at end of file" artifact). No baseline assertion lost; receipt's "0 modified existing assertions" holds.
+
+== TEST-COUNT RE-DERIVATION (static, no test runs) ==
+baseline-replay-46 file: 46 progress dots, "46 passed", both guard lines present ("Packaged imports: <repo>/src/nexus; offline guard active", "Offline guard blocked events: []").
+post-edit-suite-74 file: 74 dots (72+2), "74 passed", both guard lines present.
+adjacent-suites-82 file: 82 dots (72+10), "82 passed", both guard lines present.
+New-test accounting from the verbatim patch: declaration test parametrized over PAIRS (3) + pihole-retained (1) + absent-ownership (1) + occupant-retained (1) + port-53 conflict over dns_owner [True,False] (2) + competing-pihole (1) + mutation parametrize (17 lambda cases, patch lines 311-327) + diagnostics-no-echo (1) + closed-vocabulary (1) = 28. 46 + 28 = 74 — matches receipt breakdown and evidence.
+Adjacent split 49+33 re-derived statically: routing_scope file = 33 test defs, 0 parametrize → 33; deployment_preflight file = 7 plain defs + parametrize expansions (5+6+4+4+4+4+3+12 = 42) → 49. 49+33 = 82 — matches receipt.
+Pre-existing pytest-asyncio deprecation warning appears in all three outputs — matches receipt §5 note.
+
+== SOURCE VERIFICATION AT HEAD ==
+Module blob at HEAD == landing blob (byte-unmodified). Verified structures:
+- DNS_PORT = 53 (line 25); DOMAINS = 9 entries with dns_ownership immediately after dns_topology (lines 31-41).
+- DIAGNOSTICS = 12 fixed strings (lines 63-88); exactly covers the 12 distinct conflict codes: 10 pre-existing (verified against baseline blob 4ff95bae: 8 distinct codes via "CONFLICT" returns + 3 via conflicts.append for docker/systemd) + 2 new (port_53_occupied_by_existing_listener, competing_dns_publication_with_existing_pihole).
+- Contract gains dns_port=DNS_PORT and dns_ownership_declaration_required=True; pihole_coexistence_required=True present; all six authority flags hardcoded False; CONTRACT id unchanged (nexus.deployment-topology-preflight/1).
+- _dns_ownership (lines 193-229) matches the receipt's rule table exactly: non-dict/missing/non-bool/malformed-occupant → UNKNOWN; server_present=False with occupants → UNKNOWN; publishes+occupants → CONFLICT port_53_occupied_by_existing_listener; publishes+pihole → CONFLICT competing_dns_publication_with_existing_pihole; ownership present without publication → OK.
+- evaluate_topology CONFLICT branch carries diagnostics=[DIAGNOSTICS[c] for c in sorted(set(conflicts))] (line 398).
+Test file at HEAD has drifted from landing (blob 144ceba4 vs f8b2edce): commits 56c80890 (L71 advisory hardening, 74→76) and c81249e9 (L78 advisory A, 76→77), both additive, both state "module byte-unmodified" — confirmed true. Net 4b50f056..HEAD test diff: +95/-1. Drift is later authorized lane work, not loss or disturbance of L63 content; L63's 74-test claim was exact at landing.
+
+== MIRROR PARITY (receipt §6) ==
+nexus/scripts, src/nexus/scripts, nexus/tests, src/nexus/tests: all absent (Test-Path False). Grep for management_topology_preflight under nexus/ and src/nexus/: 0 matches. Receipt's "vacuously satisfied, nothing to mirror" framing is accurate and not overstated as a mirrored-pair equality. verify-mirror-parity-l63.py (93 lines) is a read-only tool (hashes + git plumbing only); its output file matches the receipt's pin/blob/SHA-256 values exactly.
+
+== HYGIENE / CREDENTIAL SCAN ==
+Scan of receipt + all 6 evidence files for password|secret|token|api key|private key|credential|Bearer (case-insensitive):
+- receipt: 2 hits — both are the receipt's own description of the scan vocabulary (prose). No literals.
+- evidence: 5 hits — 2 docstring prose ("echoes secret values"), 3 PRIVATE_TOKEN sentinel canary references inside test-fixture diff content (process name and password value used to assert non-propagation). PRIVATE_TOKEN is a known false-positive canary class; classified, not echoed as a secret.
+- Zero real credential literals anywhere in the slice. Receipt §7 claim holds.
+
+== CUSTODY: LANDING..HEAD ==
+git diff --stat 4b50f056..HEAD for the two slice files: module unchanged (0 lines); tests +95/-1 attributed entirely to 56c80890 and c81249e9 (later lanes). No other commit touched the slice files between landing and HEAD. No intervening work lost.
+
+== NON-CLOSURE CHECK ==
+Receipt §8 explicitly disclaims: no H5 closure, no Pi-hole interoperability acceptance, no readiness/launch/migration/routing/DNS-integration authority, register untouched, no commits (left to orchestrator). Verified: landing commit contains no register/CURRENT-STATUS/ledger files. l59 reconciliation row still records "Ledger H5: real traffic/DNS/negative exposure PENDING AUTHORIZATION" — unchanged. No acceptance-by-inference anywhere in the receipt.
+
+== ITEMS NOT RE-DERIVED (constraint-bound, disclosed) ==
+1. Exact harness invocation (J:\GitHub\nexus\.venv python + safe_pytest.py): test runs prohibited in this lane's boundary; evidence outputs are internally consistent and guard lines verbatim, but the run itself was not replayed.
+2. "Baseline replay in isolated detached worktree, then removed": not re-run; the pin/blob claims it rests on were verified directly against git.
+3. Receipt §4 "git status during the lane showed only my two files": retroactive claim, not independently checkable; current clean tree is consistent with it.
+
+== BOUNDARY ==
+L121 writes (exactly two paths):
+- docs/web-control-centre/independent-review-l121-receipt-20261211.md
+- docs/web-control-centre/evidence/independent-review-l121-20261211/audit-log-l121.txt
+No other file created or modified. Other lanes' untracked dirs (L117/L118/L120/L122) and the modified CURRENT-STATUS.md left untouched. Temp-dir blob hash pipe removed after use. No nexus-preview container contact (port 8765 untouched).
+
+AUDIT VERDICT: SOUND (2 advisory notes, fold-only: A-1 spec-quote comma variance; A-2 "+N lines" = total-changed-lines wording). No closure by inference. H5 remains PENDING AUTHORIZATION.
