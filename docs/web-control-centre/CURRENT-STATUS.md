@@ -2032,6 +2032,64 @@ README-only discovery links, not application merges.
   phase** (no report yet; not polled). Blocker-report reframe remains
   sequenced behind the L45c outcome.
 
+## 2026-12-11: L60 `2514237e`, L61 `14792366`, L62 `d1fa5461` landed; L64 resumed, L65/L66/L67 dispatched — lane count 5 + L45c evidence phase
+
+- **L60 landed at `2514237e`** — H02 upgrade/rollback/uninstall receipt + 7
+  evidence files. All seven steps **PASS observed** (v2 build at pinned
+  worktree, v1 baseline + one authorised initialise, upgrade on same volume
+  with state preserved and re-init 409, rollback valid, uninstall residual,
+  cleanup verified zero `nexus-l60` residue, preview untouched). Lane's first
+  termination was degenerate; **resumed in its own session** to write the
+  receipt from its intact evidence (no docker re-runs). Images: v1
+  `c5796335857b…` (consumed, retained), v2 `19d54e1969b1…` pinned to
+  `e17721d8`. **Attribution correction (sealed receipt not edited):** receipt
+  §16 calls `838163b8` an "L48 UI fix" — it is in fact the **L57** favicon
+  landing; substance (v2 excludes that index.html change) is unaffected. H02
+  NOT closed; local Docker-Desktop approximation disclosed; mid-lane harness
+  abort documented with resources destroyed before the clean re-run.
+- **L61 landed at `14792366`** — ND-08 login-free `/status` route: packaged
+  projection seam copy + mirror, `/status` added to the public set as an
+  explicit spec-mandated membership change (same posture as `/health`),
+  read-only handler with server-fixed observations, sanitization by
+  construction. Integrator replayed: new route tests **8 passed / exit 0**,
+  mirror SHA-256 equality (server.py, all three projection copies), guard
+  lines clean. Credential-scan 2 hits inspected and cleared: one is the
+  scan's own description text, one is the disclosed fixture canary
+  `password=hunter2-fixture` in the new test file — neither a credential.
+  Batch-composition 5F/37P identical before/after (pre-existing drift, not
+  touched). Non-claims: no H7/D02/H14 closure; preview image predates the
+  route (won't serve `/status` until a future rebuild).
+- **L62 landed at `d1fa5461`** — ND-03 installer-transaction producer:
+  `nexus.deployment-transaction/1` in `scripts/` (no mirror obligation),
+  consuming the frozen lifecycle (blob `035a567c…` verified untouched) and
+  the canonical profile contract; effects at most once, strict recorded-OK
+  replay, resume at first non-OK step (spec line 29), all FLAGS false.
+  Integrator replayed: **71 passed / exit 0**, guard lines clean, credential
+  scan zero hits, lifecycle module untouched in the working tree at landing.
+  ND-06 consumer HOLD stands; no installer/host-transaction claims.
+- **L64 resumed** (BUILD) after a degenerate empty termination — working tree
+  showed only its test file; sent back to its own session to complete the
+  additive ND-04 no-login contract module + receipt, frozen resolver
+  read-only, live auth untouched.
+- **L65 dispatched (VALIDATE)** — image build reproducibility + provenance
+  image→commit binding (L47c item 5 / L59 §3 smallest rebuild candidate):
+  two independent worktree builds at one pin, digest comparison, cleanup of
+  its own tags only; `nexus-preview` untouched.
+- **L66 dispatched (VALIDATE)** — rendered-UI browser re-verification of the
+  post-L54/L57 UI from a source run in a scratch worktree (skip-link focus,
+  explicit icon link, console, plus same-origin `/status` reachability);
+  closes the browser-recheck gap L57 flagged as not possible against the
+  pinned preview image.
+- **L67 dispatched (VALIDATE)** — independent code review of commits
+  `14792366` and `d1fa5461` (oracle strength, security posture, flag
+  discipline, commit-point mirror parity, receipt accuracy, boundary),
+  reviewing committed blobs only via `git show`/scratch worktree — disjoint
+  from every in-flight lane's files.
+- **Lane count: 5 confirmed** (L63, L64, L65, L66, L67) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome. Preview `/health` re-checked at fold
+  time: **200** `{"management": "available"}`.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
