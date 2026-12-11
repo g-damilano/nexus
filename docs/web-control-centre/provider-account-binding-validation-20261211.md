@@ -162,3 +162,180 @@ or progress polling. G00 native authority remains partial; G06/G08/G09 replay
 NOT_RUN; G12 comparative cost HOLD; G13/G14/G15 installed/human/product delivery
 remain held; G16 publication/readback NOT_RUN by delegation; integrated G17 HOLD.
 This local report is not approved implementation, product closure or convergence.
+
+## Phase 2 — exact committed candidate independent replay
+
+Resumed by explicit integrator directive at
+`847f5232b02b5cd12e42c040d8e09962b394e89d`. Initial HEAD matched and worktree
+was clean. Outcome: **ACCEPT_SCOPED_ENDPOINT_ACCOUNT_BINDING** for this
+source candidate's canonical endpoint-record metadata extension; **HOLD** for
+true provider-account lookup/full PAB-03 and operational onboarding. No source
+fixes, production/test-tree edits, commits or publication were performed.
+This is execution by the separate delegated validation session using the same
+model family, not model-diverse review or human acceptance.
+
+### Exact composition, prerequisite and scope
+
+Read `c8b3a549..847f5232` changes to accounts/configuration/server and account
+tests. Accounts adds only optional validated `provider_binding` to existing
+encrypted endpoint entries, detached snapshot metadata and save-time ownership
+checking. Configuration/server also carry desired regional-pool settings.
+Their advanced-pool cohort belongs to the disjoint validator and was not run
+here; this validation exercises their shared canonical transaction/server seams
+through account consumers. No broad whole-suite regression is implied.
+
+Fresh source verification before/after:
+`git diff --exit-code 847f5232b02b5cd12e42c040d8e09962b394e89d -- src/nexus nexus tests scripts/safe_pytest.py pyproject.toml`
+returned exit0 both times. Three changed mirror pairs are identical in committed
+blobs **and raw workspace bytes**:
+
+| Pair under `src/nexus/management/` and `nexus/management/` | Committed blob | Raw SHA256, both copies |
+| --- | --- | --- |
+| `accounts.py` | `c7b4f1d6ac71e0b6382c3b9409014f6f3eeddd5f` | `145bc29fabec4c1ea0dcd3abe944202729809bac17801e853c60e072bbaeddc9` |
+| `configuration.py` | `5eec75d414f9c4a7cb3901c7ca263a41f2f6e560` | `0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349` |
+| `server.py` | `ed673912cded54b096db50c2ab804adc8864c45e` | `97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592` |
+
+The actual configuration hash is **not** the producer's earlier
+`6c46f7f8...`; producer execution is not substituted for this fresh composition.
+All 25 captured source/dependency/test/evaluator hashes match before/after.
+Complete values:
+[before](evidence/provider-account-binding-validation-20261211/candidate-hashes-before.json),
+[after](evidence/provider-account-binding-validation-20261211/candidate-hashes-after.json).
+Raw workspace hashes and Git blob identities are distinct; no newline-normalized
+hash is presented as a raw-byte hash.
+The two captured hash manifests and raw guard/replay text files retain PowerShell
+`Tee-Object` output as **UTF-16LE with BOM**, verified from their leading bytes;
+read those manifests with `encoding="utf-16"`. Authored result JSON and evaluator
+source are UTF-8. No raw capture was re-encoded or whitespace-normalized.
+
+Interpreter freshly observed:
+`J:\GitHub\nexus\.venv\Scripts\python.exe`, CPython **3.12.10**, Windows AMD64;
+pytest9.2.0, pytest-asyncio1.5.0, cryptography51.0.0, aiohttp3.14.5.
+Harness uses packaged `src/nexus`, clears Nexus environment overrides, isolates
+cwd/profiles/DNS state/log outputs, and validates imported Nexus module paths
+during collection. Guard preflight exit0:
+[capture](evidence/provider-account-binding-validation-20261211/guard-preflight.txt).
+Only stdlib asyncio's internal Windows socketpair is permitted; no application
+listener, connect, DNS, network test or process spawn is authorized by the guard.
+This is the existing defensive audit guard, not an OS sandbox.
+
+Side effects reviewed before execution: account tests create generated Fernet keys
+and synthetic configurations in `tmp_path`; account-review controls use synthetic
+profiles/proofs with execution authorization fenced; HTTP tests dispatch mocked
+aiohttp requests in-process. The lifecycle consumer case stubs listeners,
+OpenVPN spawn and termination before its synthetic start/stop assertions.
+Selected setup cases use injected synthetic verifier/completion and no provider
+downloads. Independent controls use the same fixture/harness boundaries.
+No real credentials, state, profiles, login tokens or key files were read.
+
+### Fresh execution
+
+From repository root, supported interpreter above:
+
+```powershell
+& 'J:\GitHub\nexus\.venv\Scripts\python.exe' -B -P scripts/safe_pytest.py --check-guard
+& 'J:\GitHub\nexus\.venv\Scripts\python.exe' -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin tests/test_management_accounts.py tests/test_management_accounts_review.py tests/test_management_accounts_http.py tests/test_management_accounts_integration.py tests/test_provider_setup.py::test_no_full_setup_before_matching_success_and_no_persistent_credentials tests/test_provider_setup.py::test_changed_inputs_expire_sample_proof docs/web-control-centre/evidence/provider-account-binding-validation-20261211/test_independent_pab.py
+```
+
+**174 passed / 5.24s / native exit0 / guard[]**. No failures, skips, xfails or
+deselections reported. Retained existing pytest-asyncio unset-loop-scope
+deprecation and one aiohttp `NotAppKeyWarning`; no fixture/evaluator repair.
+PowerShell wraps native stderr as `NativeCommandError` in the capture; the
+printed native exit0 and pytest result are the actual execution outcome.
+[Unmodified replay capture](evidence/provider-account-binding-validation-20261211/exact-candidate-replay-1.txt).
+
+| Population | Fresh cases | Why affected |
+| --- | ---: | --- |
+| `test_management_accounts.py` | 97 | Complete changed account contract, including27 new binding cases and canonical restart/runtime load |
+| `test_management_accounts_review.py` | 19 | Independent historical counterexamples: exact schema, disclosure, CAS, rollback, proof/consumer authority |
+| `test_management_accounts_http.py` | 44 | Shared changed server dependency; unchanged request/projection/security boundaries |
+| `test_management_accounts_integration.py` | 1 | Canonical account→runtime binding, stale credentials/proof fence and retained cleanup, with fake I/O |
+| Selected provider setup completion + changed-input cases | 5 | No persistence/completion overclaim and sample-proof freshness |
+| [Independent held-out controls](evidence/provider-account-binding-validation-20261211/test_independent_pab.py) | 8 | Metadata-only freshness isolated from random encryption, collisions, bound CAS, duplicate JSON, nonmigration and real HTTP projection of bound rows |
+| **Total, one combined run** | **174** | Not added to overlapping producer populations |
+
+The eight held-out observations comprise one case each for identity freshness,
+collision, two-store CAS, duplicate binding JSON and HTTP, plus three foreign/
+unsupported-policy refusal cases. The metadata-only control deliberately
+reuses existing valid encrypted tokens for identical synthetic cleartext:
+only binding metadata changes, and both account/config revisions change.
+This removes randomized Fernet output as a confounder without replacing the
+canonical transaction or weakening its revision oracle.
+
+### Critical oracle disposition
+
+| Frozen ID | Actual outcome and coverage ceiling |
+| --- | --- |
+| PAB-01 | **PASS_SCOPED**: identity/version/digest and actual trusted credentials reopen after reconstructing canonical stores; RuntimeConfig consumes those same records. Metadata is stored per endpoint, not once per provider. |
+| PAB-02 | **PASS_SCOPED**: synthetic cleartext absent from disk/projections, canonical key bytes unchanged, Fernet helpers unchanged, fresh trusted objects/snapshots detached. Baseline and held-out HTTP checks exclude ciphertext/key/path as well. |
+| PAB-03 | **PARTIAL / HOLD for full provider lookup**: distinct endpoint records for alpha/beta preserve unselected ciphertext/identity and refuse explicit conflicting ownership atomically, including colliding same endpoint keys. No provider-keyed lookup exists; therefore the frozen “read requested provider” portion is **NOT_IMPLEMENTED**, not a pass inferred from endpoint misses. |
+| PAB-04 | **PASS_SCOPED, current-version compatibility only**: legacy managed entries and runtime lookup coexist; old-style saves retain selected binding and preserve unselected legacy/provider entries; exact membership/other configuration unchanged. No cross-version downgrade claim. |
+| PAB-05 | **PASS_SCOPED**: stale whole-document CAS refuses after unrelated service edit, two bound writers at one revision yield one saved/one conflict, unrelated edits leave account revision unchanged; isolated identity-only change changes account revision and existing synthetic setup proof becomes unusable. |
+| PAB-06 | **PASS_SCOPED**: wrong key, third encryption-call failure after one prepared endpoint, canonical replacement failure preserve prior configuration and provider records; original usable credentials survive encryption/replace failure; no exposed/retained new account rollback or transaction temporary files in tested failures. Existing rollback-fence controls pass. No crash/power-loss/post-replacement guarantee. |
+| PAB-07 | **PASS_SCOPED**: complete legacy/malformed/key baseline plus bound malformed identity, duplicate JSON/provider-id key, foreign/plaintext legacy, unsupported management version and unknown future-policy refusals; no partial write/migration. |
+| PAB-08 | **PASS_SCOPED to lexical binding claim**: strict exact fields and bounded provider/version/digest grammar, malformed admission refusal and exact entry persistence. Library identity is provider ID + provider manifest version + digest; no separate library-ID field exists. No catalogue/hash/provenance verification is performed by save. |
+| PAB-09 | **PASS_SCOPED**: trusted snapshot only adds detached binding metadata; HTTP remains stricter and strips it completely. HTTP supplied binding is400/no write; ordinary selected endpoint credential save remains possible and retains binding; secret/ciphertext/key/rollback material excluded. This is not provider-aware HTTP mutation. |
+| PAB-10 | **PASS_SCOPED store integration, NOT Settings delivery**: reviewed real AccountStore read/write/schema/transaction and both mirrors, executed canonical consumers/proof freshness. Existing Settings still declares `durable_provider_accounts: false`; no workflow completion inferred. |
+
+All executed cases passed; this does **not** convert the unmet PAB-03 provider
+lookup into a pass. The accepted scope is the useful integrated endpoint-record
+foundation only; there is no full all-critical-PAB acceptance.
+
+### Findings and compatibility risks
+
+1. **Endpoint-keyed identity, not provider account authority.** The credential
+   map remains `endpoint -> username/password`; passing a provider name to
+   `get_credentials()` is merely an endpoint lookup and returns no provider
+   account. Two providers cannot own one endpoint key. Explicit cross-provider
+   binding is refused, but an existing legacy save with omitted binding can
+   still update selected bound credentials while retaining metadata. That is
+   intentional current API compatibility, not a provider authorization fence.
+   Different selected endpoints for one provider may carry different versions
+   and credentials; no provider-global update/account consistency is enforced.
+   Future completion must supply trusted manifest identity and exact endpoint
+   mapping; collisions cannot be solved by silently changing runtime membership.
+2. **Old management schema rejects the new entry.** At frozen base `c8b3a549`,
+   blob `b46ec1e4...`, `_section` requires the exact three-field entry set.
+   A fourth `provider_binding` field raises `AccountError`; there is no
+   unknown-metadata passthrough. Candidate still writes `management_version: 1`.
+   Thus current-version reading of old unbound records passes, but old
+   AccountStore reading bound records is statically incompatible. Unchanged
+   RuntimeConfig's permissive credential parser alone cannot qualify old
+   management/control consumers or safe application rollback. This finding is
+   **source-observed**, not a fresh old-version executable replay. No production
+   migration, destructive binding stripping or downgrade fix was authorized or
+   attempted. Operational update/rollback compatibility remains **HOLD** and
+   must be resolved before claiming a safe released transition.
+3. **Nonsecret metadata is not cryptographic verification.** Binding is adjacent
+   JSON metadata, not authenticated proof of library acquisition, endpoint
+   membership, account login or sample-test success. Valid-looking arbitrary
+   digests and lexical dates are accepted as trusted caller claims. This matches
+   the bounded store API; it cannot substitute for future verifier/import wiring.
+4. **Transaction limits unchanged.** CAS/replace preserve the exercised
+   pre-replacement failures and in-process races only. External writer races,
+   Windows fsync limitations and a read failure after successful replacement
+   retain their original ceilings. No new persistence-policy/encryption/default
+   change requiring expanded authority was identified for this scoped extension.
+   Broadening it to migrations/provider-global credential behavior would require
+   returning to the owning contract rather than inferring authority here.
+
+### Retained handoff and approach check
+
+Selected action: one joint exact-candidate affected replay, rather than carrying
+the producer's stale configuration dependency or repeating a full suite.
+New held-out controls close named missing observations, not a new framework;
+the disjoint advanced validator retains its own cohort. Baseline historical
+contract and failures above remain intact. New failures/retries: **zero**.
+Measured test time5.24s; active/wait time, tokens/provider cost and comparative
+savings UNKNOWN. No measured-efficiency or clean-convergence claim.
+
+Evidence summary:
+[machine result](evidence/provider-account-binding-validation-20261211/exact-candidate-results.json),
+before/after hash manifests, guard/replay raw captures and eight held-out cases.
+G06/G08/G09/G10 now have the declared174-case synthetic source replay, not
+installed/live/human qualification. G00 native authority remains partial;
+G12 comparative economics, G13/G14/G15 broader delivery, G16 remote publication
+and integrated G17 remain held/not run here. The author-directed provider journey,
+true provider-account lookup, full Settings persistence, download/update/recovery,
+release/downgrade, real sample login, deployed artifact and human acceptance remain
+separate obligations. Integrator owns publication/readback and final scope decision.

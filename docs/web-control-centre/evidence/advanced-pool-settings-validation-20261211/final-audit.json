@@ -1,0 +1,502 @@
+{
+  "candidate": "847f5232b02b5cd12e42c040d8e09962b394e89d",
+  "head": "847f5232b02b5cd12e42c040d8e09962b394e89d",
+  "inputs_unchanged": true,
+  "producer_logs": [
+    {
+      "path": "baseline.txt",
+      "declared_sha256": "b900da63c983e61b7811c7b24a049e76a2d4c15c1a2bdeed930e0afffb3cbd83",
+      "raw_sha256": "b900da63c983e61b7811c7b24a049e76a2d4c15c1a2bdeed930e0afffb3cbd83",
+      "lf_sha256": "c0a148be1617407da3695c6f8a45e35ba01a2352f084f3734e1899530dab2841"
+    },
+    {
+      "path": "after-initial.txt",
+      "declared_sha256": "555d1475d802620005eafa0ffc10150dc84e580800a2dc71147d348ad135634e",
+      "raw_sha256": "555d1475d802620005eafa0ffc10150dc84e580800a2dc71147d348ad135634e",
+      "lf_sha256": "b5b1a79f4e488b138bd3de7c7e8278c9cc158b23ef593e8318532a9b0ee4eb5b"
+    },
+    {
+      "path": "after-final.txt",
+      "declared_sha256": "fcfef39c6227d034a07ffa7632650379deadcb06e731ec87bc91f11e8c1a0386",
+      "raw_sha256": "fcfef39c6227d034a07ffa7632650379deadcb06e731ec87bc91f11e8c1a0386",
+      "lf_sha256": "134f6dafcc42426ecce09c8eb35819aebe968fe1f9b44838388d8c54f9fbc124"
+    }
+  ],
+  "oracle_populations": {
+    "cohort": [
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_allowlisted_projection_shows_shared_scope_and_canonical_defaults",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_edit_preserves_credentials_unknowns_membership_applied_and_untouched_regions",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_wildcard_change_only_revises_fallback_services_including_empty_selection",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[-1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_rotation_retains_legacy_disable_and_fractional_semantics[0.25]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_numeric_region_main_stays_numeric_and_rotation_expands_equivalently",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_noop_preserves_exact_bytes_revision_and_prior_rollback",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes2]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes3]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes4]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes5]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes6]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes7]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes8]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes9]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes10]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_invalid_values_never_write[changes11]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles2]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles3]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles4]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles5]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles6]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles7]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_malformed_advanced_state_fails_closed_with_secret_free_errors[roles8]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_inherited_defaults_are_read_only_without_silent_materialization[data2]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_whole_document_cas_and_atomic_failure_preserve_bytes",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_final_cas_recheck_prevents_external_clobber",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_success_projection_is_committed_candidate_not_later_external_writer",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_real_parser_save_reload_cas_no_runtime_actions_or_rollback_leak",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers0-401-GET]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers0-401-PUT]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers1-403-GET]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers1-403-PUT]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers2-403-GET]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_existing_security_precedes_body_and_preserves_file[headers2-403-PUT]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_advanced_pool_settings.py::test_http_csrf_required_and_request_fields_strict",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_empty_state_never_infers_runtime_defaults",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_explicit_empty_legacy_mapping_remains_empty[document0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_explicit_empty_legacy_mapping_remains_empty[document1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_preserves_unreadable_encrypted_envelopes_unknown_fields_and_advanced_settings",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_plain_credentials_never_enter_safe_projection",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_edit_preserves_stable_identity_and_recorded_applied_revision",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[127.0.0.1-http://127.0.0.1:9010]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[0.0.0.0-http://127.0.0.1:9010]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[::-http://[::1]:9010]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[::1-http://[::1]:9010]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[192.0.2.5-http://192.0.2.5:9010]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[localhost-http://localhost:9010]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[unverified.example-None]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[https://private-user:secret@example.invalid-None]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[None-None]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[1-None]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_configured_address_is_intent_not_an_availability_claim[True-None]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_snapshot_is_a_defensive_projection",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_revision_covers_unknown_fields_and_raw_formatting",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_stale_edit_does_not_write",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_rollback_restores_exact_bytes_and_is_single_use",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_rollback_never_clobbers_later_or_external_edit",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_latest_mutation_invalidates_older_rollback_token",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_two_instances_share_lock_and_only_one_same_revision_writer_wins",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_atomic_replace_failure_leaves_original_and_no_temp_file",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_content_rechecked_after_temp_write_before_replace",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[None]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[endpoint_ids1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_guided_apply_rejects_invalid_or_empty_selection_without_writing[endpoint_ids3]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_invalid_ports_are_safe_errors[True]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_invalid_ports_are_safe_errors[0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_invalid_ports_are_safe_errors[65536]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_invalid_ports_are_safe_errors[18080.5]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_invalid_ports_are_safe_errors[invalid]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_duplicate_identity_or_port_is_rejected",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_public_editor_cannot_patch_arbitrary_host_or_credentials",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[0.0.0.0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[::]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[192.0.2.1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_new_non_loopback_exposure_is_held_for_authorized_workflow[unknown.example]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_incompatible_redistribution_edit_and_referenced_removal_are_rejected",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_port_move_preserves_safe_redistribution_references",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{\"port_map\": {}, \"port_map\": {\"18080\": \"east\"}}]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{\"services\": null}]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{\"port_map\": {}, \"ports\": {}}]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{\"port_map\": {\"18080\":\"east\", \"018080\":\"west\"}}]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[{\"port_map\": {\"18080\":\"east\"}, \"port_redistribution\":{\"18080\":[18081]}}]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[[\"private-secret\"]]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_malformed_or_ambiguous_configs_fail_safely_without_rewrite[not-json-private-secret]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration.py::test_missing_file_requires_bootstrap_not_silent_creation",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration_review.py::test_json_rollback_token_types_have_safe_errors_and_preserve_state[token0]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration_review.py::test_json_rollback_token_types_have_safe_errors_and_preserve_state[token1]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration_review.py::test_json_rollback_token_types_have_safe_errors_and_preserve_state[token2]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration_review.py::test_noncanonical_ports_credentials_and_envelopes_survive_edit_and_exact_rollback",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\tests\\test_management_configuration_review.py::test_failed_rollback_replace_keeps_current_bytes_and_retry_capability",
+        "outcome": "PASSED"
+      }
+    ],
+    "independent": [
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-*]",
+        "outcome": "FAILED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-west]",
+        "outcome": "FAILED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-*]",
+        "outcome": "FAILED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-west]",
+        "outcome": "FAILED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_nonempty_regions_without_wildcard_reuse_runtime_synthesized_default",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_snapshot_revision_attributes_exact_observed_or_committed_bytes[False]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_snapshot_revision_attributes_exact_observed_or_committed_bytes[True]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_duplicate_session_rejected_before_body_and_response_headers_retained[GET]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py::test_duplicate_session_rejected_before_body_and_response_headers_retained[PUT]",
+        "outcome": "PASSED"
+      }
+    ],
+    "numeric-valid": [
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-*]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-west]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-*]",
+        "outcome": "PASSED"
+      },
+      {
+        "node": "<repo>\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-west]",
+        "outcome": "PASSED"
+      }
+    ]
+  },
+  "unchanged_since_base": {
+    "src/nexus/runtime_config.py": true,
+    "src/nexus/config.py": true,
+    "tests/test_management_configuration.py": true,
+    "tests/test_management_configuration_review.py": true
+  },
+  "evidence_sha256": {
+    "capture.py": "52210667a12b744eaa656b7e558fb01715346ca0c2a03d721e75632690c12dfb",
+    "capture_numeric.py": "d56b195c3b055ec32c9fe9b6fb191a6ff2d7f9bb7991fc7beb9615b22d86bbf2",
+    "cohort-stderr.txt": "c61733ecb28ab21d282a73f837c1c142606b704bf29085ae7ab3ef41723f8768",
+    "cohort-stdout.txt": "a62822c102f3e21abb8a0477728ea60824a2c9773fa6a4579e880cd84c2dfe23",
+    "final_audit.py": "891637a5f71ea4b4ea4da79e8968c9fb815ff12b8a7cb23c9575c923724a1554",
+    "independent-stderr.txt": "c61733ecb28ab21d282a73f837c1c142606b704bf29085ae7ab3ef41723f8768",
+    "independent-stdout.txt": "fd6911baf5536b78d92b3fd8b75b92686b5b1118e20f80fa9ed8512b360b36e9",
+    "manifest.json": "dd01c78a1db40a6655760eca698a7b9c8288b1fb39544abd215483f12e78163f",
+    "numeric-valid-result.json": "f33e67d52b46b5fa90562710d9b8a433ed8716797b053d3cf9275a99e23fee2b",
+    "numeric-valid-stderr.txt": "c61733ecb28ab21d282a73f837c1c142606b704bf29085ae7ab3ef41723f8768",
+    "numeric-valid-stdout.txt": "2d5dca3999be7307ad51c9f3548cd9f72d21e4832902b1ffac7502904e9f6575",
+    "test_independent_pool.py": "1d9dc7dc8043068eb240f00a40b48a9a5ff8b8912f56226839f7ffdf90a0eb51",
+    "test_numeric_valid_fixture.py": "95d6cc5416c314b05de1ff3b5d87ad673d7565ba11e07e4118fddae4b164c63f"
+  }
+}

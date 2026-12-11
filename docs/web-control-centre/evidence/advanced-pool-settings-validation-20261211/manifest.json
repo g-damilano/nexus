@@ -1,0 +1,234 @@
+{
+  "candidate": "847f5232b02b5cd12e42c040d8e09962b394e89d",
+  "head_before": "847f5232b02b5cd12e42c040d8e09962b394e89d",
+  "before": {
+    "src/nexus/management/configuration.py": {
+      "raw_sha256": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+      "committed_sha256": "ee091b545613b971eaaad71319257337045c98b91582792214aea4e032283a96",
+      "git_blob": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/management/configuration.py": {
+      "raw_sha256": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+      "committed_sha256": "ee091b545613b971eaaad71319257337045c98b91582792214aea4e032283a96",
+      "git_blob": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+      "lf_normalized_matches_candidate": true
+    },
+    "src/nexus/management/server.py": {
+      "raw_sha256": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+      "committed_sha256": "9279a12a2d164a2a07d768299d70d91a8a15855a5cb5da026ec34196bd73fb7e",
+      "git_blob": "ed673912cded54b096db50c2ab804adc8864c45e",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/management/server.py": {
+      "raw_sha256": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+      "committed_sha256": "9279a12a2d164a2a07d768299d70d91a8a15855a5cb5da026ec34196bd73fb7e",
+      "git_blob": "ed673912cded54b096db50c2ab804adc8864c45e",
+      "lf_normalized_matches_candidate": true
+    },
+    "src/nexus/runtime_config.py": {
+      "raw_sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+      "committed_sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/runtime_config.py": {
+      "raw_sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+      "committed_sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "lf_normalized_matches_candidate": true
+    },
+    "src/nexus/config.py": {
+      "raw_sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+      "committed_sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/config.py": {
+      "raw_sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+      "committed_sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_advanced_pool_settings.py": {
+      "raw_sha256": "c92ef713ab8d70442c2f2d0fd9bb941dfd0855e5f0eb506ed3047e3ffb918d70",
+      "committed_sha256": "c92ef713ab8d70442c2f2d0fd9bb941dfd0855e5f0eb506ed3047e3ffb918d70",
+      "git_blob": "8a07a58776c9297e39f7264bd67e9e5d26b756dd",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_configuration.py": {
+      "raw_sha256": "7d036384c8fc00d7f4e5d33045ad65490b18a417757c2ba8dae95ad87a5db96c",
+      "committed_sha256": "02202a0a3b7a90df4b30baaf48b5d2cf562ce05753e6ccc6d67de2cf039fff30",
+      "git_blob": "5c797faafd14d8587fccc1639b248f249b9fa2fc",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_configuration_review.py": {
+      "raw_sha256": "ff2663903abd1c4a319433611882b45d75cbea56ce3f9bcc34fa6393976b8505",
+      "committed_sha256": "38304ffd9a65dc70e5f82ab7ea1e3e4ab9e00b5ca38891f590d65c1e9adc88d3",
+      "git_blob": "4aef9414348e6067fb519fde8c6430183a428f35",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_service_control_http.py": {
+      "raw_sha256": "1a1ef6e2bb142f84224f6c3b793e14daa2572cda001ac79297f95f922576ac8b",
+      "committed_sha256": "5ba4dce931363a6e8fc336382b16687d579557dd5bd347efabbe5b2f5bc62ed7",
+      "git_blob": "b47f112fa83e06f2dee4d4ddc0b3b1b77bfa92fd",
+      "lf_normalized_matches_candidate": true
+    },
+    "scripts/safe_pytest.py": {
+      "raw_sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+      "committed_sha256": "db75b716cb4a2d4b3c5e14c1fee8edacd2b3653806f3d936dbe430a3cb2613c4",
+      "git_blob": "dbce382ad769fb62eca143facdd841704f7a0452",
+      "lf_normalized_matches_candidate": true
+    },
+    "pyproject.toml": {
+      "raw_sha256": "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c",
+      "committed_sha256": "f31317e6278e4f2ced1d50dd966e7e07c088cf55732d37cd9896ec662910de85",
+      "git_blob": "ebf7829ab9023eba257754ed3af471801482f5b2",
+      "lf_normalized_matches_candidate": true
+    }
+  },
+  "commands": [
+    {
+      "name": "cohort",
+      "argv": [
+        "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-P",
+        "scripts/safe_pytest.py",
+        "-o",
+        "addopts=",
+        "-vv",
+        "tests/test_management_advanced_pool_settings.py",
+        "tests/test_management_configuration.py",
+        "tests/test_management_configuration_review.py"
+      ],
+      "native_exit": 0,
+      "elapsed_seconds": 2.1719999999913853,
+      "stdout": {
+        "original_sha256": "4f4ad6c37aee2de69c690de83af9bd707b93d40dfb3ad1add68486b37eb5c5a0",
+        "public_sha256": "a62822c102f3e21abb8a0477728ea60824a2c9773fa6a4579e880cd84c2dfe23"
+      },
+      "stderr": {
+        "original_sha256": "9d09dfe919a3f018edbc4932476045da31e17eafcbe67edc6ad382d51215b2fb",
+        "public_sha256": "c61733ecb28ab21d282a73f837c1c142606b704bf29085ae7ab3ef41723f8768"
+      }
+    },
+    {
+      "name": "independent",
+      "argv": [
+        "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-P",
+        "scripts/safe_pytest.py",
+        "-o",
+        "addopts=",
+        "-vv",
+        "H:\\nexus-wcc-v01\\docs\\web-control-centre\\evidence\\advanced-pool-settings-validation-20261211\\test_independent_pool.py"
+      ],
+      "native_exit": 1,
+      "elapsed_seconds": 1.625,
+      "stdout": {
+        "original_sha256": "05f89cc1ad1ced71d29b83da78a8625eee5214a38c766a05ba0609da2c3e0170",
+        "public_sha256": "fd6911baf5536b78d92b3fd8b75b92686b5b1118e20f80fa9ed8512b360b36e9"
+      },
+      "stderr": {
+        "original_sha256": "9d09dfe919a3f018edbc4932476045da31e17eafcbe67edc6ad382d51215b2fb",
+        "public_sha256": "c61733ecb28ab21d282a73f837c1c142606b704bf29085ae7ab3ef41723f8768"
+      }
+    }
+  ],
+  "after": {
+    "src/nexus/management/configuration.py": {
+      "raw_sha256": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+      "committed_sha256": "ee091b545613b971eaaad71319257337045c98b91582792214aea4e032283a96",
+      "git_blob": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/management/configuration.py": {
+      "raw_sha256": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+      "committed_sha256": "ee091b545613b971eaaad71319257337045c98b91582792214aea4e032283a96",
+      "git_blob": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+      "lf_normalized_matches_candidate": true
+    },
+    "src/nexus/management/server.py": {
+      "raw_sha256": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+      "committed_sha256": "9279a12a2d164a2a07d768299d70d91a8a15855a5cb5da026ec34196bd73fb7e",
+      "git_blob": "ed673912cded54b096db50c2ab804adc8864c45e",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/management/server.py": {
+      "raw_sha256": "97546a5228219976c2b8807c4011e1def8595346bdbd6cf301220f3d32e5d592",
+      "committed_sha256": "9279a12a2d164a2a07d768299d70d91a8a15855a5cb5da026ec34196bd73fb7e",
+      "git_blob": "ed673912cded54b096db50c2ab804adc8864c45e",
+      "lf_normalized_matches_candidate": true
+    },
+    "src/nexus/runtime_config.py": {
+      "raw_sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+      "committed_sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/runtime_config.py": {
+      "raw_sha256": "be76391eef1a2545788106117daee51bbbc00453563f86dd474d527202fe6403",
+      "committed_sha256": "71887481dc41adc9b78f4357fa86d92fe60182f16c1018bd2f1b368d7783241c",
+      "git_blob": "1446fea3dab64fa90a578af21d112d198316d829",
+      "lf_normalized_matches_candidate": true
+    },
+    "src/nexus/config.py": {
+      "raw_sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+      "committed_sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "lf_normalized_matches_candidate": true
+    },
+    "nexus/config.py": {
+      "raw_sha256": "14bf569cde05a6b633a0027c543ad769428ca685f9678067f944327cb60174df",
+      "committed_sha256": "db9fa18703f5f2444f8cbd70d42b71f406a63dc8a3cf7e285694cbc896d33b0b",
+      "git_blob": "cef37f973f68239feb5e9e75234191f51ab93938",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_advanced_pool_settings.py": {
+      "raw_sha256": "c92ef713ab8d70442c2f2d0fd9bb941dfd0855e5f0eb506ed3047e3ffb918d70",
+      "committed_sha256": "c92ef713ab8d70442c2f2d0fd9bb941dfd0855e5f0eb506ed3047e3ffb918d70",
+      "git_blob": "8a07a58776c9297e39f7264bd67e9e5d26b756dd",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_configuration.py": {
+      "raw_sha256": "7d036384c8fc00d7f4e5d33045ad65490b18a417757c2ba8dae95ad87a5db96c",
+      "committed_sha256": "02202a0a3b7a90df4b30baaf48b5d2cf562ce05753e6ccc6d67de2cf039fff30",
+      "git_blob": "5c797faafd14d8587fccc1639b248f249b9fa2fc",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_configuration_review.py": {
+      "raw_sha256": "ff2663903abd1c4a319433611882b45d75cbea56ce3f9bcc34fa6393976b8505",
+      "committed_sha256": "38304ffd9a65dc70e5f82ab7ea1e3e4ab9e00b5ca38891f590d65c1e9adc88d3",
+      "git_blob": "4aef9414348e6067fb519fde8c6430183a428f35",
+      "lf_normalized_matches_candidate": true
+    },
+    "tests/test_management_service_control_http.py": {
+      "raw_sha256": "1a1ef6e2bb142f84224f6c3b793e14daa2572cda001ac79297f95f922576ac8b",
+      "committed_sha256": "5ba4dce931363a6e8fc336382b16687d579557dd5bd347efabbe5b2f5bc62ed7",
+      "git_blob": "b47f112fa83e06f2dee4d4ddc0b3b1b77bfa92fd",
+      "lf_normalized_matches_candidate": true
+    },
+    "scripts/safe_pytest.py": {
+      "raw_sha256": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+      "committed_sha256": "db75b716cb4a2d4b3c5e14c1fee8edacd2b3653806f3d936dbe430a3cb2613c4",
+      "git_blob": "dbce382ad769fb62eca143facdd841704f7a0452",
+      "lf_normalized_matches_candidate": true
+    },
+    "pyproject.toml": {
+      "raw_sha256": "147937fdfd581dd641fa33eac2795ab7a13deebda2fee0ba61430caf0756959c",
+      "committed_sha256": "f31317e6278e4f2ced1d50dd966e7e07c088cf55732d37cd9896ec662910de85",
+      "git_blob": "ebf7829ab9023eba257754ed3af471801482f5b2",
+      "lf_normalized_matches_candidate": true
+    }
+  },
+  "head_after": "847f5232b02b5cd12e42c040d8e09962b394e89d",
+  "unchanged_inputs": true,
+  "mirrors_equal": {
+    "management/configuration.py": true,
+    "management/server.py": true,
+    "runtime_config.py": true,
+    "config.py": true
+  }
+}

@@ -3662,6 +3662,58 @@ README-only discovery links, not application merges.
   Source checks passed. Captures are preserved verbatim; no test/oracle or
   log content is changed to manufacture a clean all-file whitespace claim.
 
+## 2026-12-11: committed source replay and completed clause inventories
+
+- Candidate `847f5232` contains both source/test/receipt sets; clean at commit.
+  Same provider validator resumed on exact final dependency composition.
+  Separate advanced-settings independent validator launched, disjoint evidence
+  ownership. Neither producer's test result is substituted for these replays.
+- Acceptance mapping now accounts for 41/41 rows and 95/95 distinct operative
+  plan source lines. Grouped mapping is not acceptance or compound-subclause
+  satisfaction. [Mapping](evidence/terminal-reconciliation-20261211/acceptance-now.md)
+  retains explicit current observation gaps and UNKNOWNs.
+- Deployment lane delivered its previously missing70-group matrix plus six-field
+  consumer-contract recovery. [Record](evidence/terminal-reconciliation-20261211/deployment.md):
+  no complete new consumer BUILD policy established; actual native transition
+  remains distinct from safe primitives and source-contract decisions.
+- [E04/L03 predicate reconciliation](evidence/terminal-reconciliation-20261211/focus-predicates.md)
+  resolves historical disclosure/Import visibility evidence exactly. Current
+  installed observation remains missing. Single-file invalid-region BODY focus
+  is not the original oversized batch-file fixture; no inferred regression fix.
+- [Provider completion contract](evidence/terminal-reconciliation-20261211/provider-completion-contract.md)
+  identifies raw manifest identity and trusted exact imported-profile mapping
+  needed before durable Settings completion. Queue after validators release
+  shared candidate; no concurrent source mutation to invalidate replay.
+- Three active lines: provider/advanced independent validation and runtime/
+  shared-lifecycle source coverage. No filler to reach five. Other follow-up
+  scopes are complete or dependency-gated, not abandoned or falsely HOLD.
+  Terminal report remains provisional; no push or final gate closure.
+
+## 2026-12-11: independent committed-source validation returned
+
+- Provider binding at `847f5232`: fresh174 passed/5.24s/native exit0/guard[].
+  All25 captured hashes unchanged; mirror pairs match. ACCEPT_SCOPED for
+  endpoint-record binding, not full provider-account authority. PAB-03
+  provider-keyed lookup NOT_IMPLEMENTED; downgrade to old strict schema
+  incompatible. These are unresolved implementation/compatibility obligations,
+  not inferred external-authority blockers or operational onboarding acceptance.
+- Advanced settings same pin: fresh43+56=99 passed; held-out initial5 passed/
+  4 failed; affected corrected fixture4 passed. Four failures were unsupported
+  reviewer service fields before edit, not a product defect; original evidence
+  and oracle retained. Nine valid held-out controls qualified, no double count.
+  Guard events empty; source/mirror hashes unchanged. PASS_SCOPED backend only.
+- Integrator scanned23 validator receipt/evidence files: zero credential-pattern
+  matches. Raw UTF16 captures and warning whitespace preserved, not rewritten.
+- [Runtime membership map](evidence/terminal-reconciliation-20261211/runtime-membership.md)
+  accounts for17 named enforcement/shared-owner paths with historical evidence.
+  No confirmed bug; synthetic interleaving gaps/current HTTP and live physical
+  proof remain distinct. Scoped CONNECT fails closed but VPN-bound CONNECT
+  remains a functional transport gap, not merely acceptance HOLD.
+- Source acceptance is narrow; register untouched. Provider completion mapping/
+  raw digest seam is the next concrete dependency-based candidate. Full logs,
+  installer/update composition, rendered settings, safe downgrade and provider
+  authority remain separate gaps. No product/terminal/full-suite pass or push.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

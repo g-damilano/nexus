@@ -1,0 +1,316 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pyproject.toml
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 9 items
+
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-*] FAILED [ 11%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-west] FAILED [ 22%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-*] FAILED [ 33%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-west] FAILED [ 44%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_nonempty_regions_without_wildcard_reuse_runtime_synthesized_default PASSED [ 55%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_snapshot_revision_attributes_exact_observed_or_committed_bytes[False] PASSED [ 66%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_snapshot_revision_attributes_exact_observed_or_committed_bytes[True] PASSED [ 77%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_duplicate_session_rejected_before_body_and_response_headers_retained[GET] PASSED [ 88%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_duplicate_session_rejected_before_body_and_response_headers_retained[PUT] PASSED [100%]
+
+================================== FAILURES ===================================
+_ test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-*] __
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-6wbe3050/pytest/test_numeric_mapping_equivalen0')
+region = '*', changes = {'main': 7}
+
+    @pytest.mark.parametrize("region", ["*", "west"])
+    @pytest.mark.parametrize("changes", [{"main": 7}, {"rotation_interval": -2.5}])
+    def test_numeric_mapping_equivalence_and_precise_affected_revision(tmp_path, region, changes):
+        data = document()
+        data["vpn_pool_roles"]["*"] = 2
+        data["services"]["9013"] = {
+            "service_id": "west", "endpoint_ids": ["east:a"],
+            "desired_revision": 5, "applied_revision": 4, "future": {"opaque": "keep"},
+        }
+        store, path = make_store(tmp_path, data)
+>       revision = store.advanced_pool_snapshot()["revision"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<repo>\src\nexus\management\configuration.py:253: in advanced_pool_snapshot
+    return self._pool_snapshot(*self._read())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:228: in _pool_snapshot
+    snapshot = cls._snapshot(content, document)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:156: in _snapshot
+    config = cls._validate(document)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'nexus.management.configuration.ConfigurationStore'>
+document = {'vpn_pool_roles': {'*': 2, 'east': {'main': 3, 'backup': 1, 'discovery': 1, 'rotation_interval': 45}, 'west': 4}, 'po...aque-user-bytes', 'password_encrypted': 'opaque-password-bytes'}], 'fernet_key_file': 'never-read-synthetic-key'}, ...}
+
+    @classmethod
+    def _validate(cls, document: dict) -> RuntimeConfig:
+        raw_ports = document.get(cls._port_key(document), {})
+        if not isinstance(raw_ports, dict):
+            raise ConfigurationError("Listener configuration must be a mapping.")
+        ports = {}
+        for key, region in raw_ports.items():
+            port = _port(key)
+            if port in ports:
+                raise ConfigurationError("Duplicate listener ports are not supported.")
+            if not isinstance(region, str) or not region.strip():
+                raise ConfigurationError("Listener regions must be non-empty strings.")
+            ports[port] = region
+        raw_redistribution = document.get("port_redistribution", {})
+        if not isinstance(raw_redistribution, dict):
+            raise ConfigurationError("Redistribution must be a mapping.")
+        redistribution = {}
+        for key, values in raw_redistribution.items():
+            ingress = _port(key)
+            if ingress in redistribution or not isinstance(values, list):
+                raise ConfigurationError("Redistribution entries must be unique lists of listener ports.")
+            targets = [_port(value) for value in values]
+            if ingress not in ports or any(target not in ports for target in targets):
+                raise ConfigurationError("Redistribution references a missing listener.")
+            redistribution[ingress] = targets
+        try:
+            # Direct construction avoids legacy truthiness defaults and all
+            # credential decryption. Only edited structure is being validated.
+            return RuntimeConfig(
+                port_map=ports,
+                port_redistribution=redistribution,
+                services=document.get("services", {}),
+            )
+        except (ValueError, TypeError, KeyError):
+>           raise ConfigurationError("Invalid service identity, membership, revisions, or redistribution.") from None
+E           nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+
+<repo>\src\nexus\management\configuration.py:152: ConfigurationError
+_ test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-west] _
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-6wbe3050/pytest/test_numeric_mapping_equivalen1')
+region = 'west', changes = {'main': 7}
+
+    @pytest.mark.parametrize("region", ["*", "west"])
+    @pytest.mark.parametrize("changes", [{"main": 7}, {"rotation_interval": -2.5}])
+    def test_numeric_mapping_equivalence_and_precise_affected_revision(tmp_path, region, changes):
+        data = document()
+        data["vpn_pool_roles"]["*"] = 2
+        data["services"]["9013"] = {
+            "service_id": "west", "endpoint_ids": ["east:a"],
+            "desired_revision": 5, "applied_revision": 4, "future": {"opaque": "keep"},
+        }
+        store, path = make_store(tmp_path, data)
+>       revision = store.advanced_pool_snapshot()["revision"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<repo>\src\nexus\management\configuration.py:253: in advanced_pool_snapshot
+    return self._pool_snapshot(*self._read())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:228: in _pool_snapshot
+    snapshot = cls._snapshot(content, document)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:156: in _snapshot
+    config = cls._validate(document)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'nexus.management.configuration.ConfigurationStore'>
+document = {'vpn_pool_roles': {'*': 2, 'east': {'main': 3, 'backup': 1, 'discovery': 1, 'rotation_interval': 45}, 'west': 4}, 'po...aque-user-bytes', 'password_encrypted': 'opaque-password-bytes'}], 'fernet_key_file': 'never-read-synthetic-key'}, ...}
+
+    @classmethod
+    def _validate(cls, document: dict) -> RuntimeConfig:
+        raw_ports = document.get(cls._port_key(document), {})
+        if not isinstance(raw_ports, dict):
+            raise ConfigurationError("Listener configuration must be a mapping.")
+        ports = {}
+        for key, region in raw_ports.items():
+            port = _port(key)
+            if port in ports:
+                raise ConfigurationError("Duplicate listener ports are not supported.")
+            if not isinstance(region, str) or not region.strip():
+                raise ConfigurationError("Listener regions must be non-empty strings.")
+            ports[port] = region
+        raw_redistribution = document.get("port_redistribution", {})
+        if not isinstance(raw_redistribution, dict):
+            raise ConfigurationError("Redistribution must be a mapping.")
+        redistribution = {}
+        for key, values in raw_redistribution.items():
+            ingress = _port(key)
+            if ingress in redistribution or not isinstance(values, list):
+                raise ConfigurationError("Redistribution entries must be unique lists of listener ports.")
+            targets = [_port(value) for value in values]
+            if ingress not in ports or any(target not in ports for target in targets):
+                raise ConfigurationError("Redistribution references a missing listener.")
+            redistribution[ingress] = targets
+        try:
+            # Direct construction avoids legacy truthiness defaults and all
+            # credential decryption. Only edited structure is being validated.
+            return RuntimeConfig(
+                port_map=ports,
+                port_redistribution=redistribution,
+                services=document.get("services", {}),
+            )
+        except (ValueError, TypeError, KeyError):
+>           raise ConfigurationError("Invalid service identity, membership, revisions, or redistribution.") from None
+E           nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+
+<repo>\src\nexus\management\configuration.py:152: ConfigurationError
+_ test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-*] __
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-6wbe3050/pytest/test_numeric_mapping_equivalen2')
+region = '*', changes = {'rotation_interval': -2.5}
+
+    @pytest.mark.parametrize("region", ["*", "west"])
+    @pytest.mark.parametrize("changes", [{"main": 7}, {"rotation_interval": -2.5}])
+    def test_numeric_mapping_equivalence_and_precise_affected_revision(tmp_path, region, changes):
+        data = document()
+        data["vpn_pool_roles"]["*"] = 2
+        data["services"]["9013"] = {
+            "service_id": "west", "endpoint_ids": ["east:a"],
+            "desired_revision": 5, "applied_revision": 4, "future": {"opaque": "keep"},
+        }
+        store, path = make_store(tmp_path, data)
+>       revision = store.advanced_pool_snapshot()["revision"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<repo>\src\nexus\management\configuration.py:253: in advanced_pool_snapshot
+    return self._pool_snapshot(*self._read())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:228: in _pool_snapshot
+    snapshot = cls._snapshot(content, document)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:156: in _snapshot
+    config = cls._validate(document)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'nexus.management.configuration.ConfigurationStore'>
+document = {'vpn_pool_roles': {'*': 2, 'east': {'main': 3, 'backup': 1, 'discovery': 1, 'rotation_interval': 45}, 'west': 4}, 'po...aque-user-bytes', 'password_encrypted': 'opaque-password-bytes'}], 'fernet_key_file': 'never-read-synthetic-key'}, ...}
+
+    @classmethod
+    def _validate(cls, document: dict) -> RuntimeConfig:
+        raw_ports = document.get(cls._port_key(document), {})
+        if not isinstance(raw_ports, dict):
+            raise ConfigurationError("Listener configuration must be a mapping.")
+        ports = {}
+        for key, region in raw_ports.items():
+            port = _port(key)
+            if port in ports:
+                raise ConfigurationError("Duplicate listener ports are not supported.")
+            if not isinstance(region, str) or not region.strip():
+                raise ConfigurationError("Listener regions must be non-empty strings.")
+            ports[port] = region
+        raw_redistribution = document.get("port_redistribution", {})
+        if not isinstance(raw_redistribution, dict):
+            raise ConfigurationError("Redistribution must be a mapping.")
+        redistribution = {}
+        for key, values in raw_redistribution.items():
+            ingress = _port(key)
+            if ingress in redistribution or not isinstance(values, list):
+                raise ConfigurationError("Redistribution entries must be unique lists of listener ports.")
+            targets = [_port(value) for value in values]
+            if ingress not in ports or any(target not in ports for target in targets):
+                raise ConfigurationError("Redistribution references a missing listener.")
+            redistribution[ingress] = targets
+        try:
+            # Direct construction avoids legacy truthiness defaults and all
+            # credential decryption. Only edited structure is being validated.
+            return RuntimeConfig(
+                port_map=ports,
+                port_redistribution=redistribution,
+                services=document.get("services", {}),
+            )
+        except (ValueError, TypeError, KeyError):
+>           raise ConfigurationError("Invalid service identity, membership, revisions, or redistribution.") from None
+E           nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+
+<repo>\src\nexus\management\configuration.py:152: ConfigurationError
+_ test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-west] _
+
+tmp_path = WindowsPath('C:/Users/giaco/AppData/Local/Temp/opencode/nexus-offline-6wbe3050/pytest/test_numeric_mapping_equivalen3')
+region = 'west', changes = {'rotation_interval': -2.5}
+
+    @pytest.mark.parametrize("region", ["*", "west"])
+    @pytest.mark.parametrize("changes", [{"main": 7}, {"rotation_interval": -2.5}])
+    def test_numeric_mapping_equivalence_and_precise_affected_revision(tmp_path, region, changes):
+        data = document()
+        data["vpn_pool_roles"]["*"] = 2
+        data["services"]["9013"] = {
+            "service_id": "west", "endpoint_ids": ["east:a"],
+            "desired_revision": 5, "applied_revision": 4, "future": {"opaque": "keep"},
+        }
+        store, path = make_store(tmp_path, data)
+>       revision = store.advanced_pool_snapshot()["revision"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<repo>\src\nexus\management\configuration.py:253: in advanced_pool_snapshot
+    return self._pool_snapshot(*self._read())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:228: in _pool_snapshot
+    snapshot = cls._snapshot(content, document)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<repo>\src\nexus\management\configuration.py:156: in _snapshot
+    config = cls._validate(document)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'nexus.management.configuration.ConfigurationStore'>
+document = {'vpn_pool_roles': {'*': 2, 'east': {'main': 3, 'backup': 1, 'discovery': 1, 'rotation_interval': 45}, 'west': 4}, 'po...aque-user-bytes', 'password_encrypted': 'opaque-password-bytes'}], 'fernet_key_file': 'never-read-synthetic-key'}, ...}
+
+    @classmethod
+    def _validate(cls, document: dict) -> RuntimeConfig:
+        raw_ports = document.get(cls._port_key(document), {})
+        if not isinstance(raw_ports, dict):
+            raise ConfigurationError("Listener configuration must be a mapping.")
+        ports = {}
+        for key, region in raw_ports.items():
+            port = _port(key)
+            if port in ports:
+                raise ConfigurationError("Duplicate listener ports are not supported.")
+            if not isinstance(region, str) or not region.strip():
+                raise ConfigurationError("Listener regions must be non-empty strings.")
+            ports[port] = region
+        raw_redistribution = document.get("port_redistribution", {})
+        if not isinstance(raw_redistribution, dict):
+            raise ConfigurationError("Redistribution must be a mapping.")
+        redistribution = {}
+        for key, values in raw_redistribution.items():
+            ingress = _port(key)
+            if ingress in redistribution or not isinstance(values, list):
+                raise ConfigurationError("Redistribution entries must be unique lists of listener ports.")
+            targets = [_port(value) for value in values]
+            if ingress not in ports or any(target not in ports for target in targets):
+                raise ConfigurationError("Redistribution references a missing listener.")
+            redistribution[ingress] = targets
+        try:
+            # Direct construction avoids legacy truthiness defaults and all
+            # credential decryption. Only edited structure is being validated.
+            return RuntimeConfig(
+                port_map=ports,
+                port_redistribution=redistribution,
+                services=document.get("services", {}),
+            )
+        except (ValueError, TypeError, KeyError):
+>           raise ConfigurationError("Invalid service identity, membership, revisions, or redistribution.") from None
+E           nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+
+<repo>\src\nexus\management\configuration.py:152: ConfigurationError
+=========================== short test summary info ===========================
+FAILED <repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-*] - nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+FAILED <repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-west] - nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+FAILED <repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-*] - nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+FAILED <repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_independent_pool.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-west] - nexus.management.configuration.ConfigurationError: Invalid service identity, membership, revisions, or redistribution.
+========================= 4 failed, 5 passed in 1.20s =========================
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result

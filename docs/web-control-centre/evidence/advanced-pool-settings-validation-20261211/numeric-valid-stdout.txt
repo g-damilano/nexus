@@ -1,0 +1,17 @@
+Packaged imports: <repo>/src/nexus; offline guard active
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pyproject.toml
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-*] PASSED [ 25%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes0-west] PASSED [ 50%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-*] PASSED [ 75%]
+<repo>\docs\web-control-centre\evidence\advanced-pool-settings-validation-20261211\test_numeric_valid_fixture.py::test_numeric_mapping_equivalence_and_precise_affected_revision[changes1-west] PASSED [100%]
+
+============================== 4 passed in 1.08s ==============================
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result
