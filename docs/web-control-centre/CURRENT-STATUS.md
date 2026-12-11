@@ -3384,6 +3384,24 @@ README-only discovery links, not application merges.
   authority remains controlling. Lane shortfall is recorded, not filled
   with repetitive historical audits. No push performed.
 
+## 2026-12-11: L124 native-bootstrap review integrated locally
+
+- L124: SOUND on four questions; twenty-one substantive claims traced.
+  Native producer and oracle unchanged at audit pins; ten manifest hashes
+  match. Recorded GREEN 49 and sibling 205 outcomes are transcript-based,
+  not fresh tests. Historical RED exit-1/exit-2 divergence is disclosed.
+- U-1: oracle-before-implementation ordering cannot be established from a
+  single landing commit; preserved RED transcript and disclosure provide the
+  recorded basis. U-2: replay fidelity was not independently executed.
+  Neither advisory authorizes a new test/review chain.
+- H4/H6, native consumer HOLD and gap-(c) OPEN remain unchanged. This is
+  producer-contract evidence, not actual native installation acceptance.
+- Integrator scanned both L124 files: zero credential-pattern matches.
+  Integration includes only L124 paths and this fold; no source/test edits.
+- Two lanes active: requirement-frontier EXPLORE and the same-session L122
+  correction of inventory arithmetic and last-checked-pin wording.
+  No fabricated refill, deployment, container contact, test run or push.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

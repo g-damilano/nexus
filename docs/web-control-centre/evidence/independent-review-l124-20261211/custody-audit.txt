@@ -1,0 +1,95 @@
+L124 independent-review custody audit — deployment-bootstrap-native-receipt-20261210.md
+Auditor: lane L124 (single-agent, read-only). Date: 2026-12-11. No tests run, no
+docker, no network, no commits/pushes, no register/status edits.
+
+=== HEAD pinning ===
+- Dispatch HEAD at review start: 25a6a15822b2b5b9075089ec4dd0c4ac88a37ae3
+- HEAD moved during review (orchestrator committing in parallel lanes):
+  final observed HEAD 36b4a339b1c2fa3c02ec440cf11e38550187f8a2
+- Landing commit under review: 31c81aed9c50d1e9d3c5420bfc6dd9a61a510636
+  "L39 (R4): deployment-bootstrap native producer seam; oracle-first RED/GREEN,
+  49 oracle tests + 205 sibling tests green; consumer install HOLD"
+  (single commit touching all four reviewed paths; 11 files, 1261 insertions,
+  zero deletions -> all deliverables NEW, as claimed)
+
+=== Byte-identity landing..HEAD ===
+git log --oneline -- <receipt> | <evidence dir> | <producer> | <oracle>:
+  each shows exactly one commit: 31c81aed. No later commit touched any of them.
+git diff --stat 31c81aed..HEAD -- (receipt, evidence dir, producer, oracle):
+  EMPTY at 25a6a158 and re-verified EMPTY at 36b4a339 (135 intervening commits,
+  none touching reviewed paths). Post-landing commits touching src/nexus and
+  scripts/server-install-v1 (14792366, 838163b8, 3922ed75, b3b7f657) belong to
+  other slices (ND-08 status, UI fixes, R1 provider-settings); classified as
+  evolution of OTHER paths, not drift or contradiction of this receipt.
+
+=== SHA-256 recomputation at HEAD (vs hash-manifest.txt entries) ===
+All 10 manifest-hashed entries match byte-for-byte:
+  a74c0902ea9ce7077234f2042d82a69d52beeda9fb2d0af96da7535d0d37e140  scripts/management_bootstrap_native_producer.py            MATCH
+  a52de475c6e7a80992075ed62ef3efeb1e747d9d36cba5a8dc4e1213c7cc2090  tests/test_deployment_bootstrap_native_producer.py        MATCH
+  304e69edb73341a15bc13e827afd3528997e3ef0dd30cee0ea6893c2d542deff  docs/.../deployment-bootstrap-native-receipt-20261210.md MATCH
+  4d027d4dd3654fe794f68fda3ce636480cfb6b3e97ad7b765f7414e52f8af6e7  evidence/.../environment.txt            MATCH
+  223100a9c26ad16080f6b386b924cc5feb80b348e622477be1749232a597948c  evidence/.../oracle-green.txt           MATCH
+  01173f4c05ffc3ec88c79710c9e87e1914bb8745af3d3ed7caa099c99ba89903  evidence/.../oracle-nodeids.txt         MATCH
+  4f68d6563d08bfea9360770808a92a5956b05368d586e5dac1833ba015ff5819  evidence/.../oracle-red-before-implementation.txt MATCH
+  87e14f099fc29a41c882afc5f4f1eb15ed04193ed967dec5081e066d090fb763  evidence/.../oracle-red.txt             MATCH
+  ae79bee6876337b9d11ad58a2e8af8a49a1680ca3b10d4395e953ccd617be61a  evidence/.../replay_driver.py           MATCH
+  ccb6c0b2a27f7bb48040b2b974dbc633fc4fa596c50b3fe2fd136a17e14b5511  evidence/.../sibling-replay.txt         MATCH
+hash-manifest.txt itself: intentionally not self-hashed (disclosed in manifest
+line 38). Current SHA-256 recorded here for custody:
+  caef900209c07e9a239fb646c5bb0286d40a2cec63eba454c477cf5766705c0f
+
+=== Transcript consistency spot-checks ===
+- oracle-green.txt: "49 passed", EXIT_CODE=0, both guard lines present.
+- oracle-nodeids.txt: 49 node lines (== 49 passed).
+- oracle-red.txt: ModuleNotFoundError collection error, EXIT_CODE=2, both guard
+  lines present (matches receipt's "driver-captured RED exit = 2" disclosure).
+- oracle-red-before-implementation.txt: harness-reported exit 1, ModuleNotFoundError,
+  guard lines present; disclosed as manual pre-implementation capture (matches
+  receipt §Method item 2 and the exit-code-shape disclosure).
+- sibling-replay.txt: 49 / 46 / 50 / 19 / 41 passed, all EXIT_CODE=0; sum 205
+  matches the landing commit message "205 sibling tests".
+- environment.txt: python 3.12.10, pytest 9.2.0 (matches receipt row).
+- replay_driver.py: hold-file rename with finally-restore matches receipt §Method
+  item 4; aborts if hold file pre-exists.
+- Producer module at HEAD: imports only `re` (no subprocess/socket/urllib/os/
+  shutil imports; "socket" occurrences are unit-template strings); constants
+  STATE_MANIFEST (0700 x3), PROBE_ENABLED=False, ROLLBACK_STEPS order,
+  RELEASE_TOKEN pattern ^r[0-9]{8}-[0-9]{2}$, HOST_QUALIFICATION=
+  "PENDING_AUTHORIZATION", gap entry "closed": False, and all cited block codes
+  (container_target_not_native, native_target_unconfirmed, invalid_release_token,
+  invalid_observation, data_removal_unauthorized, rollback_observation_incomplete,
+  gap_closure_unauthorized, unsupported_profile_or_invocation) present.
+- Oracle at HEAD: frozen export list matches receipt §Oracle (CONTRACT, FLAGS,
+  HOST_QUALIFICATION, PRODUCED_PATHS, PROBE_ENABLED, RELEASE_TOKEN, STATE_MANIFEST,
+  UNINSTALL_STEPS, UNITS + 5 functions); hygiene assertion "credential" not in
+  serialized result present (line 376); no "assert ... or True" remnants.
+
+=== Credential scan (receipt + 8 evidence files) ===
+Zero substantive hits. Only prose mentions of the word "credential"/"credentials"
+in boundary/disclosure sentences, and one disclosed historical flag-key issue.
+SHA-256 hex strings across evidence files classified as known false-positive
+class (hash custody, not credential material); not echoed as hits.
+
+=== Cross-reference checks ===
+- Ledger docs/web-control-centre/remaining-slice-ledger-20261209.md: §3
+  RUNNABLE-NOW contains "### R4 - Deployment bootstrap: native package/systemd
+  source extension (pure tests)" (L140); §5 Top-5 item 3 is R4 (L186). Matches
+  receipt scope citation.
+- ND-06 seam scripts/management_deployment_native_transaction.py exists (landed
+  7219c404); receipt's no-duplication claim consistent (producer does not import it).
+- L33 IN FLIGHT assets (scripts/server-install-v1, management_server_install_
+  contract_check + test) exist in repo but are NOT in landing commit 31c81aed's
+  11-file stat -> untouched by this lane, as claimed.
+- Sibling receipt deployment-bootstrap-legacy-path-separation-receipt-20261210.md
+  (L40/S4) exists and lists 31c81aed in its HEAD history; no contradiction with
+  the native receipt (complementary siblings; native receipt does not cite it).
+
+=== Boundary confirmation (L124 writes) ===
+Exactly two paths created by this audit:
+  docs/web-control-centre/independent-review-l124-receipt-20261211.md
+  docs/web-control-centre/evidence/independent-review-l124-20261211/custody-audit.txt
+Pre-existing untracked/modified items observed and NOT touched: CURRENT-STATUS.md
+(modified, orchestrator), evidence/independent-review-l120-20261211/,
+evidence/independent-review-l122-20261211/, evidence/independent-review-l123-
+20261211/, independent-review-l120-receipt-20261211.md (other lanes/orchestrator).
+No nexus-preview container contact; no network.
