@@ -16,6 +16,8 @@ import secrets
 import time
 
 from nexus.providers.library import ProviderLibrary, ProviderLibraryError
+from nexus.providers.acquisition import AcquisitionError, InactiveAcquisition, READY
+from nexus.providers.public_data import public_profile
 from nexus.utilities.secrets import encrypt_secret, decrypt_secret
 
 
@@ -64,13 +66,27 @@ class _Draft:
     cancelled: asyncio.Event = field(default_factory=asyncio.Event, repr=False)
 
 
+@dataclass(frozen=True)
+class _AcquisitionProof:
+    row: _Draft = field(repr=False)
+    owner: str = field(repr=False)
+    release: object
+    revision: str
+    attempt_id: str
+    configuration_revision: str
+    draft_deadline: float
+    proof_deadline: float
+    sample_digest: str
+    authority: tuple = field(repr=False)
+
+
 class ProviderSetup:
     DRAFT_SECONDS = 600
     PROOF_SECONDS = 300
     OUTCOMES = {"success", "credentials_rejected", "network_error", "tunnel_error", "unsupported_profile"}
 
     def __init__(self, library, accounts, *, verifier=None, finish=None,
-                 scope="unavailable", clock=time.monotonic, durable=False):
+                 scope="unavailable", clock=time.monotonic, durable=False, acquisition=None):
         if (scope not in {"unavailable", "synthetic"}
                 or (verifier is not None and (scope != "synthetic" or not callable(verifier)))
                 or (finish is not None and (verifier is None or not callable(finish)
@@ -79,8 +95,15 @@ class ProviderSetup:
         if (type(durable) is not bool or (durable and (
                 type(library) is not ProviderLibrary or verifier is None or finish is not None))):
             raise ValueError("Durable binding requires a validated library and explicit synthetic verifier.")
+        if acquisition is not None and (
+                type(acquisition) is not InactiveAcquisition or type(library) is not ProviderLibrary
+                or durable or finish is not None
+                or verifier is None or scope != "synthetic"):
+            raise ValueError("Inactive acquisition requires separate explicit synthetic authority.")
         self.library, self.accounts = library, accounts
         self.durable = durable
+        self.acquisition = acquisition
+        self._acquisition_proofs = {}
         self.verifier, self.finish, self.scope, self.clock = verifier, finish, scope, clock
         self._drafts, self._inflight = {}, {}
         self._cleanup_hold = False
@@ -88,6 +111,11 @@ class ProviderSetup:
 
     def _descriptor(self, provider):
         try:
+            if self.acquisition is not None:
+                release = self.acquisition.release
+                if provider != release.provider_id:
+                    raise ProviderLibraryError("invalid_provider")
+                return release, release  # Typed expected release, never a fabricated manifest.
             if self.durable:
                 descriptor = self.library.descriptor(provider)
                 return descriptor["manifest"], descriptor["manifest_sha256"]
@@ -121,7 +149,7 @@ class ProviderSetup:
         if row and row.phase == "sample_verified" and row.config_revision != self._account_revision():
             self._invalidate(row, "account_state_changed")
         if row and row.phase == "sample_verified" and self.clock() >= row.verified_until:
-            if self.durable:
+            if self.durable or self.acquisition is not None:
                 self._invalidate(row, "expired")
             else:
                 row.phase, row.verified_until = "sample_required", 0
@@ -147,7 +175,14 @@ class ProviderSetup:
     def snapshot(self, owner):
         self._prune()
         result = []
-        for entry in self.library.catalogue():
+        if self.acquisition is not None:
+            release = self.acquisition.release
+            entries = [{"id": release.provider_id, "name": release.provider_id,
+                        "version": release.provider_version, "profile_count": release.profile_count,
+                        "collection_state": "offered_not_installed"}]
+        else:
+            entries = self.library.catalogue()
+        for entry in entries:
             _, binding = self._descriptor(entry["id"])
             row = self._row(owner, entry["id"], binding)
             phase = row.phase if row else ("credentials_required" if self.verifier else "unavailable")
@@ -160,7 +195,8 @@ class ProviderSetup:
                                   and entry["id"] not in self._setup_holds),
                 "can_test": bool(row and row.username and not active and not self._cleanup_hold
                                  and phase in {"sample_required", "credentials_rejected", "network_error", "tunnel_error", "unsupported_profile"}),
-                "can_complete": bool(row and phase == "sample_verified" and (self.finish or self.durable)
+                "can_complete": bool(row and phase == "sample_verified"
+                                      and (self.finish or self.durable or self.acquisition is not None)
                                       and not active and not self._cleanup_hold),
                 "can_cancel": bool(row and phase != "setup_simulated"),
             })
@@ -182,6 +218,12 @@ class ProviderSetup:
                 projection["persisted_state"] = "unavailable"
             projection["completion_scope"] = "encrypted_endpoint_binding"
             projection["presentation"] = "backend_only_ui_held"
+        if self.acquisition is not None:
+            projection.update({
+                "completion_scope": "inactive_candidate", "presentation": "backend_only_ui_held",
+                "applied": False, "profiles_imported": False, "accounts_changed": False,
+                "candidate": self.acquisition.observe(),
+            })
         return projection
 
     def stage(self, owner, provider, revision, username, password):
@@ -198,6 +240,8 @@ class ProviderSetup:
         if (owner, provider) not in self._drafts and len(self._drafts) >= 64:
             raise ProviderSetupError("provider_setup_capacity", 503)
         config_revision = self._account_revision()
+        if self.acquisition is not None:
+            self._acquisition_eligible(self.acquisition)
         try:
             key = self.accounts._key()
             row = _Draft(binding, config_revision, self.clock(),
@@ -205,6 +249,7 @@ class ProviderSetup:
         except Exception:
             raise ProviderSetupError("provider_account_state_unavailable", 503) from None
         self._drafts[(owner, provider)] = row
+        self._acquisition_proofs.pop((owner, provider), None)
         return self.snapshot(owner)
 
     def _context(self, provider, row, manifest, authorized):
@@ -229,6 +274,8 @@ class ProviderSetup:
             raise ProviderSetupError("provider_account_or_library_changed") from None
 
     async def verify(self, owner, provider, revision, *, consent, authorized):
+        if self.acquisition is not None:
+            return await self._verify_acquisition(owner, provider, revision, consent, authorized)
         manifest, _, row = self._check(owner, provider, revision)
         if consent is not True:
             raise ProviderSetupError("sample_consent_required", 400)
@@ -393,11 +440,11 @@ class ProviderSetup:
         """Delivery is not a rollback boundary; reconciliation must read persistence."""
         row = self._drafts.get((owner, provider))
         if row is not None:
-            self._invalidate(row, "binding_unconfirmed")
+            self._invalidate(row, "candidate_unconfirmed" if self.acquisition is not None else "binding_unconfirmed")
         self._setup_holds.add(provider)
 
     def cancel(self, owner, provider, revision):
-        if self.durable:
+        if self.durable or self.acquisition is not None:
             row = self._drafts.get((owner, provider))
             if not isinstance(revision, str) or revision != (row.revision if row else "none"):
                 raise ProviderSetupError("provider_setup_changed")
@@ -412,3 +459,167 @@ class ProviderSetup:
             matches = identity != owner if others else identity == owner
             if matches:
                 self._invalidate(row, "cancelling" if (identity, provider) in self._inflight else "cancelled")
+
+    def _acquisition_eligible(self, acquisition):
+        if acquisition.intent == "configured_update":
+            snapshot = self.accounts.snapshot()
+            if (snapshot["state"] != "managed" or not any(
+                    entry.get("provider_binding", {}).get("provider_id") == acquisition.release.provider_id
+                    for entry in snapshot["accounts"])):
+                raise AcquisitionError("authority_changed")
+
+    def _acquisition_guard(self, owner, provider, row, acquisition, release, revision,
+                           attempt, phase, deadline, configuration_revision, authorized, authority):
+        self._acquisition_eligible(acquisition)
+        current_configuration = self._account_revision()
+        authority_current, now = authorized(), self.clock()
+        if (self.acquisition is not acquisition or acquisition.release != release
+                or (acquisition.plan, acquisition.transport, acquisition.intent, acquisition._roots) != authority
+                or self._drafts.get((owner, provider)) is not row or row.binding != release
+                or row.revision != revision or row.phase != phase or row.cancelled.is_set()
+                or not authority_current or now >= deadline
+                or row.config_revision != configuration_revision
+                or current_configuration != configuration_revision or self._cleanup_hold
+                or provider in self._setup_holds
+                or self._inflight.get((owner, provider)) is not attempt):
+            raise AcquisitionError("authority_changed")
+
+    async def _verify_acquisition(self, owner, provider, revision, consent, authorized):
+        release, _, row = self._check(owner, provider, revision)
+        if consent is not True:
+            raise ProviderSetupError("sample_consent_required", 400)
+        if (row is None or not row.username or self._cleanup_hold
+                or provider in self._setup_holds or (owner, provider) in self._inflight
+                or len(self._inflight) >= 2):
+            raise ProviderSetupError("sample_test_not_available")
+        acquisition = self.acquisition
+        authority = (acquisition.plan, acquisition.transport, acquisition.intent, acquisition._roots)
+        deadline = row.created + self.DRAFT_SECONDS
+        configuration_revision = row.config_revision
+        attempt, attempt_id = object(), secrets.token_urlsafe(24)
+        phase = "sample_acquiring"
+        row.phase = phase
+        self._inflight[(owner, provider)] = attempt
+        guard = lambda: self._acquisition_guard(
+            owner, provider, row, acquisition, release, revision, attempt,
+            phase, deadline, configuration_revision, authorized, authority)
+        verifier_started = False
+        try:
+            guard()
+            profile = await acquisition.sample(
+                attempt_id=attempt_id, cancelled=row.cancelled, guard=guard,
+                remaining=lambda: deadline - self.clock())
+            guard()
+            key = self.accounts._key()
+            context = SampleContext(
+                provider, release.provider_version, configuration_revision, attempt_id,
+                decrypt_secret(row.username, key), decrypt_secret(row.password, key),
+                profile, row.cancelled, authorized)
+            phase = row.phase = "sample_testing"
+            guard()
+            verifier_started = True
+            result = await asyncio.wait_for(self.verifier(context), timeout=max(0, deadline - self.clock()))
+            guard()
+            valid = (type(result) is SampleResult and type(result.attempt_id) is str
+                     and hmac.compare_digest(result.attempt_id, attempt_id)
+                     and result.outcome in self.OUTCOMES and result.cleanup_confirmed is True)
+            if not valid:
+                self._cleanup_hold = True
+                self._invalidate(row, "cleanup_unconfirmed")
+            elif result.outcome != "success":
+                self._invalidate(row, result.outcome)
+            else:
+                row.phase, row.revision = "sample_verified", secrets.token_urlsafe(18)
+                row.verified_until = min(self.clock() + self.PROOF_SECONDS, deadline)
+                self._acquisition_proofs[(owner, provider)] = _AcquisitionProof(
+                    row, owner, release, row.revision, attempt_id, configuration_revision,
+                    deadline, row.verified_until, hashlib.sha256(profile).hexdigest(), authority)
+        except asyncio.CancelledError:
+            self._cleanup_hold = True
+            self._invalidate(row, "cleanup_unconfirmed")
+            raise
+        except Exception:
+            # No failed stream/verifier cleanup can become confirmed proof.
+            self._cleanup_hold = True
+            self._invalidate(row, "cleanup_unconfirmed" if verifier_started else "sample_rejected")
+        finally:
+            if self._inflight.get((owner, provider)) is attempt:
+                self._inflight.pop((owner, provider), None)
+        return self.snapshot(owner)
+
+    async def acquire(self, owner, provider, revision, *, authorized, lock):
+        """Consume server-owned proof; short locks never span awaited transport."""
+        attempt = object()
+        row = None
+        acquisition = self.acquisition
+        consumed = False
+        try:
+            async with lock:
+                release, _, row = self._check(owner, provider, revision)
+                proof = self._acquisition_proofs.get((owner, provider))
+                if (type(proof) is not _AcquisitionProof or proof.row is not row
+                        or proof.owner != owner or proof.release != release or proof.revision != revision
+                        or proof.sample_digest != release.sample.profile_sha256
+                        or row.verified_until != proof.proof_deadline):
+                    raise ProviderSetupError("verified_sample_required")
+                deadline = min(proof.proof_deadline, proof.draft_deadline)
+                self._acquisition_guard(
+                    owner, provider, row, acquisition, release, revision, None,
+                    "sample_verified", deadline, proof.configuration_revision, authorized, proof.authority)
+                self._acquisition_proofs.pop((owner, provider))
+                self._inflight[(owner, provider)] = attempt
+                row.phase = "candidate_acquiring"
+                row.username = row.password = ""
+                row.verified_until = 0
+                consumed = True
+            guard = lambda: self._acquisition_guard(
+                owner, provider, row, acquisition, release, revision, attempt,
+                "candidate_acquiring", deadline, proof.configuration_revision, authorized, proof.authority)
+            guard()
+            downloaded = await acquisition.download(
+                attempt_id=proof.attempt_id, cancelled=row.cancelled, guard=guard,
+                remaining=lambda: deadline - self.clock())
+            guard()
+            # The consuming setup reads the real candidate, not callback success.
+            reader = ProviderLibrary(acquisition.plan.destination / "library")
+            descriptor = reader.descriptor(provider)
+            if descriptor != downloaded or descriptor["manifest_sha256"] != release.manifest_sha256:
+                raise AcquisitionError("readback_failed")
+            for profile in descriptor["manifest"]["profiles"]:
+                public_profile(reader.profile(provider, profile["path"], expected_version=release.provider_version))
+            guard()
+            async with lock:
+                guard()
+                published = acquisition.publish(guard)
+                guard()
+                if published != descriptor:
+                    raise AcquisitionError("readback_failed")
+                self._invalidate(row, "candidate_ready")
+        except asyncio.CancelledError:
+            if consumed:
+                acquisition.failed("cancelled")
+                self._setup_holds.add(provider)
+            if row is not None:
+                self._invalidate(row, "candidate_unconfirmed" if consumed else "cancelled")
+            raise
+        except ProviderSetupError:
+            if not consumed:
+                raise
+            acquisition.failed("authority_changed")
+            self._setup_holds.add(provider)
+            self._invalidate(row, "candidate_unconfirmed" if
+                             (acquisition.plan.destination / READY).exists() else "candidate_rejected")
+        except Exception as error:
+            if consumed:
+                acquisition.failed(error.reason if type(error) is AcquisitionError else "readback_failed")
+                self._setup_holds.add(provider)
+                self._invalidate(row, "candidate_unconfirmed" if
+                                 (acquisition.plan.destination / READY).exists() else "candidate_rejected")
+            else:
+                if row is not None:
+                    self._invalidate(row, "candidate_rejected")
+                raise ProviderSetupError("provider_acquisition_unavailable", 409) from None
+        finally:
+            if self._inflight.get((owner, provider)) is attempt:
+                self._inflight.pop((owner, provider), None)
+        return self.snapshot(owner)

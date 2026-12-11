@@ -3892,6 +3892,32 @@ README-only discovery links, not application merges.
 - One BUILD active, reviewer gated. No new product acceptance, source changes
   by integrator, push, live operations or fabricated filler lanes.
 
+## 2026-12-11: inactive acquisition candidate retained red; no second ad hoc retry
+
+- BUILD implements protected sample→typed synthetic proof→full inactive
+  workspace→actual Reader consumption and shared packaged public_profile
+  extraction. Four source pairs equal; generic curator API reexports same gate.
+- Fresh137 baseline passed. Diagnostic acquisition56 had31 passes/25 fixture
+  phase failures: full-state snapshot preceded legitimate bootstrap login.
+  One bounded correction moved snapshot after login, retaining all-state equality
+  and independent original config/key preservation. No masked files.
+- Combined exact candidate211:210 passed/1 failed/native exit1/24.70s/guard[].
+  Existing137 all pass; acquisition73/1. Exact128KiB sample positive fixture
+  changed transported bytes but verifier still expects original shorter sample;
+  it raises and cleanup_unconfirmed correctly withholds proof. Positive boundary
+  acceptance NOT established; no full-IAC pass.
+- Correction budget exhausted for this producer round. No second ad hoc fixture
+  change or repeated targeted retry authorized. Retain candidate/failure/oracle
+  unchanged for already-planned independent integrated validation; a separately
+  valid boundary control may diagnose semantics without erasing the red fixture.
+- Integrator scanned12 files: six identifier/helper/fixture-variable matches,
+  no credential literals. All10 candidate manifest hashes match actual files;
+  tracked source whitespace check passes. New source/test/evidence candidate
+  committed LOCAL_ONLY with acceptance withheld, not deployed/released.
+- Independent review will use exact candidate and preserve all failures,
+  original policy limits and next integrated-round correction decisions.
+  UI/backend-only gate and all seven production UNKNOWNs unchanged.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

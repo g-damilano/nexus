@@ -264,6 +264,11 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         else provider_setup_factory(manager.accounts))
     if type(manager.provider_setup) is not ProviderSetup or manager.provider_setup.accounts is not manager.accounts:
         raise ValueError("Provider setup must use the canonical account authority.")
+    if manager.provider_setup.acquisition is not None:
+        # Mandatory backend roots cannot be omitted by an injected acquisition plan.
+        manager.provider_setup.acquisition.protect_roots(
+            ProviderLibrary().root, manager.provider_setup.library.root,
+            state.directory, state.profiles_path)
 
     @web.middleware
     async def protect(request: web.Request, handler):
@@ -378,12 +383,12 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app = web.Application(middlewares=[protect], client_max_size=16 * 1024)
 
     async def document(request):
-        if manager.provider_setup.durable:
+        if manager.provider_setup.durable or manager.provider_setup.acquisition is not None:
             raise web.HTTPServiceUnavailable(text="Durable binding is backend-only; truthful Settings presentation is not yet qualified.")
         return web.Response(body=(STATIC / "index.html").read_bytes(), content_type="text/html")
 
     async def asset(request):
-        if manager.provider_setup.durable:
+        if manager.provider_setup.durable or manager.provider_setup.acquisition is not None:
             raise web.HTTPServiceUnavailable(text="Durable binding is backend-only; Settings assets are unavailable.")
         name = request.path.removeprefix("/")
         if name not in ASSETS:
@@ -603,7 +608,14 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         elif operation == "sample":
             result = await manager.provider_setup.verify(*args, consent=body["consent"], authorized=authorized)
         elif operation == "complete":
-            if manager.provider_setup.durable:
+            if manager.provider_setup.acquisition is not None:
+                try:
+                    result = await manager.provider_setup.acquire(
+                        *args, authorized=authorized, lock=manager.control.lock)
+                except asyncio.CancelledError:
+                    manager.provider_setup.cancel_owner(owner)
+                    raise
+            elif manager.provider_setup.durable:
                 try:
                     async with manager.control.lock:
                         # All draft/session/proof checks happen after the await.
@@ -617,14 +629,14 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         else:
             result = manager.provider_setup.cancel(*args)
         if not authorized():
-            if operation == "complete" and manager.provider_setup.durable:
+            if operation == "complete" and (manager.provider_setup.durable or manager.provider_setup.acquisition is not None):
                 manager.provider_setup.completion_delivery_failed(owner, body["provider_id"])
                 raise ProviderSetupError("provider_completion_unconfirmed", 503)
             raise ProviderSetupError("provider_authorization_ended", 401)
         try:
             return web.json_response(result)
         except Exception:
-            if operation == "complete" and manager.provider_setup.durable:
+            if operation == "complete" and (manager.provider_setup.durable or manager.provider_setup.acquisition is not None):
                 manager.provider_setup.completion_delivery_failed(owner, body["provider_id"])
                 raise ProviderSetupError("provider_completion_unconfirmed", 503) from None
             raise

@@ -1,0 +1,99 @@
+{
+  "scope": "explicit synthetic inactive acquisition through existing protected ProviderSetup",
+  "status": "BLOCKED_FIXTURE_GATE; functional consumed journey observed, no acceptance",
+  "custody": "LOCAL_ONLY, uncommitted; integrator sole committer",
+  "input_head": "52b352b3be8073b037cb548e1375b59269978d71",
+  "contract": "docs/web-control-centre/provider-inactive-acquisition-contract-20261211.md",
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10 MSC v.1943 AMD64",
+  "versions": {"pytest": "9.2.0", "pytest-asyncio": "1.5.0", "cryptography": "51.0.0", "aiohttp": "3.14.5"},
+  "command_prefix": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py",
+  "runs": [
+    {
+      "phase": "fresh affected baseline",
+      "arguments": "-q -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py",
+      "passed": 137, "failed": 0, "seconds": 10.32, "exit": 0,
+      "guard_blocked_events": [],
+      "population": "55 curator/library +32 setup +6 HTTP integration +44 durable",
+      "identity": "clean input HEAD; pre-run seven source/dependency hashes captured"
+    },
+    {
+      "phase": "diagnostic new acquisition cohort",
+      "arguments": "-q --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_inactive_acquisition.py",
+      "passed": 31, "failed": 25, "seconds": 7.99, "exit": 1,
+      "guard_blocked_events": [],
+      "earliest_cause": "Fixture full-state baseline captured before one-use bootstrap login; expected auth handoff removal was wrongly attributed to acquisition",
+      "failure_population": "1 consumed positive +18 malformed archive cases +6 disjoint/readiness cases, all at final state preservation equality",
+      "reached": "Their earlier named ready/rejected/uncertain/guard assertions",
+      "not_passed": "Full-state preservation equality in those25 cases",
+      "bounded_fixture_correction": "Capture ALL state files after legitimate login but before staging/acquisition; separately preserve original configuration/key across login. No excluded files, weakened equality or changed production policy.",
+      "intermediate_hashes": "NOT_CAPTURED; not substituted for exact final candidate"
+    },
+    {
+      "phase": "combined exact candidate, STOPPED on second fixture-side failure",
+      "arguments": "-q --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_library.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py tests/test_provider_durable_completion.py tests/test_provider_inactive_acquisition.py",
+      "passed": 210, "failed": 1, "seconds": 24.70, "exit": 1,
+      "guard_blocked_events": [],
+      "population": "all137 unchanged cases pass; new acquisition73 PASS/1 FAIL",
+      "failed_node": "tests/test_provider_inactive_acquisition.py::test_actual_positive_file_size_boundary[sample]",
+      "oracle": "required phase sample_verified for exact131072-byte safe sample; actual cleanup_unconfirmed",
+      "earliest_source_observation": "The boundary fixture replaces transport/envelope sample bytes, but fixture() verifier closes over original shorter raw_sample and asserts context.profile == raw_sample. That assertion raises; production correctly marks verifier cleanup unconfirmed, without proof or full fetch.",
+      "not_inferred": "Positive131072-byte verifier/proof acceptance; full all-critical-IAC acceptance",
+      "decision": "No second fixture correction or automatic replay. Return precise test-only correction proposal to integrator.",
+      "before_after_18_hashes_equal": true,
+      "packaged_imports": "src/nexus"
+    }
+  ],
+  "warnings": [
+    "Existing pytest-asyncio unset-loop-scope deprecation",
+    "Intentional duplicate ZIP name fixture produces zipfile UserWarning",
+    "No skips, xfails, guard relaxation or dependency install"
+  ],
+  "baseline_changed_source_sha256": {
+    "src/nexus/management/provider_setup.py": "d360ab929a75d86da7a0d27106fcc6a1975cfee5755fc3943fb02b02b8ee8d94",
+    "src/nexus/management/server.py": "18ebc924cf693e3ce65d48bb4ac203adb086ccb63294cd42db2f4d1a2a216a79",
+    "scripts/curate_provider_library.py": "7cb42c1b160e9dc4618aa9a6fd5f4b227bc0bff1c016bca8cfb16b85b8c159fd"
+  },
+  "candidate_sha256": {
+    "src/nexus/providers/public_data.py": "ff1ff5a06f9bbf816975a8d137c27deb6a0d057d9167664902b05184ef93bbb1",
+    "nexus/providers/public_data.py": "ff1ff5a06f9bbf816975a8d137c27deb6a0d057d9167664902b05184ef93bbb1",
+    "src/nexus/providers/acquisition.py": "bff55ac886ae0b57e2039da5d23f558842e387e44c3daff69deeb5550a5bb669",
+    "nexus/providers/acquisition.py": "bff55ac886ae0b57e2039da5d23f558842e387e44c3daff69deeb5550a5bb669",
+    "src/nexus/management/provider_setup.py": "7c1a19179a17591c39b25266167e199ac52ae3a19c67457c0ab012dc0e02f0f7",
+    "nexus/management/provider_setup.py": "7c1a19179a17591c39b25266167e199ac52ae3a19c67457c0ab012dc0e02f0f7",
+    "src/nexus/management/server.py": "4170929e2787231d16f7de4a11874c1f62d0afdcca4506a83f3d61868a9afdc8",
+    "nexus/management/server.py": "4170929e2787231d16f7de4a11874c1f62d0afdcca4506a83f3d61868a9afdc8",
+    "scripts/curate_provider_library.py": "fd62a3a7a3bffdebc3d0ff92042202add7cb1d344edb72be93425ff1bf636cea",
+    "tests/test_provider_inactive_acquisition.py": "0211c805452cb1fa6febb4acd7b81040d8f7c234871a42764ffdf4c60aca82af"
+  },
+  "unchanged_dependency_sha256": {
+    "src/nexus/providers/library.py": "7cc1d04a0f6b4c971677b40dc36862cdefe4edbf904c6a0e22b652320828e505",
+    "src/nexus/management/accounts.py": "145bc29fabec4c1ea0dcd3abe944202729809bac17801e853c60e072bbaeddc9",
+    "src/nexus/management/configuration.py": "0b776eb6d0bd765f51ffaabaf03c291448c700041134c59478c59b847bf06349",
+    "scripts/safe_pytest.py": "4a462e0191526b0be9068dfa73562ce5f3198a2289ad8f65aab70360585284ad",
+    "tests/test_provider_library.py": "c8a1bb158bf2c1f1973b33129ecd407644df07fcec1d482224775c121884c5fd",
+    "tests/test_provider_setup.py": "2d83ddd3e4011b3ef5fbcfe15ef56a0f33d220977f304a39e055419c3e966749",
+    "tests/test_provider_setup_http_integration.py": "d153b0f11995f0232b78cf59de26a561e8484a15bffbabd58ed7db96cf0ee64d",
+    "tests/test_provider_durable_completion.py": "40ae60002d5b2b14d8d044401e824a4943b9b2cad7ea1252fcbfc3f56c7e4070"
+  },
+  "mirror_pairs_raw_byte_equal": true,
+  "public_profile_ast_identical_to_pinned_curator": true,
+  "observed_critical_scope": [
+    "Actual protected stage no transport/workspace; separate minimal sample only; exact typed synthetic proof; Continue invokes full once; setup consumes fresh real Reader descriptor/every profile; inactive ready",
+    "Original private proof/draft deadlines and exact reserved attempt; short shared locks; expiry/cancel/config/cleanup/provider hold/phase/attempt/release/plan changes during sample/full refuse",
+    "Cooperative stalled sample/full stream stopped at remaining original lifetime and closed; untyped/wrong-attempt/unclean/raising close cannot authorize full",
+    "HTTP cannot supply acquisition authority; canonical configured eligibility; no full-library dependency in stage/sample",
+    "Singleton archive/path/alias/type/identity/schema/safety refusals; actual expanded profile budget refuses before excess write",
+    "Readiness failure/late hold/readback failure; postpublish uncertainty preserves and reconciles actual candidate; byte-preserved protected state/reader/no activation",
+    "Existing curator55/setup32/HTTP6/durable44 pass; same shared gate callable and AST; four source mirror pairs equal"
+  ],
+  "residuals": [
+    "Positive128KiB sample case fixture-reference mismatch blocks validation closure; requires integrator direction for second test-only correction",
+    "Independent IAC-01..16 review/replay not executed by producer; no all-critical acceptance inferred",
+    "Not every schema/ZIP/header/marker/resource variant independently executed; source limits and partial negatives are not exhaustive qualification",
+    "Injected Python adapters are trusted/cooperative, not OS-isolated; cancellation/timeouts do not prove hostile adapter cleanup or hard time bounds",
+    "Backend-only503 presentation gate unchanged; no rendered/installed/live/real acquisition, update or onboarding delivery",
+    "All seven frozen production UNKNOWNs, provider namespace/downgrade/native-method holds unchanged",
+    "No source changes after exact combined replay; no commits/push/worktree or real state/network/operational actions"
+  ]
+}
