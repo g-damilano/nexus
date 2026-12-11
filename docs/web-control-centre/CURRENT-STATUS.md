@@ -4226,6 +4226,33 @@ README-only discovery links, not application merges.
   H12/Q01/G17/installed/live/publication gates remain held; no push or terminal
   declaration and no unchanged full-suite repetition.
 
+## 2026-12-11: exact saved-provider reuse candidate integrated
+
+- BUILD adds trusted canonical exact provider/version/raw-manifest/sample lookup,
+  hidden-repr detached result and protected saved_credentials staging. No
+  runtime prefix/wildcard fallback, provider-global aggregation, saved write,
+  schema/key/default change or acquisition reuse.
+- Original caller whole-config CAS survives locked lookup/encryption/final
+  descriptor/key/auth/row/hold checks and later consented verification/completion.
+  Only new saved branch cleans matching predecessor; manual stage unchanged.
+  Strict extra fields/unsupported modes and branch-local uncertain delivery
+  refuse without leaking credentials or touching newer unrelated rows.
+- Fresh baseline266 passed. First353 passed; new discrimination reproduced1
+  source cleanup-phase failure (verified predecessor account-read failure used
+  unconfirmed instead of unavailable). New branch-only correction retained
+  fixed503/privacy, stale account phase and unchanged oracle; final356 passed/
+  22.26s/native exit0/guard[] (266 existing+90 new). No fixture correction.
+- Integrator scanned16 files: nine identifier/helper/fixture-variable pattern
+  matches only. Three source mirror pairs raw-byte equal; seven file hashes
+  match candidate manifest, identity `0fe7e63a…bcc0c` is a content manifest,
+  NOT a commit. Scoped source whitespace checks pass.
+- New source/tests/receipt committed before independent SAR review. Existing
+  integrated7F/4281P predates this source; not represented as fresh new-HEAD
+  regression. No repeated whole suite merely for this unit.
+- Independent acceptance pending; provider-global policy, downgrade, acquisition
+  reuse/UI/deployed/live and H12/Q01/G17 remain undelivered/held. No push or
+  operational action.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

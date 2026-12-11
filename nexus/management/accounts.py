@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import stat
+from dataclasses import dataclass, field
 from typing import Any
 
 from cryptography.fernet import Fernet
@@ -18,6 +19,14 @@ from nexus.utilities.secrets import decrypt_secret, encrypt_secret
 
 class AccountError(ConfigurationError):
     """Safe account failure, containing no credential or filesystem detail."""
+
+
+@dataclass(frozen=True)
+class ProviderSampleAccount:
+    """Trusted transient result, never an HTTP DTO or provider-global account."""
+    configuration_revision: str
+    username: str = field(repr=False)
+    password: str = field(repr=False)
 
 
 def _endpoint(value: Any) -> bool:
@@ -268,3 +277,28 @@ class AccountStore:
             if state == "legacy_unmanaged":
                 raise AccountError("Existing accounts require an explicit migration before loading.")
             return self._decrypt(section if state == "managed" else None, self._key())
+
+    def load_provider_sample(
+        self, *, provider_id: str, library_version: str, manifest_sha256: str,
+        sample_endpoint_id: str, expected_revision: str,
+    ) -> ProviderSampleAccount:
+        """Exact Reader-derived binding, trusted Python only; no runtime fallback."""
+        binding = dict(provider_id=provider_id, library_version=library_version,
+                       manifest_sha256=manifest_sha256)
+        if not _provider_binding(binding) or not _endpoint(sample_endpoint_id):
+            raise AccountError("Saved provider sample account is unavailable.")
+        with self.store._lock:
+            content, document = self.store._read()
+            self.store._check_revision(content, expected_revision)
+            state, section = self._section(document)
+            if state != "managed":
+                raise AccountError("Saved provider sample account is unavailable.")
+            matches = [entry for entry in section["entries"]
+                       if entry["endpoint"].casefold() == sample_endpoint_id.casefold()]
+            if (len(matches) != 1 or matches[0]["endpoint"] != sample_endpoint_id
+                    or matches[0].get("provider_binding") != binding):
+                raise AccountError("Saved provider sample account is unavailable.")
+            # Retain full canonical decrypt validation, but never use its runtime
+            # prefix/wildcard resolver to choose a provider's sample credentials.
+            pair = self._decrypt(section, self._key()).list_credentials()[sample_endpoint_id]
+            return ProviderSampleAccount(hashlib.sha256(content).hexdigest(), pair.username, pair.password)

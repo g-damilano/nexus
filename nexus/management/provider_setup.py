@@ -19,6 +19,7 @@ from nexus.providers.library import ProviderLibrary, ProviderLibraryError
 from nexus.providers.acquisition import AcquisitionError, InactiveAcquisition, READY
 from nexus.providers.public_data import public_profile
 from nexus.utilities.secrets import encrypt_secret, decrypt_secret
+from .configuration import RevisionConflict
 
 
 class ProviderSetupError(ValueError):
@@ -354,6 +355,118 @@ class ProviderSetup:
             self._invalidate(row, "setup_unconfirmed")
         return self.snapshot(owner)
 
+    @staticmethod
+    def _endpoint_id(profile):
+        return f"{profile['region']}:{profile['filename'][:-5]}"
+
+    def discard_saved(self, owner, provider, row, phase="saved_account_unconfirmed"):
+        """Clear only a captured saved-stage row, never select a newer draft."""
+        if row is not None:
+            self._invalidate(row, phase)
+            if self._drafts.get((owner, provider)) is row:
+                self._acquisition_proofs.pop((owner, provider), None)
+
+    def _saved_gates(self, owner, provider):
+        if self.verifier is None:
+            raise ProviderSetupError("sample_verifier_unavailable", 503)
+        if (self.scope != "synthetic" or self.durable is not True
+                or type(self.library) is not ProviderLibrary or self.acquisition is not None):
+            raise ProviderSetupError("provider_saved_account_unsupported")
+        if (owner, provider) in self._inflight or self._cleanup_hold:
+            raise ProviderSetupError("sample_cleanup_or_test_pending")
+        if provider in self._setup_holds:
+            raise ProviderSetupError("provider_setup_unconfirmed")
+        if (owner, provider) not in self._drafts and len(self._drafts) >= 64:
+            raise ProviderSetupError("provider_setup_capacity", 503)
+
+    def stage_saved(self, owner, provider, revision, expected_configuration_revision, *, authorized):
+        """Explicit raw-bound sample reuse; caller holds control lock, no awaits.
+
+        Return the public snapshot and captured row separately so delivery failure
+        can clear that row without selecting a different owner/provider attempt.
+        Ordinary manual stage intentionally retains its existing behavior.
+        """
+        if (type(expected_configuration_revision) is not str
+                or len(expected_configuration_revision) != 64
+                or any(c not in "0123456789abcdef" for c in expected_configuration_revision)):
+            raise ProviderSetupError("invalid_provider_fields", 400)
+        if self.verifier is None:
+            raise ProviderSetupError("sample_verifier_unavailable", 503)
+        if (self.scope != "synthetic" or self.durable is not True
+                or type(self.library) is not ProviderLibrary or self.acquisition is not None):
+            raise ProviderSetupError("provider_saved_account_unsupported")
+        with self.accounts.store._lock:
+            if not authorized():
+                raise ProviderSetupError("provider_authorization_ended", 401)
+            self._saved_gates(owner, provider)
+            previous = self._drafts.get((owner, provider))
+            if type(revision) is not str or revision != (previous.revision if previous else "none"):
+                raise ProviderSetupError("provider_setup_changed")
+            candidate, phase = None, "lookup"
+            try:
+                manifest, binding, current = self._check(owner, provider, revision)
+                if current is not previous:
+                    raise ProviderSetupError("provider_setup_changed")
+                sample = manifest["profiles"][0]
+                endpoint = self._endpoint_id(sample)
+                if sum(self._endpoint_id(p).casefold() == endpoint.casefold()
+                       for p in manifest["profiles"]) != 1:
+                    raise ValueError
+                key = self.accounts._key()
+                saved = self.accounts.load_provider_sample(
+                    provider_id=provider, library_version=manifest["version"], manifest_sha256=binding,
+                    sample_endpoint_id=endpoint, expected_revision=expected_configuration_revision)
+                if saved.configuration_revision != expected_configuration_revision:
+                    raise RevisionConflict("Configuration changed; reload before editing.")
+                phase = "prepare"
+                candidate = _Draft(binding, saved.configuration_revision, self.clock(),
+                    username=encrypt_secret(saved.username, key), password=encrypt_secret(saved.password, key))
+                del saved
+                self._saved_gates(owner, provider)
+                fresh_manifest, fresh_binding = self._descriptor(provider)
+                content, _ = self.accounts.store._read()
+                self.accounts.store._check_revision(content, candidate.config_revision)
+                if (fresh_binding != binding or fresh_manifest != manifest
+                        or self.accounts._key() != key):
+                    raise ProviderSetupError("provider_account_or_library_changed")
+                if not authorized():
+                    raise ProviderSetupError("provider_authorization_ended", 401)
+                self._saved_gates(owner, provider)
+                if (self._drafts.get((owner, provider)) is not previous
+                        or revision != (previous.revision if previous else "none")
+                        or self.clock() - candidate.created >= self.DRAFT_SECONDS
+                        or (previous is not None and self.clock() - previous.created >= self.DRAFT_SECONDS)):
+                    raise ProviderSetupError("provider_setup_changed")
+                if previous is not None:
+                    self.discard_saved(owner, provider, previous, "cancelled")
+                self._drafts[(owner, provider)] = candidate
+                self._acquisition_proofs.pop((owner, provider), None)
+                return self.snapshot(owner), candidate
+            except RevisionConflict:
+                self.discard_saved(owner, provider, previous, "account_state_changed")
+                self.discard_saved(owner, provider, candidate, "account_state_changed")
+                raise ProviderSetupError("provider_account_state_changed") from None
+            except ProviderSetupError as error:
+                failure_phase = ("saved_account_unavailable"
+                                 if error.reason == "provider_account_state_unavailable"
+                                 else "account_state_changed"
+                                 if previous is not None and previous.phase == "account_state_changed"
+                                 else "saved_account_unconfirmed")
+                self.discard_saved(owner, provider, previous, failure_phase)
+                self.discard_saved(owner, provider, candidate, failure_phase)
+                if error.reason == "provider_account_state_unavailable":
+                    raise ProviderSetupError("provider_saved_account_unavailable", 503) from None
+                raise
+            except asyncio.CancelledError:
+                self.discard_saved(owner, provider, previous)
+                self.discard_saved(owner, provider, candidate)
+                raise
+            except Exception:
+                reason = "saved_account_unavailable" if phase == "lookup" else "saved_account_unconfirmed"
+                self.discard_saved(owner, provider, previous, reason)
+                self.discard_saved(owner, provider, candidate, reason)
+                raise ProviderSetupError("provider_" + reason, 503) from None
+
     def _complete_binding(self, owner, provider, revision, manifest, row, authorized, inventory):
         """Synchronous precommit under the server's canonical control lock.
 
@@ -369,7 +482,7 @@ class ProviderSetup:
             endpoints = []
             aliases = set()
             for profile in manifest["profiles"]:
-                endpoint = f"{profile['region']}:{profile['filename'][:-5]}"
+                endpoint = self._endpoint_id(profile)
                 if endpoint.casefold() in aliases:
                     raise ValueError
                 aliases.add(endpoint.casefold())

@@ -1,0 +1,42 @@
+﻿{
+    "base":  "6be8236caff54ff33bddbaacd20ae6debf01e230",
+    "identityRule":  "SHA256 UTF8 sorted path + space + canonical Git blob + LF for six source mirrors and new test",
+    "sha256":  "0fe7e63a1b3f28fa4250952caf7cd9f03a84e7fe2bbb3aa67d7e01ac5ffbcc0c",
+    "files":  [
+                  {
+                      "path":  "nexus/management/accounts.py",
+                      "sha256":  "D7FF9ED063D186B62F11EAA233ABF24D6DA651CA34DB58915876922E19FA28AB",
+                      "gitBlob":  "8b3adc65a140debc4833c2f4baa7b026c4d7dba6"
+                  },
+                  {
+                      "path":  "nexus/management/provider_setup.py",
+                      "sha256":  "2D98F07A8D35FDF9B00C1B88FD0077C051B9079567E03533ED1E4027075515AF",
+                      "gitBlob":  "c20e2b6936864372a5b19ac169e2b9c331925f38"
+                  },
+                  {
+                      "path":  "nexus/management/server.py",
+                      "sha256":  "3F2BEDDC5EDF53AD8B2A856D94D58DAE3A16100B033D283A278D97D2B6F4B049",
+                      "gitBlob":  "5513544155f53e4a7f175b7392da9f589320303e"
+                  },
+                  {
+                      "path":  "src/nexus/management/accounts.py",
+                      "sha256":  "D7FF9ED063D186B62F11EAA233ABF24D6DA651CA34DB58915876922E19FA28AB",
+                      "gitBlob":  "8b3adc65a140debc4833c2f4baa7b026c4d7dba6"
+                  },
+                  {
+                      "path":  "src/nexus/management/provider_setup.py",
+                      "sha256":  "2D98F07A8D35FDF9B00C1B88FD0077C051B9079567E03533ED1E4027075515AF",
+                      "gitBlob":  "c20e2b6936864372a5b19ac169e2b9c331925f38"
+                  },
+                  {
+                      "path":  "src/nexus/management/server.py",
+                      "sha256":  "3F2BEDDC5EDF53AD8B2A856D94D58DAE3A16100B033D283A278D97D2B6F4B049",
+                      "gitBlob":  "5513544155f53e4a7f175b7392da9f589320303e"
+                  },
+                  {
+                      "path":  "tests/test_provider_saved_account_reuse.py",
+                      "sha256":  "F8F0340268E8013AEBB55A01B7586EB3CDBFEC9E36BF9506D54BFBBAD220DEFD",
+                      "gitBlob":  "e2806751dc314c46ff1f815947b41e16968462d5"
+                  }
+              ]
+}

@@ -580,6 +580,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         fields = {"operation", "provider_id", "expected_revision"}
         if operation == "credentials":
             fields |= {"username", "password"}
+        elif operation == "saved_credentials":
+            fields |= {"expected_configuration_revision"}
         elif operation == "sample":
             fields |= {"consent"}
         elif operation not in {"complete", "cancel"}:
@@ -598,6 +600,25 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
         args = (owner, body["provider_id"], body["expected_revision"])
         if operation == "credentials":
             result = manager.provider_setup.stage(*args, body["username"], body["password"])
+        elif operation == "saved_credentials":
+            # No await under the store RLock: stage_saved rechecks all authority
+            # after this control-lock wait and carries the original lookup CAS.
+            async with manager.control.lock:
+                result, staged = manager.provider_setup.stage_saved(
+                    *args, body["expected_configuration_revision"], authorized=authorized)
+            try:
+                if not authorized():
+                    raise ProviderSetupError("provider_authorization_ended", 401)
+                return web.json_response(result)
+            except asyncio.CancelledError:
+                manager.provider_setup.discard_saved(owner, body["provider_id"], staged)
+                raise
+            except ProviderSetupError:
+                manager.provider_setup.discard_saved(owner, body["provider_id"], staged)
+                raise
+            except Exception:
+                manager.provider_setup.discard_saved(owner, body["provider_id"], staged)
+                raise ProviderSetupError("provider_saved_account_unconfirmed", 503) from None
         elif operation == "sample":
             result = await manager.provider_setup.verify(*args, consent=body["consent"], authorized=authorized)
         elif operation == "complete":

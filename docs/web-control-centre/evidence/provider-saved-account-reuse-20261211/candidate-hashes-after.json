@@ -1,0 +1,102 @@
+﻿[
+    {
+        "path":  "src/nexus/management/accounts.py",
+        "sha256":  "D7FF9ED063D186B62F11EAA233ABF24D6DA651CA34DB58915876922E19FA28AB",
+        "gitBlob":  "8b3adc65a140debc4833c2f4baa7b026c4d7dba6"
+    },
+    {
+        "path":  "nexus/management/accounts.py",
+        "sha256":  "D7FF9ED063D186B62F11EAA233ABF24D6DA651CA34DB58915876922E19FA28AB",
+        "gitBlob":  "8b3adc65a140debc4833c2f4baa7b026c4d7dba6"
+    },
+    {
+        "path":  "src/nexus/management/provider_setup.py",
+        "sha256":  "2D98F07A8D35FDF9B00C1B88FD0077C051B9079567E03533ED1E4027075515AF",
+        "gitBlob":  "c20e2b6936864372a5b19ac169e2b9c331925f38"
+    },
+    {
+        "path":  "nexus/management/provider_setup.py",
+        "sha256":  "2D98F07A8D35FDF9B00C1B88FD0077C051B9079567E03533ED1E4027075515AF",
+        "gitBlob":  "c20e2b6936864372a5b19ac169e2b9c331925f38"
+    },
+    {
+        "path":  "src/nexus/management/server.py",
+        "sha256":  "3F2BEDDC5EDF53AD8B2A856D94D58DAE3A16100B033D283A278D97D2B6F4B049",
+        "gitBlob":  "5513544155f53e4a7f175b7392da9f589320303e"
+    },
+    {
+        "path":  "nexus/management/server.py",
+        "sha256":  "3F2BEDDC5EDF53AD8B2A856D94D58DAE3A16100B033D283A278D97D2B6F4B049",
+        "gitBlob":  "5513544155f53e4a7f175b7392da9f589320303e"
+    },
+    {
+        "path":  "tests/test_provider_saved_account_reuse.py",
+        "sha256":  "F8F0340268E8013AEBB55A01B7586EB3CDBFEC9E36BF9506D54BFBBAD220DEFD",
+        "gitBlob":  "e2806751dc314c46ff1f815947b41e16968462d5"
+    },
+    {
+        "path":  "src/nexus/management/configuration.py",
+        "sha256":  "0B776EB6D0BD765F51FFAABAF03C291448C700041134C59478C59B847BF06349",
+        "gitBlob":  "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560"
+    },
+    {
+        "path":  "src/nexus/providers/library.py",
+        "sha256":  "7CC1D04A0F6B4C971677B40DC36862CDEFE4EDBF904C6A0E22B652320828E505",
+        "gitBlob":  "5cb06fa7ce27606e67e7719083f914204fc15e7e"
+    },
+    {
+        "path":  "src/nexus/providers/acquisition.py",
+        "sha256":  "4109CA308050D868E09357C8401FF596A9121B74290A3814512ECF60069EAA85",
+        "gitBlob":  "707dea07710517fc897d35a33afc90cbce94b25e"
+    },
+    {
+        "path":  "src/nexus/utilities/credentials_store.py",
+        "sha256":  "070EAAF0404B87A59162DB540E85BFB7E538828FBE5C5C887A9CE671D760C56F",
+        "gitBlob":  "e07d396d4107887e9a0128d6d7faa25df2d97fa6"
+    },
+    {
+        "path":  "scripts/safe_pytest.py",
+        "sha256":  "4A462E0191526B0BE9068DFA73562CE5F3198A2289AD8F65AAB70360585284AD",
+        "gitBlob":  "dbce382ad769fb62eca143facdd841704f7a0452"
+    },
+    {
+        "path":  "tests/test_management_accounts.py",
+        "sha256":  "3FE4AAB0C4FCAA01BD6D1693F7631EFE5C9A1BF5CAA1D9CC5BC90119E44E2EC8",
+        "gitBlob":  "97a760fbfdcfa075ba6f65a0d785653f29272d28"
+    },
+    {
+        "path":  "tests/test_management_accounts_review.py",
+        "sha256":  "A2A6BC1DEB2E710D2E57FF29DF9206B816715BDFCDBF0A6F84F6D69F9B52CB77",
+        "gitBlob":  "c834e41396a0bef0f3f26496610733885fd12b9a"
+    },
+    {
+        "path":  "tests/test_management_accounts_http.py",
+        "sha256":  "99B28DA043374BA4AC34AEA33890423557C5FB703A9B8875B45F92C96F5E785F",
+        "gitBlob":  "f2be77261c31075eb44af0b8ee49a032a1242445"
+    },
+    {
+        "path":  "tests/test_management_accounts_integration.py",
+        "sha256":  "7A694A59A54B2BF09CA46FDF9C31342329CE58EB7AA302649A9D61C1CE3CEDA3",
+        "gitBlob":  "0b1bec8c8350e5797749dc974464fa52cd13cb01"
+    },
+    {
+        "path":  "tests/test_provider_setup.py",
+        "sha256":  "2D83DDD3E4011B3EF5FBCFE15EF56A0F33D220977F304A39E055419C3E966749",
+        "gitBlob":  "9965ceec8be580cf8e6e406f34aaf692692a3ddf"
+    },
+    {
+        "path":  "tests/test_provider_setup_obligations.py",
+        "sha256":  "366B16EDAFC95B0CB6AF557C335E267BEB0CCC74A277F1B221C2B5B68301D9DF",
+        "gitBlob":  "8e5673ca8e2a1dc519f943bcddb47568c243f218"
+    },
+    {
+        "path":  "tests/test_provider_setup_http_integration.py",
+        "sha256":  "D153B0F11995F0232B78CF59DE26A561E8484A15BFFBABD58ED7DB96CF0EE64D",
+        "gitBlob":  "1ab559aee8544579f5a29421641a04931e060535"
+    },
+    {
+        "path":  "tests/test_provider_durable_completion.py",
+        "sha256":  "40AE60002D5B2B14D8D044401E824A4943B9B2CAD7EA1252FCBFC3F56C7E4070",
+        "gitBlob":  "af544db9ea5ccdd5592ac2d9b1dac5f62c4e7721"
+    }
+]
