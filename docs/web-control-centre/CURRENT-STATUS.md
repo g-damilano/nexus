@@ -4278,6 +4278,23 @@ README-only discovery links, not application merges.
   or register promotion. Existing H12/Q01/G17 and publication holds remain.
   No push, deployment, runtime operation or terminal declaration.
 
+## 2026-12-11: public-current capture contract scoped; no negative-only BUILD
+
+- [Capture contract](public-status-current-capture-contract-20261211.md) identifies
+  actual saved/source+target/runtime/profile consistency owners and a pure-read
+  observed-contradiction/reversion limitation. No implementation or test run.
+- [Integrator decision](public-status-current-capture-decision-20261211.md)
+  selects strong seen-loss non-resurrection AND whole-route purity. Neither
+  deny-only public mutation nor canonical-observations-only weakening authorized.
+  Positive continuity needs qualified independently supplied revocation authority.
+- Broad negative-only capture BUILD deferred, not spun into helper/test increments:
+  substantial multi-owner source/locking surface for limited new operator value.
+  Existing historical v2/unknown current health remains honest and unchanged.
+  Queue critical capture/oracle obligations with complete consumed successor.
+- Independent oracle lane records this selection without tests; adoption lane
+  compares concrete durable commit models. No automatic authority HOLD, waived
+  requirement, all-blocked conclusion or source change; no push/live operation.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
