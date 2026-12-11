@@ -1,0 +1,45 @@
+{
+  "case": "U05",
+  "named_coverage": "Carried trusted suffix/refresh recovery and explicit definite-nonwrite confirmed delivery. (REVIEW.md line 11; requalification §3 line 73)",
+  "executed_utc": "2026-12-11T06:00Z..06:15Z (approximate window; anchored to container mtime: synthetic-g Attempt 6 write 06:14:53Z)",
+  "target": "installed preview http://127.0.0.1:8765/ (nexus-preview)",
+  "refresh_recovery": {
+    "action": "Clicked 'Refresh evidence — never reimport' (batch-refresh) after U04's five attempts",
+    "notice_verbatim": "Evidence refreshed. Results retained; no file reimported or selected. Identity alone cannot reconcile unconfirmed writes.",
+    "results_retained": {"rows_at_refresh": 11, "attempts": 5, "outcome_counts": {"accepted": 3, "duplicate_existing": 1, "not_attempted": 1, "unconfirmed": 5, "unsupported": 1}},
+    "unconfirmed_rows_still_fenced": "All 5 unconfirmed rows retained no retry checkbox after refresh (verified: every unconfirmed row has no checkbox)",
+    "identity_cannot_reconcile_observed": "Inventory after refresh counted 5 published profiles INCLUDING synthetic-d/e (V1's actually-written files), yet the V1 rows for those exact targets remained unconfirmed/fenced — the UI refused to reconcile identity against unconfirmed rows, exactly as the notice states",
+    "no_reimport": "refresh() issues GET-only calls (/api/inventory, /api/configuration, /api/status, /api/service-control, /api/accounts; app.js:1427-1450) — no batch POST; capture during V2/V3 window showed 0 batch POSTs",
+    "summary_line_after": "5 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified"
+  },
+  "explicit_definite_nonwrite_confirmed_delivery": {
+    "source_row": "Attempt 4 (U04 V2) not_attempted row: synthetic-g / u04d.ovpn, reason prior_import_unconfirmed, file retained, checkbox 'Select this definite nonwrite / not-attempted file for a new reviewed intent'",
+    "explicit_intent_chain": [
+      "checked the row's retry checkbox (row.retry=true; batch-remaining enabled)",
+      "clicked 'Review explicitly selected remaining files' — file MOVED into review (row.file=null, retry=false; never duplicated), region prefilled synthetic-g, managed=false",
+      "clicked 'Import reviewed files once' — REAL send (no patch active; fetch native verified)"
+    ],
+    "result": {
+      "attempt": 6,
+      "row": {"outcome": "accepted", "canonical_endpoint": "synthetic-g:u04d", "detail": "Imported — connection unverified. Retained; never included in remaining files."},
+      "notice": "Per-file results retained. No automatic retry or service selection.",
+      "focus": "batch-results-title",
+      "summary_line_after": "6 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified"
+    },
+    "exact_readback": {
+      "path": "/var/lib/nexus/profiles/synthetic-g/u04d.ovpn",
+      "bytes": 79, "mode": "0600 (-rw-------)", "owner": "nexus",
+      "sha256": "9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92",
+      "local_expected_sha256": "9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92",
+      "match": true,
+      "directory": "synthetic-g drwx------ (0700) owner nexus"
+    }
+  },
+  "deviations_and_observations": [
+    "First refresh click used a snapshot ref and did not visibly update the notice within 10s (cause not established; possibly stale ref or handler not firing); a second attempt via in-page synthetic .click() fired and produced the verbatim notice. Recorded honestly; the refresh-recovery substance was observed on the second click.",
+    "Final submit polling loop broke early on stale 'retained' text (tooling artifact, not app behavior); Attempt-6 accepted state confirmed on a subsequent read.",
+    "Only ONE retry checkbox existed at selection time (the not_attempted row): U03's duplicate_existing/unsupported rows had lost their files because leaving/re-entering the library view disposes batch inputs (clearLibrarySecrets -> disposeBatchInputs, app.js:215/308/327) while retaining attempt rows/fences. This is itself a U07-relevant lifecycle observation: raw file sources are dropped on library exit; fences and result rows persist in memory.",
+    "Inventory summary counts published files (including V1's actually-written synthetic-d/e) independently of fenced rows — identity accounting and fence accounting are separate, as designed."
+  ],
+  "secrets": "none recorded"
+}

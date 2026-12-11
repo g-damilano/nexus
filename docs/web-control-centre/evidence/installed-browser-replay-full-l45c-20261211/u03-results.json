@@ -1,0 +1,33 @@
+{
+  "case": "U03",
+  "named_coverage": "Carried real partial/duplicate honesty, canonical publication/protected bytes and contextual return. (REVIEW.md line 9; requalification §3 line 71)",
+  "executed_utc": "2026-12-11T05:00Z..05:13Z (approximate window; anchored to container mtime: synthetic-c 05:12:45Z)",
+  "target": "installed preview http://127.0.0.1:8765/ (nexus-preview)",
+  "real_partial_duplicate_batch": {
+    "staged": {"reviewTitles": ["1 · u03a.ovpn", "2 · u03a.ovpn", "3 · u03c.ovpn"], "regions": ["synthetic-c", "synthetic-c", "synthetic-c"], "managed": [false, false, false], "notice": "3 files. Review every location and managed choice before importing once."},
+    "results": [
+      {"index": 0, "outcome": "accepted", "canonical_endpoint": "synthetic-c:u03a", "detail": "Imported — connection unverified. Retained; never included in remaining files."},
+      {"index": 1, "outcome": "duplicate_existing", "reasons": ["profile_exists"], "detail": "An existing target was not overwritten. This does not prove matching contents or which request created it.", "honesty_note": "UI explicitly disclaims causality/content proof — observed verbatim"},
+      {"index": 2, "outcome": "unsupported", "reasons": ["unsupported_directive"], "canonical_endpoint_shown": "synthetic-c:u03c", "detail": "Not imported. Outside the supported profile subset; companion files are not uploaded.", "note": "invalid content 'this is not a vpn configuration at all' -> validation_hold -> unsupported; NOT published"}
+    ],
+    "notice": "Per-file results retained. No automatic retry or service selection.",
+    "focus_after": "batch-results-title",
+    "envelope": "HTTP 200 completed; definite holds/conflicts continue the suffix (no not_attempted rows; matches import_profile_batch semantics)"
+  },
+  "canonical_publication_protected_bytes": {
+    "u03a.ovpn": {"path": "/var/lib/nexus/profiles/synthetic-c/u03a.ovpn", "bytes": 79, "mode": "0600 (-rw-------)", "owner": "nexus", "sha256": "9b9ff09cf6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92", "local_expected_sha256": "9b9ff09cf6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92", "match": true},
+    "u03c_not_published": "synthetic-c contains ONLY u03a.ovpn (ls -la verified); unsupported file never touched the state dir",
+    "directory_mode": "synthetic-c drwx------ (0700) owner nexus",
+    "duplicate_no_overwrite": "second identical file returned profile_exists; published bytes unchanged (single 79 B file, sha match)"
+  },
+  "contextual_return": {
+    "back_to_library_overview": {"taskTitle": "VPN library tasks", "importTaskHidden": true, "focus": "library-task-title", "results_retained": "5 rows across attempts (2 from U02 + 3 from U03)"},
+    "close_library": {"overviewVisible": true, "focus": "library-open", "summaryLine": "3 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified"},
+    "inventory_count_honesty": "3 = u02a + u02b + u03a published profiles; empty probe dirs and unpublished u03c not counted"
+  },
+  "code_path_confirmations": {
+    "duplicate_mapping": "expected_sha256=None + existing file -> _conflict 'profile_exists' (profile_library.py:221-222) -> conflict -> duplicate_existing (_batch_row:353-354); hard-link no-clobber publication (line 188) prevents late overwrite",
+    "unchanged_outcome_unreachable_in_batch": "batch always passes expected_sha256=None, so the 'unchanged' path (line 174-175) cannot occur; no unexpected_import_result risk"
+  },
+  "secrets": "none recorded"
+}

@@ -1,0 +1,92 @@
+{
+  "lane": "L45c (VALIDATE)",
+  "written_utc": "2026-12-11T02:26:12Z",
+  "scope": "Full U01-U08 installed-app browser replay against running nexus-preview at http://127.0.0.1:8765/. Orchestrator is sole committer; this lane makes no git commits or pushes.",
+  "pins": {
+    "dispatch_pin": "f5ddc4f784544bcc1c8a5b7d12d97abb83ac98b2",
+    "lane_head_at_first_observation_utc_2026-12-11T02:02Z": "3922ed754993b39695fe896718d60801af8dd759",
+    "dispatch_pin_is_ancestor_of_lane_head": true,
+    "head_kept_moving_during_lane": "Other lanes committed concurrently; at 02:2xZ HEAD was e17721d8 (docs L55 receipt + status fold). All intervening commits are docs-only except 3922ed75, which changes src/nexus/management/static/index.html (+14 B tabindex=-1 on #main) and its nexus mirror. app.js is unchanged across every intervening commit.",
+    "intervening_commits_observed": [
+      "e17721d8 docs(L55): Q01 installed-regression receipt",
+      "6b605c9b docs(status): fold L52c + L54 landings; dispatch L57/L58/L59",
+      "3922ed75 fix(ui): skip-link focus target - tabindex=-1 on #main (L48 check-6 deviation), mirror parity held",
+      "6a298389 docs(L52c): H01 non-Docker journey receipt",
+      "4fdb39ef docs(status+ledger): fold L53r aac83d22 + L47c 4fa73187 landings",
+      "4fa73187 docs(L47c): H14 image qualification receipt",
+      "aac83d22 docs(L53r): mirror-parity + register audit memo",
+      "6bddbd4a docs(status): interruption recovery - L45 landed f5ddc4f7"
+    ]
+  },
+  "provenance_served_vs_repo": {
+    "method": "Served bytes fetched over HTTP (curl.exe, public assets, no session); compared against repo blobs via git hash-object --path (applies repo CRLF normalization) and git rev-parse; working-tree byte hashes via Get-FileHash.",
+    "app_js": {
+      "served_blob": "18d99398096c3eceaa341682afb8be4c6249c63c",
+      "dispatch_pin_blob": "18d99398096c3eceaa341682afb8be4c6249c63c",
+      "lane_head_blob": "18d99398096c3eceaa341682afb8be4c6249c63c",
+      "working_tree_bytes": "147476 B sha256 36D077EF1AB4E67A7C030435229EEDD0D8EFE45E5EEE35936C8EAFBE31585 (served file byte-identical)",
+      "match": "served == dispatch pin == lane HEAD"
+    },
+    "index_html": {
+      "served_blob": "3d53a3a0630b31ee8adf11a8c236267f16034ce4",
+      "dispatch_pin_blob": "3d53a3a0630b31ee8adf11a8c236267f16034ce4",
+      "lane_head_blob_at_observation": "45dbe51142714ef4c7c2c0f95f02b9c3e2343326",
+      "served_working_tree_bytes": "29962 B sha256 A27759480068D2363C09C8A54C9571AFFBDDFCF15F2526EB27A5DA5C3564C118",
+      "match": "served == dispatch pin; served != lane HEAD (HEAD carries 3922ed75 tabindex +14 B absent from the running image). Blob 3d53a3a0... also matches the requalification receipt §1 pinned index identity."
+    },
+    "other_assets_byte_match_at_lane_head": [
+      {"name": "style.css", "bytes": 2399, "sha256": "B65DA081044E2A9147C2C9E40D9F39139F77E556753356F80AF9977851D0892D", "match": true},
+      {"name": "tokens.css", "bytes": 1450, "sha256": "773E50BD40A699EF2BF3D0145505E3F3A6585A835D421B096B0A631865840386", "match": true},
+      {"name": "components.css", "bytes": 7731, "sha256": "F60BC7F87EA6BE0E072F838CFB09522869144C3D4FFB00B1F9D9E2680E58A3C8", "match": true},
+      {"name": "nexus-mark.svg", "bytes": 596, "sha256": "00CB3151F86A3F71D47968A765DEDB39287F76CFD71649B34F3733394E5DF88C", "match": true},
+      {"name": "icons.svg", "bytes": 5114, "sha256": "72CCCA089B92D5655C2ADDBA8CA802F873A73D7B76BB60109FD23B5BE003615A", "match": true}
+    ],
+    "conclusion": "The running preview serves dispatch-pin-era UI bytes: app.js identical to lane HEAD, index.html identical to the dispatch pin but NOT to lane HEAD (3922ed75 tabindex change not in the image). All U-case observations describe the served bytes; the skip-link focus-target change is outside the running preview and must not be claimed as verified here."
+  },
+  "container": {
+    "name": "nexus-preview",
+    "id_prefix": "4e3fe5827e9c",
+    "image": "nexus-management:development",
+    "cmd": ["--container-gateway"],
+    "ports": "127.0.0.1:8765->8766/tcp",
+    "user": "10001:10001",
+    "readonly_rootfs": true,
+    "cap_drop": ["ALL"],
+    "security_opt": ["no-new-privileges:true"],
+    "tmpfs": "/tmp rw,noexec,nosuid,size=32m",
+    "mounts": "volume nexus-state -> /var/lib/nexus (local, rw)",
+    "started_at_utc": "2026-12-11T01:22:48.359897483Z",
+    "restart_by_this_lane": "docker restart nexus-preview at 2026-12-11T01:22:48Z (authorized preview operation; re-issues fresh 15-min bootstrap token)",
+    "health_at_baseline": "GET /health -> 200 {management: available}"
+  },
+  "authorization_and_bootstrap": {
+    "restart_basis": "L45 blocker (a): token expired 2026-12-10T10:44:41.320262Z; only restart re-issues. Orchestrator directive authorizes docker restart + one read of the fresh token + ONE /api/admin/initialise.",
+    "fresh_token": "Re-issued at restart (new verifier, expires_at ~2026-12-11T01:37:48Z = start + 900 s TTL); read once via read-only docker exec cat (43 chars + newline = 44 B); used once; never written to any file, receipt or log.",
+    "login": "POST /api/login {token} -> 200 {authenticated:true, setup_required:true} at 2026-12-11T01:30:37Z, inside the fresh TTL. Single token-bearing login attempt; zero 401s in this lane.",
+    "initialise": "Exactly ONE POST /api/admin/initialise with an in-memory generated 18-char password (RandomNumberGenerator, never persisted, never recorded) + matching CSRF/session headers -> 200 {authenticated:true, setup_required:false} at ~2026-12-11T01:30:38Z. Password is unrecoverable by design; admin sign-in is therefore not possible in this lane, only the issued session.",
+    "state_dir_after_initialise": {
+      "admin-auth.json": "351 B mode 600, created 2026-12-11 01:30 UTC",
+      "admin-password-required": "12 B 'password-v1' mode 600",
+      "bootstrap-token": "absent (deleted by initialise)",
+      "bootstrap-auth.json": "absent (deleted by initialise)",
+      "profiles": "empty directory (baseline before U-case imports)",
+      "configuration.json": "49 B mode 600, mtime 2026-12-10 10:29 UTC (untouched)",
+      "credential.key": "45 B mode 600, mtime 2026-12-10 10:29 UTC (untouched)",
+      "instance-id": "37 B mode 600 (untouched)"
+    },
+    "login_failure_budget": "0 burned; counter 0 at lane end. Basis: the single token-bearing login used the fresh valid token and succeeded (observed LOGIN-OK); server.py:432 zeroes login_failures on success; no 401/429 observed anywhere in this lane; the earlier PowerShell script error aborted before any HTTP request was sent. Caveat: the counter is not directly observable via any endpoint (same inference class as L45 §5)."
+  },
+  "session_transfer": {
+    "tab": "lane-dedicated tab id 'l45c-replay' (numeric 1092376081), group l45c-replay, allowedOrigins ['http://127.0.0.1:8765'], keepOpen",
+    "navigate_artifact": "Automation navigate from about:blank returned 403 'Cross-site access is not permitted.' (Sec-Fetch-Site: cross-site artifact, exactly as L45 §3.4 documented). The 403 response page is same-origin, so in-page eval was used from it.",
+    "transfer": "In-page eval: GET /api/session with the issued session -> 200 {authenticated:true, setup_required:false}; sessionStorage['nexus.management.session'] set; location.assign('/') for same-origin in-page navigation; app booted into the authenticated workspace (observed in snapshot).",
+    "session_ttl": "SESSION_SECONDS = 8 h (server.py:38); issued ~01:30Z, re-verified valid at 02:2xZ (/api/session 200).",
+    "secrets": "Session and CSRF values are never reproduced in any evidence file or receipt."
+  },
+  "boundary": [
+    "Writes confined to docs/web-control-centre/evidence/installed-browser-replay-full-l45c-20261211/ and the receipt file; no src/, tests/, register, ledger or CURRENT-STATUS edits; no git commits or pushes.",
+    "Container kept running for the whole lane; no rm/re-create needed (restart alone sufficed).",
+    "No VPN runtime action: every profile/import response carries runtime_applied=false and live_verification=not_run.",
+    "Other lanes' untracked evidence dirs untouched."
+  ]
+}

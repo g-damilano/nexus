@@ -1,0 +1,106 @@
+{
+  "case": "U08",
+  "named_coverage": "focus/keyboard/AX subsets; validation and results focus at BOTH widths; strict containment and paint-aware occlusion plus frame inspection (requalification §3 line 76)",
+  "executed_utc": "2026-12-11T07:30Z..08:40Z (approximate window; anchored to container mtimes: synthetic-k 08:31:32Z, synthetic-l 08:38:13Z)",
+  "target": "installed preview http://127.0.0.1:8765/ (nexus-preview)",
+  "known_delta": "Served index.html lacks commit 3922ed75 tabindex=-1 on #main (repo HEAD has it; +14 B). Skip-link focus target NOT verifiable in the running preview; no skip-link focus claim made. The skip-link 'A' element is present in the served DOM (seen in Tab chain).",
+  "phase_a_320": {
+    "viewport": {"emulate": "320x720 applied", "innerWidth": 320, "scrollWidth": 305},
+    "geometry": {
+      "overflowX": false,
+      "minControlHeight": 44,
+      "under44Count": 0,
+      "outOfBoundsCount": 0,
+      "visibleInteractive": 12,
+      "unnamedAccessibleAudit": 0,
+      "audit_note": "First-pass name audit (without label[for] resolution) falsely flagged advanced/import-region/import-file/import-managed-account; corrected audit resolving label associations and nesting returned 0 unnamed. Tooling artifact, not an app defect."
+    },
+    "library_open_anomaly_diagnosis": {
+      "observation": "After clicking #control-tab then #library-open at 320px, the first state read returned title 'Import one VPN profile', tasksOpen false, focus BODY — contradicting openLibrary() (app.js:300-318 expects title 'VPN library tasks', tasks open, focus library-task-title).",
+      "resolution": "Re-ran the exact sequence with explicit per-step state reads: #control-tab click -> activeElement control-title, tasks closed (correct per app.js:250 renderWorkspace); #library-open click -> title 'VPN library tasks', tasksOpen true, focus library-task-title (correct). The first reading was stale.",
+      "disposition": "Stale state read — tooling artifact, NOT an app defect. openLibrary behaves per source. Recorded honestly; earliest cause established as observation-timing in the browse tooling, not reproducible on replay."
+    },
+    "keyboard": {
+      "tab_chain_from_add_service": ["add-service", "SUMMARY", "BODY", "A", "control-tab", "status-tab", "settings-open"],
+      "note": "Chain includes details SUMMARY, page BODY interstitial, and the skip-link 'A'. No trapped focus observed in this sample.",
+      "enter_activation": "Focus #library-open, press Enter -> library view opens, title 'VPN library tasks', tasksOpen true, focus library-task-title. PASS.",
+      "dialog_incident": "press-with-selector CLICKS the element before pressing the key. Pressing Tab on #control-tab (selector) clicked control-tab, which closed library-tasks; focus fell to #revoke-sessions (unhidden in password mode, app.js:92) and the subsequent bare Enter activated its native confirm 'Sign out all other devices? This device will stay signed in.'. Dismissed via dialog tool BEFORE any request: handler app.js:2534 returns before the api() call on confirm=false. No revoke request sent, no state change. Tooling-interaction deviation, recorded; no wire effect."
+    },
+    "focus_chain": {
+      "library_open_enter": "focus library-task-title; PASS (also on re-open)",
+      "library_import_click": "focus import-region, title 'Import one VPN profile'; PASS",
+      "library_overview_back": "focus library-task-title; PASS",
+      "library_close_keyboard": "focus library-open, overview visible, tasks closed; PASS",
+      "library_close_pointer": "focus library-open, overview visible, tasks closed; PASS",
+      "observation": "One re-open read returned focus '' — focus-settling race when the previously focused button is hidden by the same state change; non-deterministic, observed once, not reproducible on subsequent reads. Recorded as observation."
+    },
+    "validation_focus": {
+      "method": "Single mode; DataTransfer-injected u08bad.ovpn (valid secret-free content); import-region set to '-bad' (invalid leading hyphen); real click on #import-submit.",
+      "result": "import-result shows verbatim server region-label rule: 'Use a location label starting with a letter or digit, with simple letters, digits, spaces, dots, parentheses, underscores or hyphens. Do not end with a space or dot.'",
+      "error_class": "nx-note-error applied (isError true)",
+      "live_region": "role=status, aria-live=polite on #import-result (per app.js:2114-2118 showImportResult does NOT move focus)",
+      "file_retained": true,
+      "focus_after": "BODY",
+      "honest_note": "Focus does NOT stay on submit after failure — the busy toggle disables submit and focus falls to BODY. Observed at both widths. Recorded as observed behavior, not qualified as pass or defect.",
+      "network_note": "Response path (client-side precheck vs server 400 invalid_region) was NOT captured by network in U08; the message text matches the server region-label rule (profile_inventory.py validation). Inference, labeled."
+    },
+    "results_focus": {
+      "mode_switch_deviation": "Selector click on #import-batch-mode did not fire the handler (third instance of the flaky snapshot/selector click pattern; earlier instances U05 refresh, U06 mode switch, plus the 1440 batch-submit below). In-page .click() dispatch worked: batchVisible true, aria-pressed true, focus batch-files (per app.js:1993).",
+      "staged": {"file": "u08a.ovpn", "region": "synthetic-k", "submitDisabled": false, "notice": "1 files. Review every location and managed choice before importing once."},
+      "submit": "Real click on #batch-submit fired (handler ran; notice changed to retained state).",
+      "outcome_row": {"outcome": "accepted", "text": "1 · synthetic-k / u08a.ovpnacceptedImported — connection unverified. Retained; never resent.", "attempt_number": "not captured in the 320px read; Attempt 7 inferred from sequence (Attempt 8 confirmed at 1440px) — inference, labeled"},
+      "focus_after": "batch-results-title; PASS",
+      "containment": {"rect": {"x": 33, "y": 431, "w": 239, "h": 24}, "innerWidth": 320, "contained": true},
+      "paint_aware_occlusion": "elementFromPoint at title center hit batch-results-title itself (hit === target); PASS",
+      "notice_verbatim": "Per-file results retained. No automatic retry or service selection.",
+      "summary_line": "8 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified",
+      "container_readback": {"path": "/var/lib/nexus/profiles/synthetic-k/u08a.ovpn", "bytes": 79, "mode": "0600 (dir 0700)", "sha256": "9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92", "mtime_utc": "2026-12-11T08:31:32Z"},
+      "screenshot": "u08-320.png (305x720 viewport frame, 23499 bytes) — frame inspection for 320px results state"
+    }
+  },
+  "phase_b_1440": {
+    "viewport": {"emulate": "1440x900 applied", "innerWidth": 1440, "scrollWidth": 1425},
+    "geometry": {
+      "overflowX": false,
+      "minControlHeight": 44,
+      "under44Count": 0,
+      "outOfBoundsCount": 0,
+      "visibleInteractive": 19,
+      "unnamedAccessibleAudit": 0
+    },
+    "focus_chain": {
+      "library_overview_back": "focus library-task-title; PASS",
+      "library_close_keyboard_enter": "focus library-open, overview visible; PASS",
+      "library_open_enter": "title 'VPN library tasks', tasksOpen true, focus library-task-title; PASS",
+      "tab_sample_from_library_context": ["library-close", "library-import", "library-accounts", "BODY"],
+      "note": "BODY appears after library-accounts in the sample — recorded verbatim; not diagnosed further (subset scope)."
+    },
+    "validation_focus": {
+      "method": "Single mode (in-page mode click), DataTransfer-injected u08bad2.ovpn, region '.leading-dot' (invalid leading dot); real click on #import-submit.",
+      "result": "Same verbatim region-label rule message; isError true; role=status; file retained; focus BODY. Same honest note as 320px."
+    },
+    "results_focus": {
+      "mode_switch": "In-page .click() on #import-batch-mode worked (selector clicks unreliable — see deviations).",
+      "staged": {"file": "u08b.ovpn", "region": "synthetic-l", "submitDisabled": false},
+      "submit_deviation": "First real selector click on #batch-submit did NOT fire (notice unchanged, last attempt still the 320px one) — flaky click pattern instance #4. In-page .click() fired it; Attempt 8 ran.",
+      "outcome_row": {"attempt": "Attempt 8 (confirmed by section title in read)", "outcome": "accepted", "text": "1 · synthetic-l / u08b.ovpnacceptedImported — connection unverified. Retained; never inclu…"},
+      "focus_after": "batch-results-title; PASS",
+      "containment": {"rect": {"x": 373, "y": 154, "w": 680, "h": 24}, "innerWidth": 1440, "contained": true},
+      "paint_aware_occlusion": "elementFromPoint at title center hit batch-results-title itself; PASS",
+      "notice_verbatim": "Per-file results retained. No automatic retry or service selection.",
+      "summary_line": "9 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified",
+      "container_readback": {"path": "/var/lib/nexus/profiles/synthetic-l/u08b.ovpn", "bytes": 79, "mode": "0600 (dir 0700)", "sha256": "9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92", "mtime_utc": "2026-12-11T08:38:13Z"},
+      "screenshots": ["u08-1440.png (pre-submit results state, 50295 bytes)", "u08-1440-results.png (post-Attempt-8 state, 50280 bytes) — frame inspection for 1440px"]
+    }
+  },
+  "not_exercised": [
+    "Full accessibility-tree audit (only visible interactive-element name audit at both widths)",
+    "Reduced-motion / forced-colors / zoom-200% variants",
+    "Skip-link focus verification (served index.html lacks 3922ed75 tabindex fix — known delta)",
+    "Screen-reader live-region announcement verification (ARIA attributes and text verified only)"
+  ],
+  "observations_vs_inference": {
+    "observations": "All rect/focus/aria/text/readback values above are direct measurements from the running preview and container filesystem.",
+    "inferences_labeled": ["Attempt 7 numbering at 320px (sequence inference)", "Server-side origin of the validation message (text match; no network capture in U08)", "Stale-read diagnosis for the library-open anomaly (replay confirmed correct behavior; root cause in tooling timing not independently proven)"]
+  }
+}

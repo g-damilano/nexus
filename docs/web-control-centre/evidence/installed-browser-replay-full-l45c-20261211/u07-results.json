@@ -1,0 +1,57 @@
+{
+  "case": "U07",
+  "named_coverage": "Carried ordinary lifecycle, File clearing/history/fences and exact fresh single-file contract; secret sink qualification retained. (REVIEW.md line 13; requalification §3 line 75)",
+  "executed_utc": "2026-12-11T06:50Z..07:30Z (approximate; no file writes; bounded below by U06 final write 06:49:15Z and above by U08 first write synthetic-k 08:31:32Z — exact U07/U08-prep split not recoverable)",
+  "target": "installed preview http://127.0.0.1:8765/ (nexus-preview)",
+  "fences": {
+    "method": "Single-file import task; injected synthetic file + region, clicked Inspect and import profile; network capture on /api/profiles POST active throughout",
+    "fence_test_1_accepted_target": {
+      "target": "synthetic-a / u02a.ovpn (accepted in U02)",
+      "result_verbatim": "This target is fenced by a retained accepted or unconfirmed batch result. No file was read or request sent. Use existing library profiles where appropriate, or choose a different unfenced target. Inventory identity alone cannot reconcile an unconfirmed import.",
+      "error_note": true,
+      "file_retained_in_input": true,
+      "wire_sent": false
+    },
+    "fence_test_2_case_alias_of_accepted": {
+      "target": "SYNTHETIC-A / u02a.ovpn",
+      "result": "Same fence message (case-folded region+filename match per retainedImportTargetFenced, app.js:1851-1857)",
+      "file_retained_in_input": true,
+      "wire_sent": false
+    },
+    "fence_test_3_unconfirmed_target": {
+      "target": "synthetic-d / u04a.ovpn (unconfirmed in U04 V1, actually written)",
+      "result": "Same fence message",
+      "file_retained_in_input": true,
+      "wire_sent": false,
+      "note": "Inventory identity shows the file published, yet the fence still blocks reimport — identity alone does not reconcile unconfirmed writes, as designed"
+    },
+    "wire_absence_proof": "network capture (POST /api/profiles) recorded 0 exchanges across all three fence attempts"
+  },
+  "file_clearing_and_ordinary_lifecycle": {
+    "clear_on_import_success": "After U06 single import, #import-file cleared (files.length 0), region draft retained, result shown (u06-results.json)",
+    "clear_on_library_exit": "Injected u07a.ovpn into library import task, then switched to Service status view: #import-file cleared, account username/password inputs cleared (clearLibrarySecrets, app.js:274-278, invoked on view change line 215), batch result rows retained (12)",
+    "dispose_on_batch_mode_change": "Switching single<->batch mode disposes batch inputs and clears results notice (observed in U06 mode switch: notice became 'No files chosen.')",
+    "fences_persist_across_views": "Fence ledger and batch result rows survived view switches and task exits within the session (fence tests above ran after U06's contextual return and library re-entry)"
+  },
+  "history_surface_light_touch": {
+    "opened": "Service status view -> 'Back up or repair diagnostic history' details opened",
+    "task_title": "Diagnostic history tasks",
+    "history_summary_verbatim": "History and incident coverage: not collected. Empty records do not establish an incident-free or available service.",
+    "context_verbatim": "Installation-wide diagnostic history. Backups and repairs include retained services, not only the originating service. Current availability and VPN runtime are never restored.",
+    "closed": "'Back to service status' closed the details; focus moved to status-title",
+    "not_exercised": "history-export / repair / archives intentionally NOT invoked (would create archives or mutate history; out of scope for read-only replay)"
+  },
+  "exact_fresh_single_file_contract": "Covered by U06: fresh synthetic-j/u06a.ovpn single import -> HTTP 201, exact sha256 readback match (9b9ff09c…1d92), 0600/0700 modes, canonical 'Imported — connectivity unverified' result",
+  "secret_sink_qualification": {
+    "password_inputs_empty": ["token", "confirm-password", "account-password", "provider-password"],
+    "localStorage": "empty (0 keys)",
+    "sessionStorage": "only 'nexus.management.session' (session token; never written to evidence)",
+    "dom_results": "No credential values appeared in any import/batch result text across U02-U06 (all synthetic content was secret-free by design)",
+    "verdict": "No credential sink observed in this replay; qualification retained as carried, not newly closed"
+  },
+  "deviations": [
+    "Fence tests used DataTransfer-injected files, not OS picker (consistent caveat across all cases)",
+    "Opening history details did not move focus into the panel (focus stayed on summary); closing moved focus to status-title — recorded as observation, no assertion made"
+  ],
+  "secrets": "none recorded"
+}

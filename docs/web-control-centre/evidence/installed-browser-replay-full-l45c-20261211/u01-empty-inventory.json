@@ -1,0 +1,38 @@
+{
+  "case": "U01 (subset: carried empty inventory + deliberate entry + dirty/Control context return)",
+  "captured_utc": "2026-12-11T02:28Z",
+  "target": "http://127.0.0.1:8765/ (nexus-preview, served dispatch-pin-era UI bytes per baseline.json provenance)",
+  "auth": "lane session via sessionStorage; no credential values recorded",
+  "observation_empty_inventory": {
+    "library_summary_line": "0 existing profiles inspected · 0 blocked or missing · 0 account setup required · all connectivity unverified",
+    "services_heading": "No services configured",
+    "services_note": "Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.",
+    "profiles_dir_in_container": "empty (baseline.json state_dir_after_initialise.profiles)",
+    "runtime_banner": "Runtime control unavailable (container-gateway preview without VPN runtime; observed in body text at 02:28Z, not in the 02:02Z structural snapshot — recorded as observation, banner reflects health polling, not a lane action)",
+    "advanced_checkbox": "unchecked (showAdvanced keeps advanced-panel hidden unless checked)",
+    "details_closed": ["Selection scope and eligibility", "Review exact selection", "Manage accounts & import profiles", "(unnamed)", "Back up or repair diagnostic history"]
+  },
+  "snapshot_structural_text": [
+    "button Settings [e1]",
+    "checkbox Advanced [e2 unchecked]",
+    "button Refresh evidence [e3]",
+    "button Sign out [e4]",
+    "button Sign out other devices [e5]",
+    "heading Control [level=1]",
+    "p Your services, with explicit endpoint membership",
+    "p Saving configuration does not start or apply VPNs.",
+    "heading Your services [level=2]",
+    "button VPN library [e6]",
+    "button Add service [e7]",
+    "heading No services configured [level=3]",
+    "p Add a service to choose explicit endpoints and save a desired local listener. No VPN is started.",
+    "heading VPN library & account setup [level=2]",
+    "p 0 existing profiles inspected · 0 blocked or missing · 0 account setup required · all connectivity unverified",
+    "group Manage accounts & import profiles [e8 expanded=false]",
+    "button Close library [e9]",
+    "button Import a VPN profile [e10]",
+    "button Manage endpoint accounts [e11]"
+  ],
+  "error_inventory_variant": "NOT_RUN — no safe in-scope way to induce inventory.unavailable on the running preview (would require mutating state files beyond authorized test uploads or breaking the container); recorded honestly per lane directive.",
+  "secrets": "none recorded"
+}

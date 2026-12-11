@@ -1,0 +1,58 @@
+{
+  "case": "U04",
+  "named_coverage": "Carried unconfirmed/trusted suffix and controlled malformed/lost application-delivery variants; not real wire loss. (REVIEW.md line 10; requalification §3 line 72)",
+  "executed_utc": "2026-12-11T05:30Z..05:45Z (approximate window; anchored to container mtime: synthetic-d/e V1 real-write 05:44:39Z; V2/V3 fabricated variants produced no wire send, timed between this and U05 Attempt 6 at 06:14:53Z)",
+  "simulation_method": {
+    "mechanism": "Main-world window.fetch wrapper installed via browse eval (world: 'main'), one-shot per variant, restored to native fetch after firing (verified: fetch toString contains '[native code]' post-fire). CSP script-src 'self' blocks inline <script> injection, so direct CDP main-world patching was the only in-scope mechanism; isolated-world eval cannot see page fetch.",
+    "honesty_note": "These are controlled application-delivery simulations, NOT real wire loss (named-coverage wording honored). V1 sent a REAL request whose server write really happened, then simulated loss of the response delivery to the app. V2/V3 fabricated responses with NO wire send (network capture: 0 exchanges; container: no directories created).",
+    "wire_evidence": "browse network capture (POST /api/profiles/batch) active across V2+V3 submissions: entryCount=0, exchangeCount=0 — wire-level absence of fabricated variants. V1's real send evidenced by realResponseStatus=200 recorded by the wrapper + container readback."
+  },
+  "variants": {
+    "V1_lost_application_delivery": {
+      "staged": {"files": ["u04a.ovpn", "u04b.ovpn"], "regions": ["synthetic-d", "synthetic-e"], "content": "valid synthetic secret-free profile"},
+      "simulation": "wrapper executed the REAL fetch (server processed, status 200 observed), then threw DOMException AbortError before the app could read the response",
+      "observed": {
+        "notice": "Import response lost or unreadable. Files may have been written. All rows fenced; no automatic retry.",
+        "rows": [
+          {"outcome": "unconfirmed", "reason": "profile_import_unconfirmed", "detail": "May have been written. Fenced: do not reimport. Inventory identity cannot prove content or causality.", "retryCheckbox": false},
+          {"outcome": "unconfirmed", "reason": "profile_import_unconfirmed", "retryCheckbox": false}
+        ],
+        "focus_after": "batch-results-title",
+        "submit_disabled_after": true,
+        "patch_state": {"fired": 1, "realResponseStatus": 200, "restored": true}
+      },
+      "container_readback": "/var/lib/nexus/profiles/synthetic-d/u04a.ovpn (79 B, 0600) and synthetic-e/u04b.ovpn (79 B, 0600) EXIST — the write really happened despite the lost response; UI honesty ('may have been written') confirmed by observation",
+      "code_path": "app.js:2100-2109 catch with sent && !recorded"
+    },
+    "V2_trusted_suffix_unconfirmed_envelope": {
+      "staged": {"files": ["u04c.ovpn", "u04d.ovpn"], "regions": ["synthetic-f", "synthetic-g"]},
+      "simulation": "fabricated envelope {outcome:'unconfirmed', reasons:['import_unconfirmed'], results:[row0 unconfirmed/profile_write_failed, row1 not_attempted/prior_import_unconfirmed]}, NO wire send; ledger shape valid per batchLedger (app.js:1803-1839)",
+      "observed": {
+        "notice": "Per-file results retained. No automatic retry or service selection.",
+        "rows": [
+          {"outcome": "unconfirmed", "reason": "profile_write_failed", "retryCheckbox": false, "fenced": true},
+          {"outcome": "not_attempted", "reason": "prior_import_unconfirmed", "detail": "Not attempted after an unconfirmed row. A separate explicit reviewed intent is required.", "retryCheckbox": true, "fileRetained": true}
+        ],
+        "focus_after": "batch-results-title",
+        "patch_state": {"fired": 1, "restored": true}
+      },
+      "container_readback": "synthetic-f and synthetic-g NOT created — no wire send, no write",
+      "trusted_suffix_note": "Client trusted the server's suffix shape only because batchLedger validated it exactly (not_attempted + prior_import_unconfirmed + null profile); this is the 'trusted suffix' named coverage"
+    },
+    "V3_malformed_envelope": {
+      "staged": {"files": ["u04e.ovpn", "u04f.ovpn"], "regions": ["synthetic-h", "synthetic-i"]},
+      "simulation": "fabricated envelope with results.length=1 for 2 inputs (ledger invalid), NO wire send",
+      "observed": {
+        "notice": "Response is unconfirmed. All possibly written files are fenced; no automatic retry.",
+        "rows": "BOTH rows client-synthesized unconfirmed with reason profile_import_unconfirmed (no server suffix trusted), retryCheckbox false, file nulled (fenced)",
+        "focus_after": "batch-results-title",
+        "patch_state": {"fired": 1, "restored": true}
+      },
+      "container_readback": "synthetic-h and synthetic-i NOT created",
+      "code_path": "app.js:2072-2089 valid=false, prewrite=false (200 not in prewrite codes) -> uniform unconfirmed rows"
+    }
+  },
+  "fence_state_after_u04": "Accepted targets fenced: synthetic-a:u02a, synthetic-b:u02b, synthetic-c:u03a. Unconfirmed fenced: synthetic-d/e (V1, actually written), synthetic-f/g (V2, not written), synthetic-h/i (V3, not written). retainedImportTargetFenced compares folded region+filename (app.js:1851-1857).",
+  "result_rows_total": "5 attempts recorded (U02, U03, V1, V2, V3); MAX_BATCH_RESULT_ROWS=512 capacity untouched",
+  "secrets": "none recorded"
+}

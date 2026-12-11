@@ -1,0 +1,32 @@
+{
+  "case": "U06",
+  "named_coverage": "Carried explicit contextual return and exact single-write delivery to live target, then exact readback. (REVIEW.md line 12; requalification §3 line 74)",
+  "executed_utc": "2026-12-11T06:40Z..06:50Z (approximate window; anchored to container mtime: synthetic-j 06:49:15Z)",
+  "target": "installed preview http://127.0.0.1:8765/ (nexus-preview)",
+  "single_write_delivery": {
+    "mode_switch": "Clicked 'One file' (single mode). First click via snapshot ref did not fire the handler (state unchanged); selector-based click (#import-single-mode) fired correctly: import-fields visible, batch hidden, aria-pressed true, focus import-region, dispose ran (notice 'No files chosen.'), 12 result rows retained.",
+    "file": "u06a.ovpn, 79 bytes, valid synthetic secret-free profile, injected via DataTransfer (NOT OS picker — same caveat as U02)",
+    "region": "synthetic-j (fresh, unfenced)",
+    "wire": "Exactly ONE POST /api/profiles observed by network capture; HTTP 201 (Created). Request body base64 of the 79-byte file; no secrets.",
+    "ui_result_verbatim": "Profile imported — connectivity unverified. Your service selection is unchanged. Select the new endpoint explicitly if wanted.",
+    "post_state": {"fileInputCleared": true, "regionDraftRetained": "synthetic-j", "accountActionHidden": true, "summaryLine": "7 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified"}
+  },
+  "exact_readback": {
+    "path": "/var/lib/nexus/profiles/synthetic-j/u06a.ovpn",
+    "bytes": 79, "mode": "0600 (-rw-------)", "owner": "nexus",
+    "sha256": "9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92",
+    "expected_sha256_of_local_bytes": "9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92",
+    "match": true,
+    "directory_mode": "synthetic-j drwx------ (0700) owner nexus"
+  },
+  "explicit_contextual_return": {
+    "stay_in_task": "Import task remained open with result shown, file input cleared, region draft retained — explicit, not silent",
+    "return_to_overview": "Back to library overview: task title 'VPN library tasks', import hidden, focus library-task-title, summary line '7 existing profiles inspected …' — context returned explicitly",
+    "no_side_effects": "No account assigned (accountActionHidden), no service selection change, no connectivity claim (verbatim 'connection unverified')"
+  },
+  "deviations": [
+    "First single-mode click via snapshot ref did not fire the handler (observed state unchanged); selector-based click fired correctly. Recorded as tooling deviation, same pattern as U05's first refresh click.",
+    "File injected via DataTransfer, not OS picker (consistent with all prior cases)."
+  ],
+  "secrets": "none recorded"
+}

@@ -1,0 +1,53 @@
+{
+  "case": "U02",
+  "named_coverage": "Carried exact ordered mixed/managed/reselection/client-limit review; boundary server 400/413/415/body/bytes incl. actual 32-count, exact 1MiB and 2MiB limits; 320/1440 geometry handled in U08 phase. (REVIEW.md line 8; requalification §3 line 70)",
+  "executed_utc": "2026-12-11T04:25Z..04:57Z (approximate window; anchored to container mtimes: probe-exact* dirs 04:31:08Z, synthetic-a/b 04:56:56Z)",
+  "target": "installed preview http://127.0.0.1:8765/ (nexus-preview), served dispatch-pin-era UI bytes",
+  "server_boundary_probes_in_page_fetch": {
+    "method": "Authenticated in-page fetch POSTs to /api/profiles/batch with fresh CSRF from /api/session; all responses secret-free; no credential values recorded.",
+    "A_malformed_json": {"status": 400, "outcome": "rejected", "reasons": ["invalid_request_body"], "runtime_applied": false, "live_verification": "not_run"},
+    "B_wrong_content_type_text_plain": {"status": 415, "outcome": "rejected", "reasons": ["invalid_request_body"], "runtime_applied": false, "live_verification": "not_run"},
+    "C_body_over_3MiB": {"status": 413, "outcome": "rejected", "reasons": ["batch_too_large"], "note": "client_max_size=MAX_BATCH_REQUEST fired before prepare (server.py:683-685)", "runtime_applied": false},
+    "D_encoded_total_over_BATCH_ENCODED_TOTAL": {"files": "3 x 700000 random bytes; encoded total 2800008 > 2796328", "status": 413, "outcome": "rejected", "reasons": ["batch_too_large"], "note": "prepare-stage encoded_total check (profile_library.py:324-325)", "runtime_applied": false},
+    "E_single_item_over_1MiB": {"files": "1 x 1100000 random bytes; encoded 1466668 > _BATCH_ENCODED_ITEM 1398104", "status": 413, "outcome": "rejected", "reasons": ["profile_too_large"], "runtime_applied": false},
+    "F_empty_files_list": {"status": 400, "outcome": "rejected", "reasons": ["invalid_batch_count"]},
+    "G_33_files": {"status": 400, "outcome": "rejected", "reasons": ["invalid_batch_count"], "note": "server MAX_BATCH_FILES=32 boundary exact: 33 rejected"},
+    "H_exact_1MiB_file": {"files": "1 x exactly 1048576 random bytes; encoded 1398104 == cap (not over); decoded == MAX_PROFILE_BYTES (not over)", "status": 200, "outcome": "completed", "results": [{"index": 0, "outcome": "unsupported", "reasons": ["unsupported_encoding"], "profile": {"status": "blocked", "endpoint_id": "probe-exact1:probe-exact1", "region": "probe-exact1", "connectivity": "unverified"}}], "note": "size boundary is exact-inclusive: exactly 1 MiB passes size gates; invalid content yields blocked/unsupported row, NO file published", "runtime_applied": false},
+    "I_two_exact_1MiB_files": {"status": 200, "outcome": "completed", "results": "2 unsupported/blocked rows", "note": "decoded_total exactly 2 MiB passes (not over MAX_BATCH_BYTES); encoded_total 2796208 < 2796328 cap", "runtime_applied": false}
+  },
+  "client_limit_ui_checks": {
+    "method": "Synthetic browser File injection into #batch-files via DataTransfer + change event (NOT OS picker evidence — same caveat as REVIEW.md line 18).",
+    "case1_33_files": {"notice": "Choose at most 32 files.", "reviewRows": 0, "submitDisabled": true},
+    "case2_one_file_1MiB_plus_1": {"notice": "Each file must be at most 1 MiB.", "reviewRows": 0, "submitDisabled": true},
+    "case3_three_files_2.4MiB_total": {"notice": "The selected files exceed 2 MiB total.", "reviewRows": 0, "submitDisabled": true},
+    "nothing_sent_verification": "batchFiles=[] on limit hit (app.js:2004-2009) and no fetch call; resource-timing probe could NOT confirm wire-level absence (isolated-world fetches not recorded in document performance timeline — recorded as tooling limitation, not evidence of sending).",
+    "case4_within_limits": {"reviewTitles": ["1 · limitok_0.ovpn", "2 · limitok_1.ovpn"], "notice": "2 files. Review every location and managed choice before importing once.", "blocker": "Enter a location for every reviewed file.", "submitDisabled": true}
+  },
+  "ordered_mixed_managed_batch_ui": {
+    "staged": {"reviewTitles": ["1 · u02a.ovpn", "2 · u02b.ovpn"], "regions": ["synthetic-a", "synthetic-b"], "managedFlags": [false, true], "sizes": "79 B and 94 B", "notice": "2 files. Review every location and managed choice before importing once.", "submitEnabled": true},
+    "file1": "valid synthetic secret-free profile (client/dev tun/proto udp/remote synthetic.invalid 1194/inline <ca>), unmanaged",
+    "file2": "same + bare 'auth-user-pass' line, managed=true (bare auth-user-pass only, profile_inventory.py:274-275)",
+    "result": {
+      "rows": [
+        {"index": 0, "outcome": "accepted", "detail": "Imported — connection unverified. Retained; never included in remaining files.", "canonical_endpoint": "synthetic-a:u02a"},
+        {"index": 1, "outcome": "accepted", "detail": "Imported — connection unverified. Retained; never included in remaining files.", "canonical_endpoint": "synthetic-b:u02b"}
+      ],
+      "notice": "Per-file results retained. No automatic retry or service selection.",
+      "focus_after": "batch-results-title",
+      "managed_account_action_button": "Set up account for synthetic-b:u02b (present, enabled)",
+      "order_preserved": "review order == result order == index order (exact ordered mixed review)"
+    },
+    "container_readback": {
+      "u02a.ovpn": {"bytes": 79, "mode": "0600 (-rw-------)", "owner": "nexus", "sha256": "9b9ff09cf6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92", "local_expected_sha256": "9b9ff09cf6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92", "match": true},
+      "u02b.ovpn": {"bytes": 94, "mode": "0600 (-rw-------)", "owner": "nexus", "sha256": "f84e7a0e34de62c540b84acfa48944923566e165d4082b853aecd58e33a936a9", "local_expected_sha256": "f84e7a0e34de62c540b84acfa48944923566e165d4082b853aecd58e33a936a9", "match": true},
+      "directory_modes": "synthetic-a and synthetic-b both drwx------ (0700), owner nexus",
+      "canonical_paths": "/var/lib/nexus/profiles/<region>/<filename>"
+    },
+    "summary_after_refresh": "2 existing profiles inspected · 0 blocked or missing · 1 account setup required · all connectivity unverified"
+  },
+  "side_effect_observation": {
+    "empty_region_dirs_from_blocked_probes": "Probes H and I (unsupported content, no published file) left EMPTY canonical region directories probe-exact1, probe-exact2-0, probe-exact2-1 (mode 0700, owner nexus) in /var/lib/nexus/profiles. Inventory summary still reports '0 blocked or missing' — empty dirs do not count as profiles. Recorded as honest observation of import side effects; dirs left in place (removal not authorized/needed; local test scope)."
+  },
+  "boundary_17_note": "The L03 'boundary 17' population is not fully enumerable from the frozen mapping; this lane executed the named server codes (400/413/415, body/bytes) plus exact 1MiB/2MiB/32-file/33-file limits as listed. NOT_RUN remainder recorded honestly in the receipt.",
+  "secrets": "none recorded"
+}

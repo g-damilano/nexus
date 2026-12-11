@@ -1,0 +1,48 @@
+{
+  "case": "U01",
+  "named_coverage": "Carried existing/empty/error inventory, deliberate entry and exact dirty/Control context return. (REVIEW.md line 7 / requalification §3 line 69)",
+  "executed_utc": "2026-12-11T02:26Z..04:31Z (approximate; no file writes; bounded below by baseline.json written_utc 02:26:12Z — host-clock derived, unverified — and above by U02 probe-dir mtime 04:31:08Z, container clock authoritative)",
+  "target": "installed preview http://127.0.0.1:8765/ (dispatch-pin-era served UI bytes)",
+  "sub_steps": [
+    {
+      "step": "empty inventory capture",
+      "observation": "Library summary '0 existing profiles inspected · 0 blocked or missing · 0 account setup required · all connectivity unverified'; 'No services configured'; profiles dir empty in container; see u01-empty-inventory.json",
+      "disposition": "OBSERVED_PASS (empty-inventory variant)"
+    },
+    {
+      "step": "error-inventory variant",
+      "disposition": "NOT_RUN — no safe in-scope way to induce inventory.unavailable on the running preview without unauthorized state mutation or container breakage. Recorded honestly; not claimed."
+    },
+    {
+      "step": "deliberate library entry (existing variant: empty)",
+      "observation": "Clicked 'VPN library' on Control overview -> controlView=library, overview hidden, tasks group expanded, task title 'VPN library tasks', focus moved to library-task-title, Close-library label 'Close library'. Closed library -> overview restored, tasks collapsed, focus returned to library-open button.",
+      "disposition": "OBSERVED_PASS"
+    },
+    {
+      "step": "dirty draft creation",
+      "observation": "Clicked 'Add service' -> editor 'Add a service', focus editor-title, proposed service-1 port 8000. Set port to 1195 with real input events -> draft-summary became 'Unsaved changes · service-1' (draft.dirty=true, app.js:760-class input listener).",
+      "disposition": "OBSERVED_PASS"
+    },
+    {
+      "step": "dirty context visible in library view",
+      "observation": "Clicked editor 'VPN library & accounts' -> library view with draft-context UNHIDDEN showing 'Unsaved changes · service-1' plus 'Resume editing' button; port value still 1195 in DOM.",
+      "disposition": "OBSERVED_PASS"
+    },
+    {
+      "step": "context return to editor with retention",
+      "observation": "Clicked 'Close library' (origin=editor, draft present) -> closeLibrary/resumeEditor path: editor re-shown with dirty draft intact (corroborated: the subsequent Cancel click raised the native 'Discard the current unsaved service draft?' confirm, which only fires for a dirty draft still present). Exact port-value readback at resume was NOT captured in tool output (a script error truncated that read); retention is inferred from the DOM not being reset (clearDraft runs only on discard, app.js:472-493) plus the dirty-draft dialog firing.",
+      "disposition": "OBSERVED_PASS with recorded capture gap (value readback not directly observed; preservation corroborated by dialog + code path)"
+    },
+    {
+      "step": "clean discard before any reload",
+      "observation": "Native confirm 'Discard the current unsaved service draft?' appeared (an earlier in-page window.confirm override eval returned success but did not suppress the native dialog — recorded as tooling observation; harness dialog tool used instead). Accepted -> overview restored, editor hidden, draft-context hidden, draft-summary empty, port/service-id fields cleared, focus on add-service, library summary unchanged '0 existing profiles...'. No page reload occurred at any point; no beforeunload artifact.",
+      "disposition": "OBSERVED_PASS"
+    }
+  ],
+  "deviations": [
+    "window.confirm in-page override eval reported success yet the native dialog still appeared at click time; resolved via tools.browse.dialog accept. No app behavior altered.",
+    "Port-value readback at editor resume not captured due to a script error mid-sequence; preservation corroborated indirectly (dialog precondition + clearDraft-only-on-discard code path)."
+  ],
+  "state_after": "workspace back on Control overview, empty library, no draft, no writes to any state file (editor never saved).",
+  "secrets": "none recorded"
+}
