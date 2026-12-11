@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-11",
+  "phase": "CONTRACT_ONLY",
+  "baseline": "317a43b849990f80b65f37c5592c39099764c8d5",
+  "source_checkpoint": "23c6a619515e21b0a4b6d84ef89ea1d08899b41d",
+  "input_method": "immutable git show and ls-tree only; no moving producer design",
+  "blobs": {
+    "docs/web-control-centre/evidence/terminal-reconciliation-20261211/post-feature-frontier.md": "7a5339710257b16d76550f69343bf4d5aacff1f2",
+    "docs/web-control-centre/provider-libraries-v1.md": "cceb67da7fd52b969b2ee0950d89e59aae63164d",
+    "docs/web-control-centre/provider-account-binding-validation-20261211.md": "bab6a3970ba7354e80dff5eea160704c30d8cc9e",
+    "src/nexus/management/accounts.py": "c7b4f1d6ac71e0b6382c3b9409014f6f3eeddd5f",
+    "nexus/management/accounts.py": "c7b4f1d6ac71e0b6382c3b9409014f6f3eeddd5f",
+    "src/nexus/management/provider_setup.py": "82f77215c2fcde29b140131690e32bc968721d22",
+    "nexus/management/provider_setup.py": "82f77215c2fcde29b140131690e32bc968721d22",
+    "src/nexus/management/server.py": "6ad0f418fd621da423a7cb0cbb0f10b8dad9b965",
+    "nexus/management/server.py": "6ad0f418fd621da423a7cb0cbb0f10b8dad9b965",
+    "src/nexus/providers/library.py": "5cb06fa7ce27606e67e7719083f914204fc15e7e",
+    "src/nexus/management/configuration.py": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+    "src/nexus/providers/acquisition.py": "707dea07710517fc897d35a33afc90cbce94b25e",
+    "src/nexus/utilities/credentials_store.py": "e07d396d4107887e9a0128d6d7faa25df2d97fa6"
+  },
+  "critical_oracles": [
+    "SAR-01", "SAR-02", "SAR-03", "SAR-04", "SAR-05", "SAR-06",
+    "SAR-07", "SAR-08", "SAR-09", "SAR-10", "SAR-11", "SAR-12"
+  ],
+  "all_oracle_execution": "NOT_RUN",
+  "source_observed_risks": [
+    "existing stage captures fresh config revision; stale saved lookup must not be silently rebased",
+    "runtime get_credentials has prefix and wildcard fallbacks; not exact lookup authority",
+    "normal, durable and acquisition descriptors have different identity representations",
+    "per-endpoint binding does not establish provider-global credential consistency or login proof"
+  ],
+  "material_producer_decisions_required": [
+    "supported modes and exact identity authority, especially acquisition without full local library",
+    "original revision protocol, lock ordering and final atomic draft-install recheck",
+    "prior draft/proof disposition on rejected saved restaging"
+  ],
+  "candidate_inspection": "NOT_RUN_AWAIT_AGREED_CONTRACT_AND_EXACT_SOURCE_HANDOFF",
+  "tests_collection_execution": "NOT_RUN",
+  "production_tests_old_records_status_register": "NOT_EDITED",
+  "commits_push_real_credentials_network_UI_Docker_workers_occupancy": "NOT_PERFORMED",
+  "new_product_obligations_closed": 0,
+  "review_role": "independent of producer; same model; not model diversity",
+  "integration": "existing seven H12 failures retained; no new fullsuite or gate closure",
+  "native_method_installed_human_live_release": "NOT_QUALIFIED",
+  "cost": "UNKNOWN",
+  "publication_remote_readback": "NOT_RUN",
+  "producer_contract_reconciliation_v1": {
+    "commit": "882d35f179ec522d660e2a22a602761f57223917",
+    "path": "docs/web-control-centre/provider-saved-account-reuse-contract-20261211.md",
+    "blob": "2f7a21995ffedbe7a2aa9916afce3be8235c8488",
+    "source_test_script_config_diff_from_baseline": "EMPTY",
+    "earlier_three_decisions": "RESOLVED_BY_SECTIONS_2_4_5",
+    "disposition": "CONTRACT_GAP",
+    "remaining_gap": {
+      "location": "section5 manual-behavior preservation paragraph versus successful explicit manual or saved override table row",
+      "baseline_fact": "stage replaces draft map entry without invalidating or clearing old row object or setting its cancellation",
+      "conflict": "table requires new manual old-row cleanup while ordinary manual behavior changes are forbidden",
+      "required_decision": "limit cleanup requirement to saved override with manual unchanged, or explicitly authorize and freeze manual-stage change and affected validation"
+    },
+    "tests_requests_execution": "NOT_RUN",
+    "candidate_review": "NOT_RUN",
+    "ready_for_build_agreement": false,
+    "earlier_questions_retained": "HISTORICAL_PRE_DESIGN_READ"
+  },
+  "producer_clarification_agreement_v2": {
+    "commit": "f2e111c2b43713bd7b10d2fe655530e68b454434",
+    "path": "docs/web-control-centre/provider-saved-account-reuse-contract-clarification-20261211.md",
+    "blob": "3b1abb57b7e6c191a5347eead33e005d732d296c",
+    "original_contract_blob_unchanged": "2f7a21995ffedbe7a2aa9916afce3be8235c8488",
+    "disposition": "AGREED_READY_FOR_BUILD",
+    "resolved_gap": "new saved stage alone clears captured matching predecessor regardless of predecessor origin; ordinary manual stage remains unchanged",
+    "failed_saved_stage_rules": "UNCHANGED_PHASE_SPECIFIC_CAPTURED_ROW_ONLY",
+    "earlier_questions_and_gap": "RETAINED_HISTORICAL",
+    "other_resolved_decisions": "NOT_REOPENED",
+    "source_permission": "REQUIRES_EXPLICIT_INTEGRATOR_BUILD_AUTHORITY",
+    "candidate_review_execution": "AWAIT_EXACT_COMMITTED_SOURCE_HANDOFF",
+    "tests_collection_requests_source_changes_commits_push": "NOT_PERFORMED"
+  }
+}

@@ -4207,6 +4207,25 @@ README-only discovery links, not application merges.
   contract approval, source changes, full-suite repetition, push or user-unblocking
   solicitation. This is explicit interface reconciliation, not product acceptance.
 
+## 2026-12-11: saved-provider reuse contract agreed; source BUILD released
+
+- Independent SAR contract now explicitly AGREED_READY_FOR_BUILD for original
+  `882d35f1` contract plus `f2e111c2` clarification. Historical questions/
+  conflict remain in versioned reviewer record; no prior source/test acceptance
+  is inferred from agreement.
+- Two reviewer receipt/manifest files integrator-scanned: zero credential-pattern
+  matches. Existing source/tests unchanged from integrated7F/4281P candidate.
+- Integrator releases exact accounts/setup/server mirror + new reuse tests/
+  receipt boundary. New saved stage owns predecessor cleanup; manual stage
+  unchanged. Exact real Reader/provider/version/raw digest/sample lookup;
+  caller original whole-config revision, control/store lock and final rechecks;
+  explicit consented sample remains separate. No saved write/schema/namespace.
+- Same BUILD performs fresh affected baseline/candidate; independent validator
+  gated until committed source handoff. Acquisition/UI/defaults/public-status/
+  runtime/other APIs and old tests remain outside source write scope.
+  H12/Q01/G17/installed/live/publication gates remain held; no push or terminal
+  declaration and no unchanged full-suite repetition.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
