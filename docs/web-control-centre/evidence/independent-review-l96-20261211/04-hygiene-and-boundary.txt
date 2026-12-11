@@ -1,0 +1,89 @@
+L96 — Q5: independent hygiene scan + byte-identity + boundary confirmation
+
+== Credential scan (independent pattern set, receipt + 7 evidence files) ==
+
+Patterns run over all 8 subject files:
+- urlsafe/base64-style runs >= 40 chars
+- JWT-shaped strings (eyJ…)
+- credential-assignment patterns (password|secret|token|api[_-]?key|credential|
+  bearer followed by := and a value)
+- (PEM headers / cloud-key prefixes checked implicitly by the >=40 rule)
+
+Hit classification (NO values echoed here; prefixes only where the receipt
+itself already truncates):
+- Receipt (16 long-run hits): git commit hashes (e17721d8…, f0f52fa7…,
+  55a84c24…, 838163b8 via prose), Dockerfile/dockerignore blob hashes
+  (bc0596c6…, d6abeeb35e…), image IDs/manifests/config/attestation/base/wheel
+  sha256 digests (c5796335…, 19d54e19…, d7deb42c…, cf0441a3…, 354ed710…,
+  fd95fa22…, 1327341f…), instance-id digest (4dbb4fa8…), plus two filename/
+  prose runs (h14-image-qualification…, upgrade-rollback…). All digests or
+  prose — zero credentials.
+- File 01: 1 hit (git hash f0f52fa7…). File 02: 24 hits — all digests/public
+  identifiers: base-image sha256 (fd95fa22… ×3), wheel sha256 (1327341f…),
+  pip ephemeral wheel-cache path fragment (61a4ca28…, public path string),
+  manifest/config/attestation/manifest-list digests, v1/v2 image IDs,
+  GPG_KEY (7169605F…, the public python:3.12.10-slim base image GPG fingerprint)
+  and PYTHON_SHA256 (07ab6974…, public), repo blob hashes (bc0596c6…,
+  d6abeeb35e…, ebf7829a…). Files 03–05: instance-id and admin-auth.json sha256
+  digests only (4dbb4fa8…, e57a6dd5…, b97db06f…, f7f3f4fe…). Files 06–07: zero
+  long-run hits.
+- JWT-shaped strings: 0 across all 8 files. Credential assignments: 0 across
+  all 8 files. No fixture canaries or pattern-name prose present in these
+  files (the known L61-lane canary class does not appear here). State-file
+  NAMES (credential.key, bootstrap-token, admin-auth.json) appear only as
+  filenames in listings — no values.
+- Classification: every hit is a digest, git/blob hash, public base-image
+  identifier, or prose. This INDEPENDENTLY REPRODUCES receipt §8's claim
+  ("All hits are digests/hashes … no tokens, passwords, sessions, or CSRF
+  values … Nothing required redaction"). ✓ Clean.
+
+== Byte-identity: landing commit 2514237e ↔ HEAD f184ca28 ↔ working tree ==
+
+- `git log --oneline -- <receipt path>` → single landing commit 2514237e
+  (no later edits).
+- `git diff --stat 2514237e HEAD -- <receipt path> <evidence dir>` → EMPTY.
+- `git log 2514237e..HEAD -- <receipt path> <evidence dir>` → EMPTY.
+- `git status --porcelain -- <receipt path> <evidence dir>` → EMPTY (working
+  tree clean for these paths).
+- `git hash-object <receipt working tree>` = 0c092d86afb25583e8f91c73f6a3f0f8788265a6
+  = `git rev-parse 2514237e:<receipt path>` → receipt byte-identical landing↔HEAD↔worktree ✓.
+- Landing commit file set: exactly 8 files (receipt + 7 evidence), 457
+  insertions — matches receipt §9's boundary statement (receipt + evidence
+  dir, files 01–07, "pre-existing; not modified after the orchestrator
+  dispatch").
+- Register untouched: `git diff --stat 2514237e HEAD -- UX-ACCEPTANCE-REGISTER-v1.json`
+  → EMPTY; working tree clean for the register; H02 status NOT_RUN at line 953 ✓.
+
+== Attribution defect (already fold-only corrected by the orchestrator) ==
+
+- Receipt §1 line 16 attributes 838163b8 to "concurrent lane L48".
+- CURRENT-STATUS line 2006 records "L57 landed at 838163b8" (favicon 401
+  resolution), and line 2046 records the correction: the receipt's attribution
+  is wrong (it is the L57 landing), "substance (v2 excludes that index.html
+  change) is unaffected"; sealed receipt not edited, correction fold-only.
+- Verified independently this lane: 838163b8's own evidence files are named
+  *-l57* (diff-l57.patch, mirror-parity-l57.txt, test-baseline-preedit-l57.txt);
+  fold commit 55a84c24 subject says "fold L58 4ff95bae + L57 838163b8
+  landings". The commit subject's own "(L48 check-9)" reference explains the
+  receipt's misattribution.
+- Substance re-verified: 838163b8 touches src/nexus/management/static/index.html
+  (and the mirror); it was committed 05:10:55+01:00, AFTER the pin e17721d8
+  (03:40:52+01:00) at which v2 was built — so v2 cannot contain that change ✓.
+  Receipt line 16's substantive consequence (v2 excludes the later fix;
+  qualification valid for the pinned source pair only) holds regardless of the
+  lane-attribution error. Minor note: CURRENT-STATUS line 2046 says "receipt
+  §16" while the attribution sits in receipt §1 at line 16 — a reference
+  quirk in the status fold, not in the receipt itself.
+
+== Boundary confirmation (this lane) ==
+
+Writes by L96 are exactly:
+- docs/web-control-centre/independent-review-l96-receipt-20261211.md
+- docs/web-control-centre/evidence/independent-review-l96-20261211/ (files
+  00–04 in this dir)
+Nothing else created or modified: no source/test/doc edits, no
+CURRENT-STATUS/ledger/register edits, no other lane's artifacts touched
+(L90's receipt read for cross-reference only), no worktrees, no test runs, no
+docker build/start/stop of any kind (read-only ps/inspect/images/volume-ls +
+TCP probes only). No commits, no pushes (orchestrator is sole committer). No
+credential literals written by this lane.

@@ -1,0 +1,57 @@
+L96 — Q4: isolation/cleanup claims + read-only docker continuity cross-check
+
+Receipt's own isolation record (line 8 + §6 lines 73–74):
+- Names prefixed nexus-l60-; ports 18772 (v1) / 18773 (v2); volume
+  nexus-l60-vol; owner preview (nexus-preview, volume nexus-state, host 8765)
+  never touched; loopback-only publishes 127.0.0.1:18772/18773 → 8766;
+  hardened flags (--user 10001:10001 --read-only --cap-drop ALL
+  --security-opt no-new-privileges:true --tmpfs /tmp:rw,noexec,nosuid,size=32m).
+- Cleanup claims (receipt line 46, file 07): volume removed; containers/volumes
+  empty under nexus-l60 filter; no listener on 18772/18773; both images
+  retained; preview still up; worktree removed (exit 0, path gone).
+
+Read-only docker cross-check (this lane, 2026-12-11 ~13:0x +01:00; ONLY
+ps/inspect/images/volume-ls + TCP probes — no build/start/stop/mutation):
+
+1. nexus-l60 containers: `docker ps -a --filter name=nexus-l60` → EMPTY.
+   No residue. ✓
+2. nexus-l60 volumes: `docker volume ls --filter name=nexus-l60` → EMPTY.
+   Full `docker volume ls` shows many historical nexus-* volumes from other
+   lanes/earlier work; ZERO named nexus-l60. ✓
+3. Protected images present (docker images --filter reference=nexus-management*):
+   - nexus-management:development  c5796335857b  2026-12-10 11:15:43 +0100 CET
+     — ID and CreatedAt match receipt §2 line 23/24 and file 01 line 8 ✓ (v1
+     untouched, retained as claimed).
+   - nexus-management:l60-v2       19d54e1969b1  2026-12-11 04:29:58 +0100 CET
+     — ID matches receipt §2 line 23 and files 02/06/07 ✓; CreatedAt falls
+     inside the lane's build window (precheck 04:24:47 → sequence start
+     04:55:32) ✓; deliberately retained, still present ✓.
+4. Preview continuity (docker inspect nexus-preview):
+   - Id 4e3fe5827e9c… (matches receipt line 8 and files 01/07) ✓
+   - state=running, RestartCount=0, StartedAt=2026-12-11T01:22:48.359897483Z
+     (= 02:22:48+01:00) — BEFORE the lane's precheck (04:24:47+01:00) and
+     unchanged since; the container was never restarted during or after the
+     lane ✓. StartedAt matches the L45c-authorized restart at 01:22:48Z
+     recorded by L90 Q1 (independent-review-l90-receipt lines 54–55) ✓.
+   - image=nexus-management:development, mount nexus-state → /var/lib/nexus
+     (matches receipt line 8's volume claim) ✓; port 127.0.0.1:8765->8766 ✓.
+5. Ports 18772/18773: TCP probes → False / False (no listener) ✓ matches
+   receipt line 46 and file 07 lines 5–6.
+
+"Up Nh" duration arithmetic (resolving the apparent 2h-vs-3h question):
+- File 01 at 04:24:47+01:00 vs StartedAt 02:22:48+01:00 → elapsed 2h01m59s →
+  recorded "Up 2 hours" ✓.
+- File 07 at 04:56:22+01:00 → elapsed 2h33m34s → recorded "Up 3 hours".
+- This lane's check at 13:05:56+01:00 → elapsed 10h43m08s → docker reports
+  "Up 11 hours".
+- Floor rounding would give 2/2/10 — inconsistent with two of three. Nearest-hour
+  rounding gives 2/3/11 — consistent with ALL THREE. Docker 29.10.1 evidently
+  rounds to the nearest hour (or equivalent), so file 07's "Up 3 hours" is an
+  accurate capture, NOT an anomaly. The substantive continuity claim (preview
+  up and untouched at cleanup) is independently proven by RestartCount=0 and
+  the pre-lane StartedAt regardless of the display rule.
+
+Verdict: no residue claim verified false; every continuity claim verified TRUE
+against current read-only docker state; the only claim not verifiable from the
+record is §5's intermediate cleanup verification (prose-only — see
+02-h02-and-disclosure-audit.txt advisory).

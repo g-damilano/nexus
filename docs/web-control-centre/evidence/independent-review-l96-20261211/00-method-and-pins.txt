@@ -1,0 +1,35 @@
+L96 independent review — method and pins (2026-12-11)
+
+Lane: L96 (VALIDATE — independent soundness review of lane L60's receipt).
+Date: 2026-12-11 (local, +01:00). Review HEAD pin (pinned at lane start):
+f184ca28346ccf9e79f2c6da450dfa97d1b24f01 (matches dispatch expectation "f184ca28 or later").
+
+Subject: docs/web-control-centre/upgrade-rollback-h02-l60-receipt-20261211.md,
+landed at 2514237ed7be78c6d604349523d2d74d890316cb (author/commit date
+2026-12-11 05:56:21 +0100). Landing commit file set (git show --stat): exactly
+8 files = the receipt (97 lines) + 7 evidence files under
+docs/web-control-centre/evidence/upgrade-rollback-h02-l60-20261211/, 457
+insertions — matches the receipt's own §9 write-boundary statement.
+
+Register row checked: docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json,
+H02 block lines 941–954 (id line 942; scenario line 951; oracle line 952;
+status line 953 "NOT_RUN"). Working tree clean for this path at review time.
+
+Method:
+- Read-only git audit: log/diff/show/rev-parse/rev-list/merge-base/hash-object.
+- Read-only file audit of the receipt and all 7 evidence files (full reads).
+- Read-only docker checks ONLY (per dispatch): docker ps -a / docker volume ls
+  (nexus-l60 filters), docker images (nexus-management*), docker inspect
+  nexus-preview, TCP probe of 127.0.0.1:18772/18773. No docker build/start/stop,
+  no container/volume/image mutation of any kind.
+- No test runs, no app/browser operations, no worktree creation.
+
+Writes by this lane (exact boundary): this receipt
+(docs/web-control-centre/independent-review-l96-receipt-20261211.md) + this
+evidence dir. Nothing else touched: no source/test/doc edits, no register/
+CURRENT-STATUS/ledger edits, no other lane's artifacts (L86/L88/L90/L92/L93/
+L94/L95/L97 dirs read-only referenced where needed, never created/modified).
+Orchestrator is sole committer: this lane made NO commits and NO pushes.
+
+Non-claims: single-reviewer audit; no register change; no closure claims for
+H02 or anything else; all findings advisory to the orchestrator.

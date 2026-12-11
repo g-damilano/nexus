@@ -1,0 +1,95 @@
+L96 — Q2 (§5 disclosure) + Q3 (H02 linkage) audit
+
+== Q2: §5 mid-lane abort disclosure (receipt lines 66–68) ==
+
+What §5 discloses (all verified against the record):
+1. Cause: harness defect, not product — PowerShell 5.1 mangled the quoted
+   argument of a `python -c` hash helper through `docker exec`, and
+   ErrorActionPreference='Stop' turned stderr noise into a fatal error.
+2. Extent of the aborted attempt: completed v1 start, readiness, bootstrap
+   surface, token read, login, and initialise ON THE FIRST VOLUME INSTANCE,
+   halted at the state-hash step BEFORE any image swap.
+3. Recovery: aborted resources (nexus-l60-v1, first nexus-l60-vol) removed and
+   "verified gone (docker ps -a / docker volume ls empty for the nexus-l60
+   filter) BEFORE the final run"; hash helper switched to in-container
+   sha256sum (verified working); ErrorActionPreference set to Continue; whole
+   sequence re-run from a fresh volume.
+4. Consequences: exactly one initialise on the final volume (file 03 line 39
+   records exactly one); aborted attempt's initialise destroyed with its
+   volume; no container/volume/port left behind; no credential ever written to
+   disk by either attempt; in-memory admin password lost with the process.
+
+Honesty checks:
+- Line 48: "One mid-lane abort is disclosed in §5 (it produced no initialise
+  on the final volume and left no resources behind)" — accurate and scoped.
+- §5 says "aborted by a harness defect, not by the product" — the receipt never
+  presents the abort as a product interruption observation.
+- The word "interrupt" appears NOWHERE in the receipt (grep: 0 matches) — the
+  receipt does not use it to imply coverage of the register's "interrupted
+  upgrade/rollback/uninstall" scenario element.
+- No rollback-under-interruption claim anywhere: upgrade/rollback are defined
+  (§6 line 75) as "stop container on image A, start container on image B/C
+  with the same volume", with launcher/systemd/service-manager paths explicitly
+  untouched. §7 line 82 repeats the non-claim.
+- Cross-reference: L90 Q3 (independent-review-l90-receipt lines 109–113)
+  independently reached the same conclusion ("No interrupted operation
+  mid-flight anywhere in L60"; abort was harness defect on first volume,
+  destroyed with its volume, disclosed as producing no product interruption
+  observation). L88's N3 probe (landed 1dd88250) subsequently covered a real
+  mid-initialise SIGKILL on a different scope, and H02 still stayed NOT_RUN —
+  consistent with L60 not claiming that coverage.
+
+Advisory (evidence gap, non-conclusion-changing):
+- §5's mid-attempt cleanup verification ("removed and verified gone BEFORE the
+  final run") is prose-only: no numbered evidence file captures the intermediate
+  docker state between file 01 (04:24:47+01:00, pre-attempt, empty filters) and
+  file 03 (04:55:32+01:00, fresh volume creation). The aborted attempt's own
+  observations (its bootstrap surface, login, initialise 200) are likewise
+  lane-record narrative, not captured files. Indirect consistency holds:
+  file 03 creates a fresh volume and records exactly one initialise; file 07
+  shows zero final residue; file 01 shows zero pre-attempt residue. The §5
+  narrative is plausible and internally consistent but not file-backed for the
+  intermediate window. Recorded as advisory; does not undermine the disclosure's
+  honesty (the receipt does not claim file-level capture for §5).
+
+== Q3: H02 linkage ==
+
+Register (UX-ACCEPTANCE-REGISTER-v1.json, read at HEAD; working tree clean):
+- Line 942: "id": "H02"
+- Line 951: "scenario": "Empty volume, denied permission, occupied port,
+  existing state, interrupted upgrade/rollback/uninstall."
+- Line 952: "oracle": "Actual qualified target and recovery/persistence, no
+  unintended user-data loss or unsupported platform claim."
+- Line 953: "status": "NOT_RUN"
+
+Receipt's characterization — quoted verbatim:
+- Line 3: "**Status: disposition only. This lane does NOT close H02.** No
+  acceptance-register file was edited; H02 stays as-is."
+- Line 76: "No product uninstaller command was run; whether a supported
+  uninstall path exists is out of this lane's scope and remains open for H02
+  disposition."
+- Line 80: "**No H02 closure.** This receipt is disposition input only; the
+  acceptance register was not edited and H02's status is unchanged."
+- Line 82: "No claim about live-server, systemd, or multi-host upgrade paths
+  (§6)."
+- Line 72: "No live server deployment, no systemd, no real host installation
+  was performed or implied."
+- Line 75: "A real deployment upgrade would additionally exercise
+  launcher/systemd/service-manager paths, which this lane did not touch."
+
+Checks:
+- No PASS_SCOPED claim for H02 anywhere in the receipt (grep: 0 matches); no
+  acceptance by inference; no register edit claimed or performed.
+- Register byte-unchanged between landing 2514237e and HEAD f184ca28
+  (git diff --stat empty) and working tree clean — "register untouched" holds.
+- Orchestrator disposition (CURRENT-STATUS line 2461): "H02 stays NOT_RUN…
+  recorded here as a disposition INPUT only. The 'supported uninstall path'
+  question is explicitly RETAINED OPEN… PASS_SCOPED at e17721d8 would overstate
+  a local-Docker stand-in for the native/launcher journey (H3)" — fully
+  consistent with the receipt's framing; the receipt does not preempt it.
+- No overstatement about the native/systemd path: §6 (lines 70–76) and §7
+  (lines 78–85) confine every claim to the local-Docker stand-in; the receipt
+  also disclaims current-HEAD source coverage (line 16 consequence, line 81).
+- The dispatch's H02-row wording (status NOT_RUN, uninstall path open, Docker
+  stand-in does not close the native journey) matches all three receipt
+  elements above.
