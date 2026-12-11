@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-11",
+  "phase": "CONTRACT_ONLY",
+  "baseline_commit": "b4a6e47093117ee72ce93d2128bea3bbbaaf4a37",
+  "inspection_method": "git show/git ls-tree at immutable committed baseline; no mutable BUILD inspection",
+  "candidate_review": "NOT_RUN_AWAIT_EXPLICIT_COMMITTED_CANDIDATE",
+  "test_execution": "NOT_RUN",
+  "test_collection": "NOT_RUN",
+  "baseline_blobs": {
+    "docs/web-control-centre/evidence/terminal-reconciliation-20261211/provider-completion-contract.md": "afdbbd967fe70129e8a7ecaa970ea4e1bd62b74b",
+    "src/nexus/management/accounts.py": "c7b4f1d6ac71e0b6382c3b9409014f6f3eeddd5f",
+    "nexus/management/accounts.py": "c7b4f1d6ac71e0b6382c3b9409014f6f3eeddd5f",
+    "src/nexus/management/configuration.py": "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560",
+    "src/nexus/management/provider_setup.py": "8af801166a7e3875771020bdba9907173aea0a8f",
+    "nexus/management/provider_setup.py": "8af801166a7e3875771020bdba9907173aea0a8f",
+    "src/nexus/management/server.py": "ed673912cded54b096db50c2ab804adc8864c45e",
+    "nexus/management/server.py": "ed673912cded54b096db50c2ab804adc8864c45e",
+    "src/nexus/providers/library.py": "ce7a3055c8302c8074c1465c1fcb9d53e04a3ae9",
+    "nexus/providers/library.py": "ce7a3055c8302c8074c1465c1fcb9d53e04a3ae9",
+    "src/nexus/providers/index.json": "45896a2852107d7b41984d6826e2282d8e4dfaf6",
+    "src/nexus/management/profile_library.py": "41871dccde313523f492e65dd1c64aa2dbf0cc9b",
+    "src/nexus/utilities/profile_inventory.py": "359ee8b7a85f16aae5625ae7270853970bbe0472",
+    "src/nexus/utilities/vpn_registry.py": "47f792c5726adabc155b19799327b4b15024bd8d",
+    "src/nexus/management/static/app.js": "18d99398096c3eceaa341682afb8be4c6249c63c",
+    "src/nexus/management/static/index.html": "18811bb9964c255ef088fc9e8a1630b872c29c45",
+    "tests/provider_setup_fixtures.py": "ecd1ed572a63dc54076d816a16b6f57d491afb3b",
+    "tests/test_provider_setup.py": "9965ceec8be580cf8e6e406f34aaf692692a3ddf",
+    "tests/test_provider_setup_http_integration.py": "1ab559aee8544579f5a29421641a04931e060535",
+    "scripts/safe_pytest.py": "dbce382ad769fb62eca143facdd841704f7a0452"
+  },
+  "carried_account_validation": {
+    "candidate_commit": "847f5232b02b5cd12e42c040d8e09962b394e89d",
+    "result": "174 passed / 5.24s / native exit 0 / guard []",
+    "fresh_completion_credit": false,
+    "dependency_diff_to_baseline_native_exit": 0,
+    "compared_paths": [
+      "src/nexus/management/accounts.py",
+      "nexus/management/accounts.py",
+      "src/nexus/management/configuration.py",
+      "src/nexus/runtime_config.py",
+      "src/nexus/utilities/credentials_store.py",
+      "src/nexus/utilities/secrets.py",
+      "scripts/safe_pytest.py",
+      "tests/test_management_accounts.py",
+      "tests/test_management_accounts_review.py"
+    ],
+    "receipt_blob_at_baseline": "bab6a3970ba7354e80dff5eea160704c30d8cc9e",
+    "result_blob_at_baseline": "8d1aa731b3d43eff8cc7e2290e940f29877c537b",
+    "scope_residuals": [
+      "endpoint-keyed bindings, not true provider account lookup",
+      "old strict AccountStore entry schema rejects new metadata; downgrade not qualified"
+    ]
+  },
+  "oracle_ids": [
+    "PDC-01", "PDC-02", "PDC-03", "PDC-04", "PDC-05", "PDC-06",
+    "PDC-07", "PDC-08", "PDC-09", "PDC-10", "PDC-11", "PDC-12"
+  ],
+  "all_oracle_execution": "NOT_RUN",
+  "ui_baseline_source_gap": "hardcoded nonpersistent simulation copy and phase labels; enabling/rendered acceptance separately gated",
+  "missing_runnable_work_classification": "concrete implementation gap, not authority HOLD",
+  "tests_against_inflight_files": false,
+  "source_edits_commits_push_real_state_network_or_deployment": false,
+  "new_product_obligations_closed": 0,
+  "custody": "LOCAL_ONLY immutable Git input; no fresh remote readback",
+  "cost_and_comparative_savings": "UNKNOWN"
+}

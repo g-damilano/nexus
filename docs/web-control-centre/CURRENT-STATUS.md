@@ -3735,6 +3735,24 @@ README-only discovery links, not application merges.
   Other enumerated source frontiers remain queued. No push, live operations,
   real credentials, deployment, workers or occupancy changes.
 
+## 2026-12-11: completion validator contract frozen; enabling gate retained
+
+- Independent PDC-01–12 contract frozen at `b4a6e470`; two receipt/manifest
+  files integrator-scanned with zero credential-pattern matches. Candidate
+  review/replay NOT_RUN, not a completion pass.
+- BUILD received raw-versus-canonical identity, whole-collection mapping,
+  post-wait authority/proof, original staged CAS, one-write cancellation and
+  uncertain-commit/draft-independent reconciliation requirements.
+- Concrete presentation gap: existing setup_simulated copy says no durable
+  account, new unknown phase is not truthful saved-state presentation, and
+  index copy says persistent accounts unconnected. No UI source authority
+  expansion in this backend unit. Do not enable durable mode through misleading
+  consumer or reuse simulated completion as durable success.
+- BUILD must explicitly report backend test/injection versus actual UI-enabling
+  ceiling; no new phase or callback may manufacture a delivered user journey.
+  Validator gated until exact candidate; one BUILD active. No filler teams,
+  tests, publication or acceptance inferred from this contract checkpoint.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
