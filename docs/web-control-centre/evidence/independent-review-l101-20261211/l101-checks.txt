@@ -1,0 +1,150 @@
+L101 (VALIDATE) — independent soundness check of the L85 audit receipt (18b7d2da)
+Reviewer: single-agent. Read-only git/file audit; no tests, no docker, no commits/pushes.
+Date: 2026-12-11. Pins pinned at start of review: HEAD 72109a9e (as dispatched); HEAD moved
+concurrently during review to 1a377907 (L100 fold + L104 dispatch) — all custody checks below
+re-run at the later pin and hold identically.
+
+A. COMMIT / ANCESTRY VALIDITY (git cat-file -t, merge-base --is-ancestor)
+  18b7d2da  commit  — L85 receipt landing; ancestor of HEAD (exit 0)
+  fd7838eb  commit  — L45c receipt landing; ancestor of HEAD (exit 0)
+  6d88b0b9  commit  — valid object (L85 audit §A first-check HEAD; = L81 landing per CURRENT-STATUS)
+  bc1d5c9a  commit  — valid object (L85 audit §A re-check HEAD)
+  c81249e9  commit  — valid object (test commit named in L85 §0 and L87 fold)
+  f5ddc4f784544bcc1c8a5b7d12d97abb83ac98b2  commit — dispatch pin; ancestor of fd7838eb (exit 0)
+  3922ed754993b39695fe896718d60801af8dd759  commit — lane HEAD at first observation (baseline.json)
+
+B. BLOB VALIDITY + PATH RESOLUTION
+  18d99398096c3eceaa341682afb8be4c6249c63c  blob  = git rev-parse fd7838eb:src/nexus/management/static/app.js  EXACT
+  3d53a3a0630b31ee8adf11a8c236267f16034ce4  blob  = git rev-parse f5ddc4f7:.../index.html  EXACT (dispatch-pin served blob)
+  45dbe51142714ef4c7c2c0f95f02b9c3e2343326  blob  = git rev-parse 3922ed75:.../index.html  EXACT (lane-HEAD blob)
+  Note: fd7838eb:.../index.html = 18811bb9... (blob exists) — changed by 838163b8 (favicon, L57)
+  AFTER the baseline write; baseline.json scoped its claims to dispatch pin and lane HEAD at
+  observation, so no inconsistency. L85 does not cite the fd7838eb index blob anywhere.
+
+C. CUSTODY — L45c artifacts (receipt + 13 evidence files) and L85 artifacts (receipt + audit log)
+  git log --oneline -- <L85 receipt path> <L85 evidence dir>            -> exactly one commit: 18b7d2da
+  git log --oneline -- <L45c receipt>                                    -> exactly one commit: fd7838eb
+  git log --oneline -- <L45c evidence dir>                              -> exactly one commit: fd7838eb
+  git diff --stat fd7838eb..HEAD -- <L45c receipt> <L45c evidence dir>  -> EMPTY (exit 0) at HEAD 1a377907
+  git diff --stat 18b7d2da..HEAD -- <L85 receipt> <L85 evidence dir>    -> EMPTY (exit 0) at HEAD 1a377907
+  ls-tree -r HEAD blob IDs for all 14 L45c artifacts == audit-log-l85.txt §A list, ALL 14 EXACT:
+    baseline.json            1c3f3bedaf97d5af08dc8836277f04f3f1f248d3
+    u01-empty-inventory.json 36c7501a51e422d1c46bdab6aaf8b2ac1ec7af68
+    u01-results.json         23794b96a8dbcf8d1c57c513747b4d21c57905bb
+    u02-results.json         61157e4f4c669da9fcdbbfedce199358ba464455
+    u03-results.json         c723ccf04abaca9be33676bbc8ebe42c7a766648
+    u04-results.json         d04e02d9f3b7d0219e55e5a6f9ec73b26e429fd2
+    u05-results.json         5bcb9c10eeee4f9f1c7d156f44dfee13760599d2
+    u06-results.json         a075ad8a262c8fe15d8bd4aacb8d3885a461ae72
+    u07-results.json         d8e253fa71930f4323acb6a633ac1702603cf792
+    u08-1440-results.png     426616a4ba638c62de33ee7ad9cc8dbcee8a86aa
+    u08-1440.png             81858138853a06028b53296e7ff6ae303dbf24fe
+    u08-320.png              facd8b9594dcf4019404db0e20e094ad48c62c2b
+    u08-results.json         444aad4a9837f88b55bda859bfe613329d02ef78
+    receipt .md              7eb9d0e34524c657064c7fef7db88dd552aa5d5a
+  L85 receipt blob at HEAD: 9f4d0ab69ad0dfc8a42b6afceb6eb04be7ddbd9a (not listed in audit-log §A;
+  §A covers the 14 L45c artifacts only — no gap).
+  Working tree clean for all reviewed paths (git status: only untracked L99/L102 lane dirs, untouched).
+
+D. DIGEST RECONSTRUCTION (local, read-only; fixture shape from tests/test_managed_service_control.py:55)
+  79-B content "client\ndev tun\nproto udp\nremote synthetic.invalid 1194\n<ca>\nSYNTHETIC CA\n</ca>\n"
+    -> sha256 9b9ff09cf0f6105c7bfb09b69b29c26cfc18d3730b8f301f7a88393219931d92 (64 chars)
+    == u05-results.json:32-33, u06-results.json:17-18, u08-results.json:57 and :92  EXACT
+  94-B variant (+ "auth-user-pass\n")
+    -> sha256 f84e7a0e34de62c540b84acfa48944923566e165d4082b853aecd58e33a936a9 (64 chars)
+    == u02-results.json:42 (u02b)  EXACT
+  u02-results.json:41 (u02a) and u03-results.json:18 (u03a) recorded strings: 62 chars (measured),
+  "f0" dropped after "9b9ff09c"; both sides of each match:true pair identical -> internally
+  self-consistent, externally wrong. F-2 CONFIRMED exactly as L85 recorded it.
+
+E. F-ADVISORY FILE-LEVEL VERIFICATION (line citations re-checked at HEAD)
+  F-1: u04-results.json contains ZERO hex/digest strings (regex scan: 0 hits >=32 hex chars);
+       container_readback entries carry size/mode/existence only (lines 24, 39, 51). Receipt §4 U04
+       line 50 claims "sha readback 9b9ff09c…1d92". CONFIRMED (evidence-chain gap; value plausible
+       per §D).
+  F-3: (1) u02-results.json:23 resource-timing limitation — present, absent from §6 (15 items
+       re-read; no resource-timing entry). (2) u08-results.json:16 first-pass name-audit artifact —
+       present, absent from §6 (item 10 is the different stale-read anomaly). (3) u05-results.json:40
+       polling early break — present, absent from §6 (item 8 covers click non-firings only).
+       (4) u07-results.json:54 history-open focus observation — present, absent from §6. ALL FOUR
+       CONFIRMED omitted.
+  F-4: u07:54 "recorded as observation, no assertion" vs §6 item 14 admitting U08 BODY-focus
+       "recorded as-is". Asymmetry real. CONFIRMED (advisory, borderline disclosed by L85).
+  F-5: receipt line 50 present-tense "synthetic-f/g/h/i NOT created"; synthetic-g created 06:14:53Z
+       by U05 Attempt 6 (receipt line 51; final state line 56 lists synthetic-g). Window-true.
+       CONFIRMED (wording advisory).
+  F-6: receipt §8 header "checked ~08:45Z" (line 84) vs quoted docker ps "Up 8 hours" (line 87);
+       startedAt 01:22:48Z (baseline.json:58) -> elapsed at 08:45Z ≈ 7h22m. Under docker's
+       truncating duration display the quote implies a check at/after ~09:22Z. CONFIRMED as an
+       internal inconsistency (immaterial to dispositions). Caveat: docker display semantics are
+       not independently re-derivable here; L85's own §D "Up 9 hours" at ~10:07Z (elapsed 8h44m)
+       is likewise only consistent with a slightly later read or non-truncating semantics — the
+       class of note stands either way.
+  F-7: u01-results.json:4 window ends 04:31Z (bounded by probe-dir mtime 04:31:08Z);
+       u02-results.json:4 window starts 04:25Z with first container anchor 04:31:08Z -> ~6-min
+       overlap, U02 start unanchored. Both marked approximate. CONFIRMED.
+
+F. L85 AUDIT-INTERNAL CONSISTENCY SPOT-CHECKS
+  - §A/§B line counts: receipt 97, baseline 92, u01-results 48, u01-empty 38, u02 53, u03 33,
+    u04 58, u05 45, u06 32, u07 57, u08 106 — ALL EXACT at HEAD (Get-Content counts).
+  - §C digest claims — independently reproduced (§D above). EXACT.
+  - §F progression 0->2->3->5->6->7->8->9 — matches u01-empty:7 (0), u02:46 (2), u03:25 (3),
+    u05:13 (5), u05:27 (6), u06:12 (7), u08:56 (8), u08:91 (9). EXACT.
+  - u05 refresh accounting 3+1+1+5+1=11 / 5 attempts — u05-results.json:9. EXACT.
+  - §D container observations (mtimes, permissions, state-dir sizes) are lane-executed records;
+    NOT independently re-runnable in this review (no docker, read-only boundary). Accepted as
+    recorded; internally consistent with baseline.json and the result files.
+
+G. CREDENTIAL-SHAPE SCAN (L101's own; independent of L85 §E)
+  Patterns: bearer/basic header shapes, eyJ JWT prefixes, password/secret/token/api-key/cookie
+  assignments, PRIVATE KEY blocks, hex runs >=32, base64-like runs >=40.
+  - independent-review-l85-receipt-20261211.md (227 lines): 0 hex/b64 run hits; keyword mentions
+    all prose (e.g. "<REDACTED>", "18-char password", credential-hygiene discussion). CLEAN.
+  - audit-log-l85.txt (120 lines): 18 run hits — 16x 40-hex git blob IDs (§A list), 2x 64-hex
+    sha256 digests (§C), 1x 62-hex (the F-2 example quoted), 1x 53-char non-hex run = the prose
+    pattern enumeration "password/passwd/passcode/secret/api-key/token" on line 89 (false positive
+    of the b64-like pattern; slashes are in the character class). NO credential literals. CLEAN.
+  - L45c evidence (10 JSON): 0 credential-pattern hits; hex runs are blob IDs (40), sha256 digests
+    (64), and — see finding N2 — one 61-char string in baseline.json:27. PNGs: byte sizes
+    23499 / 50295 / 50280 == u08-results.json:58 and :93. CLEAN (no credential content).
+  Classification of known false-positive classes: digests (content hashes of public synthetic
+  profiles / repo blobs), git blob IDs, prose pattern enumerations. No session, CSRF, token,
+  password or cookie value appears in any reviewed artifact.
+
+H. FINDINGS AGAINST THE L85 AUDIT (advisory; neither affects any L85 verdict's substance)
+  N1 (missed receipt inconsistency, minor): L45c receipt §4 line 47 (U01 row) quotes the inventory
+     summary "7 existing profiles inspected · 0 blocked or missing · 1 account setup required …
+     at that time" — but u01-results.json:9 and u01-empty-inventory.json:7 record "0 existing
+     profiles … 0 account setup required" at U01 time (window 02:26–04:31Z; profiles dir empty at
+     baseline). "7 existing / 1 account setup" first appears at U06 (~06:49Z). The quote is
+     misattributed (transcription of a later summary into the U01 row). L85's Q1 table notes the
+     u01 files carry the 0-profile line but does not reconcile the receipt's "7 existing" quote;
+     Q1's "every §4 disposition is backed by its result file except U04's sha readback" is
+     therefore incomplete by one item. Disposition impact: none (U01 Partial/NOT_RUN unaffected;
+     the empty-inventory artifact is correctly carried). Same cosmetic class as F-2.
+  N2 (missed digest-length defect, cosmetic): baseline.json:27 records the app.js working-tree
+     hash as "sha256 36D077EF…31585" — measured 61 chars, invalid SHA-256 length (same class as
+     F-2). L85 §E classifies all baseline provenance hashes as sha256 digests without a length
+     check. Note baseline.json:34's served_working_tree_bytes hash IS a valid 64 chars, and the
+     blob-identity claims (18d99398 == served == dispatch == lane HEAD) are git-blob comparisons
+     unaffected by the typo. The "served file byte-identical" claim cannot be re-verified from the
+     recorded 61-char value alone. No hygiene impact (content hash of a public asset).
+  Neither N1 nor N2 falsifies any L85 verdict (Q1/Q2/Q4/Q5 SOUND, Q3 PARTIAL stand); both are
+  additions to the F-list for the orchestrator's evidence-quality row.
+
+I. FOLD FIDELITY (CURRENT-STATUS.md lines 2608-2633, "L85 landed at 18b7d2da")
+  - Verdict mapping Q1/Q2/Q4/Q5 SOUND + Q3 PARTIAL: matches receipt §8 exactly.
+  - "All §4 dispositions backed … except U04's sha readback": matches receipt §8 item 1 (and
+    inherits N1's incompleteness — see H).
+  - F-2 detail (62-char, u02/u03 line cites, true 64-char, u02b match, cosmetic): matches receipt
+    §5/F-2 exactly, including the truncated digest form "9b9ff09cf0f6105c7b…1d92".
+  - F-1, F-3/F-4 (merged), F-5, F-6, F-7 summaries: all faithful condensations; no drift, no
+    overstatement, no severity inflation. "Disposition effect: none on L03/H17" matches receipt
+    §9. Fold-only rule respected: git log over the L85 receipt + evidence paths shows exactly one
+    commit (18b7d2da); no post-landing edits; CURRENT-STATUS edits are additive fold entries.
+
+J. BOUNDARY LOG (this review)
+  Writes: docs/web-control-centre/independent-review-l101-receipt-20261211.md and this evidence
+  file only. No source/test/doc edits; no CURRENT-STATUS/ledger/register edits; no L94/L97/L98/
+  L99/L100/L102 artifacts created or touched; no worktrees; no test runs; no docker; no git
+  commits or pushes (orchestrator is sole committer); no credential literals written.
