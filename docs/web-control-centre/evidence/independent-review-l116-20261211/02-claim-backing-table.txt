@@ -1,0 +1,122 @@
+=== L116 independent review — Q1 claim-backing table (L65 receipt, all substantive claims) ===
+
+Legend: BACKED = verified against cited evidence or independently re-derived (read-only git /
+file audit). BACKED* = backed by committed evidence but the underlying capture is a narrative
+transcription without preserved raw output (L89-A4 class). ADVISORY = non-load-bearing defect.
+
+Scope/context claims
+- S1 "closes the smallest named build-side gap — h14 receipt scope item 5 (build
+  qualification NOT_RUN)": BACKED. h14-image-qualification-l47-receipt-20261211.md line 47
+  carries item 5 = NOT_RUN ("no rebuild; existing qualified image only"); lines 65/73 restate.
+- S2 "L59 memo: rebuild-and-compare slice is the smallest candidate": BACKED.
+  nd-compliance-reconciliation-l59-20261211.md line 54 carries that phrase verbatim.
+- S3 "local build observation only; not H14 closure": BACKED (see Q3 evidence).
+
+Pin + worktree isolation
+- P1 HEAD pin at lane start 14792366... = evidence 01 line 3: BACKED (commit valid; blob hashes
+  at that pin re-derived EXACT — evidence 01 of this review).
+- P2 Main tree dirty (6 files) and HEAD advanced to 2b687921 during lane: BACKED* (narrative
+  record in ev 01/06; 2b687921 is a real concurrent-orchestrator fold commit; dirty-file count
+  not re-derivable retroactively — direction consistent).
+- P3 Two detached worktrees A/B at the pin; blob hashes identical across A/B/HEAD: BACKED*
+  (ev 01 lines 10-16 narrative; the blob values themselves are EXACTLY re-derivable at the pin
+  — re-derived here; the worktree-side equality claim is not retroactively re-runnable, but the
+  recorded values match git's own objects).
+- P4 Dockerfile/dockerignore hashes match L60 receipt (unchanged since e17721d8): BACKED
+  (re-derived: identical at e17721d8 and 14792366; L60 ev 02 lines 170-171 match).
+- P5 Pre-existing worktrees/images untouched: BACKED* (ev 01/06 narrative; live worktree list
+  now shows no nexus-l65 entries; downstream lanes corroborate protected-image continuity).
+
+Build recipe
+- R1 Recipe identical to L60 (docker build -f docker/management.Dockerfile -t ...; no args, no
+  secrets): BACKED. L60 ev 02 line 5 carries the same command; L65 logs 02/03 capture notes
+  record "No build args"; build logs show no secret-shaped output.
+- R2 Docker client/server 29.10.1 (Windows, Docker Desktop): BACKED* (ev 01 line 5 narrative;
+  consistent with L73/L86 records of the same host toolchain).
+- R3 Logs captured via cmd redirection to avoid the PowerShell stderr artifact L60 documented:
+  BACKED* (capture notes in logs 02/03; the underlying shell-capture method is not
+  independently re-runnable — narrative class).
+- R4 Both builds exit 0: BACKED* (capture lines at log tails; the exit codes themselves are not
+  in the preserved stream — narrative class, internally consistent).
+
+Reproducibility verdict table (receipt lines 37-46)
+- V1 Base image python:3.12.10-slim-bookworm@sha256:fd95fa22...1588db same both: BACKED
+  (logs 02/03 lines 15-17 identical; ev 05 line 18 full digest).
+- V2 Platform manifest 15b4c824... identical: BACKED (log 02 lines 113-114; log 03 line 46 —
+  both PRESERVED RAW in committed logs).
+- V3 Config 29c42e9d... identical: BACKED (log 02 lines 115-116; log 03 line 47 — raw).
+- V4 Attestation manifests differ (2d483059... vs fbfee5fd...): BACKED (log 02 line 117-118;
+  log 03 line 48-49 — raw).
+- V5 Manifest lists (= image ids) differ (64e70d7b... vs 86558a9b...): BACKED (log 02 lines
+  119-120; log 03 line 50-51 — raw).
+- V6 RootFS 10 layers, first ace34d1d... last 5f70bf18..., identical: BACKED* (docker inspect
+  transcription in ev 04 lines 26/33-35; raw inspect output NOT preserved; corroborated
+  downstream — L73/L94 record L65's first/last layers as exactly ace34d1d784c.../5f70bf18a086...).
+- V7 Config fields (USER 10001:10001, entrypoint, CMD --container-gateway) identical: BACKED*
+  (inspect transcription ev 04 line 27/ev 05 line 38; raw not preserved; the same field set is
+  attested in L60's own inspect records for the recipe).
+- V8 Config Created 2026-12-11T05:25:58.998... identical ("reused via cache"): BACKED*
+  (inspect transcription only; NOTE: for r2 this is a cache-reuse consequence, correctly
+  explained in ev 04 line 28 — not an independent recomputation observation).
+- V9 Local build records differ (Refs y3asz9e0... vs wvyjxq9e...): BACKED* (inspect
+  Identity.Build transcription; distinct-invocation conclusion follows from the two distinct
+  build windows and fully-cached r2 — internally consistent).
+
+Verdict statements
+- D1 "Platform content reproducibility: PASS (observed)" via config match + identical layer
+  lists: BACKED, with the receipt's OWN cache caveat (verdict 3) doing the load-bearing
+  honesty work — the PASS is at the cache-stability level (two invocations, one fully cached),
+  not independent-recomputation level. The receipt states this explicitly (lines 58-65; ev 04
+  observations 1+3). Not an overclaim as written.
+- D2 "Manifest-list NOT observed; only differing exported element is the attestation;
+  BuildKit-provenance explanation INFERRED (not field-verified); raw attestation not
+  retrievable (local-only tags refused)": BACKED. The "only differing element" follows from
+  V2-V5 (platform manifest identical, attestation differs, list differs); the inference is
+  explicitly labeled as not field-verified; the refusal limitation is recorded in ev 04 lines
+  48-50.
+- D3 Cache disclosure (r2 fully cached, all six steps; r1 cached steps 5-6 from L60; wheel
+  e6c44e2e... size 318786 differs from L60's 1327341f... because source changed): BACKED.
+  Log 03 shows all six steps CACHED; log 02 shows steps 5-6 CACHED, 7-10 fresh; wheel line 93
+  matches exactly; L60 receipt line 29 carries 1327341f...; src/nexus diff between pins
+  re-derived (evidence 01 of this review). ADVISORY (minor wording): "both L65 builds agree
+  with each other" on the wheel is trivially true because r2 cached r1's wheel layer — the
+  receipt's own cache disclosure covers it; no independent r2 wheel observation exists.
+- D4 "--no-cache recomputation NOT run; byte-level determinism NOT established": BACKED and
+  honest (receipt line 64-65; NOT_RUN list line 111). Later lanes answered this gap (L68
+  invalidated, L73 valid recomputation: NOT digest-stable) WITHOUT contradicting L65 — L65
+  never claimed recomputation stability.
+
+Provenance binding (receipt lines 67-81)
+- B1 Binding table values: all traceable to ev 05 and ev 01; blob hashes re-derived EXACT at
+  the pin (evidence 01 of this review). BACKED.
+- B2 "Binding is to the local daemon's records; nothing pushed; no externally verifiable
+  attestation": BACKED (no registry activity anywhere in the evidence; consistent with the
+  local-only inspect refusals in ev 04).
+
+Cleanup (receipt lines 83-92)
+- C1 Worktrees removed, absent, no nexus-l65 entries: BACKED (ev 06 §1; live worktree list at
+  review time shows no nexus-l65 entries — re-checked read-only here).
+- C2 Tags removed; l60-v2/development unchanged; zero l65 matches; no dangling; no prune:
+  BACKED* (ev 06 §2 narrative; docker not allowed in this lane; downstream lanes L73/L86/L94
+  record the same protected images intact at later pins — corroboration, not re-verification).
+- C3 No containers/volumes/networks created: BACKED* (ev 06 §3 narrative; consistent with
+  build-only dispatch).
+- C4 Preview continuity (4e3fe5827e9c, development image, 127.0.0.1:8765->8766, /health 200 at
+  07:04:24+01:00): BACKED* (ev 06 §4 narrative; preview ID and image match L47/L111 records;
+  L94's later live readback corroborates continuity).
+
+Credential-scan claim (receipt lines 117-122)
+- H1 "no credential literals": BACKED — reproduced by this review's independent scan
+  (evidence 04 of this review): zero credential-shaped literals in receipt + all 6 evidence
+  files.
+- H2 "53 long alphanumeric runs = 52 hex digests + 1 pip ephemeral wheel-cache path":
+  ADVISORY (record accuracy). This review's independent scan over the 6 evidence files finds
+  68 runs under [A-Za-z0-9+/]{40,}: 67 hex digest runs + 1 non-hex run which IS the pip
+  ephemeral wheel-cache path tail (02-build-log-r1.txt line 94, "…/wheels/…/61a4ca28…" segment;
+  16 distinct hex values, repeated occurrences). The CONCLUSION (no literals; sole non-hex =
+  pip cache path) reproduces exactly; the run COUNT does not reproduce (53 vs 68) under any
+  regex variant tried (alnum-only vs including +/ — hex runs match either way). Same class as
+  L89-A6 / L113-A-1: scan meta-record not exactly reproducible against committed content;
+  verdict unaffected. Fold-only.
+- H3 "No bootstrap tokens printed/persisted/referenced (evidence 06 §5)": BACKED* (ev 06 §5
+  narrative; independently consistent — no token-shaped strings anywhere in the evidence).

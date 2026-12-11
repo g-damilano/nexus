@@ -1,0 +1,63 @@
+=== L116 independent review — Q2/Q3: H14-chain coherence + no-closure framing ===
+
+Q2 — chain coherence (read-only; CURRENT-STATUS.md + sibling receipts)
+
+Chain state at review HEAD (9509d3a1): L47 (original qualification, 4fa73187, reviewed SOUND by
+L111 at cbf3327a) → L65 (reproducibility, 5cea65a2, THIS review) → L68 (nocache attempt,
+invalidated) → L73 (nocache cause, e582fcb7, reviewed by L89 SOUND-for-reframe with A5 version
+caveat; L113 re-review in flight, untracked at review time) → L86 (epoch lever, 1e29bba5,
+STILL-DIVERGENT) → L94 (review of L86: SOUND-for-reframe, C1/C2). H14 = OPEN at every fold
+through HEAD.
+
+Consistency checks performed:
+1. CURRENT-STATUS L65 landing entry (lines 2093-2116): transcribes the receipt item-for-item —
+   platform 15b4c824/config 29c42e9d/10 layers PASS observed; manifest-list differs via
+   attestation only; r2 cache caveat; --no-cache NOT_RUN → dispatched as L68; provenance bound;
+   cleanup verified; "no H14 closure — register untouched". Faithful transcription; no drift.
+2. CURRENT-STATUS L73 disposition (lines 2527-2535): "the platform-level PASS (L65,
+   manifest+config identical across two worktree builds at 14792366) stands"; fresh-rebuild
+   question recorded NEGATIVE for this toolchain; H14 stays OPEN with four named remainders,
+   including "middle-layer cross-build comparison (L65/L68 images gone — retroactively
+   impossible, recorded as permanent gap)". L65's own cleanup record (ev 06: both tags removed)
+   is exactly why that comparison is impossible — coherent, not contradicted.
+3. L73's NOT-digest-stable finding does NOT retroactively contradict L65: L65 explicitly
+   withheld recomputation determinism ("--no-cache ... not established here"; NOT_RUN list).
+   L65's PASS is a cache-stability observation, disclosed as such in verdict 3 and ev 04
+   observation 3 ("two build invocations ... resolve to the same platform content, and the
+   cache keying is content-stable"). The orchestrator's disposition preserves exactly this
+   scope. No contradiction.
+4. Config-identity nuance: L73 later attributes cross-build divergence partly to per-build
+   config Created timestamps. L65's identical Created is a cache-reuse consequence (r2 reused
+   r1's config object — ev 04 line 28 says so explicitly), so L65 never claimed independent
+   config-recomputation identity. Coherent.
+5. L86 (1e29bba5): its disclosures reference the same protected image/preview continuity and
+   record the L65/L68 middle-layer gap; nothing in L86 or L94 (C1/C2 concern L86's own
+   artifact-shape and isolation wording) alters any L65 claim.
+6. L111 (review of L47): L47's item 5 (build-side qualification NOT_RUN) is the exact gap L65
+   addresses; L111's SOUND verdict on L47 does not conflict with L65's narrower build-side
+   observation (L65 explicitly declines to qualify the c5796335857b chain — receipt lines
+   96-100).
+7. Wheel-differs-from-L60 explanation: independently supported (pyproject blob identical at
+   both pins; src/nexus changed between them — 3 files, 270 insertions re-derived; L60 wheel
+   1327341f... per L60 receipt line 29; L65 wheel e6c44e2e... per log 02 line 93).
+
+Verdict: SOUND. L65's record coheres with every H14-chain entry; no later work contradicts any
+claim; the receipt claims nothing that downstream dispositions reverse. H14 remains OPEN.
+
+Q3 — no-closure framing
+
+- Receipt line 5-8: scope framed as "closes the smallest named build-side gap" of L47 item 5
+  while immediately stating "This is a local build observation only; it is not H14 closure".
+- Receipt lines 94-107 (Non-claims): explicit "No H14 closure"; qualified image not rebuilt or
+  re-bound; register/status/ledger/src/nexus/tests untouched; host approximation disclosed; no
+  registry publication.
+- Receipt lines 109-115 (NOT_RUN list): five honest gaps, including recomputation determinism
+  and cross-host reproducibility.
+- Landing commit subject carries "no H14 closure".
+- No acceptance-by-inference language anywhere in the receipt or its six evidence files
+  (checked line-by-line during the claim audit; ev 04 line 62-65 and ev 06 §5 are
+  scope-hedged).
+- Register: last touching commit b6b18a92 (L11) pre-dates L65's landing — the receipt's
+  "register untouched" claim is consistent with git history (evidence 01 of this review).
+
+Verdict: SOUND. No closure, no register change, no acceptance-by-inference anywhere.

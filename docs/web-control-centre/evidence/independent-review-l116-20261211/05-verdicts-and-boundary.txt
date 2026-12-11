@@ -1,0 +1,43 @@
+=== L116 independent review — verdicts + write boundary ===
+
+Per-question verdicts:
+  Q1 Claim backing:            SOUND (all substantive claims traced; 3 advisories, none
+                               load-bearing — see 02-claim-backing-table.txt: H2 scan-count
+                               non-reproduction, A-2-class narrative transcriptions for
+                               inspect-derived fields V6-V9, minor "both builds agree" wheel
+                               wording under the cache-reuse disclosure).
+  Q2 H14-chain coherence:      SOUND (7 consistency checks; no contradiction by L73/L86/L94/
+                               L111; orchestrator dispositions preserve L65's PASS exactly as
+                               scoped; H14 OPEN at every fold — see 03).
+  Q3 No-closure framing:       SOUND (explicit no-closure; register untouched confirmed via git
+                               history; no acceptance-by-inference language — see 03).
+  Q4 Hygiene + custody:        SOUND (zero credential literals — reproduced; byte-identity
+                               5cea65a2 → HEAD confirmed at BOTH review checkpoints; landing
+                               commit contains exactly the 7 L65 files; 1 fold-only advisory on
+                               the scan-record count — see 04).
+
+Advisory summary (all fold-only, none verdict-bearing, all to the orchestrator):
+  A-1: Receipt scan record's run count (53 = 52+1) does not reproduce against committed content
+       (68 under this reviewer's regex); classification and "no literals" conclusion reproduce.
+  A-2: Inspect-derived fields (RootFS layer list, config fields/Created, build-record Refs) are
+       narrative transcriptions without preserved raw docker-inspect output (L89-A4 class);
+       load-bearing digests ARE preserved raw in build logs 02/03 (#11 export lines), and the
+       first/last layers are independently corroborated by L73/L94/L113 transcriptions.
+  A-3: "Both L65 builds agree with each other" (wheel) is cache-reuse identity, not an
+       independent r2 observation — the receipt's own cache disclosure covers this; wording only.
+
+Method limits (non-claims):
+  - Single-reviewer audit by one agent; NOT an independent-agent review.
+  - No docker in this lane: image/container cleanup claims checked for internal consistency and
+    downstream corroboration only, not re-verified live.
+  - No register change; no CURRENT-STATUS/ledger edit; no closure or acceptance claim.
+  - HEAD advanced during the review window (96961442 → 9509d3a1); all custody checks re-run at
+    the later pin.
+  - Findings are ADVISORY to the orchestrator; the orchestrator is the sole committer.
+
+Write boundary (exactly two paths created, nothing else touched):
+  1. docs/web-control-centre/independent-review-l116-receipt-20261211.md
+  2. docs/web-control-centre/evidence/independent-review-l116-20261211/ (files 01-05)
+No commits, no pushes. No source/test/doc edits. No L113/L117/L118/L119 artifacts created or
+touched (L113's untracked receipt+evidence dir pre-existed at review time and was left alone).
+No worktrees, no test runs, no docker. Pre-existing parallel-lane untracked artifacts untouched.

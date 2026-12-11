@@ -1,0 +1,54 @@
+=== L116 independent review — pins, ancestry, custody (2026-12-11) ===
+
+Review subject: docs/web-control-centre/image-reproducibility-l65-receipt-20261211.md
++ docs/web-control-centre/evidence/image-reproducibility-l65-20261211/ (6 files, 01-06).
+Branch: feature/web-control-centre-v01. Reviewer: L116 (VALIDATE), single-reviewer audit.
+
+Pins (git log -1 / git rev-parse):
+- Review opened at HEAD = 96961442437ac36ffc73e023b51622e560a3a3ec ("docs(L115): review of
+  L75 topology-oracle receipt ...").
+- HEAD advanced during the review window to 9509d3a166149fa6b28782aa042cda49833a7fed
+  (parallel lanes landing). All custody checks were run at BOTH checkpoints.
+- L65 landing commit = 5cea65a2 (subject carries "no H14 closure"). Verified ancestor of both
+  review pins. CURRENT-STATUS line 2093 records the same landing ("L65 landed at 5cea65a2").
+
+L65 build-pin verification (independent re-derivation, read-only git):
+- 147923668f9ca32c94112780d7dec3f6349b0c1b IS a valid commit ("feat(status): ND-08
+  login-free /status route ...").
+- Blob hashes at that pin, re-derived via git rev-parse <pin>:<path>:
+    docker/management.Dockerfile                bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd  (receipt/ev01: MATCH)
+    docker/management.Dockerfile.dockerignore   d6abeeb35e61263c440d3d069a00f4d49e17c412  (MATCH)
+    pyproject.toml                              ebf7829ab9023eba257754ed3af471801482f5b2  (MATCH)
+- Dockerfile identical at e17721d8 (L60 pin): rev-parse e17721d8:docker/management.Dockerfile
+  = bc0596c6... — receipt's "unchanged since e17721d8" claim CONFIRMED.
+- L60 receipt cross-links verified in the cited evidence file:
+  upgrade-rollback-h02-l60-20261211/02-build-v2.txt lines 170-172 carry exactly the three blob
+  hashes above (receipt cites "L60 file 02 line 170/171" — line numbers exact).
+- pyproject.toml blob IDENTICAL at both pins (ebf7829a... at e17721d8 and 14792366) while
+  src/nexus changed between them (git diff --stat e17721d8..14792366 -- src/nexus:
+  3 files changed, 270 insertions, 1 deletion — the ND-08 status-route work). This supports
+  the receipt's wheel-differs-from-L60 explanation (wheel packages src/nexus; pyproject alone
+  unchanged).
+- "HEAD advanced to 2b687921 during the lane": 2b687921 is a real commit ("docs(status): fold
+  L60 2514237e + L61 14792366 + L62 d1fa5461 landings; ... dispatch L65/L66/L67") — its subject
+  is consistent with a concurrent orchestrator fold while L65 was in flight.
+
+Byte-identity from landing to HEAD (both checkpoints):
+- git diff --stat 5cea65a2..HEAD restricted to the receipt path + evidence dir = EMPTY at
+  96961442 AND at 9509d3a1. Custody INTACT — no commit after 5cea65a2 touched any L65 path.
+- git log --oneline -- <receipt path> and -- <evidence dir> each list exactly ONE commit
+  (5cea65a2). The landing commit's own file list is exactly the receipt + 6 evidence files
+  (7 files, all docs) — no foreign files in the landing.
+
+Register untouched cross-check: last commit touching
+docs/web-control-centre/design-system/UX-ACCEPTANCE-REGISTER-v1.json is b6b18a92 (L11,
+pre-dating L65's landing) — consistent with the receipt's "register not modified by this lane"
+claim (register-level verification of L65 window not independently re-run here; L111 verified
+D02 hold at a later pin).
+
+Worktree live-state check (read-only, no docker in this lane): git worktree list at review time
+contains NO nexus-l65 entries (main + baseline-l41/campaign/fullsuite-l44/fullsuite only) —
+consistent with the receipt/evidence-06 cleanup claim. Docker image/container cleanup claims are
+NOT independently re-verified (no docker allowed in this lane); they are internally consistent
+across ev 01/06 and corroborated by downstream lanes (L73/L86/L94 recorded protected images
+l60-v2 19d54e1969b1 / development c5796335857b intact and l65 tags absent from their inventories).
