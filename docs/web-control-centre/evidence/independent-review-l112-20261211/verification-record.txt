@@ -1,0 +1,140 @@
+# Independent review L112 — verification record (2026-12-11)
+# Lane L112 (VALIDATE), read-only audit of the L62 ND-03 installer-transaction receipt.
+# All outputs below were produced read-only (git query + file hash/scan). No tests run,
+# no docker, no network, no writes outside the two L112 boundary paths.
+
+## HEAD pins during the audit (orchestrator committed concurrently)
+- First pin: c012942bf6d1d8ccf3cefade2ea60ca69e96e844 (docs(status): fold L106 ...)
+- Mid pin:   97baf0b7d14f43786573200afbf7545a873f3fb6 (docs(L107): ...)
+- Final pin: c5b6511897f69e46198364ab68121a93951e6377
+- L62 receipt landing commit: d1fa5461 (feat(lifecycle): ND-03 installer-transaction
+  producer ...; 71 new tests passed, integrator-replayed). Only commit touching the
+  receipt path and the evidence dir (git log --oneline -- <both paths>).
+- Landing commit file set (git show --stat d1fa5461): receipt (118 lines), 4 evidence
+  files, scripts/management_deployment_transaction.py, tests/test_management_deployment_transaction.py.
+  7 files, all additions. No register/CURRENT-STATUS/other-lane files touched.
+
+## Byte-identity landing -> HEAD (receipt + evidence dir)
+- git diff --stat d1fa5461..HEAD -- docs/web-control-centre/nd03-installer-transaction-l62-receipt-20261211.md
+  docs/web-control-centre/evidence/nd03-installer-transaction-l62-20261211/
+  -> EMPTY (re-verified at final HEAD c5b65118). Byte-identical since landing.
+- Blob ids at HEAD (git ls-tree): receipt 9402224ad048fffa111b6eb619050f3ce2d57fd2;
+  evidence: design-notes e6ee2553..., mirror-parity 7d86ca71..., pins 0724c650...,
+  test-results 267a3a65... (SHA-1 git blob ids — digests, not credentials).
+
+## Frozen custody
+- git hash-object scripts/management_deployment_lifecycle.py = 035a567c3bdd7f58f1bb8966cceee68bbb24ea07
+  -> matches receipt pin AND deployment-lifecycle-v1.md line 22 and line 77. VERIFIED.
+- git hash-object tests/test_management_deployment_lifecycle.py = 09224f00454c1436901765995310525852ceb295
+  -> matches receipt pin AND deployment-lifecycle-v1.md line 78. VERIFIED.
+
+## New-module blob pins: exact at landing, stale at HEAD (see custody-drift.txt)
+- git rev-parse d1fa5461:scripts/management_deployment_transaction.py = 6c8fea8b5419b219569727adc58010c29a2c619b
+  -> equals receipt pin. EXACT AT LANDING.
+- git rev-parse d1fa5461:tests/test_management_deployment_transaction.py = b78e9c1de5caa19db5ffb5c6979543596adb4cff
+  -> equals receipt pin. EXACT AT LANDING.
+- git hash-object at HEAD: script 94f70e9da09cab82ad0cbdd8dc242e22de59fe48,
+  test eaa018c40ff1768b9255929a763c8c60ee0aa0c9 (working tree == HEAD index).
+  Drift commits (both orchestrator, both declare 74 passed, no closure):
+  4568e8e2 (+3 tests, L67 finding #1) and 846937d2 (declaration-only retry_semantics,
+  L76 advisory #2; one pre-existing assertion updated deliberately).
+- git diff --stat d1fa5461..HEAD for the two source files: script 3 +- ; test +101 lines.
+
+## Spec-citation verification (DEPLOYMENT-SPECIFICATION.md)
+- Line 23: contains the ordered journey clauses cited by design-notes (discover host and
+  existing installation -> preflight/change plan -> explicit consent -> install/reuse
+  verified artifact -> provision owned network and persistent private state -> start
+  management routing inactive -> check actual management readiness -> browser entry and
+  actionable recovery -> profile/account/service selection -> verify actual data path). VERBATIM PRESENT.
+- Line 27: "Support a nonmutating preflight, a reviewable change set, idempotent retry,
+  backup, rollback, recovery and data-preserving uninstall." VERBATIM.
+- Line 29: "Resume by exact installation identity and phase, not by blind rerun." VERBATIM.
+- Line 31: restart-policy vs reboot-acceptance distinction present as characterized.
+- Line 110 (ND-03 row): "fresh and existing/conflict/failed install, idempotent retry,
+  restart and reboot; prior workloads unchanged" VERBATIM.
+
+## Module-structure verification (scripts/management_deployment_transaction.py, HEAD)
+- INSTALL_STEPS (L42-43): exactly 8 entries — discover, plan, consent, artifact, state,
+  start, readiness, verify. Matches receipt's "8 ordered install steps".
+- MATRIX_KINDS (L47): fresh, existing, conflict, failed — 4 entries. Matches.
+- LEDGER_STATES / STEP_OUTCOMES as design-notes describes.
+- IDENTITY_PATTERN (L54): pattern-bounded opaque token; results never reproduce it.
+- failure_not_recorded handling (L104-129): conflict code distinguished from
+  failed_installation_claims_ready exactly as the receipt describes; frozen evaluator
+  defines failure_not_recorded (scripts/management_deployment_lifecycle.py L91). VERIFIED.
+- FLAGS: frozen lifecycle FLAGS has exactly 7 entries (launch_authorized,
+  provisioning_authorized, state_written, authentication_change_authorized,
+  migration_authorized, management_ready, routing_verified); transaction module forces
+  all False via _flags_false on every result path. Matches "all seven FLAGS hardcoded False".
+- Code pattern: canonical step-evaluation codes restricted to lowercase snake_case
+  identifiers (module L56 comment + pattern); matches no-echo/pattern-bounded claim.
+
+## Test-structure counts (static; no test execution in this audit)
+- Landing version (d1fa5461): 48 def test_ + 9 @pytest.mark.parametrize decorators.
+  PAIRS constant = 3 profile/invocation/adapter triples — matches receipt's "parametrized
+  over the three frozen profile/invocation pairs".
+- Static expansion estimate ~68 vs claimed 71: the review's static model is incomplete
+  (possible stacked parametrize / case enumeration); exact 71 is NOT independently
+  re-derived here (test execution out of L112 scope). Backing rests on the verbatim
+  harness output in test-results.txt (71 passed, exit 0, both guard lines) plus the
+  orchestrator integrator replay declared in the landing commit subject.
+- Current HEAD version: 51 def test_ (+3 vs landing) — delta exactly matches 4568e8e2's
+  "+3 tests" and the 71 -> 74 progression declared in both drift commit subjects.
+- Lifecycle test file (frozen): 30 def test_ + 12 parametrize — structurally consistent
+  with the recorded 50 passed; evidence verbatim in test-results.txt.
+
+## test-results.txt completeness note
+- Records full cmd for the new-file run; baseline re-run cmd abbreviated
+  ("cmd: safe_pytest tests/test_management_deployment_lifecycle.py"); the two adjacent
+  runs (93 passed / 87 passed) record exit + guard lines but NO cmd/node-id lines.
+  Receipt presents all four as verbatim guard-line evidence; the guard lines are present
+  for all four, but two runs lack command provenance. Advisory-level.
+
+## Mirror-parity re-derivation (read-only, at final HEAD)
+- Tracked src/nexus files: 105; each has a nexus/ counterpart (missing=0); SHA-256
+  comparison: diffs=0. The substantive "pairs byte-equal, zero divergence" claim RE-DERIVED.
+- The receipt's specific count "pairs=97" is NOT reproducible: tracked src/nexus = 105 at
+  HEAD, 104 at capture (git ls-tree -r 2514237e), py-only counts 88/87, nexus/ tracked 105.
+  No enumeration tried yields 97. Advisory: count not re-derivable; substance holds.
+- Whole-tree scan including untracked __pycache__ .pyc: 3 diffs (build artifacts only,
+  not tracked source) — outside the claim's scope.
+- scripts/ outside packaged+mirror: tests/test_log_access_seam.py line 458 comment
+  "scripts/ is deliberately outside src/nexus (packaged) and nexus/ (mirror)" VERIFIED
+  at the exact cited line. git ls-files | grep deployment shows no nexus/ counterparts
+  for any management_deployment_* module/test — matches mirror-parity.txt claim.
+
+## Pin-chain verification (pins.txt claims)
+- f0f52fa7, 61a952f9, 4ff95bae, 2514237e all resolve; 2514237e is an ancestor of HEAD.
+- git diff --name-only f0f52fa7..2514237e returned: docs/receipts and evidence dirs,
+  PLUS nexus/management/static/index.html, src/nexus/management/static/index.html,
+  tests/test_management_visual_contract.py. The index.html pair and the visual-contract
+  test both came from 838163b8 (fix(ui): favicon 401, L57) — NOT from "the concurrent
+  L61 file" as pins.txt characterizes, and the range includes one non-doc commit.
+  Receipt's "HEAD moved ... doc commits only" is therefore imprecise; the load-bearing
+  claim "touched no file this lane depends on" HOLDS (no transaction/lifecycle/spec/
+  deployment-contract file in the range). Advisory.
+
+## Credential scan (receipt + 4 evidence files; regex over credential-literal classes)
+- Patterns: password/passwd/secret/api[_-]?key/bearer/authorization/credential/
+  private[_-]?key/AKIA[0-9A-Z]{16}/ghp_/github_pat_/sk-/JWT-shaped eyJ...
+- Receipt: 5 hits — ALL prose ("credential scan", "credential material", "secret
+  material cannot ride a code", etc. in the Credential-scan/Boundary sections). No
+  credential literals. 4 hits of 40-hex strings = git blob SHA-1 digests (known
+  false-positive class; classified, not echoed as secrets).
+- test-results.txt: 0 credential hits, 0 40-hex hits.
+- pins.txt: 0 credential hits; 6 40-hex = blob/commit digests (false-positive class).
+- mirror-parity.txt: 0 credential hits; 5 40-hex = blob digests (false-positive class).
+- design-notes.md: 1 hit — prose ("secret material cannot be echoed through a recorded
+  code"). No credential literals.
+- Cross-check of the receipt's own claim ("regex scan of both new files ... zero
+  matches"): scripts/management_deployment_transaction.py has 1 prose hit (comment at
+  L57 containing the word "secret"); tests/test_management_deployment_transaction.py has
+  0 hits (its PRIVATE_TOKEN string is a test placeholder for a rejected non-snake_case
+  code, not a credential, and sits outside the scanned set). "Zero matches" slightly
+  understates a prose-comment hit; "no credential material appears anywhere" HOLDS.
+  Advisory (scan under-description, same class as prior L104 A-3).
+
+## Filename note
+- The dispatch named the receipt as ...l62-receipt-20261210.md; the actual landed file is
+  docs/web-control-centre/nd03-installer-transaction-l62-receipt-20261211.md (evidence dir
+  ...l62-20261211). Audited the actual file; date discrepancy recorded, not material.

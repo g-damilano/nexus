@@ -1,0 +1,41 @@
+# Independent review L112 — custody drift analysis (2026-12-11)
+# Subject: the L62 receipt's new-module blob pins vs current HEAD.
+
+## Receipt pins (capture-time, landing commit d1fa5461)
+- scripts/management_deployment_transaction.py  -> 6c8fea8b5419b219569727adc58010c29a2c619b
+- tests/test_management_deployment_transaction.py -> b78e9c1de5caa19db5ffb5c6979543596adb4cff
+Both verified EXACT at d1fa5461 via `git rev-parse d1fa5461:<path>`.
+
+## Current HEAD (final audit pin c5b6511897f69e46198364ab68121a93951e6377)
+- scripts/management_deployment_transaction.py   -> 94f70e9da09cab82ad0cbdd8dc242e22de59fe48
+- tests/test_management_deployment_transaction.py -> eaa018c40ff1768b9255929a763c8c60ee0aa0c9
+(working-tree hash-object == HEAD ls-tree for both; no uncommitted drift.)
+
+## Drift commits (d1fa5461..HEAD, both orchestrator-committed, both post-dating the receipt)
+1. 4568e8e2 "test(ND-03): pin retry/CONFLICT semantics per L67 finding #1 — overwrite
+   sequence, overwrite-window-closes, open-guard companion (+3 tests, 74 passed); verdict:
+   deliberate fixture-level tolerance, module untouched; seam still fixture-only, no
+   H2/H3/H6 closure"
+2. 846937d2 "fix(ND-03): declare retry_semantics as replay-plus-re-evaluation of recorded
+   non-OK entries (L76 advisory #2) — declaration-only, one pre-existing assertion updated
+   deliberately; 74 passed, integrator-replayed; no evaluator logic change; seam still
+   fixture-only; no H2/H3/H6 closure"
+- git diff --stat d1fa5461..HEAD for the pair: script 3 +- lines; test +101 lines
+  (48 -> 51 def test_). Test population 71 -> 74.
+
+## Assessment
+- The L62 receipt is a HISTORICAL record accurate at its landing commit. Its pins and the
+  71-test population were true at d1fa5461 and the receipt does not claim currentness at
+  any later HEAD.
+- The receipt's frozen-custody pins (lifecycle module + lifecycle test) remain exact at HEAD
+  (035a567c... / 09224f00..., unchanged, matching deployment-lifecycle-v1.md).
+- Consequence for downstream consumers (blocker-report deployment section, register folds):
+  any qualification that cites the ND-03 producer seam must cite the CURRENT HEAD blobs
+  (94f70e9d... / eaa018c4...) and the 74-test population, NOT the L62 capture-time pins
+  (6c8fea8b... / b78e9c1d..., 71 tests). The drift is documented, additive (fixture pinning
+  + declaration fix), and each drift commit itself disclaims closure. No evaluator logic
+  changed; the frozen lifecycle contract is untouched.
+- The receipt's characterization of retry semantics ("recorded OK -> replay; recorded
+  non-OK -> re-evaluated") remains consistent with the post-drift declaration
+  (replay-plus-re-evaluation); the drift made the declaration explicit, it did not
+  contradict the receipt's described behavior.
