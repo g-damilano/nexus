@@ -1,0 +1,44 @@
+{
+  "phase": "contract_review_only",
+  "date": "2026-12-11",
+  "candidate_review": "NOT_RUN",
+  "tests": "NOT_RUN",
+  "test_collection": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "initial_worktree_observation": "clean",
+  "base_commit": "c8b3a5494d83ea55d5ad001337d8d44eee5be29e",
+  "branch": "feature/web-control-centre-v01",
+  "custody": "LOCAL_ONLY immutable Git objects; no fresh remote readback",
+  "inspected_blobs": {
+    "src/nexus/management/accounts.py": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+    "nexus/management/accounts.py": "b46ec1e46e313ed1a59f1578e3affa3bc03a2862",
+    "src/nexus/management/configuration.py": "ee393413d73b302baaec095e920283a1ae948538",
+    "src/nexus/runtime_config.py": "1446fea3dab64fa90a578af21d112d198316d829",
+    "src/nexus/utilities/credentials_store.py": "e07d396d4107887e9a0128d6d7faa25df2d97fa6",
+    "tests/test_management_accounts.py": "6950fc10c8216b9f124cad4a5d66c2ea60cf5dc3",
+    "tests/test_management_accounts_review.py": "c834e41396a0bef0f3f26496610733885fd12b9a",
+    "scripts/safe_pytest.py": "dbce382ad769fb62eca143facdd841704f7a0452"
+  },
+  "governing_document_blobs": {
+    "docs/web-control-centre/provider-libraries-v1.md": "cceb67da7fd52b969b2ee0950d89e59aae63164d",
+    "docs/web-control-centre/provider-setup-state-v1.md": "3dd6e570acc7a0a03d9c76c127f43f2a5228cf38",
+    "docs/web-control-centre/DEVELOPMENT-UNITS.md": "e4c7525720d30e115fed5f9a11fcc76fbe81ffd5"
+  },
+  "existing_test_paths_identified_not_read_or_executed": {
+    "tests/test_management_accounts_http.py": "f2be77261c31075eb44af0b8ee49a032a1242445",
+    "tests/test_management_accounts_integration.py": "0b1bec8c8350e5797749dc974464fa52cd13cb01"
+  },
+  "private_authority_local_sha256_verified": {
+    "orchestration_v03": "8e0522f9b5df3687e38c91e98cf664eae46203f2e3ab8d42b6d6277495628dd7",
+    "CALR_ROUTE_original": "83d9410b32d72007ebfbebbfc4a6c2522b4e7a8668571167f543f5ede375e356",
+    "RVR_CALR_original": "5bcc07269c9c5b47d654d14c553de8ad4ceae1fd7f4e93b0b5086a828e3172eb"
+  },
+  "oracle_ids": [
+    "PAB-01", "PAB-02", "PAB-03", "PAB-04", "PAB-05",
+    "PAB-06", "PAB-07", "PAB-08", "PAB-09", "PAB-10"
+  ],
+  "new_product_obligations_closed": 0,
+  "initial_lookup_failure": "git show of nonexistent src/nexus/web/accounts.py exited 1; corrected to management/accounts.py",
+  "resume_condition": "explicit integrator resume after BUILD landing with exact candidate and test identities",
+  "prohibited_actions_performed": false
+}

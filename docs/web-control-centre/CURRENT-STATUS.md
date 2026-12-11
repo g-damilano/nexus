@@ -3565,6 +3565,43 @@ README-only discovery links, not application merges.
   provider binding BUILD/VALIDATE, advanced-pool BUILD. Deferred source gaps
   retained as queue, not silently reclassified HOLD. No terminal declaration.
 
+## 2026-12-11: first thirteen acceptance mappings received
+
+- [Acceptance/NOW mapping](evidence/terminal-reconciliation-20261211/acceptance-now.md)
+  now records thirteen actual row mappings, not merely reference existence.
+  Twenty-eight register rows and complete 95-unit plan mapping remain.
+- D02 backend/query schema compatibility and H02 upgrade/rollback consumer
+  implementation are UNKNOWN source questions; viewer/host acceptance
+  restrictions do not establish that all implementation is blocked.
+- L03 BODY-focus observation requires exact fixture/oracle equivalence
+  before classifying defect or prescribing repair. No immediate UI patch.
+- Same acceptance session resumed for remaining 28 rows. Deployment lane
+  steered within its scope to distinguish H02 producers from a consumer and
+  determine the smallest safe offline contract. No new filler session.
+- Five useful lines active; other BUILD scopes unchanged. Register statuses
+  and all final acceptance gates remain unchanged. No terminal claim/push.
+
+## 2026-12-11: validation oracles frozen; H02 consumer prerequisite retained
+
+- Independent provider-binding VALIDATE completed contract phase only:
+  ten PAB oracles frozen at `c8b3a549`, including encryption/isolation,
+  legacy-save preservation, CAS/failure refusal and integration ceiling.
+  No tests/approval. Same validator waits for explicit exact-source commit.
+  BUILD received the contract and concurrent dependency-attribution warning.
+- [Deployment addendum](evidence/terminal-reconciliation-20261211/deployment.md)
+  establishes native first-install refusal and distinguishes offline
+  candidate selection/fixture producers from upgrade/rollback execution.
+  Consumer implementation is not demonstrated; actual-host HOLD is separate.
+- Six frozen consumer-contract questions remain; same deployment session
+  continues source-only recovery. Earlier 70-source-block mapping referenced
+  by lane has not been received, so integrator does not count it as coverage.
+- Same protected-product session now resolves D02 production-source/query
+  schema compatibility read-only. Viewer safety STOP remains absolute:
+  no browser replay, rerouting or arbitrary log-source expansion.
+- Five active useful lines: acceptance mapping, deployment contract recovery,
+  D02 schema reconciliation, provider binding BUILD and advanced-pool BUILD.
+  Validator is gated/idle, not counted running. No push or terminal claim.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
