@@ -1,0 +1,28 @@
+=== L97 — read-only docker continuity check (permitted scope only) ===
+Permitted solely for continuity claims about preview container nexus-preview and
+protected images. No builds/starts/stops/inspect-mutations performed.
+
+--- Preview container ---
+$ docker inspect nexus-preview --format "{{.Id}} {{.State.Status}} ..."
+  Id: 4e3fe5827e9c9309d47c9b3c8164239ef43c55405e6d82a3cef45551bd7f8e9a
+  (matches the expected nexus-preview 4e3fe5827e9c prefix)
+  Status: running
+  StartedAt: 2026-12-11T01:22:48.359897483Z
+  RestartCount: 0
+Continuity vs receipt claims (03-cleanup.txt lines 13, 17-24; receipt lines 108-111):
+  - Receipt recorded FinishedAt 01:22:47.129Z / StartedAt 01:22:48.359Z,
+    RestartCount=0, policy no, "Up About an hour" at lane end, HTTP 200.
+  - Current inspect confirms the SAME StartedAt (01:22:48.359Z) and RestartCount=0:
+    the container has not been restarted since the receipt's observation window —
+    the recorded restart anomaly facts remain stable and the preview has stayed up.
+  - The receipt's attribution "external actor (inferred)" is untouched by this check.
+
+--- Protected image ---
+$ docker image inspect sha256:c5796335857b5c7a288515eb587c7787687361477d2ec8987b48c1462c2c2ad3
+  Present. Image ID matches the receipt's retained-image claim (receipt line 25,
+  03-cleanup.txt line 16). The qualified image is still on the host post-lane.
+
+--- Not checked (out of permitted scope) ---
+  No nexus-l51r-* containers/volumes inspected (receipt's cleanup emptiness claim
+  taken as recorded in 03-cleanup.txt; a live re-check was not performed here).
+  No curl probes issued by this lane.

@@ -1,0 +1,63 @@
+=== L97 independent review — pin, ancestry, byte-identity (read-only git) ===
+Run: 2026-12-11 (UTC), reviewer lane L97 (VALIDATE). All commands read-only.
+
+--- HEAD pin ---
+$ git rev-parse HEAD
+f184ca28346ccf9e79f2c6da450dfa97d1b24f01
+$ git branch --oneline --show-current  (as run: git branch --show-current)
+feature/web-control-centre-v01
+Match: HEAD == f184ca28 (expected pin "f184ca28 or later") — SATISFIED (exact).
+
+--- Target receipt commit exists ---
+$ git log --oneline -1 f0f52fa7
+f0f52fa7 docs(L51r): lifecycle follow-up receipt — 5-failure lockout PASS observed
+(429 + 60s cooldown, token unconsumed), genuine 900s expiry PASS observed (real
+wall-clock); probe latency deviation disclosed; register untouched
+Full SHA: f0f52fa77fc86ce221b8e9e597864bc6d6f2fb48
+Author date: Fri Dec 11 04:09:58 2026 +0100 (= 03:09:58Z)
+Stat at landing: 6 files, 306 insertions (receipt 125 + 00-preflight 704B +
+01-case-lockout 11 + 02-case-expiry 19 + 03-cleanup 24 + case-log 127).
+
+--- Ancestry / intervening-commit claim (receipt lines 5-9) ---
+Claim: lane-start pin f5ddc4f7..., HEAD at lane end e17721d8..., "eight intervening
+commits", none altered server.py/bootstrap.py auth-lifecycle code; 3922ed75 = UI
+skip-link change in static/index.html + one test.
+$ git log --format="%h %ci %s" -1 f5ddc4f7   -> 01:29:28 +0100 (00:29:28Z)
+$ git log --format="%h %ci %s" -1 6bddbd4a   -> 01:38:32 +0100 (00:38:32Z)
+$ git log --format="%h %ci %s" -1 e17721d8   -> 03:40:52 +0100 (02:40:52Z)
+$ git rev-list --count f5ddc4f7..e17721d8    -> 8            [claim "eight" VERIFIED]
+$ git merge-base --is-ancestor f5ddc4f7 6bddbd4a  -> exit 0  [ordered]
+$ git merge-base --is-ancestor 6bddbd4a f0f52fa7 -> exit 0  [ordered]
+$ git merge-base --is-ancestor e17721d8 f0f52fa7 -> exit 0  [e17721d8 precedes landing]
+$ git log --oneline e17721d8..f0f52fa7       -> 43cee469 (docs L59) + f0f52fa7 itself
+$ git diff --stat f5ddc4f7 e17721d8 -- src/nexus/management/server.py \
+    src/nexus/management/bootstrap.py nexus/management/server.py nexus/management/bootstrap.py
+  (empty)                                      [auth-lifecycle code untouched VERIFIED]
+$ git show --stat --format="" 3922ed75 | (grep static/test)
+  nexus/management/static/index.html  | 2 +-
+  src/nexus/management/static/index.html | 2 +-
+  tests/test_management_visual_contract.py | 4 ++
+                                               [3922ed75 claim VERIFIED]
+
+--- Provenance nit (advisory A-4) ---
+00-preflight.txt (recorded at 01:49:43+01:00 = 00:49:43Z) shows HEAD already at
+6bddbd4a (committed 00:38:32Z, i.e. BEFORE lane work began). Receipt line 5 and
+case-log line 5 describe f5ddc4f7 as lane-start pin and treat intervening docs
+commits as landing "mid-run"; 6bddbd4a specifically was already HEAD at preflight.
+Both are docs-only commits; no observation affected. Characterization imprecise,
+not material.
+
+--- Byte-identity f0f52fa7 -> HEAD (receipt + evidence dir) ---
+$ git diff --stat f0f52fa7 HEAD -- docs/web-control-centre/container-lifecycle-
+  followup-l51r-receipt-20261211.md docs/web-control-centre/evidence/container-
+  lifecycle-followup-l51r-20261211/
+  (empty)
+$ git diff --name-status f0f52fa7 HEAD -- <evidence dir>
+  (empty)
+VERIFIED: all 6 artifacts byte-identical between landing commit f0f52fa7 and HEAD
+f184ca28. (No later lane modified them.)
+
+--- Encoding nit (advisory A-5) ---
+00-preflight.txt is UTF-16LE (git recorded it "Bin 0 -> 704 bytes"; readable only
+with -Encoding Unicode). Content legible and consistent; other evidence files are
+plain text. Cosmetic inconsistency, no correctness impact.

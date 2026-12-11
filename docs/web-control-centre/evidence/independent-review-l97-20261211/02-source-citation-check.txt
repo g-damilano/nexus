@@ -1,0 +1,53 @@
+=== L97 — source-citation check (receipt/case-log code references) ===
+Method: extracted server.py and bootstrap.py at the receipt's own landing commit
+f0f52fa7 (temp extraction outside repo; temp file deleted after use) and checked
+every line citation made by the receipt and case-log. Then compared with HEAD.
+
+--- Citations vs src/nexus/management/server.py @ f0f52fa7 (all VERIFIED) ---
+  line 245:  allowed_hosts = {f"127.0.0.1:{port}"}                [Host allowlist — cited "server.py:245,280" OK]
+  line 280:  if host not in allowed_hosts:                        [OK]
+  line 299:  if request.method not in {"GET", "HEAD"}:            [Origin/same-origin — cited "299-301" OK]
+  line 300:      if origin != expected_origin:
+  line 301:          raise web.HTTPForbidden(text="A same-origin browser request is required.")
+  line 385:  if time.time() < manager.login_blocked_until:        [block check — precedes credential handling]
+  line 386:      raise web.HTTPTooManyRequests(text="Wait one minute before trying local login again.")
+  line 415:      manager.login_failures += 1                      [cited "415-431" reset/increment block OK]
+  line 427:      manager.login_failures += 1                      [cited "427-431" bootstrap-login increment OK]
+  line 428:      if manager.login_failures >= 5:                  [threshold 5 — matches observed 5x401 -> 6th 429]
+  line 429:      manager.login_blocked_until = time.time() + 60   [60 s cooldown — matches 429 text + observed window]
+  line 430:      manager.login_failures = 0                       [reset — cited as INFERENCE in receipt lines 63-64, correct]
+  line 431:      raise web.HTTPUnauthorized(text="Invalid, used or expired token. Restart management for a new local token.")
+  line 474:  if manager.password_checks.locked():                 [initialise busy-guard — cited "474-475" OK]
+  line 475:      raise web.HTTPTooManyRequests(text="Sign-in is busy. Try again shortly.")
+  line 970:  except (ValueError, UnicodeError):                   [400 path — cited "970-971" OK]
+  line 971:      raise web.HTTPBadRequest(text="Invalid request body.") from None
+
+Structural claim "block precedes credential handling" (receipt line 58): at f0f52fa7
+the blocked_until check (385-386) sits before token verification in the bootstrap
+handler; empirically corroborated by the recorded 429-on-valid-token + token-file-
+still-present observation. SUPPORTED (observation + source).
+
+Note: the increment paths are lines 415 (admin-password path) and 427 (bootstrap-
+token path). Case-log deviation #4 calls the bootstrap-token login "the only path
+that increments login_failures" — in bootstrap mode (no admin configured) the
+password path is unreachable, so the statement holds for the exercised mode, but
+it is a code-mode inference, not an observation. The receipt presents it as a
+scope/deviation note with source cites; acceptable, classified as inference.
+
+--- Citations vs src/nexus/management/bootstrap.py (unchanged f0f52fa7..HEAD) ---
+  line 183: def prepare_state(directory, *, token_lifetime: int = 900, ...   [VERIFIED at HEAD]
+  line 233: "expires_at": time.time() + token_lifetime,                      [expiry anchored at prepare_state]
+  line 190: lifetime clamp 1..3600 (context).
+  Receipt's "+901.5 s = ~1.5 s listener prep + 900 s default" explanation is
+  mechanically consistent with expires_at being computed at prepare_state (app
+  start), which follows container StartedAt by ~1-2 s.
+
+--- Drift advisory (A-6) ---
+server.py changed between f0f52fa7 and HEAD (+28 lines; hunks ~25, ~289, ~381,
+~918; both src/ and nexus/ mirrors moved together). HEAD positions of cited
+anchors: block check 385->410, increment/threshold 427-431 -> 452-457 (and
+415 -> 440), "Invalid request body" 970-971 -> 997. The receipt does not state
+which source version its line numbers pin to; they are exact at f0f52fa7 (the
+receipt's own landing commit) but drifted at HEAD f184ca28. Future consumers
+should treat these citations as pinned to f0f52fa7-era source. bootstrap.py
+citations remain valid at HEAD (file unchanged).

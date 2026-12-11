@@ -1,0 +1,67 @@
+=== L97 — arithmetic verification (independent recomputation) ===
+Method: .NET DateTimeOffset/datetime recomputation from the raw timestamps quoted
+in 01-case-lockout.txt / 02-case-expiry.txt. No values taken from the receipt's
+conclusions.
+
+--- Case A (lockout) ---
+Raw anchors (01-case-lockout.txt):
+  window start:      2026-12-11T01:05:40.2807635Z (header line)
+  attempts 1-5:      401 @ 01:05:40Z (lines 3-7)
+  attempt 6:         429 @ 01:05:40Z (line 8)
+  valid-token probe: 429 @ 01:05:40Z; "bootstrap-token still present: True" (lines 9-10)
+  recovery probe:    200 @ 01:06:52Z (line 11)
+
+Computed:
+  success - window-start        = 71.719 s
+  minus modeled 60 s cooldown   = 11.719 s  -> receipt's "recovery ~= 12 s after
+  failure5 + 60 s" CONSISTENT (case-log's "5th at 01:05:40.4Z" variant gives 11.6 s).
+  Observed hard bound: a valid credential was ACCEPTED no later than 71.7 s after
+  the 5th failure. The exact 60 s value is NOT directly measured (no probe between
+  01:05:40Z and 01:06:52Z); it rests on the 429 body text ("Wait one minute") +
+  source (server.py:429 at f0f52fa7: login_blocked_until = time.time() + 60).
+  Receipt lists "cooldown = 60 s wall-clock" under "Observed" (line 61) — mild
+  observation/inference conflation; triple-corroborated, non-material (advisory A-1).
+
+--- Case B (expiry) — epoch and datetime checks ---
+Epoch conversions (independent):
+  1796951246.2663562 -> 2026-12-11T01:07:26.266Z   [matches receipt's token1 expires_at]
+  1796951996.7571628 -> 2026-12-11T01:19:56.757Z   [matches receipt's token2 expires_at]
+  1796955610.125     -> 2026-12-11T02:20:10.125Z   [matches recorded "now" at state check]
+
+token1:
+  expires_at - StartedAt(T0=00:52:24.742106442Z) = 901.524 s  [receipt: "T0 + 901.5 s" CORRECT]
+  Configured window = 900 s default (bootstrap.py:183 token_lifetime=900, verified
+  in source); expiry computed at prepare_state (app start ~1.5 s after container
+  start), so expires_at = T0 + ~1.5 + 900 = T0 + 901.5. The receipt explains this
+  explicitly (receipt lines 69-70; case-log lines 71-74). "+901.5 s pre-expiry"
+  framing is coherent: the window is anchored at prepare_state, not StartedAt.
+  login 01:03:38.9594425Z:
+    login - T0            = 674.217 s
+    expires_at - login    = 227.307 s = 3 min 47.3 s  [receipt "~3 min 47 s before
+    expiry" CORRECT — the load-bearing pre-expiry margin]
+  ERROR (advisory A-2): receipt line 71 and case-log line 100 state "714 s after
+  issuance". Correct values: 674.2 s from StartedAt T0, 672.7 s from prepare_state.
+  "714" is wrong by ~40 s. It is a derived display number only; the PASS rests on
+  the verified 227.3 s pre-expiry margin and HTTP 200, both correct. No conclusion
+  affected.
+
+token2:
+  expires_at - StartedAt(T1=01:04:55.45112215Z) = 901.306 s  [receipt "T1 + 901.3 s" CORRECT]
+  margin at state check: now(1796955610.125) - expires_at(1796951996.757)
+    = 3613.368 s -> evidence "margin_s 3613.4" CORRECT
+  probe POST at 02:20:10.3576764Z (0.233 s after state check):
+    probe - expires_at = 3613.601 s (receipt's "margin 3613.4 s" refers to the
+    state-check instant; internally consistent)
+  Late-probe delta vs intended ~13 s post-expiry: probe ran 3613.6 s after expiry
+  (~60.2 min late) — consistent with the disclosed ticks bug (~4000 s sleep instead
+  of ~400 s).
+
+--- Timeline cross-checks ---
+  Receipt window "UTC 00:49-02:45": preflight 00:49:43Z, cleanup 02:41:01Z — CONSISTENT.
+  Case A (01:05:40-01:06:52Z) completed BEFORE Case B phase-3 late wait window
+  (01:19:56Z -> 02:20:10Z) — the disclosed probe-latency bug cannot have altered
+  any Case A number.
+  Case A success at T+71.7 s is consistent with a correctly-functioning ~60-70 s
+  wait; a ~10x ticks error in Case A's wait would have put success near 01:07:5xZ.
+  No evidence the bug touched Case A (advisory A-3: receipt does not explicitly
+  state Case A's wait mechanism; timing is internally consistent regardless).
