@@ -1,0 +1,183 @@
+L115 verification log — independent review of the L75 topology-oracle hardening receipt.
+Read-only audit: no test runs, no docker, no worktrees, no commits/pushes, no source/test/doc
+edits. All commands run in H:\nexus-wcc-v01 on branch feature/web-control-centre-v01.
+Captures below are verbatim outputs (concatenated command results labelled by command).
+
+=== [1] Lane-start pin ===
+$ git log -1 --format="%H %ci %s"
+97baf0b7d14f43786573200afbf7545a873f3fb6 2026-12-11 14:20:04 +0100 docs(L107): independent re-derivation of L99 fresh replay - SOUND all 4 questions; ...
+
+$ git branch --show-current
+feature/web-control-centre-v01
+
+$ git status --porcelain   (lane start — pre-existing other-lane state, untouched by this lane)
+ M docs/web-control-centre/CURRENT-STATUS.md
+?? docs/web-control-centre/evidence/independent-review-l109-20261211/
+?? docs/web-control-centre/evidence/independent-review-l110-20261211/
+?? docs/web-control-centre/independent-review-l109-receipt-20261211.md
+?? docs/web-control-centre/independent-review-l110-receipt-20261211.md
+
+=== [2] Receipt landing-commit custody ===
+$ git log --oneline -- docs/web-control-centre/topology-oracle-hardening-l75-receipt-20261211.md
+56c80890 test(topology): harden L71 advisories — second mutation case for contradiction rule + AST import-set oracle pinning {ipaddress}; 76 passed (74+2) + adjacent 49 passed, integrator-replayed; module byte-unmodified; no H5/H14 closure
+(sole commit touching the receipt path and its evidence dir)
+
+$ git show --stat --format="%H %s" 56c80890
+56c80890ab9603427f3183abc66ea610f5ee6 test(topology): harden L71 advisories — ...
+ .../observed-behavior-l75.md                       |  59 +++++++++++
+ .../test-diff-l75.patch                           |  68 ++++++++++++
+ .../test-output-l75.txt                           |  48 +++++++++
+ ...pology-oracle-hardening-l75-receipt-20261211.md | 116 +++++++++++++++++++++
+ tests/test_management_topology_preflight.py       |  58 ++++++++++-
+ 5 files changed, 348 insertions(+), 1 deletion(-)
+(module file absent from the commit — consistent with module-unmodified claim)
+
+$ git merge-base --is-ancestor 56c80890 HEAD
+ancestor-check-exit=0
+
+=== [3] Byte-identity landing..HEAD (review targets) ===
+$ git diff --stat 56c80890..HEAD -- docs/web-control-centre/topology-oracle-hardening-l75-receipt-20261211.md docs/web-control-centre/evidence/topology-oracle-hardening-l75-20261211
+(empty — at initial pin 97baf0b7 and re-checked at moved HEAD 4e9f6ec2)
+
+=== [4] Blob re-derivations (verbatim, authoritative) ===
+$ git rev-parse 56c80890:tests/test_management_topology_preflight.py
+ecf410df29675612e71eecbeacfa3a8bae5b6ee6
+$ git rev-parse 56c80890:scripts/management_topology_preflight.py
+d222271499feb84f7ca225eed410a7a890816416
+$ git hash-object scripts/management_topology_preflight.py
+d222271499feb84f7ca225eed410a7a890816416
+$ git hash-object tests/test_management_topology_preflight.py
+144ceba41b0216ebebb45e9290bda1429dbb5d2a
+$ git rev-parse 8c4176e5:tests/test_management_topology_preflight.py
+f8b2edced95f4739d474164412a1b1dd43c9047b
+$ git rev-parse 8c4176e5:scripts/management_topology_preflight.py
+d222271499feb84f7ca225eed410a7a890816416
+
+Cross-checks:
+- module blob d222271499feb84f7ca225eed410a7a890816416 is identical at pin 8c4176e5, at landing
+  56c80890, and in the HEAD working tree, and equals the receipt §1 value and L71's recorded id.
+- tests pre-edit blob f8b2edced95f4739d474164412a1b1dd43c9047b at the pin equals the patch
+  pre-image (index f8b2edce..) and L71's recorded blob.
+- tests post-edit blob ecf410df29675612e71eecbeacfa3a8bae5b6ee6 at the landing commit equals the
+  patch post-image and the receipt §1 value.
+- tests at HEAD (144ceba41b0216ebebb45e9290bda1429dbb5d2a) differ from the landing blob only via
+  the additive c81249e9 append (see [5]) — flagged as advisory A-2, not a discrepancy.
+
+=== [5] Post-landing drift in the test file (flagged, not fixed) ===
+$ git diff 56c80890..HEAD -- tests/test_management_topology_preflight.py
+index ecf410df..144ceba4 100644
+--- a/tests/test_management_topology_preflight.py
++++ b/tests/test_management_topology_preflight.py
+@@ -435,4 +435,42 @@ def test_module_imports_are_pinned_to_the_approved_stdlib_set():
+         elif isinstance(node, ast.ImportFrom):
+             assert node.level == 0 and node.module, "unexpected relative import"
+             imported.add(node.module.split(".")[0])
+-    assert imported == {"ipaddress"}
+\ No newline at end of file
++    assert imported == {"ipaddress"}
++ ... (append of the L80 dynamic-import/code-execution oracle comment block and
++      test_module_has_no_dynamic_import_or_code_execution_vectors after line 438) ...
+The L75 section (lines 386-438) is byte-intact at HEAD; the diff only appends after it and
+normalizes the missing trailing newline.
+
+$ git log --oneline 97baf0b7..HEAD
+4e9f6ec2 docs(status): fold L110 c5b65118 (...) + dispatch L114 (ND-08 status route) and L115 (L75 topology oracle)
+c5b65118 docs(L110): review of L55 Q01 installed-regression receipt e17721d8 - SOUND all 4 questions; ...
+
+$ git diff --stat 97baf0b7..HEAD
+ docs/web-control-centre/CURRENT-STATUS.md          |  45 ++++++
+ .../verification-log.md                            | 158 +++++++++++++++++++++
+ .../independent-review-l110-receipt-20261211.md    | 142 ++++++++++++++++++
+ 3 files changed, 345 insertions(+)
+(docs-only movement by the orchestrator mid-review; no review-target path touched)
+
+=== [6] L71 source-advisory custody ===
+$ git log --oneline -3 -- docs/web-control-centre/independent-review-l71-receipt-20261211.md
+8c4176e5 docs(L71): independent review of 4b50f056 — all questions SOUND (...); 3 advisory items recorded; register untouched
+(confirms receipt §1: L71 advisory landed at 8c4176e5, reviewing 4b50f056)
+
+=== [7] Source spot-checks at HEAD (read-only) ===
+Module scripts/management_topology_preflight.py (blob unchanged since 4b50f056 per [4]):
+- Line 16: `import ipaddress`.
+  grep '^\s*(import|from)\s' over the module -> exactly 1 match (line 16): no relative imports,
+  no function-level imports, no I/O imports (os/socket/subprocess/pathlib absent).
+- Lines 215-226 verbatim:
+    215:     for occupant in occupants:
+    ...
+    221:     if not server_present and occupants:
+    222:         # Self-contradictory declaration: occupants exist without a DNS server.
+    223:         return "UNKNOWN", None
+    224:     if publishes:
+    225:         if occupants:
+    226:             return "CONFLICT", "port_53_occupied_by_existing_listener"
+  -> contradiction rule at 221-223 precedes the publishes branch, exactly as receipt §2.1 states.
+  -> Discrimination claim statically confirmed: with 221-223 deleted, the new test's shape
+     (server_present=False, occupants non-empty, nexus_publishes_dns=True) falls into
+     `if publishes:` -> `if occupants:` -> CONFLICT port_53_occupied_by_existing_listener.
+     The new test is discriminating, not tautological.
+- evaluate_topology result assembly (lines 394-402): CONFLICT branch adds `conflicts` and
+  `diagnostics` keys with code coexistence_conflicts_found; UNKNOWN branch returns code
+  insufficient_observation with unknown_domains and NO conflicts key. This backs the new test's
+  `assert "conflicts" not in result` and its insufficient_observation/unknown_domains assertions.
+
+Test file at landing blob (56c80890, ecf410df):
+- Select-String '^def test_|read_only_flags' -> key line numbers:
+    48: def read_only_flags(result):
+    322: def test_dns_ownership_unknown_or_contradictory_fails_closed(mutate):
+    347: def test_diagnostic_vocabulary_is_closed_and_covers_every_conflict_code():
+    383:     read_only_flags(result)        <- L75's one-line cosmetic addition
+    398: def test_contradictory_dns_declaration_with_multiple_occupants_fails_closed():
+    417:     read_only_flags(result)
+    424: def test_module_imports_are_pinned_to_the_approved_stdlib_set():
+- Patch hunk header @@ -379,4 +379,60 @@ -> new-file range 379-438; the labelled comment block
+  starts at line 386 and the file ends at 438, matching receipt §2 "lines 386-438".
+- read_only_flags helper (lines 48-51) asserts six fields are `is False`: launch_authorized,
+  authentication_change_authorized, migration_authorized, management_ready, routing_verified,
+  actual_host_inspection_authorized. Backs "all six read-only flags False".
+- Mutation parametrize block (lines 303-321): 17 lambdas; the last, at line 320:
+  `lambda o: o["dns_ownership"].update({"dns_server_present": False}),`
+  -> observed-behavior note's "line 320" citation is exact (L71's "~line 322" was approximate).
+- clean_host() fixture: single occupant {"process": "router", "dns_owner": True},
+  dns_server_present True, nexus_publishes_dns False — distinct from the new test's two-occupant
+  mixed-ownership publishes=True shape, confirming the "not single-case-specific" claim.
+- Coverage check for "the only new test that omitted read_only_flags": diffing def test_ names
+  between 4b50f056^ and 4b50f056 gives 9 new test functions; scanning the 4b50f056 blob, 8 call
+  read_only_flags and test_diagnostic_vocabulary_is_closed_and_covers_every_conflict_code is the
+  only one that does not (pre-L75). Baseline tests lacking the call (e.g. landing lines 135, 143,
+  151, 189, 203, 210) exist in the parent blob and are outside the "new test" scope. Claim SOUND.
+
+=== [8] Evidence-file review (all three files read in full) ===
+- observed-behavior-l75.md (59 lines): pin 8c4176e5, module blob claim, all three L71 advisory
+  re-verifications with line citations, the three pinned oracles, post-edit blob ecf410df...,
+  76 passed / adjacent 49 passed. Every citation independently confirmed in [7].
+- test-output-l75.txt (48 lines): harness command; RUN 1 capture — "76 passed in 0.08s" with both
+  guard lines verbatim ("Packaged imports: <repo>/src/nexus; offline guard active";
+  "Offline guard blocked events: []"); count reconciliation 46+28+2=76; RUN 2 capture —
+  "49 passed in 0.06s" with both guard lines verbatim; module-unmodified verification block.
+  Matches receipt §3/§4. NOTE: this lane did not re-run either suite (lane boundary: no test
+  runs); backing is the capture + L71's independent 46+28 recount + the patch delta (+2 test
+  functions, no parametrize change). Advisory A-3.
+- test-diff-l75.patch (68 lines): header "index f8b2edce..ecf410df" — pre-image equals the pin
+  blob and L71's record; post-image equals the landing blob and receipt §1. Hunk content matches
+  the receipt's description of both new tests and the one-line cosmetic addition verbatim.
+
+=== [9] Credential scan (classification only; no literal values echoed) ===
+Pattern set: password|secret|token|api[_-]?key|private[_-]?key|credential|bearer|PRIVATE KEY
+block, case-insensitive, over receipt + 3 evidence files; output limited to counts/line numbers.
+- receipt: 5 hits, lines 87, 90, 92, 93, 94 — all inside §6 prose: the scan-category enumeration
+  and the PRIVATE_TOKEN canary NAME reference. Classified: scan prose + canary-name reference
+  (known false-positive classes). No credential literal values present.
+- observed-behavior-l75.md: 0 hits. test-output-l75.txt: 0 hits. test-diff-l75.patch: 0 hits.
+- Hex-digest class (known false-positive): 8 hits — receipt lines 10, 17, 20, 70; observed-behavior
+  lines 6, 9, 56; test-output line 46 — all git blob/commit SHAs.
+Conclusion: zero credential literals in the receipt and all evidence files; receipt §6's claim is
+corroborated, and the pre-existing canaries are untouched by the L75 patch (single hunk at line 379+).
+
+=== [10] Boundary confirmation ===
+Paths written by this lane (exactly two):
+- docs/web-control-centre/independent-review-l115-receipt-20261211.md
+- docs/web-control-centre/evidence/independent-review-l115-20261211/verification-log-l115.txt
+No other path created, modified, or deleted; no commits, pushes, worktrees, register edits,
+CURRENT-STATUS/ledger edits, test runs, or docker. The lane-start working-tree state in [1] was
+left untouched (the orchestrator's mid-review commits c5b65118/4e9f6ec2 landed the L110
+artifacts and CURRENT-STATUS.md independently of this lane).
