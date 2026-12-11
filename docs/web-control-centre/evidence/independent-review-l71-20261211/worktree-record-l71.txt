@@ -1,0 +1,35 @@
+L71 (VALIDATE) worktree / custody record — 2026-12-11
+
+1. Review pin: HEAD at review start was 4b50f056f01a9e1b319e650401fca0ab51432269
+   ("feat(topology): ND-05 Pi-hole/DNS coexistence vocabulary ..."), verified via
+   `git rev-parse HEAD` and `git log --oneline -5`. The commit under review WAS HEAD
+   at lane start.
+
+2. HEAD movement during review: after the test replay, `git worktree list` showed the
+   main worktree at 4aef29ab [feature/web-control-centre-v01] — the orchestrator (or a
+   concurrent lane) landed additional commit(s) mid-review. ALL review evidence in this
+   lane was read from committed blobs at the fixed pin 4b50f056 via
+   `git show 4b50f056:<path>` and `git diff 4b50f056^..4b50f056`; nothing depends on
+   the moved HEAD. Blob identities at the pin re-verified:
+   scripts/management_topology_preflight.py -> d222271499feb84f7ca225eed410a7a890816416
+   tests/test_management_topology_preflight.py -> f8b2edced95f4739d474164412a1b1dd43c9047b
+   (match the L63 receipt's post-edit blob ids exactly).
+
+3. Scratch worktree: `git worktree add --detach H:\nexus-l71-wt 4b50f056` — verified
+   detached HEAD at 4b50f056 and pristine (`git status --porcelain` empty) before the
+   test run. Test run inside it produced the capture in test-capture-l71.txt (74 passed,
+   exit 0, both guard lines verbatim).
+
+4. Teardown: `git worktree remove --force H:\nexus-l71-wt` — removed; confirmed absent
+   from `git worktree list` afterwards. The transient capture file
+   H:\nexus-l71-wt-l71-capture.txt was deleted; its verbatim content is preserved in
+   test-capture-l71.txt in this evidence directory.
+
+5. Isolation: concurrent lanes' untracked evidence dirs (L67, L68, L45c) were NOT
+   touched. The working-tree modification `M tests/test_management_deployment_transaction.py`
+   observed in the main worktree belongs to another lane and was left alone. No source,
+   test or doc file outside this lane's write boundary was modified. No commits or pushes
+   were made by this lane (orchestrator is sole committer). No docker, no app runs.
+
+6. Other pre-existing worktrees (H:/nexus-baseline-l41-wt, H:/nexus-campaign-wt,
+   H:/nexus-fullsuite-l44-wt, H:/nexus-fullsuite-wt) belong to other lanes; untouched.
