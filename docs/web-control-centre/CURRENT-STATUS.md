@@ -3448,6 +3448,25 @@ README-only discovery links, not application merges.
   Active time, tokens and comparative cost NOT_AVAILABLE; no efficiency
   or native-method certification claimed.
 
+## 2026-12-11: final scoped frontier report and campaign blocker report
+
+- Same-session requirement-frontier EXPLORE completed a bounded PARTIAL
+  assessment at `9c75a709`: all non-PASS rows mapped to named blockers;
+  R1–R5 recorded consumed; no concrete legal functional BUILD slice found.
+  It did not re-audit all 34 PASS_SCOPED rows or exhaustively re-derive every
+  protected requirement. Existing version-bound audits remain the basis.
+- Integrator adopts the scoped work-selection conclusion and records
+  condition (b) in [blocker report](BLOCKER-REPORT-20261211.md), not as
+  exhaustive new proof, method certification or full product acceptance.
+- Report explicitly reconciles ledger §2a's former local-preview authority
+  with expired session/no recovery path and current exclusions; preserves
+  HOLD versus NOT_RUN; avoids the draft's universal implemented-scope claim.
+- Exact local v0.3 source-copy SHA-256 matches the handoff pin. v0.7 source
+  authority remains unpinned; no native certification claimed.
+- Zero active lanes at closure; no filler work. Source/test/runtime and
+  register unchanged. Report, central fold and branch-local index are the
+  sole integration write set. No application tests or remote publication.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
