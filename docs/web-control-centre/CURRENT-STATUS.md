@@ -3127,6 +3127,30 @@ README-only discovery links, not application merges.
   CURRENT-STATUS + L86/L94; no-closure framing; hygiene/custody. Read-only.
 - **Lane count: 5 confirmed** (L107, L108, L109, L110, L111).
 
+## 2026-12-11: L108 landed at `f980dade`; L112 dispatched
+
+- **L108 landed at `f980dade`** — review of the L80 dynamic-import oracle
+  receipt (landing commit `c81249e9`): **SOUND** all four questions. The +1
+  floor delta is corroborated at function-count level: `def test_` count
+  23→24 at `c81249e9`, the single added function being exactly
+  `test_module_has_no_dynamic_import_or_code_execution_vectors` (backs
+  §2.3's attribution alongside L107's pending replay re-derivation). 11 claims
+  backed (blob hashes exact at cited pins; module vector-grep independently
+  re-derived — 0 hits, sole import `ipaddress` at line 16; diff +39/−1 exact;
+  mirror-parity N/A confirmed). No-closure explicit (§8 disclaims register
+  change/acceptance/H5/H14 closure). Hygiene clean (zero credential-shaped
+  literals; scan-category names in §7/§8 classified as prose). Advisories:
+  F-1 (discrimination replay script lived in temp dir only — replay output is
+  recorded evidence, not repo-reproducible); F-2 (receipt §4 "0.11 s" vs
+  evidence "0.10 s" — trivial); F-3 (NativeCommandError wrapper noise around
+  a pytest-asyncio deprecation warning; guard lines and pass line intact).
+- **L112 dispatched (VALIDATE):** independent review of the **ND-03
+  installer-transaction receipt** (`nd03-installer-transaction-l62-receipt-
+  20261210.md`) — deployment lifecycle contract record feeding the
+  reframe's deployment/ND picture. Read-only; no docker, no network, no
+  live-server contact.
+- **Lane count: 5 confirmed** (L107, L109, L110, L111, L112).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
