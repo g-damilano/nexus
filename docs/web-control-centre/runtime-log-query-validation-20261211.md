@@ -157,3 +157,45 @@ source handoff.** No tests/collection/execution, current acceptance, source
 qualification replay or new viewer result. Existing integration7H12/Q01/G17,
 installed/human/live/native and full D02 gates remain separate. Product
 obligations closed0; actual costs/savings UNKNOWN.
+
+## Versioned producer-contract agreement — 2026-12-11
+
+**AGREED_READY_FOR_BUILD.** Reviewed committed
+`runtime-log-query-contract-20261211.md` at
+`1027a55cb2b6737718abcfa2f4d6ddb8729f8dc7`,
+blob `51d60faab04952574f0ea266fbee8e45f153fc7b`.
+Earlier questions above remain the historical pre-design-read record.
+No material contradiction with reviewer LQ-01–12 or the qualified snapshot
+semantics was identified.
+
+| Earlier question | Committed resolution / agreement |
+| --- | --- |
+| Transport/representation | POST `/api/runtime-logs/query`; exactly five required fields; explicit export boolean. Exact versioned envelope, fixed query export filename, old GET/HEAD bodies/headers/query rejection untouched. |
+| Time syntax/precision | Exactly27 ASCII UTC characters with six fractional digits,1970..9998 Gregorian range; inclusive comparison, equal bounds valid. Only bounds admit null; offsets/rounding/coercion/variable precision refused. Matches actual canonical source timestamp representation. |
+| Severity/default/limit | Exact error, strict integer1..64 and boolean export, no omitted defaults. Filter every retrieved row, take newest matching tail in original sequence order; nonmonotonic producer times do not reorder rows. |
+| Coverage/counts | One snapshot64; N retrieved, M matched, R returned, query_truncated=M-R. Original14 source metadata fields copied separately, including ring-wide oldest/latest and upstream truncated/evicted counts; no unfiltered rows duplicated or all-ring/history completeness claim. |
+| Unavailable/admission/late authority | Exact sanitized400/503/401 behavior, existing415/413/admission conventions, type-safe validation before callbacks/serialization, post-body and post-serialization authorization checks plus final source-reference identity check. No await from capture through response; same-source lifecycle drift serves the one captured state, replacement refuses without another read. |
+
+The proposed snapshot coherence checks admit actual source states: empty detached
+generation0, attached empty, retained detached rows, reattached-cleared windows,
+and full256-row windows returning64 with truncated192. Full-ring oldest may
+precede the first returned row; query filtering never rewrites that metadata.
+Closed11-field rows and fixed severity/message/context remain the existing
+source contract, not a new sanitizer or raw-message channel.
+
+Together the real producer-to-handler requirement, exact-one retrieval, strict
+UTC/filter/limit rules, detached closed copies, loss/coverage metadata, matched
+export/read bodies, old-route literal preservation and narrow noninterference
+constraints cover reviewer LQ-01–12. Producer LQ01–09 labels are its grouping,
+not a renumbering or replacement of this reviewer's twelve critical obligations.
+
+Agreement is limited to mirrored server source plus new tests/BUILD evidence
+under explicit ownership. Source/Logger/executor/lifecycle/default activation
+remain read-only. Viewer STOP and all full-D02/installed/human/live ceilings
+remain unchanged. No cosmetic amendment, source-scope expansion or additional
+architecture loop is required by this review.
+
+This is **contract agreement, not execution/implementation acceptance**.
+BUILD still requires integrator source release; reviewer source inspection/tests
+await an explicit exact committed candidate handoff. No tests, requests, source/
+other-record/status/register changes, commits/push or operational actions here.

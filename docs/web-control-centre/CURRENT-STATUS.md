@@ -4360,6 +4360,23 @@ README-only discovery links, not application merges.
 - No tests/source edits, full D02/current-head acceptance, push/live operations
   or terminal declaration. Existing H12/Q01/G17 and other product gates remain.
 
+## 2026-12-11: LOG-Q agreement recorded; bounded source ownership released
+
+- Independent reviewer AGREED_READY_FOR_BUILD at `1027a55c`: all five
+  representation/precision/selection/coverage/admission questions resolved,
+  actual snapshot states admitted. Historical questions retained; no tests or
+  implementation acceptance inferred.
+- Integrator releases server mirrors, new test_runtime_log_query.py and new
+  BUILD receipt/evidence only. Existing GET/source/logger/lifecycle and other
+  APIs read-only; qualified source remains explicitly injected, never activated
+  by a request. No viewer/installed/browser or full D02 claim.
+- Fresh affected baseline/candidate required; independent LQ01–12 replay gated
+  until exact committed source. No new framework or unchanged full-suite replay.
+  Existing integration7H12/Q01/G17 and other product gates remain held.
+- Source contract excludes arbitrary search/service attribution, second reads,
+  all-ring/history completeness, raw messages, default/persistence changes,
+  push/live actions and terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
