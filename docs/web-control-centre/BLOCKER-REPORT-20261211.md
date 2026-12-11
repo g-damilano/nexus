@@ -2,10 +2,12 @@
 
 ## Outcome
 
-**Condition (b): stop this bounded campaign on recorded authority and
-prerequisite blockers.** No concrete independently runnable functional slice
-was identified under the current exclusions. This is not product completion,
-full HEAD acceptance, native-method certification or permission to deploy.
+**PROVISIONAL — terminal condition (b) is NOT established.** The author
+rejected the partial assessment as sufficient proof of exhaustive requirement
+and NOW-clause coverage. Clause-level reconciliation is in progress; this
+report records candidate blockers only. Its earlier stop declaration is
+superseded. It is not product completion, full HEAD acceptance,
+native-method certification or permission to deploy.
 
 Integration evidence base: `9c75a709`; restart checkpoint `acbac557` adds
 status documentation only. Publication is local only: no push or remote
@@ -93,5 +95,8 @@ accessibility/human tasks, real-host/VPN/traffic operations and remote
 publication. Historical results are not relabeled fresh; fixture evidence
 never substitutes for a HOLD gate. Cost/time telemetry is unavailable.
 
-No filler agents are launched. Resume only when an actual authorized runnable
-slice or changed prerequisite exists; this report does not solicit unblocking.
+Five bounded reconciliation lanes now cover acceptance/NOW clauses,
+deployment obligations, protected product specifications, procedure authority,
+and provider/ledger goals. Any uncovered legal functional slice must be
+resolved before reconsidering condition (b). No filler work or request to
+relax authority is implied.

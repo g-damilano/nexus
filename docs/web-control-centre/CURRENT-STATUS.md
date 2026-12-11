@@ -3467,6 +3467,26 @@ README-only discovery links, not application merges.
   register unchanged. Report, central fold and branch-local index are the
   sole integration write set. No application tests or remote publication.
 
+## 2026-12-11: author rejects partial terminal proof — reconciliation reopened
+
+- Supersedes the prior condition-(b) declaration, not sealed evidence:
+  partial frontier assessment did not establish exhaustive requirements,
+  NOW-clause coverage or pinned v0.7 compliance. Blocker report and index
+  now explicitly provisional; neither termination predicate is satisfied.
+- Five justified disjoint EXPLORE lines launched at base `efdb84f8`:
+  acceptance register/plan NOW clauses (same frontier session);
+  deployment obligations; protected product/UX/endpoint requirements;
+  local procedure authority/pinning; provider/ledger/execution goals.
+- Each writes only its assigned markdown under
+  `evidence/terminal-reconciliation-20261211/`. Every clause must map to
+  immutable evidence with applicable scope, named authority blocker, or
+  concrete runnable work. UNKNOWN is not HOLD. A live acceptance hold
+  does not by itself block source implementation.
+- Orchestrator integrates only; no duplicated delegated development,
+  tests, push, deployment/live/credential/worker/occupancy changes.
+  Five lanes active. Await actual coverage reports, not another inferred
+  all-blocked conclusion.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

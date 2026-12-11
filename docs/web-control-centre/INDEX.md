@@ -1,8 +1,8 @@
 # Recoverable development index
 
-**2026-12-11 bounded campaign stop:** [blocker report](BLOCKER-REPORT-20261211.md).
-Local-only integration; unresolved HOLD/NOT_RUN obligations and former-preview
-scope reconciliation. Not product completion, release or full HEAD acceptance.
+**2026-12-11 provisional blocker assessment:** [report](BLOCKER-REPORT-20261211.md).
+Terminal condition is not established; exhaustive clause reconciliation is
+in progress. Not product completion, release or full HEAD acceptance.
 
 **Provider setup state machine:** [Settings/API gates and exact evidence](provider-setup-state-v1.md).
 311 combined tests pass; separate55-case catalogue replay and17 actual headless
