@@ -4341,6 +4341,25 @@ README-only discovery links, not application merges.
 - No test run or compatibility/product acceptance from architecture review;
   no source/storage changes, push, live operation or terminal declaration.
 
+## 2026-12-11: filtered-log consumer contract and independent oracles frozen
+
+- [LOG-Q contract](runtime-log-query-contract-20261211.md) selects strict
+  protected POST `/api/runtime-logs/query`: five required fields, explicit-null
+  optional bounds, exact UTC microseconds, error severity, integer1–64 limit
+  and boolean export. Existing GET bodies/admission/filenames unchanged.
+- One qualified source.snapshot(64), match all retrieved rows, select newest
+  matching rows in source order. Separate retrieved/matched/returned/query-limit
+  counts preserve original upstream loss/coverage metadata; no all-ring/history
+  completeness. Fixed JSON/export filename and refusal semantics.
+- [Independent LQ01–12](runtime-log-query-validation-20261211.md) frozen without
+  producer-design inspection/tests. Integrator accepts narrow design for explicit
+  reviewer reconciliation, not automatic implementation/acceptance.
+- Proposed source boundary server mirrors/new query tests/receipt only; no source
+  policy, logger, lifecycle, ingestion, defaults, viewer or other endpoint changes.
+  VIEWER STOP untouched. BUILD awaits reviewer agreement and source handoff.
+- No tests/source edits, full D02/current-head acceptance, push/live operations
+  or terminal declaration. Existing H12/Q01/G17 and other product gates remain.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
