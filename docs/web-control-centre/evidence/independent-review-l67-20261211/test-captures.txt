@@ -1,0 +1,34 @@
+# L67 test captures — replay at pinned commit d1fa5461689d734dc3064270b91b45cb0c530300
+# Method: detached scratch worktree H:\nexus-l67-wt (clean checkout of the pin; main dirty
+# tree never used). Harness (exact, from worktree root):
+#   $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin <file>
+# Verbatim observed output below (pytest-asyncio deprecation warning preamble omitted
+# where noted; result lines and guard lines reproduced exactly as captured).
+
+## 1. tests/test_management_status_route.py (commit 14792366 family) — exit 0
+
+Packaged imports: <repo>/src/nexus; offline guard active
+........                                                                 [100%]
+8 passed in 0.82s
+Offline guard blocked events: []
+
+## 2. tests/test_management_deployment_transaction.py (commit d1fa5461 family) — exit 0
+
+Packaged imports: <repo>/src/nexus; offline guard active
+.......................................................................  [100%]
+71 passed in 0.11s
+Offline guard blocked events: []
+
+## 3. tests/test_management_status_projection.py (adjacent fixture suite, receipt regression claim 31) — exit 0
+
+...............................                                          [100%]
+31 passed in 0.07s
+Offline guard blocked events: []
+
+## 4. tests/test_management_server.py (adjacent suite, receipt regression claim 16 + 1 warning) — exit 0
+
+16 passed, 1 warning in 1.03s
+Offline guard blocked events: []
+
+Note: "<repo>" is the harness's own redaction of the absolute repo path (the worktree path
+in these runs), matching the guard-line convention recorded in both lane receipts.

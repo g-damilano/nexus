@@ -1,0 +1,12 @@
+# L67 worktree record (creation and teardown)
+
+- Created: `git worktree add --detach H:\nexus-l67-wt d1fa5461689d734dc3064270b91b45cb0c530300`
+  (detached HEAD at the review pin; clean checkout of committed blobs only — the dirty main
+  working tree with L63/L64 concurrent edits was never used for review or testing).
+- Verified in worktree: `git -C H:\nexus-l67-wt rev-parse HEAD` →
+  `d1fa5461689d734dc3064270b91b45cb0c530300`; `git status --porcelain` → empty (clean).
+- Tests run there: see test-captures.txt (4 suites, all exit 0).
+- Teardown: `git worktree remove --force H:\nexus-l67-wt` — removed successfully;
+  `git worktree list` afterwards shows no nexus-l67-wt entry. Scratch blob dumps outside the
+  repo (H:\nexus-l67-blob-*.py) deleted. No repo file was modified by this review except the
+  receipt and this evidence directory.
