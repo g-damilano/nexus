@@ -2999,6 +2999,31 @@ README-only discovery links, not application merges.
   checks (`bc0596c6…`/`d6abeeb3…`), no-closure framing, hygiene.
 - **Lane count: 5 confirmed** (L99, L101, L102, L103, L104).
 
+## 2026-12-11: L103 landed at `d3fceab5`; L105 dispatched
+
+- **L103 landed at `d3fceab5`** — review of the L74 oracle receipt
+  (`cd02c16d`): **all five questions SOUND**. The oracle pin is *demonstrated*
+  by three corroborating records (observed-behavior values match the module
+  blob's non-dict branch lines 319–322 field-for-field with exact citation;
+  test-diff blob indices `01cb0ce1..d2acab41` match committed blobs; test
+  output 45 passed / exit 0 / both guard lines verbatim; population
+  arithmetic 42→45 verified). **The `bb2d0747` mislabel is re-verified as a
+  blob** — 6 occurrences classified; receipt L12 is the sole prose mislabel;
+  **no load-bearing conclusion rests on it** (module-invariance is
+  blob-to-blob and independently confirmed true at `0fefb182`, `cd02c16d`,
+  `cd02c16d^`). L91's characterization holds from this receipt's
+  perspective; the reframe is consistent. Advisories: observed-behavior is a
+  curated note not raw stdout; test-3's "fixed vocabulary" wording overstates
+  (pins posture + non-raise + no-echo only); module-unmodified evidences the
+  final-pin leg only (start leg is recorded value, independently confirmed).
+  Hygiene clean; byte-identical landing→HEAD.
+- **L105 dispatched (VALIDATE):** independent review of the **currentness
+  receipt** (`acceptance-currentness-20261203.md`) — L100 verified the
+  currentness block's integrity; L105 audits the receipt's INTERNAL claims
+  and its alignment with the register's line-8 rule, which the reframe's §2.1
+  cohort-framing depends on. Read-only; no register edits.
+- **Lane count: 5 confirmed** (L99, L101, L102, L104, L105).
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
