@@ -4469,6 +4469,23 @@ README-only discovery links, not application merges.
 - Independent reconciliation required before release. Integration replay complete
   RED with same7H12; no source/test change, extra full run, push or acceptance.
 
+## 2026-12-11: ACR independent contract agreement; bounded BUILD released
+
+- Independent ACR review now AGREED_READY_FOR_BUILD for `a20e4193` contract plus
+  `a0ab3725` clarification. Initial D1 objection preserved; twelve independent
+  semantic oracles frozen NOT_RUN. No product acceptance inferred.
+- Integrator releases accounts/server mirrors, new account-change-review tests
+  and BUILD receipt/evidence only. Configuration projection suffices unchanged;
+  no schema/key/default/runtime/provider-setup/history/framework changes.
+- Actual protected no-secret preview, exact desired saved-membership impact,
+  owner/session one-use confirmation and canonical save with original CAS.
+  Retain unknown legacy/runtime impact and metadata-without-reverification wording.
+  Match authenticated owner/session/token before take; canonical scope drift
+  after take consumes with zero saves. Old GET/PUT behavior unchanged.
+- Integrated7F/4466P source freeze is released, H12/Q01/G17 not closed. Fresh
+  affected baseline/candidate then exact committed independent validation required;
+  no unchanged full-suite replay. No push/live operation or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
