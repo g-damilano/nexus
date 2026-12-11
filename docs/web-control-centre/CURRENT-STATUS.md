@@ -3833,6 +3833,26 @@ README-only discovery links, not application merges.
   validator records. Independent acceptance pending new exact committed replay.
   No library/server/UI/account/default/schema expansion, push or live operation.
 
+## 2026-12-11: independent completion-fence correction accepted in backend scope
+
+- Exact candidate `57582cfa`: fresh92 collected/92 passed/11.38s/native exit0/
+  guard[]. Original held-out cleanup test now reaches zero-save/byte-preservation
+  assertions; all four final-hold regressions pass with unchanged config/key,
+  rejected state and cleared proof/secret fields.
+- All34 candidate/dependency/evaluator hashes unchanged, source mirrors equal.
+  Sealed original failed receipt plus9 evidence files remain10/10 byte-identical:
+  historical142/1 failure is retained, not converted retroactively to a pass.
+- Independent PASS_SCOPED_BACKEND only. PDC08 caller missing/wrong-key,
+  PDC10 UI/DOM and PDC12 rendered consumer/service-control partials remain.
+  UI503 gate and default unavailable/simulation semantics unchanged. No full
+  Settings, namespace, downgrade, acquisition/update or operational acceptance.
+- Integrator scanned10 new validator files: zero credential-pattern matches.
+  Producer PermissionError cleanup limitation retained; no cleanup/permission
+  workaround. This92 run did not print that notice, not general cleanup proof.
+- Candidate code unchanged while source-only acquisition interface contract
+  phase continues. New source BUILD awaits contract completeness and owner
+  handoff. No filler workers, push, live operations or terminal declaration.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

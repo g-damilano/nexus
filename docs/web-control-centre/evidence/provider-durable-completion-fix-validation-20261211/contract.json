@@ -1,0 +1,19 @@
+{
+  "candidate_commit": "57582cfa9be017ab9edce4461d4540cc5d9f54ec",
+  "previous_failed_candidate": "ee7620470e84c1835d2ca5e49f79f07eb1880f0b",
+  "original_failed_result": "142 passed / 1 failed / native exit1 / guard[]",
+  "frozen_oracles": "PDC-01 through PDC-12, unchanged",
+  "original_independent_test": "docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py",
+  "planned_population": {
+    "tests/test_provider_durable_completion.py": 44,
+    "tests/test_provider_setup.py": 32,
+    "tests/test_provider_setup_http_integration.py": 6,
+    "original_independent_controls": 10
+  },
+  "carry": "55 unchanged reader cases and exact unchanged account/dependency closure",
+  "dependency_diff_native_exit": 0,
+  "no_source_or_test_corrections": true,
+  "original_receipt_and_evidence": "sealed, read-only; before/after byte hashes required",
+  "cleanup_limit": "preserve existing best-effort PermissionError limitation; no cleanup retries or permission change",
+  "partial_residuals": ["PDC-08 new caller missing/wrong key", "PDC-10 DOM", "PDC-12 UI and actual service-control ceiling"]
+}

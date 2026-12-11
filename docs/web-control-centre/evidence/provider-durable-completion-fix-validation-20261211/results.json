@@ -1,0 +1,86 @@
+{
+  "candidate_commit": "57582cfa9be017ab9edce4461d4540cc5d9f54ec",
+  "previous_failed_candidate": "ee7620470e84c1835d2ca5e49f79f07eb1880f0b",
+  "decision": "PASS_SCOPED_BACKEND",
+  "not_full_PDC_or_settings_delivery_acceptance": true,
+  "initial_head_matched": true,
+  "initial_worktree_clean": true,
+  "source_tree_before_after_diff_native_exits": [0, 0],
+  "unchanged_dependency_diff_native_exit": 0,
+  "captured_candidate_dependency_evaluator_hashes": 34,
+  "all_candidate_hashes_unchanged": true,
+  "setup_mirrors_raw_byte_equal": true,
+  "setup_git_blob_both_mirrors": "ad5a41c7018ee290861b22d68dd07b92c16737e5",
+  "setup_sha256_both_mirrors": "d360ab929a75d86da7a0d27106fcc6a1975cfee5755fc3943fb02b02b8ee8d94",
+  "changed_test_sha256": "40ae60002d5b2b14d8d044401e824a4943b9b2cad7ea1252fcbfc3f56c7e4070",
+  "original_independent_test_sha256_unchanged": "add29610fa185af33246d7b0bc942b767b24a6196b29f6f5a5b8952f5c42cac8",
+  "sealed_original": {
+    "files_checked": 10,
+    "all_byte_lengths_and_sha256_unchanged": true,
+    "original_failed_result_retained": "142 passed / 1 failed / native exit1 / guard[]",
+    "receipt_sha256": "123170fe876aef60457453298d1b4ce16759bc3435d9242f9ece23449ce87ef2",
+    "failure_capture_sha256": "6a661649d9f314d3d745961ea3668fc081c294340923c8fdc6ad5cb09e0ab79c"
+  },
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10",
+  "platform": "Windows AMD64",
+  "versions": {
+    "pytest": "9.2.0", "pytest-asyncio": "1.5.0",
+    "cryptography": "51.0.0", "aiohttp": "3.14.5"
+  },
+  "imports": "packaged src/nexus checked by unchanged safe harness",
+  "guard_preflight_native_exit": 0,
+  "command": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py -q -vv --tb=short -o addopts= -p pytest_asyncio.plugin tests/test_provider_durable_completion.py tests/test_provider_setup.py tests/test_provider_setup_http_integration.py docs/web-control-centre/evidence/provider-durable-completion-validation-20261211/test_independent_pdc.py",
+  "result": {
+    "collected": 92, "passed": 92, "failed": 0,
+    "skipped": 0, "xfailed": 0, "deselected": 0,
+    "elapsed_pytest_seconds": 11.38, "native_exit": 0,
+    "blocked_guard_events": []
+  },
+  "populations": {
+    "tests/test_provider_durable_completion.py": 44,
+    "tests/test_provider_setup.py": 32,
+    "tests/test_provider_setup_http_integration.py": 6,
+    "original_independent_controls": 10
+  },
+  "carried_not_rerun": {
+    "reader_curator_cases": 55,
+    "account_internal_validation": "unchanged exact dependency closure from prior PAB validation"
+  },
+  "final_mapping_regressions": {
+    "cleanup_hold": "PASS_zero_save_exact_configuration_key_preservation_rejected_and_cleared",
+    "provider_hold": "PASS_zero_save_exact_configuration_key_preservation_rejected_and_cleared",
+    "inflight": "PASS_zero_save_exact_configuration_key_preservation_rejected_and_cleared",
+    "phase": "PASS_zero_save_exact_configuration_key_preservation_rejected_and_cleared",
+    "original_cleanup_hold_oracle_unchanged": "PASS_zero_save_configuration_preserved_completion_disabled"
+  },
+  "oracles": {
+    "PDC-01": "PASS_SCOPED_FRESH_DURABLE_PLUS_CARRIED_READER",
+    "PDC-02": "PASS_SCOPED",
+    "PDC-03": "PASS_SCOPED",
+    "PDC-04": "PASS_SCOPED",
+    "PDC-05": "PASS_SCOPED_CORRECTION",
+    "PDC-06": "PASS_SCOPED_BACKEND",
+    "PDC-07": "PASS_SCOPED_IN_PROCESS",
+    "PDC-08": "PARTIAL_NEW_CALLER_MISSING_WRONG_KEY_NOT_RUN",
+    "PDC-09": "PASS_SCOPED_IN_PROCESS",
+    "PDC-10": "PARTIAL_DOM_NOT_RUN",
+    "PDC-11": "PASS_SCOPED_TESTED_HANDLER",
+    "PDC-12": "PARTIAL_BACKEND_ONLY_UI_SERVICE_CONTROL_CEILING"
+  },
+  "cleanup": {
+    "fresh_run_cleanup_incomplete_message": false,
+    "prior_producer_PermissionError_limit_preserved": true,
+    "retained_directories_deleted": false,
+    "permissions_changed_or_cleanup_retry": false,
+    "general_cleanup_reliability_qualified": false
+  },
+  "raw_capture_and_generated_manifest_encoding": "UTF-16LE BOM, read using encoding=utf-16",
+  "authored_receipt_and_json_encoding": "UTF-8",
+  "test_retries_or_source_test_oracle_fixes": 0,
+  "full_suite_or_PAB_internals_rerun": false,
+  "real_credentials_network_UI_browser_docker_workers_occupancy": "NOT_USED_OR_CHANGED",
+  "commits_push_status_register_edits": false,
+  "publication_readback": "NOT_RUN_INTEGRATOR_OWNED",
+  "active_wait_tokens_provider_cost_comparative_savings": "UNKNOWN"
+}
