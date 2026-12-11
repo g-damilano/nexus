@@ -1,0 +1,82 @@
+=== L73 independent recomputation vs L65 / L68 records — comparison and attribution ===
+Lane: L73 (VALIDATE). Build: docker buildx build --no-cache --load from detached worktree
+H:\nexus-l73-wt at pin 210aac99e0b685a368a0c330bf26f38579e92e39 (file 01, file 03).
+
+== ISOLATION STATUS OF THE L73 BUILD ==
+Cached CONTENT steps: ZERO. COPY x2, RUN pip install (full fresh dependency download),
+RUN useradd/groupadd, WORKDIR /var/lib/nexus — all re-executed (file 03).
+Cached steps: exactly ONE — #5 [2/7] WORKDIR /build (CACHED). Cause: source-verified in
+file 02 (BuildKit v0.35.1 applies llb.IgnoreCache to RUN and COPY/ADD ops only; the WORKDIR
+Mkdir op never receives it and can match cache records when the parent/base digest is stable).
+This build therefore has STRICTER content isolation than the L68 build (same single cached
+step, same cause), and is a valid independent recomputation of all content.
+
+== SOURCE IDENTITY (comparability basis — file 01) ==
+Build-context inputs byte-identical at L65 pin 3f4c643b, L68 pin 14792366, lane-start pin
+bd0ec57b, and L73 pin 210aac99: Dockerfile bc0596c6..., Dockerfile.dockerignore d6abeeb3...,
+pyproject.toml ebf7829a..., README.md 9949060b..., src/nexus tree 94f5be6d...
+=> The L73 build targeted the same content L65 and L68 built. Any digest difference is
+attributable to build environment/semantics, NOT source drift.
+
+== DIGEST COMPARISON ==
+base image          | L65/L68: python:3.12.10-slim-bookworm@sha256:fd95fa22...1588db
+                    | L73: same (log #4 resolve fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db)  -> MATCH
+platform manifest   | L65: 15b4c824838e29bdd63303ea56ed526284a22e5d3f2e492ca2a06be2b103f543
+                    | L68: 52299d95ce38ec0cd96a1d3327af07b119c95a1a5d09005473f75a93c428559c
+                    | L73: be0f6506c219... see file 03 line 112 (exact: be0f6506c2e924b30216ce13fe16ee124370824403194fe7f993f81202ef0b2e)  -> DIFFERS from both
+config              | L65: 29c42e9dc77950405e6efa60e0a5a13b8bd3469907fa53e7f405248968ce1076
+                    | L68: f284e4c0ade052fc1b4be7a587e531ae22cc3ae53701e45218f88975daebc16d
+                    | L73: a539e1509081d3bb15cd02d1e8b37dd612d3218f7663b72fcc108ade709bf04f  -> DIFFERS from both
+attestation manifest| L65 r1: 2d483059... / r2: fbfee5fd...; L68: dd6f109e...; L73: 77d6eba62c1901a6b8387c1964094d1a0c5155a300e542b7f51078f7649a757b
+                    -> per-build element (L65 established); not a verdict input
+manifest list (image ID) | L65 r1: 64e70d7b... / r2: 86558a9b...; L68: 13dd62d9...; L73: 211e38c3b18674fcd2b0e37fdd32a27cfce4757ceb07f5c10715a8a954f6e576
+                    -> per-build element; not a verdict input
+wheel (pip-built)   | L65 r1: e6c44e2e3479a187e3517e773f63e04278fed41d62c5730ef3df653f4a62fe size 318786 (as recorded in L65 file 04)
+                    | L68: e466fefe1cfcff3da18f12e753338b6f6c3295cf2044950253fc29ee7b261c41 size 318786
+                    | L73: 9d3111c563aeb7372d1e47b6f8faa8ccc8a01bcf8865456e8c3642a11a6dcb38 size 318786 (file 03 line 92)
+                    -> three builds, three distinct digests, IDENTICAL size
+rootfs layers       | L65 recorded first ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bd... and
+                    | last 5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, 10 total.
+                    | L73 (file 07): 10 layers; FIRST == ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bdbbf337d6d28b3783 (MATCH);
+                    | LAST == 5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef (MATCH).
+                    | Middle 8 layers: L65/L68 did not record them and their images are deleted -> NOT COMPARABLE (open).
+config Created      | L65: 2026-12-11T05:25:58.998340184Z; L73: 2026-12-11T08:53:48.833251711Z (file 07)
+                    -> per-build timestamp; differs
+
+== ATTRIBUTION (what explains the differences) ==
+A1. CONFIG digest differs at minimum because of the per-build `Created` timestamp
+    (observed: L65 05:25:58Z vs L73 08:53:48Z). This alone guarantees a different config
+    digest for any two fresh builds, independent of layer content. ESTABLISHED (observed).
+A2. LAYER content varies per build via installed-file mtimes: a controlled local probe
+    (two `pip wheel` builds of the SAME worktree source, 10 s apart, no docker involved)
+    produced two DIFFERENT wheel digests at identical size (318983): 2a449e8c... vs
+    bba2de28...; zip analysis: 109 entries, names identical, exactly 5 timestamps differ —
+    the generated dist-info entries (METADATA, WHEEL, entry_points.txt, top_level.txt,
+    RECORD — stamp = wheel-build time), the other 104 carry source-file mtimes. Inside the
+    L73 image (read-only docker run --rm probe, entrypoint overridden to python): ALL
+    site-packages files for nexus_router (dist-info AND nexus/*.py) carry mtime
+    2026-12-11 08:53:41 UTC = pip-install wall-clock time of THIS build — pip does NOT
+    preserve wheel zip timestamps. Therefore every fresh build's pip-install layer tar
+    embeds different mtimes -> different diff_id -> different rootfs -> different config/
+    manifest. MECHANISM ESTABLISHED (observed on L73 image + probe); whether L65/L68's
+    middle layers actually differed from L73's is NOT directly verifiable post-hoc
+    (images deleted, middle digests unrecorded) — recorded as OPEN.
+A3. Wheel digest variance across L65/L68/L73 (same size, different bytes) is consistent
+    with A2's mechanism at the wheel level (dist-info build-time stamps + source-checkout
+    mtimes varying per worktree). OBSERVED (three lanes).
+A4. Attestation/manifest-list digests differ per build — established by L65 (default
+    BuildKit provenance attestation embeds per-build data). Not a verdict input.
+A5. First and last rootfs layers MATCH L65's recorded values exactly -> base-image layers
+    and the final step layer are deterministic across builds. OBSERVED.
+
+== VERDICT ==
+DIFFERENCES RECORDED. The L73 build is an independent recomputation with ZERO cached content
+steps (strictest isolation achieved on this host; the single cached step is the non-content
+WORKDIR mkdir op, cause source-verified in file 02). Platform manifest, config, wheel and
+manifest-list digests DIFFER from the L65 and L68 records. Attribution: per-build config
+`Created` timestamp (established) + per-build installed-file mtimes in the pip layer
+(mechanism established; cross-build layer comparison open). On this host/toolchain
+(Docker Desktop 29.10.1, BuildKit v0.35.1, pip 25.0.1, no SOURCE_DATE_EPOCH), fresh
+--no-cache recomputation of this image is NOT digest-stable across builds. No H14/reproducibility
+certification is claimed; the open items (middle-layer digests vs L65/L68; SOURCE_DATE_EPOCH
+behavior; raw attestation field-level diff; cross-host reproducibility) remain open.

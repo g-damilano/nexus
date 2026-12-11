@@ -1,0 +1,43 @@
+=== L73 cleanup verification — what was removed, what remains, boundary checks ===
+Date: 2026-12-11 (post-build cleanup pass).
+
+== REMOVALS (only l73-attributable items) ==
+1. Image tag + manifest list: `docker rmi nexus-management:l73-nc`
+   Output: "Untagged: nexus-management:l73-nc" / "Deleted: sha256:211e38c3b18674fcd2b0e37fdd32a27cfce4757ceb07f5c10715a8a954f6e576"
+   (211e38c3... is the L73 manifest-list Id recorded in files 05/07.)
+2. Scratch worktree: `git worktree remove --force H:\nexus-l73-wt` + `git worktree prune`
+   Verified: Test-Path H:\nexus-l73-wt => False; `git worktree list` has no l73 entry.
+3. Local wheel probe dir: C:\Users\giaco\AppData\Local\Temp\opencode\l73-wheel-probe removed.
+   Verified: Test-Path => False.
+NO broad prune was run; no other images/tags/containers/volumes/networks were touched.
+
+== BEFORE/AFTER IMAGE DELTA (files 09 -> 10, `docker images -a`) ==
+Compare-Object of 09-images-after-build.txt vs 10-images-after-cleanup.txt:
+  removed: exactly one entry — "nexus-management:l73-nc 211e38c3b186" (the L73 tag)
+  added:   NONE (no new images, no new dangling entries created by cleanup)
+
+== ZERO-RESIDUE SWEEP (run after cleanup, 2026-12-11) ==
+- docker images -a grep "l73":        no hits
+- docker ps -a grep l73:              no hits (only pre-existing nexus-preview container)
+- docker volume ls grep l73:          no hits
+- docker network ls grep l73:         no hits
+- dangling images (docker images -f dangling=true -q): count 0
+=> zero l73 residue in images, containers, volumes, networks.
+
+== PROTECTED IMAGES UNTOUCHED ==
+- nexus-management:development  c5796335857b  (present, Id unchanged)
+- nexus-management:l60-v2       19d54e1969b1  (present, Id unchanged)
+- nexus-preview container 4e3fe5827e9c (nexus-management:development) still Up.
+Other lanes' images (nexus-qualification:*, nexus-entry-base:*, nexus-native-proof:*, etc.)
+were NOT touched — they are outside this lane's write scope and were never targets.
+
+== PREVIEW LIVENESS (read-only check) ==
+GET http://127.0.0.1:8765/health -> HTTP 200, body {"management": "available"}
+(nexus-preview on nexus-management:development unaffected by the lane.)
+
+== REPO WRITE BOUNDARY (compliance) ==
+This lane created ONLY:
+  docs/web-control-centre/nocache-cause-l73-receipt-20261211.md (receipt, written after this file)
+  docs/web-control-centre/evidence/nocache-cause-l73-20261211/ (evidence dir: files 01-11)
+No commits, no pushes, no changes to nexus-preview / nexus-state / development / l60-v2 or
+any other image/tag; no changes outside the boundary. Orchestrator is sole committer.

@@ -1,0 +1,72 @@
+﻿[
+    {
+        "Id": "sha256:211e38c3b18674fcd2b0e37fdd32a27cfce4757ceb07f5c10715a8a954f6e576",
+        "RepoTags": [
+            "nexus-management:l73-nc"
+        ],
+        "RepoDigests": [
+            "nexus-management@sha256:211e38c3b18674fcd2b0e37fdd32a27cfce4757ceb07f5c10715a8a954f6e576"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-11T08:53:48.833251711Z",
+        "Config": {
+            "User": "10001:10001",
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.10",
+                "PYTHON_SHA256=07ab697474595e06f06647417d3c7fa97ded07afc1a7e4454c5639919b46eaea",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_NO_CACHE_DIR=1",
+                "NEXUS_STATE_DIR=/var/lib/nexus"
+            ],
+            "Entrypoint": [
+                "nexus-management"
+            ],
+            "Cmd": [
+                "--container-gateway"
+            ],
+            "Volumes": {
+                "/var/lib/nexus": {}
+            },
+            "WorkingDir": "/var/lib/nexus",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 239856973,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bdbbf337d6d28b3783",
+                "sha256:edf2e8d9a6f19eeb93e6adb712ccda0d8e687effd6a79400f258d957f40321a1",
+                "sha256:4a0992abe543a127be2561cc40cd50315516bfbf9d6169f06f3f8d30166fa6ab",
+                "sha256:de0b11a690a6e81271e41db48dea18fc39104f7ba2034e2ecf6971586f66021b",
+                "sha256:5d146c05f939f784da7eb9f611a114a7ba7e30be358f166647bff47cff15a133",
+                "sha256:c7930d955f32b8674e7ff5251ba97f479326548d7a104708372ad679822f8861",
+                "sha256:426698bec098924b8eabaf6faec4f128cb639077eb7eb676729849b18fe3c36a",
+                "sha256:4d5c23b9f9c0f9787f82c0b23b1023f75d5f366ec297b54a2abe2ab9a908ca39",
+                "sha256:6f863645357df0c12a388a68fd74b98102acbbcfe2ad7a7ff0c715b679d32209",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-11T08:54:00.535167683Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:211e38c3b18674fcd2b0e37fdd32a27cfce4757ceb07f5c10715a8a954f6e576",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "ei6bamkbvtpxe1frxks9i9rep",
+                    "CreatedAt": "2026-12-11T08:54:03.155175272Z"
+                }
+            ]
+        }
+    }
+]

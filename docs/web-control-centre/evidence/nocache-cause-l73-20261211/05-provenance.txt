@@ -1,0 +1,75 @@
+=== L73 provenance — build inputs, toolchain, digests, environment ===
+Lane: L73 (VALIDATE). Date: 2026-12-11.
+
+== REPOSITORY / BUILD CONTEXT ==
+Feature repo:      H:\nexus-wcc-v01 (branch head at lane start: 210aac99e0b685a368a0c330bf26f38579e92e39)
+Build worktree:    H:\nexus-l73-wt — DETACHED at 210aac99e0b685a368a0c330bf26f38579e92e39,
+                   clean status, removed at lane end (file 06). NEVER the live tree.
+Dockerfile:        docker/management.Dockerfile (blob bc0596c6...)
+dockerignore:      docker/management.Dockerfile.dockerignore (blob d6abeeb3...) — per-Dockerfile
+                   ignore file; repo-root .dockerignore (blob 0cead70e...) is NOT used by this
+                   Dockerfile path. Blob identity of all five build inputs verified at four pins
+                   (3f4c643b / 14792366 / bd0ec57b / 210aac99) — file 01. => comparability with
+                   L65 and L68 preserved.
+Build args:        ZERO (no --build-arg passed; Dockerfile declares none used at build).
+Source tree:       src/nexus tree blob 94f5be6d..., pyproject.toml ebf7829a...,
+                   README.md 9949060b... (identical at all four pins, file 01).
+
+== BUILD COMMAND AND TIMING ==
+Command:           docker buildx build --no-cache --load -f docker/management.Dockerfile
+                   -t nexus-management:l73-nc .   (run from H:\nexus-l73-wt)
+Start:             2026-12-11T09:53:22+01:00
+End:               2026-12-11T09:54:06+01:00 (~43.8 s)
+Exit:              0
+Log:               file 03-build-log-buildx-nc.txt (cmd redirection, full stdout+stderr)
+Isolation:         ZERO cached CONTENT steps (COPY x2, RUN pip, RUN useradd, WORKDIR
+                   /var/lib/nexus all fresh); ONE cached non-content step (#5 WORKDIR /build,
+                   cause in file 02).
+
+== TOOLCHAIN (captured 2026-12-11, post-build) ==
+Docker client/server: 29.10.1 / 29.10.1 (Docker Desktop), context desktop-linux,
+                      driver overlayfs (daemon info), containerd image store namespace moby.
+buildx:               v0.39.0 (360040a78d6113dc84e5d4dcdf0f438e1be7a41f)
+BuildKit:             v0.35.1 (builder desktop-linux, docker driver — bundled with Docker
+                      Desktop 29.10.1; the version whose source was verified in file 02)
+Local Python:         3.12.10; pip 25.0.1 (host wheel-timestamp probe only; the in-image
+                      build uses the image's own toolchain, not this)
+Base image:           python:3.12.10-slim-bookworm resolved to
+                      @sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+                      (log #4) — same reference as L65/L68.
+
+== L73 IMAGE DIGESTS (tag nexus-management:l73-nc, local only) ==
+Platform manifest:    sha256:be0f6506c2e924b30216ce13fe16ee124370824403194fe7f993f81202ef0b2e (log #11)
+Config:               sha256:a539e1509081d3bb15cd02d1e8b37dd612d3218f7663b72fcc108ade709bf04f (log #11)
+Attestation manifest: sha256:77d6eba62c1901a6b8387c1964094d1a0c5155a300e542b7f51078f7649a757b (log #11)
+Manifest list (Id):   sha256:211e38c3b18674fcd2b0e37fdd32a27cfce4757ceb07f5c10715a8a954f6e576
+                      (docker image inspect + RepoDigests nexus-management@sha256:211e38c3...)
+Config Created:       2026-12-11T08:53:48.833251711Z (file 07)
+BuildKit build ref:   Created 2026-12-11T08:54:03.155175272Z (Identity, file 07)
+RootFS:               10 layers; first sha256:ace34d1d784c01e3f9d156687089e8f58f786e23ccd097bdbbf337d6d28b3783,
+                      last sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef
+                      (file 07) — both MATCH L65's recorded first/last.
+Wheel (in build):     nexus_router-0.1.0-py3-none-any.whl size 318786
+                      sha256:9d3111c563aeb7372d1e47b6f8faa8ccc8a01bcf8865456e8c3642a11a6dcb38 (log #8 line 92)
+User/WorkingDir:      10001:10001 / /var/lib/nexus (file 07)
+L65 reference:        manifest 15b4c824838e29bdd63303ea56ed526284a22e5d3f2e492ca2a06be2b103f543,
+                      config 29c42e9dc77950405e6efa60e0a5a13b8bd3469907fa53e7f405248968ce1076,
+                      wheel e6c44e2e3479a187e3517e773f63e04278fed41d62c5730ef3df653f4a62fe
+L68 reference:        manifest 52299d95ce38ec0cd96a1d3327af07b119c95a1a5d09005473f75a93c428559c,
+                      config f284e4c0ade052fc1b4be7a587e531ae22cc3ae53701e45218f88975daebc16d,
+                      wheel e466fefe1cfcff3da18f12e753338b6f6c3295cf2044950253fc29ee7b261c41
+
+== HOST WHEEL-TIMESTAMP PROBE (attribution evidence, file 04) ==
+Two local `pip wheel` builds of the same worktree source, 10 s apart (2026-12-11 ~10:15 local):
+size 318983 both; digests DIFFER (2a449e8c... vs bba2de28...); 109 entries, names identical,
+5 dist-info entries differ in timestamp only (content identical); 104 source entries share
+checkout-time mtimes. Probe dir removed after use. NOTE: probe wheel size (318983) differs from
+the in-image wheel (318786) — different setuptools/pip environment on host vs image; the probe
+establishes the TIMESTAMP mechanism, not byte-parity with the image build.
+
+== LIMITS ==
+- docker image inspect (containerd store) did not expose Config.History; no history/diff_id
+  comparison claimed (file 08 records what WAS retrievable).
+- BuildKit v0.35.1 source fetched from upstream tag v0.35.1 at raw.githubusercontent.com on
+  2026-12-11; the bundled binary's exact patch level beyond the version string is not
+  independently verified (file 02, limits section).

@@ -1,0 +1,65 @@
+L73 NO-CACHE CAUSE DIAGNOSIS — PRECHECK / WORKTREE ISOLATION
+Captured: 2026-12-11 09:50:41 +01:00 (local)
+Lane role: VALIDATE (diagnostic). Orchestrator is sole committer; this lane commits nothing.
+
+== PIN RECOVERY ==
+Lane-start pin (recorded earlier this session): bd0ec57b63c5ed28603c48639291ae65638b228d
+  (== L68 receipt commit). Branch advanced in the interim by orchestrator landings of
+  other lanes (L72/L74/L75 folded at 210aac99; L76/L77/L78 dispatched). No lane artifact
+  of L73 was persisted before this precheck (no worktree, no evidence files, no l73-* image),
+  so the pin is deliberately re-established here.
+Re-pin for this lane: 210aac99e0b685a368a0c330bf26f38579e92e39
+  (current feature/web-control-centre-v01 HEAD at build time; commit subject:
+  "docs(status): fold L72 4568e8e2 + L74 cd02c16d + L75 56c80890 landings ...")
+Ancestry: bd0ec57b is an ancestor of 210aac99 (linear feature-branch advancement).
+
+== BUILD-INPUT IDENTITY ACROSS PINS (recomputation comparability basis) ==
+Blob hashes verified identical at L65 pin 3f4c643b, L68 pin 14792366, lane-start pin
+bd0ec57b, and re-pin 210aac99:
+  docker/management.Dockerfile            bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd (== L65/L68 record)
+  docker/management.Dockerfile.dockerignore d6abeeb35e61263c440d3d069a00f4d49e17c412 (== L65/L68 record)
+  pyproject.toml                          ebf7829ab9023eba257754ed3af471801482f5b2 (== L65/L68 record)
+  README.md                               9949060bb39d5871dcde687ac572a47a0fc842ca (== L65/L68 record)
+  src/nexus (tree)                        94f5be6df99666ca26cc067ed27d74406162358e (== L65/L68 record)
+  repo-root .dockerignore                 0cead70ec186cf022ae6d99b5f040a50b3b7573a (same at all four pins;
+                                           not the file L65/L68 recorded — they recorded the
+                                           per-Dockerfile dockerignore above)
+=> A build at 210aac99 targets byte-identical build context inputs as the L65/L68 builds.
+   Digest comparison vs L65/L68 records is therefore content-comparable; any difference
+   would be attributable to build-environment/semantics, not source drift.
+
+== SCRATCH WORKTREE (detached; live tree untouched) ==
+Path: H:\nexus-l73-wt
+Created: git worktree add --detach H:\nexus-l73-wt 210aac99e0b685a368a0c330bf26f38579e92e39
+HEAD in worktree: 210aac99e0b685a368a0c330bf26f38579e92e39 (detached)
+git status --porcelain: empty (clean)
+Worktree blobs re-verified after checkout:
+  docker/management.Dockerfile             bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd
+  docker/management.Dockerfile.dockerignore d6abeeb35e61263c440d3d069a00f4d49e17c412
+  pyproject.toml                           ebf7829ab9023eba257754ed3af471801482f5b2
+  README.md                                9949060bb39d5871dcde687ac572a47a0fc842ca
+  src/nexus tree                           94f5be6df99666ca26cc067ed27d74406162358e
+Live tree (H:\nexus-wcc-v01) untracked paths at precheck (other lanes' evidence only; not touched):
+  docs/web-control-centre/evidence/goal-state-reconciliation-l69-20261211/
+  docs/web-control-centre/evidence/installed-browser-replay-full-l45c-20261211/
+  docs/web-control-centre/goal-state-reconciliation-l69-20261211.md
+Other lanes' worktrees present and NOT touched: nexus-baseline-l41, nexus-campaign,
+  nexus-fullsuite, nexus-fullsuite-l44, nexus-l76, nexus-l77, nexus-l78.
+
+== HOST / BUILDER STATE (pre-build) ==
+docker buildx version: v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f
+Builder in use: desktop-linux* (default), driver=docker, status=running
+BuildKit version: v0.35.1 (bundled with Docker Desktop; containerd snapshotter worker)
+docker version (client/server): 29.10.1 (per L68 record; re-verified in build log header)
+Protected images pre-build (must remain untouched):
+  nexus-management:development  c5796335857b (container 4e3fe5827e9c, Up 7 hours, 127.0.0.1:8765->8766/tcp)
+  nexus-management:l60-v2       19d54e1969b1
+l73 residue pre-build: NONE (no l73-* images, no l73 containers/volumes/networks)
+
+== BUILD COMMAND PLANNED (stronger isolation attempt per lane rule) ==
+  docker buildx build --no-cache --load -f docker/management.Dockerfile -t nexus-management:l73-nc .
+Run from: H:\nexus-l73-wt (detached scratch worktree), build context = worktree root "."
+Parity with L68: same Dockerfile blob, same context content (byte-identical inputs proven above),
+same builder/driver (desktop-linux, docker driver, BuildKit v0.35.1), zero build args,
+default platform linux/amd64. `--load` is explicit for the docker driver (no-op there but
+records intent); log captured via cmd redirection to avoid PowerShell stderr wrapper artifacts.
