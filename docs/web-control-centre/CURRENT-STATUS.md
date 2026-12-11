@@ -2144,6 +2144,32 @@ README-only discovery links, not application merges.
   phase** (no report yet; not polled). Blocker-report reframe remains
   sequenced behind the L45c outcome.
 
+## 2026-12-11: L66 landed at `6a174d2e`; L70 dispatched — lane count 5 + L45c evidence phase
+
+- **L66 landed at `6a174d2e`** — rendered-UI browser recheck at pin
+  `14792366` (detached-worktree source run, port 18775): **all five checks
+  PASS observed** — root render 200/30020 B sign-in shell; **skip-link focus
+  closes the L48 check-6 deviation in a real browser** (Enter →
+  `activeElement.id === "main"`); icon honored via network (2×
+  `GET /nexus-mark.svg` → 200) with **zero `/favicon.ico` probes in Chrome
+  158** (L48's console error gone; server route still 401 by design per L57
+  option (a)); console 0 entries; `/status` 200 matching L61's frozen oracle
+  (`fixture_only: true`, flags false). Caveats preserved: Chrome-only (Safari
+  caveat untested), `Sec-Fetch-Site` navigation gate reproduced and worked
+  around same-origin (not a regression), mid-lane HEAD drift recorded.
+  Teardown verified (process killed, port free, worktree removed, zero
+  residue); credential scan clean; register untouched; Q02 disposition stays
+  orchestrator territory.
+- **L70 dispatched (VALIDATE):** independent review of `3f4c643b` (ND-04
+  no-login contract) — the lane's receipt disclaimed independent review;
+  this supplies it: oracle strength (denial-only/flags/fail-closed proof),
+  consumption discipline vs the frozen resolver, spec fidelity (lines
+  69–71/108/111), non-claim consistency, optional harness re-run at the pin.
+  Committed blobs only; disjoint from L63/L67/L68/L69.
+- **Lane count: 5 confirmed** (L63, L67, L68, L69, L70) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
