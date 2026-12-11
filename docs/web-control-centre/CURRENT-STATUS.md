@@ -2170,6 +2170,30 @@ README-only discovery links, not application merges.
   phase** (no report yet; not polled). Blocker-report reframe remains
   sequenced behind the L45c outcome.
 
+## 2026-12-11: L63 landed at `4b50f056`; L71 dispatched — lane count 5 + L45c evidence phase
+
+- **L63 landed at `4b50f056`** — ND-05 Pi-hole/DNS coexistence vocabulary
+  in `scripts/management_topology_preflight.py` (contract id unchanged): new
+  `dns_ownership` observation domain (declaration-only, nothing probed),
+  pure fail-closed rules — malformed/contradictory declarations → UNKNOWN;
+  port-53 occupant vs planned publication → CONFLICT; existing DNS owner vs
+  publication → CONFLICT; closed 12-entry diagnostics map; all authority
+  flags stay hardcoded False (every competing-publication path conflicts —
+  the modelling embodiment of "never publish competing DNS without
+  approval"). Integrator replayed: **74 passed / exit 0** (46 baseline + 28
+  new, delta attributed, zero regressions), guard lines clean, credential
+  scan clean (only the intentional non-propagation sentinel). Mirror
+  obligation vacuous (no packaged counterpart) — stated honestly. Non-claims:
+  no H5 closure, no Pi-hole interop acceptance, fixtures only.
+- **L71 dispatched (VALIDATE):** independent review of `4b50f056` — oracle
+  strength (would dropping a CONFLICT rule fail a test? fail-closed proven?
+  declaration-only structurally enforced?), contract stability, flag
+  discipline, spec fidelity, receipt accuracy. Committed blobs only;
+  disjoint from L67/L68/L69/L70.
+- **Lane count: 5 confirmed** (L67, L68, L69, L70, L71) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
