@@ -1,0 +1,440 @@
+{
+  "raw_mirror_population": 107,
+  "raw_mirror_mismatches": 0,
+  "projection_triplicate_sha256": "5655e53600a1ca537de66927b32641f9910649129775765e2a5ed02247480f38",
+  "static_assets_changed_since_L99": false,
+  "packaged_import_owner": "H:\\nexus-wcc-v01\\src\\nexus\\__init__.py",
+  "plugin_import_owner": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+  "head": "06821d9f6b6eab3e9827f94b56db147562938072",
+  "tracked_diff": [],
+  "raw_mirrors": [
+    {
+      "path": "nexus/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/cli.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/config.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/connection_pool.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/controllers/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/controllers/base_controller.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/controllers/connection_controller.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/controllers/transaction_controller.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/database/db_handler.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/debug/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/debug/connection_flow_tracer.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/executors/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/executors/base_executor.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/executors/connection_executor.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/executors/transaction_executor.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/log_compat.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/logger.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/accounts.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/admin_auth.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/archive_custody.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/bootstrap.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/configuration.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/container_transport.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/diagnostic_history.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/diagnostics.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/events.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/history_recovery.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/integration.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/namespace_probe.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/namespace_worker.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/probe_broker.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/probe_custody.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/probe_service.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/probe_socket.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/probe_supervisor.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/profile_library.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/provider_settings_integration.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/provider_setup.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/qualification.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/qualification_fence.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/runtime_adapter.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/server.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_assets/nexus-management.service",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_assets/nexus-probe.service",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_assets/nexus-probe.socket",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_assets/nexus.sysusers",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_assets/probe-policy.disabled.json",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_assets/service-contract.json",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_control.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/service_packaging.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/state_recreation.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/static/app.js",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/static/components.css",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/static/icons.svg",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/static/index.html",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/static/nexus-mark.svg",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/static/style.css",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/static/tokens.css",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/management/status_projection.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/nexus_config.sample.json",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/observability/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/observability/metrics_server.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/observability/prometheus.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/observability/runtime_logs.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/providers/.gitattributes",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/providers/README.md",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/providers/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/providers/acquisition.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/providers/index.json",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/providers/library.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/providers/public_data.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/proxy/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/proxy/proxy_controller.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/proxy/proxy_executor.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/proxy/proxy_listener.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/runtime.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/runtime_config.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/runtime_service.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/testing_cli.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/tracers/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/tracers/base_tracer.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/tracers/connection_tracer.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/tracers/transaction_tracer.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/config_tools.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/credentials_store.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/endpoint_selection.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/logger.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/profile_inventory.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/secret_tools.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/secrets.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/vpn_populator.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utilities/vpn_registry.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/async_tools.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/credentials_store.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/policies.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/structured_error.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/vpn_populator.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/vpn_registry.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/utils/vpn_scoring.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/vpn_loader.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/wrappers/__init__.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/wrappers/base_wrapper.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/wrappers/http_wrapper.py",
+      "raw_equal": true
+    },
+    {
+      "path": "nexus/wrappers/https_wrapper.py",
+      "raw_equal": true
+    }
+  ]
+}

@@ -4146,6 +4146,33 @@ README-only discovery links, not application merges.
   design. No source/test writes or new per-case qualification campaigns during
   integration; no push, full-head pass or terminal predicate assumed.
 
+## 2026-12-11: fresh integrated source replay — retained seven failures
+
+- Delegated exact dispatch `23c6a619` canonical full offline replay:
+  **7 failed/4281 passed/8 skipped/4 deselected**, native exit1,
+  pytest102.02s/guard[]. Integration RED, not PASS. Failed set IDENTICAL7/7
+  versus L99 `d27acafb`; zero added/disappeared failed nodes.
+- Actual collected population4300, selected4296; increase272 exactly reconciled:
+  account additions27 + advanced43 + durable44 + acquisition78 + public80,
+  residual0. Literal route-test update adds0. Skipped counts equal8, but exact
+  skipped-node set equality was not captured and is not inferred.
+- Existing failures remain frozen A02 projection2, batch parent projections4
+  and old94-member inventory1. Current package inventory107 is not authority
+  to refresh sealed proofs or pronounce their intent harmless. H12/Q01/G17
+  remain HOLD; no default-branch/versioned re-freeze authorization inferred.
+- Exact original loguru plugin hash verified; supported canonical wrapper,
+  packaged imports, original four network exclusions and guard preflight used.
+  All107 tracked packaged/root path/mode/blob pairs and raw mirror bytes equal.
+  Source/tests/harness/plugin unchanged; intervening `06821d9f` docs-only
+  movement disclosed. Best-effort temp cleanup PermissionError retained.
+- Private raw captures stay approved-temp; public structured evidence only.
+  Fifteen integration receipt/evidence files scanned: zero credential-pattern
+  matches. Observer path-normalization and metadata-probe corrections retained;
+  no application retry, oracle change, source fix or raw parameter publication.
+- No unchanged full-suite repeat. Independent safe provider-reuse contract
+  remains the next source frontier; no full product/installed/human/live/terminal
+  acceptance, push, merge or operational action.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)

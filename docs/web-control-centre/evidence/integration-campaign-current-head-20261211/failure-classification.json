@@ -1,0 +1,25 @@
+{
+  "failed_frame_locations": [
+    "H:\\nexus-wcc-v01\\tests\\test_management_a02_projection.py:58: AssertionError",
+    "H:\\nexus-wcc-v01\\tests\\test_management_a02_projection.py:58: AssertionError",
+    "H:\\nexus-wcc-v01\\tests\\test_management_batch_composition.py:45: AssertionError",
+    "H:\\nexus-wcc-v01\\tests\\test_management_batch_composition.py:45: AssertionError",
+    "H:\\nexus-wcc-v01\\tests\\test_management_batch_composition.py:45: AssertionError",
+    "H:\\nexus-wcc-v01\\tests\\test_management_batch_composition.py:45: AssertionError",
+    "H:\\nexus-wcc-v01\\tests\\test_management_batch_composition.py:117: AssertionError"
+  ],
+  "classification": "existing AMBIGUOUS7/H12 testpin drift; no new failed node",
+  "earliest_layers": [
+    "A02 projection no longer matches frozen workspace byte spans (2)",
+    "batch composition merged SHA256 mismatch before inverse (4)",
+    "frozen94 member inventory vs current107 tracked members (1)"
+  ],
+  "limits": "same failure nodes does not qualify subsequent production deltas as intended or resolve original pin authority",
+  "method_recovery_attempt": {
+    "local_path": "H:/kairos-recovery",
+    "native_exit": 128,
+    "result": "not a Git repository; native gates held"
+  },
+  "observer_path_correction": "exact repository prefix removed; no rerun",
+  "postrun_owner_probe_stop": "first separate-shell metadata probe omitted PYTHONPATH, spec=None; replay had explicit canonical PYTHONPATH; this owner probe supplies the recorded environment"
+}

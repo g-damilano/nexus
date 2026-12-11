@@ -1,0 +1,36 @@
+{
+  "summary": [
+    "7 failed, 4281 passed, 8 skipped, 4 deselected, 7 warnings in 102.02s (0:01:42)"
+  ],
+  "guard_lines": [
+    "Packaged imports: <repo>/src/nexus; offline guard active",
+    "Offline guard blocked events: []",
+    "Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result"
+  ],
+  "failed_nodes": [
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]",
+    "tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed"
+  ],
+  "L99_failed_nodes": [
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]",
+    "tests/test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]",
+    "tests/test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]",
+    "tests/test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed"
+  ],
+  "new_failed_nodes": [],
+  "disappeared_failed_nodes": [],
+  "identical_failed_set": true,
+  "raw_sha256": "9370020b9ede5c4246f72aec2fb48d544061404383c9aac347bb4224e061d4d7",
+  "raw_private": true,
+  "errors_in_summary": [],
+  "node_normalization": "slash normalization and removal of exact current repository absolute prefix only",
+  "observer_correction": "initial comparison did not strip current absolute prefix; apparent7 added/7 removed were observer-path mismatch, not test results; no test rerun"
+}
