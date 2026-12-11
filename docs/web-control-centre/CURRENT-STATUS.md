@@ -1978,6 +1978,60 @@ README-only discovery links, not application merges.
 - **Lane count: 5 confirmed** (L57, L58, L60, L61, L62) **+ L45c in evidence
   phase**. Blocker-report reframe remains sequenced behind the L45c outcome.
 
+## 2026-12-11: L58 landed at `4ff95bae`; L63 dispatched — lane count 5 + L45c evidence phase
+
+- **L58 landed at `4ff95bae1bcf765eb5fedd6dd3a7ad6a33d51433`**, post-L54
+  full-suite replay receipt + 9 evidence
+  files, pushed and remote-verified; credential scan zero hits; integrator
+  confirmed the scratch worktree was removed (`git worktree list` clean of
+  `nexus-l58-wt`). Substance: replay at pin `3922ed75` (the L54 source-fix
+  landing) → **7 failed / 3850 passed / 8 skipped / 4 deselected**, exit 1;
+  **floor 7/7 verbatim, same order, zero new failures** — totals identical
+  across L44 (`bd7145e9`), L55 Run B (`4fa73187`) and L58 (`3922ed75`), so
+  the one-line asset change + 4 test lines changed nothing in the failure
+  set. Delta attribution: 17 intervening commits = 16 docs-only + 1 source
+  (`3922ed75`, verified no new test functions by diff scan). Harness
+  deviation preserved verbatim: the dispatched literal string collected 0
+  tests (exit 5) — the lane had independently discovered the canonical
+  invocation before the orchestrator correction arrived; both preserved as
+  evidence. The 7 AMBIGUOUS-H12 pin-drift failures remain OPEN/known-HOLD;
+  no gate closure claimed; register untouched. **The post-L54 source-change
+  replay gap is now closed at observed level** (L44 floor intact).
+- **L63 dispatched (BUILD, `ses_d9cc866f...` full session recorded in
+  dispatch log):** ND-05 Pi-hole/DNS coexistence fixture family (ranked #4
+  from the L59 memo) — extend the topology-preflight declaration/evaluator
+  with DNS-ownership + port-53 conflict modelling, fixtures only, readiness
+  flags stay false, fail-closed unknowns. Disjoint from L61 (status route)
+  and L62 (lifecycle contract). No docker, no live inspection.
+- **L57 landed at `838163b8`** (`838163b8acb202c1c3b419b25ae88315a0ee015c`,
+  favicon 401 resolution — option (a): one `<link rel="icon"
+  href="/nexus-mark.svg">` line in `<head>` of index.html + mirror; the mark
+  is already a public ASSETS member, so ZERO new public surface and zero
+  server-route change), pushed and remote-verified; integrator independently
+  confirmed mirror SHA-256 equality (30020 B), visual-contract test
+  **16 passed / exit 0** (new bounded test added by the lane), guard lines
+  clean, credential scan zero hits. Root cause recorded with file:line refs:
+  `/favicon.ico` is in neither the session-gate public set nor ASSETS
+  (`server.py:292–298`, `server.py:42–49`), so the gate's 401 is correct —
+  the page provoked the bad request. Pinned-hash suites: 7 failed / 49
+  passed **identical before and after** (pre-existing stale pins, corroborated
+  by L58's machine-generated floor). Non-claims: no browser re-verification
+  vs the pinned preview without a rebuild; Safari SVG-favicon caveat; Q02
+  check-9 disposition stays orchestrator territory. Staged exactly: 3 tracked
+  files + receipt + 9-file evidence dir — L61/L62 in-flight source edits
+  (`server.py`, `status_projection.py`, `management_deployment_transaction.py`)
+  were visible and correctly EXCLUDED from the commit.
+- **L64 dispatched (BUILD, `ses_d9cb29403ffecR40jpijxjqJ4g`):** ND-04
+  no-login-mode contract slice (ranked #3 from the L59 memo) — additive
+  contract module + oracle tests for the protected loopback no-login
+  transition (preconditions, negative remote/origin cases, Simple/Expert
+  binding), live auth posture untouched, frozen resolver read-only. Hard
+  disjointness constraints vs L61/L62/L63 files included; STOP rule on any
+  resolver/auth-posture change need.
+- **Lane count: 5 confirmed** (L60, L61, L62, L63, L64) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
