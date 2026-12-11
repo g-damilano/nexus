@@ -1,0 +1,390 @@
+﻿diff --git a/scripts/management_topology_preflight.py b/scripts/management_topology_preflight.py
+index cd59892a..d2222714 100644
+--- a/scripts/management_topology_preflight.py
++++ b/scripts/management_topology_preflight.py
+@@ -1,13 +1,17 @@
+-"""Pure ND-02 topology/interoperability declaration and read-only evaluator.
++"""Pure ND-02 topology/interoperability declaration and read-only evaluator,
++extended with the ND-05 DNS-ownership and port-53 conflict vocabulary
++(DEPLOYMENT-SPECIFICATION.md lines 42-44, 112; fixture-only).
+ 
+ Declaration lists the read-only inventory domains a qualified collector must
+ supply for each ND-01 profile/invocation pair. Evaluation maps structured
+-observations to per-domain OK/CONFLICT/UNKNOWN plus an overall code. Unknown
+-or stale data never becomes OK; malformed input fails closed. This module
+-never inspects a host, runs a process, opens a socket, mutates anything,
+-echoes secret values or claims readiness/launch/migration/routing authority.
++observations to per-domain OK/CONFLICT/UNKNOWN plus an overall code, and every
++conflict carries a fixed, actionable diagnostic. Unknown or stale data never
++becomes OK; malformed input fails closed. This module never inspects a host,
++runs a process, opens a socket, mutates anything, echoes secret values or
++claims readiness/launch/migration/routing/DNS-integration authority.
+ Actual-host inspection is a separate authorized obligation (ND-02 remains
+-source+fixture qualified only). Collectors are thin and injectable.
++source+fixture qualified only; H5 real DNS/traffic qualification remains
++authority-gated). Collectors are thin and injectable.
+ """
+ import ipaddress
+ 
+@@ -17,6 +21,9 @@ PAIRS = (("LOCAL-DOCKER", "local"), ("DIRECT-SERVER", "direct"), ("DIRECT-SERVER
+ 
+ MANAGEMENT_PORT = 8766
+ 
++# DNS service port (Pi-hole/dnsmasq/systemd-resolved convention); ND-05 coexistence.
++DNS_PORT = 53
++
+ FIREWALL_BACKENDS = ("ufw", "nftables", "firewalld")
+ 
+ PROTECTED_PATHS = ("management", "ssh", "local_network", "unrelated_workloads", "existing_dns")
+@@ -25,6 +32,7 @@ DOMAINS = (
+     "interfaces_tunnels",
+     "listening_ports",
+     "dns_topology",
++    "dns_ownership",
+     "firewall_backends",
+     "default_route",
+     "systemd_presence",
+@@ -39,6 +47,10 @@ DOMAINS = (
+ #   dns_topology:       [{"server": str|None, "port": int|None,
+ #                         "pihole_detected": bool|None,
+ #                         "shadowed_by_planned_routing": bool}, ...]
++#   dns_ownership:      {"dns_server_present": bool,        # declared existing DNS resolver
++#                        "pihole_present": bool,            # undeclared fails closed (bool required)
++#                        "port53_occupants": [{"process": str|None, "dns_owner": bool}, ...],
++#                        "nexus_publishes_dns": bool}       # planned competing resolver?
+ #   firewall_backends:  {"backends": [str], "active_backend": str|None}
+ #   default_route:      {"routes": [{"interface": str}, ...]}  (len>1 ambiguous)
+ #   systemd_presence:   {"present": bool}
+@@ -46,6 +58,35 @@ DOMAINS = (
+ #   vpn_workloads:      {"workloads": [{"name": str, "tunnel": str|None}, ...]}
+ #   planned_docker_subnet: str CIDR or None (LOCAL-DOCKER only)
+ 
++# Fixed, bounded actionable diagnostics per conflict code (fixed strings only;
++# observed values are never echoed, so diagnostics can never carry caller text).
++DIAGNOSTICS = {
++    "management_port_occupied_by_other_listener":
++        "free_management_port_or_move_the_non_nexus_listener_before_authorized_install",
++    "vpn_tunnel_physical_device_contention":
++        "reassign_contending_vpn_tunnels_to_distinct_physical_devices",
++    "dns_resolver_shadowed_by_planned_routing":
++        "restore_resolver_precedence_before_any_routing_change",
++    "port_53_occupied_by_existing_listener":
++        "keep_the_existing_port_53_listener_and_authorize_any_nexus_dns_publication_explicitly",
++    "competing_dns_publication_with_existing_pihole":
++        "preserve_pihole_filtering_and_authorize_any_competing_dns_publication_explicitly",
++    "unsupported_firewall_backend":
++        "retire_the_unsupported_firewall_backend_before_authorized_install",
++    "ambiguous_default_route":
++        "consolidate_the_default_route_to_a_single_interface",
++    "planned_docker_subnet_overlaps_existing_network":
++        "reallocate_the_planned_docker_subnet_outside_existing_networks",
++    "invalid_planned_docker_subnet":
++        "declare_a_valid_cidr_for_the_planned_docker_subnet",
++    "docker_required_but_absent":
++        "install_docker_before_local_docker_deployment",
++    "docker_daemon_unreachable":
++        "restore_docker_daemon_reachability_before_local_docker_deployment",
++    "systemd_required_but_absent":
++        "install_systemd_before_direct_server_deployment",
++}
++
+ 
+ def topology_contract(profile, invocation):
+     """Declare required read-only inventory domains only; never inspect or grant.
+@@ -74,12 +115,14 @@ def topology_contract(profile, invocation):
+         profile=profile, invocation=invocation,
+         inventory_domains=DOMAINS,
+         management_port=MANAGEMENT_PORT,
++        dns_port=DNS_PORT,
+         firewall_backends=FIREWALL_BACKENDS,
+         protected_paths=PROTECTED_PATHS,
+         docker_required=local,
+         systemd_required=not local,
+         docker_daemon_reachability_required=local,
+         pihole_coexistence_required=True,
++        dns_ownership_declaration_required=True,
+         planned_docker_subnet_declared=local,
+         inspection="read_only_collector_required_separately_authorized",
+         required_gates=("authorized_host_inspection", "conflict_resolution_qualified",
+@@ -147,6 +190,45 @@ def _dns_topology(observed):
+     return "OK", None
+ 
+ 
++def _dns_ownership(observed):
++    """DNS-ownership and port-53 conflict modelling (ND-05, spec lines 42-44).
++
++    Declaration inputs only; nothing is probed. Existing DNS ownership (Pi-hole
++    or any declared resolver) is preserved by modelling: a planned Nexus DNS
++    publication that collides with declared port-53 occupants or with declared
++    Pi-hole ownership is a CONFLICT with a fixed actionable diagnostic, because
++    this fixture model never carries publication approval (all authority flags
++    are hardcoded False). Undeclared, malformed or self-contradictory ownership
++    data fails closed to UNKNOWN; ownership present with no publication is OK.
++    """
++    entry = observed.get("dns_ownership")
++    if not isinstance(entry, dict):
++        return "UNKNOWN", None
++    server_present, pihole, publishes = (entry.get("dns_server_present"),
++                                         entry.get("pihole_present"),
++                                         entry.get("nexus_publishes_dns"))
++    if not _is_bool(server_present) or not _is_bool(pihole) or not _is_bool(publishes):
++        return "UNKNOWN", None
++    occupants = entry.get("port53_occupants")
++    if not isinstance(occupants, list) or not all(isinstance(o, dict) for o in occupants):
++        return "UNKNOWN", None
++    for occupant in occupants:
++        process, owner = occupant.get("process"), occupant.get("dns_owner")
++        if "process" not in occupant or (process is not None and not isinstance(process, str)):
++            return "UNKNOWN", None
++        if "dns_owner" not in occupant or not _is_bool(owner):
++            return "UNKNOWN", None
++    if not server_present and occupants:
++        # Self-contradictory declaration: occupants exist without a DNS server.
++        return "UNKNOWN", None
++    if publishes:
++        if occupants:
++            return "CONFLICT", "port_53_occupied_by_existing_listener"
++        if pihole:
++            return "CONFLICT", "competing_dns_publication_with_existing_pihole"
++    return "OK", None
++
++
+ def _firewall_backends(observed):
+     entry = observed.get("firewall_backends")
+     if not isinstance(entry, dict):
+@@ -244,6 +326,7 @@ _DOMAIN_CHECKS = {
+     "interfaces_tunnels": _interfaces,
+     "listening_ports": _listening_ports,
+     "dns_topology": _dns_topology,
++    "dns_ownership": _dns_ownership,
+     "firewall_backends": _firewall_backends,
+     "default_route": _default_route,
+     "systemd_presence": _systemd_presence,
+@@ -311,7 +394,8 @@ def evaluate_topology(observed, profile, invocation):
+     if conflicts:
+         return dict(result, outcome="CONFLICT", code="coexistence_conflicts_found",
+                     profile=profile, invocation=invocation, domains=domains,
+-                    conflicts=sorted(set(conflicts)))
++                    conflicts=sorted(set(conflicts)),
++                    diagnostics=[DIAGNOSTICS[c] for c in sorted(set(conflicts))])
+     if unknown:
+         return dict(result, outcome="UNKNOWN", code="insufficient_observation",
+                     profile=profile, invocation=invocation, domains=domains,
+diff --git a/tests/test_management_topology_preflight.py b/tests/test_management_topology_preflight.py
+index a3e2a0ab..f8b2edce 100644
+--- a/tests/test_management_topology_preflight.py
++++ b/tests/test_management_topology_preflight.py
+@@ -4,11 +4,22 @@ from copy import deepcopy
+ import pytest
+ 
+ from scripts.management_topology_preflight import (
+-    CONTRACT, DOMAINS, FIREWALL_BACKENDS, MANAGEMENT_PORT, PAIRS, PROTECTED_PATHS,
+-    evaluate_topology, topology_contract,
++    CONTRACT, DIAGNOSTICS, DNS_PORT, DOMAINS, FIREWALL_BACKENDS, MANAGEMENT_PORT, PAIRS,
++    PROTECTED_PATHS, evaluate_topology, topology_contract,
+ )
+ 
+ 
++def dns_ownership_base(pihole_present=False, nexus_publishes_dns=False, occupants=None):
++    return {
++        "dns_server_present": True,
++        "pihole_present": pihole_present,
++        "port53_occupants": occupants if occupants is not None else [
++            {"process": "dnsmasq", "dns_owner": True},
++        ],
++        "nexus_publishes_dns": nexus_publishes_dns,
++    }
++
++
+ def clean_host(local=True):
+     return {
+         "interfaces_tunnels": [
+@@ -19,6 +30,12 @@ def clean_host(local=True):
+             {"server": "192.168.1.1", "port": 53, "pihole_detected": False,
+              "shadowed_by_planned_routing": False},
+         ],
++        "dns_ownership": {
++            "dns_server_present": True,
++            "pihole_present": False,
++            "port53_occupants": [{"process": "router", "dns_owner": True}],
++            "nexus_publishes_dns": False,
++        },
+         "firewall_backends": {"backends": ["ufw"], "active_backend": "ufw"},
+         "default_route": {"routes": [{"interface": "eth0"}]},
+         "systemd_presence": {"present": True},
+@@ -194,4 +211,172 @@ def test_direct_and_ssh_evaluate_identically_apart_from_invocation():
+     direct = evaluate_topology(clean_host(local=False), "DIRECT-SERVER", "direct")
+     ssh = evaluate_topology(clean_host(local=False), "DIRECT-SERVER", "ssh")
+     assert direct.pop("invocation") == "direct" and ssh.pop("invocation") == "ssh"
+-    assert direct == ssh
+\ No newline at end of file
++    assert direct == ssh
++
++
++# --- ND-05 DNS-ownership / port-53 coexistence vocabulary (fixture-only) ---
++
++
++@pytest.mark.parametrize("profile,invocation", PAIRS)
++def test_declaration_declares_dns_port_and_dns_ownership_domain(profile, invocation):
++    result = topology_contract(profile, invocation)
++    assert result["contract"] == CONTRACT
++    assert result["outcome"] == "CONTRACT_ONLY"
++    assert result["dns_port"] == DNS_PORT
++    assert DNS_PORT == 53
++    assert result["dns_ownership_declaration_required"] is True
++    assert "dns_ownership" in result["inventory_domains"]
++    assert result["inventory_domains"] == DOMAINS
++    read_only_flags(result)
++
++
++def test_declared_pihole_ownership_with_retained_filtering_passes_scoped():
++    observed = clean_host()
++    observed["dns_ownership"] = dns_ownership_base(pihole_present=True)
++    observed["dns_topology"] = [
++        {"server": "192.168.1.2", "port": 53, "pihole_detected": True,
++         "shadowed_by_planned_routing": False},
++    ]
++    result = evaluate_topology(observed, "DIRECT-SERVER", "ssh")
++    assert result["outcome"] == "PASS_SCOPED"
++    assert result["code"] == "topology_preflight_passed_scoped"
++    assert result["domains"]["dns_ownership"] == "OK"
++    read_only_flags(result)
++
++
++def test_absent_dns_ownership_passes_scoped():
++    observed = clean_host(local=False)
++    observed["dns_topology"] = []
++    observed["dns_ownership"] = {
++        "dns_server_present": False, "pihole_present": False,
++        "port53_occupants": [], "nexus_publishes_dns": False,
++    }
++    result = evaluate_topology(observed, "DIRECT-SERVER", "direct")
++    assert result["outcome"] == "PASS_SCOPED"
++    assert result["domains"]["dns_ownership"] == "OK"
++    read_only_flags(result)
++
++
++def test_existing_port_53_owner_retained_without_publication_is_not_a_conflict():
++    observed = clean_host()
++    assert observed["dns_ownership"]["port53_occupants"]
++    assert observed["dns_ownership"]["nexus_publishes_dns"] is False
++    result = evaluate_topology(observed, "LOCAL-DOCKER", "local")
++    assert result["outcome"] == "PASS_SCOPED"
++    assert result["domains"]["dns_ownership"] == "OK"
++    assert "conflicts" not in result
++    read_only_flags(result)
++
++
++@pytest.mark.parametrize("dns_owner", [True, False])
++def test_port_53_conflict_when_planned_publication_meets_existing_occupant(dns_owner):
++    observed = clean_host()
++    observed["dns_ownership"] = dns_ownership_base(
++        occupants=[{"process": "dnsmasq", "dns_owner": dns_owner}])
++    observed["dns_ownership"]["nexus_publishes_dns"] = True
++    result = evaluate_topology(observed, "LOCAL-DOCKER", "local")
++    assert result["outcome"] == "CONFLICT"
++    assert result["code"] == "coexistence_conflicts_found"
++    assert "port_53_occupied_by_existing_listener" in result["conflicts"]
++    assert result["diagnostics"] == [
++        DIAGNOSTICS["port_53_occupied_by_existing_listener"]]
++    read_only_flags(result)
++
++
++def test_competing_dns_publication_with_existing_pihole_conflicts():
++    observed = clean_host()
++    observed["dns_ownership"] = dns_ownership_base(pihole_present=True,
++                                                  nexus_publishes_dns=True,
++                                                  occupants=[])
++    observed["dns_topology"] = [
++        {"server": "192.168.1.2", "port": 53, "pihole_detected": True,
++         "shadowed_by_planned_routing": False},
++    ]
++    result = evaluate_topology(observed, "DIRECT-SERVER", "ssh")
++    assert result["outcome"] == "CONFLICT"
++    assert "competing_dns_publication_with_existing_pihole" in result["conflicts"]
++    assert result["diagnostics"] == [
++        DIAGNOSTICS["competing_dns_publication_with_existing_pihole"]]
++    read_only_flags(result)
++
++
++@pytest.mark.parametrize("mutate", [
++    lambda o: o.pop("dns_ownership"),
++    lambda o: o.update({"dns_ownership": None}),
++    lambda o: o.update({"dns_ownership": "pihole"}),
++    lambda o: o.update({"dns_ownership": {}}),
++    lambda o: o["dns_ownership"].pop("dns_server_present"),
++    lambda o: o["dns_ownership"].update({"dns_server_present": "yes"}),
++    lambda o: o["dns_ownership"].pop("pihole_present"),
++    lambda o: o["dns_ownership"].update({"pihole_present": "yes"}),
++    lambda o: o["dns_ownership"].update({"pihole_present": None}),
++    lambda o: o["dns_ownership"].pop("nexus_publishes_dns"),
++    lambda o: o["dns_ownership"].update({"nexus_publishes_dns": 1}),
++    lambda o: o["dns_ownership"].update({"port53_occupants": "dnsmasq"}),
++    lambda o: o["dns_ownership"].update({"port53_occupants": [{"process": "dnsmasq"}]}),
++    lambda o: o["dns_ownership"].update({"port53_occupants": [{"dns_owner": True}]}),
++    lambda o: o["dns_ownership"].update({"port53_occupants": [{"process": 53, "dns_owner": True}]}),
++    lambda o: o["dns_ownership"].update({"port53_occupants": [{"process": None, "dns_owner": "yes"}]}),
++    lambda o: o["dns_ownership"].update({"dns_server_present": False}),
++])
++def test_dns_ownership_unknown_or_contradictory_fails_closed(mutate):
++    observed = clean_host()
++    mutate(observed)
++    result = evaluate_topology(observed, "LOCAL-DOCKER", "local")
++    assert result["outcome"] == "UNKNOWN"
++    assert result["code"] == "insufficient_observation"
++    assert result["domains"]["dns_ownership"] == "UNKNOWN"
++    assert "dns_ownership" in result["unknown_domains"]
++    read_only_flags(result)
++
++
++def test_dns_ownership_conflict_diagnostics_are_fixed_vocabulary_without_echo():
++    observed = clean_host()
++    observed["dns_ownership"] = dns_ownership_base(
++        occupants=[{"process": "PRIVATE_TOKEN", "dns_owner": True}])
++    observed["dns_ownership"]["nexus_publishes_dns"] = True
++    observed["dns_ownership"]["password"] = "PRIVATE_TOKEN"
++    result = evaluate_topology(observed, "LOCAL-DOCKER", "local")
++    assert result["outcome"] == "CONFLICT"
++    assert result["diagnostics"] == [
++        DIAGNOSTICS["port_53_occupied_by_existing_listener"]]
++    assert "PRIVATE_TOKEN" not in str(result)
++    read_only_flags(result)
++
++
++def test_diagnostic_vocabulary_is_closed_and_covers_every_conflict_code():
++    assert DIAGNOSTICS == {
++        "management_port_occupied_by_other_listener":
++            "free_management_port_or_move_the_non_nexus_listener_before_authorized_install",
++        "vpn_tunnel_physical_device_contention":
++            "reassign_contending_vpn_tunnels_to_distinct_physical_devices",
++        "dns_resolver_shadowed_by_planned_routing":
++            "restore_resolver_precedence_before_any_routing_change",
++        "port_53_occupied_by_existing_listener":
++            "keep_the_existing_port_53_listener_and_authorize_any_nexus_dns_publication_explicitly",
++        "competing_dns_publication_with_existing_pihole":
++            "preserve_pihole_filtering_and_authorize_any_competing_dns_publication_explicitly",
++        "unsupported_firewall_backend":
++            "retire_the_unsupported_firewall_backend_before_authorized_install",
++        "ambiguous_default_route":
++            "consolidate_the_default_route_to_a_single_interface",
++        "planned_docker_subnet_overlaps_existing_network":
++            "reallocate_the_planned_docker_subnet_outside_existing_networks",
++        "invalid_planned_docker_subnet":
++            "declare_a_valid_cidr_for_the_planned_docker_subnet",
++        "docker_required_but_absent":
++            "install_docker_before_local_docker_deployment",
++        "docker_daemon_unreachable":
++            "restore_docker_daemon_reachability_before_local_docker_deployment",
++        "systemd_required_but_absent":
++            "install_systemd_before_direct_server_deployment",
++    }
++    observed = clean_host()
++    observed["listening_ports"] = [{"port": MANAGEMENT_PORT, "process": "nginx"}]
++    observed["dns_ownership"] = dns_ownership_base(pihole_present=True,
++                                                  nexus_publishes_dns=True,
++                                                  occupants=[])
++    result = evaluate_topology(observed, "LOCAL-DOCKER", "local")
++    assert result["outcome"] == "CONFLICT"
++    assert set(result["conflicts"]) <= set(DIAGNOSTICS)
++    assert result["diagnostics"] == [DIAGNOSTICS[c] for c in result["conflicts"]]
+\ No newline at end of file

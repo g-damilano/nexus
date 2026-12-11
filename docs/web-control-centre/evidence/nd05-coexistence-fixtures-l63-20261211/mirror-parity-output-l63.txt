@@ -1,0 +1,28 @@
+﻿L63 mirror-parity / single-copy verification (read-only)
+lane-start pin : 4ff95bae1bcf765eb5fedd6dd3a7ad6a33d51433
+current HEAD   : 3f4c643b81313735b494f647c27db13ede875c9f
+HEAD moved since lane start: True
+
+scripts/management_topology_preflight.py
+  blob at lane-start pin : cd59892a488594713102186e6b811af462ade953
+  blob at current HEAD   : cd59892a488594713102186e6b811af462ade953
+  blob unchanged by intervening commits: True
+  worktree SHA-256 (post-edit): 4B63F53513CFD207FA33C108686BE3FE13AF159016B3A111686500ACD2E04435
+  worktree length (post-edit): 17766 bytes
+  post-edit git blob id       : d222271499feb84f7ca225eed410a7a890816416
+  counterpart nexus/scripts/management_topology_preflight.py: exists=False
+  counterpart src/nexus/scripts/management_topology_preflight.py: exists=False
+
+tests/test_management_topology_preflight.py
+  blob at lane-start pin : a3e2a0abb0eac99f2f9ba33f763c262c23c31d24
+  blob at current HEAD   : a3e2a0abb0eac99f2f9ba33f763c262c23c31d24
+  blob unchanged by intervening commits: True
+  worktree SHA-256 (post-edit): F2AB8938135B1193CD1156CC712AD78AC6C06FEA700DDE5E636BFB7BFF03BFF9
+  worktree length (post-edit): 17652 bytes
+  post-edit git blob id       : f8b2edced95f4739d474164412a1b1dd43c9047b
+  counterpart nexus/tests/test_management_topology_preflight.py: exists=False
+  counterpart src/nexus/tests/test_management_topology_preflight.py: exists=False
+
+references to the changed module under nexus/ or src/nexus/: 0
+
+VERDICT: PASS - single tracked copy at repo root; no nexus/ or src/nexus/ counterpart exists and none references the module; the src/nexus<->nexus/ mirror pair is untouched by this slice, so the mirror byte-equality obligation is vacuously satisfied (nothing to mirror).
