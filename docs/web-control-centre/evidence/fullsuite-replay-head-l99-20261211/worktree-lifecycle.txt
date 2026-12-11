@@ -1,0 +1,19 @@
+Worktree lifecycle record (lane L99, 2026-12-11)
+
+1. Created: `git worktree add --detach H:\nexus-l99-wt d27acafb0140dbdea6d2d90715acbe872ec34c70`
+   → ADD_EXIT=0; HEAD inside worktree verified d27acafb0140dbdea6d2d90715acbe872ec34c70
+   (`git -C H:\nexus-l99-wt rev-parse HEAD`); worktree status clean at creation.
+2. Plugin copied read-only source → H:\nexus-l99-wt\zt_real_loguru.py; copy hash verified equal
+   to source and to the campaign pin (plugin-hash-verification.txt).
+3. Full suite run with cwd = H:\nexus-l99-wt (canonical invocation, receipt §3). Outputs captured
+   to the evidence dir in the main repo. EXITCODE=1 (pytest failure signal from the 7 floor
+   failures); WALL_SECONDS=100.02.
+4. Removed: `git worktree remove --force H:\nexus-l99-wt` → REMOVE_EXIT=0.
+5. Verified absent: `git worktree list` no longer lists H:/nexus-l99-wt; `Test-Path
+   H:\nexus-l99-wt` → False.
+6. Residue: the plugin copy lived only inside the worktree and was removed with it; the pytest
+   basetemp lived in the harness's isolated tempdir (best-effort cleanup note recurred, receipt
+   §3). Main-repo `git status --porcelain` at cleanup shows no zt_real_loguru.py or test-run
+   residue; the only new path from this lane at that point was this evidence dir (the receipt
+   follows it in the same write boundary). Concurrent-lane untracked artifacts (L94/L96/L97/L98
+   dirs, review receipts) observed and never touched.

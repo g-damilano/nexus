@@ -1,0 +1,33 @@
+Pin / isolation / concurrency record (lane L99, 2026-12-11)
+
+Replay pin: d27acafb0140dbdea6d2d90715acbe872ec34c70
+  (pinned via `git log -1 --format="%H"` in H:\nexus-wcc-v01 on branch
+  feature/web-control-centre-v01; `git merge-base --is-ancestor 195ef60d HEAD` exit 0 —
+  HEAD is at or beyond the L81 floor pin, satisfying the dispatch's "d448a04f or later".
+  Lane-start `git log -1` showed d448a04f; by pin time the orchestrator had landed
+  d27acafb (docs-only status fold + L99 dispatch) — recorded as observed mid-session
+  drift; the pin used for the run is d27acafb.)
+
+Isolated worktree: H:\nexus-l99-wt, created detached at the pin
+  (`git worktree add --detach H:\nexus-l99-wt d27acafb0140dbdea6d2d90715acbe872ec34c70`)
+  Worktree HEAD verified inside the worktree: d27acafb0140dbdea6d2d90715acbe872ec34c70
+  Worktree state during the run: clean except untracked zt_real_loguru.py (copied from
+  H:\nexus-fullsuite-wt, hash-verified — plugin-hash-verification.txt). Source untouched.
+
+Main-tree state at lane start (`git status --porcelain` in H:\nexus-wcc-v01), verbatim:
+   M docs/web-control-centre/CURRENT-STATUS.md
+Concurrent-lane work observed, NOT this lane's outputs, never touched by this lane.
+
+Main-tree state at worktree creation (after orchestrator landed d27acafb), verbatim:
+   ?? docs/web-control-centre/evidence/independent-review-l94-20261211/
+   ?? docs/web-control-centre/evidence/independent-review-l96-20261211/
+Untracked L94/L96 evidence dirs — other lanes' artifacts; not created or touched by this lane.
+
+Isolation rule honored: NO tests were run in the main tree. The full-suite run executed
+with cwd = H:\nexus-l99-wt. No docker, no nexus-preview/nexus-state contact, no network.
+
+HEAD drift during the session (recorded, replay population unaffected — detached worktree
+at the pin): lane start d448a04f → pin-time d27acafb (docs-only; d448a04f is an ancestor).
+The only code/test-touching commits in 195ef60d..d27acafb are c81249e9 and 846937d2
+(delta-reconciliation.md); the dispatch's "+1 test" expectation is therefore evaluated
+against d27acafb, which adds no tests beyond c81249e9.

@@ -1,0 +1,16 @@
+Plugin SHA-256 verification (lane L99, 2026-12-11)
+
+Source (read-only, worktree NOT modified):
+  H:\nexus-fullsuite-wt\zt_real_loguru.py
+  SHA-256: c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934
+
+Copy (into the run worktree; untracked, removed with the worktree at cleanup):
+  H:\nexus-l99-wt\zt_real_loguru.py
+  SHA-256: c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934
+
+Expected campaign pin (L44/L58/L81 records; dispatch-quoted prefix c56915f7…279934):
+  c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934
+
+VERDICT: MATCH=True — source == copy == expected pin (lowercase hex; Get-FileHash
+SHA256, verified before and after copy per the L81 pattern). The actual hash was
+computed fresh from the source file, not inferred from the dispatch string.
