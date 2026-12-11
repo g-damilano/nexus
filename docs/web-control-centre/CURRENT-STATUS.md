@@ -2330,6 +2330,31 @@ README-only discovery links, not application merges.
   sequenced behind the L45c outcome. L69's receipt/evidence remain in the
   tree UNCOMMITTED until its report lands — do not act on them before then.
 
+## 2026-12-11: L76 landed at `98913cd9`; L79 dispatched — lane count 5 + L45c evidence phase
+
+- **L76 landed at `98913cd9`** — independent review of `4568e8e2` (retry
+  oracle-pin): **all four questions SOUND**. Oracle strength verified — test
+  (a) adds real coverage the pre-existing suite lacked (catches append-only
+  regression); the midflight correction was toward reality AND stricter.
+  Semantics veracity: all four claims verified at cited producer lines;
+  blob `6c8fea8b` unchanged by the commit. Tolerance verdict holds strictly:
+  exhaustive spec grep found **no rule making conflict sticky across retries**;
+  line 29 governs resume (untouched). Receipt accuracy: both counts replayed
+  (71/74), diff byte-identical to committed evidence, non-claims hold.
+  Advisory findings recorded: (1) test (c) duplicates the pre-existing guard
+  test (zero new coverage, not weak); (2) declared `retry_semantics` string
+  omits the recovery behavior → converted into dispatched work (**L79**);
+  (3) cosmetic. Credential scan clean; worktree removed; register untouched.
+- **L79 dispatched (BUILD):** reconcile the declared `retry_semantics`
+  contract literal with the pinned recovery semantics (L76 advisory #2) —
+  declaration-only change, no evaluator logic; update-or-add the assertion
+  deliberately; full transaction suite replay; mirror status checked (not
+  assumed). Disjoint from L73/L77/L69/L45c.
+- **Lane count: 5 confirmed** (L69, L73, L77, L78, L79) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome. L69's receipt/evidence remain UNCOMMITTED
+  in the tree until its report lands.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
