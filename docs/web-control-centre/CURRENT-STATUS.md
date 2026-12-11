@@ -1895,6 +1895,89 @@ README-only discovery links, not application merges.
 - **Lane count: 5 of 5** (L51r, L55, L57, L58, L59). Blocker-report reframe
   remains sequenced behind L45c (condition-(b) premise still failing).
 
+## 2026-12-11: L55 landed at `e17721d8`, L59 landed at `43cee469`; L60/L61 dispatched, L58 harness corrected — lane count 5 confirmed + L45c in evidence phase
+
+- **L55 landed at `e17721d8`** (`e17721d83705533ee6c299306d12dc20d26efd11`,
+  Q01 installed-regression receipt + 7 evidence files), pushed and remote-verified;
+  credential scan zero hits. Substance: full-suite replay in an isolated
+  worktree at pin `4fa73187` → **7 failed / 3850 passed / 8 skipped / 4
+  deselected** (exit 1), the **7 AMBIGUOUS-H12 floor nodes verbatim, zero new
+  failures**; totals identical to L44 (14 intervening commits all docs-only,
+  path-verified). P1–P4 probes all MATCH (200/text-html/29,962 B doctype,
+  200 health JSON, 401, 403). **Harness deviation disclosed (3 runs):** the
+  dispatched string without a target collects 0 tests (safe_pytest.py:172
+  default applies only to empty argv, exit 5); with explicit `tests` but
+  without `-p zt_real_loguru`, 6 loguru-dependent modules fail collection
+  (F2, environment-attributable); the L44-canonical run (`-p zt_real_loguru
+  tests` + LOGR_FACTS provisioning + plugin SHA-256 `c56915f7…279934`)
+  executed the full population. Mid-run HEAD drift `4fa73187 → 3922ed75`
+  disclosed; results attributed to `4fa73187` only. **No Q01 closure claim**;
+  register untouched; worktree removed cleanly.
+- **L59 landed at `43cee469`** (`43cee469035b50e7d518f069857eca09f87ce5cd`,
+  ND-01–09 deployment reconciliation memo), pushed and remote-verified;
+  credential scan clean, sole-file boundary. Findings: ND-01 COVERED-LOCAL;
+  ND-02/03/04/08 PARTIAL; ND-05/06/09 GAP-AUTHORITY; ND-07 GAP-WORK
+  (author-deferred, prerequisite met). §0 route statuses: Simple/Expert
+  no-login NOT IMPLEMENTED (live switch protected); Admin/User deferred by
+  author; login-free status PARTIAL (projection seam only, no served route);
+  systemd native PARTIAL + consumer HOLD (cause UNKNOWN, no retry). Ranked
+  runnable slices: #1 ND-08 status-route integration, #2 ND-03
+  installer-transaction producer, #3 ND-04 no-login-mode contract, #4
+  ND-05 Pi-hole/DNS coexistence fixtures. In-flight caveats for L45c/L51r/
+  L55/L58 recorded honestly.
+- **L51r landed at `f0f52fa7`** (`f0f52fa77fc86ce221b8e9e597864bc6d6f2fb48`,
+  container-lifecycle follow-up receipt + 5 evidence files), pushed and
+  remote-verified; credential scan zero hits; integrator independently
+  verified zero `nexus-l51r` containers/volumes remain and preview HTTP 200.
+  Substance: **Case A (5-failure lockout) PASS observed** — 5×401 fixed
+  text, 6th → 429 with the fixed cooldown message, valid token gated during
+  the block (429, unconsumed), recovery 200 ≈12 s after the 60 s expiry;
+  **Case B (genuine ~900 s expiry) PASS observed, real wall-clock** —
+  token1 +901.5 s expiry honored (login 200 pre-expiry, consumed), token2
+  reissued via restart and refused 401 post-expiry with the token provably
+  unused. Disclosed deviation: the post-expiry probe ran ~60 min late
+  (a PowerShell local-vs-UTC sleep bug) — expiry still genuine; the
+  near-boundary probe is recorded as not observed. L51r also honestly
+  recorded that `nexus-preview` was stopped/started at 01:22:47Z by another
+  actor (attributable to L45c's authorized restart), not by L51r. These
+  observations cover L46's NOT_RUN lockout/expiry remainder at scoped level;
+  **register untouched, no closure claim**.
+- **L62 dispatched (BUILD, `ses_d9ce814f3ffe7ygAECGaR2dNVq`):** ND-03
+  installer-transaction producer slice (ranked #2 from the L59 memo) —
+  idempotent retry + resumable-by-phase install-transaction semantics on
+  the existing lifecycle contract, consuming the frozen profile contract,
+  oracle-first fixture tests, mirror parity. No docker, no consumer changes
+  (consumer HOLD stands), STOP rule on protected defaults. Disjoint from
+  L61 (status route) and L60 (docker lifecycle).
+- **L60 dispatched (VALIDATE, `ses_d9d041895ffexbVp5sHghCzIAM`):** H02
+  upgrade/rollback/uninstall qualification in isolated local-Docker scope
+  (`nexus-l60-*`, ports 18772/18773, own volumes, v1/v2 image build from a
+  committed-pin worktree, one authorised initialise on its own volume only).
+  Closing L46's NOT_RUN remainder. No H02 closure claim.
+- **L61 dispatched (BUILD, `ses_d9d257cdeffdK8q7xFYSv9mh3Q`):** ND-08
+  status-route integration (ranked #1 from the L59 memo) — wire the landed
+  `nexus.status-projection/1` seam into a login-free read-only `/status`
+  route, spec-mandated (ND-08, spec §0 lines 79–85), oracle-first tests,
+  mirror parity, isolated HTTP verification on port 18771 (no docker).
+  Boundary excludes index.html/visual-contract tests (L57 owns those this
+  cycle). Protected-default STOP rule included.
+- **L58 harness correction sent** (`ses_d9d257cdeffdK8q7xFYSv9mh3Q` follow-up):
+  the dispatched command string cannot collect the population (L55 Run 0
+  proved exit 5); corrected to the L44/L55-canonical invocation with
+  `-p zt_real_loguru tests`, plugin copy (SHA-256 verified) and LOGR_FACTS
+  provisioning; any already-run literal output preserved as disclosed
+  deviation. Everything else unchanged (floor check, delta attribution,
+  worktree isolation).
+- **L45c status note (no polling):** its evidence dir
+  `evidence/installed-browser-replay-full-l45c-20261211/` has appeared in
+  the working tree but no receipt file or completion report has arrived; the
+  lane is assumed still active in its U01–U08 replay. Its outputs remain
+  uncommitted until its report lands. Similarly uncommitted while in flight:
+  L57 evidence dir, L58 evidence dir, L61/L62 source edits when they begin.
+  L51r receipt+evidence landed this cycle at `f0f52fa7`.
+- **Lane count: 5 confirmed** (L57, L58, L60, L61, L62) **+ L45c in evidence
+  phase**. Blocker-report reframe remains sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
