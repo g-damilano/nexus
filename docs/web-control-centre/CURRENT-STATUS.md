@@ -4295,6 +4295,34 @@ README-only discovery links, not application merges.
   compares concrete durable commit models. No automatic authority HOLD, waived
   requirement, all-blocked conclusion or source change; no push/live operation.
 
+## 2026-12-11: deferred capture successor's critical oracles retained
+
+- [Independent PCC01–12](public-status-current-capture-validation-20261211.md)
+  frozen from committed source, without moving-design review or tests. Purity,
+  public-observed A→B→A non-resurrection, source AND target, AUTH parity and
+  privacy remain non-compensatory. No acceptance obligation closed.
+- Owner/loss coverage, coherent multi-owner cut and explicit public representation
+  remain queued prerequisites; negative-only BUILD stays deferred. No new
+  framework, source change, repeated test campaign or architecture retry.
+- Durable adoption authority comparison remains active. No terminal predicate,
+  full-current qualification, register promotion, push or live action.
+
+## 2026-12-11: adoption commit model proposed, delivery review required
+
+- [Adoption proposal, Addendum A](provider-candidate-adoption-contract-20261211.md#addendum-a--selected-non-default-synthetic-durable-generation-proposal)
+  compares selector indirection, canonical config CAS and journaled recovery.
+  Candidate: canonical config selects a prepared immutable library/profile view;
+  exact logical config/ciphertext/membership retained, no account rebind.
+- Proposal requires explicit non-default v2 envelope plus broad consumer closure;
+  initial scope refuses ordinary activation/control/import/recovery. This is a
+  material delivery limitation, not a supported installation or provider update.
+  No schema/source BUILD authorized merely because a commit model is definable.
+- Independent review must compare product value and total compatibility burden,
+  identify any smaller complete supported transition, and reject scaffolding-only
+  delivery. Do not create standalone assessment or large refusal-only framework.
+- Original contract and architecture addendum retained with their differing
+  historical decisions. No source/tests/execution/acceptance/push/live change.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
