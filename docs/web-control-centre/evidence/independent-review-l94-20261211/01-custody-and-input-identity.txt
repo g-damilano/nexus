@@ -1,0 +1,43 @@
+L94 evidence 01 — custody, HEAD pin, input-identity verification (read-only git)
+
+HEAD pin at review start: c0307711a6a707b001d06e93300f952ccbfdb6cd (>= expected 1dd88250).
+Branch: feature/web-control-centre-v01. HEAD advanced during the review window to d448a04f
+(parallel lanes L90/L92/L93/L95 landing + CURRENT-STATUS fold); none of those commits touch
+L86 paths.
+
+Subject: commit 1e29bba5f949b7385024ed448952362da43ba2a7 = receipt
+docs/web-control-centre/source-date-epoch-stability-l86-receipt-20261211.md (215 lines)
++ evidence dir docs/web-control-centre/evidence/source-date-epoch-stability-l86-20261211/
+(13 files). git show --stat 1e29bba5 = exactly 14 files, 989 insertions, no other paths.
+
+Custody (working tree vs landed commit):
+  git diff 1e29bba5 HEAD -- <receipt> <evidence dir>            -> EMPTY (0 lines)
+  git diff 1e29bba5 --   <receipt> <evidence dir>               -> EMPTY (0 lines)
+  git status --porcelain -- <receipt> <evidence dir>            -> EMPTY
+  working-tree evidence dir file count                          -> 13 (+ receipt = 14)
+  => committed artifacts and working-tree artifacts are identical; review ran against the
+     landed content.
+
+Input identity (claims in receipt sections 2/3 and evidence 01/08, re-derived):
+  docker/management.Dockerfile        git hash-object (working tree) = bc0596c6011f...  MATCH claimed bc0596c6
+    (git diff e582fcb7 HEAD -- docker/management.Dockerfile empty => same blob at the
+     build pin e582fcb7; L73 receipt records the same bc0596c6 -> comparability chain intact)
+  docker/management.Dockerfile.dockerignore                      = d6abeeb35e61...  MATCH claimed d6abeeb3
+  pyproject.toml          git rev-parse e582fcb7:pyproject.toml  = ebf7829ab902...  MATCH claimed ebf7829a
+  README.md               git rev-parse e582fcb7:README.md       = 9949060bb39d...  MATCH claimed 9949060b
+  src/nexus tree          git rev-parse e582fcb7:src/nexus       = 94f5be6df996...  MATCH claimed 94f5be6d
+  evidence-dir Dockerfile copy           = 7211e2cfc171...  MATCH claimed 7211e2cf
+  evidence-dir dockerignore copy         = d6abeeb35e61...  MATCH claimed d6abeeb3 (byte-identical to original)
+
+Evidence 01 (git diff --no-index vs pinned original) shows exactly ONE '+' line:
+  +ENV SOURCE_DATE_EPOCH=1700000000   (inserted between COPY src/nexus and RUN pip install;
+  one hunk, no deletions) — matches the evidence-dir copy line 13 and receipt section 2.
+
+Worktree claim: `git worktree list` (read back during this review) contains NO nexus-l86-wt
+entry — consistent with the removal claim (evidence 09 item 6). Remaining worktrees belong
+to other lanes/main checkout.
+
+Note on a PowerShell pipe artifact: piping `git cat-file blob` through the shell re-encodes
+content, so blob hashes taken that way are unreliable on this host; all hashes above were
+taken from files or via git rev-parse/diff, and the diff-based custody check above is
+authoritative (empty diff, clean status).

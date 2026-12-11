@@ -1,0 +1,41 @@
+L94 evidence 03 — Q2 carrier-attribution audit (R1-R4): observed vs inferred
+
+Basis: evidence 07 (residual-carrier-analysis), evidence 04/05, build logs 02/03, receipt
+sections 5.2/9. KEY STRUCTURAL FACT (disclosed by L86 in evidence 07 method lines 5-7):
+the byte-level tar comparison was produced by an in-session probe script (cmp_layers.py)
+whose raw outputs and extracted blobs were REMOVED at teardown; only narrative captures
+survive in evidence 07. => The carrier table is a NARRATIVE RECORD of an in-session
+observation, not re-derivable from committed evidence (same class as L89 advisory A4 for
+L73). The receipt's section 9 limitations do NOT carry this caveat explicitly (see Q4).
+Images were cleaned before any in-image wheel extraction (receipt limitation 4) — but see
+C5 below: wheel-build determinism in-image IS log-attested.
+
+CARRIER ATTRIBUTION TABLE
+| carrier | claim (evidence 07 / receipt 5.2) | OBSERVED basis | INFERRED basis | verdict |
+|---|---|---|---|---|
+| R1 BuildKit COPY dir mtimes | layers 5-6 differ ONLY in directory-entry mtimes; wall-clock (1796984281->1796984333 etc.); none equals epoch | mtime values + epoch-reference conversions independently recomputed EXACT (evidence 02 file); layer 5: 3 entries/1 differs/'build' dir; layer 6: 122 entries/2 differs/'build','build/src' dirs; 120 file entries content-identical; uncompressed sizes+entry counts identical a=b | Mechanism label "BuildKit does not apply the epoch to tarball directory entries" is interpretation of the observation; daemon BuildKit version attributed via buildx CLIENT v0.39.0 — inherits L89 Q3/A5 weak chain ("asserted, method not preserved") | Carrier OBSERVED; mechanism INFERRED (sound, version caveat) |
+| R2 pip install-time mtimes | layer 7: 1140 entries, 1032 differ; "All sampled differing entries are DIRECTORY mtimes at wall clock"; "site-packages dist-info entries observed at wall-clock mtimes"; pip does not preserve wheel zip timestamps | uncompressed size 38,217,728 identical a=b; entry counts 1140/1140; sampled fields mtime; full field tally TRUNCATED (disclosed, evidence 07 lines 39-43) | (a) TENSION inside evidence 07: if dist-info FILE entries sit at wall-clock mtimes 52 s apart they must be differing FILE entries — inconsistent with "ALL sampled differing entries are DIRECTORY mtimes" unless the sample was directory-biased or the dist-info observation was single-side; (b) 1032/1140 differing entries makes a directories-only divergence implausible (site-packages is file-heavy) — file-level divergence is a strong INFERENCE from entry count + size identity, not from a preserved full tally; (c) "pip does not preserve wheel zip timestamps" is inherited from L73's narrative probe (A4: raw outputs unpreserved) — L86 cites it without the caveat, though L86's own wall-clock observations independently support the carrier | Carrier OBSERVED at sampled level; file-level generality PARTLY INFERRED (disclosed truncation); mechanism INHERITED from L73 narrative |
+| R3 config Created + History stamps | config blobs differ; Created 10:18:22.210634087Z vs 10:19:14.214728045Z (~52 s); every non-cached History entry wall-clock; epoch nowhere in History | Created stamps committed in evidence 05 and consistent with log windows; delta recomputed 52.004 s EXACT; b-side config digest FULL 64-hex committed (391d7e68...); a-side digest note garbled but log 02 line 148 carries the full 64-hex a-side digest (96975dbd...12830f) — anomaly resolvable from committed evidence, discrepancy after char 32 in the recorded "prefix" | History per-entry timestamps are narrative (no raw config blobs preserved); "epoch appears nowhere in History" is a narrative sweep | Carrier OBSERVED (Created/digests committed); History detail NARRATIVE |
+| R4 useradd/mkdir dir mtimes | layer 8: 16/16 entries; Compare-Object 18 differing lines (9 entries x 2 sides); directory-entry mtime diffs at wall clock | entry counts + line tally committed; same capture-limitation note as layer 7 applies (evidence 07 line 48) | Uncompressed size for layer 8 NOT recorded (receipt table shows "-"); "mtime only" for the unsampled tail is inference bounded by size/count identity claims only for layers 5-7 | Carrier OBSERVED at sampled level; tail generality INFERRED (disclosed) |
+
+FLAGGED: inference-presented-as-observation candidates
+1. Receipt 5.2 table, layer 7 row: "mtime only in all sampled entries" — the word
+   "sampled" keeps it honest, but the reader could take "mtime only" as a full-tally
+   result; the full tally was truncated (disclosed in evidence 07, not in section 9).
+2. Evidence 07 R2 line "pip INSTALL stamps install-time mtimes ... even when the wheel
+   itself was epoch-stamped (06)" — the in-image wheel being epoch-stamped is NOT observed
+   from extraction; it is inferred from the host probe + (unleveraged) log-attested wheel
+   digest identity. Receipt limitation 4 covers the extraction gap; the receipt never
+   mentions that logs 02/03 record IDENTICAL in-image wheel digests across A and B
+   (size=318786, sha256=9f9c48ac7583... both logs) — direct evidence of in-image wheel
+   determinism the receipt under-uses (under-claim, favorable direction).
+3. R1/R4 mechanism labels ("BuildKit does not apply...", "useradd/mkdir step directory
+   mtimes") attribute causes; the mtimes themselves are observed. Acceptable as carrier
+   naming, but the H14 row should keep mechanism wording as attribution, not measurement.
+
+NET: all four carriers are supported by at least one committed, independently checkable
+observation (mtime conversions exact; sizes/entry counts; Created stamps; digests). No
+carrier claim is wholly invented. The weak points are (a) truncated full tallies for
+layers 7-8 (disclosed), (b) the directories-only-sample vs dist-info-wall-clock tension
+in evidence 07 (NOT disclosed in section 9), (c) narrative-only status of the whole
+carrier analysis (method disclosed; limitation section silent).

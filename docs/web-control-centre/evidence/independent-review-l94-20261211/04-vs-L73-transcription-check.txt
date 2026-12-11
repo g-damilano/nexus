@@ -1,0 +1,42 @@
+L94 evidence 04 — Q3 vs-L73 transcription check (L73 landed at e582fcb7)
+
+Sources compared: L86 receipt sections 5.3/6, L86 evidence 08, against L73 receipt
+docs/web-control-centre/nocache-cause-l73-receipt-20261211.md, L73 evidence
+04-comparison-vs-L65-L68.txt and 05-provenance.txt (all at HEAD, unchanged since e582fcb7).
+
+| item | L86 transcription | L73 source | result |
+|---|---|---|---|
+| L73 image id | 211e38c3... (receipt 6 table; ev 08) | manifest list Id sha256:211e38c3b186... (L73 ev 05 line 45; L73 receipt line 95) | FAITHFUL |
+| first/last rootfs layer | ace34d1d784c... / 5f70bf18a086... MATCH (ev 04, ev 08) | same full digests (L73 ev 05 lines 49-51; L73 ev 04 lines 40-41) | FAITHFUL; L86's full digests in ev 04 lines 20/38 match L73's exactly, char-for-char |
+| cached steps | 1 (WORKDIR #5) both (receipt 6; ev 05/08) | exactly ONE cached step #5 WORKDIR /build, zero cached content steps (L73 receipt line 43-44) | FAITHFUL — but see C2: L86's "stronger isolation than L73" misstates EQUIVALENCE as superiority |
+| wheel probe (no epoch) | "109 entries, 5 differ (dist-info wall-clock)" (receipt 5.3/6; ev 08) | "exactly 5 of 109 zip entries differ" — host probe, two pip wheel builds 10 s apart, size 318983 both, 104 source entries share checkout-time mtimes (L73 receipt line 62-66; L73 ev 04 A2; L73 ev 05 lines 62-68) | FAITHFUL |
+| L73 in-image wheel | 9d3111c563ae... size 318786 (ev 08 line 30-31) | sha256:9d3111c563aeb737... size 318786 (L73 ev 05 line 52-53; L73 ev 04 line 36) | FAITHFUL |
+| base image | python:3.12.10-slim-bookworm@sha256:fd95fa22...1588db same | same (L73 ev 05 line 37-38) | FAITHFUL |
+| L73 platform manifest | be0f6506c2e9... (ev 08 "manifest blob" row) | be0f6506c2e924b3...ef0b2e (L73 ev 05 line 42) | FAITHFUL (row label "manifest blob" vs L73's "platform manifest" — cosmetic) |
+| pip install mtime finding | "pip-install wall clock (pip does not preserve wheel zip timestamps)" for L73 (ev 08 line 32-34) | ALL site-packages files (dist-info AND nexus/*.py) carry mtime 08:53:41 UTC = install wall clock; pip does NOT preserve wheel zip timestamps — observed via read-only docker run --rm probe, narrative-recorded (L73 ev 04 A2 lines 56-61) | FAITHFUL transcription; see A4 caveat below |
+
+L86's no-epoch control "all 109 differ" vs L73's "5/109": CONSISTENT, and correctly
+distinguished. L86's 109/109 figure is W1(epoch) vs W3(no-epoch) — every stamp differs
+(epoch overwrites all 109; ev 06 line 36). L73's 5/109 is no-epoch vs no-epoch — only the
+5 generated dist-info entries differ because 104 source entries share checkout-time mtimes
+on both sides. L86 ev 08 interpretation item 3 states exactly this ("the CONTROL
+comparison that matters is epoch-vs-noepoch on the SAME host toolchain (0 vs 109
+differing entries)"). No number mismatch; no conflation in the receipt body.
+
+L89 advisory A4 handling: L89 records that BOTH L73 probes (host wheel probe; in-image
+mtime probe) are narrative records — raw outputs not preserved (L89 receipt lines 69-72).
+L86 cites "L73's finding" (receipt 5.2 line 99-100; ev 08 line 32) WITHOUT flagging the
+narrative-only status. This is not an overclaim — L86's own evidence 07 provides an
+independent wall-clock-mtime observation in layer-7 tar blobs — but the citation inherits
+A4's caveat silently. ADVISORY: the H14 reframe should cite L73's pip-timestamp probe as
+narrative (per A4) and L86's carrier table as likewise narrative-recorded (script removed).
+
+L89 advisory A6 pattern check (scan staleness) applied to L86: L86's scan record (receipt
+section 8) matches the COMMITTED files exactly (see evidence 05 of this dir) — NOT stale.
+The claimed population (14 files = 13 evidence + receipt) matches the committed tree; the
+claimed single non-self hit (dockerignore line 15 tokens.css) reproduces; the disclosed
+self-reference class reproduces at receipt lines 159-166. No A6-pattern defect.
+
+Also verified: L86 ev 08 input-identity rows match L73 ev 05 lines 8-16 recorded hashes
+(bc0596c6, d6abeeb3, ebf7829a, 9949060b, 94f5be6d) — and independently re-derived at
+e582fcb7 in evidence 01 of this dir. Comparability basis holds.

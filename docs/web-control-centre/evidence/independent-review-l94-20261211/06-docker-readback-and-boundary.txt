@@ -1,0 +1,51 @@
+L94 evidence 06 — Q5 read-only docker/git readback (residue + boundary confirmation)
+
+Run: `docker images`, `docker images -f dangling=true -q`, `docker ps`, `git worktree list`.
+No builds, no inspect of pre-existing objects beyond name/tag readback, nothing started or
+stopped. (No docker inspect was needed: the residue question is fully answered by the
+inventory listing.)
+
+Image inventory readback (during review window, HEAD d448a04f):
+  - NO nexus-management:l86-epoch-a / l86-epoch-b (or any l86-* tag): ABSENT. Zero l86
+    residue CONFIRMED live — consistent with receipt section 7 / evidence 09.
+  - dangling images: EMPTY (count 0) — consistent with evidence 09 item 2.
+  - Protected images present with the IDs the receipt records:
+      nexus-management:development  c5796335857b  (receipt: c5796335857b...) MATCH
+      nexus-management:l60-v2       19d54e1969b1  (receipt: 19d54e1969b1...) MATCH
+  - nexus-management:l88-v1 (foreign, disclosed in evidence 09 item 3 as "left in place"):
+    NOW ABSENT from the live inventory. Explained by subsequent parallel-lane teardown
+    (L88 lane window closed; not an L86 action, not a defect in the L86 record — the
+    receipt's statement was true at lane end). Readback delta noted, not a contradiction.
+  - Full inventory otherwise matches the receipt's file 12 (32-line post-cleanup capture)
+    population for the surviving tags.
+
+Containers:
+  - nexus-preview 4e3fe5827e9c on nexus-management:development, "Up 11 hours". At L86
+    capture it read "Up 10 hours" (receipt section 7); monotonic +1h is consistent with NO
+    restart/recreate between the two observations. Health-service continuity preserved.
+
+Worktrees:
+  - `git worktree list`: H:/nexus-wcc-v01 (main), nexus-baseline-l41-wt, nexus-campaign-wt,
+    nexus-fullsuite-l44-wt, nexus-fullsuite-wt. NO nexus-l86-wt — removal claim
+    (evidence 09 item 6) CONFIRMED. No l86/l94 worktrees; L94 created none.
+
+Git boundary confirmation for L94:
+  - The previously untracked L90/L93 artifacts (receipts + evidence dirs) were committed
+    by the orchestrator at 131a4753 (L90) and f184ca28 (L93), folded into CURRENT-STATUS
+    at c2a02b5a — before this review's writes. L90/L93 dirs untouched by L94.
+  - HEAD advanced during the review window: c0307711 -> ... -> d448a04f (L95) ->
+    d27acafb (status fold, L99 dispatch). None touch L86 paths.
+  - My writes: receipt docs/web-control-centre/independent-review-l94-receipt-20261211.md
+    + evidence dir docs/web-control-centre/evidence/independent-review-l94-20261211/
+    (6 files). No other paths created or modified. No commits, no pushes (orchestrator is
+    sole committer). No edits to CURRENT-STATUS, ledger, registers, repo source, or docker
+    objects.
+  - Final `git status --porcelain` readback (at receipt-write time): untracked entries are
+    ONLY (a) L94's own evidence dir + receipt (being created now), and (b) pre-existing /
+    concurrent parallel-lane artifacts from L96/L97 (receipts + evidence dirs) and L99
+    (evidence dir) — created by other lanes during the same window; NOT touched by L94.
+    No modified tracked files attributable to L94.
+  - Inventory cross-check (receipt file 12 vs live `docker images` repo:tag, unique):
+    file12 = 32 unique tags; live = 31; delta EXACTLY ONE removed tag
+    nexus-management:l88-v1 (foreign image, disclosed in evidence 09 item 3, removed by a
+    later parallel-lane teardown); ZERO added tags; all 31 live tags present in file12.

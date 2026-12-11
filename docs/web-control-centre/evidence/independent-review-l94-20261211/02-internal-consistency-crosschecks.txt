@@ -1,0 +1,79 @@
+L94 evidence 02 — Q1 internal-consistency cross-checks (receipt vs its own evidence)
+
+VERIFIED SUPPORTING THE VERDICT (STILL-DIVERGENT; wheel reproducible):
+
+1. Layer comparison (evidence 04 vs receipt 5.1): 6/10 MATCH (layers 0-4, 9), layers 5-8
+   DIFFER. Receipt says "four of ten layers differ" — consistent.
+   Truncation resilience: for layers 6-8 the b-side digests are truncated to 16-hex
+   prefixes in the committed capture, but every prefix DIFFERS from the full a-side digest
+   within the first 8 hex chars (layer6 a=70ada032... vs b=f185cbe8...; layer7 a=d445109d...
+   vs b=c799a5f2...; layer8 a=dd5d19e5... vs b=fddb8458...). Layer 5 has both full digests
+   and they differ. => DIFFER for layers 5-8 is independently confirmable from the COMMITTED
+   evidence alone; MATCH for 0-4/9 is confirmable from full identical a=b digests. The
+   verdict does not rest on unsampled tails (receipt limitation 5 claim: CONFIRMED).
+2. Config carriers (evidence 05 vs receipt 5.2): config blobs differ; Created a=
+   2026-12-11T10:18:22.210634087Z vs b=2026-12-11T10:19:14.214728045Z (delta 52.004 s,
+   "~52 s" claim CONFIRMED); History stamps wall-clock; epoch absent from History; Env
+   contains SOURCE_DATE_EPOCH=1700000000 in both. Created stamps fall inside the recorded
+   build windows (A 11:17:56-11:18:39 +01:00 = 10:17:56-10:18:39Z; a-side Created
+   10:18:22Z inside; B 11:18:49-11:19:30 +01:00; b-side Created 10:19:14Z inside).
+3. Wheel probe (evidence 06 vs receipt 5.3): W1 == W2 byte-for-byte
+   sha256 b63b002be873... size 318983; 0/109 entries differ; W3 (no-epoch) 7e274ea1...;
+   109/109 differ vs W1; epoch stamps 2023-11-14T22:13:20Z. Conversion check:
+   1700000000 = 2023-11-14T22:13:20Z EXACT (independently recomputed).
+4. mtime conversions (evidence 07 lines 12-13): 1796984281 = 2026-12-11T10:18:01Z,
+   1796984333 = 10:18:53Z, 1796984292 = 10:18:12Z, 1796984344 = 10:19:04Z — ALL EXACT
+   (independently recomputed). None equals the epoch; 52 s separation matches build cadence.
+5. Build isolation (logs 02/03 vs receipt 4): exactly ONE CACHED line per log (#5 WORKDIR
+   /build), zero cached content steps; wheel build ran fresh in BOTH builds
+   (13.4 s / 13.5 s, "Building wheel for nexus-router ... finished with status 'done'").
+6. Image ids: docker rmi output (evidence 09) c25fa1e0... / ecf4113e... match the logs'
+   "exporting manifest list" digests and the inventory captures (files 11/12). The
+   disclosed ecf14d49-vs-ecf4113e discrepancy (receipt limitation 6) is resolved in favor
+   of the two direct captures — consistent.
+
+CONTRADICTIONS / INACCURACIES FOUND (none verdict-bearing):
+
+C1. "No manifest lists were produced" (receipt section 7; evidence 09 item 1) is FALSE per
+    the lane's own logs: 02 line 150-153 "exporting attestation manifest sha256:27ac..."
+    + "exporting manifest list sha256:c25fa1e0..."; 03 line 148-151 same for b
+    (attestation 85a5..., manifest list ecf4113e...). The image ids ARE manifest-list
+    digests. L73's receipt explicitly recorded "attestation / manifest list ... per-build"
+    (L73 receipt line 56; L73 evidence 05 lines 44-46). Cleanup itself is still verified
+    (tags deleted, inventory delta empty except foreign l88-v1, dangling 0), so this is a
+    misstatement about the artifact shape, not a residue claim failure. ADVISORY.
+C2. "a stronger isolation than L73 had" (receipt section 4; evidence 05 lines 42-43) is
+    misstated: L73 also had exactly one CACHED step (#5 WORKDIR) and zero cached content
+    steps (L73 receipt line 43-44; L73 evidence 04 lines 6-12). Isolation was EQUIVALENT
+    to L73's, not stronger. Evidence 05's own parenthetical "(L73 also had one CACHED
+    step)" concedes the equivalence. ADVISORY.
+C3. "in-image pip/setuptools versions: not individually captured in build logs (not
+    claimed)" (receipt section 4) is an UNDER-claim: logs 02 line 132 / 03 line 130 show
+    the in-image pip notice "25.0.1 -> 26.3.1", i.e. in-image pip = 25.0.1 IS captured.
+    setuptools version genuinely not captured. ADVISORY (harmless direction).
+C4. Evidence 05's a-side config-blob note ("renders 39 hex chars ... treat the prefix
+    96975dbd0aae6d664fdf2190886f7187a128 as the reliable identifier") is garbled AND
+    superseded by committed evidence: log 02 line 148 carries the FULL 64-hex config
+    digest 96975dbd0aae6d664fdf2190886f7187e46d371264f8ad434a055e5d7a12830f. The
+    recorded 36-char "prefix" diverges from the log digest after char 32 ("...886f7187"
+    then "a128" vs log "e46d..."). The in-session manifest.json capture was evidently
+    corrupted; the anomaly is honestly disclosed, config-divergence is verdict-bearing
+    regardless (b-side full digest + Created stamps), but the lane missed that its own
+    build log resolves the anomaly. ADVISORY.
+C5. Missed corroboration (under-claim, receipt limitation 4): the build logs record the
+    IN-IMAGE wheel digest directly — A: size=318786 sha256=9f9c48ac7583... (02 lines
+    117-118); B: size=318786 sha256=9f9c48ac7583... (03 lines 115-116) — IDENTICAL across
+    the two epoch builds. This is direct observed evidence that the epoch made the
+    in-image wheel build deterministic (pip's own log output), beyond the host probe.
+    Limitation 4 ("in-image wheel stamping inferred, not directly observed") is true only
+    for post-extraction stamp inspection; wheel-build determinism in-image IS observed.
+    The receipt is more conservative than its own evidence — not an overclaim, but the
+    orchestrator should know the in-image component is log-attested. ADVISORY.
+C6. Minor arithmetic: build B duration 11:18:49.18 -> 11:19:30.68 = 41.50 s; receipt says
+    41.49 s (0.01 s). Trivial. NIT.
+C7. Evidence file numbering skips 10 (files 01-09, 11, 12); the receipt index does not
+    explain the gap. Evidence 09 item 2 implies the pre-build inventory snapshot went to
+    %TEMP% (likely file 10). Not disclosed as such. NIT.
+
+No evidence file contradicts the CORE verdict; C1/C2 contradict auxiliary cleanup/
+isolation prose. Summary verdict STILL-DIVERGENT + wheel byte-identical is fully supported.
