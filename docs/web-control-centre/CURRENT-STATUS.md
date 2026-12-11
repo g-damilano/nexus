@@ -2115,6 +2115,35 @@ README-only discovery links, not application merges.
   phase** (no report yet; not polled). Blocker-report reframe remains
   sequenced behind the L45c outcome.
 
+## 2026-12-11: L64 landed at `3f4c643b`; L69 dispatched — lane count 5 + L45c evidence phase
+
+- **L64 landed at `3f4c643b`** — ND-04 no-login-posture contract
+  `nexus.no-login-posture/1` in `scripts/` (no mirror obligation; verified no
+  `src/nexus`/`nexus` files added): protected loopback no-login transition
+  per spec lines 69–71/108/111 — precondition matrix consuming the frozen
+  `deployment_profile_contract()` READ-ONLY (resolver verified unmodified at
+  landing), denial-only negative evaluator (never emits gate_not_required),
+  Simple-default/Expert-on-explicit-request disclosure binding with
+  `privileges_granted` hardcoded false, combined projection with
+  `live_auth_posture_changed: false` / `transition_authorized: false` and
+  nine all-False flags, `PENDING_AUTHORIZATION`. Integrator replayed:
+  **42 passed / exit 0**, guard lines clean, credential scan zero hits.
+  Lane-disclosed corrections: first-run oracle-vs-module mismatch fixed in
+  the module (not the oracle); duplicate test name that silently collected
+  41/42 renamed without assertion change. Regressions: ND-04 fixture 30
+  passed, ND-01 profiles 77 passed — zero. Non-claims: no auth switch, no H4
+  closure, no Simple/Expert task-flow qualification, register untouched.
+- **L69 dispatched (EXPLORE/VALIDATE):** post-landing goal-state
+  reconciliation — per-requirement delta table for all register requirements
+  that could have moved since the L59 memo (six landings intervened: L58,
+  L60, L61, L62, L65, L64), NOW-clause staleness check vs current HEAD,
+  frontier ranking (runnable-now vs authority-gated), and an L45c-dependency
+  map for the pending blocker-report reframe. Read-only; recommends register
+  dispositions, never decides; no closure by inference.
+- **Lane count: 5 confirmed** (L63, L66, L67, L68, L69) **+ L45c in evidence
+  phase** (no report yet; not polled). Blocker-report reframe remains
+  sequenced behind the L45c outcome.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
