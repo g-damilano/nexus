@@ -1,0 +1,246 @@
+J:\GitHub\nexus\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+Packaged imports: <repo>/src/nexus; offline guard active
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+......................................................................ss [ 11%]
+s....................................................................... [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+.........FF............................................................. [ 22%]
+........................................................................ [ 24%]
+............FF.FF..F.................................................... [ 26%]
+..s..................................................................... [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+................s....................................................... [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+.............................................sss........................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+.................................................                        [100%]
+================================== FAILURES ===================================
+___________ test_only_reviewed_workspace_delta_is_projected[app.js] ___________
+
+name = 'app.js'
+
+    @pytest.mark.parametrize("name", ["app.js", "index.html", "style.css"])
+    def test_only_reviewed_workspace_delta_is_projected(name):
+>       assert matches_projection(name, (STATIC / name).read_bytes())
+E       assert False
+E        +  where False = matches_projection('app.js', b'"use strict";\r\nlet csrf = "";\r\nlet session = sessionStorage.getItem("nexus.management.session") || localStorage.... else {\r\n      await openWorkspace();\r\n    }\r\n  }\r\n}).catch((error) => { message(error.message, true); });\r\n')
+E        +    where b'"use strict";\r\nlet csrf = "";\r\nlet session = sessionStorage.getItem("nexus.management.session") || localStorage.... else {\r\n      await openWorkspace();\r\n    }\r\n  }\r\n}).catch((error) => { message(error.message, true); });\r\n' = read_bytes()
+E        +      where read_bytes = (WindowsPath('H:/nexus-l58-wt/src/nexus/management/static') / 'app.js').read_bytes
+
+H:\nexus-l58-wt\tests\test_management_a02_projection.py:58: AssertionError
+_________ test_only_reviewed_workspace_delta_is_projected[index.html] _________
+
+name = 'index.html'
+
+    @pytest.mark.parametrize("name", ["app.js", "index.html", "style.css"])
+    def test_only_reviewed_workspace_delta_is_projected(name):
+>       assert matches_projection(name, (STATIC / name).read_bytes())
+E       assert False
+E        +  where False = matches_projection('index.html', b'<!doctype html>\r\n<html lang="en">\r\n<head>\r\n  <meta charset="utf-8">\r\n  <meta name="viewport" content="width=..."nx-btn nx-btn-danger" type="button">Remove this local archive</button></div>\r\n  </dialog>\r\n</body>\r\n</html>\r\n')
+E        +    where b'<!doctype html>\r\n<html lang="en">\r\n<head>\r\n  <meta charset="utf-8">\r\n  <meta name="viewport" content="width=..."nx-btn nx-btn-danger" type="button">Remove this local archive</button></div>\r\n  </dialog>\r\n</body>\r\n</html>\r\n' = read_bytes()
+E        +      where read_bytes = (WindowsPath('H:/nexus-l58-wt/src/nexus/management/static') / 'index.html').read_bytes
+
+H:\nexus-l58-wt\tests\test_management_a02_projection.py:58: AssertionError
+______________ test_exact_both_parent_projections[parent-app.js] ______________
+
+name = 'app.js', target = 'parent'
+
+    @pytest.mark.parametrize("name", ["app.js", "index.html", "style.css"])
+    @pytest.mark.parametrize("target", ["parent", "batch"])
+    def test_exact_both_parent_projections(name, target):
+        data = (STATIC / name).read_bytes().replace(b"\r\n", b"\n")
+        record = proof()["files"][name]
+>       assert sha256(data).hexdigest() == record["merged_sha256"]
+E       AssertionError: assert '07264d24b106...436b935dcfd45' == 'a08039bb2f62...17ce8de24b3d7'
+E         
+E         - a08039bb2f620a065562329410d7061a14fa30e1993c0c9fe0b17ce8de24b3d7
+E         + 07264d24b1060b9d5122a889bb9bef0d9a817f94d3ca41b10ed436b935dcfd45
+
+H:\nexus-l58-wt\tests\test_management_batch_composition.py:45: AssertionError
+____________ test_exact_both_parent_projections[parent-index.html] ____________
+
+name = 'index.html', target = 'parent'
+
+    @pytest.mark.parametrize("name", ["app.js", "index.html", "style.css"])
+    @pytest.mark.parametrize("target", ["parent", "batch"])
+    def test_exact_both_parent_projections(name, target):
+        data = (STATIC / name).read_bytes().replace(b"\r\n", b"\n")
+        record = proof()["files"][name]
+>       assert sha256(data).hexdigest() == record["merged_sha256"]
+E       AssertionError: assert '879dfd5bf5ef...8caf76415f6e8' == 'a3450cb91855...b38666923a48d'
+E         
+E         - a3450cb9185503b60f83d5c86dfdcbe619899542564ef9be374b38666923a48d
+E         + 879dfd5bf5efce497bbd070a7e36e74c03001c29ea693112f378caf76415f6e8
+
+H:\nexus-l58-wt\tests\test_management_batch_composition.py:45: AssertionError
+______________ test_exact_both_parent_projections[batch-app.js] _______________
+
+name = 'app.js', target = 'batch'
+
+    @pytest.mark.parametrize("name", ["app.js", "index.html", "style.css"])
+    @pytest.mark.parametrize("target", ["parent", "batch"])
+    def test_exact_both_parent_projections(name, target):
+        data = (STATIC / name).read_bytes().replace(b"\r\n", b"\n")
+        record = proof()["files"][name]
+>       assert sha256(data).hexdigest() == record["merged_sha256"]
+E       AssertionError: assert '07264d24b106...436b935dcfd45' == 'a08039bb2f62...17ce8de24b3d7'
+E         
+E         - a08039bb2f620a065562329410d7061a14fa30e1993c0c9fe0b17ce8de24b3d7
+E         + 07264d24b1060b9d5122a889bb9bef0d9a817f94d3ca41b10ed436b935dcfd45
+
+H:\nexus-l58-wt\tests\test_management_batch_composition.py:45: AssertionError
+____________ test_exact_both_parent_projections[batch-index.html] _____________
+
+name = 'index.html', target = 'batch'
+
+    @pytest.mark.parametrize("name", ["app.js", "index.html", "style.css"])
+    @pytest.mark.parametrize("target", ["parent", "batch"])
+    def test_exact_both_parent_projections(name, target):
+        data = (STATIC / name).read_bytes().replace(b"\r\n", b"\n")
+        record = proof()["files"][name]
+>       assert sha256(data).hexdigest() == record["merged_sha256"]
+E       AssertionError: assert '879dfd5bf5ef...8caf76415f6e8' == 'a3450cb91855...b38666923a48d'
+E         
+E         - a3450cb9185503b60f83d5c86dfdcbe619899542564ef9be374b38666923a48d
+E         + 879dfd5bf5efce497bbd070a7e36e74c03001c29ea693112f378caf76415f6e8
+
+H:\nexus-l58-wt\tests\test_management_batch_composition.py:45: AssertionError
+_________ test_all_94_composed_package_members_and_mirrors_are_closed _________
+
+    def test_all_94_composed_package_members_and_mirrors_are_closed():
+        extension_path = ROOT / "docs/web-control-centre/evidence/runtime-log-source-v1/inventory-extension-v2.json"
+        extension_raw = extension_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(extension_raw).hexdigest() == "ebf0999ae52691f4c39fffb35e410b31641518c044aabad2dbede25b97fa6b91"
+        extension = json.loads(extension_raw)
+        assert extension["parent"] == "6bc96d67a04c45357b69531ff2c3a9d8807d2ea4"
+        assert extension["old_authority"] == PROOF.relative_to(ROOT).as_posix()
+        assert extension["old_authority_sha256"] == PROOF_SHA256
+        assert extension["old_count"] == 93
+        assert extension["new_count"] == 94
+        assert set(extension["added"]) == {"src/nexus/observability/runtime_logs.py"}
+        expected = dict(proof()["unchanged_package"])
+        assert len(expected) == 90
+        for name, record in proof()["files"].items():
+            expected["src/nexus/management/static/" + name] = record["merged_sha256"]
+        assert len(expected) == 93
+        assert not set(extension["added"]) & set(expected)
+        expected.update(extension["added"])
+        delta_path = ROOT / "docs/web-control-centre/evidence/runtime-log-api-v1/inventory-delta.json"
+        delta_raw = delta_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(delta_raw).hexdigest() == "ece0f185c51bc3a5e346d53c04cdef723fd4678f52d4508eff435f1e99d88bb2"
+        delta = json.loads(delta_raw)
+        assert delta["parent"] == "0353059a00f8988bafe689def971bca686988673"
+        assert delta["previous_extension"] == extension_path.relative_to(ROOT).as_posix()
+        assert delta["previous_extension_sha256"] == sha256(extension_raw).hexdigest()
+        assert delta["count"] == len(expected) == 94
+        assert set(delta["replaced"]) == {"src/nexus/management/server.py"}
+        for path, change in delta["replaced"].items():
+            assert expected[path] == change["before"]
+            expected[path] = change["after"]
+        owner_path = ROOT / "docs/web-control-centre/evidence/runtime-log-owner-v1/inventory-delta.json"
+        owner_raw = owner_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(owner_raw).hexdigest() == "1160a6f423c7289acc3ec4d08f393c66ceaffa63dad766c5fd1fc56987a4b7b3"
+        owner = json.loads(owner_raw)
+        assert owner["parent"] == "3b1b3c46986fcd7d73ad15cf99b530d7802aaaf4"
+        assert owner["previous_delta"] == delta_path.relative_to(ROOT).as_posix()
+        assert owner["previous_delta_sha256"] == sha256(delta_raw).hexdigest()
+        assert owner["count"] == len(expected) == 94
+        assert set(owner["replaced"]) == {"src/nexus/management/server.py"}
+        for path, change in owner["replaced"].items():
+            assert expected[path] == change["before"]
+            expected[path] = change["after"]
+        export_path = ROOT / "docs/web-control-centre/evidence/runtime-log-export-v1/inventory-delta.json"
+        export_raw = export_path.read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(export_raw).hexdigest() == "2097c34de3665e9a1dac4627aaaa05fe74451a21d99e9d93a5c85c7e2fa6c099"
+        export_delta = json.loads(export_raw)
+        assert export_delta["parent"] == "cb6066b9836d3af599552207ea867a5dae4a88ef"
+        assert export_delta["previous_delta"] == owner_path.relative_to(ROOT).as_posix()
+        assert export_delta["previous_delta_sha256"] == sha256(owner_raw).hexdigest()
+        assert export_delta["count"] == len(expected) == 94
+        assert set(export_delta["replaced"]) == {"src/nexus/management/server.py"}
+        for path, change in export_delta["replaced"].items():
+            assert expected[path] == change["before"]
+            expected[path] = change["after"]
+        actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src/nexus").rglob("*") if p.is_file()}
+>       assert actual == set(expected)
+E       AssertionError: assert {'src/nexus/_...ller.py', ...} == {'src/nexus/_...ller.py', ...}
+E         
+E         Extra items in the left set:
+E         'src/nexus/management/admin_auth.py'
+E         'src/nexus/management/qualification_fence.py'
+E         'src/nexus/providers/library.py'
+E         'src/nexus/providers/README.md'
+E         'src/nexus/management/state_recreation.py'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+H:\nexus-l58-wt\tests\test_management_batch_composition.py:117: AssertionError
+============================== warnings summary ===============================
+tests/test_connection_executor.py::test_execute_connection_uses_connection_dns
+tests/test_connection_executor.py::test_execute_connection_uses_ipv6_dns_servers
+tests/test_connection_executor.py::test_execute_connection_handles_resolver_failure
+tests/test_connection_executor.py::test_execute_connection_raises_when_vpn_dns_fails
+tests/test_connection_executor.py::test_execute_connection_uses_fallback_dns_when_missing
+  H:\nexus-l58-wt\src\nexus\executors\connection_executor.py:793: DeprecationWarning: BasicAuth is deprecated and will be removed in aiohttp 4.0; use aiohttp.encode_basic_auth() with headers={'Authorization': ...} instead
+    auth = BasicAuth(*creds) if creds else None
+
+tests/test_credential_qualification_integration.py::test_onboarding_acquisition_cleanup_and_input_invalidation
+  H:\nexus-l58-wt\src\nexus\management\server.py:327: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["management_event"] = event
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED H:\nexus-l58-wt\tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[app.js]
+FAILED H:\nexus-l58-wt\tests\test_management_a02_projection.py::test_only_reviewed_workspace_delta_is_projected[index.html]
+FAILED H:\nexus-l58-wt\tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-app.js]
+FAILED H:\nexus-l58-wt\tests\test_management_batch_composition.py::test_exact_both_parent_projections[parent-index.html]
+FAILED H:\nexus-l58-wt\tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-app.js]
+FAILED H:\nexus-l58-wt\tests\test_management_batch_composition.py::test_exact_both_parent_projections[batch-index.html]
+FAILED H:\nexus-l58-wt\tests\test_management_batch_composition.py::test_all_94_composed_package_members_and_mirrors_are_closed
+7 failed, 3850 passed, 8 skipped, 4 deselected, 6 warnings in 92.00s (0:01:32)
+Offline guard blocked events: []
+Note: isolated tempdir cleanup incomplete (PermissionError); exit code reflects the pytest result

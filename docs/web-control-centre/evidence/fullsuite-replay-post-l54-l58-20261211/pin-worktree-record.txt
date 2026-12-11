@@ -1,0 +1,44 @@
+L58 (VALIDATE) full-suite replay — pin and isolation record
+Date: 2026-12-11
+Lane: L58 (VALIDATE), post-L54 full-suite replay
+Repo: H:\nexus-wcc-v01, branch feature/web-control-centre-v01
+
+PIN
+  Pinned HEAD (git rev-parse HEAD at lane start): 3922ed754993b39695fe896718d60801af8dd759
+  Commit subject: fix(ui): skip-link focus target — tabindex=-1 on #main (L48 check-6
+  deviation), mirror parity held, visual-contract test extended (15 passed, guard clean)
+  This is the L54 source-fix landing (first source change since L44 full-suite replay).
+
+  git log --oneline -5 at lane start:
+    3922ed75 fix(ui): skip-link focus target — tabindex=-1 on #main (L48 check-6 deviation), mirror parity held, visual-contract test extended (15 passed, guard clean)
+    6a298389 docs(L52c): H01 non-Docker journey receipt — first-access/health/root-page observed PASS, Windows-approximation caveat, no H01 closure; includes cancelled-L52 evidence dir
+    4fdb39ef docs(status+ledger): fold L53r aac83d22 + L47c 4fa73187 landings, dispatch L54/L55; clarify H11 axis wording (L53r flag)
+    4fa73187 docs(L47c): H14 image qualification receipt — 6 scoped PASS observed (image/run/HTTP/runtime/D02 probe), build+native remainder NOT_RUN honest, register untouched
+    aac83d22 docs(L53r): mirror-parity + register audit memo — parity HOLDS 104/104, register tally consistent (34/2/5), 5 landings verified, H11 wording flag noted
+
+ISOLATION
+  Worktree: H:\nexus-l58-wt, created detached at 3922ed754993b39695fe896718d60801af8dd759
+  All test runs executed from H:\nexus-l58-wt; main working tree H:\nexus-wcc-v01 NOT used for any run.
+  Harness: $env:PYTHONIOENCODING='utf-8'; & J:\GitHub\nexus\.venv\Scripts\python.exe -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin
+  (default tests target; never bare pytest)
+
+CONCURRENCY
+  Concurrent lane L55 running frozen suite at PRE-change pin 4fa73187 in its own worktree.
+  CPU contention expected and accepted; no coordination; L55 evidence dir not read mid-flight.
+
+HARNESS DEVIATION (disclosed, preserved)
+  The dispatched literal command string (-q -o addopts= -p pytest_asyncio.plugin, no
+  target) was run literally first: "no tests ran in 0.69s", exit 5 (0 collected —
+  safe_pytest.py:172 applies the "tests" default only when argv is empty). Output
+  preserved verbatim as deviation-aborted-literal-dispatch-command-stdout.txt /
+  ...-exitcode.txt. Orchestrator correction (mid-lane, citing L55 Run 0) confirmed the
+  same cause and directed the L44/L55-canonical invocation:
+    -B -P scripts/safe_pytest.py -q -o addopts= -p pytest_asyncio.plugin -p zt_real_loguru tests
+  with campaign plugin zt_real_loguru.py copied read-only from H:\nexus-fullsuite-wt
+  (SHA-256 c56915f7e8765fe99f28c3dafcc5607464f39e7070696e6806aed7c45a279934, matches
+  L44 pin) and LOGR_FACTS provisioned fresh via provision_logr_facts()
+  (f2-logr-facts-path.txt). The canonical run is the floor-comparison run.
+
+COMMIT POLICY
+  Orchestrator is sole committer. This lane makes NO commits and NO pushes.
+  Outputs: receipt + evidence dir only (write boundary).
