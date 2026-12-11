@@ -2770,6 +2770,51 @@ README-only discovery links, not application merges.
   H14 wording now fully fed (L86 verdict); frontier section still waits on
   L90 + L92; H02 picture fed (L88) — stays NOT_RUN.
 
+## 2026-12-11: L90 landed at `131a4753`; L93 landed at `f184ca28`; L96/L97 dispatched
+
+- **L90 landed at `131a4753`** — review of the L84 L46 coverage
+  reconciliation (`eb49dfa9`): Q1–Q4 **SOUND**, Q5 **ADVISORY**.
+  Subsumption-by-L45c = 0 re-verified independently against the actual
+  u01–u08 JSONs (all eight cases pure browser replay; zero
+  container-lifecycle hits on grep); N1/N2 coverage by L51r sound as real
+  observations (5×401→429 with valid token gated/unconsumed; token1 honored
+  pre-expiry at +901.5 s, token2 reissued via restart); N3 recommendation
+  sound — L60's §5 abort was a harness defect destroyed with its volume, step
+  6 explicitly "PASS (observation)", uninstall path open; **frontier item 1
+  UNCHANGED confirmed** (landing order L59 `43cee469` before L51r
+  `f0f52fa7` verified). Three docs-only defects, none conclusion-changing,
+  recorded **fold-only** per the sealed-receipt rule: **F-1** L03 status
+  misattributed (line 823 is L02's; L03 is HOLD at line 843); **F-2** cited
+  hash `1a6b2d5a` unresolvable — intended `1a6e9d7a`; **F-3** "two further
+  commits" between `e4e046d4`..`b4e57172` — actually three (missed
+  `e582fcb7`, docs-only).
+- **L93 landed at `f184ca28`** — review of the L76 receipt (`98913cd9`):
+  all five questions **SOUND**. Finding #2 quoted verbatim and cross-checked
+  against the actual pre-reconciliation producer text at `4568e8e2` (blob
+  `6c8fea8b…`, clause absent at line 92; docstring line 319 documents the
+  re-evaluation) — characterization exact. Advisory #2 **discharged** (not
+  contradicted) by the `846937d2`/L79/L83/L91 chain. All pins valid commits;
+  all blob citations re-hashed; custody byte-identical `98913cd9`→HEAD.
+  Cosmetic nits: receipt says "module docstring" where it is the `retry_step`
+  function docstring; test (c) redundancy noted, still true at HEAD.
+  **Integrator correction (fold-only):** L93's landing commit message
+  contains a typo — "4588e8e2" should read "4568e8e2"; the receipt body and
+  evidence carry the correct pin. No history rewrite; recorded here.
+- **L96 dispatched (VALIDATE):** independent review of the L60 receipt
+  (`upgrade-rollback-h02-l60-receipt-20261211.md`) — 7-step local-Docker
+  journey verdicts, §5 harness-defect disclosure, H02 non-closure framing,
+  isolation/cleanup claims. Load-bearing: L60 is the H02-context foundation
+  and L88's precedent pattern.
+- **L97 dispatched (VALIDATE):** independent review of the L51r receipt
+  (`container-lifecycle-followup-l51r-receipt-20261211.md`) — N1/N2
+  observation soundness (wall-clock basis, token gating), the ~60-min-late
+  probe disclosure (why N2b stays open), observation-vs-inference boundary.
+  Load-bearing: N1/N2 coverage is the L84/L90-verified claim feeding the
+  frontier section.
+- **Lane count: 5 confirmed** (L92, L94, L95, L96, L97). Blocker reframe:
+  frontier section now waits on **L92 only** (L90 delivered its verdict);
+  H14 wording and H02 picture fully fed.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
