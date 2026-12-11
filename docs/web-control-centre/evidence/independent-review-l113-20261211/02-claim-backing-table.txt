@@ -1,0 +1,163 @@
+=== L113 INDEPENDENT REVIEW — Q1 claim-backing table (receipt nocache-cause-l73-receipt-20261211.md) ===
+Every substantive claim enumerated; cited evidence checked; verification performed
+read-only (git + file audit; no docker, no network re-fetch of BuildKit upstream).
+
+Verdict key: BACKED = cited evidence verifies the claim as committed.
+            BACKED* = backed with a caveat/advisory (see note).
+            NARRATIVE = recorded in evidence as observed but raw capture not preserved
+                        (L89-A4 class; internally consistent).
+
+== ISOLATION / SETUP (receipt lines 3-15) ==
+C1  Orchestrator sole committer; lane made no commits/pushes.
+    -> Landing e582fcb7 is an orchestrator docs commit; receipt/evidence contain no
+       source/test changes. BACKED.
+C2  Pin 210aac99... = feature-branch head at lane start; lane-start pin bd0ec57b...
+    superseded; re-pin recorded in ev 01.
+    -> git rev-parse + ancestry verified (evidence 01 of this review). BACKED.
+C3  Detached scratch worktree H:\nexus-l73-wt at the pin, clean, removed at lane end;
+    live tree never used as build context.
+    -> ev 01 lines 31-41 (creation, HEAD, clean status); ev 06 lines 8-9 (removal,
+    Test-Path False, worktree list clean); this review's git worktree list: no l73
+    entry persists. BACKED (removal permanence verified live).
+C4  Five build inputs byte-identical at all four pins (L65/L68/bd0ec57b/210aac99).
+    -> INDEPENDENTLY RE-DERIVED at all four pins: all five blob IDs identical (evidence
+    01 of this review). BACKED* — but the pin-to-lane LABELS are transposed in the
+    receipt line 11 and ev 01 line 17 (3f4c643b is the L68 pin per L68 receipt line 21;
+    14792366 is the L65 pin per L65 receipt line 13). Comparability unaffected (all four
+    pins identical). Advisory A-2 (fold-only).
+C5  Build command; exit 0; window 09:53:22 -> 09:54:06 +01:00 (~43.8 s); zero build args.
+    -> Command in ev 01 line 60 / ev 05 lines 19-20. Timing/exit in ev 05 lines 21-23
+    (NARRATIVE — ev 03 log carries no wall-clock stamps; step durations sum ~39 s,
+    consistent with ~43.8 s window). Zero build args backed by the Dockerfile blob
+    (no ARG; verified at HEAD == bc0596c6). BACKED*. Advisory A-3 (narrative timing).
+C6  "stronger isolation than L68's docker build --no-cache on the same builder"
+    (receipt line 14).
+    -> Framing claim about the command route (buildx --load vs docker build). L68 ALSO
+    had exactly one cached step (#5, same cause per ev 02), and ev 04 line 11 itself
+    concedes "same single cached step, same cause" vs L68. The stronger/stricter wording
+    is route-level framing, not a cache-profile difference. Verdict does not rest on it
+    (zero cached CONTENT steps is factual, C7). Advisory A-4 (wording tension; same class
+    L94-C2 corrected in L86's receipt — but here it is L73-vs-L68 framing, non-load-bearing).
+
+== Q1: WORKDIR-CACHED CAUSE (receipt lines 23-46) ==
+C7  Exactly ONE cached step (#5 WORKDIR /build), ZERO cached content steps.
+    -> ev 03: single CACHED line (line 20, "#5 CACHED"); #6-#10 all DONE fresh; COPY x2,
+    RUN pip (full dependency re-download), RUN useradd, WORKDIR /var/lib/nexus.
+    RE-DERIVED by direct file audit. BACKED (load-bearing; verified).
+C8  Source mechanism: BuildKit v0.35.1 applies llb.IgnoreCache only to RUN and COPY/ADD;
+    WORKDIR is an llb.Mkdir op that never receives it; cache-match mechanics per
+    solver/edge.go (IgnoreCache ops never query cache; forced-rerun deps do not expose
+    keys to consumers).
+    -> ev 02 lines 25-64 records the source verification with quoted lines
+    (convert.go:512-514, 1500-1501; convert.go:1597-1654 dispatchWorkdir;
+    convert_copy.go:334-336; edge.go:199-205, 588, 641-650 with verbatim comment) and
+    upstream issues (buildx#2387, #2525; buildkit#5644, #4437). Per lane scope, NOT
+    re-fetched from upstream in this review (read-only git+file audit). Internal
+    consistency: the mechanism PREDICTS exactly the observed pattern — #5 (stable parent
+    = base digest fd95fa22...1588db + metadata-only ENV) caches; #10 (parent chain
+    includes forced re-runs #6-#9) runs fresh. Observed log matches prediction.
+    BACKED* — caveat: (i) upstream source not independently re-derived in this lane;
+    (ii) host BuildKit version read (ev 01 line 52) is a narrative record; ev 01 line 53
+    says docker 29.10.1 "re-verified in build log header" but ev 03's committed log
+    carries no version line (version is backed by L65 receipt line 31 / L68 receipt
+    line 43 records). Receipt open item 4 (lines 87-88) already discloses the binary
+    patch-level limit. Advisory A-3.
+C9  Base image digest-stable across L65/L68/L73 (fd95fa22...1588db).
+    -> L65 receipt line 39, L68 receipt line 62, ev 03 line 14/16. BACKED.
+C10 Upstream discussions consistent (CACHED can mean "did not need to run").
+    -> ev 02 lines 66-74 records them. NARRATIVE (citations not re-verified online in
+    this lane; consistent with C8 mechanism). BACKED*.
+
+== Q2: RECOMPUTATION COMPARISON (receipt lines 48-77) ==
+C11 Comparison table rows (base MATCH; platform manifest / config / wheel DIFFERS;
+    attestation + manifest list per-build, not verdict inputs; RootFS 10 layers, first
+    ace34d1d.../last 5f70bf18... MATCH L65, middle unverifiable).
+    -> L65 values verified against L65 receipt (manifest 15b4c824... line 40; config
+    29c42e9d... line 41; wheel e6c44e2e... size 318786 line 62; layers first/last line 44;
+    Created 05:25:58.998340184Z line 45). L68 values verified against L68 receipt
+    (manifest 52299d95... line 63; config f284e4c0... line 64; wheel e466fefe... size
+    318786 line 67; attestation dd6f109e / manifest list 13dd62d9 line 82; rootfs NOT
+    recorded — line 73 "layer-by-layer rootFS diff was not performed" — so the table's
+    "L68: not recorded" is accurate). L73 values verified against ev 03 lines 112/114/118
+    (manifest be0f6506...ef0b2e, config a539e150...bf04f, manifest list 211e38c3...e576)
+    and ev 07 (10 layers; first/last exact; Created 08:53:48.833251711Z). ALL EXACT.
+    BACKED (load-bearing; verified digit-for-digit).
+C12 Attribution A1: config Created differs per build (L65 05:25:58Z vs L73 08:53:48Z)
+    -> config digest differs regardless of content.
+    -> ev 04 line 43 + ev 07 line 11 + L65 receipt line 45. Timestamps fall inside the
+    recorded build windows (08:53:22-08:54:06Z); LastTagTime 08:54:00.5Z and Identity
+    CreatedAt 08:54:03.2Z (ev 07 lines 56/67) also inside. BACKED.
+C13 Attribution A2: pip does not preserve wheel zip timestamps; probe = two pip wheel
+    builds 10 s apart, two different digests at identical size (318983), exactly 5 of 109
+    zip entries differ (generated dist-info, content identical); in-image site-packages
+    (dist-info AND nexus/*.py) all carry mtime 08:53:41 UTC = this build's pip-install
+    wall clock.
+    -> ev 04 lines 50-63 + ev 05 lines 62-68. Probe raw outputs NOT preserved (probe dir
+    removed, ev 06 line 10-11) — NARRATIVE (L89-A4 class; L94-A4 already flags this for
+    downstream consumers of L73). Internal consistency: mtime 08:53:41Z vs pip-install
+    completion estimated ~08:53:38-40Z from the log's own step cadence — consistent
+    within ~1-3 s. ev 05 line 66-68 honestly discloses probe size 318983 != in-image
+    wheel 318786 (different host vs image toolchain; probe establishes mechanism only).
+    BACKED* (mechanism label; raw capture narrative — caveat not surfaced in the
+    receipt's own OPEN list; advisory A-3).
+C14 Attribution A5: first/last rootfs layers match L65 exactly -> base layers and final
+    layer deterministic; divergence sits in timestamp-carrying middle layers.
+    -> ev 07 lines 43/52 vs L65 receipt line 44 (prefixes ace34d1d / 5f70bf18; L65
+    recorded first/last only). BACKED* — "deterministic" for the FINAL layer rests on a
+    single cross-build comparison (L65 vs L73); middle-layer divergence attribution is
+    mechanism-level (C13), not directly verified (receipt OPEN item 1 says exactly this).
+C15 Wheel digest variance across three lanes consistent with A2.
+    -> Three distinct digests, identical size 318786 (ev 04 lines 34-37; C11 sources).
+    BACKED (consistency claim, correctly hedged).
+C16 Conclusion: fresh --no-cache recomputation NOT digest-stable on this host/toolchain;
+    "recorded difference with an established cause, not a defect claim"; exactly the
+    residual L65 flagged as untested.
+    -> Follows from C11-C15; scope-hedged correctly. BACKED.
+
+== LIMITS / OPEN ITEMS (receipt lines 79-91) ==
+C17 Six open items (middle-layer comparison impossible post-hoc; SOURCE_DATE_EPOCH
+    untested; cross-host single-host; BuildKit binary patch level; Config.History/diff_ids
+    not exposed by inspect; attestation field-level diff not performed).
+    -> ev 04 lines 42/61-63/80-82, ev 05 lines 70-75, ev 08 (config section as
+    retrievable; no History). HONEST and consistent; each item matches its evidence.
+    BACKED. (Downstream: item 2 was answered by L86 — STILL-DIVERGENT, epoch insufficient
+    — reviewed SOUND-for-reframe by L94; item 1 recorded as permanent gap in
+    CURRENT-STATUS lines 2533-2534.)
+
+== CLEANUP (receipt lines 93-101) ==
+C18 Removed: l73-nc tag + manifest list 211e38c3... (only delta between ev 09 and ev 10);
+    worktree gone; probe temp dir gone; no broad prune; zero l73 residue; protected
+    images intact (development c5796335857b, l60-v2 19d54e1969b1); preview container
+    4e3fe5827e9c still Up; /health 200.
+    -> ev 09 vs ev 10 delta RE-DERIVED in this review: exactly one removed line
+    (nexus-management:l73-nc 211e38c3b186), zero added (evidence 01 file 05 section).
+    ev 06 lines 4-36 records the rest. Live-state claims (residue sweep, protected
+    images, preview Up, health 200) are point-in-time narrative records — not
+    re-verifiable now (images gone; L94's own live readback for L86 confirmed zero
+    l86 residue and the same protected image IDs, corroborating continuity).
+    BACKED* (delta re-derived; live-state items narrative/point-in-time — same class as
+    L106 A-4; advisory A-3).
+
+== BOUNDARY / SCAN (receipt lines 103-114) ==
+C19 Lane wrote ONLY receipt + evidence dir (files 01-11).
+    -> Consistent with landing commit contents (12 files, all docs). BACKED (commit-level;
+    pre-commit working-tree state not retroactively verifiable — L106-A4 class).
+C20 Scan: 11 files scanned, 0 credential literals, single raw regex hit = pattern word
+    "credential" in the receipt's own evidence-index line.
+    -> DOES NOT REPRODUCE against committed content: committed receipt has THREE
+    pattern-word lines (110 heading, 113 body, 130 index line), and recorded total
+    bytes 51642 vs actual 51926 (receipt 8804 + ev 01-10 43122); recorded hit "line 124"
+    is the provenance index line, which contains no pattern word. The scan evidently ran
+    against an earlier draft (~284 B shorter, ~6 lines above the index). Conclusion
+    (0 literals, clean) REPRODUCES under this review's independent scan; the RECORD is
+    stale. Advisory A-1 (fold-only; accuracy defect in the scan meta-record, same
+    A6-family class L94 audited for L86 — inverted here: L73 preserved a scan whose
+    numbers predate the final receipt).
+
+== SUMMARY ==
+Load-bearing claims (C7, C11, C12, C16, C17): all BACKED with exact digit-level
+verification against committed evidence and the cited L65/L68 receipts.
+No claim is invented or over-stated at verdict level. Four advisories (A-1 stale scan
+record; A-2 pin-label transposition; A-3 narrative-record classes incl. the non-
+reproducible "build log header" version re-verification; A-4 "stronger than L68"
+framing vs ev 04's own concession) — none verdict-bearing, all fold-only.

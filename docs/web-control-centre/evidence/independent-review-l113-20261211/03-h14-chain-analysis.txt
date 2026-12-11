@@ -1,0 +1,59 @@
+=== L113 INDEPENDENT REVIEW — Q2 H14-chain coherence (L94-C2 focus) ===
+Question: does L94's C2 characterization ("L86's 'stronger isolation than L73 had' is
+misstated — isolation was EQUIVALENT") accurately describe what L73 recorded?
+
+== THE THREE ISOLATION RECORDS ==
+L68 (bd0ec57b receipt): route "docker build --no-cache"; ONE cached step (#5 WORKDIR
+  /build), zero cached content steps (receipt lines 13, 46; ev 02 lines 19-20).
+L73 (e582fcb7 receipt): route "buildx --no-cache --load" on the same builder; ONE
+  cached step (#5 WORKDIR /build — receipt line 43; ev 03 line 20 single CACHED line,
+  re-derived in this review), zero cached content steps (receipt line 44; ev 04 line 11
+  itself says "same single cached step, same cause" vs L68 — re-derived here).
+L86 (landing per CURRENT-STATUS lines 2730-2746): route buildx --no-cache --load with
+  SOURCE_DATE_EPOCH injection; each of builds A/B contains exactly ONE CACHED line
+  (#5 WORKDIR — same step; L86 receipt lines 69-71).
+
+=> Cache-isolation profile is IDENTICAL across L68, L73, L86: one cached metadata step
+   (#5), zero cached content steps.
+
+== L94-C2 VERDICT: ACCURATE ==
+L94's C2 says L86's phrase "stronger isolation than L73 had" misstates the facts, because
+L73 ALSO had exactly one cached step and zero cached content steps — i.e., L86's isolation
+is EQUIVALENT to L73's, not stronger. What L73 actually recorded supports this reading
+exactly: receipt lines 43-44 (one cached step, zero cached content steps), ev 03 line 20
+(single CACHED line, re-derived), ev 04 line 11 (same-vs-L68 concession). L94's
+characterization of what L73 recorded is therefore FAITHFUL, not a distortion of L73.
+
+== RELATED FINDING: L73's OWN "stronger than L68" FRAMING (advisory A-4) ==
+L73 receipt line 14 claims its buildx --load route gave "stronger isolation than L68's
+docker build --no-cache". By the same measure L94 applied to L86, this is route-level
+framing, not a cache-profile difference: L68 and L73 had identical cache profiles.
+L73's ev 04 line 11 concedes the identity vs L68. The claim is non-load-bearing (the
+verdict rests on the zero-cached-CONTENT-steps fact, C7, and on digest comparison C11),
+so it is an advisory, not a WEAK. Notably the receipt does NOT claim stronger isolation
+than L86 anywhere (L86 postdates L73), so no forward-inconsistency exists.
+
+== CHAIN STATE AS RECORDED (read-only cross-check, no register edits) ==
+- L65: platform image NOT digest-stable across two clean worktrees; wheel differs;
+  OPEN item: middle-layer comparison never performed (L65 receipt lines 39-62).
+- L68: --no-cache recomputation INVALIDATED by stop-rule (cached WORKDIR step); cause
+  NOT investigated per rule -> dispatched as L73 (CURRENT-STATUS line 2218).
+- L73: cause established at source level (BuildKit v0.35.1 llb.IgnoreCache scope); fresh
+  recomputation NOT digest-stable; DIFFERENCES RECORDED verdict; explicit "no H14
+  closure" (receipt lines 20-21, 79-91).
+- L86: SOURCE_DATE_EPOCH injection tested (builds A/B); STILL-DIVERGENT; epoch alone
+  insufficient (CURRENT-STATUS 2730-2746). L94 review: SOUND-for-reframe with C1
+  (L86 manifest-list misstatement) and C2 (isolation-equivalence correction, verified
+  above).
+- Orchestrator disposition on L73 landing (CURRENT-STATUS 2507-2543): "H14 stays OPEN";
+  middle-layer gap recorded as permanent (lines 2533-2534) — consistent with L73 OPEN
+  item 1 and with L94/L86 outcomes. No over-reach detected downstream.
+
+=> H14 remains an OPEN, honestly-characterized chain: no link claims closure; the
+   residual non-determinism (timestamp-carrying middle layers) is preserved as an open
+   gap across L73/L86/L94 and in the register's current status text. COHERENT.
+
+== LIMITS ==
+- L86 receipts/evidence were read for the C2-relevant isolation sentences only (lines
+  60-84 and the C2 region); full L86 file audit is not part of this lane's scope.
+- CURRENT-STATUS line numbers cited from the working-tree copy at HEAD 96961442.

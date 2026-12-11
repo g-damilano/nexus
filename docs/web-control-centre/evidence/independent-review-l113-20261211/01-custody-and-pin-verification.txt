@@ -1,0 +1,84 @@
+=== L113 INDEPENDENT REVIEW — custody, pins, blob identity (read-only git audit) ===
+Lane: L113 (VALIDATE). Date: 2026-12-11. Subject: L73 nocache-cause receipt (landing e582fcb7).
+Method: read-only git + file audit only. NO docker, NO test runs, NO worktrees, NO network.
+
+== PINS (full values via git rev-parse) ==
+HEAD at lane start:           bb5fec44715fa89d38bfcc3a7afec0af3fffc799
+HEAD at review completion:    96961442437ac36ffc73e023b51622e560a3a3ec
+  (branch advanced during the window by parallel-lane orchestrator landings; none touch
+   the L73 paths — diff re-verified empty at the completion pin)
+L73 landing commit:           e582fcb7ba8823716cf40078efa19c86c50b2a2a
+  — single commit touching BOTH the receipt and the evidence dir. Subject: "docs(L73):
+  no-cache cause established at source level ... SOURCE_DATE_EPOCH untested; no H14
+  closure; l73-nc residue removed, protected images intact". VERIFIED.
+L73 build pin (receipt line 5, ev 01 line 11):
+  210aac99e0b685a368a0c330bf26f38579e92e39 — VERIFIED (git rev-parse matches the
+  recorded string exactly). Subject at that commit matches ev 01's description:
+  "docs(status): fold L72 4568e8e2 + L74 cd02c16d + L75 56c80890 landings ... dispatch
+  L76/L77/L78 independent reviews — lane count 5 + L45c evidence phase". VERIFIED.
+Superseded lane-start pin (ev 01 line 6):
+  bd0ec57b63c5ed28603c48639291ae65638b228d — VERIFIED as the L68 receipt landing commit
+  (subject: "docs(L68): --no-cache recomputation slice INVALIDATED by stop-rule —
+  WORKDIR metadata step hit cache despite --no-cache ... no H14 closure"). VERIFIED.
+L68 lane-start pin (L68 receipt line 21):  3f4c643b81313735b494f647c27db13ede875c9f
+L65 lane-start pin (L65 receipt line 13):  147923668f9ca32c94112780d7dec3f6349b0c1b
+
+== ANCESTRY (git merge-base --is-ancestor; exit 0 = yes) ==
+14792366 -> 3f4c643b:        YES (L65 pin precedes L68 pin; reverse = NO)
+bd0ec57b -> 210aac99:        YES (as recorded in L73 ev 01 line 14)
+210aac99 -> e582fcb7:        YES (landing descends from the build pin)
+bd0ec57b -> e582fcb7:        YES
+
+== CUSTODY: landing -> HEAD byte-identity ==
+git diff e582fcb7..HEAD -- <receipt> <evidence dir>: EMPTY (checked at bb5fec44,
+  4e9f6ec2, and 96961442 — three checkpoints, all empty).
+git log --oneline e582fcb7..HEAD -- <receipt> <evidence dir>: EMPTY (zero commits after
+  landing touch either path).
+ls-tree at both pins: 12 paths (receipt + 11 evidence files), blob IDs IDENTICAL:
+  receipt                          78eb26aa44ef62d0a25c2f4a38c8d5bc805d6381
+  01-precheck-worktree-isolation  f616517dbde846cdacee4df7ea297998085fd33c
+  02-hypothesis                   b05c2466ebba7a27a2a15d7265dd2f61f35fb0da
+  03-build-log-buildx-nc          a2048b7ca29896920a614c84afe9776c3a188d76
+  04-comparison-vs-L65-L68        9085dcdf2e3de60d3915038410924293d26bc0fd
+  05-provenance                   33e84013fe4c0d51d8d87ca70404e592edffbaf3
+  06-cleanup-verification         f607d0400ca527c0b678123255f51d784b05cf56
+  07-image-inspect (json)         acdae3af017761afaa2e4f309cb8f3e695ec3803
+  08-image-config (json)          3a34c5a62afd06cd89837af139f447b86c951abf
+  09-images-after-build           ebbfa3fde51f05da286ee6380f90e6841ef74557
+  10-images-after-cleanup         466019f96244bc61cecd955444771c83051a21f2
+  11-credential-scan              c97a8422d07ef72ab01a2c812baef232d23805cd
+Evidence dir at landing contains EXACTLY these 11 files (no extras, none missing).
+=> Custody: receipt + evidence are byte-identical from landing e582fcb7 to HEAD.
+
+== PIN-LABEL SWAP IN L73 ev 01 (factual error, non-load-bearing) ==
+L73 ev 01 line 17 (and receipt line 11) record "L65 pin 3f4c643b, L68 pin 14792366".
+The lane receipts say the opposite:
+  L65 receipt line 13: lane-start HEAD pin = 147923668f9c... (both L65 worktrees at it,
+    line 71) -> 14792366 is the L65 pin.
+  L68 receipt lines 21-22: lane-start HEAD pin = 3f4c643b8131... -> 3f4c643b is the L68
+    pin (and L68 line 23 records diff 14792366..3f4c643b as docs-only, consistent with
+    ancestry 14792366 -> 3f4c643b).
+The two labels are transposed in L73's ev 01/receipt. Substantively inert: all five build
+inputs are byte-identical at ALL FOUR pins (re-derived below), so comparability holds
+regardless of which lane label attaches to which pin. Fold-only correction class.
+
+== BUILD-INPUT BLOB IDENTITY AT FOUR PINS (independent re-derivation) ==
+git rev-parse <pin>:<path> at 3f4c643b / 14792366 / bd0ec57b / 210aac99 — identical
+everywhere, matching L73 ev 01 lines 19-23:
+  docker/management.Dockerfile               bc0596c6011f04c1bb79dbd3ffd5f6b6d2c2d5fd
+  docker/management.Dockerfile.dockerignore  d6abeeb35e61263c440d3d069a00f4d49e17c412
+  pyproject.toml                             ebf7829ab9023eba257754ed3af471801482f5b2
+  README.md                                  9949060bb39d5871dcde687ac572a47a0fc842ca
+  src/nexus (tree)                           94f5be6df99666ca26cc067ed27d74406162358e
+Worktree file docker/management.Dockerfile at HEAD == bc0596c6... (unchanged at HEAD).
+Dockerfile content (24 lines): 7 build steps, ENV-only metadata, NO ARG declarations
+=> receipt's "zero build args" (line 15) is backed by the pinned Dockerfile blob itself.
+
+== WORKTREE RESIDUE ==
+git worktree list at review time: no l73 entry (L73 ev 06 line 21 "worktree list clean"
+persists). Pre-existing other-lane worktrees present, untouched.
+
+== EV 09/EV 10 INVENTORY DELTA (independent recheck) ==
+Compare-Object of committed files 09 vs 10: 32 -> 31 lines; exactly ONE removed entry
+"nexus-management:l73-nc 211e38c3b186 34 minutes ago"; ZERO added; all other lines
+identical => ev 06 line 16-17 claim REPRODUCES exactly.
