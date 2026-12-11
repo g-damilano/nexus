@@ -1,0 +1,47 @@
+L84 (VALIDATE) — HEAD pin record — 2026-12-11
+
+Branch: feature/web-control-centre-v01
+
+Lane-start pin (git rev-parse HEAD, first command of this lane):
+  c81249e914bfd0f02d825c423b1090e8c341cde9
+  (= L80 landing "test(topology): pin absence of dynamic-import and exec/eval vectors")
+
+HEAD at receipt-writing time (git rev-parse HEAD, re-pinned after the branch moved):
+  e4e046d4ab72c3e892ee8152ef6745d95a6fa797
+  (= docs/status fold of L81 landing + L85 dispatch)
+
+Ancestry: `git merge-base --is-ancestor c81249e9 HEAD` exit 0 — the lane-start pin is
+an ancestor of the writing-time pin (verified this lane).
+
+Intervening commits observed between the two pins (git log --oneline, this lane):
+  e4e046d4 docs(status): fold L81 6d88b0b9 landing (new floor 7/4008/8/4 @ 195ef60d,
+           H12 floor stable, +158 fully attributed); dispatch L85 (independent review
+           of L45c receipt) — lane count 5
+  6d88b0b9 docs(L81): canonical full-suite replay at 195ef60d — NEW floor 7 failed /
+           4008 passed / 8 skipped / 4 deselected; failure set IDENTICAL to L58 7-name
+           floor (zero regressions); +158 passed exactly attributed; H12 stays OPEN
+  1a6b2d5a docs(status): fold L79 846937d2 + L45c fd7838eb + L80 c81249e9 landings;
+           dispatch L82/L83/L84 (refill to 5); H02 disposition recorded — stays NOT_RUN,
+           L60 local-Docker observation input noted, uninstall-path question retained open
+
+All three intervening commits are docs/status only (per their subjects); none touches
+src/, nexus/, tests/, docker/, or the register. The L46 case-list sources and all L45c
+evidence read by this lane were committed at or before c81249e9 and are unchanged by
+the intervening commits.
+
+Untracked working-tree files observed at lane start (git status --porcelain) — LEFT
+UNTOUCHED (concurrent-lane artifacts):
+  docs/web-control-centre/evidence/fullsuite-replay-new-floor-l81-20261211/
+  docs/web-control-centre/evidence/nocache-cause-l73-20261211/
+  docs/web-control-centre/fullsuite-replay-new-floor-l81-receipt-20261211.md
+
+This lane made no commits and no pushes (orchestrator is sole committer).
+
+POST-RECEIPT FINAL RE-PIN (git rev-parse HEAD, after this receipt was written):
+  b4e57172f766689fa8b200c4e0ff23f085cacf17
+Additional intervening docs-only commits observed (concurrent lanes):
+  b4e57172 docs(L83): independent review of 846937d2 — all SOUND; no register change
+  dda9ad91 docs(status): fold L73 e582fcb7 landing; dispatch L86; lane count 5
+Neither touches src/, nexus/, tests/, docker/, the register, or any source cited
+by this lane. Also observed at final check: concurrent-lane untracked L82 files
+(independent-review-l82-*) — LEFT UNTOUCHED.

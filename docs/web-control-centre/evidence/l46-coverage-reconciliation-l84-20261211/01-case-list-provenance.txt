@@ -1,0 +1,53 @@
+L84 (VALIDATE) — L46 case-list provenance — 2026-12-11
+
+FINDING: the committed authoritative "persistence/retry" case list is NOT in
+remaining-slice-ledger-20261209.md (grep "L46" over that file returns zero
+matches — verified this lane). The ledger's only persistence/retry-adjacent row
+is the H3 gate row (PENDING AUTHORIZATION, real-host lifecycle), which is a
+gate, not a case list.
+
+The committed authoritative L46 case list is the NOT_RUN section of:
+
+  Source A (receipt): docs/web-control-centre/container-lifecycle-qualification-l46-receipt-20261210.md
+    Landed at 62b8b9fb ("docs(L46): container lifecycle qualification receipt —
+    6 local-Docker cases PASS observed, NOT_RUN honest, H01/H02 not closed by
+    this subset"). The NOT_RUN section enumerates exactly four items:
+      N1. 5-failure lockout / 429 on /api/login (login lockout behavior).
+      N2. Natural ~900 s token expiry (simulated in the L46 case 2 rather than
+          observed; expiry semantics were simulated, not real wall-clock).
+      N3. H02 interrupted upgrade / rollback / uninstall-residual lifecycle.
+      N4. Non-Docker clean-host installation journey (out of L46's
+          container-lifecycle scope by declaration).
+
+  Source B (case detail): docs/web-control-centre/evidence/container-lifecycle-qualification-l46-20261210/case-log.md
+    Per-case detail for the six PASS cases and the NOT_RUN items above.
+
+FOLLOWS-ON SOURCE (adds a sub-item, not a fifth case):
+  Source C: docs/web-control-centre/container-lifecycle-followup-l51r-receipt-20261211.md
+    (landed f0f52fa7). L51r EXECUTED N1 and N2 with real wall-clock:
+    - Case A (5-failure lockout): PASS observed — 5x fixed 401, 6th -> 429 with
+      the fixed cooldown message, valid token gated during the block (429,
+      unconsumed), recovery 200 ~12 s after the 60 s cooldown.
+    - Case B (genuine ~900 s expiry): PASS observed — token1 +901.5 s expiry
+      honored (login 200 pre-expiry, consumed), token2 reissued via restart,
+      refused 401 post-expiry with the token provably unused.
+    - Remaining NOT_RUN sub-item: the TIGHT-BOUNDARY probe — probing within
+      seconds of expiry. Disclosed deviation: L51r's post-expiry probe ran
+      ~60 min late (PowerShell local-vs-UTC sleep bug); expiry still genuine,
+      but the near-boundary second-granularity question remains unobserved.
+
+ORIGIN OF THE "persistence/retry" UMBRELLA TERM:
+  Source D: docs/web-control-centre/nd-compliance-reconciliation-l59-20261211.md
+    Sec.3 item 5 ("execute L46's NOT_RUN persistence/retry cases"), landed
+    43cee469. Written while L45c and L51r were in flight; it therefore
+    predates the knowledge that L51r had already executed N1/N2.
+
+Source E: docs/web-control-centre/goal-state-reconciliation-l69-20261211.md
+    Frontier item 1 (Sec.6) conditions queuing on L45c's U01-U08 replay
+    covering the same cases; Sec.7's "Frontier item 1: YES duplicate-avoidance"
+    row depends on that condition.
+
+CONCLUSION: the case list IS locatable in committed files (Sources A+B, plus
+Source C's sub-item). The open set after L51r's landings is smaller than the
+frontier wording implies: of L46's four NOT_RUN items, N1 and N2 were executed
+(PASS, real wall-clock) by L51r before L59's reconciliation was written.
