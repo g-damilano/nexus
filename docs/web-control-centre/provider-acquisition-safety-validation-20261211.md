@@ -143,3 +143,180 @@ remote readback integrator-owned and NOT_RUN.
 
 Evidence:
 [contract manifest](evidence/provider-acquisition-safety-validation-20261211/contract-inputs.json).
+
+## Exact committed correction replay — PASS_SCOPED_ASV_BACKEND_CORRECTION
+
+Candidate: `e3819d4f513cfcca4a150288e7e05f09c1467889`.
+Initial HEAD matched and worktree was clean.
+**22 collected /22 PASS /5.91s /native exit0 /guard[]**.
+No skips, xfails, deselections, retries, reviewer fixture/oracle repairs or source
+fixes. All planned controls, including the native linked-parent case, executed.
+This accepts the frozen compact ASV correction scope—not all-IAC, installed,
+UI, production-update, live or broad security qualification.
+
+### Exact source/fixture changes and side effects
+
+Reviewed the committed `5e97be21..e3819d4f` source/test diff and producer evidence.
+Only both `providers/acquisition.py` mirrors change production behavior:
+`_stream` recomputes original remaining budget before explicit close; positive
+remainder is the only wait timeout, exhausted budget does not start explicit
+close, close error/timeout fails uncertain and cancellation propagates. The later
+authority guard remains. There is no new cleanup grace or proof/deadline refresh.
+Four producer regressions are appended to the existing acquisition test file.
+
+Independently verified the whole committed fixture-cut file is the unchanged
+first28987 bytes of the extended test:
+[prefix identity](evidence/provider-acquisition-safety-validation-20261211/fixture-prefix.json).
+Prefix SHA256 remains `7a1a614676dab9d5162abfc03a799dc404dda29c20d005abbcb1025eabad4ab9`.
+The expected-bytes correction and production close fix retain distinct causes:
+the former fixes only a local verifier reference; the latter removes a fresh
+one-second transport wait. Neither rewrites the original red216 result.
+
+Before execution, reviewed unchanged setup/Requests/collection fixtures, the
+new close regressions and the evidence-local ASV controls. All operate on
+generated temporary keys/configuration, synthetic certificate/profile/ZIP data,
+cooperative injected streams and actual in-process protected handlers/Reader.
+Independent budget observation records arguments but delegates waits to genuine
+`asyncio.wait_for`; it does not replace successful close with fabricated success.
+Full controls use real setup proof consumption, candidate/readback and canonical
+metadata observation. No account save/import/runtime activation is added.
+
+Root controls supply an isolated real Reader root before actual app construction,
+observe server-bound mandatory roots and put trial parents only under owned
+temporary state/profile/reader/additional-source roots. The real packaged root
+is checked for membership, never used as a write-trial destination. Native
+symlink is between two private temporary paths. No permission changes or fallback
+route was needed. No real credentials/state/network/sockets/browser/UI, Docker,
+workers/occupancy or deployment operations.
+
+### Source, mirror and sealed-evidence checks
+
+Production/test/harness tree matched the candidate before and after replay;
+the final diff also includes the sealed earlier IAC/PDC failure/fix scopes:
+native exit0. Immutable dependency diff from `5e97be21` is empty (exit0) for
+setup/server/auth/root binding, Reader/public gate/curator, accounts/configuration,
+inventory/runtime, safe harness and unchanged affected fixture populations.
+
+| Input | Committed identity / raw SHA256 |
+| --- | --- |
+| Acquisition source, both mirrors | Git blob `707dea07710517fc897d35a33afc90cbce94b25e`; raw `4109ca308050d868e09357c8401ff596a9121b74290a3814512ecf60069eaa85` |
+| Extended original acquisition tests | Git blob `a7d84ad8cfb88ec24a381a83cb9d375f332c4745`; committed SHA256 `3b262b26769343c9cc0ac119d188b4980d096fd5a48582b082cbe1e12a486e6f` |
+| New evidence-local ASV controls | Raw SHA256 `2ec66e880632a3132dd8f55ad26b378ab3248130cf9e8325e4467f9a5d82f222` |
+
+Both changed acquisition mirrors are raw-byte equal. All36 captured candidate/
+dependency/evaluator hashes remained identical before/after:
+[before](evidence/provider-acquisition-safety-validation-20261211/candidate-hashes-before.json),
+[after](evidence/provider-acquisition-safety-validation-20261211/candidate-hashes-after.json).
+All38 captured earlier receipt/evidence files retain exact bytes/lengths:
+[sealed before](evidence/provider-acquisition-safety-validation-20261211/sealed-before.json),
+[sealed after](evidence/provider-acquisition-safety-validation-20261211/sealed-after.json).
+This includes old red IAC/PDC evidence, fixture correction and producer budget-fix
+receipts/results. No earlier record, original test or source was edited here.
+
+Producer's old-source4FAIL and final160PASS remain separately sealed producer
+observations, not independent results or replacements for this22-case replay.
+No old-source reproduction, whole216 replay, broad resource permutations or
+unrelated environment rebuild was performed. Shared gate AST/exact callable/
+actual55 curator results and other unaffected137 observations remain carried,
+not freshly claimed; the changed sample/full close consumers were replayed here.
+
+### Actual command, environment and node population
+
+Supported CPython3.12.10/Windows AMD64:
+`J:\GitHub\nexus\.venv\Scripts\python.exe`;
+pytest9.2.0, pytest-asyncio1.5.0, cryptography51.0.0, aiohttp3.14.5.
+Harness freshly reported packaged `src/nexus` imports and enforced its collection
+import boundary. Fresh guard self-check exit0; existing asyncio-internal Windows
+socketpair exception only. The audit guard is not an OS sandbox.
+
+```powershell
+& 'J:\GitHub\nexus\.venv\Scripts\python.exe' -B -P scripts/safe_pytest.py --check-guard
+& 'J:\GitHub\nexus\.venv\Scripts\python.exe' -B -P scripts/safe_pytest.py -q -vv --tb=short -rA -o addopts= -p pytest_asyncio.plugin 'tests/test_provider_inactive_acquisition.py::test_actual_positive_file_size_boundary[sample]' docs/web-control-centre/evidence/provider-inactive-acquisition-validation-20261211/test_independent_iac.py docs/web-control-centre/evidence/provider-acquisition-safety-validation-20261211/test_independent_asv.py
+```
+
+| Actual population | PASS |
+| --- | ---: |
+| Original corrected128KiB positive node | 1 |
+| Sealed original five independent IAC controls, executed read-only | 5 |
+| New frozen ASV safety controls | 16 |
+| **Collected/passed** | **22** |
+
+Existing pytest-asyncio unset-loop-scope deprecation retained. No pytest warning
+summary, cleanup-incomplete message or blocked guard events in this replay.
+PowerShell's formatting of native stderr does not change actual native exit0.
+[Raw replay](evidence/provider-acquisition-safety-validation-20261211/exact-candidate-replay-1.txt),
+[guard](evidence/provider-acquisition-safety-validation-20261211/guard-preflight.txt),
+[exact nodes](evidence/provider-acquisition-safety-validation-20261211/node-results-exact.json).
+The16 new per-control fact rows are captured before critical conjunctions and
+extracted without changing values:
+[control atoms](evidence/provider-acquisition-safety-validation-20261211/control-atoms.json).
+Generated PowerShell captures/manifests are UTF-16LE BOM (`encoding="utf-16"`).
+Authored receipt/JSON/Python are UTF-8. No raw whitespace/encoding rewriting;
+only node file separators before `::` are normalized in the derivative.
+
+### Frozen ASV observations
+
+| Control | Reached facts / disposition |
+| --- | --- |
+| ASV-B1 sample/full | **PASS_SCOPED:** actual remaining0.125s produces close timeout0.125s, never1s. Close genuinely awaits/cooperatively returns and is confirmed. Before original cutoff, sample reaches sample_verified; full reaches candidate_ready and actual Reader reconciliation. Sample proof remains bounded by original draft cutoff. |
+| ASV-B2 sample/full | **PASS_SCOPED:** original remainder0 produces **no explicit close call and no close wait**, confirmation false, zero proof/readiness and no retry/refetch. Sample expiry prunes its draft and projects credentials_required with cleanup hold; retained draft reference proves secrets/proof were cleared. Full projects candidate_rejected. These outcomes do not claim cleanup was confirmed. |
+| ASV-B3 sample/full | **PASS_SCOPED:** explicit close awaits then raises a synthetic error; timeout supplied remains0.125s, confirmation false. Source error text is not reflected, no proof/readiness or retry. Sample cleanup hold is asserted; full remains rejected. This independently tests the error path, not a hostile hard-timeout guarantee. |
+| ASV-P1 | **PASS_SCOPED:** while full stream is genuinely paused, proof is consumed, duplicate Continue409, full fetch count1, exact reserved object unchanged and actual control lock independently acquired. After release only the first request reaches ready, using the same sample/full attempt; no repeated fetch or remaining proof/inflight slot. |
+| ASV-A1 sample/full | **PASS_SCOPED:** actual logout200 revokes session (protected GET401), then resumed sample returns401/full returns503, no proof/readiness. Both cooperative streams close, draft secrets/proof clear, protected state unchanged; consumed retry401 and no refetch. Full retains an incomplete/unconfirmed candidate rather than rollback/delete. No mocked session restoration. |
+| ASV-A2 sample/full | **PASS_SCOPED:** actual paused request task cancellation propagates CancelledError, no response is invented. Cooperative stream closure, zero proof/readiness, cleared secrets and protected state preservation observed. Authorized stale retry409 does not refetch; full candidate retained incomplete/unconfirmed. No wire-loss claim. |
+| ASV-F1, four roots | **PASS_SCOPED:** actual server-added package/current-reader/state/profile roots observed alongside extra source root. Parent contained separately under isolated state/profile/current-reader/additional-source roots is refused: transport calls0, destination absent, all protected tree names/types/content hashes unchanged. Package membership only, no actual packaged-data write trial. |
+| ASV-F2 | **PASS_SCOPED_NATIVE:** native directory symlink creation was available. Linked candidate parent was refused before transport/files/markers; target, source and state unchanged, destination absent. No skip, permission change, junction/mock substitute or unsafe alternate route. This is one native linked-parent case, not all filesystem aliases/platforms. |
+
+All new controls also compare post-login protected trees and separately retain
+pre-login configuration/key hashes. Captured data contain no raw key, ciphertext,
+credentials, session/proof capability or private filesystem path dump.
+
+The corrected original128KiB node now independently passes exact byte equality,
+redaction/order/typed proof in this candidate. The separate original five controls
+also pass: exact128KiB full membership, no proof at original draft deadline, no
+readiness at original proof cutoff during final readback, configured foreign
+provider refusal and marker-without-profile reconciliation as unconfirmed.
+This closes current correction anchors only. The old215PASS/1FAIL/native1 IAC
+execution remains immutable historical evidence.
+
+### Scope ceiling and retained partials
+
+**Immediate triaged ASV blockers are closed within the22 executed cases.**
+This is scoped backend correction evidence, not all-IAC acceptance:
+
+- IAC-04 gains concurrent duplicate/exact-attempt/lock evidence; no live Stop
+  workflow or arbitrary scheduling guarantee.
+- IAC-05 gains normal/expired/error close-budget evidence plus fresh original
+  cutoff anchors; no fresh grace, confirmed-cleanup inference at expiry,
+  uncooperative-adapter OS isolation or hard real-time guarantee.
+- IAC-06 gains actual session logout/task cancellation through paused sample/full;
+  exhaustive CSRF/transport-close/other private authority edge variants are not
+  newly claimed.
+- IAC-13 gains mandatory backend roots, four isolated containment relations and
+  one real native symlink-parent refusal; other alias/junction/special/multilink
+  and cross-process race/platform qualifications remain partial.
+- Other prior IAC gaps—foreign-owner/private-proof permutations, metadata/key/
+  eligibility failure variants, valid multi-provider/version-substitution
+  combinations, remaining ZIP header/encryption/Unicode/resource boundaries,
+  marker write/schema fault variants and nonempty installed-state preservation—
+  remain explicit prior partials, not declared passes from these controls.
+- PDC DOM/new-caller-key/service-control, provider namespace/downgrade, installed/
+  UI/live and all seven production acquisition/adoption decisions remain separate.
+  Markers never authorize installation or active reader/account/profile changes.
+
+No new exhaustive test obligation/framework is invented by this result; the
+integrator owns the next product/acceptance scope. Existing best-effort cleanup
+PermissionError limit remains; absence of a message in this run does not qualify
+general cleanup or removal of prior retained directories. No such removal,
+permission change or cleanup retry occurred.
+
+One guard and one compact22 replay; no source/original-test repair, reviewer
+fixture correction, retries or new environment. Pytest5.91s is observed cost,
+not comparative savings; active/wait/tokens/provider cost UNKNOWN. Original
+sealed failures remain preserved. G06/G08/G09 gain the declared correction scope;
+G10 retains versions/atoms; broader native/human/installed/UX/G17 ceilings remain.
+G16 publication/readback/index not executed here; integrator-owned.
+All writes remain in this NEW ASV receipt/evidence boundary.
+
+Machine result:
+[results](evidence/provider-acquisition-safety-validation-20261211/results.json).

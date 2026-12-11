@@ -1,0 +1,81 @@
+{
+  "candidate_commit": "e3819d4f513cfcca4a150288e7e05f09c1467889",
+  "fixture_commit": "5e97be21442c0fe20be71030edfbf171b903833b",
+  "previous_production_commit": "9f34746036b008ef9d14bde51b9b76ee4c6af585",
+  "decision": "PASS_SCOPED_ASV_BACKEND_CORRECTION",
+  "all_IAC_or_production_delivery_acceptance": false,
+  "initial_head_matched": true,
+  "initial_worktree_clean": true,
+  "candidate_source_diff_before_after_native_exits": [0, 0],
+  "unchanged_auth_root_reader_account_harness_dependency_diff_native_exit": 0,
+  "captured_candidate_dependency_evaluator_hashes": 36,
+  "all_captured_hashes_unchanged": true,
+  "changed_acquisition_mirrors_byte_equal": true,
+  "source_git_blob_both_mirrors": "707dea07710517fc897d35a33afc90cbce94b25e",
+  "source_sha256_both_mirrors": "4109ca308050d868e09357c8401ff596a9121b74290a3814512ecf60069eaa85",
+  "sealed_prior_files": {"count": 38, "all_byte_lengths_and_sha256_unchanged": true},
+  "fixture_prefix": {
+    "unchanged": true, "bytes": 28987,
+    "sha256": "7a1a614676dab9d5162abfc03a799dc404dda29c20d005abbcb1025eabad4ab9",
+    "extended_test_sha256": "3b262b26769343c9cc0ac119d188b4980d096fd5a48582b082cbe1e12a486e6f"
+  },
+  "new_control_source_sha256": "2ec66e880632a3132dd8f55ad26b378ab3248130cf9e8325e4467f9a5d82f222",
+  "interpreter": "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10",
+  "versions": {
+    "pytest": "9.2.0", "pytest-asyncio": "1.5.0",
+    "cryptography": "51.0.0", "aiohttp": "3.14.5"
+  },
+  "imports": "packaged src/nexus, existing safe harness import check",
+  "guard_preflight_native_exit": 0,
+  "command": "& 'J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe' -B -P scripts/safe_pytest.py -q -vv --tb=short -rA -o addopts= -p pytest_asyncio.plugin 'tests/test_provider_inactive_acquisition.py::test_actual_positive_file_size_boundary[sample]' docs/web-control-centre/evidence/provider-inactive-acquisition-validation-20261211/test_independent_iac.py docs/web-control-centre/evidence/provider-acquisition-safety-validation-20261211/test_independent_asv.py",
+  "result": {
+    "collected": 22, "passed": 22, "failed": 0,
+    "skipped": 0, "xfailed": 0, "deselected": 0,
+    "elapsed_pytest_seconds": 5.91, "native_exit": 0,
+    "blocked_guard_events": []
+  },
+  "population": {
+    "corrected_original128KiB_node": 1,
+    "existing_independent_IAC_controls": 5,
+    "new_ASV_controls": 16
+  },
+  "control_atoms": "control-atoms.json;16 captured pre-conjunction fact rows",
+  "controls": {
+    "ASV-B1": "PASS_sample_full_0.125_remaining_0.125_supplied_cooperative_confirmed_close_success_before_cutoff",
+    "ASV-B2": "PASS_sample_full_zero_remaining_no_explicit_close_call_or_wait_no_confirmation_no_proof_or_ready",
+    "ASV-B3": "PASS_sample_full_real_await_then_close_error_unconfirmed_no_proof_ready_or_retry",
+    "ASV-P1": "PASS_paused_full_duplicate409_one_fetch_same_reserved_attempt_control_lock_available_first_only_completes",
+    "ASV-A1": "PASS_actual_logout_sample401_full503_closed_cleared_no_ready_retry401_no_refetch",
+    "ASV-A2": "PASS_actual_task_cancel_sample_full_CancelledError_closed_cleared_no_ready_retry409_no_refetch",
+    "ASV-F1": "PASS_mandatory_roots_bound_four_isolated_contained_parents_zero_transport_no_destination_preserved_trees",
+    "ASV-F2": "PASS_NATIVE_symlink_privilege_available_linked_parent_refused_zero_transport_preserved_target"
+  },
+  "native_symlink": {"created": true, "substitute_or_permission_change": false, "not_run": false},
+  "expired_no_close_means_cleanup_confirmed": false,
+  "cooperative_not_hard_OS_or_real_time_guarantee": true,
+  "producer_results_carried_not_independent": ["old-source4FAIL", "final160PASS"],
+  "prior_red216_evidence_preserved": true,
+  "137_74_or216_full_replay": false,
+  "remaining_IAC_partials": [
+    "foreign owner/private proof permutations",
+    "metadata/key/eligibility failure variants",
+    "other CSRF/transport/current-authority edge variants",
+    "valid multi-provider and identity-substitution combinations",
+    "ZIP header/encryption/Unicode and remaining actual resource boundaries",
+    "other filesystem alias/junction/special/multilink/platform and process races",
+    "marker write/schema failure variants",
+    "nonempty installed-state and broader privacy preservation"
+  ],
+  "PDC_UI_key_service_control_namespace_downgrade_and_production_unknowns": "unchanged",
+  "cleanup_incomplete_message_this_run": false,
+  "prior_PermissionError_cleanup_limit_preserved": true,
+  "retained_directories_deleted_or_permissions_changed": false,
+  "test_retries_source_or_original_test_fixes_reviewer_fixture_corrections": 0,
+  "raw_captures_generated_manifests_encoding": "UTF-16LE BOM",
+  "authored_receipt_json_python_encoding": "UTF-8",
+  "real_credentials_network_UI_browser_Docker_workers_occupancy": "NOT_USED_OR_CHANGED",
+  "commits_push_status_register_edits": false,
+  "publication_readback": "NOT_RUN_INTEGRATOR_OWNED",
+  "active_wait_tokens_provider_cost_savings": "UNKNOWN"
+}

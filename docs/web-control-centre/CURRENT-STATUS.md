@@ -4019,6 +4019,31 @@ README-only discovery links, not application merges.
   server/diagnostics mutations or new responder/control plane. One validator
   active; no filler actors, live operations, push or terminal claim.
 
+## 2026-12-11: independent acquisition safety correction PASS_SCOPED
+
+- Exact candidate `e3819d4f`:22 collected/22 passed/5.91s/native exit0/guard[].
+  Corrected original size node1 + sealed IAC anchors5 + new ASV controls16.
+  No skip/xfail/retry/fixture repair. Native linked-parent case executed.
+- Original remaining0.125s is actual close timeout0.125s; expired budget makes
+  no explicit close call/wait and does not claim cleanup. Error path remains
+  uncertain. Duplicate pending Continue refuses409 without disturbing first
+  exact attempt; full fetch1 and control lock available. Actual logout/task
+  cancellation clears proof/secrets and prevents readiness/refetch.
+- Mandatory backend roots and four isolated containment cases refuse before
+  transport/workspace mutation; actual native symlink parent also refused.
+  Packaged data membership inspected only, never mutation-tested.
+- All36 candidate/dependency/evaluator hashes unchanged; all38 sealed earlier
+  evidence files byte-identical. Thirteen new validator files scanned: zero
+  credential-pattern matches. No old red result edited/reclassified.
+- PASS_SCOPED_ASV_BACKEND_CORRECTION, not all-IAC: remaining proof/eligibility,
+  ZIP/header/resource/marker/state-preservation permutations and PDC UI/key/
+  service-control/namespace/downgrade scopes remain explicit. Seven production
+  acquisition decisions unchanged; no installation/activation authority.
+- Same BUILD session now freezes conservative consumed public-status observation
+  contract only. No source mutations during replay; next source scope must
+  preserve read-only/privacy and unknown evidence rules. No push/live/terminal
+  declaration or filler lanes.
+
 ## Evidence
 
 - [A02 selective integration and combined installed replay](a02-selective-integration-20261204.md)
