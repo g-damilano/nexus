@@ -1,0 +1,56 @@
+{
+  "status": "bounded_build_replayed_green_not_independently_replayed",
+  "baseline_population": {
+    "files": [
+      "tests/test_management_accounts.py",
+      "tests/test_management_accounts_review.py",
+      "tests/test_management_accounts_http.py",
+      "tests/test_management_accounts_integration.py",
+      "tests/test_provider_setup.py::test_changed_inputs_expire_sample_proof",
+      "tests/test_management_server.py::test_mutations_need_origin_and_csrf_and_no_query_tokens"
+    ],
+    "result": "166 passed, 5.53s, native exit 0, guard []"
+  },
+  "first_candidate_population": {
+    "result": "199 passed, 41 failed, 13.83s, native exit 1, guard []",
+    "new_account_change_review_cases": 74,
+    "retained_failure_capture": "account-change-review-candidate-first-fa80de9c.txt"
+  },
+  "final_candidate_population": {
+    "result": "242 passed, 15.62s, native exit 0, guard []",
+    "original_affected_cases": 166,
+    "new_account_change_review_cases": 76,
+    "note": "The scope-read diagnostic was versioned into two cases after the first candidate; existing product assertions were unchanged."
+  },
+  "command_prefix": [
+    "J:\\GitHub\\nexus\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-P",
+    "scripts/safe_pytest.py",
+    "-q",
+    "--tb=short",
+    "-o",
+    "addopts=",
+    "-p",
+    "pytest_asyncio.plugin",
+    "-p",
+    "zt_real_loguru",
+    "-p",
+    "scripts.egress_diagnostic_test_cleanup"
+  ],
+  "environment": {
+    "PYTHONPATH": "H:\\nexus-fullsuite-wt;H:\\nexus-wcc-v01",
+    "PYTHONIOENCODING": "utf-8",
+    "TEMP": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode",
+    "TMP": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode"
+  },
+  "qualified_preload": {
+    "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+    "sha256": "C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934"
+  },
+  "retained_warnings": [
+    "pytest-asyncio unset async default fixture loop scope",
+    "aiohttp NotAppKeyWarning in existing integration case"
+  ],
+  "raw_capture_policy": "Full private raw pytest captures remain only in the approved OpenCode temp directory and are not copied into Git."
+}

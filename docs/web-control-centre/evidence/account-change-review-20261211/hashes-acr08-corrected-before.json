@@ -1,0 +1,97 @@
+﻿[
+    {
+        "path":  "src/nexus/management/accounts.py",
+        "sha256":  "08C585B1E14BEFA0EEA983D3764C43B62EE98A5831596DE9676C9DDBE055E368",
+        "gitBlob":  "a6da7e6896d3f61eed9d976a10ed752bca5df353"
+    },
+    {
+        "path":  "nexus/management/accounts.py",
+        "sha256":  "08C585B1E14BEFA0EEA983D3764C43B62EE98A5831596DE9676C9DDBE055E368",
+        "gitBlob":  "a6da7e6896d3f61eed9d976a10ed752bca5df353"
+    },
+    {
+        "path":  "src/nexus/management/server.py",
+        "sha256":  "D8188CC9FCB0A7E815D7275A97E9B018E42AA1458C4B73D2A77EA7FE7FF3ECE5",
+        "gitBlob":  "5e986a07fac97c3904743356b938b3e91053cb75"
+    },
+    {
+        "path":  "nexus/management/server.py",
+        "sha256":  "D8188CC9FCB0A7E815D7275A97E9B018E42AA1458C4B73D2A77EA7FE7FF3ECE5",
+        "gitBlob":  "5e986a07fac97c3904743356b938b3e91053cb75"
+    },
+    {
+        "path":  "tests/test_account_change_review.py",
+        "sha256":  "37BC79586D55909C0F4E48E1E4C735EBF5308BC3DFD41D2E47653E7A3D582C2F",
+        "gitBlob":  "7008e25feb002ab3318c969efcc4fc6b00c7e643"
+    },
+    {
+        "path":  "src/nexus/management/configuration.py",
+        "sha256":  "0B776EB6D0BD765F51FFAABAF03C291448C700041134C59478C59B847BF06349",
+        "gitBlob":  "5eec75d414f9c4a7cb3901c7ca263a41f2f6e560"
+    },
+    {
+        "path":  "src/nexus/management/history_recovery.py",
+        "sha256":  "02B2440B1653BC43415FA1CDBE0A299ED6FFB5BA8A68062A21515D624F35558D",
+        "gitBlob":  "27d1f939e49c1328d2734e8fb1fe0187f37692c5"
+    },
+    {
+        "path":  "src/nexus/management/archive_custody.py",
+        "sha256":  "7548FF5D6F71B0D0BF5DD2097296CA7C6FD15695ED75550C5C5D7F04BB78E063",
+        "gitBlob":  "7697a275bdfeb3e74258b1b11d8dc3105dd69195"
+    },
+    {
+        "path":  "src/nexus/management/provider_setup.py",
+        "sha256":  "2D98F07A8D35FDF9B00C1B88FD0077C051B9079567E03533ED1E4027075515AF",
+        "gitBlob":  "c20e2b6936864372a5b19ac169e2b9c331925f38"
+    },
+    {
+        "path":  "src/nexus/utilities/profile_inventory.py",
+        "sha256":  "EF84AE118E8AAE8F2051E3C15B2FCF38A82E0B127F3ED4302456DF6CEB1C5B60",
+        "gitBlob":  "359ee8b7a85f16aae5625ae7270853970bbe0472"
+    },
+    {
+        "path":  "scripts/safe_pytest.py",
+        "sha256":  "4A462E0191526B0BE9068DFA73562CE5F3198A2289AD8F65AAB70360585284AD",
+        "gitBlob":  "dbce382ad769fb62eca143facdd841704f7a0452"
+    },
+    {
+        "path":  "scripts/egress_diagnostic_test_cleanup.py",
+        "sha256":  "5E9E93C120716AEF14CDEDB4D4C8A4005B1DC3A9BB397D1616647ED4A063BE92",
+        "gitBlob":  "082dc2ed06c1ffbb3ce86f9d6184fd71e9d2d0bb"
+    },
+    {
+        "path":  "tests/test_management_accounts.py",
+        "sha256":  "3FE4AAB0C4FCAA01BD6D1693F7631EFE5C9A1BF5CAA1D9CC5BC90119E44E2EC8",
+        "gitBlob":  "97a760fbfdcfa075ba6f65a0d785653f29272d28"
+    },
+    {
+        "path":  "tests/test_management_accounts_review.py",
+        "sha256":  "A2A6BC1DEB2E710D2E57FF29DF9206B816715BDFCDBF0A6F84F6D69F9B52CB77",
+        "gitBlob":  "c834e41396a0bef0f3f26496610733885fd12b9a"
+    },
+    {
+        "path":  "tests/test_management_accounts_http.py",
+        "sha256":  "99B28DA043374BA4AC34AEA33890423557C5FB703A9B8875B45F92C96F5E785F",
+        "gitBlob":  "f2be77261c31075eb44af0b8ee49a032a1242445"
+    },
+    {
+        "path":  "tests/test_management_accounts_integration.py",
+        "sha256":  "7A694A59A54B2BF09CA46FDF9C31342329CE58EB7AA302649A9D61C1CE3CEDA3",
+        "gitBlob":  "0b1bec8c8350e5797749dc974464fa52cd13cb01"
+    },
+    {
+        "path":  "tests/test_provider_setup.py",
+        "sha256":  "2D83DDD3E4011B3EF5FBCFE15EF56A0F33D220977F304A39E055419C3E966749",
+        "gitBlob":  "9965ceec8be580cf8e6e406f34aaf692692a3ddf"
+    },
+    {
+        "path":  "tests/test_management_server.py",
+        "sha256":  "8924245BB096AF8F75A44ED402F12B2A5195EE1670039C216D0B5FB040BB7683",
+        "gitBlob":  "4f0bb452bbc94592a6769cbc4335a1d8c598a959"
+    },
+    {
+        "path":  "H:/nexus-fullsuite-wt/zt_real_loguru.py",
+        "sha256":  "C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934",
+        "gitBlob":  "8ab3156d4b7dfbeab0481195176df7f75ee20d5a"
+    }
+]

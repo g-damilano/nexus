@@ -663,6 +663,7 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     async def logout(request):
         raw = request.headers.get(SESSION_HEADER, "")
         manager.provider_setup.cancel_owner(hashlib.sha256(raw.encode()).hexdigest())
+        manager.accounts.cancel_reviews(hashlib.sha256(raw.encode()).hexdigest())
         if manager.admin is not None:
             manager.admin.revoke(raw)
         else:
@@ -676,6 +677,8 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
             raise web.HTTPBadRequest(text="Administrator password access is not configured.")
         revoked = manager.admin.revoke(request.headers.get(SESSION_HEADER, ""), others=True)
         manager.provider_setup.cancel_owner(
+            hashlib.sha256(request.headers.get(SESSION_HEADER, "").encode()).hexdigest(), others=True)
+        manager.accounts.cancel_reviews(
             hashlib.sha256(request.headers.get(SESSION_HEADER, "").encode()).hexdigest(), others=True)
         return web.json_response({"revoked": revoked})
 
@@ -912,6 +915,92 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
                 raise ConfigurationError("Selected account endpoints are missing. Refresh inventory before saving.")
             result = manager.accounts.save(**body)
         return web.json_response(account_metadata(result))
+
+    async def account_review(request):
+        caller = asyncio.current_task()
+        operation = request.path.rsplit("/", 1)[-1]
+        try:
+            if request.headers.get("Content-Encoding", "identity") != "identity":
+                raise web.HTTPUnsupportedMediaType(text="Compressed account reviews are not accepted.")
+            body = await _json(request, strict_constants=True)
+            fields = {
+                "preview": {"expected_revision", "endpoint_ids"},
+                "confirm": {"preview_token", "acknowledge", "username", "password"},
+                "cancel": {"preview_token"},
+            }[operation]
+            if set(body) != fields or (operation != "preview"
+                    and not manager.accounts.review_token_valid(body["preview_token"])):
+                raise ValueError
+        except (web.HTTPBadRequest, ValueError, TypeError, KeyError):
+            raise ControlError(400, "invalid_account_review_fields") from None
+
+        def authority():
+            if caller is not None and caller.cancelling():
+                raise asyncio.CancelledError
+            fresh = manager.session(request)
+            transport = request.transport
+            if (caller is None or fresh is None
+                    or not hmac.compare_digest(request.headers.get("X-Nexus-CSRF", ""), fresh[1])
+                    or transport is None or transport.is_closing() is not False):
+                raise web.HTTPUnauthorized(text="Local login required.")
+            return (hashlib.sha256(request.headers[SESSION_HEADER].encode()).hexdigest(),
+                    fresh[0], hashlib.sha256(fresh[1].encode()).hexdigest())
+
+        session = authority()
+        owner, accounts_owner = session[0], manager.accounts
+        def authorized():
+            if authority() != session:
+                raise web.HTTPUnauthorized(text="Local login required.")
+        def scope():
+            if (manager.accounts is not accounts_owner or accounts_owner.store is not manager.store
+                    or manager.control.store is not manager.store):
+                raise ControlError(409, "account_review_changed")
+            return (id(manager.state), accounts_owner.review_scope(
+                manager.state.identity_path, manager.state.profiles_path))
+
+        captured, invoked = None, False
+        try:
+            async with manager.control.lock:
+                authorized()  # All subsequent store work is synchronous under its RLock.
+                if operation == "preview":
+                    result, captured = accounts_owner.preview_change(
+                        owner, session, body["expected_revision"], body["endpoint_ids"],
+                        inventory=manager.provider_inventory, scope=scope, authorized=authorized)
+                elif operation == "confirm":
+                    result = accounts_owner.confirm_change(
+                        owner, session, body["preview_token"], body["acknowledge"],
+                        body["username"], body["password"],
+                        inventory=manager.provider_inventory, scope=scope, authorized=authorized)
+                    invoked = True
+                    result = {
+                        "contract": "nexus.account-change-review/1", "outcome": "saved_desired_only",
+                        "account_state": account_metadata(result),
+                        "runtime_applied": False, "live_verification": "not_run",
+                    }
+                else:
+                    result = accounts_owner.cancel_review(owner, session, body["preview_token"])
+            response = web.json_response(result)
+            authorized()
+            if captured is not None:
+                with accounts_owner.store._lock:
+                    if accounts_owner._review is not captured:
+                        raise ControlError(409, "account_review_changed")
+                    accounts_owner._review_fresh(captured)
+            return response
+        except asyncio.CancelledError:
+            if captured is not None:
+                accounts_owner.discard_review(captured)
+            raise
+        except Exception as error:
+            if captured is not None:
+                accounts_owner.discard_review(captured)
+            if invoked:
+                raise ControlError(503, "account_change_unconfirmed") from None
+            if isinstance(error, (ControlError, web.HTTPException)):
+                raise
+            raise ControlError(503, "account_review_unavailable") from None
+        finally:
+            body = None  # No review state retains the submitted credential pair.
 
     async def service_status(request):
         return web.json_response(manager.service_status())
@@ -1184,6 +1273,9 @@ def create_app(state: BootstrapState, *, port: int = 8765, control_factory=None,
     app.router.add_put("/api/advanced/pool-settings", advanced_pool_settings)
     app.router.add_get("/api/accounts", accounts)
     app.router.add_put("/api/accounts", save_accounts)
+    app.router.add_post("/api/accounts/preview", account_review)
+    app.router.add_post("/api/accounts/confirm", account_review)
+    app.router.add_post("/api/accounts/cancel", account_review)
     app.router.add_get("/api/provider-setup", provider_setup)
     app.router.add_post("/api/provider-setup", provider_setup)
     app.router.add_get("/api/provider-library", provider_library)

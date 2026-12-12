@@ -1,0 +1,30 @@
+{
+  "candidate": "account-change-review-resumed-20261212",
+  "head": "fa80de9c6c07455510522e7990ae2e69f05b8439",
+  "result": "242 passed, 15.62s, native exit 0, offline guard blocked events []",
+  "tested_file_manifest": {
+    "path": "docs/web-control-centre/evidence/account-change-review-20261211/hashes-resumed-candidate-before.json",
+    "sha256": "94B70F66DA51F7AFB5440AE99DE4BC2D36B1BC8ED2DED5759A879D25479FF21E",
+    "verified_after_execution": "94B70F66DA51F7AFB5440AE99DE4BC2D36B1BC8ED2DED5759A879D25479FF21E",
+    "rows": 18,
+    "mismatches": 0
+  },
+  "core_identities": {
+    "src/nexus/management/accounts.py": "C74EAC30198B038FD55EAFFBFBA95B5091C69C424D34FF070D7DC5D8DA715BBC",
+    "nexus/management/accounts.py": "C74EAC30198B038FD55EAFFBFBA95B5091C69C424D34FF070D7DC5D8DA715BBC",
+    "src/nexus/management/server.py": "D8188CC9FCB0A7E815D7275A97E9B018E42AA1458C4B73D2A77EA7FE7FF3ECE5",
+    "nexus/management/server.py": "D8188CC9FCB0A7E815D7275A97E9B018E42AA1458C4B73D2A77EA7FE7FF3ECE5",
+    "tests/test_account_change_review.py": "B7F0BAF4A8D3A78DAE0A3D474C551BC4361FD9A12BD510EB66470C2AB490F684"
+  },
+  "owned_uncommitted_paths": [
+    "nexus/management/accounts.py",
+    "nexus/management/server.py",
+    "src/nexus/management/accounts.py",
+    "src/nexus/management/server.py",
+    "tests/test_account_change_review.py",
+    "docs/web-control-centre/account-change-review-receipt-20261211.md",
+    "docs/web-control-centre/evidence/account-change-review-20261211/"
+  ],
+  "independent_replay": "not_run",
+  "acceptance": "not_promoted"
+}

@@ -2,11 +2,15 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
+import math
 import os
 from pathlib import Path
 import re
 import stat
+import secrets
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -15,6 +19,7 @@ from cryptography.fernet import Fernet
 from nexus.management.configuration import ConfigurationError, ConfigurationStore, RevisionConflict
 from nexus.utilities.credentials_store import CredentialsStore
 from nexus.utilities.secrets import decrypt_secret, encrypt_secret
+from .service_control import ControlError
 
 
 class AccountError(ConfigurationError):
@@ -27,6 +32,20 @@ class ProviderSampleAccount:
     configuration_revision: str
     username: str = field(repr=False)
     password: str = field(repr=False)
+
+
+@dataclass(frozen=True, repr=False)
+class _AccountReview:
+    token: str
+    owner: str
+    session: tuple
+    scope: tuple
+    revision: str
+    endpoints: tuple[str, ...]
+    impact: tuple
+    inventory: tuple
+    tick: float
+    purpose: str = "account-change-review/v1"
 
 
 def _endpoint(value: Any) -> bool:
@@ -74,6 +93,208 @@ class AccountStore:
         self.store = store
         # Do not resolve away a symlink before validating the key.
         self.key_path = Path(os.path.abspath(key_path))
+        self._review = None
+        self._review_clock = time.monotonic
+
+    @staticmethod
+    def review_token_valid(token):
+        return type(token) is str and re.fullmatch(r"[A-Za-z0-9_-]{43}", token) is not None
+
+    def discard_review(self, plan):
+        with self.store._lock:
+            if self._review is plan:
+                self._review = None
+
+    def cancel_reviews(self, owner, *, others=False):
+        with self.store._lock:
+            plan = self._review
+            if plan is not None and ((plan.owner != owner) if others else (plan.owner == owner)):
+                self._review = None
+
+    def _take_review(self, owner, session, token):
+        plan = self._review
+        if (plan is None or plan.purpose != "account-change-review/v1"
+                or plan.owner != owner or plan.session != session
+                or not self.review_token_valid(token) or not hmac.compare_digest(token, plan.token)):
+            raise ControlError(409, "account_review_required")
+        self._review = None
+        return plan
+
+    def cancel_review(self, owner, session, token):
+        with self.store._lock:
+            self._take_review(owner, session, token)
+            return {"cancelled": True, "runtime_applied": False}
+
+    def _review_tick(self):
+        try:
+            tick = self._review_clock()
+            if type(tick) not in (int, float) or not math.isfinite(tick):
+                raise ValueError
+            return tick
+        except Exception:
+            raise ControlError(503, "account_review_unavailable") from None
+
+    def _review_fresh(self, plan):
+        try:
+            tick = self._review_tick()
+            if not 0 <= tick - plan.tick < 60:
+                raise ValueError
+        except Exception:
+            raise ControlError(409, "account_review_expired") from None
+
+    @staticmethod
+    def _review_path(path, *, directory=False, maximum=None):
+        """Private scope identity, never returned in review projections."""
+        path = Path(os.path.abspath(path))
+        for node in (path, *path.parents):
+            if node.is_symlink() or getattr(node, "is_junction", lambda: False)():
+                raise ValueError
+        before = path.lstat()
+        if not (stat.S_ISDIR(before.st_mode) if directory else stat.S_ISREG(before.st_mode)):
+            raise ValueError
+        identity = (str(path), before.st_dev, before.st_ino)
+        if maximum is None:
+            return identity
+        if before.st_nlink != 1 or before.st_size > maximum:
+            raise ValueError
+        with path.open("rb") as stream:
+            opened = os.fstat(stream.fileno())
+            raw = stream.read(maximum + 1)
+            after = os.fstat(stream.fileno())
+        final = path.lstat()
+        facts = lambda row: (row.st_dev, row.st_ino, row.st_size, row.st_mtime_ns)
+        # Windows path stat and descriptor stat can expose different ctime
+        # representations. Detect change within each API, not across those APIs.
+        if (len(raw) > maximum or len(raw) != before.st_size
+                or any(facts(row) != facts(before) for row in (opened, after, final))
+                or before.st_ctime_ns != final.st_ctime_ns
+                or opened.st_ctime_ns != after.st_ctime_ns):
+            raise ValueError
+        return identity + (hashlib.sha256(raw).hexdigest(),)
+
+    def review_scope(self, instance_path, profiles_path):
+        try:
+            return (
+                id(self), id(self.store), self._review_path(self.store.path),
+                self._review_path(self.key_path, maximum=4096),
+                self._review_path(instance_path, maximum=128),
+                self._review_path(profiles_path, directory=True),
+            )
+        except Exception:
+            raise ControlError(503, "account_review_unavailable") from None
+
+    def _review_read(self, revision):
+        try:
+            content, document = self.store._read()
+            self.store._check_revision(content, revision)
+            return content, document
+        except RevisionConflict:
+            raise ControlError(409, "account_review_changed") from None
+        except Exception:
+            raise ControlError(503, "account_review_unavailable") from None
+
+    def _review_evidence(self, revision, endpoints, inventory):
+        content, document = self._review_read(revision)
+        try:
+            if self._snapshot(content, document)["state"] not in {"managed", "unconfigured"}:
+                raise ValueError
+            services = self.store._snapshot(content, document)["services"]
+            selected = set(endpoints)
+            impact = tuple((row["service_id"], row["port"],
+                            tuple(sorted(selected.intersection(row["endpoint_ids"]))))
+                           for row in services if row["service_id"] is not None
+                           and row["endpoint_ids"] is not None
+                           and selected.intersection(row["endpoint_ids"]))
+            records = tuple(inventory())
+            facts = tuple(sorted((
+                row.endpoint_id, row.region, row.status, row.profile_sha256,
+                row.evidence_sha256, row.credential_requirement,
+            ) for row in records))
+            if len({row[0] for row in facts}) != len(facts):
+                raise ValueError
+            for endpoint in endpoints:
+                matches = [row for row in facts if row[0].casefold() == endpoint.casefold()]
+                if len(matches) != 1 or matches[0][0] != endpoint or matches[0][2] != "static_valid":
+                    raise ControlError(409, "account_review_scope_unavailable")
+            return impact, facts
+        except ControlError:
+            raise
+        except Exception:
+            raise ControlError(503, "account_review_unavailable") from None
+
+    @staticmethod
+    def _review_projection(plan):
+        return {
+            "contract": "nexus.account-change-review/1", "preview_token": plan.token, "expires_in": 60,
+            "configuration_revision": plan.revision, "endpoint_ids": list(plan.endpoints),
+            "affected_saved_services": [
+                {"service_id": service, "port": port, "selected_endpoint_ids": list(endpoints)}
+                for service, port, endpoints in plan.impact],
+            "impact_scope": "saved_explicit_membership_only", "legacy_region_impact": "unknown",
+            "runtime_impact": "unknown", "credential_use": "not_inferred_from_membership",
+            "effect": "replace_selected_saved_credentials_only",
+            "provider_binding_effect": "preserve_metadata_without_reverification",
+            "live_verification": "not_run", "runtime_applied": False,
+        }
+
+    def preview_change(self, owner, session, revision, endpoints, *, inventory, scope, authorized):
+        if (type(revision) is not str or re.fullmatch(r"[0-9a-f]{64}", revision) is None
+                or type(endpoints) is not list or not 1 <= len(endpoints) <= 128
+                or any(type(item) is not str or not _endpoint(item) for item in endpoints)
+                or len(set(endpoints)) != len(endpoints)):
+            raise ControlError(400, "invalid_account_review_fields")
+        endpoints = tuple(sorted(endpoints))
+        with self.store._lock:
+            authorized()
+            tick = self._review_tick()
+            previous = self._review
+            if previous is not None and not 0 <= tick - previous.tick < 60:
+                self._review = previous = None
+            if previous is not None and previous.owner != owner:
+                raise ControlError(409, "account_review_busy")
+            original_scope = scope()
+            impact, facts = self._review_evidence(revision, endpoints, inventory)
+            if self._review_evidence(revision, endpoints, inventory) != (impact, facts) or scope() != original_scope:
+                raise ControlError(409, "account_review_changed")
+            authorized()
+            self._review_read(revision)
+            tick = self._review_tick()
+            if self._review is not previous:
+                raise ControlError(409, "account_review_changed")
+            plan = _AccountReview(secrets.token_urlsafe(32), owner, session, original_scope,
+                                  revision, endpoints, impact, facts, tick)
+            self._review = plan
+            return self._review_projection(plan), plan
+
+    def confirm_change(self, owner, session, token, acknowledge, username, password, *,
+                       inventory, scope, authorized):
+        with self.store._lock:
+            authorized()
+            plan = self._take_review(owner, session, token)
+            if acknowledge is not True or not _secret(username) or not _secret(password):
+                raise ControlError(400, "account_review_confirmation_rejected")
+            self._review_fresh(plan)
+            if scope() != plan.scope:
+                raise ControlError(409, "account_review_changed")
+            if self._review_evidence(plan.revision, plan.endpoints, inventory) != (plan.impact, plan.inventory):
+                raise ControlError(409, "account_review_changed")
+            if self._review_evidence(plan.revision, plan.endpoints, inventory) != (plan.impact, plan.inventory):
+                raise ControlError(409, "account_review_changed")
+            if scope() != plan.scope:
+                raise ControlError(409, "account_review_changed")
+            self._review_read(plan.revision)
+            self._review_fresh(plan)
+            # Final wall-clock authorization must follow the final config read.
+            authorized()
+            # The authorization's synchronous session I/O can age the plan out;
+            # recheck freshness immediately before the save boundary.
+            self._review_fresh(plan)
+            # Invoked-save boundary: any ordinary failure from here is uncertain.
+            try:
+                return self.save(expected_revision=plan.revision, endpoint_ids=plan.endpoints,
+                                 username=username, password=password)
+            except Exception:
+                raise ControlError(503, "account_change_unconfirmed") from None
 
     def _key(self) -> bytes:
         try:

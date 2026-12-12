@@ -1,0 +1,31 @@
+{
+  "status": "acr09_reproduced_red_then_corrected_green_not_independently_replayed",
+  "risk": "Final wall authorization runs after the final config read; the managed-admin session seam (server.session -> AdminAuthentication.session -> synchronous load()) can let the monotonic review plan cross age60 during that I/O while the login remains valid, so the pre-save freshness check passed before an expired plan reached save.",
+  "red_reproduction": {
+    "node": "test_admin_load_crossing_review_age_during_final_authorization_prevents_save",
+    "seam": "Real AdminAuthentication in the state directory; issued canonical session; synthetic monotonic advanced to exactly plan_tick+60.0 on the first canonical admin load after the third (final) _review_read; no sleeps; clock not advanced by the clock function itself",
+    "observed": {"status": 200, "save_calls": 1, "persistent_bytes_changed": true, "review_consumed": true},
+    "required": {"status": 409, "reason": "account_review_expired", "save_calls": 0, "persistent_bytes_unchanged": true, "review_consumed": true},
+    "result": "1 failed in 1.51s, native exit 1, guard []",
+    "capture": "account-change-review-acr09-red-fa80de9c.txt",
+    "manifest": "hashes-acr09-red-before.json"
+  },
+  "source_correction": {
+    "paths": ["src/nexus/management/accounts.py", "nexus/management/accounts.py"],
+    "change": "Added a cheap self._review_fresh(plan) immediately after the final authorized() and before the synchronous save boundary. Authorization was not moved ahead of I/O; no retry loops; no changes to auth or store save."
+  },
+  "corrected_replay": {
+    "result": "244 passed, 13.83s, native exit 0, guard []",
+    "population": "166 original affected cases plus 78 ACR cases (77 retained including the ACR08 wall-expiry regression, plus the new ACR09 discriminating case)",
+    "capture": "account-change-review-acr09-corrected-fa80de9c.txt",
+    "manifest": "hashes-acr09-corrected-before.json",
+    "post_run_verification": "hashes-acr09-corrected-after.json, 19 rows, 0 mismatches"
+  },
+  "harness": "unchanged canonical safe_pytest harness and qualified preload C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934",
+  "retained_history": [
+    "Baseline 166 passed, 5.53s, native exit 0, guard []",
+    "First candidate 199 passed, 41 failed, 13.83s, native exit 1, guard []",
+    "Scope-reader corrected candidate 242 passed, 15.62s, native exit 0, guard []",
+    "ACR08 corrected candidate 243 passed, 13.64s, native exit 0, guard []"
+  ]
+}

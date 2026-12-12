@@ -1,0 +1,41 @@
+{
+  "status": "acr08_reproduced_red_then_corrected_green_not_independently_replayed",
+  "command_error": {
+    "node": "truncated_name_without_plan_suffix",
+    "result": "no tests ran, native exit 4, guard []",
+    "capture": "account-change-review-acr08-red-fa80de9c.txt",
+    "manifest": "hashes-acr08-red-before.json"
+  },
+  "fixture_seam_error": {
+    "node": "test_final_config_read_wall_expiry_prevents_save_and_consumes_plan",
+    "result": "1 failed at read-count seam 5 != 3, native exit 1, guard []; not a product-oracle reproduction",
+    "capture": "account-change-review-acr08-red-exact-fa80de9c.txt"
+  },
+  "red_reproduction": {
+    "node": "test_final_config_read_wall_expiry_prevents_save_and_consumes_plan",
+    "result": "1 failed in 1.45s, native exit 1, guard []",
+    "observed": {"status": 503, "save_calls": 1, "persistent_bytes_unchanged": false, "review_consumed": true, "unconfirmed_reason": true},
+    "expected": {"status": 401, "save_calls": 0, "persistent_bytes_unchanged": true, "review_consumed": true, "unconfirmed_reason": false},
+    "capture": "account-change-review-acr08-red-corrected-fixture-fa80de9c.txt",
+    "manifest": "hashes-acr08-red-corrected-fixture-before.json"
+  },
+  "source_correction": {
+    "paths": ["src/nexus/management/accounts.py", "nexus/management/accounts.py"],
+    "change": "Final config read and monotonic plan-expiry check remain before save; final wall-clock authorization now occurs after the final config read and immediately before the synchronous save boundary."
+  },
+  "corrected_replay": {
+    "result": "243 passed, 13.64s, native exit 0, guard []",
+    "population": "166 original affected cases plus 77 new ACR cases",
+    "capture": "account-change-review-acr08-corrected-fa80de9c.txt",
+    "manifest": "hashes-acr08-corrected-before.json"
+  },
+  "retained_history": [
+    "Baseline 166 passed, 5.53s, native exit 0, guard []",
+    "First candidate 199 passed, 41 failed, 13.83s, native exit 1, guard []",
+    "Resumed candidate 242 passed, 15.62s, native exit 0, guard []"
+  ],
+  "qualified_preload": {
+    "path": "H:\\nexus-fullsuite-wt\\zt_real_loguru.py",
+    "sha256": "C56915F7E8765FE99F28C3DAFCC5607464F39E7070696E6806AED7C45A279934"
+  }
+}

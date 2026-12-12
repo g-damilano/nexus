@@ -1,0 +1,33 @@
+{
+  "candidate": "account-change-review-acr09-corrected-20261212",
+  "head": "fa80de9c6c07455510522e7990ae2e69f05b8439",
+  "result": "244 passed, 13.83s, native exit 0, offline guard blocked events []",
+  "tested_file_manifest": {
+    "path": "docs/web-control-centre/evidence/account-change-review-20261211/hashes-acr09-corrected-before.json",
+    "rows": 19,
+    "verified_after_execution": "docs/web-control-centre/evidence/account-change-review-20261211/hashes-acr09-corrected-after.json",
+    "mismatches": 0
+  },
+  "core_identities": {
+    "src/nexus/management/accounts.py": "70C09247431087F327645DCD0FFE7FF9CB705FDD9A084EBB2009AF1BD1FBDA26",
+    "nexus/management/accounts.py": "70C09247431087F327645DCD0FFE7FF9CB705FDD9A084EBB2009AF1BD1FBDA26",
+    "src/nexus/management/server.py": "D8188CC9FCB0A7E815D7275A97E9B018E42AA1458C4B73D2A77EA7FE7FF3ECE5",
+    "nexus/management/server.py": "D8188CC9FCB0A7E815D7275A97E9B018E42AA1458C4B73D2A77EA7FE7FF3ECE5",
+    "tests/test_account_change_review.py": "59C6D36339DBCA27D0BDCFB38FB157BC916F5100671CD9483E543E0971CB6E51"
+  },
+  "prior_candidates_retained": {
+    "acr08": "account-change-review-acr08-corrected-20261212 (243 passed)",
+    "scope_reader": "versioned ctime same-API correction (242 passed)"
+  },
+  "owned_uncommitted_paths": [
+    "src/nexus/management/accounts.py",
+    "nexus/management/accounts.py",
+    "src/nexus/management/server.py",
+    "nexus/management/server.py",
+    "tests/test_account_change_review.py",
+    "docs/web-control-centre/account-change-review-receipt-20261211.md",
+    "docs/web-control-centre/evidence/account-change-review-20261211/"
+  ],
+  "independent_replay": "not_run",
+  "acceptance": "not_promoted"
+}
